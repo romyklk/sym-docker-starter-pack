@@ -49,7 +49,7 @@ services:
 
   mailpit:
     image: axllent/mailpit
-    container_name: audit_pro_mailpit
+    container_name: church_manager_mailpit
     ports:
       - "1025:1025"
       - "8025:8025"
