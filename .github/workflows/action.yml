@@ -1,0 +1,31 @@
+name: Symfony Project CI
+
+on:
+  push:
+    branches:
+      - develop
+  pull_request:
+    branches:
+      - develop
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v2
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.1'
+
+      - name: Install Composer dependencies
+        run: composer install --no-progress --working-dir=app/symfony
+
+      - name: Run PHP_Unit
+        #run: php app/symfony/vendor/bin/phpunit --configuration=app/symfony/phpunit.xml.dist
+
+      - name: Run PHP_CodeSniffer with PHP-CS-Fixer
+        #run: php app/symfony/vendor/bin/php-cs-fixer fix --config=app/symfony/.php-cs-fixer.dist.php -v --dry-run
