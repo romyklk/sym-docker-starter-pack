@@ -33,6 +33,8 @@ $ composer install
 
 # create migrations
 $ php bin/console doctrine:migrations:migrate
+
+server running on http://localhost:8000
 ```
 
 ### Installation SSl
