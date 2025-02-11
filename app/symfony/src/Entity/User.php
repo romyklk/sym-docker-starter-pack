@@ -54,6 +54,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(length: 50, options: ['default' => RoleEnum::ROLE_USER])]
     protected RoleEnum $role = RoleEnum::ROLE_USER;
 
+    #[ORM\ManyToOne(inversedBy: 'users')]
+    private ?Fonction $fonction = null;
+
+    #[ORM\ManyToOne(inversedBy: 'users')]
+    private ?Entite $entite = null;
+
     public function __construct()
     {
     }
@@ -201,5 +207,29 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setRole(RoleEnum $role): void
     {
         $this->role = $role;
+    }
+
+    public function getFonction(): ?Fonction
+    {
+        return $this->fonction;
+    }
+
+    public function setFonction(?Fonction $fonction): static
+    {
+        $this->fonction = $fonction;
+
+        return $this;
+    }
+
+    public function getEntite(): ?Entite
+    {
+        return $this->entite;
+    }
+
+    public function setEntite(?Entite $entite): static
+    {
+        $this->entite = $entite;
+
+        return $this;
     }
 }
