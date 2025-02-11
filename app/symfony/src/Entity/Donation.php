@@ -51,11 +51,18 @@ class Donation
     #[ORM\ManyToMany(targetEntity: Programme::class, mappedBy: 'donation')]
     private Collection $programmes;
 
+    /**
+     * @var Collection<int, StorieEvent>
+     */
+    #[ORM\OneToMany(targetEntity: StorieEvent::class, mappedBy: 'donation')]
+    private Collection $storieEvents;
+
     public function __construct()
     {
         $this->storieSoldes = new ArrayCollection();
         $this->storieOperations = new ArrayCollection();
         $this->programmes = new ArrayCollection();
+        $this->storieEvents = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -205,6 +212,36 @@ class Donation
     {
         if ($this->programmes->removeElement($programme)) {
             $programme->removeDonation($this);
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, StorieEvent>
+     */
+    public function getStorieEvents(): Collection
+    {
+        return $this->storieEvents;
+    }
+
+    public function addStorieEvent(StorieEvent $storieEvent): static
+    {
+        if (!$this->storieEvents->contains($storieEvent)) {
+            $this->storieEvents->add($storieEvent);
+            $storieEvent->setDonation($this);
+        }
+
+        return $this;
+    }
+
+    public function removeStorieEvent(StorieEvent $storieEvent): static
+    {
+        if ($this->storieEvents->removeElement($storieEvent)) {
+            // set the owning side to null (unless already changed)
+            if ($storieEvent->getDonation() === $this) {
+                $storieEvent->setDonation(null);
+            }
         }
 
         return $this;
