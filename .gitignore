@@ -20,6 +20,8 @@ Thumbs.db
 !var/logs/.gitkeep
 !var/sessions/.gitkeep
 
+docker-compose.override.yml
+
 # Logs (Symfony4)
 /app/symfony/var/log/*
 /app/symfony/var/cache/*
