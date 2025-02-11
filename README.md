@@ -21,9 +21,6 @@
 git clone git@github.com:Jonathanlight/church_manager_app.git
 $ cd church_manager_app
 
-# Utilisation de Symfony CLI
-symfony new --webapp symfony --version=7.2.*
-
 # or start docker containers
 $ make docker-run
 
@@ -32,7 +29,10 @@ $ make docker-exec apache bash
 $ composer install
 
 # create migrations
-$ php bin/console doctrine:migrations:migrate
+$ make docker-exec apache bin/console doctrine:migrations:migrate
+
+# load fixtures
+$ make docker-exec apache bin/console doctrine:fixtures:load
 
 server running on http://localhost:8000
 ```
