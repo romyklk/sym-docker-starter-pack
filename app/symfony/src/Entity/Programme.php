@@ -42,10 +42,17 @@ class Programme
     #[ORM\OneToMany(targetEntity: CountAttendance::class, mappedBy: 'programme')]
     private Collection $countAttendances;
 
+    /**
+     * @var Collection<int, StorieEvent>
+     */
+    #[ORM\OneToMany(targetEntity: StorieEvent::class, mappedBy: 'programme')]
+    private Collection $storieEvents;
+
     public function __construct()
     {
         $this->donation = new ArrayCollection();
         $this->countAttendances = new ArrayCollection();
+        $this->storieEvents = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -149,6 +156,36 @@ class Programme
             // set the owning side to null (unless already changed)
             if ($countAttendance->getProgramme() === $this) {
                 $countAttendance->setProgramme(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, StorieEvent>
+     */
+    public function getStorieEvents(): Collection
+    {
+        return $this->storieEvents;
+    }
+
+    public function addStorieEvent(StorieEvent $storieEvent): static
+    {
+        if (!$this->storieEvents->contains($storieEvent)) {
+            $this->storieEvents->add($storieEvent);
+            $storieEvent->setProgramme($this);
+        }
+
+        return $this;
+    }
+
+    public function removeStorieEvent(StorieEvent $storieEvent): static
+    {
+        if ($this->storieEvents->removeElement($storieEvent)) {
+            // set the owning side to null (unless already changed)
+            if ($storieEvent->getProgramme() === $this) {
+                $storieEvent->setProgramme(null);
             }
         }
 

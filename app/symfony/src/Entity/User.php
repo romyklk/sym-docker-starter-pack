@@ -6,6 +6,7 @@ use App\Entity\Traits\TimestampableTrait;
 use App\Enum\GenderEnum;
 use App\Enum\RoleEnum;
 use App\Repository\UserRepository;
+use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
@@ -60,8 +61,15 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\ManyToOne(inversedBy: 'users')]
     private ?Entite $entite = null;
 
+    /**
+     * @var Collection<int, StorieEvent>
+     */
+    #[ORM\OneToMany(targetEntity: StorieEvent::class, mappedBy: 'author')]
+    private Collection $storieEvents;
+
     public function __construct()
     {
+        $this->storieEvents = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -229,6 +237,36 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setEntite(?Entite $entite): static
     {
         $this->entite = $entite;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, StorieEvent>
+     */
+    public function getStorieEvents(): Collection
+    {
+        return $this->storieEvents;
+    }
+
+    public function addStorieEvent(StorieEvent $storieEvent): static
+    {
+        if (!$this->storieEvents->contains($storieEvent)) {
+            $this->storieEvents->add($storieEvent);
+            $storieEvent->setAuthor($this);
+        }
+
+        return $this;
+    }
+
+    public function removeStorieEvent(StorieEvent $storieEvent): static
+    {
+        if ($this->storieEvents->removeElement($storieEvent)) {
+            // set the owning side to null (unless already changed)
+            if ($storieEvent->getAuthor() === $this) {
+                $storieEvent->setAuthor(null);
+            }
+        }
 
         return $this;
     }
