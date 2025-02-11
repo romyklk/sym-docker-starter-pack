@@ -1,0 +1,13 @@
+{% extends 'base_auth.html.twig' %}
+
+{% block title %} Error 403 {% endblock %}
+
+{% block body %}
+    <div class="auth-wrapper d-flex no-block justify-content-center align-items-center position-relative"
+         style="background:url({{ asset('assets/images/error/error-403.svg') }}) no-repeat center center;">
+        <div class="auth-box row">
+            <div class="col-md-12  col-md-5 modal-bg-img" style="background-image: url({{ asset('assets/images/error/error-403.svg') }});">
+            </div>
+        </div>
+    </div>
+{% endblock %}

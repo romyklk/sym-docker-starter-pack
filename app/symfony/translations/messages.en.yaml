@@ -1,0 +1,46 @@
+app:
+    login:
+        title: "Se connecter"
+        sign_in: "Se connecter"
+        sign_in_btn: "Connexion"
+        email: "Adresse email"
+        sign_out: "Se déconnecter"
+        password_forgotten: "Mot de passe oublié"
+    label:
+        hello: "Hello"
+        profile: "Profil"
+        email: "Adresse email"
+        logout: "Logout"
+        copyright: 'All Rights Reserved.'
+    user:
+        title: "Dashboard user"
+    service:
+        title: "Dashboard service"
+        exist: "Service exist"
+        created: "Create service"
+form:
+    client:
+        name: "Nom du client"
+        type: "Type de client"
+        secteurActivity: "Secteur d'activité"
+        numberRegister: "Numéro d'enregistrement"
+        numberIfu: "Numéro IFU"
+        adresse: "Adresse"
+        email: "Adresse email"
+        phone: "Numéro de téléphone"
+        status: "Statut"
+        sizeEnterprise: "Taille de l'entreprise"
+        yearCreated: "Année de création"
+    member:
+        lastName: "Nom"
+        firstName: "Prénom"
+        email: "Adresse email"
+        phone: "Numéro de téléphone"
+        password: "Mot de passe"
+        fonction: "Fonction"
+        status: "Statut"
+        service: "Service"
+    gender:
+        label: "Genre"
+        man: "Homme"
+        woman: "Femme"
