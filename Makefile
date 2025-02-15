@@ -44,6 +44,9 @@ migrate: ## execute migrations
 shell: ## Enter to apache container
 	$(DOCKER_DEV) exec apache bash
 
+docker-ccr: ## clean cache/delete assets and compile new assets
+	$(DOCKER_DEV) exec apache sh -c 'php bin/console cache:clear && rm -rf public/assets/* && php bin/console asset-map:compile'
+
 ## ----- Help -----
 help: ## Display this help
 	@grep -E '(^[a-zA-Z0-9_-]+:.*?##.*$$)|(^##)' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}{printf "\033[32m%-30s\033[0m %s\n", $$1, $$2}' | sed -e 's/\[32m##/[33m/'
