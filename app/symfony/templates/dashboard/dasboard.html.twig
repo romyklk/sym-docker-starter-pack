@@ -1,0 +1,131 @@
+{% extends 'base_auth.html.twig' %}
+
+{% block title %}
+	Dashboard
+{% endblock %}
+
+{% block content %}
+	<!-- Top Statistics -->
+	<div class="container-fluid px-0">
+		<div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3">
+			<div class="col mt-2">
+				<div class="stats-card h-100 p-4">
+					<h6 class="text-muted fs-6 mb-3">Membres Actifs</h6>
+					<div class="d-flex align-items-center mb-2">
+						<h2 class="fs-1 fw-bold mb-0">2,845</h2>
+						<span class="trend-indicator trend-up ms-2">
+							<i class="mdi mdi-arrow-up-bold"></i>
+							<span class="fs-6">12.5%</span>
+						</span>
+					</div>
+					<small class="text-muted fs-7">vs mois dernier</small>
+				</div>
+			</div>
+			<div class="col mt-2">
+				<div class="stats-card h-100 p-4">
+					<h6 class="text-muted fs-6 mb-3">Budget</h6>
+					<div class="d-flex align-items-center mb-2">
+						<h2 class="fs-1 fw-bold mb-0">48.2k €</h2>
+						<span class="trend-indicator trend-up ms-2">
+							<i class="mdi mdi-arrow-up-bold"></i>
+							<span class="fs-6">8.2%</span>
+						</span>
+					</div>
+					<small class="text-muted fs-7">vs mois dernier</small>
+				</div>
+			</div>
+			<div class="col mt-2">
+				<div class="stats-card h-100 p-4">
+					<h6 class="text-muted fs-6 mb-3">Evolution</h6>
+					<div class="d-flex align-items-center mb-2">
+						<h2 class="fs-1 fw-bold mb-0">2.4%</h2>
+						<span class="trend-indicator trend-down ms-2">
+							<i class="mdi mdi-arrow-down-bold"></i>
+							<span class="fs-6">0.5%</span>
+						</span>
+					</div>
+					<small class="text-muted fs-7">vs mois dernier</small>
+				</div>
+			</div>
+			<div class="col mt-2">
+				<div class="stats-card h-100 p-4">
+					<h6 class="text-muted fs-6 mb-3">Dons</h6>
+					<div class="d-flex align-items-center mb-2">
+						<h2 class="fs-1 fw-bold mb-0">856 €</h2>
+						<span class="trend-indicator trend-up ms-2">
+							<i class="mdi mdi-arrow-up-bold"></i>
+							<span class="fs-6">4.8%</span>
+						</span>
+					</div>
+					<small class="text-muted fs-7">vs mois dernier</small>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+	<!-- Card Offcanvas Contacts -->
+	<div class="card card-offcanvas" id="contact-off">
+		<div class="card-header">
+			<h2>Mes contacts</h2>
+			<a href="#" class="btn btn-primary btn-pill px-4">Ajouter</a>
+		</div>
+		<div class="card-body">
+
+			<div class="mb-4">
+				<input type="text" class="form-control form-control-lg form-control-secondary rounded-0" placeholder="Rechercher des contacts...">
+			</div>
+
+			<div class="media media-sm">
+				<div class="media-sm-wrapper">
+					<a href="user-profile.html">
+						<img src="https://api.dicebear.com/9.x/big-ears/svg?seed=Wyatt&backgroundColor=ffd5dc" alt="User Image">
+
+						<span class="active bg-primary"></span>
+					</a>
+				</div>
+				<div class="media-body">
+					<a href="user-profile.html">
+						<span class="title">Selena Wagner</span>
+						<span class="discribe">Designer</span>
+					</a>
+				</div>
+			</div>
+
+			<div class="media media-sm">
+				<div class="media-sm-wrapper">
+					<a href="user-profile.html">
+						<img src="https://api.dicebear.com/9.x/big-ears/svg?seed=Wyatt&backgroundColor=ffd5dc" alt="User Image">
+
+					</a>
+				</div>
+				<div class="media-body">
+					<a href="user-profile.html">
+						<span class="title">Larissa Gebhardt</span>
+						<span>Cyber Punk</span>
+					</a>
+				</div>
+			</div>
+
+			<div class="media media-sm">
+				<div class="media-sm-wrapper">
+					<a href="user-profile.html">
+						<img src="https://api.dicebear.com/9.x/big-ears/svg?seed=Wyatt&backgroundColor=ffd5dc" alt="User Image">
+
+						<span class="active bg-danger"></span>
+					</a>
+				</div>
+				<div class="media-body">
+					<a href="user-profile.html">
+						<span class="title">Leopold Ebert</span>
+						<span>Fashion Designer</span>
+					</a>
+				</div>
+			</div>
+
+
+		</div>
+	</div>
+
+
+{% endblock %}
