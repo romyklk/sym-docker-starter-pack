@@ -3,7 +3,8 @@
 	<div
 		class="container py-1">
 		<!-- Brand avec logo -->
-		<a class="navbar-brand d-flex align-items-center" href="#">
+		<a href="{{path('app_home')}}" class="navbar-brand d-flex align-items-center">
+
 			<img src="{{ asset('img/logo/logo48.png') }}" alt="wrapkit" class="me-2" style="height: 40px; width: auto;">
 		</a>
 
@@ -16,7 +17,7 @@
 		<div class="collapse navbar-collapse justify-content-center" id="navbarNav">
 			<ul class="navbar-nav align-items-center">
 				<li class="nav-item mx-2">
-					<a class="nav-link active fw-medium text-dark" aria-current="page" href="#">Accueil</a>
+					<a href="{{path('app_home')}}" class="nav-link active fw-medium text-dark" aria-current="page">Accueil</a>
 
 				</li>
 				<li class="nav-item mx-2">
@@ -38,7 +39,7 @@
 		</div>
 
 		<!-- Bouton Login -->
-		<a class="btn btn-primary rounded-pill px-4 py-2 fw-medium d-flex align-items-center" href="#">
+		<a class="btn btn-primary rounded-pill px-4 py-2 fw-medium d-flex align-items-center" href="{{path('app_login')}}">
 			{{ ux_icon('material-symbols:login',{class:'ux-icon'}) }}
 			Login
 		</a>

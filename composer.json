@@ -1,0 +1,5 @@
+{
+    "require": {
+        "symfony/ux-typed": "^2.23"
+    }
+}

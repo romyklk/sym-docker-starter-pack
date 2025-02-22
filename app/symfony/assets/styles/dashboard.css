@@ -10,6 +10,10 @@ SIDEBAR
     object-fit: cover;
 }
 
+.sidebar-left ul li:hover{
+    background-color: var(--primary);
+}
+
 
 /* 
 +++++++++++++++
