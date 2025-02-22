@@ -1,0 +1,626 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil - Church Manager
+{% endblock %}
+
+{% block stylesheets %}
+	{{ parent() }}
+	<style>
+		/* Hero Section Styles */
+		.hero-section {
+			background-size: cover !important;
+			min-height: clamp(500px, 100vh, 1080px);
+		}
+
+		.hero-section h1 {
+			font-size: clamp(2.5rem, 5vw, 4.5rem);
+			line-height: 1.2;
+		}
+
+		.hero-section .lead {
+			font-size: clamp(1.125rem, 2vw, 1.5rem);
+			max-width: 800px;
+		}
+
+		.hero-section .gap-3 {
+			gap: clamp(0.75rem, 2vw, 1.5rem) !important;
+		}
+
+		/* Button Styles */
+		.hero-btn {
+			position: relative;
+			overflow: hidden;
+			transition: all 0.3s ease;
+			display: inline-flex;
+			align-items: center;
+			gap: 0.5rem;
+			padding: clamp(0.5rem, 1.5vw, 0.75rem) clamp(1rem, 2vw, 1.5rem);
+			font-size: clamp(0.875rem, 1.25vw, 1rem);
+		}
+
+		.hero-btn .btn-icon {
+			font-size: clamp(1rem, 1.5vw, 1.25rem);
+		}
+
+		.hero-btn:hover {
+			transform: translateY(-2px);
+			box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+		}
+
+		.hero-btn.btn-primary {
+			background: linear-gradient(45deg, var(--indigo), var(--primary));
+			border: none;
+		}
+
+		.hero-btn.btn-primary:hover {
+			background: linear-gradient(45deg, var(--primary), var(--indigo));
+		}
+
+		.hero-btn.btn-outline-light {
+			border-width: 2px;
+			transition: all 0.3s ease;
+		}
+
+		.hero-btn.btn-outline-light:hover {
+			background: rgba(255, 255, 255, 0.2);
+			color: white;
+			border-color: white;
+		}
+
+		/* Responsive Styles */
+		@media(max-width: 768px) {
+			.hero-section .container {
+				padding: 2rem;
+			}
+			.hero-btn {
+				width: 100%;
+				justify-content: center;
+				margin-bottom: 1rem;
+			}
+			.hero-section .d-flex {
+				flex-direction: column;
+			}
+		}
+
+
+		/* About Section Styles */
+
+
+		.transform-diagonal {
+			transform: rotate(-6deg) scale(1.1);
+		}
+		.transform-float {
+			transition: transform 0.3s ease;
+		}
+		.transform-float:hover {
+			transform: translateY(-10px);
+		}
+		.feature-card {
+			position: relative;
+			overflow: hidden;
+			background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%);
+			border-radius: 16px;
+			transform-style: preserve-3d;
+			perspective: 1000px;
+			transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+			animation: cardWobble 1s ease-in-out infinite;
+			animation-play-state: paused;
+		}
+
+		.feature-card:hover {
+			transform: translateY(-8px) rotateX(2deg);
+			box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+			animation-play-state: running;
+		}
+
+		@keyframes cardWobble {
+			0,
+			100% {
+				transform: translateY(-8px) rotate(-2deg);
+			}
+			50% {
+				transform: translateY(-8px) rotate(2deg);
+			}
+		}
+
+		.feature-icon-wrapper {
+			position: relative;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: 64px;
+			height: 64px;
+			background: linear-gradient(135deg, var(--primary) 0%, var(--indigo) 100%);
+			border-radius: 16px;
+			box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+			transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+		}
+
+		.feature-icon-wrapper .ux-icon {
+			color: white !important;
+			transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+		}
+
+		.feature-card:hover .feature-icon-wrapper {
+			transform: translateY(-5px);
+		}
+
+		.feature-card:hover .feature-icon-wrapper .ux-icon {
+			transform: scale(1.1) rotate(8deg);
+		}
+
+		.feature-card-overlay {
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background: linear-gradient(135deg, rgba(var(--primary-rgb), 0.05) 0%, rgba(var(--indigo-rgb), 0.05) 100%);
+			opacity: 0;
+			transition: opacity 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+		}
+
+		.feature-card:hover {
+			transform: translateY(-8px) rotateX(2deg);
+			box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+		}
+
+		.feature-card:hover .feature-card-overlay {
+			opacity: 1;
+		}
+		.tracking-wide {
+			letter-spacing: 0.1em;
+		}
+		.bg-gradient-light {
+			background: linear-gradient(to bottom right, #f8f9fa, #ffffff);
+		}
+
+
+        /* Services Section Styles */
+
+        		.services-section {
+			background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+			overflow: hidden;
+		}
+
+		.services-bg {
+			background: radial-gradient(circle at 0% 0%, var(--primary) 0%, transparent 50%);
+			opacity: 0.03;
+			transform: scale(1.5);
+		}
+
+		.animate-badge {
+			animation: float 3s ease-in-out infinite;
+		}
+
+		.services-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+			gap: 2rem;
+			padding: 2rem 0;
+		}
+
+		.service-item {
+			position: relative;
+			transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+			transform: translateY(0);
+			height: 100%;
+			display: flex;
+		}
+
+		.service-content {
+			background: white;
+			border-radius: 20px;
+			padding: 2rem;
+			box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+			transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+			position: relative;
+			z-index: 1;
+			overflow: hidden;
+			display: flex;
+			flex-direction: column;
+			flex: 1;
+		}
+
+		.service-content::before {
+			content: '';
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background: linear-gradient(135deg, var(--primary) 0%, transparent 150%);
+			opacity: 0;
+			transition: opacity 0.5s ease;
+			z-index: -1;
+		}
+
+		.service-item:hover .service-content {
+			transform: translateY(-10px);
+			box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+		}
+
+		.service-item:hover .service-content::before {
+			opacity: 0.05;
+		}
+
+		.service-icon-float {
+			width: 60px;
+			height: 60px;
+			background: linear-gradient(135deg, var(--primary) 0%, var(--indigo) 100%);
+			border-radius: 15px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			margin-bottom: 1.5rem;
+			transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+		}
+
+		.service-item:hover .service-icon-float {
+			transform: translateY(-5px) rotate(10deg);
+		}
+
+		.service-icon {
+			font-size: 1.5rem;
+			color: white;
+		}
+
+		.service-title {
+			font-size: 1.5rem;
+			font-weight: 700;
+			margin-bottom: 1rem;
+			background: linear-gradient(135deg, var(--primary) 0%, var(--indigo) 100%);
+			-webkit-background-clip: text;
+			-webkit-text-fill-color: transparent;
+		}
+
+		.service-description {
+			color: #6c757d;
+			margin-bottom: 1.5rem;
+			line-height: 1.6;
+		}
+
+		.service-features {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.5rem;
+			margin-bottom: 1.5rem;
+		}
+
+		.feature-tag {
+			background: rgba(var(--primary-rgb), 0.1);
+			color: var(--primary);
+			padding: 0.25rem 0.75rem;
+			border-radius: 20px;
+			font-size: 0.875rem;
+			transition: all 0.3s ease;
+		}
+
+		.service-item:hover .feature-tag {
+			background: var(--primary);
+			color: white;
+		}
+
+		.service-link {
+			color: var(--primary);
+			text-decoration: none;
+			font-weight: 600;
+			display: inline-flex;
+			align-items: center;
+			transition: all 0.3s ease;
+		}
+
+		.service-link:hover {
+			transform: translateX(5px);
+		}
+
+		@keyframes float {
+			0,
+			100% {
+				transform: translateY(0);
+			}
+			50% {
+				transform: translateY(-10px);
+			}
+		}
+
+		@media(max-width: 768px) {
+			.services-grid {
+				grid-template-columns: 1fr;
+				padding: 1rem;
+			}
+		}
+
+
+	</style>
+{% endblock %}
+
+
+
+{% block body %}
+	<!-- Hero Section with Professional Background -->
+	<section class="hero-section position-relative d-flex align-items-center" style="background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1438032005730-c779502df39b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80') no-repeat center center;">
+		<div class="container text-white">
+			<div class="row">
+				<div class="col-lg-8">
+					<h1 class="display-1 fw-bold mb-4 text-white" style="text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);">Gérez Votre Église avec Excellence</h1>
+					<p class="lead fs-4 mb-5">Une solution moderne et intuitive pour la gestion efficace de votre communauté religieuse</p>
+					<div class="d-flex gap-3">
+						<a href="" class="btn btn-primary btn-lg px-5 py-3 hero-btn">
+							{{ ux_icon('material-symbols:rocket-launch',{class:'btn-icon'}) }}
+							<span>Démarrer Maintenant</span>
+						</a>
+						<a href="" class="btn btn-outline-light btn-lg px-5 py-3 hero-btn">
+							{{ ux_icon('material-symbols:info',{class:'btn-icon'}) }}
+							<span>Découvrir Plus</span>
+						</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- About Section -->
+	<section class="py-6 bg-gradient-light position-relative overflow-hidden">
+		<div class="container position-relative">
+			<div class="row align-items-center">
+				<div class="col-lg-5 mb-5 mb-lg-0">
+					<div class="position-relative">
+						<div class="bg-primary opacity-10 position-absolute top-0 start-0 w-100 h-100 rounded-4 transform-diagonal"></div>
+						<img src="https://images.unsplash.com/photo-1585858229735-cd08d8cb510d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Notre Mission" class="img-fluid rounded-4 shadow-lg transform-float position-relative">
+					</div>
+				</div>
+				<div class="col-lg-6 offset-lg-1">
+					<div class="text-center text-lg-start mb-5">
+						<h6 class="text-primary fw-bold mb-3 text-uppercase tracking-wide">Notre Mission</h6>
+						<h2 class="display-5 fw-bold mb-4">Simplifier la Gestion de Votre Église</h2>
+						<p class="lead text-muted">Nous vous offrons les outils nécessaires pour vous concentrer sur l'essentiel : votre communauté et votre mission spirituelle.</p>
+					</div>
+					<div class="row g-4 h-100">
+						<div class="col-md-6 mb-4">
+							<div class="card feature-card border-0 bg-white shadow-lg hover-shadow-xl transition-300 w-100 h-100">
+								<div class="card-body p-4 d-flex flex-column">
+									<div class="feature-icon-wrapper mb-4">
+										{{ ux_icon('material-symbols:group',{class:'ux-icon text-primary fs-2'}) }}
+									</div>
+									<h4 class="fw-bold mb-3">Gestion des Membres</h4>
+									<p class="text-muted mb-0 flex-grow-1">Gérez efficacement votre communauté avec des profils détaillés et personnalisés.</p>
+									<div class="feature-card-overlay"></div>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-6 mb-4">
+							<div class="card feature-card border-0 bg-white shadow-lg hover-shadow-xl transition-300 w-100 h-100">
+								<div class="card-body p-4 d-flex flex-column">
+									<div class="feature-icon-wrapper mb-4">
+										{{ ux_icon('material-symbols:payments',{class:'ux-icon text-primary fs-2'}) }}
+									</div>
+									<h4 class="fw-bold mb-3">Gestion Financière</h4>
+									<p class="text-muted mb-0 flex-grow-1">Suivez vos finances avec précision et générez des rapports détaillés.</p>
+									<div class="feature-card-overlay"></div>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-6 mb-4">
+							<div class="card feature-card border-0 bg-white shadow-lg hover-shadow-xl transition-300 w-100 h-100">
+								<div class="card-body p-4 d-flex flex-column">
+									<div class="feature-icon-wrapper mb-4">
+										{{ ux_icon('material-symbols:chat',{class:'ux-icon text-primary fs-2'}) }}
+									</div>
+									<h4 class="fw-bold mb-3">Communication</h4>
+									<p class="text-muted mb-0 flex-grow-1">Restez connecté avec votre communauté grâce à nos outils intégrés.</p>
+									<div class="feature-card-overlay"></div>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-6 mb-4">
+							<div class="card feature-card border-0 bg-white shadow-lg hover-shadow-xl transition-300 w-100 h-100">
+								<div class="card-body p-4 d-flex flex-column">
+									<div class="feature-icon-wrapper mb-4">
+										{{ ux_icon('material-symbols:analytics',{class:'ux-icon text-primary fs-2'}) }}
+									</div>
+									<h4 class="fw-bold mb-3">Analyses</h4>
+									<p class="text-muted mb-0 flex-grow-1">Prenez des décisions éclairées grâce à des données et statistiques détaillées.</p>
+									<div class="feature-card-overlay"></div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="position-absolute top-50 start-0 translate-middle-y d-none d-xl-block">
+			<div class="bg-primary opacity-10 rounded-circle" style="width: 400px; height: 400px;"></div>
+		</div>
+	</section>
+
+
+	<!-- Services Section -->
+	<section class="py-6 position-relative overflow-hidden services-section">
+		<div class="position-absolute top-0 start-0 w-100 h-100 services-bg"></div>
+		<div class="container position-relative">
+			<div class="text-center mb-5">
+				<span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill mb-3 animate-badge">Nos Services</span>
+				<h2 class="display-4 fw-bold mb-3">Solutions Complètes pour Votre Église</h2>
+				<p class="lead text-muted mx-auto" style="max-width: 600px;">Des outils innovants et puissants pour une gestion d'église moderne et efficace</p>
+			</div>
+			<div class="services-grid">
+				<div class="service-item" data-aos="fade-up" data-aos-delay="100">
+					<div class="service-content">
+						<div class="service-icon-float">
+							{{ ux_icon('fa6-solid:people-line',{class:'service-icon'}) }}
+						</div>
+						<h4 class="service-title">Gestion des Membres</h4>
+						<p class="service-description">Une solution complète pour gérer votre communauté avec des profils détaillés et un suivi personnalisé.</p>
+						<div class="service-features">
+							<div class="feature-tag">Profils Détaillés</div>
+							<div class="feature-tag">Suivi Personnalisé</div>
+							<div class="feature-tag">Analyses Avancées</div>
+						</div>
+						<a href="#" class="service-link">Découvrir
+							<i class="fas fa-arrow-right ms-2"></i>
+						</a>
+					</div>
+				</div>
+
+				<div class="service-item" data-aos="fade-up" data-aos-delay="200">
+					<div class="service-content">
+						<div class="service-icon-float">
+							{{ ux_icon('material-symbols:payments',{class:'service-icon'}) }}
+						</div>
+						<h4 class="service-title">Gestion Financière</h4>
+						<p class="service-description">Gérez vos finances avec précision et générez des rapports détaillés en quelques clics.</p>
+						<div class="service-features">
+							<div class="feature-tag">Rapports Détaillés</div>
+							<div class="feature-tag">Suivi en Temps Réel</div>
+							<div class="feature-tag">Export Facile</div>
+						</div>
+						<a href="#" class="service-link">Découvrir
+							<i class="fas fa-arrow-right ms-2"></i>
+						</a>
+					</div>
+				</div>
+
+				<div class="service-item" data-aos="fade-up" data-aos-delay="300">
+					<div class="service-content">
+						<div class="service-icon-float">
+							{{ ux_icon('material-symbols:chat',{class:'service-icon'}) }}
+						</div>
+						<h4 class="service-title">Communication</h4>
+						<p class="service-description">Des outils de communication intégrés pour maintenir votre communauté connectée et engagée.</p>
+						<div class="service-features">
+							<div class="feature-tag">Messagerie Instantanée</div>
+							<div class="feature-tag">Notifications</div>
+							<div class="feature-tag">Partage de Documents</div>
+						</div>
+						<a href="#" class="service-link">Découvrir
+							<i class="fas fa-arrow-right ms-2"></i>
+						</a>
+					</div>
+				</div>
+
+				<div class="service-item" data-aos="fade-up" data-aos-delay="400">
+					<div class="service-content">
+						<div class="service-icon-float">
+							{{ ux_icon('material-symbols:calendar-month',{class:'service-icon'}) }}
+						</div>
+						<h4 class="service-title">Gérer des Événements</h4>
+						<p class="service-description">Planifiez et gérez tous vos événements religieux et communautaires efficacement.</p>
+						<div class="service-features">
+							<div class="feature-tag">Calendrier Intégré</div>
+							<div class="feature-tag">Rappels Automatiques</div>
+						</div>
+						<a href="#" class="service-link">Découvrir
+							<i class="fas fa-arrow-right ms-2"></i>
+						</a>
+					</div>
+				</div>
+
+				<div class="service-item" data-aos="fade-up" data-aos-delay="500">
+					<div class="service-content">
+						<div class="service-icon-float">
+							{{ ux_icon('material-symbols:volunteer-activism',{class:'service-icon'}) }}
+						</div>
+						<h4 class="service-title">Suivi des Dons</h4>
+						<p class="service-description">Gérez les dons et les contributions de manière transparente et sécurisée.</p>
+						<div class="service-features">
+							<div class="feature-tag">Dons en Ligne</div>
+							<div class="feature-tag">Reçus Fiscaux</div>
+							<div class="feature-tag">Tableau de Bord</div>
+						</div>
+						<a href="#" class="service-link">Découvrir
+							<i class="fas fa-arrow-right ms-2"></i>
+						</a>
+					</div>
+				</div>
+
+				<div class="service-item" data-aos="fade-up" data-aos-delay="600">
+					<div class="service-content">
+						<div class="service-icon-float">
+							{{ ux_icon('icon-park-twotone:church-one',{class:'service-icon'}) }}
+
+						</div>
+						<h4 class="service-title">Gestion des Ressources</h4>
+						<p class="service-description">Optimisez l'utilisation des salles et des équipements de votre église.</p>
+						<div class="service-features">
+							<div class="feature-tag">Réservation en Ligne</div>
+							<div class="feature-tag">Planning Interactif</div>
+							<div class="feature-tag">Inventaire</div>
+						</div>
+						<a href="#" class="service-link">Découvrir
+							<i class="fas fa-arrow-right ms-2"></i>
+						</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+
+	<!-- Testimonials Section -->
+	<section class="py-6 bg-light">
+		<div class="container">
+			<div class="text-center mb-5">
+				<h2 class="display-5 fw-bold mb-3">Témoignages</h2>
+				<p class="lead text-muted">Ce que disent nos utilisateurs</p>
+			</div>
+			<div class="row g-4">
+				<div class="col-md-6 col-lg-4">
+					<div class="card h-100 border-0 shadow-sm p-4">
+						<div class="d-flex align-items-center mb-4">
+							<img src="https://picsum.photos/seed/1/100" alt="Pasteur Thomas" class="rounded-circle" width="60" height="60">
+							<div class="ms-3">
+								<h5 class="mb-1">Pasteur Thomas</h5>
+								<p class="text-muted mb-0">Église Saint-Jean</p>
+							</div>
+						</div>
+						<p class="text-muted mb-0">"Church Manager a transformé notre façon de gérer notre église. Tout est maintenant plus simple et plus efficace."</p>
+					</div>
+				</div>
+				<div class="col-md-6 col-lg-4">
+					<div class="card h-100 border-0 shadow-sm p-4">
+						<div class="d-flex align-items-center mb-4">
+							<img src="https://picsum.photos/seed/2/100" alt="Marie Laurent" class="rounded-circle" width="60" height="60">
+							<div class="ms-3">
+								<h5 class="mb-1">Marie Laurent</h5>
+								<p class="text-muted mb-0">Administratrice</p>
+							</div>
+						</div>
+						<p class="text-muted mb-0">"Un outil indispensable pour la gestion moderne d'une église. Le support client est excellent !"</p>
+					</div>
+				</div>
+				<div class="col-md-6 col-lg-4">
+					<div class="card h-100 border-0 shadow-sm p-4">
+						<div class="d-flex align-items-center mb-4">
+							<img src="https://picsum.photos/seed/3/100" alt="Pierre Dubois" class="rounded-circle" width="60" height="60">
+							<div class="ms-3">
+								<h5 class="mb-1">Pierre Dubois</h5>
+								<p class="text-muted mb-0">Trésorier</p>
+							</div>
+						</div>
+						<p class="text-muted mb-0">"La gestion financière n'a jamais été aussi simple. Les rapports sont clairs et précis."</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Contact Section -->
+	<section class="py-6 bg-primary text-white">
+		<div class="container">
+			<div class="row align-items-center">
+				<div class="col-lg-6 mb-4 mb-lg-0">
+					<h2 class="display-5 fw-bold mb-4">Prêt à Commencer ?</h2>
+					<p class="lead mb-4">Rejoignez les églises qui font confiance à Church Manager pour leur gestion quotidienne.</p>
+					<div class="d-flex gap-3">
+						<a href="" class="btn btn-light btn-lg px-5">Essai Gratuit</a>
+						<a href="" class="btn btn-outline-light btn-lg px-5">Nous Contacter</a>
+					</div>
+				</div>
+				<div class="col-lg-6">
+					<img src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Contact" class="img-fluid rounded-4 shadow-lg">
+				</div>
+			</div>
+		</div>
+	</section>
+{% endblock %}

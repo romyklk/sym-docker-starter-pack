@@ -1,16 +1,19 @@
 <?php
 
-namespace App\Controller;
+namespace App\Controller\Middle;
 
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
+#[Route('/middle/user', name: 'app_middle_user_')]
 final class DashboardController extends AbstractController
 {
-    #[Route('/dashboard', name: 'app_dashboard')]
+    #[Route('/', name: 'dashboard')]
     public function index(): Response
     {
-        return $this->render('dashboard/dasboard.html.twig');
+        return $this->render('middle/dashboard/dasboard.html.twig');
     }
 }
+
+
