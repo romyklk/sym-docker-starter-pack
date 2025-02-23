@@ -1,0 +1,240 @@
+{% extends 'base_app.html.twig' %}
+
+{% block title %}
+	Dashboard
+{% endblock %}
+
+{% set page_title = 'Liste des membres' %}
+
+{% block content %}
+
+	<div
+		class="row">
+		<!-- Member Directory -->
+		<div class="col-12">
+			<div class="card card-default">
+				<div class="card-header">
+					<h2>Répertoire des Membres</h2>
+					<div class="dropdown">
+						<a href="{{path('app_middle_user_add')}}" class="btn btn-primary">
+							<i class="mdi mdi-plus"></i>
+							Ajouter un Membre
+						</a>
+					</div>
+				</div>
+				<div class="card-body">
+					<table id="memberTable" class="table table-product" style="width:100%">
+						<thead>
+							<tr class="text-center text-uppercase bg-primary">
+								<th>Membre</th>
+								<th>Fonction</th>
+								<th>Telephone</th>
+								<th>Ville</th>
+								<th>Date d'Adhésion</th>
+								<th>Statut</th>
+								<th>Actions</th>
+							</tr>
+						</thead>
+						<tbody class="text-center">
+							<tr>
+								<td>
+									<img src="https://api.dicebear.com/9.x/adventurer/svg?seed=Jude" class="rounded-circle mr-2 user-profile-picture" alt="Photo du Membre">
+									Sarah Johnson
+								</td>
+								<td>Choriste</td>
+								<td>+33 666 666 666</td>
+								<td>Paris</td>
+								<td>15 Jan 2023</td>
+								<td>
+									<span class="badge badge-success">Actif</span>
+								</td>
+								<td>
+									<div class="dropdown">
+										<a class="dropdown-toggle icon-burger-mini" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"></a>
+										<div class="dropdown-menu dropdown-menu-right">
+											<a class="dropdown-item" href="#">Voir le Profil</a>
+											<a class="dropdown-item" href="#">Modifier</a>
+											<a class="dropdown-item" href="#">Supprimer</a>
+										</div>
+									</div>
+								</td>
+							</tr>
+							<tr>
+								<td>
+									<img src="https://api.dicebear.com/9.x/adventurer/svg?seed=Marc" class="rounded-circle mr-2 user-profile-picture" alt="Photo du Membre">
+									Marc Dubois
+								</td>
+								<td>Pasteur</td>
+								<td>+33 777 777 777</td>
+								<td>Lyon</td>
+								<td>10 Mar 2022</td>
+								<td>
+									<span class="badge badge-success">Actif</span>
+								</td>
+								<td>
+									<div class="dropdown">
+										<a class="dropdown-toggle icon-burger-mini" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"></a>
+										<div class="dropdown-menu dropdown-menu-right">
+											<a class="dropdown-item" href="#">Voir le Profil</a>
+											<a class="dropdown-item" href="#">Modifier</a>
+											<a class="dropdown-item" href="#">Supprimer</a>
+										</div>
+									</div>
+								</td>
+							</tr>
+							<tr>
+								<td>
+									<img src="https://api.dicebear.com/9.x/adventurer/svg?seed=Sophie" class="rounded-circle mr-2 user-profile-picture" alt="Photo du Membre">
+									Sophie Martin
+								</td>
+								<td>Trésorière</td>
+								<td>+33 888 888 888</td>
+								<td>Marseille</td>
+								<td>05 Jun 2023</td>
+								<td>
+									<span class="badge badge-warning">En congé</span>
+								</td>
+								<td>
+									<div class="dropdown">
+										<a class="dropdown-toggle icon-burger-mini" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"></a>
+										<div class="dropdown-menu dropdown-menu-right">
+											<a class="dropdown-item" href="#">Voir le Profil</a>
+											<a class="dropdown-item" href="#">Modifier</a>
+											<a class="dropdown-item" href="#">Supprimer</a>
+										</div>
+									</div>
+								</td>
+							</tr>
+							<tr>
+								<td>
+									<img src="https://api.dicebear.com/9.x/adventurer/svg?seed=Pierre" class="rounded-circle mr-2 user-profile-picture" alt="Photo du Membre">
+									Pierre Leroy
+								</td>
+								<td>Diacre</td>
+								<td>+33 999 999 999</td>
+								<td>Bordeaux</td>
+								<td>20 Dec 2022</td>
+								<td>
+									<span class="badge badge-danger">Inactif</span>
+								</td>
+								<td>
+									<div class="dropdown">
+										<a class="dropdown-toggle icon-burger-mini" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"></a>
+										<div class="dropdown-menu dropdown-menu-right">
+											<a class="dropdown-item" href="#">Voir le Profil</a>
+											<a class="dropdown-item" href="#">Modifier</a>
+											<a class="dropdown-item" href="#">Supprimer</a>
+										</div>
+									</div>
+								</td>
+							</tr>
+							<tr>
+								<td>
+									<img src="https://api.dicebear.com/9.x/adventurer/svg?seed=Marie" class="rounded-circle mr-2 user-profile-picture" alt="Photo du Membre">
+									Marie Laurent
+								</td>
+								<td>Responsable Jeunesse</td>
+								<td>+33 555 555 555</td>
+								<td>Toulouse</td>
+								<td>01 Apr 2023</td>
+								<td>
+									<span class="badge badge-success">Actif</span>
+								</td>
+								<td>
+									<div class="dropdown">
+										<a class="dropdown-toggle icon-burger-mini" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"></a>
+										<div class="dropdown-menu dropdown-menu-right">
+											<a class="dropdown-item" href="#">Voir le Profil</a>
+											<a class="dropdown-item" href="#">Modifier</a>
+											<a class="dropdown-item" href="#">Supprimer</a>
+										</div>
+									</div>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div
+		class="row">
+		<!-- Groups Section -->
+		<div class="col-12 mb-4">
+			<div class="card card-default">
+				<div class="card-header">
+					<h2>Groupes de l'Église</h2>
+					<div class="dropdown">
+						<button class="btn btn-primary" data-toggle="modal" data-target="#addGroupModal">
+							<i class="mdi mdi-plus"></i>
+							Ajouter un Groupe
+						</button>
+					</div>
+				</div>
+				<div class="card-body">
+					<div
+						class="row">
+						<!-- Group Card 1 -->
+						<div class="col-md-4 mb-4">
+							<div class="card">
+								<div class="card-body">
+									<div class="d-flex justify-content-between align-items-center mb-3">
+										<h5 class="card-title">Jeunes Adultes</h5>
+										<span class="badge badge-primary">15 Membres</span>
+									</div>
+									<p class="text-muted">Rencontre: Vendredi 19h00</p>
+									<p class="text-muted">Leader: Marie Laurent</p>
+									<div class="member-list mt-3">
+										<h6>Membres</h6>
+										<div class="member-avatars d-flex flex-wrap">
+											<img src="https://api.dicebear.com/9.x/avataaars/svg?seed=Jude&backgroundColor=65c9ff,c0aede" class="rounded-circle mr-2 mb-2" width="32" height="32" alt="Member">
+
+											<img src="https://api.dicebear.com/9.x/avataaars/svg?seed=Jude&backgroundColor=65c9ff,c0aede" class="rounded-circle mr-2 mb-2" width="32" height="32" alt="Member">
+
+											<img src="https://api.dicebear.com/9.x/avataaars/svg?seed=Jude&backgroundColor=65c9ff,c0aede" class="rounded-circle mr-2 mb-2" width="32" height="32" alt="Member">
+
+											<span class="more-members rounded-circle d-flex align-items-center justify-content-center mr-2 mb-2 bg-light p-1">+12</span>
+										</div>
+									</div>
+									<div class="mt-3">
+										<button class="btn btn-outline-primary btn-sm">Gérer le Groupe</button>
+									</div>
+								</div>
+							</div>
+						</div>
+						<!-- Group Card 2 -->
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+	<div
+		class="row">
+		<!-- Member Activity -->
+		<div class="col-xl-6">
+			<div class="card card-default">
+				<div class="card-header">
+					<h2>Activités Récentes</h2>
+				</div>
+				<div class="card-body">
+					<div class="media media-sm">
+						<div class="media-sm-wrapper">
+							<img src="https://api.dicebear.com/9.x/avataaars/svg?seed=Jude&backgroundColor=65c9ff,c0aede" alt="Photo du Membre">
+
+						</div>
+						<div class="media-body">
+							<span class="title">Jean Dupont</span>
+							<span class="discribe">A rejoint le Ministère de la Jeunesse</span>
+							<span class="time">Aujourd'hui</span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+{% endblock %}

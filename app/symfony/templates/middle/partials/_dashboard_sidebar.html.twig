@@ -15,7 +15,7 @@
 			<!-- sidebar menu -->
 			<ul class="nav sidebar-inner" id="sidebar-menu">
 				<li class="active">
-					<a class="sidenav-item-link" href="">
+					<a class="sidenav-item-link" href="{{path('app_middle_user_dashboard')}}">
 						{{ ux_icon('material-symbols:dashboard',{class:'ux-icon mr-2'}) }}
 
 						<span class="nav-text">Tableau de bord
@@ -30,6 +30,53 @@
 
 					</a>
 				</li>
+
+
+				<li class="section-title">
+					Gestion des membres
+				</li>
+
+
+				<li class="has-sub">
+					<a class="sidenav-item-link" href="javascript:void(0)" data-toggle="collapse" data-target="#ui-elements" aria-expanded="false" aria-controls="ui-elements">
+						{{ ux_icon('mdi:account-multiple-outline',{class:'ux-icon mr-2'}) }}
+						<span class="nav-text">Membres</span>
+						<b class="caret"></b>
+					</a>
+					<ul class="collapse" id="ui-elements" data-parent="#sidebar-menu">
+						<div class="sub-menu">
+
+							<li>
+								<a class="sidenav-item-link" href="{{ path('app_middle_user_add') }}">
+									{{ ux_icon('ph:plus-fill',{class:'ux-icon mr-2'}) }}
+									<span class="nav-text">Ajouter un membre</span>
+								</a>
+							</li>
+
+
+							<li>
+								<a class="sidenav-item-link" href="{{ path('app_middle_user_liste') }}">
+
+									{{ ux_icon('ic:baseline-list',{class:'ux-icon mr-2'}) }}
+
+									<span class="nav-text">Liste membres</span>
+								</a>
+							</li>
+
+
+							<li>
+								<a class="sidenav-item-link" href="{{ path('app_middle_user_create_link') }}">
+									{{ ux_icon('mingcute:link-fill',{class:'ux-icon mr-2'}) }}
+
+									<span class="nav-text">Lien d'inscription</span>
+								</a>
+							</li>
+
+
+						</div>
+					</ul>
+				</li>
+
 				<li class="section-title">
 					Gestion
 				</li>
@@ -39,6 +86,57 @@
 						<span class="nav-text">{{ 'app.menu.linkRegister'|trans }}</span>
 					</a>
 				</li>
+
+				<li>
+					<a class="sidenav-item-link" href="{{ path('app_middle_link-register_list') }}">
+						{{ ux_icon('material-symbols:chat',{class:'ux-icon mr-2'}) }}
+						<span class="nav-text">{{ 'app.menu.linkRegister'|trans }}</span>
+					</a>
+				</li>
+
+				<li>
+					<a class="sidenav-item-link" href="">
+						{{ ux_icon('ix:ai',{class:'ux-icon mr-2'}) }}
+						<span class="nav-text">AI Church</span>
+					</a>
+				</li>
+
+				<li>
+					<a class="sidenav-item-link" href="{{ path('app_middle_link-register_list') }}">
+						{{ ux_icon('material-symbols:chat',{class:'ux-icon mr-2'}) }}
+						<span class="nav-text">{{ 'app.menu.linkRegister'|trans }}</span>
+					</a>
+				</li>
+
+				<li>
+					<a class="sidenav-item-link" href="">
+						{{ ux_icon('ix:ai',{class:'ux-icon mr-2'}) }}
+						<span class="nav-text">AI Church</span>
+					</a>
+				</li>
+
+				<li>
+					<a class="sidenav-item-link" href="">
+						{{ ux_icon('ix:ai',{class:'ux-icon mr-2'}) }}
+						<span class="nav-text">AI Church</span>
+					</a>
+				</li>
+
+				<li>
+					<a class="sidenav-item-link" href="">
+						{{ ux_icon('ix:ai',{class:'ux-icon mr-2'}) }}
+						<span class="nav-text">AI Church</span>
+					</a>
+				</li>
+
+				<li>
+					<a class="sidenav-item-link" href="">
+						{{ ux_icon('ix:ai',{class:'ux-icon mr-2'}) }}
+						<span class="nav-text">AI Church</span>
+					</a>
+				</li>
+
+
 				<li>
 					<a class="sidenav-item-link" href="">
 						{{ ux_icon('material-symbols:contacts',{class:'ux-icon mr-2'}) }}
@@ -117,6 +215,8 @@
 						</div>
 					</ul>
 				</li>
+
+
 				<li class="section-title">
 					Gestion financière
 				</li>
