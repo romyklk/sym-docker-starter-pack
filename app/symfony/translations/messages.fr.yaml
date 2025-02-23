@@ -1,4 +1,6 @@
 app:
+    menu:
+        linkRegister: "Lien d'inscription"
     login:
         title: "Se connecter"
         sign_in: "Se connecter"

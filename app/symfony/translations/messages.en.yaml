@@ -1,4 +1,6 @@
 app:
+    menu:
+        linkRegister: "Link Register"
     login:
         title: "Se connecter"
         sign_in: "Se connecter"

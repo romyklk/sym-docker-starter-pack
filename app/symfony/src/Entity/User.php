@@ -67,9 +67,16 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(targetEntity: StorieEvent::class, mappedBy: 'author')]
     private Collection $storieEvents;
 
+    /**
+     * @var Collection<int, LinkRegister>
+     */
+    #[ORM\OneToMany(targetEntity: LinkRegister::class, mappedBy: 'user')]
+    private Collection $linkRegisters;
+
     public function __construct()
     {
         $this->storieEvents = new ArrayCollection();
+        $this->linkRegisters = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -265,6 +272,36 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
             // set the owning side to null (unless already changed)
             if ($storieEvent->getAuthor() === $this) {
                 $storieEvent->setAuthor(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, LinkRegister>
+     */
+    public function getLinkRegisters(): Collection
+    {
+        return $this->linkRegisters;
+    }
+
+    public function addLinkRegister(LinkRegister $linkRegister): static
+    {
+        if (!$this->linkRegisters->contains($linkRegister)) {
+            $this->linkRegisters->add($linkRegister);
+            $linkRegister->setUser($this);
+        }
+
+        return $this;
+    }
+
+    public function removeLinkRegister(LinkRegister $linkRegister): static
+    {
+        if ($this->linkRegisters->removeElement($linkRegister)) {
+            // set the owning side to null (unless already changed)
+            if ($linkRegister->getUser() === $this) {
+                $linkRegister->setUser(null);
             }
         }
 
