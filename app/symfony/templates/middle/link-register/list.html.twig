@@ -1,0 +1,54 @@
+{% extends 'base_app.html.twig' %}
+
+{% block title %}
+    Liste des liens
+{% endblock %}
+
+{% block content %}
+    <div class="container-fluid px-0">
+        <div class="row g-3">
+            <div class="col-12 col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title">Ajouter un lien</h5>
+                    </div>
+                    <div class="card-body">
+                        {{ form_start(form) }}
+                            <div class="mb-3">
+                                {{ form_row(form.expireDate) }}
+                            </div>
+                            <button type="submit" class="btn btn-primary">Ajouter</button>
+                        {{ form_end(form) }}
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title">Liste des liens</h5>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-striped table-hover">
+                            <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>token</th>
+                                <th>expireDate</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {% for link in links %}
+                                <tr>
+                                    <td>{{ loop.index }}</td>
+                                    <td>{{ link.token }}</td>
+                                    <td>{{ link.expireDate|format_datetime('none','short') }}</td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends 'base_app.html.twig' %}
+
+{% block title %}
+    Inscription
+{% endblock %}
+
+{% block content %}
+    <div class="container-fluid px-0">
+        <div class="row g-3">
+            <div class="col-12 col-lg-12">
+                <div class="row">
+                    {{ include('layouts/_flash_messages.html.twig') }}
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title">Inscription</h5>
+                    </div>
+                    <div class="card-body">
+                        {{ form_start(form) }}
+                            <div class="mb-3">
+                                {{ form_label(form.gender) }}
+                                {{ form_widget(form.gender) }}
+                            </div>
+                            <div class="mb-3">
+                                {{ form_label(form.lastName) }}
+                                {{ form_widget(form.lastName) }}
+                            </div>
+                            <div class="mb-3">
+                                {{ form_label(form.firstName) }}
+                                {{ form_widget(form.firstName) }}
+                            </div>
+                            <div class="mb-3">
+                                {{ form_label(form.email) }}
+                                {{ form_widget(form.email) }}
+                            </div>
+                            <div class="mb-3">
+                                {{ form_label(form.password) }}
+                                {{ form_widget(form.password) }}
+                            </div>
+                            <div class="mb-3">
+                                {{ form_label(form.fonction) }}
+                                {{ form_widget(form.fonction) }}
+                            </div>
+                            <button type="submit" class="btn btn-primary">S'inscrire</button>
+                        {{ form_end(form) }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
