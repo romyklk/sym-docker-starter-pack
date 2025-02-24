@@ -1,6 +1,8 @@
 app:
     menu:
         linkRegister: "Lien d'inscription"
+        addUser: "Ajout d'un membre"
+        memberList: "Liste des membres"
     login:
         title: "Se connecter"
         sign_in: "Se connecter"

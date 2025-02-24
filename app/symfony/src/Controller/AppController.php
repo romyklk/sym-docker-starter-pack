@@ -13,7 +13,6 @@ final class AppController extends AbstractController
     #[Route('/', name: 'app_home')]
     public function index(): Response
     {
-        //return $this->redirectToRoute('app_login');
 
         return $this->render('home/home.html.twig');
     }

@@ -61,5 +61,3 @@ printf "[dn]\nCN=localhost\n[req]\ndistinguished_name = dn\n[EXT]\nsubjectAltNam
 - Jonathan 
 - Arnold
 - Romy
-
-

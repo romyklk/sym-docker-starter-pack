@@ -31,6 +31,7 @@ final class LinkRegisterController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $linkRegister->setUser($user);
             $this->linkRegisterManager->create($linkRegister);
+            $this->addFlash('success', 'Le lien d\'inscription a été créé avec succès.');
 
             return $this->redirectToRoute('app_middle_link-register_list');
         }

@@ -135,6 +135,7 @@ DASHBOARD
 #memberTable tbody td {
     vertical-align: middle;
 }
+
 #memberTable tbody tr:nth-child(even) {
     background-color: var(--light);
 }
@@ -202,4 +203,70 @@ DASHBOARD
     max-height: 200px;
     width: auto;
     display: block;
+}
+
+
+/* Member Link */
+
+.link_copy-button {
+
+    color: var(--blue);
+    transition: color 0.2s ease;
+}
+
+.link_copy-button:hover {
+    color: var(--green);
+    cursor: pointer;
+}
+
+.link_text {
+    max-width: 300px;
+    display: inline-block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--dark);
+    font-size: 0.875rem;
+}
+
+
+.link_table th {
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+}
+
+.link_table td {
+    vertical-align: middle;
+    padding: 1rem 0.75rem;
+}
+
+.link_badge {
+    font-weight: 500;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+}
+
+.link_card {
+    border: none;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    margin-bottom: 1.5rem;
+}
+
+.link_card-header {
+    background: var(--white);
+    border-bottom: 1px solid var(--gray);
+    padding: 1.25rem;
+}
+
+.link_card-header__title {
+    color: var(--gray);
+    font-weight: 600;
+    font-size: 1rem;
+    margin: 0;
+}
+
+.link_card-body {
+    padding: 1.5rem;
 }

@@ -1,51 +1,78 @@
-{% extends 'base_app.html.twig' %}
+{% extends 'base.html.twig' %}
 
 {% block title %}
-    Inscription
+	Inscription
 {% endblock %}
 
-{% block content %}
-    <div class="container-fluid px-0">
-        <div class="row g-3">
-            <div class="col-12 col-lg-12">
-                <div class="row">
-                    {{ include('layouts/_flash_messages.html.twig') }}
-                </div>
-                <div class="card">
-                    <div class="card-header">
-                        <h5 class="card-title">Inscription</h5>
-                    </div>
-                    <div class="card-body">
-                        {{ form_start(form) }}
-                            <div class="mb-3">
-                                {{ form_label(form.gender) }}
-                                {{ form_widget(form.gender) }}
-                            </div>
-                            <div class="mb-3">
-                                {{ form_label(form.lastName) }}
-                                {{ form_widget(form.lastName) }}
-                            </div>
-                            <div class="mb-3">
-                                {{ form_label(form.firstName) }}
-                                {{ form_widget(form.firstName) }}
-                            </div>
-                            <div class="mb-3">
-                                {{ form_label(form.email) }}
-                                {{ form_widget(form.email) }}
-                            </div>
-                            <div class="mb-3">
-                                {{ form_label(form.password) }}
-                                {{ form_widget(form.password) }}
-                            </div>
-                            <div class="mb-3">
-                                {{ form_label(form.fonction) }}
-                                {{ form_widget(form.fonction) }}
-                            </div>
-                            <button type="submit" class="btn btn-primary">S'inscrire</button>
-                        {{ form_end(form) }}
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-{% endblock %}
+{% block body %}
+	<div class="container-fluid px-4 d-flex align-items-center justify-content-center min-vh-100">
+		<div class="row justify-content-center w-100">
+			<div class="col-12 col-md-8 col-lg-7">
+				<div class="row">
+					{{ include('layouts/_flash_messages.html.twig') }}
+				</div>
+				<div class="card shadow-sm">
+					<div class="card-header bg-white py-3">
+						<h5 class="card-title mb-0 text-center">
+							Inscrivez-vous
+							<span class="text-primary">pour accéder à l'application</span>
+						</h5>
+					</div>
+					<div class="card-body p-5">
+						{{ form_start(form) }}
+						<div class="row g-4">
+							<div class="col-md-6">
+								<div class="form-group">
+									{{ form_label(form.fonction, 'Rôle dans l\'église', {'label_attr': {'class': 'form-label'}}) }}
+									{{ form_widget(form.fonction, {'attr': {'class': 'form-select form-control py-2'}}) }}
+								</div>
+							</div>
+							<div class="col-md-6">
+								<div class="form-group">
+									{{ form_label(form.gender, 'Genre', {'label_attr': {'class': 'form-label'}}) }}
+									{{ form_widget(form.gender, {'attr': {'class': 'form-select form-control py-2'}}) }}
+								</div>
+							</div>
+
+							<div class="col-md-6">
+								<div class="form-group">
+									{{ form_label(form.firstName, 'Prénom', {'label_attr': {'class': 'form-label'}}) }}
+									{{ form_widget(form.firstName, {'attr': {'class': 'form-control', 'placeholder': 'Votre prénom'}}) }}
+								</div>
+							</div>
+							<div class="col-md-6">
+								<div class="form-group">
+									{{ form_label(form.lastName, 'Nom', {'label_attr': {'class': 'form-label'}}) }}
+									{{ form_widget(form.lastName, {'attr': {'class': 'form-control', 'placeholder': 'Votre nom'}}) }}
+								</div>
+							</div>
+							<div class="col-md-6">
+								<div class="form-group">
+									{{ form_label(form.email, 'Email', {'label_attr': {'class': 'form-label'}}) }}
+									{{ form_widget(form.email, {'attr': {'class': 'form-control', 'placeholder': 'exemple@email.com'}}) }}
+								</div>
+							</div>
+							<div class="col-md-6">
+								<div class="form-group">
+									{{ form_label(form.password, 'Mot de passe', {'label_attr': {'class': 'form-label'}}) }}
+									{{ form_widget(form.password, {'attr': {'class': 'form-control', 'placeholder': 'Votre mot de passe'}}) }}
+								</div>
+							</div>
+
+							<div class="col-12 mt-4">
+								<button type="submit" class="btn btn-primary w-100">S'inscrire</button>
+							</div>
+<div class="col-12 mt-4">
+	<p class="text-center">
+		Vous avez déjà un compte ? <a href="{{ path('app_login') }}">Connectez-vous</a>
+	</p>
+</div>
+
+						</div>
+						{{ form_end(form) }}
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			{% endblock %}
