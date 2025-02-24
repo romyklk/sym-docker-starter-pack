@@ -2,19 +2,14 @@
 
 namespace App\Form;
 
-use App\Entity\Entite;
 use App\Entity\Fonction;
 use App\Entity\User;
 use App\Enum\GenderEnum;
-use App\Enum\RoleEnum;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
-use Symfony\Component\Form\Extension\Core\Type\FileType;
 use Vich\UploaderBundle\Form\Type\VichImageType;
-use Symfony\Component\Form\Extension\Core\Type\PasswordType;
 use Symfony\Component\Form\Extension\Core\Type\TelType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -35,7 +30,15 @@ class AddMemberType extends AbstractType
                     'placeholder' => 'Marie',
                     'autocomplete' => 'given-name'
                 ],
-                'constraints' => [new NotBlank(['message' => 'Le prénom est requis'])]
+                'constraints' => [
+                    new NotBlank(['message' => 'Le prénom est requis']),
+                    new Length([
+                        'min' => 2,
+                        'max' => 100,
+                        'minMessage' => 'Le prénom doit contenir au moins {{ limit }} caractères',
+                        'maxMessage' => 'Le prénom ne peut pas dépasser {{ limit }} caractères'
+                    ])
+                ]
             ])
             ->add('lastName', TextType::class, [
                 'label' => 'Nom',
@@ -44,7 +47,15 @@ class AddMemberType extends AbstractType
                     'placeholder' => 'DUPONT',
                     'autocomplete' => 'family-name'
                 ],
-                'constraints' => [new NotBlank(['message' => 'Le nom est requis'])]
+                'constraints' => [
+                    new NotBlank(['message' => 'Le nom est requis']),
+                    new Length([
+                        'min' => 2,
+                        'max' => 100,
+                        'minMessage' => 'Le nom doit contenir au moins {{ limit }} caractères',
+                        'maxMessage' => 'Le nom ne peut pas dépasser {{ limit }} caractères'
+                    ])
+                ]
             ])
             ->add('pictureFile', VichImageType::class, [
                 'label' => 'Photo de profil',

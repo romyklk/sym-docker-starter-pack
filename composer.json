@@ -1,6 +1,0 @@
-{
-    "require": {
-        "symfony/ux-typed": "^2.23",
-        "twig/intl-extra": "^3.20"
-    }
-}

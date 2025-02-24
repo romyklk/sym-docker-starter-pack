@@ -5,6 +5,13 @@
 	{{ parent() }}
 {% endblock %}
 
+{% block stylesheets %}
+	{{ parent() }}
+	<style>
+
+	</style>
+{% endblock %}
+
 {% set page_title = 'Détails du membre' %}
 
 {% block content %}
@@ -12,93 +19,71 @@
 		{{ include('layouts/_flash_messages.html.twig') }}
 	</div>
 
-	<div class="row justify-content-center">
-		<div class="col-lg-10">
-			<div class="card card-default">
-				<div class="card-body">
-					<div class="row">
-						<div class="col-md-4 text-center mb-4">
-							{% if member.picture %}
-<img src="{{ member.picture ? vich_uploader_asset(member, 'pictureFile') : asset('assets/img/user/default-user.png') }}" class="rounded-circle img-fluid mb-3" style="width: 200px; height: 200px; object-fit: cover;" alt="Photo du Membre">
 
-							{% else %}
-								<img src="https://api.dicebear.com/9.x/initials/svg?seed={{ member.firstName }}" class="rounded-circle img-fluid mb-3" style="width: 200px; height: 200px; object-fit: cover;" alt="Photo du Membre">
-							{% endif %}
-							<h4 class="mb-0">{{ member.firstName }} {{ member.lastName }}</h4>
-							<p class="text-muted">{{ member.fonction }}</p>
-						</div>
-						<div class="col-md-8">
-							<div class="row mb-3">
-								<div class="col-sm-4">
-									<strong>Email:</strong>
-								</div>
-								<div class="col-sm-8">
-									{{ member.email }}
-								</div>
-							</div>
-							<div class="row mb-3">
-								<div class="col-sm-4">
-									<strong>Téléphone:</strong>
-								</div>
-								<div class="col-sm-8">
-									{{ member.phone }}
-								</div>
-							</div>
-							<div class="row mb-3">
-								<div class="col-sm-4">
-									<strong>Adresse:</strong>
-								</div>
-								<div class="col-sm-8">
-									{{ member.address }}
-								</div>
-							</div>
-							<div class="row mb-3">
-								<div class="col-sm-4">
-									<strong>Code Postal:</strong>
-								</div>
-								<div class="col-sm-8">
-									{{ member.codePostal }}
-								</div>
-							</div>
-							<div class="row mb-3">
-								<div class="col-sm-4">
-									<strong>Ville:</strong>
-								</div>
-								<div class="col-sm-8">
-									{{ member.city }}
-								</div>
-							</div>
-							<div class="row mb-3">
-								<div class="col-sm-4">
-									<strong>Genre:</strong>
-								</div>
-								<div class="col-sm-8">
-									{{ member.gender.name }}
-								</div>
-							</div>
-							<div class="row mb-3">
-								<div class="col-sm-4">
-									<strong>Date d'Adhésion:</strong>
-								</div>
-								<div class="col-sm-8">
-									{{ member.createdAt|date('d/m/Y') }}
-								</div>
-							</div>
-						</div>
+	<div class="member-card">
+		<div class="member-card__left">
+			{% if member.picture %}
+				<img src="{{ member.picture ? vich_uploader_asset(member, 'pictureFile') : asset('assets/img/user/default-user.png') }}" class="member-card__photo" alt="Photo du Membre">
+			{% else %}
+				<img src="https://api.dicebear.com/9.x/initials/svg?seed={{ member.firstName }}" class="member-card__photo" alt="Photo du Membre">
+			{% endif %}
+			<h4 class="member-card__name text-white fs-xl-4">{{ member.firstName }}
+				{{ member.lastName }}</h4>
+			<p class="member-card__function">{{ member.fonction ?? 'Membre' }}</p>
+		</div>
+		<div class="member-card__right">
+			<div class="member-card__section">
+				<h5 class="member-card__section-title">Informations</h5>
+				<div class="member-card__info-grid">
+					<div class="member-card__info-item">
+						<span class="member-card__info-label">
+							<i class="mdi mdi-email"></i>Email:</span>
+						<span class="member-card__info-value">{{ member.email }}</span>
 					</div>
-					<div class="row mt-4">
-						<div class="col-12 text-center">
-<a href="{{ path('app_middle_member_edit', {'hash': hashIdService.encode(member.id)}) }}" class="btn btn-primary me-2">
-
-								<i class="mdi mdi-pencil"></i> Modifier
-							</a>
-							<a href="{{ path('app_middle_member_list') }}" class="btn btn-secondary">
-								<i class="mdi mdi-arrow-left"></i> Retour à la liste
-							</a>
-						</div>
+					<div class="member-card__info-item">
+						<span class="member-card__info-label">
+							<i class="mdi mdi-phone"></i>Téléphone:</span>
+						<span class="member-card__info-value">{{ member.phone }}</span>
+					</div>
+					<div class="member-card__info-item">
+						<span class="member-card__info-label">
+							<i class="mdi mdi-map-marker"></i>Adresse:</span>
+						<span class="member-card__info-value">{{ member.address }}</span>
+					</div>
+					<div class="member-card__info-item">
+						<span class="member-card__info-label">
+							<i class="mdi mdi-post"></i>Code Postal:</span>
+						<span class="member-card__info-value">{{ member.codePostal }}</span>
+					</div>
+					<div class="member-card__info-item">
+						<span class="member-card__info-label">
+							<i class="mdi mdi-city"></i>Ville:</span>
+						<span class="member-card__info-value">{{ member.city }}</span>
+					</div>
+					<div class="member-card__info-item">
+						<span class="member-card__info-label">
+							<i class="mdi mdi-account"></i>Genre:</span>
+						<span class="member-card__info-value">{{ member.gender.name }}</span>
+					</div>
+					<div class="member-card__info-item">
+						<span class="member-card__info-label">
+							<i class="mdi mdi-calendar"></i>Date d'Adhésion:</span>
+						<span class="member-card__info-value">{{ member.createdAt|date('d/m/Y') }}</span>
 					</div>
 				</div>
 			</div>
+			<div class="member-card__actions">
+				<a href="{{ path('app_middle_member_edit', {'hash': hashIdService.encode(member.id)}) }}" class="btn btn-primary member-card__btn">
+					<i class="mdi mdi-pencil"></i>
+					Modifier
+				</a>
+				<a href="{{ path('app_middle_member_list') }}" class="btn btn-secondary member-card__btn">
+					<i class="mdi mdi-arrow-left"></i>
+					Retour à la liste
+				</a>
+			</div>
 		</div>
 	</div>
+</div></div>
+
 {% endblock %}

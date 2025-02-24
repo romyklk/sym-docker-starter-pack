@@ -110,7 +110,7 @@ final class MemberController extends AbstractController
         ]);
     }
 
-    #[Route('/edit/{hash}', name: 'edit', methods: ['GET', 'POST'])]
+     #[Route('/edit/{hash}', name: 'edit', methods: ['GET', 'POST'])]
     public function edit(string $hash, Request $request): Response
     {
         $currentUser = $this->getUser();

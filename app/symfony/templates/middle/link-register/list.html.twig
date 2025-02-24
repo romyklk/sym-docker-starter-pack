@@ -5,6 +5,7 @@
 	{{ parent() }}
 {% endblock %}
 
+
 {% set page_title = 'Gestion des liens' %}
 
 
@@ -48,22 +49,22 @@
 							<table class="table table-hover align-middle link_table">
 								<thead>
 									<tr>
-										<th class="text-center">#</th>
+										<th class="text-center index-column">#</th>
 										<th>Lien d'inscription</th>
-										<th class="text-center">Date d'expiration</th>
+										<th class="text-center date-column">Date d'expiration</th>
 										<th class="text-center">Statut</th>
 									</tr>
 								</thead>
 								<tbody>
 									{% for link in links %}
 										<tr>
-											<td class="text-center">{{ loop.index }}</td>
+											<td class="text-center index-column">{{ loop.index }}</td>
 											<td>
 												<span class="link_text">{{ url('app_middle_user_register', {'token': link.token}) }}</span>
 
 												<i class="mdi mdi-content-copy ms-2 link_copy-button"></i>
 											</td>
-											<td class="text-center">{{ link.expireDate ? link.expireDate|date('d/m/Y') : 'N/A' }}</td>
+											<td class="text-center date-column">{{ link.expireDate ? link.expireDate|date('d/m/Y') : 'N/A' }}</td>
 											<td class="text-center">
 												{% set is_expired = link.expireDate ? link.expireDate < date() : false %}
 												<span class="link_badge {% if is_expired %}bg-danger{% else %}bg-success{% endif %} text-white">
@@ -85,17 +86,21 @@
 			</div>
 		</div>
 	</div>
-</div>{% endblock %}{% block javascripts %}
-{{ parent() }}
-<script>
-	document.addEventListener('DOMContentLoaded', () => {
+
+
+{% endblock %}
+
+
+{% block javascripts %}
+	{{ parent() }}
+	<script>
+		document.addEventListener('DOMContentLoaded', () => {
 const table = document.querySelector('.link_table');
 
 table.addEventListener('click', async (event) => {
 const copyButton = event.target.closest('.link_copy-button');
 if (! copyButton) 
 return;
-
 
 
 try {
@@ -159,4 +164,5 @@ setTimeout(() => errorTooltip.remove(), 2000);
 }
 });
 });
-</script>{% endblock %}
+	</script>
+{% endblock %}
