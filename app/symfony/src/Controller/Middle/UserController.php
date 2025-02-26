@@ -20,16 +20,13 @@ final class UserController extends AbstractController
     public function __construct(
         private readonly LinkRegisterManager $linkRegisterManager,
         private readonly UserRegisterManager $userRegisterManager,
-    )
-    {
-    }
+    ) {}
 
     #[Route('/{token}/register', name: 'register')]
     public function register(
         Request $request,
         #[MapEntity(mapping: ['token' => 'token'])] LinkRegister $linkRegister,
-    ): Response
-    {
+    ): Response {
         $userRegister = new User();
 
         if ($linkRegister->getExpireDate() < new \DateTime()) {
@@ -54,5 +51,3 @@ final class UserController extends AbstractController
         ]);
     }
 }
-
-

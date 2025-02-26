@@ -1,0 +1,174 @@
+{% extends 'base_app.html.twig' %}
+
+{% block title %}
+	Liste des membres |
+	{{ parent() }}
+{% endblock %}
+
+
+
+{% set page_title = 'Liste des membres' %}
+
+{% block content %}
+	<!-- Flash Messages -->
+	<div class="row">
+		{{ include('layouts/_flash_messages.html.twig') }}
+	</div>
+
+	<!-- Member Directory Section -->
+	<div class="row">
+		<div class="col-12">
+			<div class="card card-default">
+				<div class="card-header d-flex justify-content-between align-items-center flex-wrap">
+					<h2 class="mb-2 mb-md-0">Répertoire des Membres</h2>
+					<div class="dropdown">
+						<a href="{{ path('app_middle_member_add') }}" class="btn btn-primary">
+							<i class="mdi mdi-plus"></i>
+							<span class="d-none d-sm-inline">Ajouter un Membre</span>
+						</a>
+					</div>
+				</div>
+				<div class="card-body">
+					<div class="table-responsive">
+						<table id="memberTable" class="table table-product list__table">
+							<thead>
+								<tr class="text-center text-uppercase bg-primary">
+									<th class="list__header d-none d-md-table-cell">Profile</th>
+									<th class="list__header">Membre</th>
+									<th class="list__header">Fonction</th>
+									<th class="list__header d-none d-lg-table-cell">Telephone</th>
+									<th class="list__header d-none d-lg-table-cell">Ville</th>
+									<th class="list__header d-none d-lg-table-cell">Date d'Adhésion</th>
+									<th class="list__header d-none d-md-table-cell">Statut</th>
+									<th class="list__header">Actions</th>
+								</tr>
+							</thead>
+							<tbody class="text-center">
+								{% for member in members %}
+									<tr>
+										<td class="d-none d-md-table-cell">
+											{% if member.picture %}
+												<img src="{{ member.picture ? vich_uploader_asset(member, 'pictureFile') : asset('assets/img/user/default-user.png') }}" class="rounded-circle user-profile-picture list__profile-img" alt="Photo du Membre">
+											{% else %}
+												<img src="https://api.dicebear.com/9.x/initials/svg?seed={{ member.firstName }}" class="rounded-circle user-profile-picture list__profile-img" alt="Photo du Membre">
+											{% endif %}
+										</td>
+										<td class="list__cell">{{ member.firstName }}
+											{{ member.lastName }}</td>
+										<td class="list__cell">{{ member.fonction ? member.fonction : 'Membre' }}</td>
+										<td class="list__cell d-none d-lg-table-cell">{{ member.phone ? member.phone : 'Non renseigné' }}</td>
+										<td class="list__cell d-none d-lg-table-cell">{{ member.city ? member.city : 'Non renseigné' }}</td>
+										<td class="list__cell d-none d-lg-table-cell">{{ member.createdAt ? member.createdAt|date('d M Y') : 'Non renseigné' }}</td>
+										<td class="list__cell d-none d-md-table-cell">
+											{% if member.enabled %}
+												<span class="badge badge-success">Actif</span>
+											{% else %}
+												<span class="badge badge-danger">Inactif</span>
+											{% endif %}
+										</td>
+										<td>
+											<div class="dropdown">
+												<button class="btn btn-white btn-lg" type="button" id="actionMenu{{ member.id }}" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+													<i class="mdi mdi-dots-vertical"></i>
+												</button>
+												<div class="dropdown-menu dropdown-menu-right" aria-labelledby="actionMenu{{ member.id }}">
+													<a class="dropdown-item" href="{{ path('app_middle_member_show', {'hash': hashIdService.encode(member.id)}) }}">
+														<i class="mdi mdi-eye mr-2"></i>
+														Voir le Profil
+													</a>
+													<a class="dropdown-item" href="{{ path('app_middle_member_edit', {'hash': hashIdService.encode(member.id)}) }}">
+														<i class="mdi mdi-pencil mr-2"></i>
+														Modifier
+													</a>
+													<div class="dropdown-divider"></div>
+													<a class="dropdown-item text-danger" href="#">
+														<i class="mdi mdi-delete mr-2"></i>
+														Supprimer
+													</a>
+												</div>
+											</div>
+										</td>
+									</tr>
+								{% else %}
+									<tr>
+										<td colspan="8" class="text-center">Aucun membre trouvé</td>
+									</tr>
+								{% endfor %}
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Groups Section -->
+	<div class="row">
+		<div class="col-12 mb-4">
+			<div class="card card-default">
+				<div class="card-header d-flex justify-content-between align-items-center flex-wrap">
+					<h2 class="mb-2 mb-md-0">Groupes de l'Église</h2>
+					<div class="dropdown">
+						<button class="btn btn-primary" data-toggle="modal" data-target="#addGroupModal">
+							<i class="mdi mdi-plus"></i>
+							<span class="d-none d-sm-inline">Ajouter un Groupe</span>
+						</button>
+					</div>
+				</div>
+				<div class="card-body">
+					<div
+						class="row">
+						<!-- Group Card 1 -->
+						<div class="col-12 col-sm-6 col-lg-4 mb-4">
+							<div class="card h-100">
+								<div class="card-body">
+									<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap">
+										<h5 class="card-title mb-2 mb-sm-0">Jeunes Adultes</h5>
+										<span class="badge badge-primary">15 Membres</span>
+									</div>
+									<p class="text-muted">Rencontre: Vendredi 19h00</p>
+									<p class="text-muted">Leader: Marie Laurent</p>
+									<div class="member-list mt-3">
+										<h6>Membres</h6>
+										<div class="member-avatars d-flex flex-wrap">
+											<img src="https://api.dicebear.com/9.x/avataaars/svg?seed=Jude&backgroundColor=65c9ff,c0aede" class="rounded-circle mr-2 mb-2" width="32" height="32" alt="Member">
+											<img src="https://api.dicebear.com/9.x/avataaars/svg?seed=Jude&backgroundColor=65c9ff,c0aede" class="rounded-circle mr-2 mb-2" width="32" height="32" alt="Member">
+											<img src="https://api.dicebear.com/9.x/avataaars/svg?seed=Jude&backgroundColor=65c9ff,c0aede" class="rounded-circle mr-2 mb-2" width="32" height="32" alt="Member">
+											<span class="more-members rounded-circle d-flex align-items-center justify-content-center mr-2 mb-2 bg-light p-1">+12</span>
+										</div>
+									</div>
+									<div class="mt-3">
+										<button class="btn btn-outline-primary btn-sm w-100">Gérer le Groupe</button>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Member Activity Section -->
+	<div class="row">
+		<div class="col-12 col-xl-6">
+			<div class="card card-default">
+				<div class="card-header">
+					<h2>Activités Récentes</h2>
+				</div>
+				<div class="card-body">
+					<div class="media media-sm">
+						<div class="media-sm-wrapper">
+							<img src="https://api.dicebear.com/9.x/avataaars/svg?seed=Jude&backgroundColor=65c9ff,c0aede" alt="Photo du Membre" style="width: 40px; height: 40px; object-fit: cover;">
+						</div>
+						<div class="media-body ml-3">
+							<span class="title d-block">Jean Dupont</span>
+							<span class="discribe d-block">A rejoint le Ministère de la Jeunesse</span>
+							<span class="time text-muted">Aujourd'hui</span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+{% endblock %}

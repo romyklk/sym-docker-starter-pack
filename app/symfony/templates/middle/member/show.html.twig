@@ -1,0 +1,89 @@
+{% extends 'base_app.html.twig' %}
+
+{% block title %}
+	Détail du membre |
+	{{ parent() }}
+{% endblock %}
+
+{% block stylesheets %}
+	{{ parent() }}
+	<style>
+
+	</style>
+{% endblock %}
+
+{% set page_title = 'Détails du membre' %}
+
+{% block content %}
+	<div class="row">
+		{{ include('layouts/_flash_messages.html.twig') }}
+	</div>
+
+
+	<div class="member-card">
+		<div class="member-card__left">
+			{% if member.picture %}
+				<img src="{{ member.picture ? vich_uploader_asset(member, 'pictureFile') : asset('assets/img/user/default-user.png') }}" class="member-card__photo" alt="Photo du Membre">
+			{% else %}
+				<img src="https://api.dicebear.com/9.x/initials/svg?seed={{ member.firstName }}" class="member-card__photo" alt="Photo du Membre">
+			{% endif %}
+			<h4 class="member-card__name text-white fs-xl-4">{{ member.firstName }}
+				{{ member.lastName }}</h4>
+			<p class="member-card__function">{{ member.fonction ?? 'Membre' }}</p>
+		</div>
+		<div class="member-card__right">
+			<div class="member-card__section">
+				<h5 class="member-card__section-title">Informations</h5>
+				<div class="member-card__info-grid">
+					<div class="member-card__info-item">
+						<span class="member-card__info-label">
+							<i class="mdi mdi-email"></i>Email:</span>
+						<span class="member-card__info-value">{{ member.email }}</span>
+					</div>
+					<div class="member-card__info-item">
+						<span class="member-card__info-label">
+							<i class="mdi mdi-phone"></i>Téléphone:</span>
+						<span class="member-card__info-value">{{ member.phone }}</span>
+					</div>
+					<div class="member-card__info-item">
+						<span class="member-card__info-label">
+							<i class="mdi mdi-map-marker"></i>Adresse:</span>
+						<span class="member-card__info-value">{{ member.address }}</span>
+					</div>
+					<div class="member-card__info-item">
+						<span class="member-card__info-label">
+							<i class="mdi mdi-post"></i>Code Postal:</span>
+						<span class="member-card__info-value">{{ member.codePostal }}</span>
+					</div>
+					<div class="member-card__info-item">
+						<span class="member-card__info-label">
+							<i class="mdi mdi-city"></i>Ville:</span>
+						<span class="member-card__info-value">{{ member.city }}</span>
+					</div>
+					<div class="member-card__info-item">
+						<span class="member-card__info-label">
+							<i class="mdi mdi-account"></i>Genre:</span>
+						<span class="member-card__info-value">{{ member.gender.name }}</span>
+					</div>
+					<div class="member-card__info-item">
+						<span class="member-card__info-label">
+							<i class="mdi mdi-calendar"></i>Date d'Adhésion:</span>
+						<span class="member-card__info-value">{{ member.createdAt|date('d/m/Y') }}</span>
+					</div>
+				</div>
+			</div>
+			<div class="member-card__actions">
+				<a href="{{ path('app_middle_member_edit', {'hash': hashIdService.encode(member.id)}) }}" class="btn btn-primary member-card__btn">
+					<i class="mdi mdi-pencil"></i>
+					Modifier
+				</a>
+				<a href="{{ path('app_middle_member_list') }}" class="btn btn-secondary member-card__btn">
+					<i class="mdi mdi-arrow-left"></i>
+					Retour à la liste
+				</a>
+			</div>
+		</div>
+	</div>
+</div></div>
+
+{% endblock %}

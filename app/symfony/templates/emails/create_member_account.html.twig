@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Bienvenue sur Church Manager</title>
+    </head>
+    <body>
+        <h1>Bienvenue {{ member.firstName }} !</h1>
+        
+        <p>Votre compte a été créé avec succès sur Church Manager.</p>
+        
+        <p>Voici vos identifiants de connexion :</p>
+        <ul>
+            <li>Email : {{ member.email }}</li>
+            <li>Mot de passe : {{ password }}</li>
+        </ul>
+
+        <p>Pour des raisons de sécurité, nous vous recommandons de changer votre mot de passe lors de votre première connexion.</p>
+
+        <p>Cordialement,<br>L'équipe Church Manager</p>
+    </body>
+</html>

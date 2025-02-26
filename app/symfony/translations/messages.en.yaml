@@ -1,6 +1,8 @@
 app:
     menu:
         linkRegister: "Link Register"
+        addUser: "Add User"
+        memberList: "Member List"
     login:
         title: "Se connecter"
         sign_in: "Se connecter"
