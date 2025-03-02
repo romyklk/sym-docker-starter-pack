@@ -2,7 +2,6 @@
 
 namespace App\Form;
 
-use App\Entity\Entite;
 use App\Entity\Fonction;
 use App\Entity\User;
 use App\Enum\GenderEnum;
@@ -30,19 +29,19 @@ class UserRegisterType extends AbstractType
                 'label' => 'Nom',
                 'attr' => [
                     'placeholder' => 'Nom',
-                    'class' => 'form-control'
+                    'class' => 'form-control',
                 ],
             ])
             ->add('firstName', TextType::class, [
                 'label' => 'Prénom',
                 'attr' => [
-                    'class' => 'form-control'
+                    'class' => 'form-control',
                 ],
             ])
             ->add('email', TextType::class, [
                 'label' => 'Email',
                 'attr' => [
-                    'class' => 'form-control'
+                    'class' => 'form-control',
                 ],
             ])
             ->add('gender', ChoiceType::class, [
@@ -51,7 +50,7 @@ class UserRegisterType extends AbstractType
                     'class' => 'form-control',
                 ],
                 'choices' => GenderEnum::cases(),
-                'choice_label' => fn (GenderEnum $gender) => "form.gender." . strtolower($gender->name),
+                'choice_label' => fn (GenderEnum $gender) => 'form.gender.'.strtolower($gender->name),
                 'choice_value' => fn (?GenderEnum $gender) => $gender?->value,
                 'translation_domain' => 'messages',
                 'expanded' => false,
@@ -60,14 +59,14 @@ class UserRegisterType extends AbstractType
             ->add('password', PasswordType::class, [
                 'label' => 'Mot de passe',
                 'attr' => [
-                    'class' => 'form-control'
+                    'class' => 'form-control',
                 ],
             ])
             ->add('fonction', EntityType::class, [
                 'class' => Fonction::class,
                 'choice_label' => 'name',
                 'attr' => [
-                    'class' => 'form-control'
+                    'class' => 'form-control',
                 ],
             ])
         ;

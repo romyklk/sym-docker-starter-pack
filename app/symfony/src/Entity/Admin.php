@@ -6,8 +6,6 @@ use App\Entity\Traits\TimestampableTrait;
 use App\Enum\GenderEnum;
 use App\Enum\RoleEnum;
 use App\Repository\AdminRepository;
-use Doctrine\Common\Collections\ArrayCollection;
-use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
@@ -34,7 +32,7 @@ class Admin implements UserInterface, PasswordAuthenticatedUserInterface
     private ?string $email = null;
 
     #[ORM\Column(length: 10)]
-    private ?GenderEnum $gender = GenderEnum::MAN;
+    private GenderEnum $gender = GenderEnum::MAN;
 
     #[ORM\Column]
     private ?bool $enabled = null;
@@ -67,12 +65,12 @@ class Admin implements UserInterface, PasswordAuthenticatedUserInterface
      */
     public function getUserIdentifier(): string
     {
-        return ucfirst($this->lastName).' '.ucfirst($this->firstName);
+        return ucfirst($this->lastName ?? '').' '.ucfirst($this->firstName ?? '');
     }
 
     public function __toString(): string
     {
-        return ucfirst($this->lastName).' '.ucfirst($this->firstName);
+        return ucfirst($this->lastName ?? '').' '.ucfirst($this->firstName ?? '');
     }
 
     /**

@@ -15,15 +15,13 @@ class FlashMessageService
     public function __construct(
         private readonly RequestStack $requestStack,
         private readonly TranslatorService $translatorService,
-    )
-    {}
+    ) {
+    }
 
     public function addFlashMessage(string $type, string $message): void
     {
+        /** @var Session $session */
         $session = $this->requestStack->getSession();
-
-        if ($session instanceof Session) {
-            $this->requestStack->getSession()->getFlashBag()->add($type, $this->translatorService->translate($message));
-        }
+        $session->getFlashBag()->add($type, $this->translatorService->translate($message));
     }
 }

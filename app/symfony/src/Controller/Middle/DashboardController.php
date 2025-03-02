@@ -15,5 +15,3 @@ final class DashboardController extends AbstractController
         return $this->render('middle/dashboard/dasboard.html.twig');
     }
 }
-
-

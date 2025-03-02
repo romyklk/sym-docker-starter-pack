@@ -39,10 +39,17 @@ class Entite
     #[ORM\OneToMany(targetEntity: StorieEvent::class, mappedBy: 'entite')]
     private Collection $storieEvents;
 
+    /**
+     * @var Collection<int, Budget>
+     */
+    #[ORM\OneToMany(targetEntity: Budget::class, mappedBy: 'entity')]
+    private Collection $budgets;
+
     public function __construct()
     {
         $this->users = new ArrayCollection();
         $this->storieEvents = new ArrayCollection();
+        $this->budgets = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -140,6 +147,36 @@ class Entite
             // set the owning side to null (unless already changed)
             if ($storieEvent->getEntite() === $this) {
                 $storieEvent->setEntite(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Budget>
+     */
+    public function getBudgets(): Collection
+    {
+        return $this->budgets;
+    }
+
+    public function addBudget(Budget $budget): static
+    {
+        if (!$this->budgets->contains($budget)) {
+            $this->budgets->add($budget);
+            $budget->setEntity($this);
+        }
+
+        return $this;
+    }
+
+    public function removeBudget(Budget $budget): static
+    {
+        if ($this->budgets->removeElement($budget)) {
+            // set the owning side to null (unless already changed)
+            if ($budget->getEntity() === $this) {
+                $budget->setEntity(null);
             }
         }
 

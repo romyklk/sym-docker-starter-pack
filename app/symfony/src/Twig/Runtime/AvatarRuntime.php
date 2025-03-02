@@ -7,7 +7,7 @@ use Twig\Extension\RuntimeExtensionInterface;
 
 class AvatarRuntime implements RuntimeExtensionInterface
 {
-    public const AVATAR_PATH = "https://api.dicebear.com/8.x/initials/png?seed=";
+    public const AVATAR_PATH = 'https://api.dicebear.com/8.x/initials/png?seed=';
 
     public function __construct()
     {
@@ -16,6 +16,6 @@ class AvatarRuntime implements RuntimeExtensionInterface
 
     public function showAvatar(User $user): string
     {
-        return self::AVATAR_PATH . $user->getFirstName() . '+' . $user->getLastName();
+        return self::AVATAR_PATH.$user->getFirstName().'+'.$user->getLastName();
     }
 }
