@@ -5,7 +5,6 @@ namespace App\Controller\Middle;
 use App\Entity\LinkRegister;
 use App\Entity\User;
 use App\Form\UserRegisterType;
-use App\Manager\LinkRegisterManager;
 use App\Manager\UserRegisterManager;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -17,7 +16,6 @@ use Symfony\Component\Routing\Attribute\Route;
 final class UserController extends AbstractController
 {
     public function __construct(
-        private readonly LinkRegisterManager $linkRegisterManager,
         private readonly UserRegisterManager $userRegisterManager,
     ) {
     }

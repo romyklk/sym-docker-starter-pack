@@ -2,23 +2,15 @@
 
 namespace App\Service;
 
-use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
-
 class HashIdService
 {
-    private string $salt;
-
-    public function __construct(
-        private readonly ParameterBagInterface $params,
-    ) {
-        $this->salt = $this->params->get('kernel.secret');
+    public function __construct()
+    {
     }
 
     public function encode(int $id): string
     {
-        $data = $id.$this->salt;
-        $hash = hash('sha256', $data);
-
+        $hash = hash('sha256', (string) $id);
         $token = base64_encode($id.'|'.substr($hash, 0, 16));
 
         return rtrim(strtr($token, '+/', '-_'), '=');
@@ -31,7 +23,7 @@ class HashIdService
 
             [$id, $checkHash] = explode('|', $token);
 
-            $expectedHash = substr(hash('sha256', $id.$this->salt), 0, 16);
+            $expectedHash = substr(hash('sha256', $id), 0, 16);
 
             if ($checkHash === $expectedHash) {
                 return (int) $id;

@@ -20,10 +20,8 @@ class FlashMessageService
 
     public function addFlashMessage(string $type, string $message): void
     {
+        /** @var Session $session */
         $session = $this->requestStack->getSession();
-
-        if ($session instanceof Session) {
-            $this->requestStack->getSession()->getFlashBag()->add($type, $this->translatorService->translate($message));
-        }
+        $session->getFlashBag()->add($type, $this->translatorService->translate($message));
     }
 }

@@ -18,6 +18,9 @@ class MailerService
     ) {
     }
 
+    /**
+     * @param array<string, mixed> $parameters
+     */
     public function send(string $subject, string $mailFrom, string $mailTo, string $template, array $parameters): void
     {
         $email = (new TemplatedEmail())

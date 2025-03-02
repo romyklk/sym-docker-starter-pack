@@ -29,13 +29,18 @@ final class MemberController extends AbstractController
     #[Route('/add', name: 'add')]
     public function index(Request $request): Response
     {
+        $user = $this->getUser();
+        if (!$user instanceof User) {
+            return $this->redirectToRoute('app_middle_member_list');
+        }
+
         $member = new User();
         $form = $this->createForm(AddMemberType::class, $member);
 
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $result = $this->memberManager->createFromMember($member, $this->getUser());
+            $result = $this->memberManager->createFromMember($member, $user);
 
             if ($result['success']) {
                 try {
@@ -74,6 +79,10 @@ final class MemberController extends AbstractController
     public function list(): Response
     {
         $user = $this->getUser();
+        if (!$user instanceof User) {
+            return $this->redirectToRoute('app_middle_member_list');
+        }
+
         $members = $this->memberManager->listByEntite($user);
 
         return $this->render('middle/member/list.html.twig', [
@@ -86,7 +95,7 @@ final class MemberController extends AbstractController
     public function show(string $hash): Response
     {
         $currentUser = $this->getUser();
-        if (!$currentUser) {
+        if (!$currentUser instanceof User) {
             return $this->redirectToRoute('app_middle_member_list');
         }
 
@@ -116,7 +125,7 @@ final class MemberController extends AbstractController
     public function edit(string $hash, Request $request): Response
     {
         $currentUser = $this->getUser();
-        if (!$currentUser) {
+        if (!$currentUser instanceof User) {
             return $this->redirectToRoute('app_middle_member_list');
         }
 

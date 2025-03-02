@@ -3,6 +3,7 @@
 namespace App\Controller\Middle;
 
 use App\Entity\LinkRegister;
+use App\Entity\User;
 use App\Form\LinkRegisterType;
 use App\Manager\LinkRegisterManager;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -22,6 +23,11 @@ final class LinkRegisterController extends AbstractController
     public function list(Request $request): Response
     {
         $user = $this->getUser();
+
+        if (!$user instanceof User) {
+            throw $this->createAccessDeniedException('User not found or not authorized.');
+        }
+
         $linkRegister = new LinkRegister();
         $form = $this->createForm(LinkRegisterType::class, $linkRegister);
 

@@ -12,6 +12,9 @@ enum GenderEnum: string implements TranslatableInterface
     case MAN = 'MAN';
     case WOMAN = 'WOMAN';
 
+    /**
+     * @return GenderEnum[]
+     */
     public static function choices(): array
     {
         return [

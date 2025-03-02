@@ -81,6 +81,9 @@ class MemberManager
         }
     }
 
+    /**
+     * @return User[]
+     */
     public function listByEntite(User $user): array
     {
         return $this->userRepository->findBy(
