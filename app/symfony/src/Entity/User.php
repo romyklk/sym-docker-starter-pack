@@ -100,10 +100,17 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $phone = null;
 
+    /**
+     * @var Collection<int, GroupMemberList>
+     */
+    #[ORM\OneToMany(targetEntity: GroupMemberList::class, mappedBy: 'member')]
+    private Collection $groupMemberLists;
+
     public function __construct()
     {
         $this->storieEvents = new ArrayCollection();
         $this->linkRegisters = new ArrayCollection();
+        $this->groupMemberLists = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -407,6 +414,36 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setBirthdate(?\DateTimeImmutable $birthdate): static
     {
         $this->birthdate = $birthdate;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, GroupMemberList>
+     */
+    public function getGroupMemberLists(): Collection
+    {
+        return $this->groupMemberLists;
+    }
+
+    public function addGroupMemberList(GroupMemberList $groupMemberList): static
+    {
+        if (!$this->groupMemberLists->contains($groupMemberList)) {
+            $this->groupMemberLists->add($groupMemberList);
+            $groupMemberList->setMember($this);
+        }
+
+        return $this;
+    }
+
+    public function removeGroupMemberList(GroupMemberList $groupMemberList): static
+    {
+        if ($this->groupMemberLists->removeElement($groupMemberList)) {
+            // set the owning side to null (unless already changed)
+            if ($groupMemberList->getMember() === $this) {
+                $groupMemberList->setMember(null);
+            }
+        }
 
         return $this;
     }
