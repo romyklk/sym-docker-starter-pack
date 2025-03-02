@@ -15,8 +15,8 @@ class FlashMessageService
     public function __construct(
         private readonly RequestStack $requestStack,
         private readonly TranslatorService $translatorService,
-    )
-    {}
+    ) {
+    }
 
     public function addFlashMessage(string $type, string $message): void
     {

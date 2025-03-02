@@ -6,8 +6,6 @@ use App\Entity\Traits\TimestampableTrait;
 use App\Enum\GenderEnum;
 use App\Enum\RoleEnum;
 use App\Repository\AdminRepository;
-use Doctrine\Common\Collections\ArrayCollection;
-use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;

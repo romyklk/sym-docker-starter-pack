@@ -4,7 +4,6 @@ namespace App\Controller\Middle;
 
 use App\Entity\LinkRegister;
 use App\Entity\User;
-use App\Form\LinkRegisterType;
 use App\Form\UserRegisterType;
 use App\Manager\LinkRegisterManager;
 use App\Manager\UserRegisterManager;
@@ -20,7 +19,8 @@ final class UserController extends AbstractController
     public function __construct(
         private readonly LinkRegisterManager $linkRegisterManager,
         private readonly UserRegisterManager $userRegisterManager,
-    ) {}
+    ) {
+    }
 
     #[Route('/{token}/register', name: 'register')]
     public function register(
@@ -31,6 +31,7 @@ final class UserController extends AbstractController
 
         if ($linkRegister->getExpireDate() < new \DateTime()) {
             $this->addFlash('danger', 'Le lien a expiré');
+
             return $this->redirectToRoute('app_middle_user_register', ['token' => $linkRegister->getToken()]);
         }
 

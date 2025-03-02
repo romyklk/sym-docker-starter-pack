@@ -11,13 +11,11 @@ class LinkRegisterManager
 {
     public function __construct(
         private EntityManagerInterface $entityManager,
-        private LinkRegisterRepository $linkRegisterRepository
-    )
-    {
+        private LinkRegisterRepository $linkRegisterRepository,
+    ) {
     }
 
     /**
-     * @param User $user
      * @return LinkRegister[]
      */
     public function listByOrganization(User $user): array

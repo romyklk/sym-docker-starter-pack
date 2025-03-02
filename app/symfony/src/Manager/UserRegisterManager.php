@@ -2,7 +2,6 @@
 
 namespace App\Manager;
 
-use App\Entity\LinkRegister;
 use App\Entity\User;
 use App\Enum\RoleEnum;
 use App\Repository\LinkRegisterRepository;
@@ -17,8 +16,7 @@ class UserRegisterManager
         private LinkRegisterRepository $linkRegisterRepository,
         private UserRepository $userRepository,
         private readonly UserPasswordHasherInterface $userPasswordHasher,
-    )
-    {
+    ) {
     }
 
     public function create(User $user): void

@@ -14,9 +14,8 @@ use Symfony\Component\Routing\Attribute\Route;
 final class LinkRegisterController extends AbstractController
 {
     public function __construct(
-        private readonly LinkRegisterManager $linkRegisterManager
-    )
-    {
+        private readonly LinkRegisterManager $linkRegisterManager,
+    ) {
     }
 
     #[Route('/list', name: 'list')]
@@ -42,5 +41,3 @@ final class LinkRegisterController extends AbstractController
         ]);
     }
 }
-
-

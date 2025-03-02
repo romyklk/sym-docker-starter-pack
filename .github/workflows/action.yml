@@ -28,4 +28,7 @@ jobs:
         #run: php app/symfony/vendor/bin/phpunit --configuration=app/symfony/phpunit.xml.dist
 
       - name: Run PHP_CodeSniffer with PHP-CS-Fixer
-        #run: php app/symfony/vendor/bin/php-cs-fixer fix --config=app/symfony/.php-cs-fixer.dist.php -v --dry-run
+        run: php app/symfony/vendor/bin/php-cs-fixer fix --config=app/symfony/.php-cs-fixer.dist.php -v --dry-run
+
+      - name: Run PHPStan
+        run: php app/symfony/vendor/bin/phpstan analyse --configuration=app/symfony/phpstan.neon

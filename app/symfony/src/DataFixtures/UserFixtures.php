@@ -24,14 +24,14 @@ class UserFixtures extends Fixture
                 'firstName' => 'John',
                 'lastName' => 'Light',
                 'username' => 'john@gmail.com',
-                'role' => RoleEnum::ROLE_USER
+                'role' => RoleEnum::ROLE_USER,
             ],
             [
                 'firstName' => 'Jane',
                 'lastName' => 'Doe',
                 'username' => 'jane@gmail.com',
-                'role' => RoleEnum::ROLE_USER
-            ]
+                'role' => RoleEnum::ROLE_USER,
+            ],
         ];
 
         $password = $this->passwordHasher->hashPassword(new User(), self::PASSWORD);
