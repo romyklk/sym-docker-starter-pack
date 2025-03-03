@@ -1,0 +1,143 @@
+{% block stylesheets %}
+	<style>
+		.security-card {
+			border-radius: 8px;
+			border: 1px solid #e0e0e0;
+			transition: all 0.3s ease;
+		}
+
+		.security-card:hover {
+			box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+		}
+	</style>
+{% endblock %}
+
+<style>
+	/* Styles pour la modal épurée */
+	.modal-clean .modal-content {
+		border: none;
+		border-radius: 15px;
+		box-shadow: 0 3px 20px rgba(0, 0, 0, 0.1);
+	}
+
+	.modal-clean .modal-header {
+		border: none;
+		padding: 2rem 2rem 1rem;
+		text-align: center;
+		display: block;
+	}
+
+	.modal-clean .modal-body {
+		padding: 1rem 2rem;
+		text-align: center;
+	}
+
+	.modal-clean .modal-footer {
+		border: none;
+		padding: 1rem 2rem 2rem;
+		justify-content: center;
+		gap: 1rem;
+	}
+
+	.modal-clean .close {
+		position: absolute;
+		right: 1.5rem;
+		top: 1.5rem;
+		z-index: 1;
+		opacity: 0.5;
+		transition: opacity 0.3s ease;
+	}
+
+	.modal-clean .close:hover {
+		opacity: 1;
+	}
+
+	.modal-clean .modal-title i {
+		display: block;
+		font-size: 3rem;
+		margin-bottom: 1rem;
+		color: #dc3545;
+	}
+
+	.modal-clean .btn {
+		padding: 0.5rem 2rem;
+		border-radius: 50px;
+		font-weight: 500;
+	}
+</style>
+
+<div class="card-body">
+
+	<div class="security-card p-4 mb-4">
+		<h5 class="mb-3">Changer le mot de passe</h5>
+		{{ form_start(passwordForm, {'attr': {'id': 'passwordForm', 'class': 'needs-validation'}, 'action': path('app_middle_user_profil_change_password', {'id': app.user.id})}) }}
+		<div class="form-group">
+			{{ form_label(passwordForm.currentPassword) }}
+			{{ form_widget(passwordForm.currentPassword, {'attr': {'class': 'form-control'}}) }}
+			{{ form_errors(passwordForm.currentPassword) }}
+		</div>
+		<div class="form-group">
+			{{ form_label(passwordForm.newPassword) }}
+			{{ form_widget(passwordForm.newPassword, {'attr': {'class': 'form-control', 'data-password-strength': 'true'}}) }}
+			{{ form_errors(passwordForm.newPassword) }}
+			<div class="password-strength"></div>
+			<small class="form-text text-muted">Le mot de passe doit contenir au moins 6 caractères</small>
+		</div>
+		<button type="submit" class="btn btn-primary">Mettre à jour le mot de passe</button>
+		{{ form_end(passwordForm) }}
+	</div>
+
+	<div class="security-card p-4 mb-4">
+		<h5 class="mb-3">Authentification à deux facteurs</h5>
+		<div class="custom-control custom-switch">
+			<input type="checkbox" class="custom-control-input" id="twoFactorAuth">
+			<label class="custom-control-label" for="twoFactorAuth">Activer l'authentification à deux facteurs</label>
+		</div>
+		<small class="form-text text-muted mt-2">Renforcez la sécurité de votre compte en activant l'authentification à deux facteurs</small>
+	</div>
+
+	<div class="security-card p-4">
+		<h5 class="text-danger mb-3">Zone dangereuse</h5>
+		<p class="text-muted">La suppression de votre compte est irréversible</p>
+		<form id="deleteAccountForm" action="{{ path('app_middle_user_profil_delete_account', {'id': app.user.id}) }}" method="POST">
+			<input type="hidden" name="_token" value="{{ csrf_token('delete-account') }}">
+			<button type="button" class="btn btn-outline-danger" data-toggle="modal" data-target="#deleteAccountModal">
+				Supprimer mon compte
+			</button>
+		</form>
+	</div>
+</div>
+
+<!-- Modal de confirmation -->
+<div class="modal fade" id="deleteAccountModal" tabindex="-1" role="dialog" aria-labelledby="deleteAccountModalLabel" aria-hidden="true">
+	<div class="modal-dialog modal-dialog-centered modal-clean" role="document">
+		<div class="modal-content">
+			<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+				<span aria-hidden="true">&times;</span>
+			</button>
+			<div class="modal-header">
+				<h5 class="modal-title w-100" id="deleteAccountModalLabel">
+					<i class="fas fa-exclamation-circle"></i>
+					Confirmation de suppression
+				</h5>
+			</div>
+			<div class="modal-body">
+				<p>Êtes-vous sûr de vouloir supprimer votre compte ?</p>
+				<p class="text-muted small mb-0">Cette action est irréversible et entraînera la perte de toutes vos données.</p>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-light" data-dismiss="modal">Annuler</button>
+				<button type="button" class="btn btn-danger" onclick="document.getElementById('deleteAccountForm').submit()">
+					Supprimer définitivement
+				</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script>
+// Ajouter une animation de fade sur la modal
+$('#deleteAccountModal').on('show.bs.modal', function () {
+    $(this).find('.modal-content').addClass('animate__animated animate__fadeIn');
+});
+</script>

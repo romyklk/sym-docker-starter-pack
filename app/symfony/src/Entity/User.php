@@ -16,10 +16,11 @@ use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Vich\UploaderBundle\Mapping\Annotation as Vich;
 use Symfony\Component\HttpFoundation\File\File;
-
+use Gedmo\Mapping\Annotation as Gedmo;
 
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 #[ORM\Table(name: '`user`')]
+#[Gedmo\SoftDeleteable(fieldName: 'deletedAt', timeAware: false, hardDelete: false)]
 #[UniqueEntity(
     fields: ['email'],
     message: 'Cet email est déjà utilisé.',
@@ -29,6 +30,9 @@ use Symfony\Component\HttpFoundation\File\File;
 class User implements UserInterface, PasswordAuthenticatedUserInterface
 {
     use TimestampableTrait;
+
+    #[ORM\Column(name: 'deleted_at', type: 'datetime', nullable: true)]
+    private ?\DateTime $deletedAt = null;
 
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -114,12 +118,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
      */
     public function getUserIdentifier(): string
     {
-        return ucfirst($this->lastName).' '.ucfirst($this->firstName);
+        return ucfirst($this->lastName) . ' ' . ucfirst($this->firstName);
     }
 
     public function __toString(): string
     {
-        return ucfirst($this->lastName).' '.ucfirst($this->firstName);
+        return ucfirst($this->lastName) . ' ' . ucfirst($this->firstName);
     }
 
     /**
@@ -200,6 +204,17 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     {
         $this->enabled = $enabled;
 
+        return $this;
+    }
+
+    public function getDeletedAt(): ?\DateTime
+    {
+        return $this->deletedAt;
+    }
+
+    public function setDeletedAt(?\DateTime $deletedAt): static
+    {
+        $this->deletedAt = $deletedAt;
         return $this;
     }
 
@@ -394,6 +409,4 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
         return $this;
     }
-
-
 }

@@ -5,25 +5,25 @@
 {% endblock %}
 
 {% block body %}
-<div class="container-fluid px-4 py-5 d-flex align-items-center justify-content-center min-vh-100">
-	<div class="row justify-content-center w-100">
-		<div class="col-12 col-md-8 col-lg-7">
-			<div class="row mb-4">
-				{{ include('layouts/_flash_messages.html.twig') }}
-			</div>
-			<div class="register__card">
-				<div class="register__card-header text-center" style="background-color: #4B0082;">
-					<h2 class="mb-0 text-white">
-						Inscrivez-vous
-					</h2>
-					<p class="text-white mt-2 mb-0 ">pour accéder à l'application</p>
+	<div class="container-fluid px-4 py-5 d-flex align-items-center justify-content-center min-vh-100">
+		<div class="row justify-content-center w-100">
+			<div class="col-12 col-md-8 col-lg-7">
+				<div class="row mb-4">
+					{{ include('layouts/_flash_messages.html.twig') }}
 				</div>
-				<div class="card-body p-5" data-turbo="false">
-					{{ form_start(form) }}
-					<div class="row g-4">
-						<div class="col-md-6">
-							<div class="form-group">
-								{{ form_label(form.fonction, 'Rôle dans l\'église', {'label_attr': {'class': 'register__form-label'}}) }}
+				<div class="register__card">
+					<div class="register__card-header text-center" style="background-color: #4B0082;">
+						<h2 class="mb-0 text-white">
+							Inscrivez-vous
+						</h2>
+						<p class="text-white mt-2 mb-0 ">pour accéder à l'application</p>
+					</div>
+					<div class="card-body p-5" data-turbo="false">
+						{{ form_start(form) }}
+						<div class="row g-4">
+							<div class="col-md-6">
+								<div class="form-group">
+									{{ form_label(form.fonction, 'Rôle dans l\'église', {'label_attr': {'class': 'register__form-label'}}) }}
 									<div class="register__form-floating">
 										{{ ux_icon('bi:person-badge') }}
 										{{ form_widget(form.fonction, {'attr': {'class': 'register__form-select register__form-control--icon', 'autocomplete': 'organization-title'}}) }}
@@ -78,6 +78,18 @@
 							</div>
 
 							<div class="col-12 mt-4">
+								<div class="form-check">
+									{{ form_widget(form.termsAccepted, {'attr': {'class': 'form-check-input'}}) }}
+									<label class="form-check-label" for="{{ form.termsAccepted.vars.id }}">
+										J'accepte les <a href="#" class="register__login-link">conditions d'utilisation</a>
+									</label>
+									<div class="invalid-feedback d-block">
+										{{ form_errors(form.termsAccepted) }}
+									</div>
+								</div>
+							</div>
+
+							<div class="col-12 mt-4">
 								<button type="submit" class="register__btn btn-primary">S'inscrire</button>
 							</div>
 <div class="col-12 mt-4">
@@ -88,9 +100,9 @@
 
 						</div>
 						{{ form_end(form) }}
+								</div>
 							</div>
 						</div>
 					</div>
 				</div>
-			</div>
-		{% endblock %}
+			{% endblock %}

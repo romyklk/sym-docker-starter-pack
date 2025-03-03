@@ -16,6 +16,63 @@ class MemberManager
         private readonly UserPasswordHasherInterface $userPasswordHasher,
     ) {}
 
+    public function getMember(User $member, ?User $currentUser = null): array
+    {
+        if (!$currentUser) {
+            return [
+                'success' => false,
+                'member' => null,
+                'message' => 'Utilisateur non connecté'
+            ];
+        }
+
+        if (!$this->canViewMember($currentUser, $member)) {
+            return [
+                'success' => false,
+                'member' => null,
+                'message' => 'Veuillez contacter votre admin'
+            ];
+        }
+
+        return [
+            'success' => true,
+            'member' => $member,
+            'message' => ''
+        ];
+    }
+
+    public function getMyAccount(User $member, ?User $currentUser = null): array
+    {
+        if (!$currentUser) {
+            return [
+                'success' => false,
+                'member' => null,
+                'message' => 'Utilisateur non connecté'
+            ];
+        }
+
+        if ($currentUser->getId() !== $member->getId()) {
+            return [
+                'success' => false,
+                'member' => null,
+                'message' => 'Accès non autorisé'
+            ];
+        }
+
+        return [
+            'success' => true,
+            'member' => $member,
+            'message' => ''
+        ];
+    }
+
+
+    public function deleteMember(User $member): void
+    {
+        $this->entityManager->remove($member);
+        $this->entityManager->flush();
+    }
+
     private function generateRandomPassword(): string
     {
         $lowercase = 'abcdefghijklmnopqrstuvwxyz';
@@ -85,6 +142,8 @@ class MemberManager
 
     public function listByEntite(User $user): array
     {
+        $filter = $this->entityManager->getFilters()->enable('soft_deleteable');
+
         return $this->userRepository->findBy(
             ['entite' => $user->getEntite()],
             ['createdAt' => 'DESC']

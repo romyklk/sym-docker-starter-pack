@@ -127,7 +127,7 @@ class AddMemberType extends AbstractType
                 'attr' => [
                     'class' => 'form-control',
                 ],
-            'constraints' => [new NotBlank(['message' => 'Le genre est requis'])],
+                'constraints' => [new NotBlank(['message' => 'Le genre est requis'])],
                 'choices' => GenderEnum::cases(),
                 'choice_label' => fn(GenderEnum $gender) => "form.gender." . strtolower($gender->name),
                 'choice_value' => fn(?GenderEnum $gender) => $gender?->value,

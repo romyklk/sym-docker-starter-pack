@@ -62,6 +62,12 @@
 								</div>
 							</div>
 							<input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+							<div class="col-12">
+								<div class="form-check">
+									{{ form_widget(form._remember_me, {'attr': {'class': 'form-check-input'}}) }}
+									{{ form_label(form._remember_me, 'Se souvenir de moi', {'label_attr': {'class': 'form-check-label'}}) }}
+								</div>
+							</div>
 							<div class="col-12 mt-4">
 								<button type="submit" class="login__btn btn-primary">{{ 'app.login.sign_in_btn'|trans }}</button>
 							</div>

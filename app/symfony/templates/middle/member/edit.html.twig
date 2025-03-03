@@ -16,7 +16,14 @@
         <div class="col-lg-10">
             <div class="card card-default">
                 <div class="card-body" data-turbo="false">
-                    {{ form_start(form, {'attr': {'enctype': 'multipart/form-data'}}) }}
+{{ form_start(form, {
+    'attr': {
+        'enctype': 'multipart/form-data',
+        'data-controller': 'upload',
+        'data-action': 'upload#handleSubmit'
+    }
+}) }}
+
                     <div class="text-center mb-4">
                         <div class="mb-3">
                             <div id="preview-wrapper" class="mt-3">

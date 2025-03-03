@@ -1,4 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
+
+    /* Dropzone */
     const dropzone = document.querySelector('.dropzone-wrapper');
     const fileInput = document.querySelector('input[type="file"]');
     const previewWrapper = document.getElementById('preview-wrapper');
@@ -6,7 +8,6 @@ document.addEventListener('DOMContentLoaded', function () {
     const removeButton = document.getElementById('remove-image');
 
     if (dropzone && fileInput && previewWrapper && previewImage && removeButton) {
-        // Drag and drop events
         dropzone.addEventListener('dragover', function (e) {
             e.preventDefault();
             dropzone.style.borderColor = '#007bff';
@@ -19,10 +20,8 @@ document.addEventListener('DOMContentLoaded', function () {
             dropzone.style.background = '#f8f9fa';
         });
 
-        // File selection handling
         fileInput.addEventListener('change', handleFileSelect);
 
-        // Remove image button
         removeButton.addEventListener('click', function () {
             fileInput.value = '';
             previewWrapper.classList.add('d-none');
@@ -41,5 +40,35 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         }
     }
+
+
+
+/* Toggle status */
+    const statusToggles = document.querySelectorAll('.switch input');
+    statusToggles.forEach(toggle => {
+        toggle.addEventListener('change', async function () {
+            const memberId = this.dataset.memberId;
+            const isEnabled = this.checked;
+
+            try {
+                const response = await fetch(`/api/v1/users/toggle-status/${memberId}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error('Erreur lors de la mise à jour du statut');
+                }
+                window.location.reload();
+            } catch (error) {
+                this.checked = !isEnabled;
+            }
+        });
+    });
+
+
 });
 

@@ -1,0 +1,171 @@
+{% block stylesheets %}
+	<style>
+		.edit-button {
+			background-color: var(--purple);
+			color: white;
+			padding: 10px 20px;
+			border: none;
+			border-radius: 20px;
+			cursor: pointer;
+			transition: opacity 0.3s ease;
+		}
+		.edit-button:hover {
+			opacity: 0.8;
+		}
+	</style>
+{% endblock %}
+
+<div class="profile-info">
+	<div class="section">
+		<h3>Informations Personnelles</h3>
+		<div class="info-grid">
+			<div class="info-item">
+				<label>Prénom</label>
+				<span>{{ app.user.firstName|capitalize }}</span>
+			</div>
+			<div class="info-item">
+				<label>Nom</label>
+				<span>{{ app.user.lastName|upper }}</span>
+			</div>
+			<div class="info-item">
+				<label>Date de naissance</label>
+				{# <span>{{ app.user.dateOfBirth ? app.user.dateOfBirth|date('d/m/Y') : 'Non renseignée' }}</span> #}
+				<span>01/01/2000</span>
+			</div>
+			<div class="info-item">
+				<label>Adresse email</label>
+				<span>{{ app.user.email }}</span>
+			</div>
+			<div class="info-item">
+				<label>Téléphone</label>
+				<span>{{ app.user.phone|phone_format }}</span>
+			</div>
+		</div>
+	</div>
+
+	<div class="section">
+		<h3>Adresse</h3>
+		<div class="info-grid">
+			<div class="info-item">
+				<label>Adresse</label>
+				<span>{{ app.user.address ?? 'Non renseignée' }}</span>
+			</div>
+			<div class="info-item">
+				<label>Ville</label>
+				<span>{{ app.user.city ?? 'Non renseignée' }}</span>
+			</div>
+			<div class="info-item">
+				<label>Code postal</label>
+				<span>{{ app.user.codePostal ?? 'Non renseigné' }}</span>
+			</div>
+		</div>
+	</div>
+
+	{% if app.user.fonction or app.user.entite %}
+		<div class="section">
+			<h3>Informations Complémentaires</h3>
+			<div class="info-grid">
+				{% if app.user.fonction %}
+					<div class="info-item">
+						<label>Fonction</label>
+						<span>{{ app.user.fonction }}</span>
+					</div>
+				{% endif %}
+				{% if app.user.entite %}
+					<div class="info-item">
+						<label>Entité</label>
+						<span>{{ app.user.entite.name }}</span>
+					</div>
+				{% endif %}
+				<div class="info-item">
+					<label>Statut</label>
+					<span class="badge badge-{{ app.user.enabled ? 'success' : 'danger' }} rounded-pill status-badge text-white">{{ app.user.enabled ? 'Actif' : 'Inactif' }}</span>
+				</div>
+			</div>
+		</div>
+	{% endif %}
+
+
+	<div class="info-grid" style="display: flex; justify-content: center; align-items: center;">
+		<div class="info-item">
+			<button type="button" class="edit-button">Éditer mon profil</button>
+		</div>
+	</div>
+
+
+</div>
+
+
+<style>
+
+.status-badge {
+	display: inline-block;
+	width: fit-content;
+	min-width: 80px;
+	text-align: center;
+	padding: 0.25rem 0.75rem;
+}
+
+.profile-info {
+	max-width: 1200px;
+	margin: 0 auto;
+}
+
+.section {
+	border-radius: 10px;
+	margin: 20px;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+	background: var(--purple);
+	border: 1px solid var(--light);
+}
+
+.section h3 {
+	color: var(--white);
+	font-size: 18px;
+	font-weight: 600;
+	margin: 0 20px;
+	padding: 10px;
+}
+
+.info-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 24px;
+	background: var(--white);
+	padding: 24px;
+
+}
+
+.info-item {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.info-item label {
+	color: #6b7280;
+	font-size: 14px;
+	font-weight: 500;
+}
+
+.info-item span {
+	color: #1a1a1a;
+	font-size: 15px;
+}
+
+
+@media(max-width: 1024px) {
+	.info-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media(max-width: 640px) {
+	.info-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.section {
+		padding: 16px;
+	}
+}</style>

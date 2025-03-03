@@ -1,0 +1,121 @@
+<?php
+
+namespace App\Controller\Middle;
+
+use App\Entity\User;
+use App\Form\ProfilePasswordType;
+use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Core\Exception\AccessDeniedException;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Bridge\Doctrine\Attribute\MapEntity;
+use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
+use Symfony\Component\Security\Core\Exception\InvalidArgumentException;
+
+#[Route('middle/user/profil', name: 'app_middle_user_profil_')]
+final class UserProfilController extends AbstractController
+{
+    public function __construct(
+        private readonly UserPasswordHasherInterface $passwordHasher,
+        private readonly EntityManagerInterface $entityManager
+    ) {}
+
+    #[Route('/account/{id}', name: 'account', methods: ['GET', 'POST'])]
+    public function myAccount(#[MapEntity] ?User $user = null): Response
+    {
+        return $this->render('middle/profil/dashboard.html.twig', [
+            'member' => $user ?? $this->getUser(),
+        ]);
+    }
+
+    #[Route('/account/{id}/change-password', name: 'change_password', methods: ['POST'])]
+    public function changePassword(
+        Request $request,
+        #[MapEntity] ?PasswordAuthenticatedUserInterface $user = null
+    ): Response {
+        $form = $this->createForm(ProfilePasswordType::class);
+        $form->handleRequest($request);
+
+        try {
+            if ($form->isSubmitted() && $form->isValid()) {
+                $user = $user ?? $this->getUser();
+                if (!$user) {
+                    throw new AccessDeniedException('Utilisateur non connecté');
+                }
+
+                $newPassword = $form->get('newPassword')->getData();
+                if (!$user instanceof User) {
+                    throw new InvalidArgumentException('L\'utilisateur n\'est pas valide');
+                }
+                $hashedPassword = $this->passwordHasher->hashPassword($user, $newPassword);
+                $user->setPassword($hashedPassword);
+
+                $this->entityManager->flush();
+                $this->addFlash('success', 'Mot de passe mis à jour avec succès');
+            } else {
+                foreach ($form->getErrors(true) as $error) {
+                    $this->addFlash('error', $error->getMessage());
+                }
+            }
+        } catch (\Exception $e) {
+            $this->addFlash('error', 'Une erreur est survenue lors de la mise à jour du mot de passe');
+        }
+
+        return $this->redirectToRoute('app_middle_user_profil_account', ['id' => $user?->getId() ?? $this->getUser()->getId()]);
+    }
+
+
+    #[Route('/account/{id}/delete', name: 'delete_account', methods: ['POST'])]
+    public function deleteAccount(
+        #[MapEntity] ?User $user,
+        Request $request
+    ): Response {
+        try {
+            if (!$user) {
+                return $this->redirectToRoute('app_middle_user_profil_account');
+            }
+
+            $currentUser = $this->getUser();
+
+            if (!$currentUser || $currentUser !== $user) {
+                return $this->redirectToRoute('app_middle_user_profil_account');
+            }
+
+            $this->entityManager->remove($user);
+            $this->entityManager->flush();
+
+            $session = $request->getSession();
+
+            $session->invalidate();
+            $this->container->get('security.token_storage')->setToken(null);
+
+            return $this->redirectToRoute('app_login');
+        } catch (\Exception $e) {
+            $this->addFlash('error', 'Une erreur est survenue lors de la suppression du compte');
+            return $this->redirectToRoute('app_middle_user_profil_account');
+        }
+    }
+
+
+    #[Route('/api/account/activities', name: 'activities')]
+    public function activities(): Response
+    {
+        return $this->render('middle/profil/account/_activities.html.twig', [
+            'member' => $this->getUser(),
+        ]);
+    }
+
+    #[Route('/api/account/settings', name: 'settings')]
+    public function settings(): Response
+    {
+        $form = $this->createForm(ProfilePasswordType::class);
+
+        return $this->render('middle/profil/account/_settings.html.twig', [
+            'member' => $this->getUser(),
+            'passwordForm' => $form->createView(),
+        ]);
+    }
+}

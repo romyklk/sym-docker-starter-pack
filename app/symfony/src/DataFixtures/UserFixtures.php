@@ -44,7 +44,6 @@ class UserFixtures extends Fixture
             $newUser->setRole(RoleEnum::ROLE_USER);
             $newUser->setGender(GenderEnum::MAN);
             $newUser->setEnabled(true);
-            $newUser->setPicture('user.jpg');
             $newUser->setEmail($user['username']);
             $newUser->setPassword($password);
             $manager->persist($newUser);
