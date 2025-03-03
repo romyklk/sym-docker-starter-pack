@@ -3,6 +3,7 @@
 namespace App\Controller\Middle;
 
 use App\Entity\User;
+use App\Form\AddMemberType;
 use App\Form\ProfilePasswordType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\Request;
@@ -99,6 +100,54 @@ final class UserProfilController extends AbstractController
         }
     }
 
+    #[Route('/account/{id}/edit', name: 'edit_account', methods: ['POST'])]
+    public function editAccount(
+        #[MapEntity] ?User $user,
+        Request $request
+    ): Response {
+        // Vérifier si l'utilisateur est connecté
+        $currentUser = $this->getUser();
+        if (!$currentUser) {
+            throw new AccessDeniedException('Vous devez être connecté pour modifier votre profil');
+        }
+
+        // Vérifier si l'utilisateur existe
+        if (!$user) {
+            throw $this->createNotFoundException('Utilisateur non trouvé');
+        }
+
+        // Vérifier si l'utilisateur modifie son propre compte
+        if ($currentUser->getId() !== $user->getId()) {
+            throw new AccessDeniedException('Vous ne pouvez pas modifier le profil d\'un autre utilisateur');
+        }
+
+        // Créer et traiter le formulaire
+        $form = $this->createForm(AddMemberType::class, $user);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            try {
+                // Persister les changements
+                $this->entityManager->flush();
+
+                // Recharger l'utilisateur pour éviter les problèmes de sérialisation
+                $this->entityManager->refresh($user);
+                $user->setPictureFile(null);
+
+                $this->addFlash('success', 'Votre profil a été mis à jour avec succès');
+            } catch (\Exception $e) {
+                $this->addFlash('error', 'Une erreur est survenue lors de la mise à jour du profil');
+            }
+        } else {
+            foreach ($form->getErrors(true) as $error) {
+                $this->addFlash('error', $error->getMessage());
+            }
+        }
+
+        return $this->redirectToRoute('app_middle_user_profil_account', [
+            'id' => $user->getId()
+        ]);
+    }
 
     #[Route('/api/account/activities', name: 'activities')]
     public function activities(): Response
@@ -111,11 +160,14 @@ final class UserProfilController extends AbstractController
     #[Route('/api/account/settings', name: 'settings')]
     public function settings(): Response
     {
-        $form = $this->createForm(ProfilePasswordType::class);
+        $user = $this->getUser();
+        $passwordForm = $this->createForm(ProfilePasswordType::class);
+        $editForm = $this->createForm(AddMemberType::class, $user);
 
         return $this->render('middle/profil/account/_settings.html.twig', [
-            'member' => $this->getUser(),
-            'passwordForm' => $form->createView(),
+            'member' => $user,
+            'passwordForm' => $passwordForm->createView(),
+            'editForm' => $editForm->createView(),
         ]);
     }
 }

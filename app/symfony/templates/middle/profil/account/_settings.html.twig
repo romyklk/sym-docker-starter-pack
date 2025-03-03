@@ -17,10 +17,18 @@
 					</li>
 					<li class="nav-item">
 						<a class="nav-link" data-toggle="tab" href="#account">
-							<i class="mdi mdi-settings-outline mr-1"></i>
+							<i class="mdi mdi-lock-outline  mr-1"></i>
+
 							Mon compte
 						</a>
 					</li>
+					<li class="nav-item">
+						<a class="nav-link" data-toggle="tab" href="#edit-information">
+							<i class="mdi mdi-pencil-outline mr-1"></i>
+							Modifier mes informations
+						</a>
+					</li>
+
 				</ul>
 			</div>
 
@@ -36,6 +44,9 @@
 				</div>
 				<div class="tab-pane fade" id="account">
 					{% include 'middle/profil/account/_account.html.twig' %}
+				</div>
+				<div class="tab-pane fade" id="edit-information">
+					{% include 'middle/profil/account/_edit_information.html.twig' %}
 				</div>
 			</div>
 		</div>
