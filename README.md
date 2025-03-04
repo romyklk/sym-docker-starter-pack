@@ -52,8 +52,14 @@ printf "[dn]\nCN=localhost\n[req]\ndistinguished_name = dn\n[EXT]\nsubjectAltNam
 ### Configuration
 ---
 
-### Deployment
+### Pipeline
 ---
+
+```yaml
+make phpstan
+
+make php-cs-fixer
+```
 
 ### Authors
 ---

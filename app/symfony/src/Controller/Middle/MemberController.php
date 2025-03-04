@@ -5,15 +5,15 @@ namespace App\Controller\Middle;
 use App\Entity\User;
 use App\Form\AddMemberType;
 use App\Manager\MemberManager;
-use App\Service\MailerService;
 use App\Repository\UserRepository;
+use App\Service\HashIdService;
+use App\Service\MailerService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-
 
 #[Route('middle/member', name: 'app_middle_member_')]
 final class MemberController extends AbstractController
@@ -23,11 +23,17 @@ final class MemberController extends AbstractController
         private readonly EntityManagerInterface $entityManager,
         private readonly MailerService $mailerService,
         private readonly UserRepository $userRepository,
+        private readonly HashIdService $hashIdService,
     ) {}
 
     #[Route('/add', name: 'add')]
     public function index(Request $request): Response
     {
+        $user = $this->getUser();
+        if (!$user instanceof User) {
+            return $this->redirectToRoute('app_middle_member_list');
+        }
+
         $member = new User();
         $form = $this->createForm(AddMemberType::class, $member);
 
@@ -66,6 +72,7 @@ final class MemberController extends AbstractController
                 ]);
             }
 
+
             return $this->redirectToRoute('app_middle_member_list');
         }
 
@@ -78,6 +85,10 @@ final class MemberController extends AbstractController
     public function list(): Response
     {
         $user = $this->getUser();
+        if (!$user instanceof User) {
+            return $this->redirectToRoute('app_middle_member_list');
+        }
+
         $members = $this->memberManager->listByEntite($user);
 
         return $this->render('middle/member/list.html.twig', [

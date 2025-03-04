@@ -17,6 +17,9 @@ class LinkRegisterRepository extends ServiceEntityRepository
         parent::__construct($registry, LinkRegister::class);
     }
 
+    /**
+     * @return LinkRegister[]
+     */
     public function listByOrganization(User $user): array
     {
         return $this->createQueryBuilder('l')

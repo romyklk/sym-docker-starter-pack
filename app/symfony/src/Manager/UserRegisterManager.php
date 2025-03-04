@@ -2,11 +2,8 @@
 
 namespace App\Manager;
 
-use App\Entity\LinkRegister;
 use App\Entity\User;
 use App\Enum\RoleEnum;
-use App\Repository\LinkRegisterRepository;
-use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
@@ -14,16 +11,20 @@ class UserRegisterManager
 {
     public function __construct(
         private EntityManagerInterface $entityManager,
-        private LinkRegisterRepository $linkRegisterRepository,
-        private UserRepository $userRepository,
         private readonly UserPasswordHasherInterface $userPasswordHasher,
-    )
-    {
+    ) {
     }
 
     public function create(User $user): void
     {
-        $encodedPassword = $this->userPasswordHasher->hashPassword($user, $user->getPassword());
+        $plainPassword = $user->getPassword();
+
+        if (null === $plainPassword) {
+            throw new \InvalidArgumentException('Password cannot be null');
+        }
+
+        $encodedPassword = $this->userPasswordHasher->hashPassword($user, $plainPassword);
+
         $user->setPassword($encodedPassword);
         $user->setEnabled(false);
         $user->setRole(RoleEnum::ROLE_USER);

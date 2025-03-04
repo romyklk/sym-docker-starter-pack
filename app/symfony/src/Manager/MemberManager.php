@@ -14,7 +14,8 @@ class MemberManager
         private EntityManagerInterface $entityManager,
         private UserRepository $userRepository,
         private readonly UserPasswordHasherInterface $userPasswordHasher,
-    ) {}
+    ) {
+    }
 
     public function getMember(User $member, ?User $currentUser = null): array
     {
@@ -84,10 +85,10 @@ class MemberManager
             $lowercase[random_int(0, strlen($lowercase) - 1)],
             $uppercase[random_int(0, strlen($uppercase) - 1)],
             $numbers[random_int(0, strlen($numbers) - 1)],
-            $special[random_int(0, strlen($special) - 1)]
+            $special[random_int(0, strlen($special) - 1)],
         ];
 
-        $allCharacters = $lowercase . $uppercase . $numbers . $special;
+        $allCharacters = $lowercase.$uppercase.$numbers.$special;
         $length = strlen($allCharacters);
 
         while (count($password) < 12) {
@@ -98,7 +99,6 @@ class MemberManager
 
         return implode('', $password);
     }
-
 
     /**
      * @return array{success: bool, password: string|null, message: string}
@@ -112,34 +112,35 @@ class MemberManager
             $user->setEnabled(false);
             $user->setRole(RoleEnum::ROLE_USER);
             $user->setEntite($creator->getEntite());
-            
+
             $this->entityManager->persist($user);
             $this->entityManager->flush();
 
-
-            if ($user->getId() !== null) {
+            if (null !== $user->getId()) {
                 return [
                     'success' => true,
                     'password' => $plainPassword,
-                    'message' => 'Membre créé avec succès'
+                    'message' => 'Membre créé avec succès',
                 ];
             }
-            
+
             return [
                 'success' => false,
                 'password' => null,
-                'message' => 'Erreur lors de la création du membre'
+                'message' => 'Erreur lors de la création du membre',
             ];
-            
         } catch (\Exception $e) {
             return [
                 'success' => false,
                 'password' => null,
-                'message' => 'Erreur lors de la création du membre : ' . $e->getMessage()
+                'message' => 'Erreur lors de la création du membre : '.$e->getMessage(),
             ];
         }
     }
 
+    /**
+     * @return User[]
+     */
     public function listByEntite(User $user): array
     {
         $filter = $this->entityManager->getFilters()->enable('soft_deleteable');
@@ -154,5 +155,4 @@ class MemberManager
     {
         return $user->getEntite() === $member->getEntite();
     }
-
 }

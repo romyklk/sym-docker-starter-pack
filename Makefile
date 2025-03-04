@@ -29,14 +29,15 @@ docker-restart: ## docker restart
 docker-down: ## docker down
 	$(DOCKER_DEV) down
 
-#php-cs-fixer: ## php-cs-fixer
-#    $(DOCKER_DEV) exec apache vendor/bin/php-cs-fixer fix src --dry-run
+php-cs-fixer: ## php-cs-fixer
+	$(DOCKER_DEV) exec apache vendor/bin/php-cs-fixer fix src --dry-run
+
+phpstan: ## phpstan
+	$(DOCKER_DEV) exec apache vendor/bin/phpstan analyse src --configuration=phpstan.neon
 
 ## ----- Project -----
 init: ## Initialize the project
 	$(DOCKER_DEV) exec apache composer install
-
-
 
 migrate: ## execute migrations
 	$(DOCKER_DEV) exec apache bin/console doctrine:migrations:migrate
