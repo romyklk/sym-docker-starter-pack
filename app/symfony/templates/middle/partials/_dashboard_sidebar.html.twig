@@ -5,7 +5,6 @@
 		<div class="app-brand">
 			<a href="">
 				<img src="https://api.dicebear.com/9.x/shapes/svg?seed=Andrea" alt="eglise ES" class="church-image">
-
 				<span class="brand-name">ES Church</span>
 			</a>
 		</div>
@@ -17,26 +16,19 @@
 				<li class="active">
 					<a class="sidenav-item-link" href="{{path('app_middle_user_dashboard')}}">
 						{{ ux_icon('material-symbols:dashboard',{class:'ux-icon mr-2'}) }}
-
 						<span class="nav-text">Tableau de bord
 						</span>
 					</a>
 				</li>
-
 				<li>
 					<a class="sidenav-item-link" href="">
 						{{ ux_icon('mdi:chart-line',{class:'ux-icon mr-2'}) }}
 						<span class="nav-text">Statistiques clés</span>
-
 					</a>
 				</li>
-
-
 				<li class="section-title">
 					Gestion des membres
 				</li>
-
-
 				<li class="has-sub">
 					<a class="sidenav-item-link" href="javascript:void(0)" data-toggle="collapse" data-target="#ui-elements" aria-expanded="false" aria-controls="ui-elements">
 						{{ ux_icon('mdi:account-multiple-outline',{class:'ux-icon mr-2'}) }}
@@ -45,49 +37,36 @@
 					</a>
 					<ul class="collapse" id="ui-elements" data-parent="#sidebar-menu">
 						<div class="sub-menu">
-
 							<li>
 								<a class="sidenav-item-link" href="{{ path('app_middle_member_add') }}">
 									{{ ux_icon('ph:plus-fill',{class:'ux-icon mr-2'}) }}
 									<span class="nav-text">{{ 'app.menu.addUser'|trans }}</span>
 								</a>
 							</li>
-
-
 							<li>
 								<a class="sidenav-item-link" href="{{ path('app_middle_member_list') }}">
-
-
 									{{ ux_icon('ic:baseline-list',{class:'ux-icon mr-2'}) }}
-
 									<span class="nav-text">{{ 'app.menu.memberList'|trans }}</span>
 								</a>
 							</li>
-
-
 							<li>
 								<a class="sidenav-item-link" href="{{ path('app_middle_link-register_list') }}">
 									{{ ux_icon('mingcute:link-fill',{class:'ux-icon mr-2'}) }}
 									<span class="nav-text">{{ 'app.menu.linkRegister'|trans }}</span>
 								</a>
 							</li>
-
 						</div>
 					</ul>
 				</li>
-
 				<li class="section-title">
 					Gestion
 				</li>
-
 				<li>
 					<a class="sidenav-item-link" href="">
 						{{ ux_icon('ix:ai',{class:'ux-icon mr-2'}) }}
 						<span class="nav-text">AI Church</span>
 					</a>
 				</li>
-
-
 				<li>
 					<a class="sidenav-item-link" href="">
 						{{ ux_icon('material-symbols:contacts',{class:'ux-icon mr-2'}) }}
@@ -95,9 +74,9 @@
 					</a>
 				</li>
 				<li>
-					<a class="sidenav-item-link" href="">
+					<a class="sidenav-item-link" href="{{ path('app_middle_budget_list') }}">
 						{{ ux_icon('mdi:account-group',{class:'ux-icon mr-2'}) }}
-						<span class="nav-text">Équipe</span>
+						<span class="nav-text">Budget</span>
 					</a>
 				</li>
 				<li>
@@ -134,13 +113,11 @@
 									<span class="nav-text">Séminaire</span>
 								</a>
 							</li>
-<li>
-	<a class="sidenav-item-link" href="">
-		<span class="nav-text">Mariage</span>
-	</a>
-</li>
-
-
+							<li>
+								<a class="sidenav-item-link" href="">
+									<span class="nav-text">Mariage</span>
+								</a>
+							</li>
 						</div>
 					</ul>
 				</li>
@@ -178,12 +155,9 @@
 									</div>
 								</ul>
 							</li>
-
 						</div>
 					</ul>
 				</li>
-
-
 				<li class="section-title">
 					Gestion financière
 				</li>

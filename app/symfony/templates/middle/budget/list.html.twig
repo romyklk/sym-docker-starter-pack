@@ -1,0 +1,45 @@
+{% extends 'base_app.html.twig' %}
+
+{% block title %}{{ 'budget.title'|trans }}{% endblock %}
+
+{% block content %}
+    <div class="row">
+        {{ include('layouts/_flash_messages.html.twig') }}
+    </div>
+
+    <div class="row">
+        <div class="col">
+            <div class="member-card__section">
+                <h5 class="member-card__section-title">Informations</h5>
+                <div class="member-card__info-grid">
+                    <div class="table-responsive">
+                        <table id="budgetTable" class="table table-product list__table">
+                            <thead>
+                                <tr>
+                                    <th>#ID</th>
+                                    <th>Somme</th>
+                                    <th>Note</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for budget in budgets %}
+                                    <tr>
+                                        <td>{{ budget.id }}</td>
+                                        <td>{{ budget.amount }}</td>
+                                        <td>{{ budget.note }}</td>
+                                        <td>
+                                            <a class="btn btn-primary">
+                                                voir
+                                            </a>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
