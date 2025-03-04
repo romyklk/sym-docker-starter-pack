@@ -9,6 +9,11 @@
 .DS_Store
 Thumbs.db
 
+###> friendsofphp/php-cs-fixer ###
+/app/symfony/.php-cs-fixer.php
+/app/symfony/.php-cs-fixer.cache
+###< friendsofphp/php-cs-fixer ###
+
 # Email spool folder
 /app/spool/*
 
