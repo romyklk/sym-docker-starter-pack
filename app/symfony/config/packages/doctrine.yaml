@@ -1,5 +1,8 @@
 doctrine:
     dbal:
+        types:
+            date: Doctrine\DBAL\Types\DateImmutableType
+
         url: '%env(resolve:DATABASE_URL)%'
 
         # IMPORTANT: You MUST configure your server version,

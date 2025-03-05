@@ -6,23 +6,22 @@ use App\Entity\User;
 use App\Form\AddMemberType;
 use App\Form\ProfilePasswordType;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bridge\Doctrine\Attribute\MapEntity;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
-use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Bridge\Doctrine\Attribute\MapEntity;
-use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
-use Symfony\Component\Security\Core\Exception\InvalidArgumentException;
 
 #[Route('middle/user/profil', name: 'app_middle_user_profil_')]
 final class UserProfilController extends AbstractController
 {
     public function __construct(
         private readonly UserPasswordHasherInterface $passwordHasher,
-        private readonly EntityManagerInterface $entityManager
-    ) {}
+        private readonly EntityManagerInterface $entityManager,
+    ) {
+    }
 
     #[Route('/account/{id}', name: 'account', methods: ['GET', 'POST'])]
     public function myAccount(#[MapEntity] ?User $user = null): Response
@@ -35,22 +34,21 @@ final class UserProfilController extends AbstractController
     #[Route('/account/{id}/change-password', name: 'change_password', methods: ['POST'])]
     public function changePassword(
         Request $request,
-        #[MapEntity] ?PasswordAuthenticatedUserInterface $user = null
+        #[MapEntity] ?User $user = null,
     ): Response {
         $form = $this->createForm(ProfilePasswordType::class);
         $form->handleRequest($request);
 
         try {
             if ($form->isSubmitted() && $form->isValid()) {
-                $user = $user ?? $this->getUser();
-                if (!$user) {
+                $currentUser = $this->getUser();
+                if (!$currentUser instanceof User) {
                     throw new AccessDeniedException('Utilisateur non connecté');
                 }
+                $user = $user ?? $currentUser;
 
                 $newPassword = $form->get('newPassword')->getData();
-                if (!$user instanceof User) {
-                    throw new InvalidArgumentException('L\'utilisateur n\'est pas valide');
-                }
+                // L'utilisateur est déjà vérifié comme étant une instance de User
                 $hashedPassword = $this->passwordHasher->hashPassword($user, $newPassword);
                 $user->setPassword($hashedPassword);
 
@@ -65,14 +63,18 @@ final class UserProfilController extends AbstractController
             $this->addFlash('error', 'Une erreur est survenue lors de la mise à jour du mot de passe');
         }
 
-        return $this->redirectToRoute('app_middle_user_profil_account', ['id' => $user?->getId() ?? $this->getUser()->getId()]);
-    }
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            throw new AccessDeniedException('Utilisateur non authentifié');
+        }
 
+        return $this->redirectToRoute('app_middle_user_profil_account', ['id' => $user?->getId() ?? $currentUser->getId()]);
+    }
 
     #[Route('/account/{id}/delete', name: 'delete_account', methods: ['POST'])]
     public function deleteAccount(
         #[MapEntity] ?User $user,
-        Request $request
+        Request $request,
     ): Response {
         try {
             if (!$user) {
@@ -80,8 +82,7 @@ final class UserProfilController extends AbstractController
             }
 
             $currentUser = $this->getUser();
-
-            if (!$currentUser || $currentUser !== $user) {
+            if (!$currentUser instanceof User || $currentUser !== $user) {
                 return $this->redirectToRoute('app_middle_user_profil_account');
             }
 
@@ -96,6 +97,7 @@ final class UserProfilController extends AbstractController
             return $this->redirectToRoute('app_login');
         } catch (\Exception $e) {
             $this->addFlash('error', 'Une erreur est survenue lors de la suppression du compte');
+
             return $this->redirectToRoute('app_middle_user_profil_account');
         }
     }
@@ -103,11 +105,11 @@ final class UserProfilController extends AbstractController
     #[Route('/account/{id}/edit', name: 'edit_account', methods: ['POST'])]
     public function editAccount(
         #[MapEntity] ?User $user,
-        Request $request
+        Request $request,
     ): Response {
         // Vérifier si l'utilisateur est connecté
         $currentUser = $this->getUser();
-        if (!$currentUser) {
+        if (!$currentUser instanceof User) {
             throw new AccessDeniedException('Vous devez être connecté pour modifier votre profil');
         }
 
@@ -145,7 +147,7 @@ final class UserProfilController extends AbstractController
         }
 
         return $this->redirectToRoute('app_middle_user_profil_account', [
-            'id' => $user->getId()
+            'id' => $user->getId(),
         ]);
     }
 

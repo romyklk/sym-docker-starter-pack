@@ -23,9 +23,7 @@
 				<div class="card-body">
 					{{ form_start(form, {
     'attr': {
-        'enctype': 'multipart/form-data',
-        'data-controller': 'upload',
-        'data-action': 'upload#handleSubmit'
+        'enctype': 'multipart/form-data'
     }
 }) }}
 						<div class="row">
@@ -125,6 +123,20 @@
 							</div>
 
 						</div>
+
+						<div class="row">
+							<div class="col-md-6 mb-3">
+								<div class="form-group">
+									{{ form_label(form.birthdate) }}
+									<span class="lead small">(optionnelle)</span>
+									{{ form_widget(form.birthdate) }}
+									<span class="text-danger">
+										{{ form_errors(form.birthdate) }}
+									</span>
+								</div>
+							</div>
+						</div>
+
 						<div class="row">
 							<div class="col-12 mb-3">
 								<div class="form-group">
@@ -164,4 +176,5 @@
 {% block javascripts %}
 	{{ parent() }}
 	<script src="{{ asset('js/dashboard.js') }}"></script>
+	<script src="{{ asset('js/member-form.js') }}"></script>
 {% endblock %}

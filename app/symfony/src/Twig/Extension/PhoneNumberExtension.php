@@ -22,7 +22,7 @@ class PhoneNumberExtension extends AbstractExtension
 
         // Supprimer tous les caractères non numériques
         $number = preg_replace('/[^0-9]/', '', $phoneNumber);
-        
+
         // Format: XX XX XX XX XX
         return trim(chunk_split($number, 2, ' '));
     }

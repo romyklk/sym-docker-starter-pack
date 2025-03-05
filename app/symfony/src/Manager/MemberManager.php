@@ -17,13 +17,16 @@ class MemberManager
     ) {
     }
 
+    /**
+     * @return array{success: bool, member: User|null, message: string}
+     */
     public function getMember(User $member, ?User $currentUser = null): array
     {
         if (!$currentUser) {
             return [
                 'success' => false,
                 'member' => null,
-                'message' => 'Utilisateur non connecté'
+                'message' => 'Utilisateur non connecté',
             ];
         }
 
@@ -31,24 +34,27 @@ class MemberManager
             return [
                 'success' => false,
                 'member' => null,
-                'message' => 'Veuillez contacter votre admin'
+                'message' => 'Veuillez contacter votre admin',
             ];
         }
 
         return [
             'success' => true,
             'member' => $member,
-            'message' => ''
+            'message' => '',
         ];
     }
 
+    /**
+     * @return array{success: bool, member: User|null, message: string}
+     */
     public function getMyAccount(User $member, ?User $currentUser = null): array
     {
         if (!$currentUser) {
             return [
                 'success' => false,
                 'member' => null,
-                'message' => 'Utilisateur non connecté'
+                'message' => 'Utilisateur non connecté',
             ];
         }
 
@@ -56,17 +62,16 @@ class MemberManager
             return [
                 'success' => false,
                 'member' => null,
-                'message' => 'Accès non autorisé'
+                'message' => 'Accès non autorisé',
             ];
         }
 
         return [
             'success' => true,
             'member' => $member,
-            'message' => ''
+            'message' => '',
         ];
     }
-
 
     public function deleteMember(User $member): void
     {

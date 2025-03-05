@@ -7,13 +7,13 @@ use App\Entity\User;
 use App\Enum\GenderEnum;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\PasswordType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
-use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
-use Symfony\Component\Validator\Constraints\IsTrue;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Validator\Constraints\IsTrue;
 
 class UserRegisterType extends AbstractType
 {
@@ -52,8 +52,8 @@ class UserRegisterType extends AbstractType
                     'class' => 'form-control',
                 ],
                 'choices' => GenderEnum::cases(),
-                'choice_label' => fn(GenderEnum $gender) => 'form.gender.'.strtolower($gender->name),
-                'choice_value' => fn(?GenderEnum $gender) => $gender?->value,
+                'choice_label' => fn (GenderEnum $gender) => 'form.gender.'.strtolower($gender->name),
+                'choice_value' => fn (?GenderEnum $gender) => $gender?->value,
                 'translation_domain' => 'messages',
                 'expanded' => false,
                 'multiple' => false,
@@ -79,25 +79,6 @@ class UserRegisterType extends AbstractType
                         'message' => 'Vous devez accepter les conditions d\'utilisation',
                     ]),
                 ],
-            ])
-            ->add('termsAccepted', CheckboxType::class, [
-                'mapped' => false,
-                'label' => 'J\'accepte les conditions d\'utilisation',
-                'constraints' => [
-                    new IsTrue([
-                        'message' => 'Vous devez accepter les conditions d\'utilisation',
-                    ]),
-                ],
-            ])
-            ->add('termsAccepted', CheckboxType::class, [
-                'mapped' => false,
-                'label' => 'J\'accepte les conditions d\'utilisation',
-                'constraints' => [
-                    new IsTrue([
-                        'message' => 'Vous devez accepter les conditions d\'utilisation',
-                    ]),
-                ],
-            ])
-        ;
+            ]);
     }
 }

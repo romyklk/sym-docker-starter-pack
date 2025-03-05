@@ -8,6 +8,7 @@ use App\Enum\GenderEnum;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use Symfony\Component\Form\Extension\Core\Type\DateType;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\TelType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
@@ -139,6 +140,18 @@ class AddMemberType extends AbstractType
                 'choice_label' => 'name',
                 'attr' => [
                     'class' => 'form-control',
+                ],
+            ])
+            ->add('birthdate', DateType::class, [
+                'label' => 'Date de naissance',
+                'required' => false,
+                'widget' => 'single_text',
+                'input' => 'datetime_immutable',
+                'html5' => true,
+                'format' => 'yyyy-MM-dd',
+                'attr' => [
+                    'class' => 'form-control',
+                    'max' => (new \DateTime())->format('Y-m-d'),
                 ],
             ])
 

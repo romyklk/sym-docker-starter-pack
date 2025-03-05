@@ -5,8 +5,6 @@ namespace App\Controller\Middle;
 use App\Entity\User;
 use App\Form\AddMemberType;
 use App\Manager\MemberManager;
-use App\Repository\UserRepository;
-use App\Service\HashIdService;
 use App\Service\MailerService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
@@ -22,9 +20,8 @@ final class MemberController extends AbstractController
         private readonly MemberManager $memberManager,
         private readonly EntityManagerInterface $entityManager,
         private readonly MailerService $mailerService,
-        private readonly UserRepository $userRepository,
-        private readonly HashIdService $hashIdService,
-    ) {}
+    ) {
+    }
 
     #[Route('/add', name: 'add')]
     public function index(Request $request): Response
@@ -40,10 +37,15 @@ final class MemberController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $result = $this->memberManager->createFromMember($member, $this->getUser());
+            $currentUser = $this->getUser();
+            if (!$currentUser instanceof User) {
+                return $this->redirectToRoute('app_middle_member_list');
+            }
+            $result = $this->memberManager->createFromMember($member, $currentUser);
 
             if (!$result['success']) {
                 $this->addFlash('error', $result['message']);
+
                 return $this->render('middle/member/add.html.twig', [
                     'form' => $form->createView(),
                 ]);
@@ -57,21 +59,20 @@ final class MemberController extends AbstractController
                     'emails/create_member_account.html.twig',
                     [
                         'member' => $member,
-                        'password' => $result['password']
+                        'password' => $result['password'],
                     ]
                 );
                 $this->addFlash('success', 'Le membre a bien été ajouté et un email avec ses identifiants lui a été envoyé');
             } catch (\Exception $e) {
-                $this->addFlash('warning', 'Le membre a été créé mais l\'envoi de l\'email a échoué. Mot de passe temporaire : ' . $result['password']);
+                $this->addFlash('warning', 'Le membre a été créé mais l\'envoi de l\'email a échoué. Mot de passe temporaire : '.$result['password']);
             }
 
             if ($request->isXmlHttpRequest()) {
                 return $this->json([
                     'success' => true,
-                    'redirect' => $this->generateUrl('app_middle_member_list')
+                    'redirect' => $this->generateUrl('app_middle_member_list'),
                 ]);
             }
-
 
             return $this->redirectToRoute('app_middle_member_list');
         }
@@ -99,10 +100,15 @@ final class MemberController extends AbstractController
     #[Route('/show/{id}', name: 'show', methods: ['GET'])]
     public function show(#[MapEntity] User $member): Response
     {
-        $result = $this->memberManager->getMember($member, $this->getUser());
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            return $this->redirectToRoute('app_middle_member_list');
+        }
+        $result = $this->memberManager->getMember($member, $currentUser);
 
         if (!$result['success']) {
             $this->addFlash('error', $result['message']);
+
             return $this->redirectToRoute('app_middle_member_list');
         }
 
@@ -114,15 +120,24 @@ final class MemberController extends AbstractController
     #[Route('/edit/{id}', name: 'edit', methods: ['GET', 'POST'])]
     public function edit(#[MapEntity] User $member, Request $request): Response
     {
-        $result = $this->memberManager->getMember($member, $this->getUser());
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            return $this->redirectToRoute('app_middle_member_list');
+        }
+        $result = $this->memberManager->getMember($member, $currentUser);
 
         if (!$result['success']) {
             $this->addFlash('error', $result['message']);
+
             return $this->redirectToRoute('app_middle_member_list');
         }
 
         $member = $result['member'];
-        $isCurrentUser = $member->getId() === $this->getUser()->getId();
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            return $this->redirectToRoute('app_middle_member_list');
+        }
+        $isCurrentUser = $member->getId() === $currentUser->getId();
 
         $form = $this->createForm(AddMemberType::class, $member);
         $form->handleRequest($request);
@@ -141,6 +156,7 @@ final class MemberController extends AbstractController
                 }
 
                 $this->addFlash('success', 'Le membre a été modifié avec succès');
+
                 return $this->redirectToRoute('app_middle_member_show', ['id' => $member->getId()]);
             } catch (\Exception $e) {
                 $this->addFlash('error', 'Une erreur est survenue lors de la modification du membre');
@@ -149,23 +165,29 @@ final class MemberController extends AbstractController
 
         return $this->render('middle/member/edit.html.twig', [
             'form' => $form->createView(),
-            'member' => $result['member']
+            'member' => $result['member'],
         ]);
     }
 
     #[Route('/delete/{id}', name: 'delete', methods: ['GET'])]
     public function delete(#[MapEntity] User $member): Response
     {
-        $result = $this->memberManager->getMember($member, $this->getUser());
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            return $this->redirectToRoute('app_middle_member_list');
+        }
+        $result = $this->memberManager->getMember($member, $currentUser);
 
         if (!$result['success']) {
             $this->addFlash('error', $result['message']);
+
             return $this->redirectToRoute('app_middle_member_list');
         }
 
         $this->memberManager->deleteMember($result['member']);
 
         $this->addFlash('success', 'Le membre a été supprimé avec succès');
+
         return $this->redirectToRoute('app_middle_member_list');
     }
 }
