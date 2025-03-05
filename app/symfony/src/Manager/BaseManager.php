@@ -13,7 +13,7 @@ class BaseManager
         public EntityManagerInterface $entityManager,
         public FlashMessageService $flashMessageService,
         public MessageBusInterface $messageBus,
-        public TranslatorInterface $translator
+        public TranslatorInterface $translator,
     ) {
     }
 }

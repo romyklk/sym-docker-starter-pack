@@ -6,16 +6,24 @@ use App\Entity\Entite;
 use App\Entity\User;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Authorization\Voter\Voter;
-use Symfony\Component\Security\Core\User\UserInterface;
 
+/**
+ * @extends Voter<string, User>
+ */
 final class UserEntiteVoter extends Voter
 {
     public const VIEW = 'VIEW_ENTITE';
     public const EDIT = 'EDIT_ENTITE';
 
+    /** @var array<string> */
+    protected array $attributes = [
+        self::VIEW,
+        self::EDIT,
+    ];
+
     protected function supports(string $attribute, mixed $subject): bool
     {
-        return in_array($attribute, [self::VIEW, self::EDIT]) && $subject instanceof Entite;
+        return in_array($attribute, [self::VIEW, self::EDIT]);
     }
 
     protected function voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token): bool
@@ -31,7 +39,6 @@ final class UserEntiteVoter extends Voter
             self::VIEW => $this->canView($user),
             default => false,
         };
-
     }
 
     private function canEdit(User $user): bool
@@ -41,7 +48,11 @@ final class UserEntiteVoter extends Voter
 
     private function canView(User $user): bool
     {
-        if ($user->getRoles() === 'ROLE_ADMIN' || $user->getRoles() === 'ROLE_SUPER_ADMIN' || $user->getEntite() !== null) {
+        if (in_array('ROLE_ADMIN', $user->getRoles()) || in_array('ROLE_SUPER_ADMIN', $user->getRoles())) {
+            return true;
+        }
+
+        if ($user->getEntite() instanceof Entite && in_array('ROLE_USER', $user->getRoles())) {
             return true;
         }
 

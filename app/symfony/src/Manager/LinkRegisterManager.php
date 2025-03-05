@@ -17,7 +17,7 @@ class LinkRegisterManager extends BaseManager
         TranslatorInterface $translator,
         FlashMessageService $flashMessageService,
         MessageBusInterface $messageBus,
-        public LinkRegisterRepository $linkRegisterRepository
+        public LinkRegisterRepository $linkRegisterRepository,
     ) {
         parent::__construct($entityManager, $flashMessageService, $messageBus, $translator);
     }

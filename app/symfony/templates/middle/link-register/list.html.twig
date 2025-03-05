@@ -1,9 +1,6 @@
 {% extends 'base_app.html.twig' %}
 
-{% block title %}
-    Gestion des liens |
-    {{ parent() }}
-{% endblock %}
+{% block title %}{{ 'app.link-register.title'|trans }}{% endblock %}
 
 {% set page_title = 'Gestion des liens' %}
 
@@ -18,7 +15,7 @@
             <div class="col-12 col-lg-12">
                 <div class="card shadow-sm">
                     <div class="card-header">
-                        <h5 class="card-title">Ajouter un lien</h5>
+                        <h5 class="card-title">{{ 'app.link-register.add'|trans }}</h5>
                     </div>
                     <div class="card-body">
                         {{ form_start(form) }}

@@ -4,7 +4,6 @@ namespace App\Manager;
 
 use App\Entity\User;
 use App\Enum\RoleEnum;
-use App\Repository\UserRepository;
 use App\Service\FlashMessageService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Messenger\MessageBusInterface;
@@ -18,7 +17,7 @@ class UserRegisterManager extends BaseManager
         TranslatorInterface $translator,
         FlashMessageService $flashMessageService,
         MessageBusInterface $messageBus,
-        private readonly UserPasswordHasherInterface $userPasswordHasher
+        private readonly UserPasswordHasherInterface $userPasswordHasher,
     ) {
         parent::__construct($entityManager, $flashMessageService, $messageBus, $translator);
     }

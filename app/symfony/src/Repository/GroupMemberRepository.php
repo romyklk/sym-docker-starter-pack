@@ -25,24 +25,19 @@ class GroupMemberRepository extends ServiceEntityRepository
     public function listGroupByEntite(Entite $entite): array
     {
         return $this->createQueryBuilder(self::ALIAS)
-            ->leftJoin(self::ALIAS . '.entite', 'entite')
+            ->leftJoin(self::ALIAS.'.entite', 'entite')
             ->where('entite = :entity')
             ->setParameter('entity', $entite)
             ->getQuery()
             ->getResult();
     }
 
-    /**
-     * @param \App\Entity\Entite $entite
-     * @param string $name
-     * @return bool
-     */
     public function ifNameGroupIsAlreadyUsed(Entite $entite, string $name): bool
     {
         return (bool) $this->createQueryBuilder(self::ALIAS)
-            ->leftJoin(self::ALIAS . '.entite', 'entite')
+            ->leftJoin(self::ALIAS.'.entite', 'entite')
             ->where('entite = :entity')
-            ->andWhere(self::ALIAS . '.name = :name')
+            ->andWhere(self::ALIAS.'.name = :name')
             ->setParameter('entity', $entite)
             ->setParameter('name', $name)
             ->getQuery()

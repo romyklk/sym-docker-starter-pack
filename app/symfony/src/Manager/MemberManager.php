@@ -19,7 +19,7 @@ class MemberManager extends BaseManager
         FlashMessageService $flashMessageService,
         MessageBusInterface $messageBus,
         private UserRepository $userRepository,
-        private readonly UserPasswordHasherInterface $userPasswordHasher
+        private readonly UserPasswordHasherInterface $userPasswordHasher,
     ) {
         parent::__construct($entityManager, $flashMessageService, $messageBus, $translator);
     }

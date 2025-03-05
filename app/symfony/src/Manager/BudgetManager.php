@@ -18,7 +18,7 @@ class BudgetManager extends BaseManager
         TranslatorInterface $translator,
         FlashMessageService $flashMessageService,
         MessageBusInterface $messageBus,
-        public BudgetRepository $budgetRepository
+        public BudgetRepository $budgetRepository,
     ) {
         parent::__construct($entityManager, $flashMessageService, $messageBus, $translator);
     }

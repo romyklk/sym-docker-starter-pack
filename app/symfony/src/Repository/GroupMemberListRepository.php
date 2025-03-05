@@ -26,27 +26,22 @@ class GroupMemberListRepository extends ServiceEntityRepository
     public function listMemberByGroup(GroupMember $group): array
     {
         return $this->createQueryBuilder(self::ALIAS)
-            ->leftJoin(self::ALIAS . '.groupe', 'group')
-            ->where('group = :group')
-            ->setParameter('group', $group)
+            ->leftJoin(self::ALIAS.'.groupe', 'groupe')
+            ->where('groupe = :groupe')
+            ->setParameter('groupe', $group)
             ->getQuery()
             ->getResult();
     }
 
-    /**
-     * @param \App\Entity\GroupMember $groupMember
-     * @param \App\Entity\User $member
-     * @return \App\Entity\GroupMemberList|null
-     */
     public function ifMemberIsset(GroupMember $groupMember, User $member): ?GroupMemberList
     {
         return $this->createQueryBuilder(self::ALIAS)
-            ->leftJoin(self::ALIAS . '.groupe', 'group')
-            ->leftJoin(self::ALIAS . '.member', 'member')
-            ->where('group = :group')
-            ->andWhere('member = :member')
-            ->setParameter('group', $groupMember)
-            ->setParameter('member', $member)
+            ->leftJoin(self::ALIAS.'.groupe', 'g')
+            ->leftJoin(self::ALIAS.'.member', 'm')
+            ->andWhere('g.id = :group')
+            ->andWhere('m.id = :member')
+            ->setParameter('group', $groupMember->getId())
+            ->setParameter('member', $member->getId())
             ->getQuery()
             ->getOneOrNullResult();
     }

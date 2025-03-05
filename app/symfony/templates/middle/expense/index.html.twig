@@ -1,8 +1,24 @@
 {% extends 'base_app.html.twig' %}
 
-{% block title %}Hello ExpenseController!{% endblock %}
+{% block title %}{{ 'app.expense.title'|trans }}{% endblock %}
 
-{% block body %}
-<div class="example-wrapper">
-</div>
+{% block content %}
+    <div class="row">
+        {{ include('layouts/_flash_messages.html.twig') }}
+    </div>
+
+    <div class="row">
+        <div class="col">
+            <div class="member-card__section">
+                <h5 class="member-card__section-title">{{ 'app.expense.title_edit'|trans }}</h5>
+                <div class="member-card__form_edit">
+                    {{ form_start(form) }}
+                    {{ form_row(form.name) }}
+                    {{ form_row(form.amount) }}
+                    <button type="submit" class="btn btn-primary">{{ 'app.expense.btn.add'|trans }}</button>
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+    </div>
 {% endblock %}

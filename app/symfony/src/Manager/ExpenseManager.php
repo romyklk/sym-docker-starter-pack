@@ -17,7 +17,7 @@ class ExpenseManager extends BaseManager
         TranslatorInterface $translator,
         FlashMessageService $flashMessageService,
         MessageBusInterface $messageBus,
-        public ExpenseRepository $expenseRepository
+        public ExpenseRepository $expenseRepository,
     ) {
         parent::__construct($entityManager, $flashMessageService, $messageBus, $translator);
     }

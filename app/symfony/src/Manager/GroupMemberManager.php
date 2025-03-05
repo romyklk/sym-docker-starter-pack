@@ -17,7 +17,7 @@ class GroupMemberManager extends BaseManager
         TranslatorInterface $translator,
         FlashMessageService $flashMessageService,
         MessageBusInterface $messageBus,
-        public GroupMemberRepository $groupMemberRepository
+        public GroupMemberRepository $groupMemberRepository,
     ) {
         parent::__construct($entityManager, $flashMessageService, $messageBus, $translator);
     }
@@ -34,11 +34,15 @@ class GroupMemberManager extends BaseManager
     {
         $this->entityManager->persist($groupMember);
         $this->entityManager->flush();
+
+        $this->flashMessageService->addFlashMessage(FlashMessageService::TYPE_SUCCESS, 'group_member.create.success');
     }
 
     public function delete(GroupMember $groupMember): void
     {
         $this->entityManager->remove($groupMember);
         $this->entityManager->flush();
+
+        $this->flashMessageService->addFlashMessage(FlashMessageService::TYPE_SUCCESS, 'group_member.delete.success');
     }
 }
