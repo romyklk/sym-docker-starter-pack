@@ -7,16 +7,19 @@ use App\Entity\Expense;
 use App\Repository\ExpenseRepository;
 use App\Service\FlashMessageService;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-class ExpenseManager
+class ExpenseManager extends BaseManager
 {
     public function __construct(
-        public EntityManagerInterface $entityManager,
+        EntityManagerInterface $entityManager,
+        TranslatorInterface $translator,
+        FlashMessageService $flashMessageService,
+        MessageBusInterface $messageBus,
         public ExpenseRepository $expenseRepository,
-        public TranslatorInterface $translator,
-        public FlashMessageService $flashMessageService,
     ) {
+        parent::__construct($entityManager, $flashMessageService, $messageBus, $translator);
     }
 
     /**

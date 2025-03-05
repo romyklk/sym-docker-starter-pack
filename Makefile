@@ -32,6 +32,9 @@ docker-down: ## docker down
 php-cs-fixer: ## php-cs-fixer
 	$(DOCKER_DEV) exec apache vendor/bin/php-cs-fixer fix src
 
+twig-cs-fixer: ## twig-cs-fixer
+	$(DOCKER_DEV) exec apache vendor/bin/twig-cs-fixer lint --fix templates
+
 phpstan: ## phpstan
 	$(DOCKER_DEV) exec apache vendor/bin/phpstan analyse src --configuration=phpstan.neon
 

@@ -1,68 +1,64 @@
 {% extends 'base_app.html.twig' %}
 
-{% block title %}
-	Dashboard 
-{% endblock %}
+{% block title %}Dashboard{% endblock %}
 
 {% block content %}
-	<!-- Top Statistics -->
-	<div class="container-fluid px-0">
-		<div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3">
-			<div class="col mt-2">
-				<div class="stats-card h-100 p-4">
-					<h6 class="text-muted fs-6 mb-3">Membres Actifs</h6>
-					<div class="d-flex align-items-center mb-2">
-						<h2 class="fs-1 fw-bold mb-0">2,845</h2>
-						<span class="trend-indicator trend-up ms-2">
-							<i class="mdi mdi-arrow-up-bold"></i>
-							<span class="fs-6">12.5%</span>
-						</span>
-					</div>
-					<small class="text-muted fs-7">vs mois dernier</small>
-				</div>
-			</div>
-			<div class="col mt-2">
-				<div class="stats-card h-100 p-4">
-					<h6 class="text-muted fs-6 mb-3">Budget</h6>
-					<div class="d-flex align-items-center mb-2">
-						<h2 class="fs-1 fw-bold mb-0">48.2k €</h2>
-						<span class="trend-indicator trend-up ms-2">
-							<i class="mdi mdi-arrow-up-bold"></i>
-							<span class="fs-6">8.2%</span>
-						</span>
-					</div>
-					<small class="text-muted fs-7">vs mois dernier</small>
-				</div>
-			</div>
-			<div class="col mt-2">
-				<div class="stats-card h-100 p-4">
-					<h6 class="text-muted fs-6 mb-3">Evolution</h6>
-					<div class="d-flex align-items-center mb-2">
-						<h2 class="fs-1 fw-bold mb-0">2.4%</h2>
-						<span class="trend-indicator trend-down ms-2">
-							<i class="mdi mdi-arrow-down-bold"></i>
-							<span class="fs-6">0.5%</span>
-						</span>
-					</div>
-					<small class="text-muted fs-7">vs mois dernier</small>
-				</div>
-			</div>
-			<div class="col mt-2">
-				<div class="stats-card h-100 p-4">
-					<h6 class="text-muted fs-6 mb-3">Dons</h6>
-					<div class="d-flex align-items-center mb-2">
-						<h2 class="fs-1 fw-bold mb-0">856 €</h2>
-						<span class="trend-indicator trend-up ms-2">
-							<i class="mdi mdi-arrow-up-bold"></i>
-							<span class="fs-6">4.8%</span>
-						</span>
-					</div>
-					<small class="text-muted fs-7">vs mois dernier</small>
-				</div>
-			</div>
-		</div>
-	</div>
-
-
+    <!-- Top Statistics -->
+    <div class="container-fluid px-0">
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3">
+            <div class="col mt-2">
+                <div class="stats-card h-100 p-4">
+                    <h6 class="text-muted fs-6 mb-3">Membres Actifs</h6>
+                    <div class="d-flex align-items-center mb-2">
+                        <h2 class="fs-1 fw-bold mb-0">2,845</h2>
+                        <span class="trend-indicator trend-up ms-2">
+                            <i class="mdi mdi-arrow-up-bold"></i>
+                            <span class="fs-6">12.5%</span>
+                        </span>
+                    </div>
+                    <small class="text-muted fs-7">vs mois dernier</small>
+                </div>
+            </div>
+            <div class="col mt-2">
+                <div class="stats-card h-100 p-4">
+                    <h6 class="text-muted fs-6 mb-3">Budget</h6>
+                    <div class="d-flex align-items-center mb-2">
+                        <h2 class="fs-1 fw-bold mb-0">48.2k €</h2>
+                        <span class="trend-indicator trend-up ms-2">
+                            <i class="mdi mdi-arrow-up-bold"></i>
+                            <span class="fs-6">8.2%</span>
+                        </span>
+                    </div>
+                    <small class="text-muted fs-7">vs mois dernier</small>
+                </div>
+            </div>
+            <div class="col mt-2">
+                <div class="stats-card h-100 p-4">
+                    <h6 class="text-muted fs-6 mb-3">Evolution</h6>
+                    <div class="d-flex align-items-center mb-2">
+                        <h2 class="fs-1 fw-bold mb-0">2.4%</h2>
+                        <span class="trend-indicator trend-down ms-2">
+                            <i class="mdi mdi-arrow-down-bold"></i>
+                            <span class="fs-6">0.5%</span>
+                        </span>
+                    </div>
+                    <small class="text-muted fs-7">vs mois dernier</small>
+                </div>
+            </div>
+            <div class="col mt-2">
+                <div class="stats-card h-100 p-4">
+                    <h6 class="text-muted fs-6 mb-3">Dons</h6>
+                    <div class="d-flex align-items-center mb-2">
+                        <h2 class="fs-1 fw-bold mb-0">856 €</h2>
+                        <span class="trend-indicator trend-up ms-2">
+                            <i class="mdi mdi-arrow-up-bold"></i>
+                            <span class="fs-6">4.8%</span>
+                        </span>
+                    </div>
+                    <small class="text-muted fs-7">vs mois dernier</small>
+                </div>
+            </div>
+        </div>
+    </div>
 
 {% endblock %}

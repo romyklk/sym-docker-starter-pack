@@ -11,15 +11,16 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-class BudgetManager
+class BudgetManager extends BaseManager
 {
     public function __construct(
-        public EntityManagerInterface $entityManager,
+        EntityManagerInterface $entityManager,
+        TranslatorInterface $translator,
+        FlashMessageService $flashMessageService,
+        MessageBusInterface $messageBus,
         public BudgetRepository $budgetRepository,
-        public TranslatorInterface $translator,
-        public FlashMessageService $flashMessageService,
-        public MessageBusInterface $messageBus,
     ) {
+        parent::__construct($entityManager, $flashMessageService, $messageBus, $translator);
     }
 
     /**

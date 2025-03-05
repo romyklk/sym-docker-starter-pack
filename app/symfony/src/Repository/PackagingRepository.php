@@ -11,33 +11,10 @@ use Doctrine\Persistence\ManagerRegistry;
  */
 class PackagingRepository extends ServiceEntityRepository
 {
+    public const ALIAS = 'packaging';
+
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, Packaging::class);
     }
-
-    //    /**
-    //     * @return Packaging[] Returns an array of Packaging objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('p')
-    //            ->andWhere('p.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('p.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
-
-    //    public function findOneBySomeField($value): ?Packaging
-    //    {
-    //        return $this->createQueryBuilder('p')
-    //            ->andWhere('p.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
 }

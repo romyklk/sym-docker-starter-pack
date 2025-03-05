@@ -1,96 +1,96 @@
 {% extends 'base.html.twig' %}
 
 {% block title %}
-	Inscription
+    Inscription
 {% endblock %}
 
 {% block body %}
 <div class="container-fluid px-4 py-5 d-flex align-items-center justify-content-center min-vh-100">
-	<div class="row justify-content-center w-100">
-		<div class="col-12 col-md-8 col-lg-7">
-			<div class="row mb-4">
-				{{ include('layouts/_flash_messages.html.twig') }}
-			</div>
-			<div class="register__card">
-				<div class="register__card-header text-center" style="background-color: #4B0082;">
-					<h2 class="mb-0 text-white">
-						Inscrivez-vous
-					</h2>
-					<p class="text-white mt-2 mb-0 ">pour accéder à l'application</p>
-				</div>
-				<div class="card-body p-5" data-turbo="false">
-					{{ form_start(form) }}
-					<div class="row g-4">
-						<div class="col-md-6">
-							<div class="form-group">
-								{{ form_label(form.fonction, 'Rôle dans l\'église', {'label_attr': {'class': 'register__form-label'}}) }}
-									<div class="register__form-floating">
-										{{ ux_icon('bi:person-badge') }}
-										{{ form_widget(form.fonction, {'attr': {'class': 'register__form-select register__form-control--icon', 'autocomplete': 'organization-title'}}) }}
-									</div>
-								</div>
-							</div>
-							<div class="col-md-6">
-								<div class="form-group">
-									{{ form_label(form.gender, 'Genre', {'label_attr': {'class': 'register__form-label'}}) }}
-									<div class="register__form-floating">
-										{{ ux_icon('bi:gender-trans') }}
-										{{ form_widget(form.gender, {'attr': {'class': 'register__form-select register__form-control--icon', 'autocomplete': 'sex'}}) }}
-									</div>
-								</div>
-							</div>
+    <div class="row justify-content-center w-100">
+        <div class="col-12 col-md-8 col-lg-7">
+            <div class="row mb-4">
+                {{ include('layouts/_flash_messages.html.twig') }}
+            </div>
+            <div class="register__card">
+                <div class="register__card-header text-center" style="background-color: #4B0082;">
+                    <h2 class="mb-0 text-white">
+                        Inscrivez-vous
+                    </h2>
+                    <p class="text-white mt-2 mb-0 ">pour accéder à l'application</p>
+                </div>
+                <div class="card-body p-5" data-turbo="false">
+                    {{ form_start(form) }}
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                {{ form_label(form.fonction, 'Rôle dans l\'église', {label_attr: {class: 'register__form-label'}}) }}
+                                    <div class="register__form-floating">
+                                        {{ ux_icon('bi:person-badge') }}
+                                        {{ form_widget(form.fonction, {attr: {class: 'register__form-select register__form-control--icon', autocomplete: 'organization-title'}}) }}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    {{ form_label(form.gender, 'Genre', {label_attr: {class: 'register__form-label'}}) }}
+                                    <div class="register__form-floating">
+                                        {{ ux_icon('bi:gender-trans') }}
+                                        {{ form_widget(form.gender, {attr: {class: 'register__form-select register__form-control--icon', autocomplete: 'sex'}}) }}
+                                    </div>
+                                </div>
+                            </div>
 
-							<div class="col-md-6">
-								<div class="form-group">
-									{{ form_label(form.firstName, 'Prénom', {'label_attr': {'class': 'register__form-label'}}) }}
-									<div class="register__form-floating">
-										{{ ux_icon('bi:person') }}
-										{{ form_widget(form.firstName, {'attr': {'class': 'register__form-control register__form-control--icon', 'placeholder': 'John', 'autocomplete': 'given-name'}}) }}
-									</div>
-								</div>
-							</div>
-							<div class="col-md-6">
-								<div class="form-group">
-									{{ form_label(form.lastName, 'Nom', {'label_attr': {'class': 'register__form-label'}}) }}
-									<div class="register__form-floating">
-										{{ ux_icon('bi:person') }}
-										{{ form_widget(form.lastName, {'attr': {'class': 'register__form-control register__form-control--icon', 'placeholder': 'DOE', 'autocomplete': 'family-name'}}) }}
-									</div>
-								</div>
-							</div>
-							<div class="col-md-6">
-								<div class="form-group">
-									{{ form_label(form.email, 'Email', {'label_attr': {'class': 'register__form-label'}}) }}
-									<div class="register__form-floating">
-										{{ ux_icon('bi:envelope') }}
-										{{ form_widget(form.email, {'attr': {'class': 'register__form-control register__form-control--icon', 'placeholder': 'exemple@email.com', 'autocomplete': 'email'}}) }}
-									</div>
-								</div>
-							</div>
-							<div class="col-md-6">
-								<div class="form-group">
-									{{ form_label(form.password, 'Mot de passe', {'label_attr': {'class': 'register__form-label'}}) }}
-									<div class="register__form-floating">
-										{{ ux_icon('bi:lock') }}
-										{{ form_widget(form.password, {'attr': {'class': 'register__form-control register__form-control--icon', 'placeholder': 'Votre mot de passe', 'autocomplete': 'new-password'}}) }}
-									</div>
-								</div>
-							</div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    {{ form_label(form.firstName, 'Prénom', {label_attr: {class: 'register__form-label'}}) }}
+                                    <div class="register__form-floating">
+                                        {{ ux_icon('bi:person') }}
+                                        {{ form_widget(form.firstName, {attr: {class: 'register__form-control register__form-control--icon', placeholder: 'John', autocomplete: 'given-name'}}) }}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    {{ form_label(form.lastName, 'Nom', {label_attr: {class: 'register__form-label'}}) }}
+                                    <div class="register__form-floating">
+                                        {{ ux_icon('bi:person') }}
+                                        {{ form_widget(form.lastName, {attr: {class: 'register__form-control register__form-control--icon', placeholder: 'DOE', autocomplete: 'family-name'}}) }}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    {{ form_label(form.email, 'Email', {label_attr: {class: 'register__form-label'}}) }}
+                                    <div class="register__form-floating">
+                                        {{ ux_icon('bi:envelope') }}
+                                        {{ form_widget(form.email, {attr: {class: 'register__form-control register__form-control--icon', placeholder: 'exemple@email.com', autocomplete: 'email'}}) }}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    {{ form_label(form.password, 'Mot de passe', {label_attr: {class: 'register__form-label'}}) }}
+                                    <div class="register__form-floating">
+                                        {{ ux_icon('bi:lock') }}
+                                        {{ form_widget(form.password, {attr: {class: 'register__form-control register__form-control--icon', placeholder: 'Votre mot de passe', autocomplete: 'new-password'}}) }}
+                                    </div>
+                                </div>
+                            </div>
 
-							<div class="col-12 mt-4">
-								<button type="submit" class="register__btn btn-primary">S'inscrire</button>
-							</div>
+                            <div class="col-12 mt-4">
+                                <button type="submit" class="register__btn btn-primary">S'inscrire</button>
+                            </div>
 <div class="col-12 mt-4">
-	<p class="text-center mb-0">
-		Vous avez déjà un compte ? <a href="{{ path('app_login') }}" class="register__login-link">Connectez-vous</a>
-	</p>
+    <p class="text-center mb-0">
+        Vous avez déjà un compte ? <a href="{{ path('app_login') }}" class="register__login-link">Connectez-vous</a>
+    </p>
 </div>
 
-						</div>
-						{{ form_end(form) }}
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		{% endblock %}
+                        </div>
+                        {{ form_end(form) }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endblock %}

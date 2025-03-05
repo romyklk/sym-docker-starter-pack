@@ -1,107 +1,99 @@
 {% extends 'base_app.html.twig' %}
 
-{% block title %}
-	Gestion des liens |
-	{{ parent() }}
-{% endblock %}
-
+{% block title %}{{ 'app.link-register.title'|trans }}{% endblock %}
 
 {% set page_title = 'Gestion des liens' %}
 
-
 {% block content %}
 
-	<div class="container-fluid px-0">
-		<div class="row">
-			{{ include('layouts/_flash_messages.html.twig') }}
-		</div>
+    <div class="container-fluid px-0">
+        <div class="row">
+            {{ include('layouts/_flash_messages.html.twig') }}
+        </div>
 
-		<div class="row g-4">
-			<div class="col-12 col-lg-12">
-				<div class="card shadow-sm">
-					<div class="card-header">
-						<h5 class="card-title">Ajouter un lien</h5>
-					</div>
-					<div class="card-body">
-						{{ form_start(form) }}
-						<div class="row">
-							<div class="col-md-8 mb-3 mb-md-0">
-								{{ form_row(form.expireDate) }}
-							</div>
-							<div class="col-md-4 d-flex align-items-end">
-								<button type="submit" class="btn btn-primary shadow-sm w-100">
-									<i class="mdi mdi-plus-circle me-1"></i>
-									Ajouter
-								</button>
-							</div>
-						</div>
-						{{ form_end(form) }}
-					</div>
-				</div>
-			</div>
-			<div class="col-12 col-lg-12">
-				<div class="card shadow-sm">
-					<div class="card-header">
-						<h5 class="card-title">Liste des liens</h5>
-					</div>
-					<div class="card-body">
-						<div class="table-responsive">
-							<table class="table table-hover align-middle link_table">
-								<thead>
-									<tr>
-										<th class="text-center index-column">#</th>
-										<th>Lien d'inscription</th>
-										<th class="text-center date-column">Date d'expiration</th>
-										<th class="text-center">Statut</th>
-									</tr>
-								</thead>
-								<tbody>
-									{% for link in links %}
-										<tr>
-											<td class="text-center index-column">{{ loop.index }}</td>
-											<td>
-												<span class="link_text">{{ url('app_middle_user_register', {'token': link.token}) }}</span>
+        <div class="row g-4">
+            <div class="col-12 col-lg-12">
+                <div class="card shadow-sm">
+                    <div class="card-header">
+                        <h5 class="card-title">{{ 'app.link-register.add'|trans }}</h5>
+                    </div>
+                    <div class="card-body">
+                        {{ form_start(form) }}
+                        <div class="row">
+                            <div class="col-md-8 mb-3 mb-md-0">
+                                {{ form_row(form.expireDate) }}
+                            </div>
+                            <div class="col-md-4 d-flex align-items-end">
+                                <button type="submit" class="btn btn-primary shadow-sm w-100">
+                                    <i class="mdi mdi-plus-circle me-1"></i>
+                                    Ajouter
+                                </button>
+                            </div>
+                        </div>
+                        {{ form_end(form) }}
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-lg-12">
+                <div class="card shadow-sm">
+                    <div class="card-header">
+                        <h5 class="card-title">Liste des liens</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle link_table">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center index-column">#</th>
+                                        <th>Lien d'inscription</th>
+                                        <th class="text-center date-column">Date d'expiration</th>
+                                        <th class="text-center">Statut</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for link in links %}
+                                        <tr>
+                                            <td class="text-center index-column">{{ loop.index }}</td>
+                                            <td>
+                                                <span class="link_text">{{ url('app_middle_user_register', {token: link.token}) }}</span>
 
-												<i class="mdi mdi-content-copy ms-2 link_copy-button"></i>
-											</td>
-											<td class="text-center date-column">{{ link.expireDate ? link.expireDate|date('d/m/Y') : 'N/A' }}</td>
-											<td class="text-center">
-												{% set is_expired = link.expireDate ? link.expireDate < date() : false %}
-												<span class="link_badge {% if is_expired %}bg-danger{% else %}bg-success{% endif %} text-white">
-													{{ is_expired ? 'Expiré' : 'Valide' }}
-												</span>
-											</td>
-										</tr>
-									{% else %}
-										<tr>
-											<td colspan="4" class="text-center">Aucun lien d'inscription trouvé</td>
-										</tr>
-									{% endfor %}
-								</tbody>
+                                                <i class="mdi mdi-content-copy ms-2 link_copy-button"></i>
+                                            </td>
+                                            <td class="text-center date-column">{{ link.expireDate ? link.expireDate|date('d/m/Y') : 'N/A' }}</td>
+                                            <td class="text-center">
+                                                {% set is_expired = link.expireDate ? link.expireDate < date() : false %}
+                                                <span class="link_badge {% if is_expired %}bg-danger{% else %}bg-success{% endif %} text-white">
+                                                    {{ is_expired ? 'Expiré' : 'Valide' }}
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    {% else %}
+                                        <tr>
+                                            <td colspan="4" class="text-center">Aucun lien d'inscription trouvé</td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
 
-							</tbody>
-						</table>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
 {% endblock %}
 
-
 {% block javascripts %}
-	{{ parent() }}
-	<script>
-		document.addEventListener('DOMContentLoaded', () => {
+    {{ parent() }}
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
 const table = document.querySelector('.link_table');
 
 table.addEventListener('click', async (event) => {
 const copyButton = event.target.closest('.link_copy-button');
-if (! copyButton) 
+if (! copyButton)
 return;
-
 
 try {
 const linkText = copyButton.previousElementSibling.textContent;
@@ -164,5 +156,5 @@ setTimeout(() => errorTooltip.remove(), 2000);
 }
 });
 });
-	</script>
+    </script>
 {% endblock %}
