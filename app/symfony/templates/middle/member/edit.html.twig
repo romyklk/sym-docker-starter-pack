@@ -1,8 +1,8 @@
 {% extends 'base_app.html.twig' %}
 
 {% block title %}
-	Modifier un membre |
-	{{ parent() }}
+    Modifier un membre |
+    {{ parent() }}
 {% endblock %}
 
 {% set page_title = 'Modification d\'un membre' %}
@@ -16,7 +16,7 @@
         <div class="col-lg-10">
             <div class="card card-default">
                 <div class="card-body" data-turbo="false">
-                    {{ form_start(form, {'attr': {'enctype': 'multipart/form-data'}}) }}
+                    {{ form_start(form, {attr: {enctype: 'multipart/form-data'}}) }}
                     <div class="text-center mb-4">
                         <div class="mb-3">
                             <div id="preview-wrapper" class="mt-3">
@@ -24,7 +24,7 @@
                                     <img src="{{ vich_uploader_asset(member, 'pictureFile') }}" class="rounded-circle" alt="Photo du Membre" style="width: 200px; height: 200px; object-fit: cover">
                                     <div class="mt-2">
                                         <label for="{{ form.pictureFile.delete.vars.id }}" class="form-check-label">Supprimer la photo actuelle</label>
-                                        {{ form_widget(form.pictureFile.delete, {'attr': {'class': 'form-check-input mx-2'}}) }}
+                                        {{ form_widget(form.pictureFile.delete, {attr: {class: 'form-check-input mx-2'}}) }}
                                     </div>
                                 {% endif %}
                                 <div id="new-image-preview" style="display: none;">
@@ -45,7 +45,7 @@
                                     <i class="mdi mdi-cloud-upload"></i>
                                     <p>Déposez votre image ici ou cliquez pour sélectionner</p>
                                 </div>
-                                {{ form_widget(form.pictureFile.file, {'attr': {'class': 'position-absolute w-100 h-100 opacity-0', 'style': 'top: 0; left: 0; cursor: pointer;'}}) }}
+                                {{ form_widget(form.pictureFile.file, {attr: {class: 'position-absolute w-100 h-100 opacity-0', style: 'top: 0; left: 0; cursor: pointer;'}}) }}
                             </div>
                         </div>
                     </div>

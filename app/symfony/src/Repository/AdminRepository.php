@@ -11,6 +11,8 @@ use Doctrine\Persistence\ManagerRegistry;
  */
 class AdminRepository extends ServiceEntityRepository
 {
+    public const ALIAS = 'admin';
+
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, Admin::class);

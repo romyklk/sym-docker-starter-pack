@@ -5,14 +5,21 @@ namespace App\Manager;
 use App\Entity\LinkRegister;
 use App\Entity\User;
 use App\Repository\LinkRegisterRepository;
+use App\Service\FlashMessageService;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\Messenger\MessageBusInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
-class LinkRegisterManager
+class LinkRegisterManager extends BaseManager
 {
     public function __construct(
-        private EntityManagerInterface $entityManager,
-        private LinkRegisterRepository $linkRegisterRepository,
+        EntityManagerInterface $entityManager,
+        TranslatorInterface $translator,
+        FlashMessageService $flashMessageService,
+        MessageBusInterface $messageBus,
+        public LinkRegisterRepository $linkRegisterRepository
     ) {
+        parent::__construct($entityManager, $flashMessageService, $messageBus, $translator);
     }
 
     /**

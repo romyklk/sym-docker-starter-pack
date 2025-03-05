@@ -11,33 +11,10 @@ use Doctrine\Persistence\ManagerRegistry;
  */
 class StorieOperationRepository extends ServiceEntityRepository
 {
+    public const ALIAS = 'storie_operation';
+
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, StorieOperation::class);
     }
-
-    //    /**
-    //     * @return StorieOperation[] Returns an array of StorieOperation objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('s')
-    //            ->andWhere('s.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('s.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
-
-    //    public function findOneBySomeField($value): ?StorieOperation
-    //    {
-    //        return $this->createQueryBuilder('s')
-    //            ->andWhere('s.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
 }
