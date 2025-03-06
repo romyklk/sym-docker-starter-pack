@@ -30,16 +30,12 @@ class Fonction
     #[ORM\OneToMany(targetEntity: User::class, mappedBy: 'fonction')]
     private Collection $users;
 
-    /**
-     * @var Collection<int, CategoryFonction>
-     */
-    #[ORM\OneToMany(targetEntity: CategoryFonction::class, mappedBy: 'fonction')]
-    private Collection $categoryFonctions;
+    #[ORM\ManyToOne(inversedBy: 'fonctions')]
+    private ?CategoryFonction $category = null;
 
     public function __construct()
     {
         $this->users = new ArrayCollection();
-        $this->categoryFonctions = new ArrayCollection();
     }
 
     public function __toString(): string
@@ -106,32 +102,14 @@ class Fonction
         return $this;
     }
 
-    /**
-     * @return Collection<int, CategoryFonction>
-     */
-    public function getCategoryFonctions(): Collection
+    public function getCategory(): ?CategoryFonction
     {
-        return $this->categoryFonctions;
+        return $this->category;
     }
 
-    public function addCategoryFonction(CategoryFonction $categoryFonction): static
+    public function setCategory(?CategoryFonction $category): static
     {
-        if (!$this->categoryFonctions->contains($categoryFonction)) {
-            $this->categoryFonctions->add($categoryFonction);
-            $categoryFonction->setFonction($this);
-        }
-
-        return $this;
-    }
-
-    public function removeCategoryFonction(CategoryFonction $categoryFonction): static
-    {
-        if ($this->categoryFonctions->removeElement($categoryFonction)) {
-            // set the owning side to null (unless already changed)
-            if ($categoryFonction->getFonction() === $this) {
-                $categoryFonction->setFonction(null);
-            }
-        }
+        $this->category = $category;
 
         return $this;
     }

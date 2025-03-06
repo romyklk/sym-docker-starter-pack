@@ -1,4 +1,13 @@
 app:
+    amin:
+        menu:
+            user: "User"
+            admin: "Administrator"
+            packaging: "Packaging"
+            category_fonction: "Category of function"
+            fonction: "Function"
+            entite: "Entity"
+            organization: "Organisation"
     menu:
         linkRegister: "Link Register"
         addUser: "Add User"

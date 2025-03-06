@@ -1,4 +1,14 @@
 app:
+    amin:
+        menu:
+            user: "Utilisateurs"
+            admin: "Administrateurs"
+            packaging: "Emballages"
+            category_fonction: "Catégorie de fonction"
+            fonction: "Fonctions"
+            entite: "Entités"
+            organization: "Organisations"
+
     menu:
         linkRegister: "Lien d'inscription"
         addUser: "Ajout d'un membre"

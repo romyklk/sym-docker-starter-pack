@@ -4,6 +4,8 @@ namespace App\Entity;
 
 use App\Entity\Traits\TimestampableTrait;
 use App\Repository\CategoryFonctionRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: CategoryFonctionRepository::class)]
@@ -19,8 +21,21 @@ class CategoryFonction
     #[ORM\Column(length: 255)]
     private ?string $name = null;
 
-    #[ORM\ManyToOne(inversedBy: 'categoryFonctions')]
-    private ?Fonction $fonction = null;
+    /**
+     * @var Collection<int, Fonction>
+     */
+    #[ORM\OneToMany(targetEntity: Fonction::class, mappedBy: 'category')]
+    private Collection $fonctions;
+
+    public function __construct()
+    {
+        $this->fonctions = new ArrayCollection();
+    }
+
+    public function __toString(): string
+    {
+        return $this->name;
+    }
 
     public function getId(): ?int
     {
@@ -39,14 +54,32 @@ class CategoryFonction
         return $this;
     }
 
-    public function getFonction(): ?Fonction
+    /**
+     * @return Collection<int, Fonction>
+     */
+    public function getFonctions(): Collection
     {
-        return $this->fonction;
+        return $this->fonctions;
     }
 
-    public function setFonction(?Fonction $fonction): static
+    public function addFonction(Fonction $fonction): static
     {
-        $this->fonction = $fonction;
+        if (!$this->fonctions->contains($fonction)) {
+            $this->fonctions->add($fonction);
+            $fonction->setCategory($this);
+        }
+
+        return $this;
+    }
+
+    public function removeFonction(Fonction $fonction): static
+    {
+        if ($this->fonctions->removeElement($fonction)) {
+            // set the owning side to null (unless already changed)
+            if ($fonction->getCategory() === $this) {
+                $fonction->setCategory(null);
+            }
+        }
 
         return $this;
     }
