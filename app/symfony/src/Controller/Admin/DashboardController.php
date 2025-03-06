@@ -2,6 +2,13 @@
 
 namespace App\Controller\Admin;
 
+use App\Entity\Admin;
+use App\Entity\CategoryFonction;
+use App\Entity\Entite;
+use App\Entity\Fonction;
+use App\Entity\Organization;
+use App\Entity\Packaging;
+use App\Entity\User;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\MenuItem;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractDashboardController;
@@ -25,6 +32,12 @@ class DashboardController extends AbstractDashboardController
     public function configureMenuItems(): iterable
     {
         yield MenuItem::linkToDashboard('Dashboard', 'fa fa-home');
-        // yield MenuItem::linkToCrud('The Label', 'fas fa-list', EntityClass::class);
+        yield MenuItem::linkToCrud('app.amin.menu.user', 'fas fa-list', User::class);
+        yield MenuItem::linkToCrud('app.amin.menu.admin', 'fas fa-list', Admin::class);
+        yield MenuItem::linkToCrud('app.amin.menu.packaging', 'fas fa-list', Packaging::class);
+        yield MenuItem::linkToCrud('app.amin.menu.category_fonction', 'fas fa-list', CategoryFonction::class);
+        yield MenuItem::linkToCrud('app.amin.menu.fonction', 'fas fa-list', Fonction::class);
+        yield MenuItem::linkToCrud('app.amin.menu.entite', 'fas fa-list', Entite::class);
+        yield MenuItem::linkToCrud('app.amin.menu.organization', 'fas fa-list', Organization::class);
     }
 }
