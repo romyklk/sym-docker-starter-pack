@@ -27,9 +27,16 @@ class CategoryFonction
     #[ORM\OneToMany(targetEntity: Fonction::class, mappedBy: 'category')]
     private Collection $fonctions;
 
+    /**
+     * @var Collection<int, LinkRegister>
+     */
+    #[ORM\OneToMany(targetEntity: LinkRegister::class, mappedBy: 'categoryFonction')]
+    private Collection $linkRegisters;
+
     public function __construct()
     {
         $this->fonctions = new ArrayCollection();
+        $this->linkRegisters = new ArrayCollection();
     }
 
     public function __toString(): string
@@ -78,6 +85,36 @@ class CategoryFonction
             // set the owning side to null (unless already changed)
             if ($fonction->getCategory() === $this) {
                 $fonction->setCategory(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, LinkRegister>
+     */
+    public function getLinkRegisters(): Collection
+    {
+        return $this->linkRegisters;
+    }
+
+    public function addLinkRegister(LinkRegister $linkRegister): static
+    {
+        if (!$this->linkRegisters->contains($linkRegister)) {
+            $this->linkRegisters->add($linkRegister);
+            $linkRegister->setCategoryFonction($this);
+        }
+
+        return $this;
+    }
+
+    public function removeLinkRegister(LinkRegister $linkRegister): static
+    {
+        if ($this->linkRegisters->removeElement($linkRegister)) {
+            // set the owning side to null (unless already changed)
+            if ($linkRegister->getCategoryFonction() === $this) {
+                $linkRegister->setCategoryFonction(null);
             }
         }
 

@@ -106,11 +106,18 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(targetEntity: GroupMemberList::class, mappedBy: 'member')]
     private Collection $groupMemberLists;
 
+    /**
+     * @var Collection<int, LinkRegisterGroup>
+     */
+    #[ORM\OneToMany(targetEntity: LinkRegisterGroup::class, mappedBy: 'member')]
+    private Collection $linkRegisterGroups;
+
     public function __construct()
     {
         $this->storieEvents = new ArrayCollection();
         $this->linkRegisters = new ArrayCollection();
         $this->groupMemberLists = new ArrayCollection();
+        $this->linkRegisterGroups = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -442,6 +449,36 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
             // set the owning side to null (unless already changed)
             if ($groupMemberList->getMember() === $this) {
                 $groupMemberList->setMember(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, LinkRegisterGroup>
+     */
+    public function getLinkRegisterGroups(): Collection
+    {
+        return $this->linkRegisterGroups;
+    }
+
+    public function addLinkRegisterGroup(LinkRegisterGroup $linkRegisterGroup): static
+    {
+        if (!$this->linkRegisterGroups->contains($linkRegisterGroup)) {
+            $this->linkRegisterGroups->add($linkRegisterGroup);
+            $linkRegisterGroup->setMember($this);
+        }
+
+        return $this;
+    }
+
+    public function removeLinkRegisterGroup(LinkRegisterGroup $linkRegisterGroup): static
+    {
+        if ($this->linkRegisterGroups->removeElement($linkRegisterGroup)) {
+            // set the owning side to null (unless already changed)
+            if ($linkRegisterGroup->getMember() === $this) {
+                $linkRegisterGroup->setMember(null);
             }
         }
 
