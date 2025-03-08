@@ -27,6 +27,8 @@ class LinkRegisterType extends AbstractType
                 'label' => 'app.link-register.form.expire_date.label',
                 'widget' => 'single_text',
                 'html5' => true,
+                'input_format' => 'Y-md\TH:i',
+                'data' => $now,
                 'attr' => [
                     'class' => 'form-control',
                     'min' => $now->format('Y-m-d\TH:i'),
