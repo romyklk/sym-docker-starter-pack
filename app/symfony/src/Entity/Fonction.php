@@ -30,6 +30,9 @@ class Fonction
     #[ORM\OneToMany(targetEntity: User::class, mappedBy: 'fonction')]
     private Collection $users;
 
+    #[ORM\ManyToOne(inversedBy: 'fonctions')]
+    private ?CategoryFonction $category = null;
+
     public function __construct()
     {
         $this->users = new ArrayCollection();
@@ -95,6 +98,18 @@ class Fonction
                 $user->setFonction(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getCategory(): ?CategoryFonction
+    {
+        return $this->category;
+    }
+
+    public function setCategory(?CategoryFonction $category): static
+    {
+        $this->category = $category;
 
         return $this;
     }

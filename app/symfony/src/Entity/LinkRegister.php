@@ -4,6 +4,8 @@ namespace App\Entity;
 
 use App\Entity\Traits\TimestampableTrait;
 use App\Repository\LinkRegisterRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: LinkRegisterRepository::class)]
@@ -24,6 +26,20 @@ class LinkRegister
 
     #[ORM\ManyToOne(inversedBy: 'linkRegisters')]
     private ?User $user = null;
+
+    #[ORM\ManyToOne(inversedBy: 'linkRegisters')]
+    private ?CategoryFonction $categoryFonction = null;
+
+    /**
+     * @var Collection<int, LinkRegisterGroup>
+     */
+    #[ORM\OneToMany(targetEntity: LinkRegisterGroup::class, mappedBy: 'linkRegister')]
+    private Collection $linkRegisterGroups;
+
+    public function __construct()
+    {
+        $this->linkRegisterGroups = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -62,6 +78,48 @@ class LinkRegister
     public function setUser(?User $user): static
     {
         $this->user = $user;
+
+        return $this;
+    }
+
+    public function getCategoryFonction(): ?CategoryFonction
+    {
+        return $this->categoryFonction;
+    }
+
+    public function setCategoryFonction(?CategoryFonction $categoryFonction): static
+    {
+        $this->categoryFonction = $categoryFonction;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, LinkRegisterGroup>
+     */
+    public function getLinkRegisterGroups(): Collection
+    {
+        return $this->linkRegisterGroups;
+    }
+
+    public function addLinkRegisterGroup(LinkRegisterGroup $linkRegisterGroup): static
+    {
+        if (!$this->linkRegisterGroups->contains($linkRegisterGroup)) {
+            $this->linkRegisterGroups->add($linkRegisterGroup);
+            $linkRegisterGroup->setLinkRegister($this);
+        }
+
+        return $this;
+    }
+
+    public function removeLinkRegisterGroup(LinkRegisterGroup $linkRegisterGroup): static
+    {
+        if ($this->linkRegisterGroups->removeElement($linkRegisterGroup)) {
+            // set the owning side to null (unless already changed)
+            if ($linkRegisterGroup->getLinkRegister() === $this) {
+                $linkRegisterGroup->setLinkRegister(null);
+            }
+        }
 
         return $this;
     }
