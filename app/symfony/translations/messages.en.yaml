@@ -215,8 +215,10 @@ app:
                 gender: "Gender "
                 function: "Function "
                 birthdate: "Birth Date"
-                profile_picture: "Profile Picture"
-                delete_picture: "Delete Picture"
+                profile_picture:
+                    label: "Profile Picture"
+                    help: "Click or drop your picture here"
+                    delete: "Delete Picture"
                 validation:
                     required: "This field is required"
                     firstName:
@@ -262,12 +264,12 @@ app:
                 js:
                     invalid_file_type: "Invalid file type. Please upload an image file."
                     upload_failed: "Failed to upload the image. Please try again."
-        image:
-            title: "Profile Picture"
-            current: "Current profile picture"
-            new: "New profile picture"
-            delete_current: "Delete current picture"
-            dropzone: "Drop your profile picture here or click to browse"
+            image:
+                title: "Profile Picture"
+                current: "Current profile picture"
+                new: "New profile picture"
+                delete_current: "Delete current picture"
+                dropzone: "Drop your profile picture here or click to browse"
         email:
             welcome_subject: "Welcome to Church Manager"
         flash:
@@ -292,6 +294,7 @@ app:
                 info_empty: "No members available"
                 info_filtered: "(filtered from _MAX_ total members)"
                 no_members: "No members found"
+                no_records: "No members found"
             directory: "Member Directory"
             search: "Search"
             search_placeholder: "Search for a member..."

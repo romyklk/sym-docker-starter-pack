@@ -68,7 +68,7 @@ class AddMemberType extends AbstractType
                 'label' => 'app.member.add.form.profile_picture',
                 'required' => false,
                 'allow_delete' => true,
-                'delete_label' => 'app.member.add.form.delete_picture',
+                'delete_label' => 'app.member.add.form.profile_picture.delete',
                 'download_uri' => false,
                 'image_uri' => true,
                 'asset_helper' => true,
@@ -76,6 +76,9 @@ class AddMemberType extends AbstractType
                     'class' => 'dropzone',
                     'accept' => 'image/*',
                 ],
+                'row_attr' => [
+                    'class' => 'row'
+                ]
             ])
 
             ->add('email', EmailType::class, [

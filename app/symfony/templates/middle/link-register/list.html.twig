@@ -6,182 +6,9 @@
 
 {% set page_title = 'app.link-register.title'|trans %}
 
-{% block stylesheets %}
-	{{ parent() }}
-	<style>
-		.link__register {
-			width: 100%;
-			overflow-x: auto;
-			background: var(--white);
-			border-radius: 12px;
-			box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-			-webkit-overflow-scrolling: touch;
-		}
-
-		.link__register-table {
-			width: 100%;
-			min-width: 800px;
-			border-collapse: separate;
-			border-spacing: 0;
-			margin: 0;
-		}
-
-		@media screen and(max-width: 1200px) {
-			.link__register-table {
-				min-width: unset;
-			}
-
-			.link__register-header-cell:not(:nth-child(2)):not(:nth-child(5)):not(:nth-child(6)),
-			.link__register-body-cell:not(:nth-child(2)):not(:nth-child(5)):not(:nth-child(6)) {
-				display: none;
-			}
-		}
-
-		@media(max-width: 768px) {
-			.link__register-table {
-				min-width: unset;
-			}
-
-			.link__register-header-cell:not(:nth-child(2)):not(:nth-child(5)):not(:nth-child(6)),
-			.link__register-body-cell:not(:nth-child(2)):not(:nth-child(5)):not(:nth-child(6)) {
-				display: none;
-			}
-		}
-
-		@media(max-width: 576px) {
-			.link__register-header-cell:not(:nth-child(2)),
-			.link__register-body-cell:not(:nth-child(2)) {
-				display: none;
-			}
-
-			.link__register-link {
-				max-width: none;
-			}
-		}
-
-		.link__register-header {
-			background-color: var(--purple);
-			color: var(--white);
-		}
-
-		.link__register-header-cell {
-			padding: 1.25rem 1rem;
-			font-weight: 600;
-			font-size: 0.875rem;
-			letter-spacing: 0.5px;
-			text-transform: uppercase;
-			white-space: nowrap;
-			border-bottom: 2px solid rgba(255, 255, 255, 0.1);
-		}
-
-		.link__register-header-cell--index,
-		.link__register-header-cell--date {
-			width: 120px;
-			text-align: center;
-		}
-
-		.link__register-header-cell:first-child {
-			border-top-left-radius: 12px;
-		}
-
-		.link__register-header-cell:last-child {
-			border-top-right-radius: 12px;
-		}
-
-		.link__register-body-row {
-			transition: all 0.3s ease;
-			cursor: pointer;
-		}
-
-		.link__register-body-row:hover {
-			background-color: rgba(75, 0, 130, 0.08);
-			transform: translateY(-1px);
-			box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-		}
-
-		.link__register-body-cell {
-			padding: 1rem;
-			vertical-align: middle;
-			border-bottom: 1px solid var(--gray-200);
-		}
-
-		.link__register-body-cell--center {
-			text-align: center;
-		}
-
-		.link__register-link {
-			display: flex;
-			align-items: center;
-			gap: 0.75rem;
-			color: var(--purple);
-			font-size: 0.875rem;
-			max-width: 300px;
-		}
-
-		.link__register-text {
-			white-space: nowrap;
-			overflow: hidden;
-			text-overflow: ellipsis;
-			flex: 1;
-		}
-
-		.link__register-copy {
-			cursor: pointer;
-			color: var(--gray-600);
-			transition: color 0.2s ease;
-		}
-
-		.link__register-copy:hover {
-			color: var(--purple);
-		}
-
-		.link__register-status {
-			display: inline-flex;
-			padding: 0.25rem 0.75rem;
-			border-radius: 50px;
-			font-size: 0.75rem;
-			font-weight: 500;
-		}
-
-		.link__register-status--valid {
-			background-color: var(--success);
-			color: var(--white);
-		}
-
-		.link__register-status--expired {
-			background-color: var(--danger);
-			color: var(--white);
-		}
-
-		.link__register-action {
-			display: inline-flex;
-			align-items: center;
-			justify-content: center;
-			width: 36px;
-			height: 36px;
-			border-radius: 50%;
-			background-color: rgba(75, 0, 130, 0.1);
-			color: var(--purple);
-			transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-			box-shadow: 0 2px 4px rgba(75, 0, 130, 0.1);
-		}
-
-		.link__register-action:hover {
-			background-color: var(--purple);
-			color: var(--white);
-		}
-
-		.link__register-action i {
-			font-size: 1rem;
-		}
-	</style>
-{% endblock %}
 
 {% block content %}
 	<div class="container-fluid px-0">
-		<div class="row">
-			{{ include('layouts/_flash_messages.html.twig') }}
-		</div>
 
 		<div class="row g-4">
 			<div class="col-12">
@@ -217,7 +44,7 @@
 						<h5 class="card-title  mb-0 fw-semibold h3">{{ 'app.link-register.list'|trans }}</h5>
 					</div>
 					<div class="card-body p-0 ">
-						<div class="link__register">
+						<div class="link__register" data-copy-success="{{ 'app.link-register.copy.success'|trans }}" data-copy-error="{{ 'app.link-register.copy.error'|trans }}">
 							<table class="link__register-table">
 								<thead class="link__register-header">
 									<tr>
@@ -232,7 +59,7 @@
 								<tbody>
 									{% for link in pagination.items %}
 										<tr class="link__register-body-row">
-											<td class="link__register-body-cell link__register-body-cell--center">{{ loop.index }}</td>
+											<td class="link__register-body-cell link__register-body-cell--center">{{ (pagination.currentPageNumber - 1) * pagination.itemNumberPerPage + loop.index }}</td>
 											<td class="link__register-body-cell">
 												<div class="link__register-link">
 													<span class="link__register-text">{{ url('app_middle_user_register', {token: link.token}) }}</span>
@@ -260,6 +87,14 @@
 									{% endfor %}
 								</tbody>
 							</table>
+							<div class="d-flex justify-content-between align-items-center p-3 border-top">
+								<div class="text-gray-600" style="font-size: 13px;">
+									{{ '1 à %count% sur %total% '|trans({'%count%': pagination.items|length, '%total%': pagination.getTotalItemCount}) }}
+								</div>
+								<div class="list__pagination-wrapper">
+									{{ knp_pagination_render(pagination, 'pagination/custom_pagination.html.twig') }}
+								</div>
+							</div>
 						</div>
 					</div>
 				</div>
@@ -304,104 +139,5 @@
 
 {% block javascripts %}
 	{{ parent() }}
-	<script>
-		document.addEventListener('DOMContentLoaded', () => { // Copy button functionality
-const copyButtons = document.querySelectorAll('.link__register-copy');
-const viewButtons = document.querySelectorAll('.link__register-action');
-const userModal = new bootstrap.Modal(document.getElementById('userModal'));
-const modalCloseButton = document.querySelector('#userModal .btn-close');
-
-copyButtons.forEach(button => {
-button.addEventListener('click', async (event) => {
-event.preventDefault();
-const linkText = button.previousElementSibling.textContent;
-
-try {
-await navigator.clipboard.writeText(linkText);
-
-// Visual feedback
-button.style.color = 'var(--success)';
-button.style.transition = 'color 0.3s ease';
-
-// Add a temporary tooltip
-const tooltip = document.createElement('span');
-tooltip.textContent = '{{ "app.link-register.copy.success"|trans }}';
-tooltip.style.cssText = `
-							position: absolute;
-							background: var(--success);
-							color: white;
-							padding: 4px 8px;
-							border-radius: 4px;
-							font-size: 12px;
-							transform: translateY(-25px);
-							opacity: 0;
-							transition: opacity 0.3s ease;
-						`;
-
-button.style.position = 'relative';
-button.appendChild(tooltip);
-
-// Show tooltip
-requestAnimationFrame(() => {
-tooltip.style.opacity = '1';
-});
-
-// Reset after animation
-setTimeout(() => {
-button.style.color = 'var(--gray-600)';
-tooltip.style.opacity = '0';
-setTimeout(() => tooltip.remove(), 300);
-}, 1000);
-
-} catch (error) {
-console.error('Erreur lors de la copie:', error);
-// Error feedback
-const errorTooltip = document.createElement('span');
-errorTooltip.textContent = '{{ "app.link-register.copy.error"|trans }}';
-errorTooltip.style.cssText = `
-							position: absolute;
-							background: var(--danger);
-							color: white;
-							padding: 4px 8px;
-							border-radius: 4px;
-							font-size: 12px;
-							transform: translateY(-25px);
-						`;
-
-button.style.position = 'relative';
-button.appendChild(errorTooltip);
-
-setTimeout(() => errorTooltip.remove(), 2000);
-}
-});
-});
-
-// View button functionality
-viewButtons.forEach(button => {
-button.addEventListener('click', (event) => {
-event.preventDefault();
-userModal.show();
-});
-});
-
-// Modal close button functionality
-if (modalCloseButton) {
-modalCloseButton.addEventListener('click', () => {
-userModal.hide();
-});
-}
-});
-	</script>
-	<style>
-		.modal-header .btn-close:hover {
-			opacity: 0.75 !important;
-			transform: rotate(90deg);
-		}
-		.modal-header .btn-close i {
-			transition: transform 0.3s ease;
-		}
-		.modal-header .btn-close:hover i {
-			transform: scale(1.1);
-		}
-	</style>
+	<script src="{{ asset('js/link-register.js') }}"></script>
 {% endblock %}

@@ -1,48 +1,5 @@
 document.addEventListener('DOMContentLoaded', function () {
 
-    /* Dropzone */
-/*     const dropzone = document.querySelector('.dropzone-wrapper');
-    const fileInput = document.querySelector('input[type="file"]');
-    const previewWrapper = document.getElementById('preview-wrapper');
-    const previewImage = document.getElementById('preview-image');
-    const removeButton = document.getElementById('remove-image');
-
-    if (dropzone && fileInput && previewWrapper && previewImage && removeButton) {
-        dropzone.addEventListener('dragover', function (e) {
-            e.preventDefault();
-            dropzone.style.borderColor = '#007bff';
-            dropzone.style.background = '#fff';
-        });
-
-        dropzone.addEventListener('dragleave', function (e) {
-            e.preventDefault();
-            dropzone.style.borderColor = '#ccc';
-            dropzone.style.background = '#f8f9fa';
-        });
-
-        fileInput.addEventListener('change', handleFileSelect);
-
-        removeButton.addEventListener('click', function () {
-            fileInput.value = '';
-            previewWrapper.classList.add('d-none');
-            previewImage.src = '#';
-        });
-
-        function handleFileSelect(e) {
-            const file = e.target.files[0];
-            if (file && file.type.startsWith('image/')) {
-                const reader = new FileReader();
-                reader.onload = function (e) {
-                    previewImage.src = e.target.result;
-                    previewWrapper.classList.remove('d-none');
-                };
-                reader.readAsDataURL(file);
-            }
-        }
-    }
- */
-
-
 /* Toggle status */
     const statusToggles = document.querySelectorAll('.switch input');
     statusToggles.forEach(toggle => {
@@ -73,15 +30,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
 
-    // Image upload preview functionality
+
     const fileInput = document.querySelector('input[type="file"]');
     const previewWrapper = document.getElementById('preview-wrapper');
     const newImagePreview = document.getElementById('new-image-preview');
     const previewImage = document.getElementById('preview-image');
     const removeButton = document.getElementById('remove-image');
 
-    // Get translations from data attributes
-    const translations = {
+
+    const fileUploadTranslations = {
         invalidFileType: document.documentElement.dataset.invalidFileType || 'Invalid file type',
         uploadFailed: document.documentElement.dataset.uploadFailed || 'Upload failed'
     };
@@ -95,7 +52,7 @@ document.addEventListener('DOMContentLoaded', function () {
         `;
         previewWrapper.insertAdjacentElement('beforebegin', errorDiv);
 
-        // Auto-dismiss after 5 seconds
+
         setTimeout(() => {
             errorDiv.remove();
         }, 5000);
@@ -106,9 +63,8 @@ document.addEventListener('DOMContentLoaded', function () {
             const file = e.target.files[0];
             if (file) {
                 if (!file.type.startsWith('image/')) {
-                    // Clear the file input and show error
                     fileInput.value = '';
-                    showError(translations.invalidFileType);
+                    showError(fileUploadTranslations.invalidFileType);
                     return;
                 }
 
@@ -118,7 +74,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     newImagePreview.style.display = 'block';
                 };
                 reader.onerror = function () {
-                    showError(translations.uploadFailed);
+                    showError(fileUploadTranslations.uploadFailed);
                 };
                 reader.readAsDataURL(file);
             }
@@ -132,6 +88,10 @@ document.addEventListener('DOMContentLoaded', function () {
             previewImage.src = '';
         });
     }
+
+
+
+
 
 
 });

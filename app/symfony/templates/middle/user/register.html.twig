@@ -6,136 +6,7 @@
 
 {% block stylesheets %}
 	{{ parent() }}
-	<style>
-		.organization-badge {
-			position: relative;
-			display: inline-flex;
-			align-items: center;
-			padding: 0.25rem 1rem;
-			border: 1px solid rgba(255, 255, 255, 0.5);
-			border-radius: 4px;
-			transition: all 0.3s ease;
-		}
-
-		.organization-badge::before,
-		.organization-badge::after {
-			content: '';
-			position: absolute;
-			top: 0;
-			left: 0;
-			width: 100%;
-			height: 100%;
-			border-radius: inherit;
-			opacity: 0;
-			transition: opacity 0.3s ease;
-		}
-
-		.organization-badge::before {
-			background: linear-gradient(45deg, rgba(255,255,255,0.05), transparent);
-		}
-
-		.organization-badge::after {
-			background: linear-gradient(-45deg, rgba(255,255,255,0.05), transparent);
-		}
-
-		.organization-badge:hover::before,
-		.organization-badge:hover::after {
-			opacity: 1;
-		}
-
-		.organization-badge:hover {
-			border-color: rgba(255, 255, 255, 0.2);
-		}
-
-		.organization-text {
-			color: rgba(255, 255, 255, 0.5);
-			font-size: 0.875rem;
-			position: relative;
-			z-index: 1;
-		}
-
-		.organization-icon {
-			position: relative;
-			z-index: 1;
-			color: rgba(255, 255, 255);
-			margin-right: 0.5rem;
-		}
-
-		.register__form-icon {
-			position: absolute;
-			left: 1rem;
-			top: 50%;
-			transform: translateY(-50%);
-			color: #6c757d;
-			font-size: 1rem;
-			z-index: 2;
-		}
-
-		.register__form-control--icon,
-		.register__form-select--icon {
-			padding-left: 2.5rem !important;
-			background-position: right 0.75rem center !important;
-			transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
-		}
-
-		.register__form-control--icon:focus,
-		.register__form-select--icon:focus {
-			border-color: #4B0082;
-			box-shadow: 0 0 0 0.2rem rgba(75, 0, 130, 0.25);
-		}
-
-		.register__form-error {
-			color: #dc3545;
-			font-size: 0.875rem;
-			margin-top: 0.25rem;
-			transition: opacity 0.2s ease-in-out;
-			display: flex;
-			align-items: center;
-			gap: 0.25rem;
-		}
-
-		.register__form-error i {
-			font-size: 0.75rem;
-		}
-
-		.register__form-floating {
-			position: relative;
-		}
-
-		.register__form-icon {
-			transition: color 0.2s ease-in-out;
-		}
-
-		.register__form-control--icon:focus + .register__form-icon,
-		.register__form-select--icon:focus + .register__form-icon {
-			color: #4B0082;
-		}
-
-
-		.register__form-optional {
-			display: inline-flex;
-			align-items: center;
-			gap: 0.25rem;
-			font-size: 0.875rem;
-			color: #6c757d;
-			margin-top: 0.25rem;
-		}
-
-		.register__form-optional i {
-			font-size: 0.75rem;
-		}
-
-		.register__form-required {
-			color: #dc3545;
-			margin-left: 0.25rem;
-		}
-
-		.register__form-required-note {
-			color: #6c757d;
-			font-size: 0.875rem;
-			margin-bottom: 1rem;
-		}
-	</style>
+	<link rel="stylesheet" href="{{ asset('css/link-register.css') }}">
 {% endblock %}
 
 {% block body %}
@@ -244,9 +115,9 @@
 									{% if form_errors(form.email) %}
 										<div class="register__form-error">
 											<i class="bi bi-exclamation-triangle-fill"></i>
-{% for error in form.email.vars.errors %}
-	{{ error.message|trans }}
-{% endfor %}
+											{% for error in form.email.vars.errors %}
+												{{ error.message|trans }}
+											{% endfor %}
 										</div>
 									{% endif %}
 								</div>
@@ -274,9 +145,12 @@
 								<div class="form-group">
 									{{ form_label(form.password.first, 'app.register.password.label'|trans, {label_attr: {class: 'register__form-label'}}) }}<span class="register__form-required">*</span>
 
-									<div class="register__form-floating">
+									<div class="register__form-floating position-relative">
 										<i class="bi bi-lock register__form-icon"></i>
 										{{ form_widget(form.password.first, {attr: {class: 'register__form-control register__form-control--icon'}}) }}
+										<button type="button" class="register__password-toggle">
+											<i class="bi bi-eye"></i>
+										</button>
 									</div>
 									{% if form_errors(form.password.first) %}
 										<div class="register__form-error">
@@ -292,9 +166,12 @@
 								<div class="form-group">
 									{{ form_label(form.password.second, 'app.register.password.confirmation_label'|trans, {label_attr: {class: 'register__form-label'}}) }}<span class="register__form-required">*</span>
 
-									<div class="register__form-floating">
+									<div class="register__form-floating position-relative">
 										<i class="bi bi-lock register__form-icon"></i>
 										{{ form_widget(form.password.second, {attr: {class: 'register__form-control register__form-control--icon'}}) }}
+										<button type="button" class="register__password-toggle">
+											<i class="bi bi-eye"></i>
+										</button>
 									</div>
 									{% if form_errors(form.password.second) %}
 										<div class="register__form-error">
@@ -363,4 +240,10 @@
 			</div>
 		</div>
 	</div>
+	
+{% endblock %}
+
+{% block javascripts %}
+	{{ parent() }}
+	<script src="{{ asset('js/password-toggle.js') }}"></script>
 {% endblock %}

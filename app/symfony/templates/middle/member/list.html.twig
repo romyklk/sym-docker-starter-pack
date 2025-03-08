@@ -1,200 +1,5 @@
 {% extends 'base_app.html.twig' %}
 
-{% block stylesheets %}
-	{{ parent() }}
-	<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.11.5/css/dataTables.bootstrap4.min.css">
-	<style>
-		/* List Toggle Switch Styles */
-		.list__toggle {
-			position: relative;
-			display: inline-block;
-			width: 50px;
-			height: 24px;
-			margin-bottom: 0;
-		}
-
-		.list__toggle-input {
-			opacity: 0;
-			width: 0;
-			height: 0;
-		}
-
-		.list__toggle-slider {
-			position: absolute;
-			cursor: pointer;
-			top: 0;
-			left: 0;
-			right: 0;
-			bottom: 0;
-			background-color: #dc3545;
-			transition: 0.4s;
-			border-radius: 24px;
-		}
-
-		.list__toggle-slider:before {
-			position: absolute;
-			content: "";
-			height: 16px;
-			width: 16px;
-			left: 4px;
-			bottom: 4px;
-			background-color: white;
-			transition: 0.4s;
-			border-radius: 50%;
-		}
-
-		.list__toggle-input:checked + .list__toggle-slider {
-			background-color: #28a745;
-		}
-
-		.list__toggle-input:checked + .list__toggle-slider:before {
-			transform: translateX(26px);
-		}
-
-		/* List Pagination Styles */
-		.list__pagination {
-			margin-bottom: 0;
-			display: inline-flex;
-			flex-wrap: nowrap;
-			padding-left: 0;
-			list-style: none;
-			gap: 5px;
-		}
-
-		.list__pagination-item {
-			display: flex;
-			align-items: center;
-		}
-
-		.list__pagination-item .list__pagination-link {
-			padding: 0.5rem 0.75rem;
-			color: var(--primary);
-			background-color: #fff;
-			border: 1px solid #dee2e6;
-			min-width: 35px;
-			text-align: center;
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			border-radius: 4px;
-			transition: all 0.3s ease;
-			position: relative;
-			overflow: hidden;
-			text-decoration: none;
-		}
-
-		.list__pagination-item--active .list__pagination-link {
-			background-color: var(--primary);
-			border-color: var(--primary);
-			color: #fff;
-			box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-		}
-
-		.list__pagination-item .list__pagination-link:hover {
-			background-color: #e9ecef;
-			border-color: #dee2e6;
-			color: var(--primary);
-			transform: translateY(-1px);
-			box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-		}
-
-		.list__pagination-item--active .list__pagination-link:hover {
-			background-color: var(--primary);
-			color: #fff;
-			transform: none;
-		}
-
-		.list__pagination-icon {
-			font-size: 20px;
-			line-height: 1;
-			transition: transform 0.3s ease;
-		}
-
-		.list__pagination-link:hover .list__pagination-icon {
-			transform: scale(1.2);
-		}
-
-		.list__pagination-item--first .list__pagination-icon,
-		.list__pagination-item--last .list__pagination-icon {
-			font-size: 22px;
-			color: var(--primary);
-		}
-
-		/* Status Text Styles */
-		.status-text {
-			display: inline-block;
-			margin-left: 10px;
-			font-weight: 500;
-			font-size: 0.9rem;
-			transition: color 0.3s ease;
-		}
-
-		.list__toggle-input:checked ~ .status-text {
-			color: #28a745;
-		}
-
-		.list__toggle-input:not(:checked) ~ .status-text {
-			color: #dc3545;
-		}
-
-		.list__pagination-item--active + .list__pagination-item .list__pagination-link,
-		.list__pagination-item:hover + .list__pagination-item .list__pagination-link {
-			border-left-color: transparent;
-		}
-
-		/* Loading Spinner Animation */
-		@keyframes spin {
-			0% {
-				transform: rotate(0deg);
-			}
-			100% {
-				transform: rotate(360deg);
-			}
-		}
-
-		.fa-spinner {
-			animation: spin 1s linear infinite;
-		}
-
-		/* List Profile Image Styles */
-		.list__profile-cell {
-			width: 60px;
-			vertical-align: middle !important;
-		}
-
-		.list__profile-img {
-			width: 45px;
-			height: 45px;
-			object-fit: cover;
-			border: 2px solid var(--primary);
-			box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-			transition: all 0.3s ease;
-			padding: 2px;
-			background-color: #fff;
-			display: inline-block;
-		}
-
-		.list__profile-img:hover {
-			transform: scale(1.1);
-			border-color: var(--success);
-			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-		}
-
-		@media(max-width: 576px) {
-			.list__pagination-link {
-				min-width: 30px;
-				padding: 0.4rem 0.6rem;
-			}
-			.list__pagination-icon {
-				font-size: 18px;
-			}
-			.list__profile-img {
-				width: 32px;
-				height: 32px;
-			}
-		}
-	</style>
-{% endblock %}
 
 {% block title %}
 	{{ 'app.member.list.title'|trans }}
@@ -204,97 +9,37 @@
 
 {% set page_title = 'app.member.list.title'|trans %}
 
+
+{% block stylesheets %}
+	{{ parent() }}
+	<link rel="stylesheet" type="text/css" href="{{ asset('plugins/DataTables/DataTables-1.10.18/css/dataTables.bootstrap4.min.css') }}">
+	<link rel="stylesheet" type="text/css" href="{{ asset('styles/member-list.css') }}">
+{% endblock %}
+
+
 {% block javascripts %}
 	{{ parent() }}
-	<script type="text/javascript" src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
-	<script type="text/javascript" src="https://cdn.datatables.net/1.11.5/js/dataTables.bootstrap4.min.js"></script>
+	<script src="{{ asset('plugins/DataTables/DataTables-1.10.18/js/jquery.dataTables.min.js') }}"></script>
+	<script src="{{ asset('plugins/DataTables/DataTables-1.10.18/js/dataTables.bootstrap4.min.js') }}"></script>
 	<script src="{{ asset('js/dashboard.js') }}"></script>
 
 	<script>
-		$(function () { // Fonction pour créer et afficher un message flash
-function showFlashMessage(type, message) {
-const iconClass = type === 'success' ? 'fa-check' : type === 'warning' ? 'fa-exclamation-triangle' : 'fa-ban';
-const $message = $(`
-                <div class="flash-message ${type}" role="alert">
-                    <div>
-                        <i class="fa ${iconClass}"></i>
-                        ${message}
-                    </div>
-                    <button type="button" class="flash-close">&times;</button>
-                </div>
-            `);
-
-$('.flash-messages').append($message);
-
-// Auto-hide après 5 secondes
-setTimeout(() => {
-$message.addClass('hiding');
-setTimeout(() => $message.remove(), 500);
-}, 5000);
-
-// Gestion du bouton de fermeture
-$message.find('.flash-close').on('click', function () {
-$message.addClass('hiding');
-setTimeout(() => $message.remove(), 500);
-});
-}
-
-// Gestion des toggle switches
-$('.list__toggle-input').on('change', function () {
-const $this = $(this);
-const memberId = $this.data('memberId');
-const isChecked = $this.prop('checked');
-const $statusText = $this.closest('td').find('.status-text');
-
-// Afficher le message de chargement
-const $loadingMessage = $(`
-                <div class="flash-message warning" role="alert">
-                    <div>
-                        <i class="fa fa-spinner fa-spin"></i>
-                        {{ 'app.user.api.status.loading'|trans }}
-                    </div>
-                </div>
-            `);
-$('.flash-messages').append($loadingMessage);
-
-$.ajax({
-url: '{{ path('app_middle_member_toggle_status', {'id': 'MEMBER_ID'}) }}'.replace('MEMBER_ID', memberId),
-method: 'POST',
-headers: {
-'X-Requested-With': 'XMLHttpRequest'
-}
-}).done(function (data) {
-$loadingMessage.remove();
-if (data.success) {
-showFlashMessage('success', data.message);
-$statusText.text(isChecked ? "{{ 'app.user.api.status.active'|trans }}" : "{{ 'app.user.api.status.inactive'|trans }}").removeClass('text-success text-danger').addClass(isChecked ? 'text-success' : 'text-danger');
-} else {
-$this.prop('checked', ! isChecked);
-showFlashMessage('error', data.message || "{{ 'app.user.api.error.status_update'|trans }}");
-}
-}).fail(function () {
-$loadingMessage.remove();
-$this.prop('checked', ! isChecked);
-showFlashMessage('error', "{{ 'app.user.api.error.status_update'|trans }}");
-});
-});
-
-// Initialisation de DataTables
-$('#memberTable').DataTable({
-"paging": false, // Disable DataTables pagination as we're using KnpPaginator
-"ordering": true,
-"info": false,
-"searching": true,
-"language": {
-"search": "{{ 'app.member.list.datatable.search'|trans }}",
-"zeroRecords": "{{ 'app.member.list.datatable.no_records'|trans }}",
-"info": "{{ 'app.member.list.datatable.info'|trans }}",
-"infoEmpty": "{{ 'app.member.list.datatable.info_empty'|trans }}",
-"infoFiltered": "{{ 'app.member.list.datatable.info_filtered'|trans }}"
-}
-});
-});
+		// Définition des variables globales pour les traductions et l'URL
+		window.memberListConfig = {
+			toggleStatusUrl: '{{ path('app_middle_member_toggle_status', {'id': 'MEMBER_ID'}) }}',
+			translations: {
+				search: "{{ 'app.member.list.search'|trans }}",
+				zeroRecords: "{{ 'app.member.list.datatable.no_records'|trans }}",
+				infoEmpty: "{{ 'app.member.list.datatable.info_empty'|trans }}",
+				infoFiltered: "{{ 'app.member.list.datatable.info_filtered'|trans }}",
+				statusActive: "{{ 'app.user.api.status.active'|trans }}",
+				statusInactive: "{{ 'app.user.api.status.inactive'|trans }}",
+				statusLoading: "{{ 'app.user.api.status.loading'|trans }}",
+				statusUpdateError: "{{ 'app.user.api.error.status_update'|trans }}"
+			}
+		};
 	</script>
+	<script src="{{ asset('js/member-list.js') }}"></script>
 {% endblock %}
 
 {% block content %}

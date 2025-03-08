@@ -82,7 +82,7 @@ app:
                 size: "L'image ne doit pas dépasser 2Mo"
         password:
             label: "Mot de passe"
-            confirmation_label: "Confirmation du mot de passe"
+            confirmation_label: "Confirmez le mot de passe"
             help: "Le mot de passe doit contenir au moins 6 caractères"
     menu:
         linkRegister: "Inscription"
@@ -215,7 +215,6 @@ app:
                     label: "Photo de profil"
                     help: "Déposez votre photo ici ou cliquez pour sélectionner"
                     delete: "Supprimer la photo"
-
                 placeholder:
                     firstName: "Marie"
                     lastName: "DUPONT"
@@ -226,6 +225,31 @@ app:
                     city: "Paris"
                     function: "Sélectionner une fonction"
                     gender: "Sélectionner un genre"
+                validation:
+                    required: "Ce champ est obligatoire"
+                    firstName:
+                        required: "Prénom est requis"
+                        min: "Prénom doit contenir au moins {{ min }} caractères"
+                        max: "Prénom ne peut pas excéder {{ max }} caractères"
+                    lastName:
+                        required: "Nom est requis"
+                        min: "Nom doit contenir au moins {{ min }} caractères"
+                        max: "Nom ne peut pas excéder {{ max }} caractères"
+                    email:
+                        required: "Email est requis"
+                        format: "Veuillez entrer une adresse email valide"
+                        exists: "Cette adresse email est déjà associée à un compte"
+                    gender:
+                        required: "Veuillez sélectionner un genre"
+                    phone:
+                        format: "Numéro de téléphone doit contenir 10 chiffres (espaces et tirets autorisés)"
+                    postal_code:
+                        required: "Code postal est requis"
+                        format: "Code postal doit contenir exactement 5 chiffres"
+                    address:
+                        required: "Adresse est requise"
+                    city:
+                        required: "Ville est requise"
 
         edit:
             title: "Modifier le membre"
@@ -233,7 +257,7 @@ app:
                 title: "Photo de profil"
                 current: "Photo de profil actuelle"
                 new: "Nouvelle photo de profil"
-                delete: "Supprimer la photo actuelle"
+                delete_current: "Supprimer la photo actuelle"
                 dropzone: "Déposez votre photo de profil ici ou cliquez pour parcourir"
         email:
             welcome_subject: "Bienvenue sur Church Manager"
@@ -259,6 +283,7 @@ app:
                 info_empty: "Aucun membre disponible"
                 info_filtered: "(filtré de _MAX_ membres au total)"
                 no_members: "Aucun membre trouvé"
+                no_records: "Aucun membre trouvé"
             directory: "Annuaire des membres"
             search: "Rechercher"
             search_placeholder: "Rechercher un membre..."

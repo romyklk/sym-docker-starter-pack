@@ -1,6 +1,9 @@
 @import url('./footer.css');
 @import url('./navbar.css');
 @import url('./home.css');
+@import url('./link-register.css');
+
+
 
 .ux-icon {
     display: inline-block;

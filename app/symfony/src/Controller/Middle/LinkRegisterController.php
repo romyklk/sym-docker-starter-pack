@@ -64,12 +64,14 @@ final class LinkRegisterController extends AbstractController
             });
         }
 
-        // Create paginator
+        // Convert to array and reindex
+        $links = array_values($links);
 
+        // Create paginator
         $pagination = $this->paginator->paginate(
             $links,
             $page,
-            10,
+            3, // Nombre d'éléments par page
             [
                 'defaultSortFieldName' => 'expireDate',
                 'defaultSortDirection' => 'desc'
