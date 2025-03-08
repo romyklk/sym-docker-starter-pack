@@ -4,6 +4,7 @@ app:
         flash:
             error:
                 access_denied: "Utilisateur non trouvé ou non autorisé"
+                expire_date_invalid: "La date d'expiration doit être supérieure ou égale à aujourd'hui"
             created: "Le lien d'inscription a été créé avec succès"
         add: "Créer un nouveau lien d'inscription"
         list: "Liste des liens"
@@ -24,6 +25,10 @@ app:
             error: "Erreur de copie"
         button:
             add: "Ajouter"
+        form:
+            expire_date:
+                label: "Date d'expiration"
+                invalid: "La date d'expiration doit être supérieure ou égale à aujourd'hui"
     terms:
         accept: "J'accepte les"
         link: "conditions d'utilisation"

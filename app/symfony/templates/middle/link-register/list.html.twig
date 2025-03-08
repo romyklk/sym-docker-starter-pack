@@ -8,6 +8,13 @@
 
 
 {% block content %}
+
+<div class="row">
+	<div class="col-12">
+		{{ include('layouts/_flash_messages.html.twig') }}
+	</div>
+</div>
+
 	<div class="container-fluid px-0">
 
 		<div class="row g-4">
@@ -17,7 +24,12 @@
 						<h5 class="card-title mb-0">{{ 'app.link-register.add'|trans }}</h5>
 					</div>
 					<div class="card-body py-4">
-						{{ form_start(form, {'attr': {'class': 'link-register-form'}}) }}
+						{{ form_start(form, {
+							'attr': {
+								'class': 'link-register-form',
+								'data-turbo': 'false'
+							}
+						}) }}
 						<div class="row align-items-end g-3">
 							<div class="col-md-8">
 								<div class="form-group mb-0">

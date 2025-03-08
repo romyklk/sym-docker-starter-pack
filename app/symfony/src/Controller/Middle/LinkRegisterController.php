@@ -39,6 +39,7 @@ final class LinkRegisterController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+
             $linkRegister->setUser($user);
             $this->linkRegisterManager->create($linkRegister);
             $this->addFlash('success', $this->translator->trans('app.link-register.flash.created'));
@@ -71,7 +72,7 @@ final class LinkRegisterController extends AbstractController
         $pagination = $this->paginator->paginate(
             $links,
             $page,
-            3, // Nombre d'éléments par page
+            10, // Nombre d'éléments par page
             [
                 'defaultSortFieldName' => 'expireDate',
                 'defaultSortDirection' => 'desc'

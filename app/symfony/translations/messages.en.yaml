@@ -4,6 +4,7 @@ app:
         flash:
             error:
                 access_denied: "User not found or not authorized"
+                expire_date_invalid: "The expiration date must be greater than or equal to today"
             created: "Registration link has been created successfully"
         add: "Create New Registration Link"
         list: "Link List"
@@ -24,6 +25,11 @@ app:
             error: "Copy failed"
         button:
             add: "Add"
+        form:
+            expire_date: 
+                label: "Expiration Date"
+                invalid: "The expiration date must be greater than or equal to today"
+            
     terms:
         accept: "I agree to the"
         link: "Terms of Service"

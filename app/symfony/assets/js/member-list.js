@@ -34,7 +34,7 @@ window.addEventListener('load', function () {
 
         const $message = $(`
             <div class="flash-message ${type}" role="alert">
-                <div style="color: #fff;">
+                <div>
                     <i class="${iconClass}"></i>
                     ${message}
                 </div>
