@@ -2,6 +2,7 @@
 
 namespace App\Repository;
 
+use App\Entity\Budget;
 use App\Entity\Expense;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
@@ -11,33 +12,23 @@ use Doctrine\Persistence\ManagerRegistry;
  */
 class ExpenseRepository extends ServiceEntityRepository
 {
+    public const ALIAS = 'expense';
+
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, Expense::class);
     }
 
-    //    /**
-    //     * @return Expense[] Returns an array of Expense objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('e')
-    //            ->andWhere('e.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('e.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
-
-    //    public function findOneBySomeField($value): ?Expense
-    //    {
-    //        return $this->createQueryBuilder('e')
-    //            ->andWhere('e.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
+    /**
+     * @return Expense[]
+     */
+    public function getByBudget(Budget $budget): array
+    {
+        return $this->createQueryBuilder(self::ALIAS)
+            ->leftJoin(self::ALIAS.'.budget', 'budget')
+            ->andWhere(self::ALIAS.'.budget = :budget')
+            ->setParameter('budget', $budget)
+            ->getQuery()
+            ->getResult();
+    }
 }

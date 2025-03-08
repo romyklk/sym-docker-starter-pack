@@ -5,16 +5,24 @@ namespace App\Manager;
 use App\Entity\User;
 use App\Enum\RoleEnum;
 use App\Repository\UserRepository;
+use App\Service\FlashMessageService;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\Query;
+use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
-class MemberManager
+class MemberManager extends BaseManager
 {
     public function __construct(
-        private EntityManagerInterface $entityManager,
+        EntityManagerInterface $entityManager,
+        TranslatorInterface $translator,
+        FlashMessageService $flashMessageService,
+        MessageBusInterface $messageBus,
         private UserRepository $userRepository,
         private readonly UserPasswordHasherInterface $userPasswordHasher,
     ) {
+        parent::__construct($entityManager, $flashMessageService, $messageBus, $translator);
     }
 
     /**
@@ -26,7 +34,7 @@ class MemberManager
             return [
                 'success' => false,
                 'member' => null,
-                'message' => 'Utilisateur non connecté',
+                'message' => $this->translator->trans('app.member.flash.error.not_logged_in'),
             ];
         }
 
@@ -34,7 +42,7 @@ class MemberManager
             return [
                 'success' => false,
                 'member' => null,
-                'message' => 'Veuillez contacter votre admin',
+                'message' => $this->translator->trans('app.member.flash.error.contact_admin'),
             ];
         }
 
@@ -54,7 +62,7 @@ class MemberManager
             return [
                 'success' => false,
                 'member' => null,
-                'message' => 'Utilisateur non connecté',
+                'message' => $this->translator->trans('app.member.flash.error.not_logged_in'),
             ];
         }
 
@@ -62,7 +70,7 @@ class MemberManager
             return [
                 'success' => false,
                 'member' => null,
-                'message' => 'Accès non autorisé',
+                'message' => $this->translator->trans('app.member.flash.error.unauthorized'),
             ];
         }
 
@@ -93,7 +101,7 @@ class MemberManager
             $special[random_int(0, strlen($special) - 1)],
         ];
 
-        $allCharacters = $lowercase.$uppercase.$numbers.$special;
+        $allCharacters = $lowercase . $uppercase . $numbers . $special;
         $length = strlen($allCharacters);
 
         while (count($password) < 12) {
@@ -125,35 +133,36 @@ class MemberManager
                 return [
                     'success' => true,
                     'password' => $plainPassword,
-                    'message' => 'Membre créé avec succès',
+                    'message' => $this->translator->trans('app.member.flash.created.success'),
                 ];
             }
 
             return [
                 'success' => false,
                 'password' => null,
-                'message' => 'Erreur lors de la création du membre',
+                'message' => $this->translator->trans('app.member.flash.error.create'),
             ];
         } catch (\Exception $e) {
             return [
                 'success' => false,
                 'password' => null,
-                'message' => 'Erreur lors de la création du membre : '.$e->getMessage(),
+                'message' => $this->translator->trans('app.member.flash.error.create_with_message', ['%message%' => $e->getMessage()]),
             ];
         }
     }
 
     /**
-     * @return User[]
+     * @return Query
      */
-    public function listByEntite(User $user): array
+    public function listByEntite(User $user): Query
     {
         $filter = $this->entityManager->getFilters()->enable('soft_deleteable');
 
-        return $this->userRepository->findBy(
-            ['entite' => $user->getEntite()],
-            ['createdAt' => 'DESC']
-        );
+        return $this->userRepository->createQueryBuilder('u')
+            ->where('u.entite = :entite')
+            ->setParameter('entite', $user->getEntite())
+            ->orderBy('u.createdAt', 'DESC')
+            ->getQuery();
     }
 
     public function canViewMember(User $user, User $member): bool

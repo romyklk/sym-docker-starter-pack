@@ -22,7 +22,7 @@ use Vich\UploaderBundle\Mapping\Annotation as Vich;
 #[Gedmo\SoftDeleteable(fieldName: 'deletedAt', timeAware: false, hardDelete: false)]
 #[UniqueEntity(
     fields: ['email'],
-    message: 'Cet email est déjà utilisé.',
+    message: 'app.member.add.form.validation.email.exists',
 )]
 #[Vich\Uploadable]
 #[ORM\HasLifecycleCallbacks]
@@ -430,7 +430,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function setBirthdate(?\DateTimeImmutable $birthdate): static
     {
-        $this->birthdate = $birthdate;
+        $this->birthdate = $birthdate ? \DateTimeImmutable::createFromFormat('Y-m-d', $birthdate->format('Y-m-d')) : null;
 
         return $this;
     }

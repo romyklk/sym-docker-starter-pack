@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', function() {
+function initializeForm() {
     const form = document.querySelector('form[name="add_member"]');
     if (!form) return;
 
@@ -49,7 +49,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // Prévisualisation de l'image
-    fileInput.addEventListener('change', function(e) {
+    fileInput.addEventListener('change', function (e) {
         if (this.files.length > 0) {
             previewFile(this.files[0]);
         }
@@ -58,55 +58,32 @@ document.addEventListener('DOMContentLoaded', function() {
     function previewFile(file) {
         if (file && file.type.startsWith('image/')) {
             const reader = new FileReader();
-            reader.onload = function(e) {
+            reader.onload = function (e) {
                 previewImage.src = e.target.result;
                 previewWrapper.classList.remove('d-none');
             }
             reader.readAsDataURL(file);
+        } else {
+            fileInput.value = '';
         }
     }
 
     // Suppression de l'image
-    removeButton.addEventListener('click', function() {
+    removeButton.addEventListener('click', function () {
         fileInput.value = '';
         previewImage.src = '#';
         previewWrapper.classList.add('d-none');
     });
 
     // Soumission du formulaire
-    form.addEventListener('submit', function(e) {
-        e.preventDefault();
-        
-        const formData = new FormData(this);
+    form.addEventListener('submit', function (e) {
         const submitButton = form.querySelector('button[type="submit"]');
         const originalText = submitButton.innerHTML;
-        
+
         // Désactiver le bouton et montrer le chargement
         submitButton.disabled = true;
         submitButton.innerHTML = '<i class="mdi mdi-loading mdi-spin"></i> Enregistrement...';
-
-        fetch(this.action, {
-            method: 'POST',
-            body: formData,
-            headers: {
-                'X-Requested-With': 'XMLHttpRequest'
-            }
-        })
-        .then(response => {
-            if (!response.ok) {
-                throw new Error('Erreur réseau');
-            }
-            return response.json();
-        })
-        .then(data => {
-            if (data.success) {
-                window.location.href = data.redirect;
-            }
-        })
-        .catch(error => {
-            console.error('Erreur:', error);
-            submitButton.disabled = false;
-            submitButton.innerHTML = originalText;
-        });
     });
-});
+}
+
+document.addEventListener('DOMContentLoaded', initializeForm);

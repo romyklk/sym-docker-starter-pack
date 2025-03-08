@@ -46,3 +46,6 @@ jobs:
 
       - name: Run PHPStan
         run: php app/symfony/vendor/bin/phpstan analyse --configuration=app/symfony/phpstan.neon
+
+      - name: Run Twig Cs Fixer
+        run: php app/symfony/vendor/bin/twig-cs-fixer lint --fix app/symfony/templates

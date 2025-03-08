@@ -1,37 +1,209 @@
 {% extends 'base_app.html.twig' %}
 
 {% block title %}
-	Gestion des liens |
-	{{ parent() }}
+	{{ 'app.link-register.title'|trans }}
 {% endblock %}
 
+{% set page_title = 'app.link-register.title'|trans %}
 
-{% set page_title = 'Gestion des liens' %}
+{% block stylesheets %}
+	{{ parent() }}
+	<style>
+		.link__register {
+			width: 100%;
+			overflow-x: auto;
+			background: var(--white);
+			border-radius: 12px;
+			box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+			-webkit-overflow-scrolling: touch;
+		}
 
+		.link__register-table {
+			width: 100%;
+			min-width: 800px;
+			border-collapse: separate;
+			border-spacing: 0;
+			margin: 0;
+		}
+
+		@media screen and(max-width: 1200px) {
+			.link__register-table {
+				min-width: unset;
+			}
+
+			.link__register-header-cell:not(:nth-child(2)):not(:nth-child(5)):not(:nth-child(6)),
+			.link__register-body-cell:not(:nth-child(2)):not(:nth-child(5)):not(:nth-child(6)) {
+				display: none;
+			}
+		}
+
+		@media(max-width: 768px) {
+			.link__register-table {
+				min-width: unset;
+			}
+
+			.link__register-header-cell:not(:nth-child(2)):not(:nth-child(5)):not(:nth-child(6)),
+			.link__register-body-cell:not(:nth-child(2)):not(:nth-child(5)):not(:nth-child(6)) {
+				display: none;
+			}
+		}
+
+		@media(max-width: 576px) {
+			.link__register-header-cell:not(:nth-child(2)),
+			.link__register-body-cell:not(:nth-child(2)) {
+				display: none;
+			}
+
+			.link__register-link {
+				max-width: none;
+			}
+		}
+
+		.link__register-header {
+			background-color: var(--purple);
+			color: var(--white);
+		}
+
+		.link__register-header-cell {
+			padding: 1.25rem 1rem;
+			font-weight: 600;
+			font-size: 0.875rem;
+			letter-spacing: 0.5px;
+			text-transform: uppercase;
+			white-space: nowrap;
+			border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+		}
+
+		.link__register-header-cell--index,
+		.link__register-header-cell--date {
+			width: 120px;
+			text-align: center;
+		}
+
+		.link__register-header-cell:first-child {
+			border-top-left-radius: 12px;
+		}
+
+		.link__register-header-cell:last-child {
+			border-top-right-radius: 12px;
+		}
+
+		.link__register-body-row {
+			transition: all 0.3s ease;
+			cursor: pointer;
+		}
+
+		.link__register-body-row:hover {
+			background-color: rgba(75, 0, 130, 0.08);
+			transform: translateY(-1px);
+			box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+		}
+
+		.link__register-body-cell {
+			padding: 1rem;
+			vertical-align: middle;
+			border-bottom: 1px solid var(--gray-200);
+		}
+
+		.link__register-body-cell--center {
+			text-align: center;
+		}
+
+		.link__register-link {
+			display: flex;
+			align-items: center;
+			gap: 0.75rem;
+			color: var(--purple);
+			font-size: 0.875rem;
+			max-width: 300px;
+		}
+
+		.link__register-text {
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			flex: 1;
+		}
+
+		.link__register-copy {
+			cursor: pointer;
+			color: var(--gray-600);
+			transition: color 0.2s ease;
+		}
+
+		.link__register-copy:hover {
+			color: var(--purple);
+		}
+
+		.link__register-status {
+			display: inline-flex;
+			padding: 0.25rem 0.75rem;
+			border-radius: 50px;
+			font-size: 0.75rem;
+			font-weight: 500;
+		}
+
+		.link__register-status--valid {
+			background-color: var(--success);
+			color: var(--white);
+		}
+
+		.link__register-status--expired {
+			background-color: var(--danger);
+			color: var(--white);
+		}
+
+		.link__register-action {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: 36px;
+			height: 36px;
+			border-radius: 50%;
+			background-color: rgba(75, 0, 130, 0.1);
+			color: var(--purple);
+			transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+			box-shadow: 0 2px 4px rgba(75, 0, 130, 0.1);
+		}
+
+		.link__register-action:hover {
+			background-color: var(--purple);
+			color: var(--white);
+		}
+
+		.link__register-action i {
+			font-size: 1rem;
+		}
+	</style>
+{% endblock %}
 
 {% block content %}
-
 	<div class="container-fluid px-0">
 		<div class="row">
 			{{ include('layouts/_flash_messages.html.twig') }}
 		</div>
 
 		<div class="row g-4">
-			<div class="col-12 col-lg-12">
+			<div class="col-12">
 				<div class="card shadow-sm">
-					<div class="card-header">
-						<h5 class="card-title">Ajouter un lien</h5>
+					<div class="card-header d-flex align-items-center">
+						<h5 class="card-title mb-0">{{ 'app.link-register.add'|trans }}</h5>
 					</div>
-					<div class="card-body">
-						{{ form_start(form) }}
-						<div class="row">
-							<div class="col-md-8 mb-3 mb-md-0">
-								{{ form_row(form.expireDate) }}
+					<div class="card-body py-4">
+						{{ form_start(form, {'attr': {'class': 'link-register-form'}}) }}
+						<div class="row align-items-end g-3">
+							<div class="col-md-8">
+								<div class="form-group mb-0">
+									{{ form_row(form.expireDate, {
+										'row_attr': {'class': 'mb-0'},
+										'attr': {'class': 'form-control form-control-lg shadow-none'}
+									}) }}
+								</div>
 							</div>
-							<div class="col-md-4 d-flex align-items-end">
-								<button type="submit" class="btn btn-primary shadow-sm w-100">
-									<i class="mdi mdi-plus-circle me-1"></i>
-									Ajouter
+							<div class="col-md-4">
+								<button type="submit" class="btn btn-primary btn-lg w-100 d-flex align-items-center justify-content-center gap-2 shadow-sm">
+									<i class="mdi mdi-plus-circle"></i>
+									<span>{{ 'app.link-register.button.add'|trans }}</span>
 								</button>
 							</div>
 						</div>
@@ -39,46 +211,86 @@
 					</div>
 				</div>
 			</div>
-			<div class="col-12 col-lg-12">
+			<div class="col-12 mt-5 ">
 				<div class="card shadow-sm">
-					<div class="card-header">
-						<h5 class="card-title">Liste des liens</h5>
+					<div class="card-header py-4">
+						<h5 class="card-title  mb-0 fw-semibold h3">{{ 'app.link-register.list'|trans }}</h5>
 					</div>
-					<div class="card-body">
-						<div class="table-responsive">
-							<table class="table table-hover align-middle link_table">
-								<thead>
+					<div class="card-body p-0 ">
+						<div class="link__register">
+							<table class="link__register-table">
+								<thead class="link__register-header">
 									<tr>
-										<th class="text-center index-column">#</th>
-										<th>Lien d'inscription</th>
-										<th class="text-center date-column">Date d'expiration</th>
-										<th class="text-center">Statut</th>
+										<th class="link__register-header-cell link__register-header-cell--index">#</th>
+										<th class="link__register-header-cell">{{ 'app.link-register.title'|trans }}</th>
+										<th class="link__register-header-cell link__register-header-cell--date">{{ 'app.link-register.expire_date'|trans }}</th>
+										<th class="link__register-header-cell link__register-header-cell--center">{{ 'app.link-register.user'|trans }}</th>
+										<th class="link__register-header-cell link__register-header-cell--center">{{ 'app.link-register.status.label'|trans }}</th>
+										<th class="link__register-header-cell link__register-header-cell--center">{{ 'app.link-register.action'|trans }}</th>
 									</tr>
 								</thead>
 								<tbody>
-									{% for link in links %}
-										<tr>
-											<td class="text-center index-column">{{ loop.index }}</td>
-											<td>
-												<span class="link_text">{{ url('app_middle_user_register', {'token': link.token}) }}</span>
-
-												<i class="mdi mdi-content-copy ms-2 link_copy-button"></i>
+									{% for link in pagination.items %}
+										<tr class="link__register-body-row">
+											<td class="link__register-body-cell link__register-body-cell--center">{{ loop.index }}</td>
+											<td class="link__register-body-cell">
+												<div class="link__register-link">
+													<span class="link__register-text">{{ url('app_middle_user_register', {token: link.token}) }}</span>
+													<i class="mdi mdi-content-copy link__register-copy"></i>
+												</div>
 											</td>
-											<td class="text-center date-column">{{ link.expireDate ? link.expireDate|date('d/m/Y') : 'N/A' }}</td>
-											<td class="text-center">
+											<td class="link__register-body-cell link__register-body-cell--center">{{ link.expireDate ? link.expireDate|date('d/m/Y') : 'N/A' }}</td>
+											<td class="link__register-body-cell link__register-body-cell--center">10</td>
+											<td class="link__register-body-cell link__register-body-cell--center">
 												{% set is_expired = link.expireDate ? link.expireDate < date() : false %}
-												<span class="link_badge {% if is_expired %}bg-danger{% else %}bg-success{% endif %} text-white">
-													{{ is_expired ? 'Expiré' : 'Valide' }}
+												<span class="link__register-status {{ is_expired ? 'link__register-status--expired' : 'link__register-status--valid' }}">
+													{{ is_expired ? 'app.link-register.status.expired'|trans : 'app.link-register.status.valid'|trans }}
 												</span>
+											</td>
+											<td class="link__register-body-cell link__register-body-cell--center">
+												<a href="" class="link__register-action">
+													<i class="mdi mdi-eye"></i>
+												</a>
 											</td>
 										</tr>
 									{% else %}
 										<tr>
-											<td colspan="4" class="text-center">Aucun lien d'inscription trouvé</td>
+											<td colspan="6" class="link__register-body-cell link__register-body-cell--center">{{ 'app.link-register.no_links'|trans }}</td>
 										</tr>
 									{% endfor %}
 								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
 
+	{# MODAL #}
+	<div class="modal fade" id="userModal" tabindex="-1" aria-labelledby="userModalLabel" aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+			<div class="modal-content border-0 shadow-lg">
+				<div class="modal-header border-0 bg-purple text-white py-4 px-4 d-flex justify-content-between align-items-center">
+					<h5 class="modal-title h4 fw-bold mb-0" id="userModalLabel">{{ 'app.link-register.modal.title'|trans }}</h5>
+					<button type="button" class="btn-close btn-close-white opacity-100 shadow-none p-0" data-bs-dismiss="modal" aria-label="Close" style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; transition: opacity 0.2s ease;">
+						<i class="mdi mdi-close fs-4"></i>
+					</button>
+				</div>
+				<div class="modal-body p-4">
+					<div class="table-responsive rounded-3 border">
+						<table class="table table-hover align-middle mb-0">
+							<thead>
+								<tr class="bg-light">
+									<th class="py-3 px-4 border-0 text-uppercase text-muted small fw-semibold">{{ 'app.link-register.modal.firstname'|trans }}</th>
+									<th class="py-3 px-4 border-0 text-uppercase text-muted small fw-semibold">{{ 'app.link-register.modal.lastname'|trans }}</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr class="transition-all hover:bg-gray-50">
+									<td class="py-3 px-4">John</td>
+									<td class="py-3 px-4">Doe</td>
+								</tr>
 							</tbody>
 						</table>
 					</div>
@@ -87,48 +299,47 @@
 		</div>
 	</div>
 
-
 {% endblock %}
 
 
 {% block javascripts %}
 	{{ parent() }}
 	<script>
-		document.addEventListener('DOMContentLoaded', () => {
-const table = document.querySelector('.link_table');
+		document.addEventListener('DOMContentLoaded', () => { // Copy button functionality
+const copyButtons = document.querySelectorAll('.link__register-copy');
+const viewButtons = document.querySelectorAll('.link__register-action');
+const userModal = new bootstrap.Modal(document.getElementById('userModal'));
+const modalCloseButton = document.querySelector('#userModal .btn-close');
 
-table.addEventListener('click', async (event) => {
-const copyButton = event.target.closest('.link_copy-button');
-if (! copyButton) 
-return;
-
+copyButtons.forEach(button => {
+button.addEventListener('click', async (event) => {
+event.preventDefault();
+const linkText = button.previousElementSibling.textContent;
 
 try {
-const linkText = copyButton.previousElementSibling.textContent;
 await navigator.clipboard.writeText(linkText);
 
 // Visual feedback
-const originalColor = copyButton.style.color;
-copyButton.style.color = 'var(--success)';
-copyButton.style.transition = 'color 0.3s ease';
+button.style.color = 'var(--success)';
+button.style.transition = 'color 0.3s ease';
 
 // Add a temporary tooltip
 const tooltip = document.createElement('span');
-tooltip.textContent = 'Copié !';
+tooltip.textContent = '{{ "app.link-register.copy.success"|trans }}';
 tooltip.style.cssText = `
-                    position: absolute;
-                    background: var(--success);
-                    color: white;
-                    padding: 4px 8px;
-                    border-radius: 4px;
-                    font-size: 12px;
-                    transform: translateY(-25px);
-                    opacity: 0;
-                    transition: opacity 0.3s ease;
-                `;
+							position: absolute;
+							background: var(--success);
+							color: white;
+							padding: 4px 8px;
+							border-radius: 4px;
+							font-size: 12px;
+							transform: translateY(-25px);
+							opacity: 0;
+							transition: opacity 0.3s ease;
+						`;
 
-copyButton.style.position = 'relative';
-copyButton.appendChild(tooltip);
+button.style.position = 'relative';
+button.appendChild(tooltip);
 
 // Show tooltip
 requestAnimationFrame(() => {
@@ -137,7 +348,7 @@ tooltip.style.opacity = '1';
 
 // Reset after animation
 setTimeout(() => {
-copyButton.style.color = originalColor;
+button.style.color = 'var(--gray-600)';
 tooltip.style.opacity = '0';
 setTimeout(() => tooltip.remove(), 300);
 }, 1000);
@@ -146,23 +357,51 @@ setTimeout(() => tooltip.remove(), 300);
 console.error('Erreur lors de la copie:', error);
 // Error feedback
 const errorTooltip = document.createElement('span');
-errorTooltip.textContent = 'Erreur de copie';
+errorTooltip.textContent = '{{ "app.link-register.copy.error"|trans }}';
 errorTooltip.style.cssText = `
-                    position: absolute;
-                    background: var(--danger);
-                    color: white;
-                    padding: 4px 8px;
-                    border-radius: 4px;
-                    font-size: 12px;
-                    transform: translateY(-25px);
-                `;
+							position: absolute;
+							background: var(--danger);
+							color: white;
+							padding: 4px 8px;
+							border-radius: 4px;
+							font-size: 12px;
+							transform: translateY(-25px);
+						`;
 
-copyButton.style.position = 'relative';
-copyButton.appendChild(errorTooltip);
+button.style.position = 'relative';
+button.appendChild(errorTooltip);
 
 setTimeout(() => errorTooltip.remove(), 2000);
 }
 });
 });
+
+// View button functionality
+viewButtons.forEach(button => {
+button.addEventListener('click', (event) => {
+event.preventDefault();
+userModal.show();
+});
+});
+
+// Modal close button functionality
+if (modalCloseButton) {
+modalCloseButton.addEventListener('click', () => {
+userModal.hide();
+});
+}
+});
 	</script>
+	<style>
+		.modal-header .btn-close:hover {
+			opacity: 0.75 !important;
+			transform: rotate(90deg);
+		}
+		.modal-header .btn-close i {
+			transition: transform 0.3s ease;
+		}
+		.modal-header .btn-close:hover i {
+			transform: scale(1.1);
+		}
+	</style>
 {% endblock %}

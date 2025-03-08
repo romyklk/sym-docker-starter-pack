@@ -1,107 +1,108 @@
 {% extends 'base.html.twig' %}
 
 {% block title %}
-	{{ 'app.login.title'|trans }}
+    {{ 'app.login.title'|trans }}
 {% endblock %}
 
 {% block body %}
-	<div class="container-fluid px-4 py-5 d-flex align-items-center justify-content-center min-vh-100">
-		<div class="row justify-content-center w-100">
-			<div class="col-12 col-md-8 col-lg-6">
+    <div class="container-fluid px-4 py-5 d-flex align-items-center justify-content-center min-vh-100">
+        <div class="row justify-content-center w-100">
+            <div class="col-12 col-md-8 col-lg-6">
 
+                <div class="login__card">
+                    <div class="login__card-header text-center" style="background-color: #4B0082;">
+                        <h2 class="mb-0 text-white">{{ 'app.login.sign_in'|trans }}</h2>
+                        <p class="text-white mt-2 mb-0">pour accéder à l'application</p>
+                    </div>
+                    {% if error %}
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <div class="alert alert-danger">
+                                    {{ error.messageKey|trans(error.messageData, 'security') }}
+                                </div>
+                            </div>
+                        </div>
+                    {% endif %}
 
-				<div class="login__card">
-					<div class="login__card-header text-center" style="background-color: #4B0082;">
-						<h2 class="mb-0 text-white">{{ 'app.login.sign_in'|trans }}</h2>
-						<p class="text-white mt-2 mb-0">pour accéder à l'application</p>
-					</div>
-{% if error %}
-	<div class="row mb-4">
-		<div class="col-12">
-			<div class="alert alert-danger">
-				{{ error.messageKey|trans(error.messageData, 'security') }}
-			</div>
-		</div>
-	</div>
-{% endif %}
+                    <div class="card-body p-5" data-turbo="false">
+                        {{ form_start(form) }}
+                        <div class="row g-4">
+                            <div class="col-12">
+                                <div class="form-group">
+                                    {{ form_label(form.email, 'Email', {label_attr: {class: 'login__form-label'}}) }}
+                                    <div class="login__form-floating">
+                                        {{ ux_icon('bi:envelope') }}
+                                        {{ form_widget(form.email, {
+                                            attr: {
+                                                class: 'login__form-control login__form-control--icon',
+                                                placeholder: 'exemple@mail.com',
+                                                autocomplete: 'email',
+                                            },
+                                        }) }}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    {{ form_label(form.password, 'Mot de passe', {label_attr: {class: 'login__form-label'}}) }}
+                                    <div class="login__form-floating">
+                                        {{ ux_icon('bi:lock') }}
+                                        {{ form_widget(form.password, {
+                                            attr: {
+                                                class: 'login__form-control login__form-control--icon',
+                                                placeholder: 'Votre mot de passe',
+                                                autocomplete: 'current-password',
+                                            },
+                                        }) }}
+                                        <button type="button" class="login__password-toggle">
+                                            {{ ux_icon('bi:eye-slash') }}
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+                            <div class="col-12">
+                                <div class="form-check">
+                                    {{ form_widget(form._remember_me, {attr: {class: 'form-check-input'}}) }}
+                                    {{ form_label(form._remember_me, 'app.login.remember_me'|trans, {label_attr: {class: 'form-check-label'}}) }}
+                                </div>
+                            </div>
 
-					<div class="card-body p-5" data-turbo="false">
-						{{ form_start(form) }}
-						<div class="row g-4">
-							<div class="col-12">
-								<div class="form-group">
-									{{ form_label(form.email, 'Email', {'label_attr': {'class': 'login__form-label'}}) }}
-									<div class="login__form-floating">
-										{{ ux_icon('bi:envelope') }}
-										{{ form_widget(form.email, {
-											attr: {
-												'class': 'login__form-control login__form-control--icon',
-												'placeholder': 'exemple@mail.com',
-												'autocomplete': 'email'
-											}
-										}) }}
-									</div>
-								</div>
-							</div>
-							<div class="col-12">
-								<div class="form-group">
-									{{ form_label(form.password, 'Mot de passe', {'label_attr': {'class': 'login__form-label'}}) }}
-									<div class="login__form-floating">
-										{{ ux_icon('bi:lock') }}
-										{{ form_widget(form.password, {
-											attr: {
-												'class': 'login__form-control login__form-control--icon',
-												'placeholder': 'Votre mot de passe',
-												'autocomplete': 'current-password'
-											}
-										}) }}
-										<button type="button" class="login__password-toggle">
-											{{ ux_icon('bi:eye-slash') }}
-										</button>
-									</div>
-								</div>
-							</div>
-							<input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
-							<div class="col-12">
-								<div class="form-check">
-									{{ form_widget(form._remember_me, {'attr': {'class': 'form-check-input'}}) }}
-									{{ form_label(form._remember_me, 'Se souvenir de moi', {'label_attr': {'class': 'form-check-label'}}) }}
-								</div>
-							</div>
-							<div class="col-12 mt-4">
-								<button type="submit" class="login__btn btn-primary">{{ 'app.login.sign_in_btn'|trans }}</button>
-							</div>
-							<div class="col-12 mt-3">
-								<p class="text-center mb-0">
-									<a href="#" class="login__forgot-link">{{ 'app.login.password_forgotten'|trans }} ?</a>
-								</p>
-							</div>
-						</div>
-						{{ form_end(form) }}
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
+                            <div class="col-12 mt-4">
+                                <button type="submit" class="login__btn btn-primary">{{ 'app.login.sign_in_btn'|trans }}</button>
+                            </div>
+                            <div class="col-12 mt-3">
+                                <p class="text-center mb-0">
+                                    <a href="#" class="login__forgot-link">{{ 'app.login.password_forgotten'|trans }}
+                                        ?</a>
+                                </p>
+                            </div>
+                        </div>
+                        {{ form_end(form) }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 {% endblock %}
 
 {% block javascripts %}
-	{{ parent() }}
-	<script>
-		document.addEventListener('DOMContentLoaded', function() {
-			const passwordToggle = document.querySelector('.login__password-toggle');
-			const passwordInput = document.querySelector('input[type="password"]');
+    {{ parent() }}
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+const passwordToggle = document.querySelector('.login__password-toggle');
+const passwordInput = document.querySelector('input[type="password"]');
 
-			passwordToggle.addEventListener('click', function() {
-				const type = passwordInput.getAttribute('type');
-				if (type === 'password') {
-					passwordInput.setAttribute('type', 'text');
-					this.innerHTML = '{{ ux_icon('bi:eye') }}';
-				} else {
-					passwordInput.setAttribute('type', 'password');
-					this.innerHTML = '{{ ux_icon('bi:eye-slash') }}';
-				}
-			});
-		});
-	</script>
+passwordToggle.addEventListener('click', function () {
+const type = passwordInput.getAttribute('type');
+if (type === 'password') {
+passwordInput.setAttribute('type', 'text');
+this.innerHTML = '{{ ux_icon('bi:eye') }}';
+} else {
+passwordInput.setAttribute('type', 'password');
+this.innerHTML = '{{ ux_icon('bi:eye-slash') }}';
+}
+});
+});
+    </script>
 {% endblock %}

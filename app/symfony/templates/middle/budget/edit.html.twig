@@ -1,0 +1,24 @@
+{% extends 'base_app.html.twig' %}
+
+{% block title %}{{ 'budget.title'|trans }}{% endblock %}
+
+{% block content %}
+    <div class="row">
+        {{ include('layouts/_flash_messages.html.twig') }}
+    </div>
+
+    <div class="row">
+        <div class="col">
+            <div class="member-card__section">
+                <h5 class="member-card__section-title">Editer un budget</h5>
+                <div class="member-card__form_edit">
+                    {{ form_start(form) }}
+                        {{ form_row(form.name) }}
+                        {{ form_row(form.amount) }}
+                        <button type="submit" class="btn btn-primary">Modifier</button>
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -23,23 +23,29 @@ export default class extends Controller {
             body: formData,
             headers: {
                 'Accept': 'text/html,application/xhtml+xml'
-            }
+            },
+            redirect: 'follow'
         })
-            .then(response => response.text())
+            .then(response => {
+                // If response redirected, get the URL from meta tag or use default
+                if (response.redirected) {
+                    const redirectMeta = document.querySelector('meta[name="redirect-url"]');
+                    window.location.href = redirectMeta ? redirectMeta.getAttribute('content') : '/middle/member/list';
+                    return;
+                }
+                return response.text();
+            })
             .then(html => {
+                if (!html) return; // Skip if we already redirected
+                
                 // Create a temporary element to parse the response
                 const parser = new DOMParser();
                 const doc = parser.parseFromString(html, 'text/html');
 
-                // Check if there are any flash messages in the response
-                const flashMessages = doc.querySelectorAll('.alert');
-                if (flashMessages.length > 0) {
-                    // If there are flash messages, it means the form submission was successful
-                    // Redirect to the list page
-                    window.location.href = '/middle/member/list';
-                } else {
-                    // If no flash messages, replace the form with the new one (containing validation errors)
-                    this.element.innerHTML = doc.querySelector('form').innerHTML;
+                // Check for validation errors
+                const newForm = doc.querySelector('form');
+                if (newForm) {
+                    this.element.innerHTML = newForm.innerHTML;
                 }
             })
             .catch(error => {

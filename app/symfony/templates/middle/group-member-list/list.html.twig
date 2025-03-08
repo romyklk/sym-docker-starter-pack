@@ -1,0 +1,53 @@
+{% extends 'base_app.html.twig' %}
+
+{% block title %}{{ 'app.group-member-list.title'|trans }}{% endblock %}
+
+{% block content %}
+    <div class="row">
+        {{ include('layouts/_flash_messages.html.twig') }}
+    </div>
+
+    <div class="row">
+        <div class="col">
+            <div class="member-card__section">
+                <h5 class="member-card__section-title">{{ 'app.group-member-list.title'|trans }}</h5>
+                <div class="member-card__form_edit">
+                    {{ form_start(form) }}
+                    <div class="form-group">
+                        {{ form_row(form.member) }}
+                    </div>
+                    <button type="submit" class="btn btn-primary">{{ 'app.group-member.btn.add'|trans }}</button>
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="member-card__section">
+                <h5 class="member-card__section-title">{{ 'app.group-member-list.title'|trans }}</h5>
+                <div class="member-card__form_edit">
+                    <h1>{{ groupMember.name }}</h1>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th scope="col">{{ 'app.group-member-list.table-header.name'|trans }}</th>
+                                <th scope="col">{{ 'app.group-member-list.table-header.email'|trans }}</th>
+                                <th scope="col">{{ 'app.group-member-list.table-header.actions'|trans }}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for groupMemberList in groupMemberLists %}
+                                <tr>
+                                    <td>{{ groupMemberList.member.userIdentifier }}</td>
+                                    <td>{{ groupMemberList.member.email }}</td>
+                                    <td>
+                                        <a href="{{ path('app_middle_group-member-list_delete', {id: groupMemberList.id}) }}" class="btn btn-danger btn-sm"><i class="fa fa-trash"></i></a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

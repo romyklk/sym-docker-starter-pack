@@ -17,6 +17,8 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\Email;
 use Symfony\Component\Validator\Constraints\Length;
 use Symfony\Component\Validator\Constraints\NotBlank;
+use Symfony\Component\Validator\Constraints\Regex;
+
 use Vich\UploaderBundle\Form\Type\VichImageType;
 
 class AddMemberType extends AbstractType
@@ -25,44 +27,48 @@ class AddMemberType extends AbstractType
     {
         $builder
             ->add('firstName', TextType::class, [
-                'label' => 'Prénom',
+                'label' => 'app.member.add.form.firstName',
                 'attr' => [
                     'class' => 'form-control',
-                    'placeholder' => 'Marie',
+                    'placeholder' => 'app.member.add.form.placeholder.firstName',
                     'autocomplete' => 'given-name',
                 ],
                 'constraints' => [
-                    new NotBlank(['message' => 'Le prénom est requis']),
+                    new NotBlank([
+                        'message' => 'app.member.add.form.validation.firstName.required',
+                    ]),
                     new Length([
                         'min' => 2,
                         'max' => 100,
-                        'minMessage' => 'Le prénom doit contenir au moins {{ limit }} caractères',
-                        'maxMessage' => 'Le prénom ne peut pas dépasser {{ limit }} caractères',
+                        'minMessage' => 'app.member.add.form.validation.firstName.min',
+                        'maxMessage' => 'app.member.add.form.validation.firstName.max',
+
                     ]),
                 ],
             ])
+
             ->add('lastName', TextType::class, [
-                'label' => 'Nom',
+                'label' => 'app.member.add.form.lastName',
                 'attr' => [
                     'class' => 'form-control',
-                    'placeholder' => 'DUPONT',
+                    'placeholder' => 'app.member.add.form.placeholder.lastName',
                     'autocomplete' => 'family-name',
                 ],
                 'constraints' => [
-                    new NotBlank(['message' => 'Le nom est requis']),
+                    new NotBlank(['message' => 'app.member.add.form.validation.lastName.required']),
                     new Length([
                         'min' => 2,
                         'max' => 100,
-                        'minMessage' => 'Le nom doit contenir au moins {{ limit }} caractères',
-                        'maxMessage' => 'Le nom ne peut pas dépasser {{ limit }} caractères',
+                        'minMessage' => 'app.member.add.form.validation.lastName.min',
+                        'maxMessage' => 'app.member.add.form.validation.lastName.max',
                     ]),
                 ],
             ])
             ->add('pictureFile', VichImageType::class, [
-                'label' => 'Photo de profil',
+                'label' => 'app.member.add.form.profile_picture',
                 'required' => false,
                 'allow_delete' => true,
-                'delete_label' => 'Supprimer la photo',
+                'delete_label' => 'app.member.add.form.delete_picture',
                 'download_uri' => false,
                 'image_uri' => true,
                 'asset_helper' => true,
@@ -73,61 +79,74 @@ class AddMemberType extends AbstractType
             ])
 
             ->add('email', EmailType::class, [
-                'label' => 'Email',
+                'label' => 'app.member.add.form.email',
                 'attr' => [
                     'class' => 'form-control',
-                    'placeholder' => 'marie.dupont@email.com',
+                    'placeholder' => 'app.member.add.form.placeholder.email',
                     'autocomplete' => 'email',
                 ],
                 'constraints' => [
-                    new NotBlank(['message' => 'L\'email est requis']),
-                    new Email(['message' => 'L\'email n\'est pas valide']),
+                    new NotBlank(['message' => 'app.member.add.form.validation.email.required']),
+                    new Email(['message' => 'app.member.add.form.validation.email.format']),
                 ],
             ])
             ->add('phone', TelType::class, [
-                'label' => 'Téléphone',
+                'label' => 'app.member.add.form.phone',
                 'attr' => [
                     'class' => 'form-control',
-                    'placeholder' => '06 12 34 56 78',
+                    'placeholder' => 'app.member.add.form.placeholder.phone',
                     'pattern' => '[0-9 ]{10,}',
                     'autocomplete' => 'tel',
                 ],
-                'constraints' => [new NotBlank(['message' => 'Le téléphone est requis'])],
+                'constraints' => [
+                    new NotBlank(['message' => 'app.member.add.form.validation.phone.required']),
+                    new Regex([
+                        'pattern' => '/^\+?[0-9\s-]{10,}$/',
+                        'message' => 'app.member.add.form.validation.phone.format',
+                    ]),
+                ],
             ])
             ->add('address', TextType::class, [
-                'label' => 'Adresse',
+                'label' => 'app.member.add.form.address',
                 'attr' => [
                     'class' => 'form-control',
-                    'placeholder' => '123 Rue de la Paix',
+                    'placeholder' => 'app.member.add.form.placeholder.address',
                     'autocomplete' => 'street-address',
                 ],
-                'constraints' => [new NotBlank(['message' => 'L\'adresse est requise'])],
+                'constraints' => [new NotBlank(['message' => 'app.member.add.form.validation.address.required'])],
             ])
             ->add('code_postal', TextType::class, [
-                'label' => 'Code postal',
+                'label' => 'app.member.add.form.postal_code',
                 'attr' => [
                     'class' => 'form-control',
-                    'placeholder' => '75001',
+                    'placeholder' => 'app.member.add.form.placeholder.postal_code',
                     'autocomplete' => 'postal-code',
                 ],
-                'constraints' => [new NotBlank(['message' => 'Le code postal est requis'])],
+                'constraints' => [
+                    new NotBlank(['message' => 'app.member.add.form.validation.postal_code.required']),
+                    new Regex([
+                        'pattern' => '/^\d{5}$/',
+                        'message' => 'app.member.add.form.validation.postal_code.format',
+                    ]),
+                ],
             ])
             ->add('city', TextType::class, [
-                'label' => 'Ville',
+                'label' => 'app.member.add.form.city',
                 'attr' => [
                     'class' => 'form-control',
-                    'placeholder' => 'Paris',
+                    'placeholder' => 'app.member.add.form.placeholder.city',
                     'autocomplete' => 'address-level2',
                 ],
-                'constraints' => [new NotBlank(['message' => 'La ville est requise'])],
+                'constraints' => [new NotBlank(['message' => 'app.member.add.form.validation.city.required'])],
             ])
 
             ->add('gender', ChoiceType::class, [
-                'label' => 'Genre',
+                'label' => 'app.member.add.form.gender',
                 'attr' => [
                     'class' => 'form-control',
+                    'placeholder' => 'app.member.add.form.placeholder.gender',
                 ],
-                'constraints' => [new NotBlank(['message' => 'Le genre est requis'])],
+                'constraints' => [new NotBlank(['message' => 'app.member.add.form.validation.gender.required'])],
                 'choices' => GenderEnum::cases(),
                 'choice_label' => fn (GenderEnum $gender) => 'form.gender.'.strtolower($gender->name),
                 'choice_value' => fn (?GenderEnum $gender) => $gender?->value,
@@ -138,15 +157,16 @@ class AddMemberType extends AbstractType
             ->add('fonction', EntityType::class, [
                 'class' => Fonction::class,
                 'choice_label' => 'name',
+                'label' => 'app.member.add.form.function',
                 'attr' => [
                     'class' => 'form-control',
                 ],
             ])
             ->add('birthdate', DateType::class, [
-                'label' => 'Date de naissance',
+                'label' => 'app.member.add.form.birthdate',
                 'required' => false,
                 'widget' => 'single_text',
-                'input' => 'datetime_immutable',
+                'input' => 'datetime',
                 'html5' => true,
                 'format' => 'yyyy-MM-dd',
                 'attr' => [

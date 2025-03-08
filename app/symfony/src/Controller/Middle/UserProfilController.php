@@ -107,18 +107,15 @@ final class UserProfilController extends AbstractController
         #[MapEntity] ?User $user,
         Request $request,
     ): Response {
-        // Vérifier si l'utilisateur est connecté
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
             throw new AccessDeniedException('Vous devez être connecté pour modifier votre profil');
         }
 
-        // Vérifier si l'utilisateur existe
         if (!$user) {
             throw $this->createNotFoundException('Utilisateur non trouvé');
         }
 
-        // Vérifier si l'utilisateur modifie son propre compte
         if ($currentUser->getId() !== $user->getId()) {
             throw new AccessDeniedException('Vous ne pouvez pas modifier le profil d\'un autre utilisateur');
         }

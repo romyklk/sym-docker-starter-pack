@@ -1,50 +1,394 @@
 app:
+    link-register:
+        title: "Registration Link Management"
+        flash:
+            error:
+                access_denied: "User not found or not authorized"
+            created: "Registration link has been created successfully"
+        add: "Create New Registration Link"
+        list: "Link List"
+        expire_date: "Expiration Date"
+        user: "User"
+        action: "Show Details"
+        modal:
+            title: "Registration Link List"
+            firstname: "First Name"
+            lastname: "Last Name"
+        status:
+            label: "Status"
+            valid: "Valid"
+            expired: "Expired"
+        no_links: "No registration links found"
+        copy:
+            success: "Copied!"
+            error: "Copy failed"
+        button:
+            add: "Add"
+    terms:
+        accept: "I agree to the"
+        link: "Terms of Service"
+        error: "You must agree to the Terms of Service to continue"
+    register:
+        title: "Sign up"
+        subtitle: "to join our community"
+        submit: "Sign up"
+        have_account: "Already a member?"
+        login_link: "Sign in"
+        required_field: " Required field"
+        optional_field: "(optional)"
+        form:
+            function: "Function"
+            gender: "Gender"
+            firstName: "First Name"
+            lastName: "Last Name"
+            email: "Email"
+            phone: "Phone"
+            profile_picture:
+                label: "Profile Picture"
+                help: "Click or drop your picture here"
+                delete: "Delete Picture"
+        placeholder:
+            firstname: "John"
+            lastname: "DOE"
+            email: "example@email.com"
+            phone: "0988777777"
+            password: "Choose your password"
+            password_confirmation: "Confirm your password"
+
+        validation:
+            required: "This value should not be blank"
+            firstName:
+                required: "This value should not be blank"
+                min: "First name must contain at least {{ min }} characters"
+                max: "First name cannot exceed {{ max }} characters"
+            lastName:
+                required: "This value should not be blank"
+                min: "Last name must contain at least {{ min }} characters"
+                max: "Last name cannot exceed {{ max }} characters"
+            email:
+                required: "This value should not be blank"
+                format: "Please enter a valid email address"
+                exists: "This email address is already associated with an account"
+            password:
+                required: "This value should not be blank"
+                min: "Password must contain at least {{ min }} characters"
+                max: "Password cannot exceed {{ max }} characters"
+                match: "The passwords must match"
+            gender:
+                required: "This value should not be blank"
+            function:
+                required: "This value should not be blank"
+            phone:
+                format: "Phone number must contain 10 digits (spaces and hyphens allowed)"
+            profile_picture:
+                format: "File must be a valid image (JPG, PNG)"
+                size: "Image must not exceed 2MB"
+        password:
+            label: "Password"
+            confirmation_label: "Password confirmation"
+            help: "Password must be at least 6 characters long"
     menu:
-        linkRegister: "Link Register"
-        addUser: "Add User"
-        memberList: "Member List"
+        linkRegister: "Registration"
+        addUser: "New Member"
+        memberList: "Member Directory"
     login:
-        title: "Se connecter"
-        sign_in: "Se connecter"
-        sign_in_btn: "Connexion"
-        email: "Adresse email"
-        sign_out: "Se déconnecter"
-        password_forgotten: "Mot de passe oublié"
+        title: "Sign in"
+        sign_in: "Sign in"
+        sign_in_btn: "Sign in"
+        email: "Email address"
+        sign_out: "Sign out"
+        password_forgotten: "Forgot password?"
+        remember_me: "Remember me"
     label:
         hello: "Hello"
-        profile: "Profil"
-        email: "Adresse email"
-        logout: "Logout"
+        profile: "My Profile"
+        email: "Email address"
+        logout: "Sign out"
         copyright: 'All Rights Reserved.'
     user:
-        title: "Dashboard user"
+        title: "Member Dashboard"
+        api:
+            status:
+                loading: "Updating status..."
+                active: "Active"
+                inactive: "Inactive"
+                enabled: "Active"
+                disabled: "Inactive"
+                success: "Status updated successfully"
+                error: "Error updating status"
+            error:
+                not_authenticated: "User not authenticated"
+                access_denied: "Access denied"
+                no_member_access: "You don't have access to this member"
+                status_update: "An error occurred while updating the status"
+            success:
+                status_updated:
+                    enabled: "User has been enabled successfully"
+                    disabled: "User has been disabled successfully"
+        flash:
+            error:
+                password_null: "Password cannot be empty"
+                create: "Error while creating account: %message%"
+            created: "Your account has been created successfully"
+        settings:
+            title: "Settings"
+            tabs:
+                info: "My Information"
+                account: "My Account"
+                edit_info: "Edit My Information"
+            info:
+                personal: "Personal Information"
+                address: "Address"
+                additional: "Additional Information"
+                entity: "Entity"
+                status_label: "Status"
+                not_set: "Not set"
+                status_values:
+                    active: "Active"
+                    inactive: "Inactive"
+                    enabled: "Active"
+                    disabled: "Inactive"
+            account:
+                edit:
+                    save: "Save Changes"
+                password:
+                    title: "Change Password"
+                    current: "Current Password"
+                    new: "New Password"
+                    hint: "Password must be at least 6 characters long"
+                    update: "Update Password"
+                two_factor:
+                    title: "Two-Factor Authentication"
+                    enable: "Enable Two-Factor Authentication"
+                    description: "Enhance your account security by enabling two-factor authentication"
+                danger_zone:
+                    title: "Danger Zone"
+                    warning: "Account deletion is irreversible"
+                    delete_button: "Delete My Account"
+                    modal:
+                        title: "Delete Confirmation"
+                        message: "Are you sure you want to delete your account?"
+                        warning: "This action is irreversible and will result in the loss of all your data."
+                        cancel: "Cancel"
+                        confirm: "Delete Permanently"
     service:
-        title: "Dashboard service"
-        exist: "Service exist"
-        created: "Create service"
-form:
-    client:
-        name: "Nom du client"
-        type: "Type de client"
-        secteurActivity: "Secteur d'activité"
-        numberRegister: "Numéro d'enregistrement"
-        numberIfu: "Numéro IFU"
-        adresse: "Adresse"
-        email: "Adresse email"
-        phone: "Numéro de téléphone"
-        status: "Statut"
-        sizeEnterprise: "Taille de l'entreprise"
-        yearCreated: "Année de création"
+        title: "Service Management"
+        exist: "This service already exists"
+        created: "Service has been created successfully"
+    date:
+        format:
+            type: "numeric"  # Can be 'numeric' for '03/06/2025' or 'full' for 'March 6, 2025'
+            numeric: "m/d/Y"
+            full: "F j, Y"
     member:
-        lastName: "Nom"
-        firstName: "Prénom"
-        email: "Adresse email"
-        phone: "Numéro de téléphone"
-        password: "Mot de passe"
-        fonction: "Fonction"
-        status: "Statut"
-        service: "Service"
+        show:
+            title: "Member Details"
+            page_title: "Member Details"
+            photo_alt: "Member Photo"
+            default_function: "Member"
+            section:
+                information: "Information"
+            labels:
+                email: "Email"
+                phone: "Phone"
+                address: "Address"
+                postal_code: "Postal Code"
+                city: "City"
+                gender: "Gender"
+                join_date: "Join Date"
+                birthdate: "Birth Date"
+            actions:
+                edit: "Edit"
+                back_to_list: "Back to List"
+        add:
+            title: "Add New Member"
+            success: "Member added successfully"
+            error: "Error adding member"
+            form:
+                firstName: "First Name "
+                lastName: "Last Name "
+                email: "Email "
+                phone: "Phone"
+                address: "Address "
+                postal_code: "Postal Code "
+                city: "City "
+                gender: "Gender "
+                function: "Function "
+                birthdate: "Birth Date"
+                profile_picture: "Profile Picture"
+                delete_picture: "Delete Picture"
+                validation:
+                    required: "This field is required"
+                    firstName:
+                        required: "First name is required"
+                        min: "First name must contain at least {{ min }} characters"
+                        max: "First name cannot exceed {{ max }} characters"
+                    lastName:
+                        required: "Last name is required"
+                        min: "Last name must contain at least {{ min }} characters"
+                        max: "Last name cannot exceed {{ max }} characters"
+                    email:
+                        required: "Email address is required"
+                        format: "Please enter a valid email address"
+                        exists: "This email address is already associated with an account"
+                    gender:
+                        required: "Please select a gender"
+                    phone:
+                        format: "Phone number must contain 10 digits (spaces and hyphens allowed)"
+                    postal_code:
+                        required: "Postal code is required"
+                        format: "Postal code must contain exactly 5 digits"
+                    address:
+                        required: "Address is required"
+                    city:
+                        required: "City is required"
+                placeholder:
+                    firstName: "John"
+                    lastName: "DOE"
+                    email: "john.doe@email.com"
+                    phone: "01 23 45 67 89"
+                    address: "123 Peace Street"
+                    postal_code: "12345"
+                    city: "New York"
+                    function: "Select a function"
+                    gender: "Select a gender"
+        edit:
+            title: "Edit Member"
+            error:
+                required: "This field is required"
+                invalid_email: "Please enter a valid email address"
+                invalid_phone: "Please enter a valid phone number"
+                invalid_picture: "Please upload a valid image file (JPG, PNG,WEBP)"
+                js:
+                    invalid_file_type: "Invalid file type. Please upload an image file."
+                    upload_failed: "Failed to upload the image. Please try again."
+        image:
+            title: "Profile Picture"
+            current: "Current profile picture"
+            new: "New profile picture"
+            delete_current: "Delete current picture"
+            dropzone: "Drop your profile picture here or click to browse"
+        email:
+            welcome_subject: "Welcome to Church Manager"
+        flash:
+            created:
+                success: "Member has been added successfully and login credentials have been sent by email"
+                email_failed: "Member has been created but email sending failed. Temporary password: %password%"
+            updated: "Member has been updated successfully"
+            deleted: "Member has been deleted successfully"
+            error:
+                update: "An error occurred while updating the member"
+                not_logged_in: "User not logged in"
+                contact_admin: "Please contact your administrator"
+                unauthorized: "Access not authorized"
+                create: "Error while creating member"
+                create_with_message: "Error while creating member: %message%"
+        list:
+            title: "Member List"
+            datatable:
+                search: "Search:"
+                zeroRecords: "No members found"
+                info: "Showing _START_ to _END_ of _TOTAL_ members"
+                info_empty: "No members available"
+                info_filtered: "(filtered from _MAX_ total members)"
+                no_members: "No members found"
+            directory: "Member Directory"
+            search: "Search"
+            search_placeholder: "Search for a member..."
+            header:
+                profile: "Photo"
+                member: "Member"
+                function: "Function"
+                phone: "Phone"
+                city: "City"
+                join_date: "Join Date"
+                status: "Status"
+                actions: "Actions"
+            profile:
+                photo: "Member photo"
+            default:
+                member: "Member"
+                not_set: "Not set"
+            toggle:
+                enable: "Enable member"
+                disable: "Disable member"
+            button:
+                add: "Add member"
+                view: "View profile"
+                edit: "Edit"
+                delete: "Delete"
+            status:
+                active: "Active"
+                inactive: "Inactive"
+                enabled: "Active"
+                disabled: "Inactive"
+            recent_activities: "Recent Activities"
+            activity:
+                member_name: "John Doe"
+                joined_ministry: "Joined the Youth Ministry"
+                today: "Today"
+    group:
+        list:
+            title: "Church Groups"
+            young_adults: "Young Adults"
+            member_count: "{count} Members"
+            meeting: "Meeting"
+            meeting_time: "Friday 7:00 PM"
+            leader: "Leader"
+            members: "Members"
+            button:
+                add: "Add group"
+                manage: "Manage group"
+            more_members: "+{count}"
+        image:
+            dropzone: "Drop your profile picture here or click to browse"
+            preview: "Profile picture preview"
+    action:
+        save_member: "Save Member"
+        update_member: "Update Member"
+        reset: "Reset Form"
+        delete: "Remove"
+    form:
+        optional: "optional"
+        required: ""
+        select:
+            default: "Select an option"
+    navbar:
+        home: "Home"
+        about: "Our Church"
+        masses: "Masses"
+        events: "Our Events"
+        contact: "Contact"
+        login: "Sign in"
+        logout: "Sign out"
+form:
     gender:
-        label: "Genre"
-        man: "Homme"
-        woman: "Femme"
+        man: "Male"
+        woman: "Female"
+    MAN: "Male"
+    WOMAN: "Female"
+    client:
+        name: "Client name"
+        type: "Client type"
+        secteurActivity: "Business sector"
+        numberRegister: "Registration number"
+        numberIfu: "IFU number"
+        adresse: "Address"
+        email: "Email address"
+        phone: "Phone number"
+        status: "Status"
+        sizeEnterprise: "Company size"
+        yearCreated: "Year of creation"
+    member:
+        lastName: "Last name"
+        firstName: "First name"
+        email: "Email address"
+        phone: "Phone number"
+        password: "Password"
+        fonction: "Function"
+        status: "Status"
+        service: "Service"
+        address: "Address"
+        code_postal: "Postal code"
+        city: "City"
+        birthdate: "Birth date"

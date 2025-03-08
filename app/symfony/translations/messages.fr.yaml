@@ -1,28 +1,339 @@
 app:
+    link-register:
+        title: "Gestion des liens d'inscription"
+        flash:
+            error:
+                access_denied: "Utilisateur non trouvé ou non autorisé"
+            created: "Le lien d'inscription a été créé avec succès"
+        add: "Créer un nouveau lien d'inscription"
+        list: "Liste des liens"
+        expire_date: "Date d'expiration"
+        user: "Utilisateur"
+        action: "Voir les détails"
+        modal:
+            title: "Liste des inscription via le lien"
+            firstname: "Prénom"
+            lastname: "Nom"
+        status:
+            label: "Statut"
+            valid: "Valide"
+            expired: "Expiré"
+        no_links: "Aucun lien d'inscription trouvé"
+        copy:
+            success: "Copié !"
+            error: "Erreur de copie"
+        button:
+            add: "Ajouter"
+    terms:
+        accept: "J'accepte les"
+        link: "conditions d'utilisation"
+        error: "Vous devez accepter les conditions d'utilisation pour continuer"
+    register:
+        title: "Créer un compte"
+        subtitle: "pour rejoindre notre communauté"
+        submit: "Créer mon compte"
+        have_account: "Déjà membre ?"
+        login_link: "Se connecter"
+        required_field: "* Champ obligatoire"
+        optional_field: "(optionnel)"
+        form:
+            function: "Fonction"
+            gender: "Genre"
+            firstName: "Prénom"
+            lastName: "Nom"
+            email: "Email"
+            phone: "Téléphone"
+            profile_picture:
+                label: "Photo de profil"
+                help: "Cliquez ou déposez votre photo ici"
+        placeholder:
+            firstname: "Marie"
+            lastname: "DUPONT"
+            email: "exemple@email.fr"
+            password: "Choisissez un mot de passe"
+            password_confirmation: "Confirmez votre mot de passe"
+        validation:
+            required: "Ce champ est obligatoire"
+            firstName:
+                required: "Le prénom est obligatoire"
+                min: "Le prénom doit contenir au moins {{ min }} caractères"
+                max: "Le prénom ne doit pas dépasser {{ max }} caractères"
+            lastName:
+                required: "Le nom est obligatoire"
+                min: "Le nom doit contenir au moins {{ min }} caractères"
+                max: "Le nom ne doit pas dépasser {{ max }} caractères"
+            email:
+                required: "L'adresse email est obligatoire"
+                format: "Veuillez saisir une adresse email valide"
+                exists: "Cette adresse email est déjà associée à un compte"
+            password:
+                required: "Le mot de passe est obligatoire"
+                min: "Le mot de passe doit contenir au moins {{ min }} caractères"
+                max: "Le mot de passe ne doit pas dépasser {{ max }} caractères"
+                match: "Les mots de passe doivent être identiques"
+            gender:
+                required: "Veuillez sélectionner un genre"
+            function:
+                required: "Veuillez sélectionner une fonction"
+            phone:
+                format: "Le numéro de téléphone doit contenir 10 chiffres (espaces et tirets autorisés)"
+            profile_picture:
+                format: "Le fichier doit être une image valide (JPG, PNG)"
+                size: "L'image ne doit pas dépasser 2Mo"
+        password:
+            label: "Mot de passe"
+            confirmation_label: "Confirmation du mot de passe"
+            help: "Le mot de passe doit contenir au moins 6 caractères"
     menu:
-        linkRegister: "Lien d'inscription"
-        addUser: "Ajout d'un membre"
-        memberList: "Liste des membres"
+        linkRegister: "Inscription"
+        addUser: "Nouveau membre"
+        memberList: "Annuaire des membres"
     login:
-        title: "Se connecter"
+        title: "Connexion"
         sign_in: "Se connecter"
-        sign_in_btn: "Connexion"
+        sign_in_btn: "Se connecter"
         email: "Adresse email"
         sign_out: "Se déconnecter"
-        password_forgotten: "Mot de passe oublié"
+        password_forgotten: "Mot de passe oublié ?"
+        remember_me: "Se souvenir de moi"
     label:
         hello: "Bonjour"
-        profile: "Profil"
+        profile: "Mon profil"
         email: "Adresse email"
-        logout: "Déconnexion"
-        copyright: 'All Rights Reserved.'
+        logout: "Se déconnecter"
+        copyright: 'Tous droits réservés.'
     user:
-        title: "Tableau de bord"
+        title: "Tableau de bord utilisateur"
+        api:
+            status:
+                loading: "Mise à jour en cours..."
+                active: "Actif"
+                inactive: "Inactif"
+                enabled: "Actif"
+                disabled: "Inactif"
+                success: "Statut mis à jour avec succès"
+                error: "Erreur lors de la mise à jour du statut"
+            error:
+                not_authenticated: "Utilisateur non authentifié"
+                access_denied: "Accès refusé"
+                no_member_access: "Vous n'avez pas accès à ce membre"
+                status_update: "Une erreur est survenue lors de la mise à jour du statut"
+            success:
+                status_updated:
+                    enabled: "L'utilisateur a été activé avec succès"
+                    disabled: "L'utilisateur a été désactivé avec succès"
+        flash:
+            error:
+                password_null: "Le mot de passe ne peut pas être vide"
+            created: "Votre compte a été créé avec succès"
+        settings:
+            title: "Paramètres"
+            tabs:
+                info: "Mes informations"
+                account: "Mon compte"
+                edit_info: "Modifier mes informations"
+            info:
+                personal: "Informations Personnelles"
+                address: "Adresse"
+                additional: "Informations Complémentaires"
+                entity: "Entité"
+                status_label: "Statut"
+                not_set: "Non renseigné(e)"
+                status_values:
+                    active: "Actif"
+                    inactive: "Inactif"
+                    enabled: "Actif"
+                    disabled: "Inactif"
+            account:
+                edit:
+                    save: "Enregistrer les modifications"
+                password:
+                    title: "Changer le mot de passe"
+                    current: "Mot de passe actuel"
+                    new: "Nouveau mot de passe"
+                    hint: "Le mot de passe doit contenir au moins 6 caractères"
+                    update: "Mettre à jour le mot de passe"
+                two_factor:
+                    title: "Authentification à deux facteurs"
+                    enable: "Activer l'authentification à deux facteurs"
+                    description: "Renforcez la sécurité de votre compte en activant l'authentification à deux facteurs"
+                danger_zone:
+                    title: "Zone dangereuse"
+                    warning: "La suppression de votre compte est irréversible"
+                    delete_button: "Supprimer mon compte"
+                    modal:
+                        title: "Confirmation de suppression"
+                        message: "Êtes-vous sûr de vouloir supprimer votre compte ?"
+                        warning: "Cette action est irréversible et entraînera la perte de toutes vos données."
+                        cancel: "Annuler"
+                        confirm: "Supprimer définitivement"
     service:
-        title: "Services"
+        title: "Gestion des services"
         exist: "Ce service existe déjà"
-        created: "Service créé avec succès"
+        created: "Le service a été créé avec succès"
+    date:
+        format:
+            type: "numeric"  # Peut être 'numeric' pour '06/03/2025' ou 'full' pour '6 Mars 2025'
+            numeric: "d/m/Y"
+            full: "j F Y"
+    member:
+        show:
+            title: "Détail du membre"
+            page_title: "Détails du membre"
+            photo_alt: "Photo du Membre"
+            default_function: "Membre"
+            section:
+                information: "Informations"
+            labels:
+                email: "Email"
+                phone: "Téléphone"
+                address: "Adresse"
+                postal_code: "Code Postal"
+                city: "Ville"
+                gender: "Genre"
+                join_date: "Date d'Adhésion"
+                birthdate: "Date de naissance"
+            actions:
+                edit: "Modifier"
+                back_to_list: "Retour à la liste"
+        add:
+            title: "Ajouter un nouveau membre"
+            success: "Membre ajouté avec succès"
+            error: "Erreur lors de l'ajout du membre"
+            form:
+                firstName: "Prénom"
+                lastName: "Nom"
+                email: "Email"
+                phone: "Téléphone"
+                address: "Adresse"
+                postal_code: "Code postal"
+                city: "Ville"
+                gender: "Genre"
+                function: "Fonction"
+                birthdate: "Date de naissance"
+                profile_picture:
+                    label: "Photo de profil"
+                    help: "Déposez votre photo ici ou cliquez pour sélectionner"
+                    delete: "Supprimer la photo"
+
+                placeholder:
+                    firstName: "Marie"
+                    lastName: "DUPONT"
+                    email: "marie.dupont@email.com"
+                    phone: "06 12 34 56 78"
+                    address: "123 Rue de la Paix"
+                    postal_code: "75001"
+                    city: "Paris"
+                    function: "Sélectionner une fonction"
+                    gender: "Sélectionner un genre"
+
+        edit:
+            title: "Modifier le membre"
+            image:
+                title: "Photo de profil"
+                current: "Photo de profil actuelle"
+                new: "Nouvelle photo de profil"
+                delete: "Supprimer la photo actuelle"
+                dropzone: "Déposez votre photo de profil ici ou cliquez pour parcourir"
+        email:
+            welcome_subject: "Bienvenue sur Church Manager"
+        flash:
+            created:
+                success: "Le membre a bien été ajouté et un email avec ses identifiants lui a été envoyé"
+                email_failed: "Le membre a été créé mais l'envoi de l'email a échoué. Mot de passe temporaire : %password%"
+            updated: "Le membre a été modifié avec succès"
+            deleted: "Le membre a été supprimé avec succès"
+            error:
+                update: "Une erreur est survenue lors de la modification du membre"
+                not_logged_in: "Utilisateur non connecté"
+                contact_admin: "Veuillez contacter votre admin"      
+                unauthorized: "Accès non autorisé"
+                create: "Erreur lors de la création du membre"
+                create_with_message: "Erreur lors de la création du membre : %message%"
+        list:
+            title: "Liste des membres"
+            datatable:
+                search: "Rechercher:"
+                zeroRecords: "Aucun membre trouvé"
+                info: "Affichage de _START_ à _END_ sur _TOTAL_ membres"
+                info_empty: "Aucun membre disponible"
+                info_filtered: "(filtré de _MAX_ membres au total)"
+                no_members: "Aucun membre trouvé"
+            directory: "Annuaire des membres"
+            search: "Rechercher"
+            search_placeholder: "Rechercher un membre..."
+            header:
+                profile: "Photo"
+                member: "Membre"
+                function: "Fonction"
+                phone: "Téléphone"
+                city: "Ville"
+                join_date: "Date d'adhésion"
+                status: "Statut"
+                actions: "Actions"
+            profile:
+                photo: "Photo du membre"
+            default:
+                member: "Membre"
+                not_set: "Non renseigné"
+            toggle:
+                enable: "Activer le membre"
+                disable: "Désactiver le membre"
+            button:
+                add: "Ajouter un membre"
+                view: "Voir le profil"
+                edit: "Modifier"
+                delete: "Supprimer"
+            status:
+                active: "Actif"
+                inactive: "Inactif"
+                enabled: "Actif"
+                disabled: "Inactif"
+            recent_activities: "Activités récentes"
+            activity:
+                member_name: "Jean Dupont"
+                joined_ministry: "A rejoint le Ministère de la Jeunesse"
+                today: "Aujourd'hui"
+    group:
+        list:
+            title: "Groupes de l'Église"
+            young_adults: "Jeunes Adultes"
+            member_count: "{count} Membres"
+            meeting: "Rencontre"
+            meeting_time: "Vendredi 19h00"
+            leader: "Leader"
+            members: "Membres"
+            button:
+                add: "Ajouter un groupe"
+                manage: "Gérer le groupe"
+            more_members: "+{count}"
+        image:
+            dropzone: "Déposez votre photo de profil ici ou cliquez pour parcourir"
+            preview: "Aperçu de la photo de profil"
+    action:
+        save_member: "Enregistrer le membre"
+        update_member: "Mettre à jour le membre"
+        reset: "Réinitialiser le formulaire"
+        delete: "Retirer"
+    form:
+        optional: "optionnel"
+        required: "*"
+        select:
+            default: "Sélectionner une option"
+    navbar:
+        home: "Accueil"
+        about: "Notre église"
+        masses: "Messes"
+        events: "Nos événements"
+        contact: "Contact"
+        login: "Se connecter"
+        logout: "Se déconnecter"
 form:
+    gender:
+        man: "Homme"
+        woman: "Femme"
+    MAN: "Homme"
+    WOMAN: "Femme"
     client:
         name: "Nom du client"
         type: "Type de client"
@@ -44,7 +355,7 @@ form:
         fonction: "Fonction"
         status: "Statut"
         service: "Service"
-    gender:
-        label: "Genre"
-        man: "Homme"
-        woman: "Femme"
+        address: "Adresse"
+        code_postal: "Code postal"
+        city: "Ville"
+        birthdate: "Date de naissance"

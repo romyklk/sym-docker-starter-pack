@@ -2,6 +2,7 @@
 
 namespace App\Repository;
 
+use App\Entity\Entite;
 use App\Entity\GroupMember;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
@@ -11,33 +12,35 @@ use Doctrine\Persistence\ManagerRegistry;
  */
 class GroupMemberRepository extends ServiceEntityRepository
 {
+    public const ALIAS = 'group_member';
+
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, GroupMember::class);
     }
 
-    //    /**
-    //     * @return GroupMember[] Returns an array of GroupMember objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('g')
-    //            ->andWhere('g.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('g.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
+    /**
+     * @return GroupMember[]
+     */
+    public function listGroupByEntite(Entite $entite): array
+    {
+        return $this->createQueryBuilder(self::ALIAS)
+            ->leftJoin(self::ALIAS.'.entite', 'entite')
+            ->where('entite = :entity')
+            ->setParameter('entity', $entite)
+            ->getQuery()
+            ->getResult();
+    }
 
-    //    public function findOneBySomeField($value): ?GroupMember
-    //    {
-    //        return $this->createQueryBuilder('g')
-    //            ->andWhere('g.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
+    public function ifNameGroupIsAlreadyUsed(Entite $entite, string $name): bool
+    {
+        return (bool) $this->createQueryBuilder(self::ALIAS)
+            ->leftJoin(self::ALIAS.'.entite', 'entite')
+            ->where('entite = :entity')
+            ->andWhere(self::ALIAS.'.name = :name')
+            ->setParameter('entity', $entite)
+            ->setParameter('name', $name)
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
 }
