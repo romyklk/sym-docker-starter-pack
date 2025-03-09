@@ -2,6 +2,8 @@
 
 ![screenshot](app/symfony/assets/img/capture.png)
 
+[![Symfony Project CI](https://github.com/Jonathanlight/church_manager_app/actions/workflows/action.yml/badge.svg)](https://github.com/Jonathanlight/church_manager_app/actions/workflows/action.yml)
+
 ### Requirements
 ---
 
