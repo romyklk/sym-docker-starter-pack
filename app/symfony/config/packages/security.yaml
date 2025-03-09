@@ -18,7 +18,7 @@ security:
             security: false
         main:
             lazy: true
-            pattern: ^/
+            pattern: ^/(login|logout|middle|api)
             provider: app_user_provider
             logout:
                 path: app_logout
