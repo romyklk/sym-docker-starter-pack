@@ -63,7 +63,7 @@ class AddMemberType extends AbstractType
                 ],
             ])
             ->add('pictureFile', VichImageType::class, [
-                'label' => 'app.member.add.form.profile_picture',
+                'label' => 'app.member.add.form.profile_picture.label',
                 'required' => false,
                 'allow_delete' => true,
                 'delete_label' => 'app.member.add.form.profile_picture.delete',

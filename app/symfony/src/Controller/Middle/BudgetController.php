@@ -52,7 +52,10 @@ final class BudgetController extends AbstractController
             return $this->redirectToRoute('app_middle_budget_list');
         }
 
-        return $this->render('middle/budget/add.html.twig');
+        return $this->render('middle/budget/add.html.twig', [
+            'budget' => $budget,
+            'form' => $form->createView(),
+        ]);
     }
 
     #[Route('/edit/{id}', name: 'edit')]

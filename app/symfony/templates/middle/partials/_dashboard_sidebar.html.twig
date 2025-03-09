@@ -20,12 +20,6 @@
                         </span>
                     </a>
                 </li>
-                <li>
-                    <a class="sidenav-item-link" href="">
-                        {{ ux_icon('mdi:chart-line', {class: 'ux-icon mr-2'}) }}
-                        <span class="nav-text">Statistiques clés</span>
-                    </a>
-                </li>
                 <li class="section-title">
                     Gestion des membres
                 </li>
@@ -59,126 +53,40 @@
                     </ul>
                 </li>
                 <li class="section-title">
-                    Gestion
-                </li>
-                <li>
-                    <a class="sidenav-item-link" href="">
-                        {{ ux_icon('ix:ai', {class: 'ux-icon mr-2'}) }}
-                        <span class="nav-text">AI Church</span>
-                    </a>
-                </li>
-                <li>
-                    <a class="sidenav-item-link" href="">
-                        {{ ux_icon('material-symbols:contacts', {class: 'ux-icon mr-2'}) }}
-                        <span class="nav-text">Contacts</span>
-                    </a>
-                </li>
-                <li>
-                    <a class="sidenav-item-link" href="{{ path('app_middle_budget_list') }}">
-                        {{ ux_icon('mdi:account-group', {class: 'ux-icon mr-2'}) }}
-                        <span class="nav-text">Budget</span>
-                    </a>
-                </li>
-                <li>
-                    <a class="sidenav-item-link" href="{{ path('app_middle_group-member_list') }}">
-                        {{ ux_icon('mdi:account-group', {class: 'ux-icon mr-2'}) }}
-                        <span class="nav-text">Groupe</span>
-                    </a>
-                </li>
-                <li>
-                    <a class="sidenav-item-link" href="">
-                        {{ ux_icon('mdi:calendar-check', {class: 'ux-icon mr-2'}) }}
-                        <span class="nav-text">Calendrier</span>
-                    </a>
-                </li>
-                <li class="has-sub">
-                    <a class="sidenav-item-link" href="javascript:void(0)" data-toggle="collapse" data-target="#email" aria-expanded="false" aria-controls="email">
-                        <i class="mdi mdi-email"></i>
-                        <span class="nav-text">Programmes</span>
-                        <b class="caret"></b>
-                    </a>
-                    <ul class="collapse" id="email" data-parent="#sidebar-menu">
-                        <div class="sub-menu">
-                            <li>
-                                <a class="sidenav-item-link" href="">
-                                    <span class="nav-text">Culte</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a class="sidenav-item-link" href="">
-                                    <span class="nav-text">Conférence</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a class="sidenav-item-link" href="">
-                                    <span class="nav-text">Baptême</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a class="sidenav-item-link" href="">
-                                    <span class="nav-text">Séminaire</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a class="sidenav-item-link" href="">
-                                    <span class="nav-text">Mariage</span>
-                                </a>
-                            </li>
-                        </div>
-                    </ul>
-                </li>
-                <li class="section-title">
                     Gestion des groupes
                 </li>
                 <li class="has-sub">
-                    <a class="sidenav-item-link" href="javascript:void(0)" data-toggle="collapse" data-target="#ui-elements" aria-expanded="false" aria-controls="ui-elements">
-                        {{ ux_icon('mdi:account-multiple-outline', {class: 'ux-icon mr-2'}) }}
-                        <span class="nav-text">Groupes</span>
-                        <b class="caret"></b>
-                    </a>
-                    <ul class="collapse" id="ui-elements" data-parent="#sidebar-menu">
-                        <div class="sub-menu">
-                            <li>
-                                <a class="sidenav-item-link" href="">
-                                    <span class="nav-text">Groupe 1</span>
-                                </a>
-                            </li>
-                            <li class="has-sub">
-                                <a class="sidenav-item-link" href="javascript:void(0)" data-toggle="collapse" data-target="#buttons" aria-expanded="false" aria-controls="buttons">
-                                    <span class="nav-text">Groupe 2</span>
-                                    <b class="caret"></b>
-                                </a>
-                                <ul class="collapse" id="buttons">
-                                    <div class="sub-menu">
-                                        <li>
-                                            <a href="">Sous groupe 1</a>
-                                        </li>
-
-                                        <li>
-                                            <a href="">Sous groupe 2</a>
-                                        </li>
-
-                                    </div>
-                                </ul>
-                            </li>
-                        </div>
-                    </ul>
-                </li>
-                <li class="section-title">
-                    Gestion financière
-                </li>
-                <li class="has-sub">
                     <a class="sidenav-item-link" href="javascript:void(0)" data-toggle="collapse" data-target="#users" aria-expanded="false" aria-controls="users">
-                        {{ ux_icon('ic:outline-euro', {class: 'ux-icon mr-2'}) }}
-
-                        <span class="nav-text">Budget</span>
+                        {{ ux_icon('mdi:account-group', {class: 'ux-icon mr-2'}) }}
+                        <span class="nav-text">Groupes</span>
                         <b class="caret"></b>
                     </a>
                     <ul class="collapse" id="users" data-parent="#sidebar-menu">
                         <div class="sub-menu">
                             <li>
-                                <a class="sidenav-item-link" href="">
-                                    <span class="nav-text">Dons</span>
+                                <a class="sidenav-item-link" href="{{ path('app_middle_group-member_list') }}">
+                                    <span class="nav-text">Mes Groupes</span>
+                                </a>
+                            </li>
+                        </div>
+                    </ul>
+                </li>
+
+                <li class="section-title">
+                    Gestion financière
+                </li>
+                <li class="has-sub">
+                    <a class="sidenav-item-link" href="javascript:void(0)" data-toggle="collapse" data-target="#finance" aria-expanded="false" aria-controls="finance">
+                        {{ ux_icon('ic:outline-euro', {class: 'ux-icon mr-2'}) }}
+                        <span class="nav-text">Finances</span>
+                        <b class="caret"></b>
+                    </a>
+                    <ul class="collapse" id="finance" data-parent="#sidebar-menu">
+                        <div class="sub-menu">
+                            <li>
+                                <a class="sidenav-item-link" href="{{ path('app_middle_budget_list') }}">
+
+                                    <span class="nav-text">Budget</span>
 
                                 </a>
                             </li>
