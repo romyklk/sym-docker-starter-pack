@@ -8,6 +8,103 @@ app:
             fonction: "Fonctions"
             entite: "Entités"
             organization: "Organisations"
+    link-register:
+        title: "Gestion des liens d'inscription"
+        flash:
+            error:
+                access_denied: "Utilisateur non trouvé ou non autorisé"
+                expire_date_invalid: "La date d'expiration doit être supérieure ou égale à aujourd'hui"
+            created: "Le lien d'inscription a été créé avec succès"
+        add: "Créer un nouveau lien d'inscription"
+        list: "Liste des liens"
+        expire_date: "Date d'expiration"
+        user: "Utilisateur"
+        action: "Voir les détails"
+        modal:
+            title: "Liste des inscription via le lien"
+            firstname: "Prénom"
+            lastname: "Nom"
+            no_members: "Aucun membre n'a utilisé ce lien d'inscription"
+        status:
+            label: "Statut"
+            valid: "Valide"
+            expired: "Expiré"
+        no_links: "Aucun lien d'inscription trouvé"
+        copy:
+            success: "Copié !"
+            error: "Erreur de copie"
+        button:
+            add: "Ajouter"
+        form:
+            expire_date:
+                label: "Date d'expiration"
+                invalid: "La date d'expiration doit être supérieure ou égale à aujourd'hui"
+            category_fonction:
+                label: "Catégorie de fonction"
+                required: "Vous devez sélectionner une catégorie"
+    terms:
+        accept: "J'accepte les termes"
+        link: "Conditions d'utilisation"
+        error: "Vous devez accepter les termes d'utilisation pour continuer"
+    register:
+        flash:
+            error:
+                link_expired: "Le lien a expiré"
+            success:
+                account_created: "Votre compte a bien été créé"
+        title: "S'inscrire"
+        subtitle: "pour rejoindre notre communauté"
+        submit: "S'inscrire"
+        have_account: "Déjà un compte ?"
+        login_link: "Se connecter"
+        required_field: "Champ obligatoire"
+        optional_field: "(facultatif)"
+        placeholder:
+            firstname: "Jean"
+            lastname: "DUPONT"
+            email: "example@email.com"
+            phone: "0988777777"
+            password: "Choisissez un mot de passe"
+            password_confirmation: "Confirmez votre mot de passe"
+        validation:
+            required: "Ce champ est obligatoire"
+            firstName:
+                required: "Ce champ est obligatoire"
+                min: "Le prénom doit contenir au moins {{ min }} caractères"
+                max: "Le prénom ne peut pas excéder {{ max }} caractères"
+            lastName:
+                required: "Ce champ est obligatoire"
+                min: "Le nom doit contenir au moins {{ min }} caractères"
+                max: "Le nom ne peut pas excéder {{ max }} caractères"
+            email:
+                required: "Ce champ est obligatoire"
+                format: "Veuillez entrer une adresse email valide"
+                exists: "Cette adresse email est déjà associée à un compte"
+            password:
+                required: "Ce champ est obligatoire"
+                min: "Le mot de passe doit contenir au moins {{ min }} caractères"
+                max: "Le mot de passe ne peut pas excéder {{ max }} caractères"
+                match: "Les mots de passe doivent correspondre"
+            gender:
+                required: "Ce champ est obligatoire"
+            function:
+                required: "Ce champ est obligatoire"
+            phone:
+                format: "Le numéro de téléphone doit contenir 10 chiffres (espace et tiret autorisés)"
+        password:
+            label: "Mot de passe"
+            confirmation_label: "Confirmez votre mot de passe"
+        form:
+            function: "Fonction"
+            gender: "Genre"
+            firstName: "Prénom"
+            lastName: "Nom"
+            email: "Email"
+            phone: "Téléphone"
+            profile_picture:
+                label: "Photo de profil"
+                help: "Cliquez ou déposez votre photo ici"
+                delete: "Supprimer la photo"
 
     menu:
         linkRegister: "Inscription"

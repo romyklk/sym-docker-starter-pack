@@ -4,11 +4,13 @@ namespace App\Manager;
 
 use App\Entity\User;
 use App\Enum\RoleEnum;
+use App\Entity\LinkRegister;
+use App\Entity\LinkRegisterGroup;
 use App\Service\FlashMessageService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Messenger\MessageBusInterface;
-use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 class UserRegisterManager extends BaseManager
 {
@@ -55,5 +57,17 @@ class UserRegisterManager extends BaseManager
                 'message' => $this->translator->trans('app.user.flash.error.create', ['%message%' => $e->getMessage()])
             ];
         }
+    }
+
+
+
+    public function addMemberToLinkRegisterGroup(User $member, LinkRegister $linkRegister): void
+    {
+        $linkRegisterGroup = new LinkRegisterGroup();
+        $linkRegisterGroup->setMember($member);
+        $linkRegisterGroup->setLinkRegister($linkRegister);
+
+        $this->entityManager->persist($linkRegisterGroup);
+        $this->entityManager->flush();
     }
 }

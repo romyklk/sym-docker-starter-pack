@@ -24,6 +24,7 @@ app:
             title: "Registration Link List"
             firstname: "First Name"
             lastname: "Last Name"
+            no_members: "No members have used this registration link"
         status:
             label: "Status"
             valid: "Valid"
@@ -38,12 +39,19 @@ app:
             expire_date: 
                 label: "Expiration Date"
                 invalid: "The expiration date must be greater than or equal to today"
+            category_fonction:
+                label: "Category of function"
             
     terms:
         accept: "I agree to the"
         link: "Terms of Service"
         error: "You must agree to the Terms of Service to continue"
     register:
+        flash:
+            error:
+                link_expired: "The link has expired"
+            success:
+                account_created: "Your account has been created successfully"
         title: "Sign up"
         subtitle: "to join our community"
         submit: "Sign up"
@@ -69,6 +77,9 @@ app:
             phone: "0988777777"
             password: "Choose your password"
             password_confirmation: "Confirm your password"
+        password:
+            label: "Password"
+            confirmation_label: "Confirm your password"
 
         validation:
             required: "This value should not be blank"
@@ -98,10 +109,6 @@ app:
             profile_picture:
                 format: "File must be a valid image (JPG, PNG)"
                 size: "Image must not exceed 2MB"
-        password:
-            label: "Password"
-            confirmation_label: "Password confirmation"
-            help: "Password must be at least 6 characters long"
     menu:
         linkRegister: "Registration"
         addUser: "New Member"

@@ -9,11 +9,11 @@
 
 {% block content %}
 
-<div class="row">
-	<div class="col-12">
-		{{ include('layouts/_flash_messages.html.twig') }}
+	<div class="row">
+		<div class="col-12">
+			{{ include('layouts/_flash_messages.html.twig') }}
+		</div>
 	</div>
-</div>
 
 	<div class="container-fluid px-0">
 
@@ -31,7 +31,7 @@
 							}
 						}) }}
 						<div class="row align-items-end g-3">
-							<div class="col-md-8">
+							<div class="col-md-4">
 								<div class="form-group mb-0">
 									{{ form_row(form.expireDate, {
 										'row_attr': {'class': 'mb-0'},
@@ -39,6 +39,16 @@
 									}) }}
 								</div>
 							</div>
+							<div class="col-md-4">
+								<div class="form-group mb-0">
+									{{ form_row(form.categoryFonction, {
+										'row_attr': {'class': 'mb-0'},
+										'attr': {'class': 'form-control form-control-lg shadow-none'}
+									}) }}
+								</div>
+							</div>
+
+
 							<div class="col-md-4">
 								<button type="submit" class="btn btn-primary btn-lg w-100 d-flex align-items-center justify-content-center gap-2 shadow-sm">
 									<i class="mdi mdi-plus-circle"></i>
@@ -63,6 +73,7 @@
 										<th class="link__register-header-cell link__register-header-cell--index">#</th>
 										<th class="link__register-header-cell">{{ 'app.link-register.title'|trans }}</th>
 										<th class="link__register-header-cell link__register-header-cell--date">{{ 'app.link-register.expire_date'|trans }}</th>
+										<th class="link__register-header-cell link__register-header-cell--center">{{ 'app.link-register.form.category_fonction.label'|trans }}</th>
 										<th class="link__register-header-cell link__register-header-cell--center">{{ 'app.link-register.user'|trans }}</th>
 										<th class="link__register-header-cell link__register-header-cell--center">{{ 'app.link-register.status.label'|trans }}</th>
 										<th class="link__register-header-cell link__register-header-cell--center">{{ 'app.link-register.action'|trans }}</th>
@@ -79,7 +90,8 @@
 												</div>
 											</td>
 											<td class="link__register-body-cell link__register-body-cell--center">{{ link.expireDate ? link.expireDate|date('d/m/Y') : 'N/A' }}</td>
-											<td class="link__register-body-cell link__register-body-cell--center">10</td>
+											<td class="link__register-body-cell link__register-body-cell--center">{{ link.categoryFonction.name }}</td>
+											<td class="link__register-body-cell link__register-body-cell--center">{{ link.linkRegisterGroups|length }}</td>
 											<td class="link__register-body-cell link__register-body-cell--center">
 												{% set is_expired = link.expireDate ? link.expireDate < date() : false %}
 												<span class="link__register-status {{ is_expired ? 'link__register-status--expired' : 'link__register-status--valid' }}">
@@ -87,7 +99,7 @@
 												</span>
 											</td>
 											<td class="link__register-body-cell link__register-body-cell--center">
-												<a href="" class="link__register-action">
+												<a href="" class="link__register-action" data-token="{{ link.token }}">
 													<i class="mdi mdi-eye"></i>
 												</a>
 											</td>
@@ -133,10 +145,9 @@
 									<th class="py-3 px-4 border-0 text-uppercase text-muted small fw-semibold">{{ 'app.link-register.modal.lastname'|trans }}</th>
 								</tr>
 							</thead>
-							<tbody>
-								<tr class="transition-all hover:bg-gray-50">
-									<td class="py-3 px-4">John</td>
-									<td class="py-3 px-4">Doe</td>
+							<tbody id="membersList">
+								<tr>
+									<td colspan="5" class="text-center py-4 text-muted">{{ 'app.link-register.modal.loading'|trans }}</td>
 								</tr>
 							</tbody>
 						</table>

@@ -72,10 +72,91 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
+    const membersList = document.getElementById('membersList');
+
+    const createMemberRow = (member) => {
+        const row = document.createElement('tr');
+        row.className = 'transition-all hover:bg-gray-50';
+        
+        const fields = [
+            member.firstName,
+            member.lastName,
+        ];
+
+        fields.forEach(field => {
+            const td = document.createElement('td');
+            td.className = 'py-3 px-4';
+            td.textContent = field;
+            row.appendChild(td);
+        });
+
+        return row;
+    };
+
     viewButtons.forEach(button => {
-        button.addEventListener('click', (event) => {
+        button.addEventListener('click', async (event) => {
             event.preventDefault();
+            const token = button.dataset.token;
+            
+            // Show loading state
+            membersList.innerHTML = `
+                <tr>
+                    <td colspan="5" class="text-center py-4 text-muted">
+                        <div class="d-flex align-items-center justify-content-center gap-2">
+                            <div class="spinner-border spinner-border-sm text-primary" role="status">
+                                <span class="visually-hidden"></span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            `;
+            
             userModal.show();
+            
+            try {
+                const response = await fetch(`/user/${token}/members`, {
+                    method: 'GET',
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    if (data.members.length === 0) {
+                        membersList.innerHTML = `
+                            <tr>
+                                <td colspan="5" class="text-center py-4 text-muted">
+                                    Aucun membre trouvé
+                                </td>
+                            </tr>
+                        `;
+                    } else {
+                        membersList.innerHTML = '';
+                        data.members.forEach(member => {
+                            membersList.appendChild(createMemberRow(member));
+                        });
+                    }
+                } else {
+                    membersList.innerHTML = `
+                        <tr>
+                            <td colspan="5" class="text-center py-4 text-danger">
+                                ${data.message}
+                            </td>
+                        </tr>
+                    `;
+                }
+            } catch (error) {
+                console.error('Failed to fetch members:', error);
+                membersList.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="text-center py-4 text-danger">
+                            Une erreur est survenue lors de la récupération des membres
+                        </td>
+                    </tr>
+                `;
+            }
         });
     });
 

@@ -47,14 +47,12 @@ final class LinkRegisterController extends AbstractController
             return $this->redirectToRoute('app_middle_link-register_list');
         }
 
-        // Get filter parameters
         $status = $request->query->get('status', 'all');
         $page = $request->query->getInt('page', 1);
 
-        // Get links with filter and pagination
         $links = $this->linkRegisterManager->listByOrganization($user);
 
-        // Filter by status if needed
+ 
         if ($status === 'active') {
             $links = array_filter($links, function ($link) {
                 return $link->getExpireDate() > new \DateTime();
@@ -65,14 +63,12 @@ final class LinkRegisterController extends AbstractController
             });
         }
 
-        // Convert to array and reindex
         $links = array_values($links);
 
-        // Create paginator
         $pagination = $this->paginator->paginate(
             $links,
             $page,
-            10, // Nombre d'éléments par page
+            10,
             [
                 'defaultSortFieldName' => 'expireDate',
                 'defaultSortDirection' => 'desc'

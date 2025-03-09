@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
 
-/* Toggle status */
+/* Toggle status 
     const statusToggles = document.querySelectorAll('.switch input');
     statusToggles.forEach(toggle => {
         toggle.addEventListener('change', async function () {
@@ -26,7 +26,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-
+*/
 
 
 

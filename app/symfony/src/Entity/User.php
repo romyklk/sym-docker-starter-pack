@@ -137,12 +137,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
      */
     public function getUserIdentifier(): string
     {
-        return ucfirst($this->lastName).' '.ucfirst($this->firstName);
+        return ucfirst($this->lastName) . ' ' . ucfirst($this->firstName);
     }
 
     public function __toString(): string
     {
-        return ucfirst($this->lastName).' '.ucfirst($this->firstName);
+        return ucfirst($this->lastName) . ' ' . ucfirst($this->firstName);
     }
 
     /**
