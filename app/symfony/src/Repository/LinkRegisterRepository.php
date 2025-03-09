@@ -29,7 +29,7 @@ class LinkRegisterRepository extends ServiceEntityRepository
             ->leftJoin('user.entite', 'entite')
             ->andWhere('user.entite = :entite')
             ->setParameter('entite', $user->getEntite())
-            ->orderBy('l.createdAt', 'DESC')
+            ->orderBy(self::ALIAS.'.createdAt', 'DESC')
             ->getQuery()
             ->getResult();
     }

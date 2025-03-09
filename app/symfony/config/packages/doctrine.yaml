@@ -1,5 +1,8 @@
 doctrine:
     dbal:
+        types:
+            date: Doctrine\DBAL\Types\DateImmutableType
+
         url: '%env(resolve:DATABASE_URL)%'
 
         # IMPORTANT: You MUST configure your server version,
@@ -24,6 +27,10 @@ doctrine:
                 dir: '%kernel.project_dir%/src/Entity'
                 prefix: 'App\Entity'
                 alias: App
+        filters:
+            soft_deleteable:
+                class: Gedmo\SoftDeleteable\Filter\SoftDeleteableFilter
+                enabled: true
         controller_resolver:
             auto_mapping: false
 

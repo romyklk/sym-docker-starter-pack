@@ -3,7 +3,8 @@
     <head>
         <meta charset="UTF-8">
         <title>
-            {% block title %}Church Manager{% endblock %}
+            {% block title %}Church Manager
+            {% endblock %}
         </title>
         <link rel="icon" href="">
         {% block stylesheets %}
@@ -20,6 +21,7 @@
     </head>
     <body>
         {{ include('layouts/_navbar.html.twig') }}
+        {{ include('layouts/_flash_messages.html.twig') }}
         {% block body %}{% endblock %}
         {{ include('layouts/_footer.html.twig') }}
     </body>

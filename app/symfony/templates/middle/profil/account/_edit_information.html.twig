@@ -1,0 +1,82 @@
+<div class="card">
+    <div class="card-body">
+        {{ form_start(editForm, {
+            action: path('app_middle_user_profil_edit_account', {id: app.user.id}),
+            attr: {
+                enctype: 'multipart/form-data',
+            },
+        }) }}
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                {{ form_row(editForm.gender) }}
+            </div>
+            <div class="col-md-4 mb-3">
+                {{ form_row(editForm.fonction) }}
+            </div>
+<div class="col-md-4 mb-3">
+    {{ form_row(editForm.birthdate) }}
+</div>
+
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                {{ form_row(editForm.lastName) }}
+            </div>
+            <div class="col-md-6 mb-3">
+                {{ form_row(editForm.firstName) }}
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                {{ form_row(editForm.email) }}
+            </div>
+            <div class="col-md-6 mb-3">
+                {{ form_row(editForm.phone) }}
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12 mb-3">
+                {{ form_row(editForm.address) }}
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                {{ form_row(editForm.code_postal) }}
+            </div>
+            <div class="col-md-6 mb-3">
+                {{ form_row(editForm.city) }}
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12 mb-3">
+                {{ form_row(editForm.pictureFile, {
+                        attr: {
+                            class: 'form-control',
+                            accept: 'image/*',
+                        },
+                    }) }}
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-end mt-4">
+            <button type="submit" class="btn btn-primary">
+                <i class="mdi mdi-content-save mr-1"></i>
+                {{ 'app.user.settings.account.edit.save'|trans }}
+            </button>
+        </div>
+        {{ form_end(editForm) }}
+    </div>
+</div>
+
+<style>
+    .vich-image a img {
+        width: 200px !important;
+        height: 200px !important;
+        object-fit: cover !important;
+    }
+</style>

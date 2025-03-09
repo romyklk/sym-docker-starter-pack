@@ -1,0 +1,70 @@
+{% if pageCount > 1 %}
+    <nav aria-label="Navigation des pages" class="list__pagination-nav">
+        {% set currentPageText = 'Page ' ~ current ~ ' sur ' ~ pageCount %}
+        <div class="sr-only" role="status" aria-live="polite">{{ currentPageText }}</div>
+
+        <ul class="list__pagination d-flex justify-content-center align-items-center">
+            {% if first is defined and current != first %}
+                <li class="list__pagination-item list__pagination-item--first">
+                    <a class="list__pagination-link" href="{{ path(route, query|merge({(pageParameterName): first})) }}"
+                       aria-label="Aller à la première page"
+                       title="Première page">
+                        <i class="mdi mdi-page-first list__pagination-icon" aria-hidden="true"></i>
+                        <span class="sr-only">Première page</span>
+                    </a>
+                </li>
+            {% endif %}
+
+            {% if previous is defined %}
+                <li class="list__pagination-item list__pagination-item--prev">
+                    <a class="list__pagination-link" href="{{ path(route, query|merge({(pageParameterName): previous})) }}"
+                       aria-label="Aller à la page précédente"
+                       title="Page précédente">
+                        <i class="mdi mdi-chevron-left list__pagination-icon" aria-hidden="true"></i>
+                        <span class="sr-only">Page précédente</span>
+                    </a>
+                </li>
+            {% endif %}
+
+            {% for page in pagesInRange %}
+                {% if page == current %}
+                    <li class="list__pagination-item list__pagination-item--active" aria-current="page">
+                        <span class="list__pagination-link" aria-label="Page {{ page }} (page actuelle)">
+                            {{ page }}
+                            <span class="sr-only">(page actuelle)</span>
+                        </span>
+                    </li>
+                {% else %}
+                    <li class="list__pagination-item">
+                        <a class="list__pagination-link" href="{{ path(route, query|merge({(pageParameterName): page})) }}"
+                           aria-label="Aller à la page {{ page }}">
+                            {{ page }}
+                        </a>
+                    </li>
+                {% endif %}
+            {% endfor %}
+
+            {% if next is defined %}
+                <li class="list__pagination-item list__pagination-item--next">
+                    <a class="list__pagination-link" href="{{ path(route, query|merge({(pageParameterName): next})) }}"
+                       aria-label="Aller à la page suivante"
+                       title="Page suivante">
+                        <i class="mdi mdi-chevron-right list__pagination-icon" aria-hidden="true"></i>
+                        <span class="sr-only">Page suivante</span>
+                    </a>
+                </li>
+            {% endif %}
+
+            {% if last is defined and current != last %}
+                <li class="list__pagination-item list__pagination-item--last">
+                    <a class="list__pagination-link" href="{{ path(route, query|merge({(pageParameterName): last})) }}"
+                       aria-label="Aller à la dernière page"
+                       title="Dernière page">
+                        <i class="mdi mdi-page-last list__pagination-icon" aria-hidden="true"></i>
+                        <span class="sr-only">Dernière page</span>
+                    </a>
+                </li>
+            {% endif %}
+        </ul>
+    </nav>
+{% endif %}

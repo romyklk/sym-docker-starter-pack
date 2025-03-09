@@ -2,6 +2,8 @@
 
 namespace App\Manager;
 
+use App\Entity\LinkRegister;
+use App\Entity\LinkRegisterGroup;
 use App\Entity\User;
 use App\Enum\RoleEnum;
 use App\Service\FlashMessageService;
@@ -22,20 +24,48 @@ class UserRegisterManager extends BaseManager
         parent::__construct($entityManager, $flashMessageService, $messageBus, $translator);
     }
 
-    public function create(User $user): void
+    /**
+     * @return array{success: bool, message: string}
+     */
+    public function create(User $user): array
     {
-        $plainPassword = $user->getPassword();
+        try {
+            $plainPassword = $user->getPassword();
 
-        if (null === $plainPassword) {
-            throw new \InvalidArgumentException('Password cannot be null');
+            if (null === $plainPassword) {
+                return [
+                    'success' => false,
+                    'message' => $this->translator->trans('app.user.flash.error.password_null'),
+                ];
+            }
+
+            $encodedPassword = $this->userPasswordHasher->hashPassword($user, $plainPassword);
+
+            $user->setPassword($encodedPassword);
+            $user->setEnabled(false);
+            $user->setRole(RoleEnum::ROLE_USER);
+            $this->entityManager->persist($user);
+            $this->entityManager->flush();
+
+            return [
+                'success' => true,
+                'message' => $this->translator->trans('app.user.flash.created'),
+            ];
+        } catch (\Exception $e) {
+            return [
+                'success' => false,
+                'message' => $this->translator->trans('app.user.flash.error.create', ['%message%' => $e->getMessage()]),
+            ];
         }
+    }
 
-        $encodedPassword = $this->userPasswordHasher->hashPassword($user, $plainPassword);
+    public function addMemberToLinkRegisterGroup(User $member, LinkRegister $linkRegister): void
+    {
+        $linkRegisterGroup = new LinkRegisterGroup();
+        $linkRegisterGroup->setMember($member);
+        $linkRegisterGroup->setLinkRegister($linkRegister);
 
-        $user->setPassword($encodedPassword);
-        $user->setEnabled(false);
-        $user->setRole(RoleEnum::ROLE_USER);
-        $this->entityManager->persist($user);
+        $this->entityManager->persist($linkRegisterGroup);
         $this->entityManager->flush();
     }
 }

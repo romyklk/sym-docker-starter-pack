@@ -1,0 +1,160 @@
+{% block stylesheets %}
+    <style>
+        .edit-button {
+            background-color: var(--purple);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+        .edit-button:hover {
+            opacity: 0.8;
+        }
+    </style>
+{% endblock %}
+
+<div class="profile-info">
+    <div class="section">
+        <h3>{{ 'app.user.settings.info.personal'|trans }}</h3>
+        <div class="info-grid">
+            <div class="info-item">
+                <label>{{ 'app.member.add.form.firstName'|trans }}</label>
+                <span>{{ app.user.firstName|capitalize }}</span>
+            </div>
+            <div class="info-item">
+                <label>{{ 'app.member.add.form.lastName'|trans }}</label>
+                <span>{{ app.user.lastName|upper }}</span>
+            </div>
+            <div class="info-item">
+                <label>{{ 'app.member.add.form.birthdate'|trans }}</label>
+                <span>{{ app.user.birthdate ? app.user.birthdate|date('d/m/Y') : 'app.user.settings.info.not_set'|trans }}</span>
+            </div>
+            <div class="info-item">
+                <label>{{ 'app.member.add.form.email'|trans }}</label>
+                <span>{{ app.user.email }}</span>
+            </div>
+            <div class="info-item">
+                <label>{{ 'app.member.add.form.phone'|trans }}</label>
+                <span>{{ app.user.phone|phone_format }}</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>{{ 'app.user.settings.info.address'|trans }}</h3>
+        <div class="info-grid">
+            <div class="info-item">
+                <label>{{ 'app.member.add.form.address'|trans }}</label>
+                <span>{{ app.user.address ?? 'app.user.settings.info.not_set'|trans }}</span>
+            </div>
+            <div class="info-item">
+                <label>{{ 'app.member.add.form.city'|trans }}</label>
+                <span>{{ app.user.city ?? 'app.user.settings.info.not_set'|trans }}</span>
+            </div>
+            <div class="info-item">
+                <label>{{ 'app.member.add.form.postal_code'|trans }}</label>
+                <span>{{ app.user.codePostal ?? 'app.user.settings.info.not_set'|trans }}</span>
+            </div>
+        </div>
+    </div>
+
+    {% if app.user.fonction or app.user.entite %}
+        <div class="section">
+            <h3>{{ 'app.user.settings.info.additional'|trans }}</h3>
+            <div class="info-grid">
+                {% if app.user.fonction %}
+                    <div class="info-item">
+                        <label>{{ 'app.member.add.form.function'|trans }}</label>
+                        <span>{{ app.user.fonction }}</span>
+                    </div>
+                {% endif %}
+                {% if app.user.entite %}
+                    <div class="info-item">
+                        <label>{{ 'app.user.settings.info.entity'|trans }}</label>
+                        <span>{{ app.user.entite.name }}</span>
+                    </div>
+                {% endif %}
+                <div class="info-item">
+                    <label>{{ 'app.user.settings.info.status_label'|trans }}</label>
+                    <span class="badge badge-{{ app.user.enabled ? 'success' : 'danger' }} rounded-pill status-badge text-white">{{ app.user.enabled ? 'app.user.settings.info.status_values.active'|trans : 'app.user.settings.info.status_values.inactive'|trans }}</span>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+
+</div>
+
+<style>
+
+.status-badge {
+    display: inline-block;
+    width: fit-content;
+    min-width: 80px;
+    text-align: center;
+    padding: 0.25rem 0.75rem;
+}
+
+.profile-info {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section {
+    border-radius: 10px;
+    margin: 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    background: var(--purple);
+    border: 1px solid var(--light);
+}
+
+.section h3 {
+    color: var(--white);
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 20px;
+    padding: 10px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    background: var(--white);
+    padding: 24px;
+
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.info-item label {
+    color: #6b7280;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.info-item span {
+    color: #1a1a1a;
+    font-size: 15px;
+}
+
+@media(max-width: 1024px) {
+    .info-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 640px) {
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 16px;
+    }
+}</style>
