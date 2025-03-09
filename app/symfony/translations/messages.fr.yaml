@@ -40,7 +40,7 @@ app:
                 label: "Date d'expiration"
                 invalid: "La date d'expiration doit être supérieure ou égale à aujourd'hui"
             category_fonction:
-                label: "Catégorie de fonction"
+                label: "Catégorie"
                 required: "Vous devez sélectionner une catégorie"
     terms:
         accept: "J'accepte les termes"
@@ -281,6 +281,14 @@ app:
                 new: "Nouvelle photo de profil"
                 delete_current: "Supprimer la photo actuelle"
                 dropzone: "Déposez votre photo de profil ici ou cliquez pour parcourir"
+            password:
+                title: "Changer le mot de passe"
+                current: "Mot de passe actuel"
+                new: "Nouveau mot de passe"
+                hint: "Le mot de passe doit contenir au moins 6 caractères"
+                update: "Mettre à jour le mot de passe"
+                error:
+                    invalid_current: "Le mot de passe actuel est invalide"
         email:
             welcome_subject: "Bienvenue sur Church Manager"
         flash:
@@ -307,7 +315,7 @@ app:
                 no_members: "Aucun membre trouvé"
                 no_records: "Aucun membre trouvé"
             directory: "Annuaire des membres"
-            search: "Rechercher"
+            search: "Rechercher un membre..."
             search_placeholder: "Rechercher un membre..."
             header:
                 profile: "Photo"

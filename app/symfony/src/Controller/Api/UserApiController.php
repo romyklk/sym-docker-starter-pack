@@ -1,5 +1,6 @@
 <?php
 
+/*
 namespace App\Controller\Api;
 
 use App\Entity\User;
@@ -14,7 +15,7 @@ use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-/* #[Route('/api/v1/users', name: 'api_users_')]
+ #[Route('/api/v1/users', name: 'api_users_')]
 class UserApiController extends AbstractController
 {
     public function __construct(

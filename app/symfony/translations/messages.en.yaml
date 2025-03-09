@@ -40,7 +40,7 @@ app:
                 label: "Expiration Date"
                 invalid: "The expiration date must be greater than or equal to today"
             category_fonction:
-                label: "Category of function"
+                label: "Category"
             
     terms:
         accept: "I agree to the"
@@ -292,6 +292,15 @@ app:
                 new: "New profile picture"
                 delete_current: "Delete current picture"
                 dropzone: "Drop your profile picture here or click to browse"
+            password:
+                title: "Change Password"
+                current: "Current Password"
+                new: "New Password"
+                hint: "Password must be at least 6 characters long"
+                update: "Update Password"
+                error:
+                    invalid_current: "Current password is invalid"
+
         email:
             welcome_subject: "Welcome to Church Manager"
         flash:
@@ -318,7 +327,7 @@ app:
                 no_members: "No members found"
                 no_records: "No members found"
             directory: "Member Directory"
-            search: "Search"
+            search: "Search for a member..."
             search_placeholder: "Search for a member..."
             header:
                 profile: "Photo"

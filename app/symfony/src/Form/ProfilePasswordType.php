@@ -20,19 +20,19 @@ class ProfilePasswordType extends AbstractType
     {
         $builder
             ->add('currentPassword', PasswordType::class, [
-                'label' => 'Mot de passe actuel',
+                'label' => 'app.member.edit.password.current',
                 'mapped' => false,
                 'constraints' => [
-                    new UserPassword(['message' => 'Mot de passe actuel incorrect']),
+                    new UserPassword(['message' => 'app.member.edit.password.error.invalid_current']),
                 ],
             ])
             ->add('newPassword', PasswordType::class, [
-                'label' => 'Nouveau mot de passe',
+                'label' => 'app.member.edit.password.new',
                 'mapped' => false,
                 'constraints' => [
                     new Length([
                         'min' => 6,
-                        'minMessage' => 'Le mot de passe doit contenir au moins 6 caractères',
+                        'minMessage' => 'app.member.edit.password.hint',
                     ]),
                 ],
             ]);
