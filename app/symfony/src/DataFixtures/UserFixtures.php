@@ -15,7 +15,9 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
 {
     public const PASSWORD = 'password';
 
-    public function __construct(private UserPasswordHasherInterface $passwordHasher) {}
+    public function __construct(private UserPasswordHasherInterface $passwordHasher)
+    {
+    }
 
     public function load(ObjectManager $manager): void
     {
@@ -251,7 +253,7 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
 
             // Assign entity to user (cycling through available entities)
             $entityReference = $this->getReference(
-                'entite-' . (($index % 3) + 1),
+                'entite-'.(($index % 3) + 1),
                 Entite::class
             );
             $newUser->setEntite($entityReference);

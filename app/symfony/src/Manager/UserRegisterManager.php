@@ -2,15 +2,15 @@
 
 namespace App\Manager;
 
-use App\Entity\User;
-use App\Enum\RoleEnum;
 use App\Entity\LinkRegister;
 use App\Entity\LinkRegisterGroup;
+use App\Entity\User;
+use App\Enum\RoleEnum;
 use App\Service\FlashMessageService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Messenger\MessageBusInterface;
-use Symfony\Contracts\Translation\TranslatorInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 class UserRegisterManager extends BaseManager
 {
@@ -35,7 +35,7 @@ class UserRegisterManager extends BaseManager
             if (null === $plainPassword) {
                 return [
                     'success' => false,
-                    'message' => $this->translator->trans('app.user.flash.error.password_null')
+                    'message' => $this->translator->trans('app.user.flash.error.password_null'),
                 ];
             }
 
@@ -49,17 +49,15 @@ class UserRegisterManager extends BaseManager
 
             return [
                 'success' => true,
-                'message' => $this->translator->trans('app.user.flash.created')
+                'message' => $this->translator->trans('app.user.flash.created'),
             ];
         } catch (\Exception $e) {
             return [
                 'success' => false,
-                'message' => $this->translator->trans('app.user.flash.error.create', ['%message%' => $e->getMessage()])
+                'message' => $this->translator->trans('app.user.flash.error.create', ['%message%' => $e->getMessage()]),
             ];
         }
     }
-
-
 
     public function addMemberToLinkRegisterGroup(User $member, LinkRegister $linkRegister): void
     {

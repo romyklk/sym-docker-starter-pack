@@ -1,214 +1,211 @@
 {% extends 'base_app.html.twig' %}
 
-
 {% block title %}
-	{{ 'app.member.list.title'|trans }}
-	|
-	{{ parent() }}
+    {{ 'app.member.list.title'|trans }}
+    |
+    {{ parent() }}
 {% endblock %}
 
 {% set page_title = 'app.member.list.title'|trans %}
 
-
 {% block stylesheets %}
-	{{ parent() }}
-	<link rel="stylesheet" type="text/css" href="{{ asset('plugins/DataTables/DataTables-1.10.18/css/dataTables.bootstrap4.min.css') }}">
+    {{ parent() }}
+    <link rel="stylesheet" type="text/css" href="{{ asset('plugins/DataTables/DataTables-1.10.18/css/dataTables.bootstrap4.min.css') }}">
 {% endblock %}
 
-
 {% block javascripts %}
-	{{ parent() }}
-	<script src="{{ asset('plugins/DataTables/DataTables-1.10.18/js/jquery.dataTables.min.js') }}"></script>
-	<script src="{{ asset('plugins/DataTables/DataTables-1.10.18/js/dataTables.bootstrap4.min.js') }}"></script>
-	<script src="{{ asset('js/dashboard.js') }}"></script>
+    {{ parent() }}
+    <script src="{{ asset('plugins/DataTables/DataTables-1.10.18/js/jquery.dataTables.min.js') }}"></script>
+    <script src="{{ asset('plugins/DataTables/DataTables-1.10.18/js/dataTables.bootstrap4.min.js') }}"></script>
+    <script src="{{ asset('js/dashboard.js') }}"></script>
 
-	<script>
-		// Définition des variables globales pour les traductions et l'URL
-		window.memberListConfig = {
-			toggleStatusUrl: '{{ path('app_middle_member_toggle_status', {'id': 'MEMBER_ID'}) }}',
-			translations: {
-				search: "{{ 'app.member.list.search'|trans }}",
-				zeroRecords: "{{ 'app.member.list.datatable.no_records'|trans }}",
-				infoEmpty: "{{ 'app.member.list.datatable.info_empty'|trans }}",
-				infoFiltered: "{{ 'app.member.list.datatable.info_filtered'|trans }}",
-				statusActive: "{{ 'app.user.api.status.active'|trans }}",
-				statusInactive: "{{ 'app.user.api.status.inactive'|trans }}",
-				statusLoading: "{{ 'app.user.api.status.loading'|trans }}",
-				statusUpdateError: "{{ 'app.user.api.error.status_update'|trans }}"
-			}
-		};
-	</script>
-	<script src="{{ asset('js/member-list.js') }}"></script>
+    <script>
+        // Définition des variables globales pour les traductions et l'URL
+        window.memberListConfig = {
+            toggleStatusUrl: '{{ path('app_middle_member_toggle_status', {id: 'MEMBER_ID'}) }}',
+            translations: {
+                search: "{{ 'app.member.list.search'|trans }}",
+                zeroRecords: "{{ 'app.member.list.datatable.no_records'|trans }}",
+                infoEmpty: "{{ 'app.member.list.datatable.info_empty'|trans }}",
+                infoFiltered: "{{ 'app.member.list.datatable.info_filtered'|trans }}",
+                statusActive: "{{ 'app.user.api.status.active'|trans }}",
+                statusInactive: "{{ 'app.user.api.status.inactive'|trans }}",
+                statusLoading: "{{ 'app.user.api.status.loading'|trans }}",
+                statusUpdateError: "{{ 'app.user.api.error.status_update'|trans }}"
+            }
+        };
+    </script>
+    <script src="{{ asset('js/member-list.js') }}"></script>
 {% endblock %}
 
 {% block content %}
-	<!-- Flash Messages -->
-	<div class="row">
-		{{ include('layouts/_flash_messages.html.twig') }}
-	</div>
+    <!-- Flash Messages -->
+    <div class="row">
+        {{ include('layouts/_flash_messages.html.twig') }}
+    </div>
 
-	<!-- Member Directory Section -->
-	<div class="row">
-		<div class="col-12">
-			<div class="card card-default">
-				<div class="card-header d-flex justify-content-between align-items-center flex-wrap">
-					<h2 class="mb-2 mb-md-0">{{ 'app.member.list.directory'|trans }}</h2>
-					<div class="dropdown">
-						<a href="{{ path('app_middle_member_add') }}" class="btn btn-primary">
-							<i class="mdi mdi-plus"></i>
-							<span class="d-none d-sm-inline">{{ 'app.member.list.button.add'|trans }}</span>
-						</a>
-					</div>
-				</div>
+    <!-- Member Directory Section -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card card-default">
+                <div class="card-header d-flex justify-content-between align-items-center flex-wrap">
+                    <h2 class="mb-2 mb-md-0">{{ 'app.member.list.directory'|trans }}</h2>
+                    <div class="dropdown">
+                        <a href="{{ path('app_middle_member_add') }}" class="btn btn-primary">
+                            <i class="mdi mdi-plus"></i>
+                            <span class="d-none d-sm-inline">{{ 'app.member.list.button.add'|trans }}</span>
+                        </a>
+                    </div>
+                </div>
 
-				<div class="card-body">
-					<div class="table-responsive">
-						<table id="memberTable" class="table table-product list__table">
-							<thead>
-								<tr class="text-center text-uppercase bg-primary">
-									<th class="list__header d-none d-md-table-cell">{{ 'app.member.list.header.profile'|trans }}</th>
-									<th class="list__header">{{ 'app.member.list.header.member'|trans }}</th>
-									<th class="list__header">{{ 'app.member.list.header.function'|trans }}</th>
-									<th class="list__header d-none d-lg-table-cell">{{ 'app.member.list.header.phone'|trans }}</th>
-									<th class="list__header d-none d-lg-table-cell">{{ 'app.member.list.header.city'|trans }}</th>
-									<th class="list__header d-none d-lg-table-cell">{{ 'app.member.list.header.join_date'|trans }}</th>
-									<th class="list__header d-none d-md-table-cell">{{ 'app.member.list.header.status'|trans }}</th>
-									<th class="list__header">{{ 'app.member.list.header.actions'|trans }}</th>
-								</tr>
-							</thead>
-							<tbody class="text-center">
-								{% for member in members %}
-									<tr>
-										<td class="d-none d-md-table-cell list__profile-cell">
-											{% if member.picture %}
-												<img src="{{ vich_uploader_asset(member, 'pictureFile') }}" class="rounded-circle user-profile-picture list__profile-img" alt="{{ 'app.member.list.profile.photo'|trans }}">
-											{% else %}
-												<img src="{{ show_avatar(member) }}" class="rounded-circle user-profile-picture list__profile-img" alt="{{ 'app.member.list.profile.photo'|trans }}">
-											{% endif %}
-										</td>
-										<td class="list__cell">{{ member.firstName }}
-											{{ member.lastName }}</td>
-										<td class="list__cell">{{ member.fonction ? member.fonction : 'app.member.list.default.member'|trans }}</td>
-										<td class="list__cell d-none d-lg-table-cell">{{ member.phone ? member.phone : 'app.member.list.default.not_set'|trans }}</td>
-										<td class="list__cell d-none d-lg-table-cell">{{ member.city ? member.city : 'app.member.list.default.not_set'|trans }}</td>
-										<td class="list__cell d-none d-lg-table-cell">{{ member.createdAt ? member.createdAt|date(('app.date.format.' ~ ('app.date.format.type'|trans))|trans) : 'app.member.list.default.not_set'|trans }}</td>
-										<td class="list__cell d-none d-md-table-cell text-center">
-											<label class="list__toggle">
-												<input type="checkbox" class="list__toggle-input" data-member-id="{{ member.id }}" {% if member.enabled %} checked {% endif %} title="{{ member.enabled ? 'app.member.list.toggle.disable'|trans : 'app.member.list.toggle.enable'|trans }}">
-												<span class="list__toggle-slider"></span>
-												<span class="status-text ml-2 {% if member.enabled %}text-success{% else %}text-danger{% endif %}">
-													{{ member.enabled ? 'app.user.api.status.active'|trans : 'app.user.api.status.inactive'|trans }}
-												</span>
-											</label>
-										</td>
-										<td>
-											<div class="dropdown">
-												<button class="btn btn-white btn-lg" type="button" id="actionMenu{{ member.id }}" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-													<i class="mdi mdi-dots-vertical"></i>
-												</button>
-												<div class="dropdown-menu dropdown-menu-right" aria-labelledby="actionMenu{{ member.id }}">
-													<a class="dropdown-item" href="{{ path('app_middle_member_show', {id: member.id}) }}">
-														<i class="mdi mdi-eye mr-2"></i>
-														{{ 'app.member.list.button.view'|trans }}
-													</a>
-													<a class="dropdown-item" href="{{ path('app_middle_member_edit', {id: member.id}) }}">
-														<i class="mdi mdi-pencil mr-2"></i>
-														{{ 'app.member.list.button.edit'|trans }}
-													</a>
-													<div class="dropdown-divider"></div>
-													<a class="dropdown-item text-danger" href="#">
-														<i class="mdi mdi-delete mr-2"></i>
-														{{ 'app.member.list.button.delete'|trans }}
-													</a>
-												</div>
-											</div>
-										</td>
-									</tr>
-								{% else %}
-									<tr>
-										<td colspan="8" class="text-center">{{ 'app.member.list.no_members'|trans }}</td>
-									</tr>
-								{% endfor %}
-							</tbody>
-						</table>
-					</div>
-					<div class="mt-4 d-flex justify-content-center">
-						{{ knp_pagination_render(members, 'pagination/custom_pagination.html.twig') }}
-					</div>
-				</div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table id="memberTable" class="table table-product list__table">
+                            <thead>
+                                <tr class="text-center text-uppercase bg-primary">
+                                    <th class="list__header d-none d-md-table-cell">{{ 'app.member.list.header.profile'|trans }}</th>
+                                    <th class="list__header">{{ 'app.member.list.header.member'|trans }}</th>
+                                    <th class="list__header">{{ 'app.member.list.header.function'|trans }}</th>
+                                    <th class="list__header d-none d-lg-table-cell">{{ 'app.member.list.header.phone'|trans }}</th>
+                                    <th class="list__header d-none d-lg-table-cell">{{ 'app.member.list.header.city'|trans }}</th>
+                                    <th class="list__header d-none d-lg-table-cell">{{ 'app.member.list.header.join_date'|trans }}</th>
+                                    <th class="list__header d-none d-md-table-cell">{{ 'app.member.list.header.status'|trans }}</th>
+                                    <th class="list__header">{{ 'app.member.list.header.actions'|trans }}</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-center">
+                                {% for member in members %}
+                                    <tr>
+                                        <td class="d-none d-md-table-cell list__profile-cell">
+                                            {% if member.picture %}
+                                                <img src="{{ vich_uploader_asset(member, 'pictureFile') }}" class="rounded-circle user-profile-picture list__profile-img" alt="{{ 'app.member.list.profile.photo'|trans }}">
+                                            {% else %}
+                                                <img src="{{ show_avatar(member) }}" class="rounded-circle user-profile-picture list__profile-img" alt="{{ 'app.member.list.profile.photo'|trans }}">
+                                            {% endif %}
+                                        </td>
+                                        <td class="list__cell">{{ member.firstName }}
+                                            {{ member.lastName }}</td>
+                                        <td class="list__cell">{{ member.fonction ? member.fonction : 'app.member.list.default.member'|trans }}</td>
+                                        <td class="list__cell d-none d-lg-table-cell">{{ member.phone ? member.phone : 'app.member.list.default.not_set'|trans }}</td>
+                                        <td class="list__cell d-none d-lg-table-cell">{{ member.city ? member.city : 'app.member.list.default.not_set'|trans }}</td>
+                                        <td class="list__cell d-none d-lg-table-cell">{{ member.createdAt ? member.createdAt|date(('app.date.format.' ~ ('app.date.format.type'|trans))|trans) : 'app.member.list.default.not_set'|trans }}</td>
+                                        <td class="list__cell d-none d-md-table-cell text-center">
+                                            <label class="list__toggle">
+                                                <input type="checkbox" class="list__toggle-input" data-member-id="{{ member.id }}" {% if member.enabled %} checked {% endif %} title="{{ member.enabled ? 'app.member.list.toggle.disable'|trans : 'app.member.list.toggle.enable'|trans }}">
+                                                <span class="list__toggle-slider"></span>
+                                                <span class="status-text ml-2 {% if member.enabled %}text-success{% else %}text-danger{% endif %}">
+                                                    {{ member.enabled ? 'app.user.api.status.active'|trans : 'app.user.api.status.inactive'|trans }}
+                                                </span>
+                                            </label>
+                                        </td>
+                                        <td>
+                                            <div class="dropdown">
+                                                <button class="btn btn-white btn-lg" type="button" id="actionMenu{{ member.id }}" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                    <i class="mdi mdi-dots-vertical"></i>
+                                                </button>
+                                                <div class="dropdown-menu dropdown-menu-right" aria-labelledby="actionMenu{{ member.id }}">
+                                                    <a class="dropdown-item" href="{{ path('app_middle_member_show', {id: member.id}) }}">
+                                                        <i class="mdi mdi-eye mr-2"></i>
+                                                        {{ 'app.member.list.button.view'|trans }}
+                                                    </a>
+                                                    <a class="dropdown-item" href="{{ path('app_middle_member_edit', {id: member.id}) }}">
+                                                        <i class="mdi mdi-pencil mr-2"></i>
+                                                        {{ 'app.member.list.button.edit'|trans }}
+                                                    </a>
+                                                    <div class="dropdown-divider"></div>
+                                                    <a class="dropdown-item text-danger" href="#">
+                                                        <i class="mdi mdi-delete mr-2"></i>
+                                                        {{ 'app.member.list.button.delete'|trans }}
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                {% else %}
+                                    <tr>
+                                        <td colspan="8" class="text-center">{{ 'app.member.list.no_members'|trans }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="mt-4 d-flex justify-content-center">
+                        {{ knp_pagination_render(members, 'pagination/custom_pagination.html.twig') }}
+                    </div>
+                </div>
 
-			</div>
-		</div>
-	</div>
+            </div>
+        </div>
+    </div>
 
-	<!-- Groups Section -->
-	<div class="row">
-		<div class="col-12 mb-4">
-			<div class="card card-default">
-				<div class="card-header d-flex justify-content-between align-items-center flex-wrap">
-					<h2 class="mb-2 mb-md-0">{{ 'app.group.list.title'|trans }}</h2>
-					<div class="dropdown">
-						<button class="btn btn-primary" data-toggle="modal" data-target="#addGroupModal">
-							<i class="mdi mdi-plus"></i>
-							<span class="d-none d-sm-inline">{{ 'app.group.list.button.add'|trans }}</span>
-						</button>
-					</div>
-				</div>
-				<div class="card-body">
-					<div
-						class="row">
-						<!-- Group Card 1 -->
-						<div class="col-12 col-sm-6 col-lg-4 mb-4">
-							<div class="card h-100">
-								<div class="card-body">
-									<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap">
-										<h5 class="card-title mb-2 mb-sm-0">{{ 'app.group.list.young_adults'|trans }}</h5>
-										<span class="badge badge-primary">{{ 'app.group.list.member_count'|trans({'count': 15}) }}</span>
-									</div>
-									<p class="text-muted">{{ 'app.group.list.meeting'|trans }}:
-										{{ 'app.group.list.meeting_time'|trans }}</p>
-									<p class="text-muted">{{ 'app.group.list.leader'|trans }}: Marie Laurent</p>
-									<div class="member-list mt-3">
-										<h6>{{ 'app.group.list.members'|trans }}</h6>
-										<div class="member-avatars d-flex flex-wrap">
-											<img src="https://api.dicebear.com/9.x/avataaars/svg?seed=Jude&backgroundColor=65c9ff,c0aede" class="rounded-circle mr-2 mb-2" width="32" height="32" alt="{{ 'app.member.list.profile.photo'|trans }}">
-											<img src="https://api.dicebear.com/9.x/avataaars/svg?seed=Jude&backgroundColor=65c9ff,c0aede" class="rounded-circle mr-2 mb-2" width="32" height="32" alt="{{ 'app.member.list.profile.photo'|trans }}">
-											<img src="https://api.dicebear.com/9.x/avataaars/svg?seed=Jude&backgroundColor=65c9ff,c0aede" class="rounded-circle mr-2 mb-2" width="32" height="32" alt="{{ 'app.member.list.profile.photo'|trans }}">
-											<span class="more-members rounded-circle d-flex align-items-center justify-content-center mr-2 mb-2 bg-light p-1">{{ 'app.group.list.more_members'|trans({'count': 12}) }}</span>
-										</div>
-									</div>
-									<div class="mt-3">
-										<button class="btn btn-outline-primary btn-sm w-100">{{ 'app.group.list.button.manage'|trans }}</button>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
+    <!-- Groups Section -->
+    <div class="row">
+        <div class="col-12 mb-4">
+            <div class="card card-default">
+                <div class="card-header d-flex justify-content-between align-items-center flex-wrap">
+                    <h2 class="mb-2 mb-md-0">{{ 'app.group.list.title'|trans }}</h2>
+                    <div class="dropdown">
+                        <button class="btn btn-primary" data-toggle="modal" data-target="#addGroupModal">
+                            <i class="mdi mdi-plus"></i>
+                            <span class="d-none d-sm-inline">{{ 'app.group.list.button.add'|trans }}</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div
+                        class="row">
+                        <!-- Group Card 1 -->
+                        <div class="col-12 col-sm-6 col-lg-4 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap">
+                                        <h5 class="card-title mb-2 mb-sm-0">{{ 'app.group.list.young_adults'|trans }}</h5>
+                                        <span class="badge badge-primary">{{ 'app.group.list.member_count'|trans({count: 15}) }}</span>
+                                    </div>
+                                    <p class="text-muted">{{ 'app.group.list.meeting'|trans }}:
+                                        {{ 'app.group.list.meeting_time'|trans }}</p>
+                                    <p class="text-muted">{{ 'app.group.list.leader'|trans }}: Marie Laurent</p>
+                                    <div class="member-list mt-3">
+                                        <h6>{{ 'app.group.list.members'|trans }}</h6>
+                                        <div class="member-avatars d-flex flex-wrap">
+                                            <img src="https://api.dicebear.com/9.x/avataaars/svg?seed=Jude&backgroundColor=65c9ff,c0aede" class="rounded-circle mr-2 mb-2" width="32" height="32" alt="{{ 'app.member.list.profile.photo'|trans }}">
+                                            <img src="https://api.dicebear.com/9.x/avataaars/svg?seed=Jude&backgroundColor=65c9ff,c0aede" class="rounded-circle mr-2 mb-2" width="32" height="32" alt="{{ 'app.member.list.profile.photo'|trans }}">
+                                            <img src="https://api.dicebear.com/9.x/avataaars/svg?seed=Jude&backgroundColor=65c9ff,c0aede" class="rounded-circle mr-2 mb-2" width="32" height="32" alt="{{ 'app.member.list.profile.photo'|trans }}">
+                                            <span class="more-members rounded-circle d-flex align-items-center justify-content-center mr-2 mb-2 bg-light p-1">{{ 'app.group.list.more_members'|trans({count: 12}) }}</span>
+                                        </div>
+                                    </div>
+                                    <div class="mt-3">
+                                        <button class="btn btn-outline-primary btn-sm w-100">{{ 'app.group.list.button.manage'|trans }}</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
-	<!-- Member Activity Section -->
-	<div class="row">
-		<div class="col-12 col-xl-6">
-			<div class="card card-default">
-				<div class="card-header">
-					<h2>{{ 'app.member.list.recent_activities'|trans }}</h2>
-				</div>
-				<div class="card-body">
-					<div class="media media-sm">
-						<div class="media-sm-wrapper">
-							<img src="https://api.dicebear.com/9.x/avataaars/svg?seed=Jude&backgroundColor=65c9ff,c0aede" alt="{{ 'app.member.list.profile.photo'|trans }}" style="width: 40px; height: 40px; object-fit: cover;">
-						</div>
-						<div class="media-body ml-3">
-							<span class="title d-block">{{ 'app.member.list.activity.member_name'|trans }}</span>
-							<span class="discribe d-block">{{ 'app.member.list.activity.joined_ministry'|trans }}</span>
-							<span class="time text-muted">{{ 'app.member.list.activity.today'|trans }}</span>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
+    <!-- Member Activity Section -->
+    <div class="row">
+        <div class="col-12 col-xl-6">
+            <div class="card card-default">
+                <div class="card-header">
+                    <h2>{{ 'app.member.list.recent_activities'|trans }}</h2>
+                </div>
+                <div class="card-body">
+                    <div class="media media-sm">
+                        <div class="media-sm-wrapper">
+                            <img src="https://api.dicebear.com/9.x/avataaars/svg?seed=Jude&backgroundColor=65c9ff,c0aede" alt="{{ 'app.member.list.profile.photo'|trans }}" style="width: 40px; height: 40px; object-fit: cover;">
+                        </div>
+                        <div class="media-body ml-3">
+                            <span class="title d-block">{{ 'app.member.list.activity.member_name'|trans }}</span>
+                            <span class="discribe d-block">{{ 'app.member.list.activity.joined_ministry'|trans }}</span>
+                            <span class="time text-muted">{{ 'app.member.list.activity.today'|trans }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 {% endblock %}

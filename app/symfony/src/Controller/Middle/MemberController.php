@@ -8,13 +8,13 @@ use App\Manager\MemberManager;
 use App\Service\MailerService;
 use Doctrine\ORM\EntityManagerInterface;
 use Knp\Component\Pager\PaginatorInterface;
+use Symfony\Bridge\Doctrine\Attribute\MapEntity;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Bridge\Doctrine\Attribute\MapEntity;
-use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 #[Route('middle/member', name: 'app_middle_member_')]
@@ -44,7 +44,6 @@ final class MemberController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted()) {
-            
             if (!$form->isValid()) {
                 return $this->render('middle/member/add.html.twig', [
                     'form' => $form->createView(),
@@ -232,14 +231,14 @@ final class MemberController extends AbstractController
         if (!$currentUser instanceof User) {
             return new JsonResponse([
                 'success' => false,
-                'message' => $this->translator->trans('app.user.api.error.not_authenticated')
+                'message' => $this->translator->trans('app.user.api.error.not_authenticated'),
             ], Response::HTTP_FORBIDDEN);
         }
 
         if (!$this->memberManager->canViewMember($currentUser, $member)) {
             return new JsonResponse([
                 'success' => false,
-                'message' => $this->translator->trans('app.user.api.error.no_member_access')
+                'message' => $this->translator->trans('app.user.api.error.no_member_access'),
             ], Response::HTTP_FORBIDDEN);
         }
 
@@ -247,7 +246,7 @@ final class MemberController extends AbstractController
             $member->setEnabled(!$member->isEnabled());
             $this->entityManager->flush();
 
-            $messageKey = $member->isEnabled() 
+            $messageKey = $member->isEnabled()
                 ? 'app.user.api.success.status_updated.enabled'
                 : 'app.user.api.success.status_updated.disabled';
             $message = $this->translator->trans($messageKey);
@@ -256,7 +255,7 @@ final class MemberController extends AbstractController
 
             return new JsonResponse([
                 'success' => true,
-                'message' => $message
+                'message' => $message,
             ]);
         } catch (\Exception $e) {
             $message = $this->translator->trans('app.user.api.error.status_update');
@@ -264,7 +263,7 @@ final class MemberController extends AbstractController
 
             return new JsonResponse([
                 'success' => false,
-                'message' => $message
+                'message' => $message,
             ], Response::HTTP_INTERNAL_SERVER_ERROR);
         }
     }

@@ -2,23 +2,23 @@
 
 namespace App\Form;
 
-use App\Entity\User;
 use App\Entity\Fonction;
+use App\Entity\User;
 use App\Enum\GenderEnum;
-use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\FormBuilderInterface;
-use Vich\UploaderBundle\Form\Type\VichImageType;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
-use Symfony\Component\Validator\Constraints\Regex;
-use Symfony\Component\Validator\Constraints\IsTrue;
-use Symfony\Component\Validator\Constraints\NotBlank;
-use Symfony\Component\OptionsResolver\OptionsResolver;
-use Symfony\Component\Form\Extension\Core\Type\TelType;
-use Symfony\Component\Form\Extension\Core\Type\TextType;
-use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\PasswordType;
 use Symfony\Component\Form\Extension\Core\Type\RepeatedType;
+use Symfony\Component\Form\Extension\Core\Type\TelType;
+use Symfony\Component\Form\Extension\Core\Type\TextType;
+use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Validator\Constraints\IsTrue;
+use Symfony\Component\Validator\Constraints\NotBlank;
+use Symfony\Component\Validator\Constraints\Regex;
+use Vich\UploaderBundle\Form\Type\VichImageType;
 
 class UserRegisterType extends AbstractType
 {
@@ -37,7 +37,7 @@ class UserRegisterType extends AbstractType
                 'attr' => [
                     'placeholder' => 'app.register.placeholder.lastname',
                     'class' => 'form-control',
-                    'autocomplete' => 'family-name'
+                    'autocomplete' => 'family-name',
                 ],
                 'constraints' => [
                     new NotBlank([
@@ -50,7 +50,7 @@ class UserRegisterType extends AbstractType
                 'attr' => [
                     'placeholder' => 'app.register.placeholder.firstname',
                     'class' => 'form-control',
-                    'autocomplete' => 'given-name'
+                    'autocomplete' => 'given-name',
                 ],
                 'constraints' => [
                     new NotBlank([
@@ -63,7 +63,7 @@ class UserRegisterType extends AbstractType
                 'attr' => [
                     'placeholder' => 'app.register.placeholder.email',
                     'class' => 'form-control',
-                    'autocomplete' => 'email'
+                    'autocomplete' => 'email',
                 ],
                 'constraints' => [
                     new NotBlank([
@@ -79,7 +79,7 @@ class UserRegisterType extends AbstractType
                 'label' => 'app.register.form.gender',
                 'attr' => [
                     'class' => 'form-control',
-                    'autocomplete' => 'sex'
+                    'autocomplete' => 'sex',
                 ],
                 'choices' => GenderEnum::cases(),
                 'choice_label' => fn (GenderEnum $gender) => 'form.gender.'.strtolower($gender->name),
@@ -106,7 +106,7 @@ class UserRegisterType extends AbstractType
                     'attr' => [
                         'class' => 'register__form-control register__form-control--icon',
                         'placeholder' => 'app.register.placeholder.password',
-                        'autocomplete' => 'new-password'
+                        'autocomplete' => 'new-password',
                     ],
                 ],
                 'second_options' => [
@@ -114,7 +114,7 @@ class UserRegisterType extends AbstractType
                     'attr' => [
                         'class' => 'register__form-control register__form-control--icon',
                         'placeholder' => 'app.register.placeholder.password_confirmation',
-                        'autocomplete' => 'new-password'
+                        'autocomplete' => 'new-password',
                     ],
                 ],
             ])
@@ -124,7 +124,7 @@ class UserRegisterType extends AbstractType
                 'label' => 'app.register.form.function',
                 'attr' => [
                     'class' => 'form-control',
-                    'autocomplete' => 'organization-title'
+                    'autocomplete' => 'organization-title',
                 ],
                 'constraints' => [
                     new NotBlank([
@@ -178,7 +178,7 @@ class UserRegisterType extends AbstractType
                     ]),
                 ],
             ])
-            
-            ;
+
+        ;
     }
 }

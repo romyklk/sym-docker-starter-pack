@@ -101,7 +101,7 @@ class MemberManager extends BaseManager
             $special[random_int(0, strlen($special) - 1)],
         ];
 
-        $allCharacters = $lowercase . $uppercase . $numbers . $special;
+        $allCharacters = $lowercase.$uppercase.$numbers.$special;
         $length = strlen($allCharacters);
 
         while (count($password) < 12) {
@@ -151,9 +151,6 @@ class MemberManager extends BaseManager
         }
     }
 
-    /**
-     * @return Query
-     */
     public function listByEntite(User $user): Query
     {
         $filter = $this->entityManager->getFilters()->enable('soft_deleteable');

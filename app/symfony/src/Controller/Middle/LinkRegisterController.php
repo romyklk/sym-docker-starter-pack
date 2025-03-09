@@ -2,17 +2,17 @@
 
 namespace App\Controller\Middle;
 
-use App\Entity\User;
 use App\Entity\LinkRegister;
+use App\Entity\User;
 use App\Form\LinkRegisterType;
 use App\Manager\LinkRegisterManager;
 use Knp\Component\Pager\PaginatorInterface;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Contracts\Translation\TranslatorInterface;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 #[Route('/middle/link-register', name: 'app_middle_link-register_')]
 #[IsGranted('VIEW_ENTITE')]
@@ -22,7 +22,8 @@ final class LinkRegisterController extends AbstractController
         private readonly LinkRegisterManager $linkRegisterManager,
         private readonly TranslatorInterface $translator,
         private readonly PaginatorInterface $paginator,
-    ) {}
+    ) {
+    }
 
     #[Route('/list', name: 'list')]
     public function list(Request $request): Response
@@ -39,7 +40,6 @@ final class LinkRegisterController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-
             $linkRegister->setUser($user);
             $this->linkRegisterManager->create($linkRegister);
             $this->addFlash('success', $this->translator->trans('app.link-register.flash.created'));
@@ -52,12 +52,11 @@ final class LinkRegisterController extends AbstractController
 
         $links = $this->linkRegisterManager->listByOrganization($user);
 
- 
-        if ($status === 'active') {
+        if ('active' === $status) {
             $links = array_filter($links, function ($link) {
                 return $link->getExpireDate() > new \DateTime();
             });
-        } elseif ($status === 'expired') {
+        } elseif ('expired' === $status) {
             $links = array_filter($links, function ($link) {
                 return $link->getExpireDate() <= new \DateTime();
             });
@@ -71,14 +70,14 @@ final class LinkRegisterController extends AbstractController
             10,
             [
                 'defaultSortFieldName' => 'expireDate',
-                'defaultSortDirection' => 'desc'
+                'defaultSortDirection' => 'desc',
             ]
         );
 
         return $this->render('middle/link-register/list.html.twig', [
             'pagination' => $pagination,
             'form' => $form->createView(),
-            'currentStatus' => $status
+            'currentStatus' => $status,
         ]);
     }
 }

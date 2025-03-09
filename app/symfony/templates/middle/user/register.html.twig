@@ -1,249 +1,249 @@
 {% extends 'base.html.twig' %}
 
 {% block title %}
-	{{ 'app.register.title'|trans }}
+    {{ 'app.register.title'|trans }}
 {% endblock %}
 
 {% block stylesheets %}
-	{{ parent() }}
-	<link rel="stylesheet" href="{{ asset('css/link-register.css') }}">
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/link-register.css') }}">
 {% endblock %}
 
 {% block body %}
-	<div class="container-fluid px-4 py-5 d-flex align-items-center justify-content-center min-vh-100">
-		<div class="row justify-content-center w-100">
-			<div class="col-12 col-md-8 col-lg-7">
-				<div class="row mb-4">
-					{{ include('layouts/_flash_messages.html.twig') }}
-				</div>
-				<div class="register__card">
-					<div class="register__card-header text-center" style="background-color: #4B0082;">
-						<h2 class="mb-0 text-white">
-							{{ 'app.register.title'|trans }}
-						</h2>
-						<p class="text-white mt-2 mb-0 ">{{ 'app.register.subtitle'|trans }}</p>
-						<div class="mt-4 mb-2">
-							<div class="organization-badge">
-								<i class="organization-icon me-2 bi bi-building"></i>
-								<span class="organization-text">{{ organization.name }}</span>
-							</div>
-						</div>
-					</div>
-					<div class="card-body p-5" data-turbo="false">
-						{{ form_start(form) }}
+    <div class="container-fluid px-4 py-5 d-flex align-items-center justify-content-center min-vh-100">
+        <div class="row justify-content-center w-100">
+            <div class="col-12 col-md-8 col-lg-7">
+                <div class="row mb-4">
+                    {{ include('layouts/_flash_messages.html.twig') }}
+                </div>
+                <div class="register__card">
+                    <div class="register__card-header text-center" style="background-color: #4B0082;">
+                        <h2 class="mb-0 text-white">
+                            {{ 'app.register.title'|trans }}
+                        </h2>
+                        <p class="text-white mt-2 mb-0 ">{{ 'app.register.subtitle'|trans }}</p>
+                        <div class="mt-4 mb-2">
+                            <div class="organization-badge">
+                                <i class="organization-icon me-2 bi bi-building"></i>
+                                <span class="organization-text">{{ organization.name }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body p-5" data-turbo="false">
+                        {{ form_start(form) }}
 
-						<div class="row g-4">
-							<div class="col-md-6">
-								<div class="form-group">
-									{{ form_label(form.fonction, 'app.register.form.function'|trans, {label_attr: {class: 'register__form-label'}}) }}
-									<div class="register__form-floating">
-										<i class="bi bi-person-badge register__form-icon"></i>
-										{{ form_widget(form.fonction, {attr: {class: 'register__form-select register__form-select--icon', autocomplete: 'organization-title'}}) }}
-									</div>
-									{% if form_errors(form.fonction) %}
-										<div class="register__form-error">
-											<i class="bi bi-exclamation-triangle-fill"></i>
-											{% for error in form.fonction.vars.errors %}
-												{{ error.message|trans }}
-											{% endfor %}
-										</div>
-									{% endif %}
-								</div>
-							</div>
-							<div class="col-md-6">
-								<div class="form-group">
-									{{ form_label(form.gender, 'app.register.form.gender'|trans, {label_attr: {class: 'register__form-label'}}) }}<span class="register__form-required">*</span>
-									<div class="register__form-floating">
-										<i class="bi bi-gender-trans register__form-icon"></i>
-										{{ form_widget(form.gender, {attr: {class: 'register__form-select register__form-select--icon', autocomplete: 'sex'}}) }}
-									</div>
-									{% if form_errors(form.gender) %}
-										<div class="register__form-error">
-											<i class="bi bi-exclamation-triangle-fill"></i>
-											{% for error in form.gender.vars.errors %}
-												{{ error.message|trans }}
-											{% endfor %}
-										</div>
-									{% endif %}
-								</div>
-							</div>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    {{ form_label(form.fonction, 'app.register.form.function'|trans, {label_attr: {class: 'register__form-label'}}) }}
+                                    <div class="register__form-floating">
+                                        <i class="bi bi-person-badge register__form-icon"></i>
+                                        {{ form_widget(form.fonction, {attr: {class: 'register__form-select register__form-select--icon', autocomplete: 'organization-title'}}) }}
+                                    </div>
+                                    {% if form_errors(form.fonction) %}
+                                        <div class="register__form-error">
+                                            <i class="bi bi-exclamation-triangle-fill"></i>
+                                            {% for error in form.fonction.vars.errors %}
+                                                {{ error.message|trans }}
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    {{ form_label(form.gender, 'app.register.form.gender'|trans, {label_attr: {class: 'register__form-label'}}) }}<span class="register__form-required">*</span>
+                                    <div class="register__form-floating">
+                                        <i class="bi bi-gender-trans register__form-icon"></i>
+                                        {{ form_widget(form.gender, {attr: {class: 'register__form-select register__form-select--icon', autocomplete: 'sex'}}) }}
+                                    </div>
+                                    {% if form_errors(form.gender) %}
+                                        <div class="register__form-error">
+                                            <i class="bi bi-exclamation-triangle-fill"></i>
+                                            {% for error in form.gender.vars.errors %}
+                                                {{ error.message|trans }}
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
 
-							<div class="col-md-6">
-								<div class="form-group">
-									{{ form_label(form.firstName, 'app.register.form.firstName'|trans, {label_attr: {class: 'register__form-label'}}) }}<span class="register__form-required">*</span>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    {{ form_label(form.firstName, 'app.register.form.firstName'|trans, {label_attr: {class: 'register__form-label'}}) }}<span class="register__form-required">*</span>
 
-									<div class="register__form-floating">
-										<i class="bi bi-person register__form-icon"></i>
-										{{ form_widget(form.firstName, {attr: {class: 'register__form-control register__form-control--icon', placeholder: 'app.register.placeholder.firstname'|trans, autocomplete: 'given-name'}}) }}
-									</div>
-									{% if form_errors(form.firstName) %}
-										<div class="register__form-error">
-											<i class="bi bi-exclamation-triangle-fill"></i>
-											{% for error in form.firstName.vars.errors %}
-												{{ error.message|trans }}
-											{% endfor %}
-										</div>
-									{% endif %}
-								</div>
-							</div>
-							<div class="col-md-6">
-								<div class="form-group">
-									{{ form_label(form.lastName, 'app.register.form.lastName'|trans, {label_attr: {class: 'register__form-label'}}) }}<span class="register__form-required">*</span>
+                                    <div class="register__form-floating">
+                                        <i class="bi bi-person register__form-icon"></i>
+                                        {{ form_widget(form.firstName, {attr: {class: 'register__form-control register__form-control--icon', placeholder: 'app.register.placeholder.firstname'|trans, autocomplete: 'given-name'}}) }}
+                                    </div>
+                                    {% if form_errors(form.firstName) %}
+                                        <div class="register__form-error">
+                                            <i class="bi bi-exclamation-triangle-fill"></i>
+                                            {% for error in form.firstName.vars.errors %}
+                                                {{ error.message|trans }}
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    {{ form_label(form.lastName, 'app.register.form.lastName'|trans, {label_attr: {class: 'register__form-label'}}) }}<span class="register__form-required">*</span>
 
-									<div class="register__form-floating">
-										<i class="bi bi-person register__form-icon"></i>
-										{{ form_widget(form.lastName, {attr: {class: 'register__form-control register__form-control--icon', placeholder: 'app.register.placeholder.lastname'|trans, autocomplete: 'family-name'}}) }}
-									</div>
-									{% if form_errors(form.lastName) %}
-										<div class="register__form-error">
-											<i class="bi bi-exclamation-triangle-fill"></i>
-											{% for error in form.lastName.vars.errors %}
-												{{ error.message|trans }}
-											{% endfor %}
-										</div>
-									{% endif %}
-								</div>
-							</div>
-							<div class="col-md-6">
-								<div class="form-group">
-									{{ form_label(form.email, 'app.register.form.email'|trans, {label_attr: {class: 'register__form-label'}}) }}<span class="register__form-required">*</span>
+                                    <div class="register__form-floating">
+                                        <i class="bi bi-person register__form-icon"></i>
+                                        {{ form_widget(form.lastName, {attr: {class: 'register__form-control register__form-control--icon', placeholder: 'app.register.placeholder.lastname'|trans, autocomplete: 'family-name'}}) }}
+                                    </div>
+                                    {% if form_errors(form.lastName) %}
+                                        <div class="register__form-error">
+                                            <i class="bi bi-exclamation-triangle-fill"></i>
+                                            {% for error in form.lastName.vars.errors %}
+                                                {{ error.message|trans }}
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    {{ form_label(form.email, 'app.register.form.email'|trans, {label_attr: {class: 'register__form-label'}}) }}<span class="register__form-required">*</span>
 
-									<div class="register__form-floating">
-										<i class="bi bi-envelope register__form-icon"></i>
-										{{ form_widget(form.email, {attr: {class: 'register__form-control register__form-control--icon', placeholder: 'app.register.placeholder.email'|trans, autocomplete: 'email'}}) }}
-									</div>
-									{% if form_errors(form.email) %}
-										<div class="register__form-error">
-											<i class="bi bi-exclamation-triangle-fill"></i>
-											{% for error in form.email.vars.errors %}
-												{{ error.message|trans }}
-											{% endfor %}
-										</div>
-									{% endif %}
-								</div>
-							</div>
-							<div class="col-md-6">
-								<div class="form-group">
-									{{ form_label(form.phone, 'app.member.add.form.phone'|trans, {label_attr: {class: 'register__form-label'}}) }}
+                                    <div class="register__form-floating">
+                                        <i class="bi bi-envelope register__form-icon"></i>
+                                        {{ form_widget(form.email, {attr: {class: 'register__form-control register__form-control--icon', placeholder: 'app.register.placeholder.email'|trans, autocomplete: 'email'}}) }}
+                                    </div>
+                                    {% if form_errors(form.email) %}
+                                        <div class="register__form-error">
+                                            <i class="bi bi-exclamation-triangle-fill"></i>
+                                            {% for error in form.email.vars.errors %}
+                                                {{ error.message|trans }}
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    {{ form_label(form.phone, 'app.member.add.form.phone'|trans, {label_attr: {class: 'register__form-label'}}) }}
 
-									<div class="register__form-floating">
-										<i class="bi bi-telephone register__form-icon"></i>
-										{{ form_widget(form.phone, {attr: {class: 'register__form-control register__form-control--icon', placeholder: 'app.member.add.form.placeholder.phone'|trans}}) }}
-									</div>
-									{% if form_errors(form.phone) %}
-										<div class="register__form-error">
-											<i class="bi bi-exclamation-triangle-fill"></i>
-											{% for error in form.phone.vars.errors %}
-												{{ error.message|trans }}
-											{% endfor %}
-										</div>
-									{% endif %}
+                                    <div class="register__form-floating">
+                                        <i class="bi bi-telephone register__form-icon"></i>
+                                        {{ form_widget(form.phone, {attr: {class: 'register__form-control register__form-control--icon', placeholder: 'app.member.add.form.placeholder.phone'|trans}}) }}
+                                    </div>
+                                    {% if form_errors(form.phone) %}
+                                        <div class="register__form-error">
+                                            <i class="bi bi-exclamation-triangle-fill"></i>
+                                            {% for error in form.phone.vars.errors %}
+                                                {{ error.message|trans }}
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
 
-								</div>
-							</div>
-							<div class="col-md-6">
-								<div class="form-group">
-									{{ form_label(form.password.first, 'app.register.password.label'|trans, {label_attr: {class: 'register__form-label'}}) }}<span class="register__form-required">*</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    {{ form_label(form.password.first, 'app.register.password.label'|trans, {label_attr: {class: 'register__form-label'}}) }}<span class="register__form-required">*</span>
 
-									<div class="register__form-floating position-relative">
-										<i class="bi bi-lock register__form-icon"></i>
-										{{ form_widget(form.password.first, {attr: {class: 'register__form-control register__form-control--icon'}}) }}
-										<button type="button" class="register__password-toggle">
-											<i class="bi bi-eye"></i>
-										</button>
-									</div>
-									{% if form_errors(form.password.first) %}
-										<div class="register__form-error">
-											<i class="bi bi-exclamation-triangle-fill"></i>
-											{% for error in form.password.first.vars.errors %}
-												{{ error.message|trans }}
-											{% endfor %}
-										</div>
-									{% endif %}
-								</div>
-							</div>
-							<div class="col-md-6">
-								<div class="form-group">
-									{{ form_label(form.password.second, 'app.register.password.confirmation_label'|trans, {label_attr: {class: 'register__form-label'}}) }}<span class="register__form-required">*</span>
+                                    <div class="register__form-floating position-relative">
+                                        <i class="bi bi-lock register__form-icon"></i>
+                                        {{ form_widget(form.password.first, {attr: {class: 'register__form-control register__form-control--icon'}}) }}
+                                        <button type="button" class="register__password-toggle">
+                                            <i class="bi bi-eye"></i>
+                                        </button>
+                                    </div>
+                                    {% if form_errors(form.password.first) %}
+                                        <div class="register__form-error">
+                                            <i class="bi bi-exclamation-triangle-fill"></i>
+                                            {% for error in form.password.first.vars.errors %}
+                                                {{ error.message|trans }}
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    {{ form_label(form.password.second, 'app.register.password.confirmation_label'|trans, {label_attr: {class: 'register__form-label'}}) }}<span class="register__form-required">*</span>
 
-									<div class="register__form-floating position-relative">
-										<i class="bi bi-lock register__form-icon"></i>
-										{{ form_widget(form.password.second, {attr: {class: 'register__form-control register__form-control--icon'}}) }}
-										<button type="button" class="register__password-toggle">
-											<i class="bi bi-eye"></i>
-										</button>
-									</div>
-									{% if form_errors(form.password.second) %}
-										<div class="register__form-error">
-											<i class="bi bi-exclamation-triangle-fill"></i>
-											{% for error in form.password.second.vars.errors %}
-												{{ error.message|trans }}
-											{% endfor %}
-										</div>
-									{% endif %}
-								</div>
-							</div>
-							<div class="col-12">
-								<div class="text-danger small">
-									{% for error in form.password.vars.errors %}
-										{{ error.message|trans }}
-									{% endfor %}
-								</div>
-							</div>
+                                    <div class="register__form-floating position-relative">
+                                        <i class="bi bi-lock register__form-icon"></i>
+                                        {{ form_widget(form.password.second, {attr: {class: 'register__form-control register__form-control--icon'}}) }}
+                                        <button type="button" class="register__password-toggle">
+                                            <i class="bi bi-eye"></i>
+                                        </button>
+                                    </div>
+                                    {% if form_errors(form.password.second) %}
+                                        <div class="register__form-error">
+                                            <i class="bi bi-exclamation-triangle-fill"></i>
+                                            {% for error in form.password.second.vars.errors %}
+                                                {{ error.message|trans }}
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="text-danger small">
+                                    {% for error in form.password.vars.errors %}
+                                        {{ error.message|trans }}
+                                    {% endfor %}
+                                </div>
+                            </div>
 
-							<div class="col-12">
-								<div class="register__form-group-file">
-									{{ form_label(form.pictureFile, 'app.register.form.profile_picture.label'|trans, {label_attr: {class: 'register__form-label'}}) }}
+                            <div class="col-12">
+                                <div class="register__form-group-file">
+                                    {{ form_label(form.pictureFile, 'app.register.form.profile_picture.label'|trans, {label_attr: {class: 'register__form-label'}}) }}
 
-									<div class="dropzone-wrapper position-relative">
-										{{ form_widget(form.pictureFile, {'attr': {'class': 'position-absolute w-100 h-100 top-0 start-0 opacity-0', 'style': 'cursor: pointer; z-index: 2;'}}) }}
-										<div class="text-center position-relative" style="z-index: 1;">
-											<i class="bi bi-cloud-upload register__upload-icon"></i>
-											<p class="mb-0 register__upload-help">{{ 'app.register.form.profile_picture.help'|trans }}</p>
-										</div>
-									</div>
-									{% if form_errors(form.pictureFile) %}
-										<div class="register__form-error">
-											<i class="bi bi-exclamation-triangle-fill"></i>
-											{% for error in form.pictureFile.vars.errors %}
-												{{ error.message|trans }}
-											{% endfor %}
-										</div>
-									{% endif %}
-								</div>
-							</div>
-							<div class="col-12 mt-4">
-								<div class="form-check mb-3 d-flex align-items-center">
-									{{ form_widget(form.termsAccepted, {'attr': {'class': 'form-check-input me-2'}, 'label': false}) }}
-									<label class="form-check-label text-muted" for="{{ form.termsAccepted.vars.id }}">
-										{{ 'app.terms.accept'|trans }}
-										<a href="#" target="_blank" class="text-primary text-decoration-none">{{ 'app.terms.link'|trans }}</a>
-									</label>
-								</div>
-								<div class="text-danger small">
-									{% for error in form.termsAccepted.vars.errors %}
-										{{ error.message|trans }}
-									{% endfor %}
-								</div>
-								<button type="submit" class="register__btn btn-primary w-100">{{ 'app.register.submit'|trans }}</button>
-							</div>
-							<div class="col-12 mt-4">
-								<p class="text-center mb-0">
-									{{ 'app.register.have_account'|trans }}
-									<a href="{{ path('app_login') }}" class="register__login-link">{{ 'app.register.login_link'|trans }}</a>
-								</p>
-							</div>
-						</div>
-						{{ form_end(form) }}
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-	
+                                    <div class="dropzone-wrapper position-relative">
+                                        {{ form_widget(form.pictureFile, {attr: {class: 'position-absolute w-100 h-100 top-0 start-0 opacity-0', style: 'cursor: pointer; z-index: 2;'}}) }}
+                                        <div class="text-center position-relative" style="z-index: 1;">
+                                            <i class="bi bi-cloud-upload register__upload-icon"></i>
+                                            <p class="mb-0 register__upload-help">{{ 'app.register.form.profile_picture.help'|trans }}</p>
+                                        </div>
+                                    </div>
+                                    {% if form_errors(form.pictureFile) %}
+                                        <div class="register__form-error">
+                                            <i class="bi bi-exclamation-triangle-fill"></i>
+                                            {% for error in form.pictureFile.vars.errors %}
+                                                {{ error.message|trans }}
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="col-12 mt-4">
+                                <div class="form-check mb-3 d-flex align-items-center">
+                                    {{ form_widget(form.termsAccepted, {attr: {class: 'form-check-input me-2'}, label: false}) }}
+                                    <label class="form-check-label text-muted" for="{{ form.termsAccepted.vars.id }}">
+                                        {{ 'app.terms.accept'|trans }}
+                                        <a href="#" target="_blank" class="text-primary text-decoration-none">{{ 'app.terms.link'|trans }}</a>
+                                    </label>
+                                </div>
+                                <div class="text-danger small">
+                                    {% for error in form.termsAccepted.vars.errors %}
+                                        {{ error.message|trans }}
+                                    {% endfor %}
+                                </div>
+                                <button type="submit" class="register__btn btn-primary w-100">{{ 'app.register.submit'|trans }}</button>
+                            </div>
+                            <div class="col-12 mt-4">
+                                <p class="text-center mb-0">
+                                    {{ 'app.register.have_account'|trans }}
+                                    <a href="{{ path('app_login') }}" class="register__login-link">{{ 'app.register.login_link'|trans }}</a>
+                                </p>
+                            </div>
+                        </div>
+                        {{ form_end(form) }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
 {% endblock %}
 
 {% block javascripts %}
-	{{ parent() }}
-	<script src="{{ asset('js/password-toggle.js') }}"></script>
+    {{ parent() }}
+    <script src="{{ asset('js/password-toggle.js') }}"></script>
 {% endblock %}

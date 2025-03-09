@@ -18,7 +18,6 @@ use Symfony\Component\Validator\Constraints\Email;
 use Symfony\Component\Validator\Constraints\Length;
 use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\Validator\Constraints\Regex;
-
 use Vich\UploaderBundle\Form\Type\VichImageType;
 
 class AddMemberType extends AbstractType
@@ -42,7 +41,6 @@ class AddMemberType extends AbstractType
                         'max' => 100,
                         'minMessage' => 'app.member.add.form.validation.firstName.min',
                         'maxMessage' => 'app.member.add.form.validation.firstName.max',
-
                     ]),
                 ],
             ])
@@ -77,8 +75,8 @@ class AddMemberType extends AbstractType
                     'accept' => 'image/*',
                 ],
                 'row_attr' => [
-                    'class' => 'row'
-                ]
+                    'class' => 'row',
+                ],
             ])
 
             ->add('email', EmailType::class, [
