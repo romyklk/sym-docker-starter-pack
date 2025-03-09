@@ -220,7 +220,6 @@ final class MemberController extends AbstractController
     }
 
     #[Route('/toggle-status/{id}', name: 'toggle_status', methods: ['POST'])]
-
     public function toggleStatus(#[MapEntity] User $member, Request $request): Response
     {
         if (!$request->isXmlHttpRequest()) {

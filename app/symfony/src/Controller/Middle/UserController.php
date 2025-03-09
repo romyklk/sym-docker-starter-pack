@@ -41,6 +41,7 @@ final class UserController extends AbstractController
 
         if ($linkRegister->getExpireDate() < new \DateTime()) {
             $this->addFlash('danger', $this->translator->trans('app.register.flash.error.link_expired'));
+
             return $this->redirectToRoute('app_login');
         }
 
@@ -71,7 +72,6 @@ final class UserController extends AbstractController
         #[MapEntity(mapping: ['token' => 'token'])] LinkRegister $linkRegister,
         #[CurrentUser] ?UserInterface $currentUser,
     ): JsonResponse {
-
         if (!$request->isXmlHttpRequest()) {
             return new JsonResponse([
                 'success' => false,
