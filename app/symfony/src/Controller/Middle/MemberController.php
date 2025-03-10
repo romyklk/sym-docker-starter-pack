@@ -54,8 +54,6 @@ final class MemberController extends AbstractController
             if (!$currentUser instanceof User) {
                 return $this->redirectToRoute('app_middle_member_list');
             }
-
-            // Vérifier si l'email existe déjà
             $result = $this->memberManager->createFromMember($member, $currentUser);
 
             if (!$result['success']) {
@@ -173,11 +171,8 @@ final class MemberController extends AbstractController
 
             try {
                 if ($isCurrentUser) {
-                    // On sauvegarde d'abord les modifications
                     $this->entityManager->flush();
-                    // On retire le File avant la mise en session
                     $member->setPictureFile(null);
-                    // On recharge l'entité depuis la BDD
                     $this->entityManager->refresh($member);
                 } else {
                     $this->entityManager->flush();

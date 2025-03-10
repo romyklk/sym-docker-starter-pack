@@ -350,18 +350,7 @@ app:
                 joined_ministry: "A rejoint le Ministère de la Jeunesse"
                 today: "Aujourd'hui"
     group:
-        list:
-            title: "Groupes de l'Église"
-            young_adults: "Jeunes Adultes"
-            member_count: "{count} Membres"
-            meeting: "Rencontre"
-            meeting_time: "Vendredi 19h00"
-            leader: "Leader"
-            members: "Membres"
-            button:
-                add: "Ajouter un groupe"
-                manage: "Gérer le groupe"
-            more_members: "+{count}"
+        
         image:
             dropzone: "Déposez votre photo de profil ici ou cliquez pour parcourir"
             preview: "Aperçu de la photo de profil"
@@ -383,6 +372,44 @@ app:
         contact: "Contact"
         login: "Se connecter"
         logout: "Se déconnecter"
+
+    group-member:
+        title: "Membre du groupe"
+        title_edit: "Gestion des groupes"
+        btn:
+            show_form: "Ajouter un groupe"
+            add: "Ajouter"
+            edit: "Modifier"
+            delete: "Supprimer"
+        group:
+            list: "Membres"
+            name: "Nom du groupe"
+            description: "Description du groupe"
+            number: "Nombre de membres"
+            no_members: "Aucun membre"
+            action: "Gérer"
+    group-member-list:
+            title: "Groupes"
+            table-header:
+                member: "Liste des membres"
+            btn:
+                add: "Ajouter au groupe"
+            action:
+                    create:
+                        success : "Le membre a bien été ajouté au groupe"
+                        error: "Erreur lors de l'ajout du membre au groupe"
+                        warning: "Ce membre est déjà dans le groupe"
+                    delete:
+                        success: "Le membre a bien été supprimé du groupe"
+                        error: "Erreur lors de la suppression du membre du groupe"
+                        warning: "Ce membre n'est pas dans le groupe"
+                    update:
+                        success: "Le membre a bien été mis à jour"
+                        error: "Erreur lors de la mise à jour du membre"
+                        warning: "Ce membre n'est pas dans le groupe"
+
+
+
 form:
     gender:
         man: "Homme"

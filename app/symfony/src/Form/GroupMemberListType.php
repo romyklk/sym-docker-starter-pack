@@ -8,6 +8,7 @@ use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use App\Repository\UserRepository;
 
 class GroupMemberListType extends AbstractType
 {
@@ -16,7 +17,14 @@ class GroupMemberListType extends AbstractType
         $builder
             ->add('member', EntityType::class, [
                 'class' => User::class,
+                'label' => 'app.group-member-list.table-header.member',
                 'choice_label' => 'userIdentifier',
+            'query_builder' => function (UserRepository $er) use ($options) { 
+                return $er->createQueryBuilder('u')
+                    ->where('u.entite = :entite')
+                    ->setParameter('entite', $options['entite'])
+                    ->orderBy('u.lastName', 'ASC');
+            },
                 'attr' => [
                     'class' => 'form-control',
                 ],
@@ -28,6 +36,7 @@ class GroupMemberListType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => GroupMemberList::class,
+            'entite' => null,
         ]);
     }
 }

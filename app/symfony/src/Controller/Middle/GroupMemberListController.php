@@ -2,27 +2,36 @@
 
 namespace App\Controller\Middle;
 
+use App\Entity\User;
 use App\Entity\GroupMember;
 use App\Entity\GroupMemberList;
-use App\Entity\User;
 use App\Form\GroupMemberListType;
 use App\Manager\GroupMemberListManager;
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Contracts\Translation\TranslatorInterface;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 
 #[Route('/middle/group-member-list', name: 'app_middle_group-member-list_')]
 #[IsGranted('VIEW_ENTITE')]
 final class GroupMemberListController extends AbstractController
 {
-    public function __construct(public GroupMemberListManager $groupMemberListManager)
+    public function __construct(
+        public GroupMemberListManager $groupMemberListManager,
+        private PaginatorInterface $paginator,
+        private readonly TranslatorInterface $translator,
+        )
     {
     }
 
     #[Route('/list/{id}/group', name: 'list')]
-    public function list(GroupMember $groupMember, Request $request): Response
+    public function list(
+        GroupMember $groupMember, 
+        Request $request
+        ): Response
     {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
@@ -30,7 +39,10 @@ final class GroupMemberListController extends AbstractController
         }
 
         $groupMemberList = new GroupMemberList();
-        $form = $this->createForm(GroupMemberListType::class, $groupMemberList);
+        $form = $this->createForm(GroupMemberListType::class, $groupMemberList, [
+            'entite' => $groupMember->getEntite()
+        ]);
+        
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
@@ -40,8 +52,16 @@ final class GroupMemberListController extends AbstractController
             return $this->redirectToRoute('app_middle_group-member-list_list', ['id' => $groupMember->getId()]);
         }
 
+        $query = $this->groupMemberListManager->listByGroup($groupMember);
+
+        $pagination = $this->paginator->paginate(
+            $query,
+            $request->query->getInt('page', 1),
+            6
+        );
+
         return $this->render('middle/group-member-list/list.html.twig', [
-            'groupMemberLists' => $this->groupMemberListManager->listByGroup($groupMember),
+            'groupMemberLists' => $pagination,
             'groupMember' => $groupMember,
             'form' => $form,
         ]);

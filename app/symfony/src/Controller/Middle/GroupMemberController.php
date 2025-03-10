@@ -6,6 +6,7 @@ use App\Entity\GroupMember;
 use App\Entity\User;
 use App\Form\GroupMemberType;
 use App\Manager\GroupMemberManager;
+use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -16,8 +17,10 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 #[IsGranted('VIEW_ENTITE')]
 final class GroupMemberController extends AbstractController
 {
-    public function __construct(public GroupMemberManager $groupMemberManager)
-    {
+    public function __construct(
+        public GroupMemberManager $groupMemberManager,
+        private PaginatorInterface $paginator
+    ) {
     }
 
     #[Route('/list', name: 'list')]
@@ -39,8 +42,15 @@ final class GroupMemberController extends AbstractController
             return $this->redirectToRoute('app_middle_group-member_list');
         }
 
+        $query = $this->groupMemberManager->listGroupByEntite($currentUser->getEntite());
+        $pagination = $this->paginator->paginate(
+            $query,
+            $request->query->getInt('page', 1),
+            6
+        );
+
         return $this->render('middle/group-member/list.html.twig', [
-            'groupMembers' => $this->groupMemberManager->listGroupByEntite($currentUser->getEntite()),
+            'groupMembers' => $pagination,
             'form' => $form,
         ]);
     }
