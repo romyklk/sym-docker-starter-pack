@@ -19,7 +19,7 @@ final class GroupMemberController extends AbstractController
 {
     public function __construct(
         public GroupMemberManager $groupMemberManager,
-        private PaginatorInterface $paginator
+        private PaginatorInterface $paginator,
     ) {
     }
 

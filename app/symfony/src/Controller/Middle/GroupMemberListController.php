@@ -2,18 +2,17 @@
 
 namespace App\Controller\Middle;
 
-use App\Entity\User;
 use App\Entity\GroupMember;
 use App\Entity\GroupMemberList;
+use App\Entity\User;
 use App\Form\GroupMemberListType;
 use App\Manager\GroupMemberListManager;
 use Knp\Component\Pager\PaginatorInterface;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Contracts\Translation\TranslatorInterface;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 
 #[Route('/middle/group-member-list', name: 'app_middle_group-member-list_')]
 #[IsGranted('VIEW_ENTITE')]
@@ -22,17 +21,14 @@ final class GroupMemberListController extends AbstractController
     public function __construct(
         public GroupMemberListManager $groupMemberListManager,
         private PaginatorInterface $paginator,
-        private readonly TranslatorInterface $translator,
-        )
-    {
+    ) {
     }
 
     #[Route('/list/{id}/group', name: 'list')]
     public function list(
-        GroupMember $groupMember, 
-        Request $request
-        ): Response
-    {
+        GroupMember $groupMember,
+        Request $request,
+    ): Response {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
             throw $this->createAccessDeniedException();
@@ -40,9 +36,9 @@ final class GroupMemberListController extends AbstractController
 
         $groupMemberList = new GroupMemberList();
         $form = $this->createForm(GroupMemberListType::class, $groupMemberList, [
-            'entite' => $groupMember->getEntite()
+            'entite' => $groupMember->getEntite(),
         ]);
-        
+
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
