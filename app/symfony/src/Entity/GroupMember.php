@@ -33,6 +33,12 @@ class GroupMember
     #[ORM\ManyToOne(inversedBy: 'groupMembers')]
     private ?Entite $entite = null;
 
+    #[ORM\Column(length: 50, nullable: true)]
+    private ?string $typeColor = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $picture = null;
+
     public function __construct()
     {
         $this->groupMemberLists = new ArrayCollection();
@@ -105,6 +111,30 @@ class GroupMember
     public function setEntite(?Entite $entite): static
     {
         $this->entite = $entite;
+
+        return $this;
+    }
+
+    public function getTypeColor(): ?string
+    {
+        return $this->typeColor;
+    }
+
+    public function setTypeColor(?string $typeColor): static
+    {
+        $this->typeColor = $typeColor;
+
+        return $this;
+    }
+
+    public function getPicture(): ?string
+    {
+        return $this->picture;
+    }
+
+    public function setPicture(?string $picture): static
+    {
+        $this->picture = $picture;
 
         return $this;
     }

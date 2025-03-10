@@ -33,9 +33,17 @@ class Budget
     #[ORM\ManyToOne(inversedBy: 'budgets')]
     private ?Entite $entity = null;
 
+    #[ORM\Column(length: 255)]
+    private ?string $name = null;
+
     public function __construct()
     {
         $this->expenses = new ArrayCollection();
+    }
+
+    public function __toString(): string
+    {
+        return $this->name;
     }
 
     public function getId(): ?int
@@ -105,6 +113,18 @@ class Budget
     public function setEntity(?Entite $entity): static
     {
         $this->entity = $entity;
+
+        return $this;
+    }
+
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+
+    public function setName(string $name): static
+    {
+        $this->name = $name;
 
         return $this;
     }
