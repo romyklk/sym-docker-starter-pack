@@ -98,7 +98,6 @@ document.addEventListener('DOMContentLoaded', function () {
             event.preventDefault();
             const token = button.dataset.token;
             
-            // Show loading state
             membersList.innerHTML = `
                 <tr>
                     <td colspan="5" class="text-center py-4 text-muted">

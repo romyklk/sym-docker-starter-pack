@@ -42,7 +42,6 @@ final class UserController extends AbstractController
         if ($linkRegister->getExpireDate() < new \DateTime()) {
             $this->addFlash('danger', $this->translator->trans('app.register.flash.error.link_expired'));
 
-            // return $this->redirectToRoute('app_middle_user_register', ['token' => $linkRegister->getToken()]);
             return $this->redirectToRoute('app_login');
         }
 

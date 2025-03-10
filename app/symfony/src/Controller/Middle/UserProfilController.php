@@ -120,16 +120,13 @@ final class UserProfilController extends AbstractController
             throw new AccessDeniedException('Vous ne pouvez pas modifier le profil d\'un autre utilisateur');
         }
 
-        // Créer et traiter le formulaire
         $form = $this->createForm(AddMemberType::class, $user);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
             try {
-                // Persister les changements
                 $this->entityManager->flush();
 
-                // Recharger l'utilisateur pour éviter les problèmes de sérialisation
                 $this->entityManager->refresh($user);
                 $user->setPictureFile(null);
 
