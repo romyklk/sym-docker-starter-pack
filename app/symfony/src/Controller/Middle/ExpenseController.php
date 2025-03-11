@@ -4,6 +4,7 @@ namespace App\Controller\Middle;
 
 use App\Entity\Budget;
 use App\Entity\Expense;
+use App\Entity\User;
 use App\Form\ExpenseType;
 use App\Manager\ExpenseManager;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -23,8 +24,14 @@ final class ExpenseController extends AbstractController
     #[Route('/list/{id}/expense', name: 'list')]
     public function list(Budget $budget, Request $request): Response
     {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            return $this->redirectToRoute('app_middle_member_list');
+        }
+
         $expense = new Expense();
         $expense->setBudget($budget);
+        $expense->setCreatedBy($currentUser);
         $form = $this->createForm(ExpenseType::class, $expense);
         $form->handleRequest($request);
 
