@@ -36,6 +36,9 @@ class Budget
     #[ORM\Column(length: 255)]
     private ?string $name = null;
 
+    #[ORM\ManyToOne(inversedBy: 'budgets')]
+    private ?User $createdBy = null;
+
     public function __construct()
     {
         $this->expenses = new ArrayCollection();
@@ -125,6 +128,18 @@ class Budget
     public function setName(string $name): static
     {
         $this->name = $name;
+
+        return $this;
+    }
+
+    public function getCreatedBy(): ?User
+    {
+        return $this->createdBy;
+    }
+
+    public function setCreatedBy(?User $createdBy): static
+    {
+        $this->createdBy = $createdBy;
 
         return $this;
     }

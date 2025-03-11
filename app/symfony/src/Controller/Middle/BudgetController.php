@@ -44,6 +44,7 @@ final class BudgetController extends AbstractController
 
         $budget = new Budget();
         $budget->setEntity($currentUser->getEntite());
+        $budget->setCreatedBy($currentUser);
         $form = $this->createForm(BudgetType::class, $budget);
         $form->handleRequest($request);
 
