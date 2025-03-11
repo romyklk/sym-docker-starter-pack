@@ -8,6 +8,8 @@ use Symfony\Component\Form\Extension\Core\Type\MoneyType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Validator\Constraints\GreaterThanOrEqual;
+use Symfony\Component\Validator\Constraints\NotBlank;
 
 class ExpenseType extends AbstractType
 {
@@ -16,6 +18,11 @@ class ExpenseType extends AbstractType
         $builder
             ->add('amount', MoneyType::class, [
                 'label' => 'app.middle.expense.amount',
+                'currency' => 'EUR',
+                'constraints' => [
+                    new NotBlank(),
+                    new GreaterThanOrEqual(0),
+                ],
             ])
             ->add('note', TextareaType::class, [
                 'label' => 'app.middle.expense.note',

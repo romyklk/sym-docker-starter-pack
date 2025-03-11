@@ -1,0 +1,28 @@
+<html>
+<head>
+    <title>PHP Test</title>
+</head>
+<body>
+
+<p>{{ budget.name }}</p>
+
+<p>{{ budget.amount }}</p>
+
+<hr>
+{% set total = 0 %}
+{% for expense in budget.expenses %}
+    <ul>
+        <li>{{ expense.note }}</li>
+        <li>{{ expense.amount }}</li>
+    </ul>
+    {% set total = total + expense.amount %}
+{% endfor %}
+
+//display total
+total : {{ total }}
+<hr>
+// get the remaining amount
+{% set remaining = budget.amount - total %}
+reste : {{ remaining }}
+</body>
+</html>
