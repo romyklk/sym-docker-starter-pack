@@ -32,8 +32,11 @@
                                         <td>{{ budget.amount }}</td>
                                         <td>{{ budget.note }}</td>
                                         <td>
-                                            <a class="btn btn-primary">
-                                                voir
+                                            <a href="{{ path('app_middle_expense_list', {id: budget.id}) }}" class="btn btn-primary">
+                                                voir les depenses
+                                            </a>
+                                            <a target="_blank" href="{{ path('app_middle_budget_pdf', {id: budget.id}) }}" class="btn btn-warning">
+                                                Telecharger le Budget
                                             </a>
                                         </td>
                                     </tr>

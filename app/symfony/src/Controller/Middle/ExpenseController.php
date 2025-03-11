@@ -23,8 +23,21 @@ final class ExpenseController extends AbstractController
     #[Route('/list/{id}/expense', name: 'list')]
     public function list(Budget $budget, Request $request): Response
     {
-        return $this->render('middle/expense/list.html.twig', [
+        $expense = new Expense();
+        $expense->setBudget($budget);
+        $form = $this->createForm(ExpenseType::class, $expense);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $this->expenseManager->create($expense);
+
+            return $this->redirectToRoute('app_middle_expense_list', ['id' => $budget->getId()]);
+        }
+
+        return $this->render('middle/expense/index.html.twig', [
             'expenses' => $this->expenseManager->getByBudget($budget),
+            'budget' => $budget,
+            'form' => $form,
         ]);
     }
 
