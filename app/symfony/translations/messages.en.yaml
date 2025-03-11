@@ -408,6 +408,10 @@ app:
             number: "Number of members"
             no_members: "No members"
             action: "Manage"
+        profile_picture:
+            label: "Group profile picture"
+            help: "Click or drop your picture here"
+            delete: "Delete Group picture"
     group-member-list:
             title: "Groups"
             table-header:

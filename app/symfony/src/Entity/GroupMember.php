@@ -7,8 +7,11 @@ use App\Repository\GroupMemberRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Vich\UploaderBundle\Mapping\Annotation as Vich;
+use Symfony\Component\HttpFoundation\File\File;
 
 #[ORM\Entity(repositoryClass: GroupMemberRepository::class)]
+#[Vich\Uploadable]
 class GroupMember
 {
     use TimestampableTrait;
@@ -39,10 +42,17 @@ class GroupMember
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $picture = null;
 
+    #[Vich\UploadableField(mapping: 'member_pictures', fileNameProperty: 'picture')]
+    private ?File $pictureFile = null;
+
     public function __construct()
     {
         $this->groupMemberLists = new ArrayCollection();
+
+        $randomColor = random_int(0, 0xFFFFFF);
+        $this->typeColor = '#' . str_pad(dechex($randomColor), 6, '0', STR_PAD_LEFT);
     }
+
 
     public function getId(): ?int
     {
@@ -137,5 +147,19 @@ class GroupMember
         $this->picture = $picture;
 
         return $this;
+    }
+
+    public function setPictureFile(?File $pictureFile = null): void
+    {
+        $this->pictureFile = $pictureFile;
+
+        if (null !== $pictureFile) {
+            $this->updatedAt = new \DateTimeImmutable();
+        }
+    }
+
+    public function getPictureFile(): ?File
+    {
+        return $this->pictureFile;
     }
 }

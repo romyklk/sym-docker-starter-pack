@@ -4,11 +4,12 @@ namespace App\Form;
 
 use App\Entity\GroupMember;
 use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\Extension\Core\Type\TextareaType;
-use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
+use Vich\UploaderBundle\Form\Type\VichImageType;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Component\Form\Extension\Core\Type\TextType;
+use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 
 class GroupMemberType extends AbstractType
 {
@@ -28,6 +29,22 @@ class GroupMemberType extends AbstractType
                 'required' => false,
                 'attr' => [
                     'class' => 'form-control',
+                ],
+            ])
+            ->add('pictureFile', VichImageType::class, [
+                'label' => 'app.group-member.profile_picture.label',
+                'required' => false,
+                'allow_delete' => true,
+                'delete_label' => 'app.group-member.profile_picture.delete',
+                'download_uri' => false,
+                'image_uri' => true,
+                'asset_helper' => true,
+                'attr' => [
+                    'class' => 'dropzone',
+                    'accept' => 'image/*',
+                ],
+                'row_attr' => [
+                    'class' => 'row',
                 ],
             ])
         ;

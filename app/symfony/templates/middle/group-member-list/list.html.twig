@@ -1,238 +1,332 @@
 {% extends 'base_app.html.twig' %}
 
 {% block title %}
-    {{ 'app.group-member-list.title'|trans }}
+	{{ 'app.group-member-list.title'|trans }}
+{% endblock %}
+
+{% block stylesheets %}
+{{ parent() }}
+<style>
+/* Styles pour la modal épurée */
+.modal-clean .modal-content {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 3px 20px rgba(0, 0, 0, 0.1);
+    animation: modalIn 0.3s ease-out forwards;
+}
+
+.modal-clean .modal-header {
+    border: none;
+    padding: 2rem 2rem 1rem;
+    text-align: center;
+    display: block;
+}
+
+.modal-clean .modal-body {
+    padding: 1rem 2rem;
+    text-align: center;
+}
+
+.modal-clean .modal-footer {
+    border: none;
+    padding: 1rem 2rem 2rem;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.modal-clean .close {
+    position: absolute;
+    right: 1.5rem;
+    top: 1.5rem;
+    z-index: 1;
+    opacity: 0.5;
+    transition: opacity 0.3s ease;
+}
+
+.modal-clean .close:hover {
+    opacity: 1;
+}
+
+.modal-clean .modal-title i {
+    display: block;
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: #dc3545;
+    animation: iconBounce 0.6s ease-in-out;
+}
+
+.modal-clean .btn {
+    padding: 0.5rem 2rem;
+    border-radius: 50px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.modal-clean .btn:hover {
+    transform: translateY(-2px);
+}
+
+/* Animation de la modal */
+@keyframes modalIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Animation pour l'icône */
+@keyframes iconBounce {
+    0% {
+        transform: scale(0);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Animation du backdrop */
+.modal-backdrop {
+    animation: backdropIn 0.3s ease-out forwards;
+}
+
+@keyframes backdropIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 0.5;
+    }
+}
+</style>
+
+
 {% endblock %}
 
 {% block content %}
-    <div class="row">
-        {{ include('layouts/_flash_messages.html.twig') }}
-    </div>
+	<div class="row">
+		{{ include('layouts/_flash_messages.html.twig') }}
+	</div>
 
-    <div class="row mb-4">
-        <div class="col">
-            <div class="member-card__section">
-                <h5 class="member-card__section-title">
-                    {{ 'app.group-member-list.title'|trans }}
-                    {{ groupMember.name }}
-                </h5>
-                <div class="member-card__form_edit">
-                    {{ form_start(form) }}
-                    <div class="form-group">
-                        {{ form_row(form.member) }}
-                    </div>
-                    <button type="submit" class="btn btn-primary">{{ 'app.group-member-list.btn.add'|trans }}</button>
-                    {{ form_end(form) }}
-                </div>
-            </div>
-        </div>
-    </div>
+	<div class="row mb-4">
+		<div class="col">
+			<div class="member-card__section">
+				<h5 class="member-card__section-title">
+					{{ 'app.group-member-list.title'|trans }}
+					{{ groupMember.name }}
+				</h5>
+				<div class="member-card__form_edit">
+					{{ form_start(form) }}
+					<div class="form-group">
+						{{ form_row(form.member) }}
+					</div>
+					<button type="submit" class="btn btn-primary">{{ 'app.group-member-list.btn.add'|trans }}</button>
+					{{ form_end(form) }}
+				</div>
+			</div>
+		</div>
+	</div>
 
-    <div class="group__list">
-        <div class="group__list-body">
-            <div class="row">
-                {% for groupMemberList in groupMemberLists %}
-                    <div class="col-lg-6 col-xl-4 mb-4">
-                        <div class="group__list-card">
-                            <div class="group__list-content">
-                                <div class="group__list-wrapper">
-                                    <a href="{{ path('app_middle_member_show', {id: groupMemberList.member.id}) }}" class="group__list-link">
-                                        <div class="group__list-image-wrapper">
-                                            {% if groupMemberList.member.picture %}
-                                                <img src="{{ vich_uploader_asset(groupMemberList.member, 'pictureFile') }}" class="group__list-image" alt="Avatar de {{ groupMemberList.member.userIdentifier }}">
-                                            {% else %}
-                                                <img src="{{ show_avatar(groupMemberList.member) }}" class="group__list-image" alt="Avatar de {{ groupMemberList.member.userIdentifier }}">
-                                            {% endif %}
-                                        </div>
-                                        <div class="group__list-info">
-                                            <h5 class="group__list-title">{{ groupMemberList.member.userIdentifier }}</h5>
-                                            <ul class="group__list-details">
-                                                <li class="group__list-item">
-                                                    <i class="mdi mdi-email group__list-icon"></i>
-                                                    <span class="group__list-text">{{ groupMemberList.member.email }}</span>
-                                                </li>
-                                                {% if groupMemberList.member.phone is not empty %}
-                                                    <li class="group__list-item">
-                                                        <i class="mdi mdi-phone group__list-icon"></i>
-                                                        <span class="group__list-text">{{ groupMemberList.member.phone }}</span>
-                                                    </li>
-                                                {% endif %}
-                                            </ul>
-                                        </div>
-                                    </a>
-                                    <a href="#" data-member-id="{{ groupMemberList.id }}" class="group__list-delete delete-member-btn">
-                                        <i class="mdi mdi-delete"></i>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                {% endfor %}
-            </div>
+	<div class="group__list">
+		<div class="group__list-body">
+			<div class="row">
+				{% for groupMemberList in groupMemberLists %}
+					<div class="col-lg-6 col-xl-4 mb-4">
+						<div class="group__list-card">
+							<div class="group__list-content">
+								<div class="group__list-wrapper">
+									<a href="{{ path('app_middle_member_show', {id: groupMemberList.member.id}) }}" class="group__list-link">
+										<div class="group__list-image-wrapper">
+											{% if groupMemberList.member.picture %}
+												<img src="{{ vich_uploader_asset(groupMemberList.member, 'pictureFile') }}" class="group__list-image" alt="Avatar de {{ groupMemberList.member.userIdentifier }}">
+											{% else %}
+												<img src="{{ show_avatar(groupMemberList.member) }}" class="group__list-image" alt="Avatar de {{ groupMemberList.member.userIdentifier }}">
+											{% endif %}
+										</div>
+										<div class="group__list-info">
+											<h5 class="group__list-title">{{ groupMemberList.member.userIdentifier }}</h5>
+											<ul class="group__list-details">
+												<li class="group__list-item">
+													<i class="mdi mdi-email group__list-icon"></i>
+													<span class="group__list-text">{{ groupMemberList.member.email }}</span>
+												</li>
+												{% if groupMemberList.member.phone is not empty %}
+													<li class="group__list-item">
+														<i class="mdi mdi-phone group__list-icon"></i>
+														<span class="group__list-text">{{ groupMemberList.member.phone }}</span>
+													</li>
+												{% endif %}
+											</ul>
+										</div>
+									</a>
 
-            <div class="mt-4">
-                {{ knp_pagination_render(groupMemberLists, 'pagination/custom_pagination.html.twig') }}
-            </div>
-        </div>
-    </div>
 
-    {# Modal de confirmation #}
-    <div class="modal fade" id="deleteConfirmModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Confirmation de suppression</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <p>Êtes-vous sûr de vouloir supprimer ce membre ?</p>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
-                    <a href="#" class="btn btn-danger" id="confirmDeleteBtn">Supprimer</a>
-                </div>
-            </div>
-        </div>
-    </div>
+<a href="#" class="group__list-delete delete-member-btn" data-controller="delete-confirm" data-action="delete-confirm#open" data-delete-confirm-url-template-value="{{ path('app_middle_group-member-list_delete', {id: 'MEMBER_ID'}) }}" data-member-id="{{ groupMemberList.id }}">
+	<i class="mdi mdi-delete"></i>
+</a>
 
-    <style>
-        .group__list-card {
-            transition: all 0.3s ease;
-            border: 1px solid rgba(0, 0, 0, 0.125);
-            border-radius: 8px;
-            overflow: hidden;
-            height: 120px;
-            position: relative;
-        }
 
-        .group__list-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            border-color: #007bff;
-        }
 
-        .group__list-content {
-            height: 100%;
-        }
 
-        .group__list-wrapper {
-            display: flex;
-            height: 100%;
-            position: relative;
-        }
+								</div>
+							</div>
+						</div>
+					</div>
+				{% endfor %}
+			</div>
 
-        .group__list-link {
-            text-decoration: none;
-            color: inherit;
-            display: flex;
-            width: 100%;
-            height: 100%;
-            padding: 10px;
-        }
+			<div class="mt-4">
+				{{ knp_pagination_render(groupMemberLists, 'pagination/custom_pagination.html.twig') }}
+			</div>
+		</div>
+	</div>
 
-        .group__list-image-wrapper {
-            width: 100px;
-            height: 100px;
-            margin-right: 15px;
-            flex-shrink: 0;
-        }
+	<style>
+		.group__list-card {
+			transition: all 0.3s ease;
+			border: 1px solid rgba(0, 0, 0, 0.125);
+			border-radius: 8px;
+			overflow: hidden;
+			height: 120px;
+			position: relative;
+		}
 
-        .group__list-image {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 50%;
-        }
+		.group__list-card:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+			border-color: #007bff;
+		}
 
-        .group__list-info {
-            flex: 1;
-            overflow: hidden;
-        }
+		.group__list-content {
+			height: 100%;
+		}
 
-        .group__list-title {
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: #333;
-            margin-bottom: 8px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
+		.group__list-wrapper {
+			display: flex;
+			height: 100%;
+			position: relative;
+		}
 
-        .group__list-details {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
+		.group__list-link {
+			text-decoration: none;
+			color: inherit;
+			display: flex;
+			width: 100%;
+			height: 100%;
+			padding: 10px;
+		}
 
-        .group__list-item {
-            display: flex;
-            align-items: center;
-            margin-bottom: 5px;
-            font-size: 0.9rem;
-        }
+		.group__list-image-wrapper {
+			width: 100px;
+			height: 100px;
+			margin-right: 15px;
+			flex-shrink: 0;
+		}
 
-        .group__list-icon {
-            color: #007bff;
-            margin-right: 8px;
-            width: 16px;
-        }
+		.group__list-image {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			border-radius: 50%;
+		}
 
-        .group__list-text {
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
+		.group__list-info {
+			flex: 1;
+			overflow: hidden;
+		}
 
-        .group__list-delete {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background-color: white;
-            transition: all 0.3s ease;
-            z-index: 1;
-        }
+		.group__list-title {
+			font-size: 1.1rem;
+			font-weight: 600;
+			color: #333;
+			margin-bottom: 8px;
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
 
-        .group__list-delete i {
-            color: #dc3545;
-        }
+		.group__list-details {
+			list-style: none;
+			padding: 0;
+			margin: 0;
+		}
 
-        .group__list-delete:hover {
-            background-color: #dc3545;
-        }
+		.group__list-item {
+			display: flex;
+			align-items: center;
+			margin-bottom: 5px;
+			font-size: 0.9rem;
+		}
 
-        .group__list-delete:hover i {
-            color: white;
-        }
-    </style>
+		.group__list-icon {
+			color: #007bff;
+			margin-right: 8px;
+			width: 16px;
+		}
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-const deleteButtons = document.querySelectorAll('.delete-member-btn');
-const modalElement = document.getElementById('deleteConfirmModal');
-const modal = new bootstrap.Modal(modalElement);
-const confirmBtn = document.getElementById('confirmDeleteBtn');
-const cancelBtn = modalElement.querySelector('.btn-secondary');
+		.group__list-text {
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
 
-deleteButtons.forEach(btn => {
-btn.addEventListener('click', function (e) {
-e.preventDefault();
-e.stopPropagation();
-const memberId = this.dataset.memberId;
-const deleteUrl = "{{ path('app_middle_group-member-list_delete', {id: 'MEMBER_ID'}) }}".replace('MEMBER_ID', memberId);
-confirmBtn.href = deleteUrl;
-modal.show();
-});
-});
+		.group__list-delete {
+			position: absolute;
+			top: 10px;
+			right: 10px;
+			width: 32px;
+			height: 32px;
+			border-radius: 50%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			background-color: white;
+			transition: all 0.3s ease;
+			z-index: 1;
+		}
 
-cancelBtn.addEventListener('click', () => modal.hide());
-modalElement.querySelector('.btn-close').addEventListener('click', () => modal.hide());
-});
-    </script>
+		.group__list-delete i {
+			color: #dc3545;
+		}
+
+		.group__list-delete:hover {
+			background-color: #dc3545;
+		}
+
+		.group__list-delete:hover i {
+			color: white;
+		}
+	</style>
+
+
+
+<!-- Modal de confirmation -->
+<div class="modal fade" id="deleteConfirmModal" data-controller="delete-confirm" data-delete-confirm-target="modal" tabindex="-1" aria-hidden="true">
+	<div class="modal-dialog modal-dialog-centered modal-clean">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title w-100">
+					<i class="fas fa-exclamation-circle"></i>
+					Confirmation de suppression
+				</h5>
+				<button type="button" class="btn-close" data-action="delete-confirm#close" aria-label="Close"></button>
+			</div>
+			<div class="modal-body">
+				<p>Êtes-vous sûr de vouloir supprimer ce membre ?</p>
+				<p class="text-muted small mb-0">Cette action est irréversible.</p>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-secondary" data-action="delete-confirm#close">Annuler</button>
+				<a href="#" class="btn btn-danger" data-delete-confirm-target="confirmBtn">Supprimer</a>
+			</div>
+		</div>
+	</div>
+</div>
+
 {% endblock %}

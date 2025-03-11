@@ -388,6 +388,10 @@ app:
             number: "Nombre de membres"
             no_members: "Aucun membre"
             action: "Gérer"
+        profile_picture:
+            label: "Photo de profil du groupe"
+            help: "Cliquez ou déposez votre photo ici"
+            delete: "Supprimer la photo du groupe"
     group-member-list:
             title: "Groupes"
             table-header:

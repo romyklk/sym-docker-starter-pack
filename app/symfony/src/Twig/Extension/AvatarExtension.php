@@ -12,6 +12,7 @@ class AvatarExtension extends AbstractExtension
     {
         return [
             new TwigFunction('show_avatar', [AvatarRuntime::class, 'showAvatar']),
+            new TwigFunction('show_logo', [AvatarRuntime::class, 'showLogo']),
         ];
     }
 }
