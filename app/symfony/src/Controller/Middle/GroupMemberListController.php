@@ -13,6 +13,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 #[Route('/middle/group-member-list', name: 'app_middle_group-member-list_')]
 #[IsGranted('VIEW_ENTITE')]
@@ -21,8 +22,8 @@ final class GroupMemberListController extends AbstractController
     public function __construct(
         public GroupMemberListManager $groupMemberListManager,
         private PaginatorInterface $paginator,
-    ) {
-    }
+        private TranslatorInterface $translator
+    ) {}
 
     #[Route('/list/{id}/group', name: 'list')]
     public function list(
@@ -44,6 +45,13 @@ final class GroupMemberListController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $groupMemberList->setGroupe($groupMember);
             $this->groupMemberListManager->addUserToGroup($groupMemberList);
+
+            if ($request->isXmlHttpRequest()) {
+                return $this->json([
+                    'success' => true,
+                    'message' => $this->translator->trans('app.group-member-list.action.create.success')
+                ]);
+            }
 
             return $this->redirectToRoute('app_middle_group-member-list_list', ['id' => $groupMember->getId()]);
         }

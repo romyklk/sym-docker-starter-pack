@@ -20,8 +20,7 @@ final class GroupMemberController extends AbstractController
     public function __construct(
         public GroupMemberManager $groupMemberManager,
         private PaginatorInterface $paginator,
-    ) {
-    }
+    ) {}
 
     #[Route('/list', name: 'list')]
     public function list(Request $request): Response
@@ -39,6 +38,13 @@ final class GroupMemberController extends AbstractController
             $groupMember->setEntite($currentUser->getEntite());
             $this->groupMemberManager->create($groupMember);
 
+            if ($request->isXmlHttpRequest()) {
+                return $this->json([
+                    'success' => true,
+                    'message' => 'Groupe créé avec succès'
+                ]);
+            }
+
             return $this->redirectToRoute('app_middle_group-member_list');
         }
 
@@ -49,7 +55,7 @@ final class GroupMemberController extends AbstractController
             6
         );
 
-        return $this->render('middle/group-member/list.html.twig', [
+        return $this->render('middle/group-member/group.html.twig', [
             'groupMembers' => $pagination,
             'form' => $form,
         ]);
