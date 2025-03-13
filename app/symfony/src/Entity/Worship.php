@@ -1,0 +1,239 @@
+<?php
+
+namespace App\Entity;
+
+use App\Entity\Traits\TimestampableTrait;
+use App\Repository\WorshipRepository;
+use Doctrine\DBAL\Types\Types;
+use Doctrine\ORM\Mapping as ORM;
+
+#[ORM\Entity(repositoryClass: WorshipRepository::class)]
+class Worship
+{
+    use TimestampableTrait;
+
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
+    private ?int $id = null;
+
+    #[ORM\Column(length: 255)]
+    private ?string $name = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $subtitle = null;
+
+    #[ORM\Column(nullable: true)]
+    private ?\DateTimeImmutable $startDate = null;
+
+    #[ORM\Column(nullable: true)]
+    private ?\DateTimeImmutable $endDate = null;
+
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    private ?string $description = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $theme = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $subtheme = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $speaker = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $leader = null;
+
+    #[ORM\Column]
+    private ?int $estimatedMembers = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $speakerPhoto = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $leaderPhoto = null;
+
+    #[ORM\ManyToOne(inversedBy: 'worships')]
+    private ?User $createdBy = null;
+
+    #[ORM\ManyToOne(inversedBy: 'worships')]
+    private ?Entite $entity = null;
+
+    public function _toString(): string
+    {
+        return "{$this->entity->getName()} - {$this->name}";
+    }
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+
+    public function setName(string $name): static
+    {
+        $this->name = $name;
+
+        return $this;
+    }
+
+    public function getSubtitle(): ?string
+    {
+        return $this->subtitle;
+    }
+
+    public function setSubtitle(?string $subtitle): static
+    {
+        $this->subtitle = $subtitle;
+
+        return $this;
+    }
+
+    public function getStartDate(): ?\DateTimeImmutable
+    {
+        return $this->startDate;
+    }
+
+    public function setStartDate(?\DateTimeImmutable $startDate): static
+    {
+        $this->startDate = $startDate;
+
+        return $this;
+    }
+
+    public function getEndDate(): ?\DateTimeImmutable
+    {
+        return $this->endDate;
+    }
+
+    public function setEndDate(?\DateTimeImmutable $endDate): static
+    {
+        $this->endDate = $endDate;
+
+        return $this;
+    }
+
+    public function getDescription(): ?string
+    {
+        return $this->description;
+    }
+
+    public function setDescription(?string $description): static
+    {
+        $this->description = $description;
+
+        return $this;
+    }
+
+    public function getTheme(): ?string
+    {
+        return $this->theme;
+    }
+
+    public function setTheme(?string $theme): static
+    {
+        $this->theme = $theme;
+
+        return $this;
+    }
+
+    public function getSubtheme(): ?string
+    {
+        return $this->subtheme;
+    }
+
+    public function setSubtheme(?string $subtheme): static
+    {
+        $this->subtheme = $subtheme;
+
+        return $this;
+    }
+
+    public function getSpeaker(): ?string
+    {
+        return $this->speaker;
+    }
+
+    public function setSpeaker(?string $speaker): static
+    {
+        $this->speaker = $speaker;
+
+        return $this;
+    }
+
+    public function getLeader(): ?string
+    {
+        return $this->leader;
+    }
+
+    public function setLeader(?string $leader): static
+    {
+        $this->leader = $leader;
+
+        return $this;
+    }
+
+    public function getEstimatedMembers(): ?int
+    {
+        return $this->estimatedMembers;
+    }
+
+    public function setEstimatedMembers(int $estimatedMembers): static
+    {
+        $this->estimatedMembers = $estimatedMembers;
+
+        return $this;
+    }
+
+    public function getSpeakerPhoto(): ?string
+    {
+        return $this->speakerPhoto;
+    }
+
+    public function setSpeakerPhoto(?string $speakerPhoto): static
+    {
+        $this->speakerPhoto = $speakerPhoto;
+
+        return $this;
+    }
+
+    public function getLeaderPhoto(): ?string
+    {
+        return $this->leaderPhoto;
+    }
+
+    public function setLeaderPhoto(?string $leaderPhoto): static
+    {
+        $this->leaderPhoto = $leaderPhoto;
+
+        return $this;
+    }
+
+    public function getCreatedBy(): ?User
+    {
+        return $this->createdBy;
+    }
+
+    public function setCreatedBy(?User $createdBy): static
+    {
+        $this->createdBy = $createdBy;
+
+        return $this;
+    }
+
+    public function getEntity(): ?Entite
+    {
+        return $this->entity;
+    }
+
+    public function setEntity(?Entite $entity): static
+    {
+        $this->entity = $entity;
+
+        return $this;
+    }
+}

@@ -45,11 +45,18 @@ class Entite
     #[ORM\OneToMany(targetEntity: GroupMember::class, mappedBy: 'entite')]
     private Collection $groupMembers;
 
+    /**
+     * @var Collection<int, Worship>
+     */
+    #[ORM\OneToMany(targetEntity: Worship::class, mappedBy: 'entity')]
+    private Collection $worships;
+
     public function __construct()
     {
         $this->users = new ArrayCollection();
         $this->budgets = new ArrayCollection();
         $this->groupMembers = new ArrayCollection();
+        $this->worships = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -177,6 +184,36 @@ class Entite
             // set the owning side to null (unless already changed)
             if ($groupMember->getEntite() === $this) {
                 $groupMember->setEntite(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Worship>
+     */
+    public function getWorships(): Collection
+    {
+        return $this->worships;
+    }
+
+    public function addWorship(Worship $worship): static
+    {
+        if (!$this->worships->contains($worship)) {
+            $this->worships->add($worship);
+            $worship->setEntity($this);
+        }
+
+        return $this;
+    }
+
+    public function removeWorship(Worship $worship): static
+    {
+        if ($this->worships->removeElement($worship)) {
+            // set the owning side to null (unless already changed)
+            if ($worship->getEntity() === $this) {
+                $worship->setEntity(null);
             }
         }
 
