@@ -67,9 +67,16 @@ class Worship
     #[ORM\OneToMany(targetEntity: Invite::class, mappedBy: 'worship')]
     private Collection $invites;
 
+    /**
+     * @var Collection<int, NewMember>
+     */
+    #[ORM\OneToMany(targetEntity: NewMember::class, mappedBy: 'worship')]
+    private Collection $newMembers;
+
     public function __construct()
     {
         $this->invites = new ArrayCollection();
+        $this->newMembers = new ArrayCollection();
     }
 
     public function _toString(): string
@@ -274,6 +281,36 @@ class Worship
             // set the owning side to null (unless already changed)
             if ($invite->getWorship() === $this) {
                 $invite->setWorship(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, NewMember>
+     */
+    public function getNewMembers(): Collection
+    {
+        return $this->newMembers;
+    }
+
+    public function addNewMember(NewMember $newMember): static
+    {
+        if (!$this->newMembers->contains($newMember)) {
+            $this->newMembers->add($newMember);
+            $newMember->setWorship($this);
+        }
+
+        return $this;
+    }
+
+    public function removeNewMember(NewMember $newMember): static
+    {
+        if ($this->newMembers->removeElement($newMember)) {
+            // set the owning side to null (unless already changed)
+            if ($newMember->getWorship() === $this) {
+                $newMember->setWorship(null);
             }
         }
 

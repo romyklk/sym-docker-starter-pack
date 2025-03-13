@@ -40,6 +40,9 @@ class NewMember
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $description = null;
 
+    #[ORM\ManyToOne(inversedBy: 'newMembers')]
+    private ?Worship $worship = null;
+
     public function __toString(): string
     {
         return "{$this->firstName} {$this->lastName}";
@@ -142,6 +145,18 @@ class NewMember
     public function setDescription(?string $description): static
     {
         $this->description = $description;
+
+        return $this;
+    }
+
+    public function getWorship(): ?Worship
+    {
+        return $this->worship;
+    }
+
+    public function setWorship(?Worship $worship): static
+    {
+        $this->worship = $worship;
 
         return $this;
     }
