@@ -129,6 +129,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(targetEntity: Expense::class, mappedBy: 'createdBy')]
     private Collection $expenses;
 
+    /**
+     * @var Collection<int, NewMember>
+     */
+    #[ORM\OneToMany(targetEntity: NewMember::class, mappedBy: 'createdBy')]
+    private Collection $newMembers;
+
     public function __construct()
     {
         $this->storieEvents = new ArrayCollection();
@@ -137,6 +143,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->linkRegisterGroups = new ArrayCollection();
         $this->budgets = new ArrayCollection();
         $this->expenses = new ArrayCollection();
+        $this->newMembers = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -570,6 +577,36 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
             // set the owning side to null (unless already changed)
             if ($expense->getCreatedBy() === $this) {
                 $expense->setCreatedBy(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, NewMember>
+     */
+    public function getNewMembers(): Collection
+    {
+        return $this->newMembers;
+    }
+
+    public function addNewMember(NewMember $newMember): static
+    {
+        if (!$this->newMembers->contains($newMember)) {
+            $this->newMembers->add($newMember);
+            $newMember->setCreatedBy($this);
+        }
+
+        return $this;
+    }
+
+    public function removeNewMember(NewMember $newMember): static
+    {
+        if ($this->newMembers->removeElement($newMember)) {
+            // set the owning side to null (unless already changed)
+            if ($newMember->getCreatedBy() === $this) {
+                $newMember->setCreatedBy(null);
             }
         }
 
