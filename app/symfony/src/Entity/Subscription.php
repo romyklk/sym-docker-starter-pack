@@ -24,17 +24,6 @@ class Subscription
     #[ORM\ManyToOne(inversedBy: 'subscriptions')]
     private ?Packaging $packaging = null;
 
-    /**
-     * @var Collection<int, StorieEvent>
-     */
-    #[ORM\OneToMany(targetEntity: StorieEvent::class, mappedBy: 'subscription')]
-    private Collection $storieEvents;
-
-    public function __construct()
-    {
-        $this->storieEvents = new ArrayCollection();
-    }
-
     public function getId(): ?int
     {
         return $this->id;
@@ -60,36 +49,6 @@ class Subscription
     public function setPackaging(?Packaging $packaging): static
     {
         $this->packaging = $packaging;
-
-        return $this;
-    }
-
-    /**
-     * @return Collection<int, StorieEvent>
-     */
-    public function getStorieEvents(): Collection
-    {
-        return $this->storieEvents;
-    }
-
-    public function addStorieEvent(StorieEvent $storieEvent): static
-    {
-        if (!$this->storieEvents->contains($storieEvent)) {
-            $this->storieEvents->add($storieEvent);
-            $storieEvent->setSubscription($this);
-        }
-
-        return $this;
-    }
-
-    public function removeStorieEvent(StorieEvent $storieEvent): static
-    {
-        if ($this->storieEvents->removeElement($storieEvent)) {
-            // set the owning side to null (unless already changed)
-            if ($storieEvent->getSubscription() === $this) {
-                $storieEvent->setSubscription(null);
-            }
-        }
 
         return $this;
     }

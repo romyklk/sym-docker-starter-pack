@@ -31,9 +31,6 @@ class CountAttendance
     #[ORM\Column(nullable: true)]
     private ?int $qrWomanCount = null;
 
-    #[ORM\ManyToOne(inversedBy: 'countAttendances')]
-    private ?Programme $programme = null;
-
     public function getId(): ?int
     {
         return $this->id;
@@ -95,18 +92,6 @@ class CountAttendance
     public function setQrWomanCount(?int $qrWomanCount): static
     {
         $this->qrWomanCount = $qrWomanCount;
-
-        return $this;
-    }
-
-    public function getProgramme(): ?Programme
-    {
-        return $this->programme;
-    }
-
-    public function setProgramme(?Programme $programme): static
-    {
-        $this->programme = $programme;
 
         return $this;
     }

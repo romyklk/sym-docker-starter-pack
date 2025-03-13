@@ -45,16 +45,9 @@ class Packaging
     #[ORM\OneToMany(targetEntity: Subscription::class, mappedBy: 'packaging')]
     private Collection $subscriptions;
 
-    /**
-     * @var Collection<int, StorieEvent>
-     */
-    #[ORM\OneToMany(targetEntity: StorieEvent::class, mappedBy: 'packaging')]
-    private Collection $storieEvents;
-
     public function __construct()
     {
         $this->subscriptions = new ArrayCollection();
-        $this->storieEvents = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -170,36 +163,6 @@ class Packaging
             // set the owning side to null (unless already changed)
             if ($subscription->getPackaging() === $this) {
                 $subscription->setPackaging(null);
-            }
-        }
-
-        return $this;
-    }
-
-    /**
-     * @return Collection<int, StorieEvent>
-     */
-    public function getStorieEvents(): Collection
-    {
-        return $this->storieEvents;
-    }
-
-    public function addStorieEvent(StorieEvent $storieEvent): static
-    {
-        if (!$this->storieEvents->contains($storieEvent)) {
-            $this->storieEvents->add($storieEvent);
-            $storieEvent->setPackaging($this);
-        }
-
-        return $this;
-    }
-
-    public function removeStorieEvent(StorieEvent $storieEvent): static
-    {
-        if ($this->storieEvents->removeElement($storieEvent)) {
-            // set the owning side to null (unless already changed)
-            if ($storieEvent->getPackaging() === $this) {
-                $storieEvent->setPackaging(null);
             }
         }
 

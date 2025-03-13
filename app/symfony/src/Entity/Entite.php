@@ -34,12 +34,6 @@ class Entite
     private ?Organization $organization = null;
 
     /**
-     * @var Collection<int, StorieEvent>
-     */
-    #[ORM\OneToMany(targetEntity: StorieEvent::class, mappedBy: 'entite')]
-    private Collection $storieEvents;
-
-    /**
      * @var Collection<int, Budget>
      */
     #[ORM\OneToMany(targetEntity: Budget::class, mappedBy: 'entity')]
@@ -54,7 +48,6 @@ class Entite
     public function __construct()
     {
         $this->users = new ArrayCollection();
-        $this->storieEvents = new ArrayCollection();
         $this->budgets = new ArrayCollection();
         $this->groupMembers = new ArrayCollection();
     }
@@ -126,36 +119,6 @@ class Entite
     public function setOrganization(?Organization $organization): static
     {
         $this->organization = $organization;
-
-        return $this;
-    }
-
-    /**
-     * @return Collection<int, StorieEvent>
-     */
-    public function getStorieEvents(): Collection
-    {
-        return $this->storieEvents;
-    }
-
-    public function addStorieEvent(StorieEvent $storieEvent): static
-    {
-        if (!$this->storieEvents->contains($storieEvent)) {
-            $this->storieEvents->add($storieEvent);
-            $storieEvent->setEntite($this);
-        }
-
-        return $this;
-    }
-
-    public function removeStorieEvent(StorieEvent $storieEvent): static
-    {
-        if ($this->storieEvents->removeElement($storieEvent)) {
-            // set the owning side to null (unless already changed)
-            if ($storieEvent->getEntite() === $this) {
-                $storieEvent->setEntite(null);
-            }
-        }
 
         return $this;
     }

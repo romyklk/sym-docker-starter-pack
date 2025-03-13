@@ -82,12 +82,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?Entite $entite = null;
 
     /**
-     * @var Collection<int, StorieEvent>
-     */
-    #[ORM\OneToMany(targetEntity: StorieEvent::class, mappedBy: 'author')]
-    private Collection $storieEvents;
-
-    /**
      * @var Collection<int, LinkRegister>
      */
     #[ORM\OneToMany(targetEntity: LinkRegister::class, mappedBy: 'user')]
@@ -137,7 +131,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function __construct()
     {
-        $this->storieEvents = new ArrayCollection();
         $this->linkRegisters = new ArrayCollection();
         $this->groupMemberLists = new ArrayCollection();
         $this->linkRegisterGroups = new ArrayCollection();
@@ -339,36 +332,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setEntite(?Entite $entite): static
     {
         $this->entite = $entite;
-
-        return $this;
-    }
-
-    /**
-     * @return Collection<int, StorieEvent>
-     */
-    public function getStorieEvents(): Collection
-    {
-        return $this->storieEvents;
-    }
-
-    public function addStorieEvent(StorieEvent $storieEvent): static
-    {
-        if (!$this->storieEvents->contains($storieEvent)) {
-            $this->storieEvents->add($storieEvent);
-            $storieEvent->setAuthor($this);
-        }
-
-        return $this;
-    }
-
-    public function removeStorieEvent(StorieEvent $storieEvent): static
-    {
-        if ($this->storieEvents->removeElement($storieEvent)) {
-            // set the owning side to null (unless already changed)
-            if ($storieEvent->getAuthor() === $this) {
-                $storieEvent->setAuthor(null);
-            }
-        }
 
         return $this;
     }
