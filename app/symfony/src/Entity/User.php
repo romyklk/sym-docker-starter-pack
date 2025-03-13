@@ -135,6 +135,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(targetEntity: Worship::class, mappedBy: 'createdBy')]
     private Collection $worships;
 
+    /**
+     * @var Collection<int, Invite>
+     */
+    #[ORM\OneToMany(targetEntity: Invite::class, mappedBy: 'createdBy')]
+    private Collection $invites;
+
     public function __construct()
     {
         $this->linkRegisters = new ArrayCollection();
@@ -144,6 +150,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->expenses = new ArrayCollection();
         $this->newMembers = new ArrayCollection();
         $this->worships = new ArrayCollection();
+        $this->invites = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -607,6 +614,36 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
             // set the owning side to null (unless already changed)
             if ($worship->getCreatedBy() === $this) {
                 $worship->setCreatedBy(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Invite>
+     */
+    public function getInvites(): Collection
+    {
+        return $this->invites;
+    }
+
+    public function addInvite(Invite $invite): static
+    {
+        if (!$this->invites->contains($invite)) {
+            $this->invites->add($invite);
+            $invite->setCreatedBy($this);
+        }
+
+        return $this;
+    }
+
+    public function removeInvite(Invite $invite): static
+    {
+        if ($this->invites->removeElement($invite)) {
+            // set the owning side to null (unless already changed)
+            if ($invite->getCreatedBy() === $this) {
+                $invite->setCreatedBy(null);
             }
         }
 

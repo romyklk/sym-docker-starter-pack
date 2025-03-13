@@ -4,6 +4,8 @@ namespace App\Entity;
 
 use App\Entity\Traits\TimestampableTrait;
 use App\Repository\WorshipRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -58,6 +60,17 @@ class Worship
 
     #[ORM\ManyToOne(inversedBy: 'worships')]
     private ?Entite $entity = null;
+
+    /**
+     * @var Collection<int, Invite>
+     */
+    #[ORM\OneToMany(targetEntity: Invite::class, mappedBy: 'worship')]
+    private Collection $invites;
+
+    public function __construct()
+    {
+        $this->invites = new ArrayCollection();
+    }
 
     public function _toString(): string
     {
@@ -233,6 +246,36 @@ class Worship
     public function setEntity(?Entite $entity): static
     {
         $this->entity = $entity;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Invite>
+     */
+    public function getInvites(): Collection
+    {
+        return $this->invites;
+    }
+
+    public function addInvite(Invite $invite): static
+    {
+        if (!$this->invites->contains($invite)) {
+            $this->invites->add($invite);
+            $invite->setWorship($this);
+        }
+
+        return $this;
+    }
+
+    public function removeInvite(Invite $invite): static
+    {
+        if ($this->invites->removeElement($invite)) {
+            // set the owning side to null (unless already changed)
+            if ($invite->getWorship() === $this) {
+                $invite->setWorship(null);
+            }
+        }
 
         return $this;
     }
