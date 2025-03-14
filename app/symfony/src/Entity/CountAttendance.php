@@ -4,8 +4,10 @@ namespace App\Entity;
 
 use App\Entity\Traits\TimestampableTrait;
 use App\Repository\CountAttendanceRepository;
+use DH\Auditor\Provider\Doctrine\Auditing\Annotation\Auditable;
 use Doctrine\ORM\Mapping as ORM;
 
+#[Auditable]
 #[ORM\Entity(repositoryClass: CountAttendanceRepository::class)]
 class CountAttendance
 {
@@ -30,9 +32,6 @@ class CountAttendance
 
     #[ORM\Column(nullable: true)]
     private ?int $qrWomanCount = null;
-
-    #[ORM\ManyToOne(inversedBy: 'countAttendances')]
-    private ?Programme $programme = null;
 
     public function getId(): ?int
     {
@@ -95,18 +94,6 @@ class CountAttendance
     public function setQrWomanCount(?int $qrWomanCount): static
     {
         $this->qrWomanCount = $qrWomanCount;
-
-        return $this;
-    }
-
-    public function getProgramme(): ?Programme
-    {
-        return $this->programme;
-    }
-
-    public function setProgramme(?Programme $programme): static
-    {
-        $this->programme = $programme;
 
         return $this;
     }

@@ -6,6 +6,7 @@ use App\Entity\Traits\TimestampableTrait;
 use App\Enum\GenderEnum;
 use App\Enum\RoleEnum;
 use App\Repository\UserRepository;
+use DH\Auditor\Provider\Doctrine\Auditing\Annotation\Auditable;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
@@ -17,6 +18,7 @@ use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Validator\Constraints as Assert;
 use Vich\UploaderBundle\Mapping\Annotation as Vich;
 
+#[Auditable]
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 #[ORM\Table(name: '`user`')]
 #[Gedmo\SoftDeleteable(fieldName: 'deletedAt', timeAware: false, hardDelete: false)]
@@ -82,12 +84,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?Entite $entite = null;
 
     /**
-     * @var Collection<int, StorieEvent>
-     */
-    #[ORM\OneToMany(targetEntity: StorieEvent::class, mappedBy: 'author')]
-    private Collection $storieEvents;
-
-    /**
      * @var Collection<int, LinkRegister>
      */
     #[ORM\OneToMany(targetEntity: LinkRegister::class, mappedBy: 'user')]
@@ -129,14 +125,34 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(targetEntity: Expense::class, mappedBy: 'createdBy')]
     private Collection $expenses;
 
+    /**
+     * @var Collection<int, NewMember>
+     */
+    #[ORM\OneToMany(targetEntity: NewMember::class, mappedBy: 'createdBy')]
+    private Collection $newMembers;
+
+    /**
+     * @var Collection<int, Worship>
+     */
+    #[ORM\OneToMany(targetEntity: Worship::class, mappedBy: 'createdBy')]
+    private Collection $worships;
+
+    /**
+     * @var Collection<int, Invite>
+     */
+    #[ORM\OneToMany(targetEntity: Invite::class, mappedBy: 'createdBy')]
+    private Collection $invites;
+
     public function __construct()
     {
-        $this->storieEvents = new ArrayCollection();
         $this->linkRegisters = new ArrayCollection();
         $this->groupMemberLists = new ArrayCollection();
         $this->linkRegisterGroups = new ArrayCollection();
         $this->budgets = new ArrayCollection();
         $this->expenses = new ArrayCollection();
+        $this->newMembers = new ArrayCollection();
+        $this->worships = new ArrayCollection();
+        $this->invites = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -332,36 +348,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setEntite(?Entite $entite): static
     {
         $this->entite = $entite;
-
-        return $this;
-    }
-
-    /**
-     * @return Collection<int, StorieEvent>
-     */
-    public function getStorieEvents(): Collection
-    {
-        return $this->storieEvents;
-    }
-
-    public function addStorieEvent(StorieEvent $storieEvent): static
-    {
-        if (!$this->storieEvents->contains($storieEvent)) {
-            $this->storieEvents->add($storieEvent);
-            $storieEvent->setAuthor($this);
-        }
-
-        return $this;
-    }
-
-    public function removeStorieEvent(StorieEvent $storieEvent): static
-    {
-        if ($this->storieEvents->removeElement($storieEvent)) {
-            // set the owning side to null (unless already changed)
-            if ($storieEvent->getAuthor() === $this) {
-                $storieEvent->setAuthor(null);
-            }
-        }
 
         return $this;
     }
@@ -570,6 +556,96 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
             // set the owning side to null (unless already changed)
             if ($expense->getCreatedBy() === $this) {
                 $expense->setCreatedBy(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, NewMember>
+     */
+    public function getNewMembers(): Collection
+    {
+        return $this->newMembers;
+    }
+
+    public function addNewMember(NewMember $newMember): static
+    {
+        if (!$this->newMembers->contains($newMember)) {
+            $this->newMembers->add($newMember);
+            $newMember->setCreatedBy($this);
+        }
+
+        return $this;
+    }
+
+    public function removeNewMember(NewMember $newMember): static
+    {
+        if ($this->newMembers->removeElement($newMember)) {
+            // set the owning side to null (unless already changed)
+            if ($newMember->getCreatedBy() === $this) {
+                $newMember->setCreatedBy(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Worship>
+     */
+    public function getWorships(): Collection
+    {
+        return $this->worships;
+    }
+
+    public function addWorship(Worship $worship): static
+    {
+        if (!$this->worships->contains($worship)) {
+            $this->worships->add($worship);
+            $worship->setCreatedBy($this);
+        }
+
+        return $this;
+    }
+
+    public function removeWorship(Worship $worship): static
+    {
+        if ($this->worships->removeElement($worship)) {
+            // set the owning side to null (unless already changed)
+            if ($worship->getCreatedBy() === $this) {
+                $worship->setCreatedBy(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Invite>
+     */
+    public function getInvites(): Collection
+    {
+        return $this->invites;
+    }
+
+    public function addInvite(Invite $invite): static
+    {
+        if (!$this->invites->contains($invite)) {
+            $this->invites->add($invite);
+            $invite->setCreatedBy($this);
+        }
+
+        return $this;
+    }
+
+    public function removeInvite(Invite $invite): static
+    {
+        if ($this->invites->removeElement($invite)) {
+            // set the owning side to null (unless already changed)
+            if ($invite->getCreatedBy() === $this) {
+                $invite->setCreatedBy(null);
             }
         }
 

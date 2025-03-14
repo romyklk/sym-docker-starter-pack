@@ -4,10 +4,12 @@ namespace App\Entity;
 
 use App\Entity\Traits\TimestampableTrait;
 use App\Repository\OrganizationRepository;
+use DH\Auditor\Provider\Doctrine\Auditing\Annotation\Auditable;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
+#[Auditable]
 #[ORM\Entity(repositoryClass: OrganizationRepository::class)]
 class Organization
 {
@@ -36,17 +38,10 @@ class Organization
     #[ORM\OneToMany(targetEntity: Entite::class, mappedBy: 'organization')]
     private Collection $entites;
 
-    /**
-     * @var Collection<int, StorieEvent>
-     */
-    #[ORM\OneToMany(targetEntity: StorieEvent::class, mappedBy: 'organization')]
-    private Collection $storieEvents;
-
     public function __construct()
     {
         $this->subscriptions = new ArrayCollection();
         $this->entites = new ArrayCollection();
-        $this->storieEvents = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -132,36 +127,6 @@ class Organization
             // set the owning side to null (unless already changed)
             if ($entite->getOrganization() === $this) {
                 $entite->setOrganization(null);
-            }
-        }
-
-        return $this;
-    }
-
-    /**
-     * @return Collection<int, StorieEvent>
-     */
-    public function getStorieEvents(): Collection
-    {
-        return $this->storieEvents;
-    }
-
-    public function addStorieEvent(StorieEvent $storieEvent): static
-    {
-        if (!$this->storieEvents->contains($storieEvent)) {
-            $this->storieEvents->add($storieEvent);
-            $storieEvent->setOrganization($this);
-        }
-
-        return $this;
-    }
-
-    public function removeStorieEvent(StorieEvent $storieEvent): static
-    {
-        if ($this->storieEvents->removeElement($storieEvent)) {
-            // set the owning side to null (unless already changed)
-            if ($storieEvent->getOrganization() === $this) {
-                $storieEvent->setOrganization(null);
             }
         }
 
