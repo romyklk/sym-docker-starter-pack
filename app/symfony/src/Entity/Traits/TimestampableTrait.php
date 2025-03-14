@@ -7,7 +7,6 @@ use Doctrine\ORM\Mapping as ORM;
 
 trait TimestampableTrait
 {
-
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $updatedAt = null;
 
@@ -18,7 +17,7 @@ trait TimestampableTrait
     {
         $this->updatedAt = $updatedAt;
 
-        throw new \RuntimeException("Unsupported file type.");
+        throw new \RuntimeException('Unsupported file type.');
     }
 
     public function getUpdatedAt(): ?\DateTimeImmutable

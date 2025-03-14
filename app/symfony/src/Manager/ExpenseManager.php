@@ -32,7 +32,6 @@ class ExpenseManager extends BaseManager
 
     public function create(Expense $expense): void
     {
-        $this->entityManager->getRepository(Budget::class)->updateBudgetAmount($expense->getBudget(), $expense->getAmount());
         $this->entityManager->persist($expense);
         $this->entityManager->flush();
 
