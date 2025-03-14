@@ -6,11 +6,13 @@ use App\Entity\Traits\TimestampableTrait;
 use App\Enum\GenderEnum;
 use App\Enum\RoleEnum;
 use App\Repository\AdminRepository;
+use DH\Auditor\Provider\Doctrine\Auditing\Annotation\Auditable;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 
+#[Auditable]
 #[ORM\Entity(repositoryClass: AdminRepository::class)]
 #[UniqueEntity(fields: ['email'], message: 'There is already an account with this email')]
 class Admin implements UserInterface, PasswordAuthenticatedUserInterface

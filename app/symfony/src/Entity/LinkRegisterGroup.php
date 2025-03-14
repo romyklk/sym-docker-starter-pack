@@ -4,8 +4,10 @@ namespace App\Entity;
 
 use App\Entity\Traits\TimestampableTrait;
 use App\Repository\LinkRegisterGroupRepository;
+use DH\Auditor\Provider\Doctrine\Auditing\Annotation\Auditable;
 use Doctrine\ORM\Mapping as ORM;
 
+#[Auditable]
 #[ORM\Entity(repositoryClass: LinkRegisterGroupRepository::class)]
 class LinkRegisterGroup
 {

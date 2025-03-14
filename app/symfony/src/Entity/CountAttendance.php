@@ -4,8 +4,10 @@ namespace App\Entity;
 
 use App\Entity\Traits\TimestampableTrait;
 use App\Repository\CountAttendanceRepository;
+use DH\Auditor\Provider\Doctrine\Auditing\Annotation\Auditable;
 use Doctrine\ORM\Mapping as ORM;
 
+#[Auditable]
 #[ORM\Entity(repositoryClass: CountAttendanceRepository::class)]
 class CountAttendance
 {

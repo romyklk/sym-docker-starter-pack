@@ -7,9 +7,11 @@ use App\Enum\GenderEnum;
 use App\Enum\RoleInviteEnum;
 use App\Enum\TypeInviteEnum;
 use App\Repository\InviteRepository;
+use DH\Auditor\Provider\Doctrine\Auditing\Annotation\Auditable;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
+#[Auditable]
 #[ORM\Entity(repositoryClass: InviteRepository::class)]
 class Invite
 {

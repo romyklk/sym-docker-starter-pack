@@ -1,0 +1,53 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheet %}
+    <link rel="stylesheet" href="{{ asset('bundles/dhauditor/app.css') }}">
+{% endblock %}
+
+{% block body %}
+
+    <div id="kt_app_toolbar" class="app-toolbar">
+        <div id="kt_app_toolbar_container" class="app-container d-flex flex-stack align-items-end w-100">
+            <div class="page-title me-3">
+                <ul class="breadcrumb breadcrumb-separatorless fw-semibold fs-14px my-0 pt-1 mb-10">
+                    <li class="breadcrumb-item text-muted">
+                        <i class="ki-outline ki-home fs-4 me-1"></i>
+                        <i class="ki-outline ki-right fs-4"></i>
+                    </li>
+                    <li class="breadcrumb-item text-muted ps-1">
+                        <a class="text-muted text-hover-primary">Administration</a>
+                    </li>
+                    <li class="breadcrumb-item">
+                        <i class="ki-outline ki-right fs-4"></i>
+                    </li>
+                    <li class="breadcrumb-item text-muted ps-1">
+                        <a href="{{ path('dh_auditor_list_audits') }}" class="text-muted text-hover-primary">Audit des modifications</a>
+                    </li>
+                    {% if current_audit_route is defined %}
+                        <li class="breadcrumb-item">
+                            <i class="ki-outline ki-right fs-4"></i>
+                        </li>
+                        <li class="breadcrumb-item text-muted">{{ current_audit_route }}</li>
+                    {% endif %}
+                </ul>
+                <h1 class="page-heading text-gray-900 fw-bold fs-1 mt-0 mb-4">{{ current_audit_route is defined ? current_audit_route : 'Audit des modifications' }}</h1>
+            </div>
+        </div>
+    </div>
+
+    {% if app.current_route != 'dh_auditor_list_audits' %}
+        {% block breadcrumbs %}
+            <header>
+                <div class="mx-auto py-4 px-8">
+                    {% block dh_auditor_header %}{% endblock %}
+                </div>
+            </header>
+        {% endblock %}
+    {% endif %}
+
+    <main>
+        <div class="mx-auto py-6 sm:px-6 lg:px-8">
+            {% block dh_auditor_content %}{% endblock %}
+        </div>
+    </main>
+{% endblock %}
