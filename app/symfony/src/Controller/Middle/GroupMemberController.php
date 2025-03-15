@@ -89,7 +89,6 @@ final class GroupMemberController extends AbstractController
 
         $this->groupMemberManager->delete($groupMember);
 
-        // Retourner une réponse JSON avec les bons headers
         $response = new JsonResponse(['success' => true]);
         $response->headers->set('Content-Type', 'application/json');
 

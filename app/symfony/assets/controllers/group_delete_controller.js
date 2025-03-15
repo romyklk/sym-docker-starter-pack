@@ -7,7 +7,7 @@ export default class extends Controller {
     };
 
     connect() {
-        console.log("URL de suppression:", this.deleteUrlValue); // Pour débugger
+        
     }
 
     openModal(event) {
@@ -33,7 +33,6 @@ export default class extends Controller {
         }
 
         try {
-            console.log("Tentative de suppression à l'URL:", this.deleteUrlValue); // Pour débugger
             const response = await fetch(this.deleteUrlValue, {
                 method: 'DELETE',
                 headers: {

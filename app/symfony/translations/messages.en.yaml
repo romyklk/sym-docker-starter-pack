@@ -396,7 +396,7 @@ app:
         login: "Sign in"
         logout: "Sign out"
     group-member:
-        title: "Gestion des groupes"
+        title: "Group Management"
         title_edit: "Edit Group Member"
         btn:
             show_form: "Show Form"

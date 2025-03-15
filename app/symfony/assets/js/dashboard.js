@@ -1,33 +1,5 @@
 document.addEventListener('DOMContentLoaded', function () {
 
-/* Toggle status 
-    const statusToggles = document.querySelectorAll('.switch input');
-    statusToggles.forEach(toggle => {
-        toggle.addEventListener('change', async function () {
-            const memberId = this.dataset.memberId;
-            const isEnabled = this.checked;
-
-            try {
-                const response = await fetch(`/api/v1/users/toggle-status/${memberId}`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-Requested-With': 'XMLHttpRequest'
-                    }
-                });
-
-                if (!response.ok) {
-                    throw new Error('Erreur lors de la mise à jour du statut');
-                }
-                window.location.reload();
-            } catch (error) {
-                this.checked = !isEnabled;
-            }
-        });
-    });
-
-*/
-
 
 
 

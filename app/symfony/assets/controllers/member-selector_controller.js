@@ -29,11 +29,11 @@ export default class extends Controller {
 
             if (response.ok) {
                 this.closeModal();
-                window.location.reload(); // Les messages flash seront affichés après le rechargement
+                window.location.reload();
             }
         } catch (error) {
             console.error('Erreur:', error);
-            window.location.reload(); // En cas d'erreur, on recharge aussi pour afficher les messages flash
+            window.location.reload();
         }
     }
 }

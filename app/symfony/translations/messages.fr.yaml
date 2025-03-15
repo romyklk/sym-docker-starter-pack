@@ -374,7 +374,7 @@ app:
         logout: "Se déconnecter"
 
     group-member:
-        title: "Membre du groupe"
+        title: "Gestion des groupes"
         title_edit: "Gestion des groupes"
         btn:
             show_form: "Ajouter un groupe"
