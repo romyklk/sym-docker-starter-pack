@@ -14,6 +14,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Translation\TranslatorInterface;
+use Symfony\UX\Chartjs\Builder\ChartBuilderInterface;
 
 #[Route('/middle/group-member-list', name: 'app_middle_group-member-list_')]
 #[IsGranted('VIEW_ENTITE')]
@@ -22,7 +23,8 @@ final class GroupMemberListController extends AbstractController
     public function __construct(
         public GroupMemberListManager $groupMemberListManager,
         private PaginatorInterface $paginator,
-        private TranslatorInterface $translator
+        private TranslatorInterface $translator,
+        private ChartBuilderInterface $chartBuilder
     ) {}
 
     #[Route('/list/{id}/group', name: 'list')]
@@ -56,18 +58,22 @@ final class GroupMemberListController extends AbstractController
             return $this->redirectToRoute('app_middle_group-member-list_list', ['id' => $groupMember->getId()]);
         }
 
-        $query = $this->groupMemberListManager->listByGroup($groupMember);
+        $members = $this->groupMemberListManager->listByGroup($groupMember);
+
 
         $pagination = $this->paginator->paginate(
-            $query,
+            $members,  // Utiliser directement le résultat
             $request->query->getInt('page', 1),
             6
         );
+
+        $stats = $this->groupMemberListManager->getGroupStats($groupMember, $this->chartBuilder);
 
         return $this->render('middle/group-member-list/list.html.twig', [
             'groupMemberLists' => $pagination,
             'groupMember' => $groupMember,
             'form' => $form,
+            'stats' => $stats
         ]);
     }
 

@@ -10,6 +10,9 @@ use App\Service\FlashMessageService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
+use Symfony\UX\Chartjs\Builder\ChartBuilderInterface;
+use Symfony\UX\Chartjs\Model\Chart;
+use App\Enum\GenderEnum;
 
 class GroupMemberListManager extends BaseManager
 {
@@ -91,5 +94,79 @@ class GroupMemberListManager extends BaseManager
         $this->entityManager->flush();
 
         $this->flashMessageService->addFlashMessage(FlashMessageService::TYPE_SUCCESS, 'app.group-member-list.action.delete.success');
+    }
+
+    public function getGroupStats(GroupMember $group, ChartBuilderInterface $chartBuilder): array
+    {
+        $members = $this->listByGroup($group);
+
+        $totalMembers = count($members);
+
+        $menCount = count(array_filter($members, function ($member) {
+            return $member->getMember()->getGender() === GenderEnum::MAN;
+        }));
+
+        $womenCount = count(array_filter($members, function ($member) {
+            return $member->getMember()->getGender() === GenderEnum::WOMAN;
+        }));
+
+        $genderRatio = ($totalMembers > 0) ? ($menCount / $totalMembers) * 100 : 0;
+
+        $activeMembers = count(array_filter($members, function ($member) {
+            return $member->getMember()->isEnabled();
+        }));
+        
+        $newMembers = count(array_filter($members, function ($member) {
+            return $member->getCreatedAt() > new \DateTime('-30 days');
+        }));
+
+        $membershipData = $this->groupMemberListRepository->getMembershipGrowth($group);
+
+        $membershipChart = $chartBuilder->createChart(Chart::TYPE_LINE);
+        $membershipChart->setData([
+            'labels' => [
+                'Janvier',
+                'Février',
+                'Mars',
+                'Avril',
+                'Mai',
+                'Juin',
+                'Juillet',
+                'Août',
+                'Septembre',
+                'Octobre',
+                'Novembre',
+                'Décembre'
+            ],
+            'datasets' => [[
+                'label' => 'Croissance des membres',
+                'data' => $membershipData,
+                'borderColor' => 'rgb(79, 70, 229)',
+                'tension' => 0.4,
+                'fill' => true,
+                'backgroundColor' => 'rgba(79, 70, 229, 0.1)'
+            ]]
+        ]);
+
+        $genderChart = $chartBuilder->createChart(Chart::TYPE_PIE);
+        $genderChart->setData([
+            'labels' => ['Hommes', 'Femmes'],
+            'datasets' => [[
+                'data' => [$menCount, $womenCount],
+                'backgroundColor' => [
+                    'rgba(79, 70, 229, 0.8)',
+                    'rgba(236, 72, 153, 0.8)'
+                ]
+            ]]
+        ]);
+
+        return [
+            'totalMembers' => $totalMembers,
+            'activeMembers' => $activeMembers,
+            'newMembers' => $newMembers,
+            'genderRatio' => round($genderRatio),
+            'membershipChart' => $membershipChart,
+            'genderChart' => $genderChart
+        ];
     }
 }

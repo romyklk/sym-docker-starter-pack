@@ -1,0 +1,61 @@
+{% if stats.totalMembers > 0 %}
+<div class="group__stats">
+	<div class="group__stats-grid">
+		<div class="group__stats-card">
+			<div class="group__stats-icon">
+				<i class="fas fa-users"></i>
+			</div>
+			<div class="group__stats-info">
+				<h3 class="group__stats-title">Total Membres</h3>
+				<p class="group__stats-value">{{ stats.totalMembers }}</p>
+			</div>
+		</div>
+
+		{# Stats Card - Active Members #}
+		<div class="group__stats-card">
+			<div class="group__stats-icon group__stats-icon--active">
+				<i class="fas fa-user-check"></i>
+			</div>
+			<div class="group__stats-info">
+				<h3 class="group__stats-title">Membres Actifs</h3>
+				<p class="group__stats-value">{{ stats.activeMembers }}</p>
+			</div>
+		</div>
+
+		{# Stats Card - New Members This Month #}
+		<div class="group__stats-card">
+			<div class="group__stats-icon group__stats-icon--new">
+				<i class="fas fa-user-plus"></i>
+			</div>
+			<div class="group__stats-info">
+				<h3 class="group__stats-title">Nouveaux ce mois</h3>
+				<p class="group__stats-value">{{ stats.newMembers }}</p>
+			</div>
+		</div>
+
+		{# Stats Card - Gender Distribution #}
+		<div class="group__stats-card">
+			<div class="group__stats-icon group__stats-icon--gender">
+				<i class="fas fa-venus-mars"></i>
+			</div>
+			<div class="group__stats-info">
+				<h3 class="group__stats-title">Répartition H/F</h3>
+				<p class="group__stats-value">{{ stats.genderRatio }}%</p>
+			</div>
+		</div>
+	</div>
+
+	<div class="group__stats-charts">
+		<div class="group__stats-chart">
+			{{ render_chart(stats.membershipChart) }}
+		</div>
+		<div class="group__stats-chart">
+			{{ render_chart(stats.genderChart) }}
+		</div>
+	</div>
+</div>
+{% endif %}
+
+<style>
+
+</style>
