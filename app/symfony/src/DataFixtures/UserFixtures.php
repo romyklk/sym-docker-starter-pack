@@ -238,7 +238,7 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
 
         foreach ($users as $index => $user) {
             // Randomize the gender
-            $gender = rand(0, 1) === 0 ? GenderEnum::MAN : GenderEnum::WOMAN;
+            $gender = 0 === rand(0, 1) ? GenderEnum::MAN : GenderEnum::WOMAN;
 
             $newUser = new User();
             $newUser->setFirstName($user['firstName']);

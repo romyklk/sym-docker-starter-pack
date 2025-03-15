@@ -15,8 +15,9 @@ class WordLimitRuntime implements RuntimeExtensionInterface
         $words = preg_split('/\s+/', $text);
 
         if (count($words) > $wordLimit) {
-            return implode(' ', array_slice($words, 0, $wordLimit)) . '...';
+            return implode(' ', array_slice($words, 0, $wordLimit)).'...';
         }
+
         return $text;
     }
 }

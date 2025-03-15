@@ -1,64 +1,60 @@
 <!DOCTYPE html>
 <html lang="fr">
-    <head>
-        <meta charset="utf-8"/>
-        <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
-        <meta name="viewport" content="width=device-width, initial-scale=1"/>
-        <title>
-            {% block title %}
-                {{ 'app.dashboard'|trans }}
-            {% endblock %}
-        </title>
-        {% block stylesheets %}
-            <link href="{{ asset('styles/style.css') }}" rel="stylesheet"/>
-            <link href="{{ asset('styles/dashboard.css') }}" rel="stylesheet"/>
-            <link href="{{ asset('plugins/material/css/materialdesignicons.min.css') }}" rel="stylesheet"/>
-            <link href="{{ asset('plugins/simplebar/simplebar.css') }}" rel="stylesheet"/>
-            <link href="{{ asset('plugins/nprogress/nprogress.css') }}" rel="stylesheet"/>
-            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-        {% endblock %}
-<script src="https://cdnjs.cloudflare.com/ajax/libs/hotkeys/0.8.0/hotkeys.min.js"></script>
+	<head>
+		<meta charset="utf-8"/>
+		<meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+		<meta name="viewport" content="width=device-width, initial-scale=1"/>
+		<title>
+			{% block title %}
+				{{ 'app.dashboard'|trans }}
+			{% endblock %}
+		</title>
+		{% block stylesheets %}
+			<link href="{{ asset('styles/style.css') }}" rel="stylesheet"/>
+			<link href="{{ asset('styles/dashboard.css') }}" rel="stylesheet"/>
+			<link href="{{ asset('plugins/material/css/materialdesignicons.min.css') }}" rel="stylesheet"/>
+			<link href="{{ asset('plugins/simplebar/simplebar.css') }}" rel="stylesheet"/>
+			<link href="{{ asset('plugins/nprogress/nprogress.css') }}" rel="stylesheet"/>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+		{% endblock %}
 
-<!-- Page Specific Scripts -->
-        {% block javascripts %}
-            {{ importmap('app') }}
-        {% endblock %}
+		<!-- Page Specific Scripts -->
+		{% block javascripts %}
+			{{ importmap('app') }}
+		{% endblock %}
 
-    </head>
-    <body class="navbar-fixed sidebar-fixed" id="body">
-        <div class="wrapper">
-            {{ include('middle/partials/_dashboard_sidebar.html.twig') }}
-            <div class="page-wrapper">
-                {{ include('middle/partials/_dashboard_header.html.twig') }}
-                <div class="content-wrapper">
-                    <div class="content"> {% block content %}{% endblock %}
-                        </div>
-                    </div>
-                    {{ include('middle/partials/_dashboard_footer.html.twig') }}
-                </div>
+	</head>
+	<body class="navbar-fixed sidebar-fixed" id="body">
+		<div class="wrapper">
+			{{ include('middle/partials/_dashboard_sidebar.html.twig') }}
+			<div class="page-wrapper">
+				{{ include('middle/partials/_dashboard_header.html.twig') }}
+				<div class="content-wrapper">
+					<div class="content"> {% block content %}{% endblock %}
+						</div>
+					</div>
+					{{ include('middle/partials/_dashboard_footer.html.twig') }}
+				</div>
 
-            </div>
-            {{ include('middle/partials/_canvas_off_contact.html.twig') }}
+			</div>
+			{{ include('middle/partials/_canvas_off_contact.html.twig') }}
 
-            <!-- Core Scripts -->
-            <script src="{{ asset('plugins/jquery/jquery.min.js') }}"></script>
-            <script src="{{ asset('plugins/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+			<!-- Core Scripts -->
+			<script src="{{ asset('plugins/jquery/jquery.min.js') }}"></script>
+			<script src="{{ asset('plugins/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
 
-            <!-- Plugin Scripts -->
-            <script src="{{ asset('plugins/simplebar/simplebar.min.js') }}"></script>
-            <script src="{{ asset('plugins/nprogress/nprogress.js') }}"></script>
-            <script src="{{ asset('plugins/apexcharts/apexcharts.js') }}"></script>
-            <script src="https://unpkg.com/hotkeys-js/dist/hotkeys.min.js"></script>
+			<!-- Plugin Scripts -->
+			<script src="{{ asset('plugins/simplebar/simplebar.min.js') }}"></script>
+			<script src="{{ asset('plugins/nprogress/nprogress.js') }}"></script>
+			{# <script src="{{ asset('plugins/apexcharts/apexcharts.js') }}"></script> #}
+			<script src="https://unpkg.com/hotkeys-js/dist/hotkeys.min.js"></script>
 
+			<!-- Custom Scripts -->
+			<script src="{{ asset('js/chart.js') }}"></script>
+			<script src="{{ asset('js/custom.js') }}"></script>
+			<script src="{{ asset('js/mono.js') }}"></script>
+			<script src="{{ asset('plugins/DataTables/DataTables-1.10.18/js/jquery.dataTables.min.js') }}"></script>
+			<script src="{{ asset('plugins/DataTables/DataTables-1.10.18/js/dataTables.bootstrap4.min.js') }}"></script>
 
-
-
-            <!-- Custom Scripts -->
-            <script src="{{ asset('js/chart.js') }}"></script>
-            <script src="{{ asset('js/custom.js') }}"></script>
-            <script src="{{ asset('js/mono.js') }}"></script>
-                <script src="{{ asset('plugins/DataTables/DataTables-1.10.18/js/jquery.dataTables.min.js') }}"></script>
-    <script src="{{ asset('plugins/DataTables/DataTables-1.10.18/js/dataTables.bootstrap4.min.js') }}"></script>
-
-        </body>
-</html>
+		</body>
+	</html>

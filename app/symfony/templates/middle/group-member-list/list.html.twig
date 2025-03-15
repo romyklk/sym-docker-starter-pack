@@ -9,10 +9,8 @@
 	<style></style>
 {% endblock %}
 
-
 {% block content %}
-	{# Inclusion des messages flash #}
-	{% include 'layouts/_flash_messages.html.twig' %}
+	{{ include('layouts/_flash_messages.html.twig') }}
 
 	<div class="group__tabs-container" data-controller="group-tabs">
 
@@ -405,7 +403,6 @@
 		}
 	</style>
 
-
 	<!-- Modal de confirmation -->
 	<div class="delete-modal fade" id="deleteConfirmModal" data-controller="delete-confirm" data-delete-confirm-target="modal" tabindex="-1" aria-hidden="true">
 		<div class="delete-modal__dialog">
@@ -414,7 +411,7 @@
 					<i class="mdi mdi-alert-circle-outline"></i>
 				</div>
 				<div class="delete-modal__body">
-					<h3 class="delete-modal__title">Confirmer la suppression</h3>
+					<h3 class="delete-modal__title">Confirmer la suppression du membre de ce groupe {{ groupMember.name }}</h3>
 					<p class="delete-modal__text">Cette action est irréversible.</p>
 				</div>
 				<div class="delete-modal__footer">
@@ -431,7 +428,6 @@
 	</div>
 
 {% endblock %}
-
 
 {% block javascripts %}
 	{{ parent() }}

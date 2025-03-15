@@ -10,14 +10,13 @@ use App\Manager\GroupMemberListManager;
 use Doctrine\ORM\EntityManagerInterface;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Symfony\UX\Chartjs\Builder\ChartBuilderInterface;
-use Symfony\Component\HttpFoundation\JsonResponse;
-use Vich\UploaderBundle\Handler\UploadHandler;
 
 #[Route('/middle/group-member-list', name: 'app_middle_group-member-list_')]
 #[IsGranted('VIEW_ENTITE')]
@@ -29,8 +28,8 @@ final class GroupMemberListController extends AbstractController
         private TranslatorInterface $translator,
         private ChartBuilderInterface $chartBuilder,
         private EntityManagerInterface $entityManager,
-        private UploadHandler $uploadHandler  // Ajout de l'UploadHandler
-    ) {}
+    ) {
+    }
 
     #[Route('/list/{id}/group', name: 'list')]
     public function list(
@@ -56,7 +55,7 @@ final class GroupMemberListController extends AbstractController
             if ($request->isXmlHttpRequest()) {
                 return $this->json([
                     'success' => true,
-                    'message' => $this->translator->trans('app.group-member-list.action.create.success')
+                    'message' => $this->translator->trans('app.group-member-list.action.create.success'),
                 ]);
             }
 
@@ -65,9 +64,8 @@ final class GroupMemberListController extends AbstractController
 
         $members = $this->groupMemberListManager->listByGroup($groupMember);
 
-
         $pagination = $this->paginator->paginate(
-            $members,  // Utiliser directement le résultat
+            $members,
             $request->query->getInt('page', 1),
             6
         );
@@ -78,7 +76,7 @@ final class GroupMemberListController extends AbstractController
             'groupMemberLists' => $pagination,
             'groupMember' => $groupMember,
             'form' => $form,
-            'stats' => $stats
+            'stats' => $stats,
         ]);
     }
 
@@ -96,18 +94,26 @@ final class GroupMemberListController extends AbstractController
         try {
             $file = $request->files->get('pictureFile');
             if (!$file) {
+                $this->addFlash('error', 'Aucun fichier reçu');
                 throw new \Exception('Aucun fichier reçu');
             }
 
             $groupMember->setPictureFile($file);
             $this->entityManager->flush();
 
+            $this->addFlash('success', 'La photo a été mise à jour avec succès');
+
             return $this->json([
                 'success' => true,
-                'imageUrl' => $request->getUriForPath('/uploads/members/' . $groupMember->getPicture())
+                'imageUrl' => $request->getUriForPath('/uploads/members/'.$groupMember->getPicture()),
             ]);
         } catch (\Exception $e) {
-            return $this->json(['success' => false, 'error' => $e->getMessage()], 400);
+            $this->addFlash('error', $e->getMessage());
+
+            return $this->json([
+                'success' => false,
+                'error' => $e->getMessage(),
+            ], 400);
         }
     }
 }

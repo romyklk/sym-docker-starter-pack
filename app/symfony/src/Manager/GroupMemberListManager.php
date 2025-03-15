@@ -4,6 +4,7 @@ namespace App\Manager;
 
 use App\Entity\GroupMember;
 use App\Entity\GroupMemberList;
+use App\Enum\GenderEnum;
 use App\Repository\ExpenseRepository;
 use App\Repository\GroupMemberListRepository;
 use App\Service\FlashMessageService;
@@ -12,7 +13,6 @@ use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Symfony\UX\Chartjs\Builder\ChartBuilderInterface;
 use Symfony\UX\Chartjs\Model\Chart;
-use App\Enum\GenderEnum;
 
 class GroupMemberListManager extends BaseManager
 {
@@ -96,6 +96,9 @@ class GroupMemberListManager extends BaseManager
         $this->flashMessageService->addFlashMessage(FlashMessageService::TYPE_SUCCESS, 'app.group-member-list.action.delete.success');
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function getGroupStats(GroupMember $group, ChartBuilderInterface $chartBuilder): array
     {
         $members = $this->listByGroup($group);
@@ -103,11 +106,11 @@ class GroupMemberListManager extends BaseManager
         $totalMembers = count($members);
 
         $menCount = count(array_filter($members, function ($member) {
-            return $member->getMember()->getGender() === GenderEnum::MAN;
+            return GenderEnum::MAN === $member->getMember()->getGender();
         }));
 
         $womenCount = count(array_filter($members, function ($member) {
-            return $member->getMember()->getGender() === GenderEnum::WOMAN;
+            return GenderEnum::WOMAN === $member->getMember()->getGender();
         }));
 
         $genderRatio = ($totalMembers > 0) ? ($menCount / $totalMembers) * 100 : 0;
@@ -115,7 +118,7 @@ class GroupMemberListManager extends BaseManager
         $activeMembers = count(array_filter($members, function ($member) {
             return $member->getMember()->isEnabled();
         }));
-        
+
         $newMembers = count(array_filter($members, function ($member) {
             return $member->getCreatedAt() > new \DateTime('-30 days');
         }));
@@ -136,7 +139,7 @@ class GroupMemberListManager extends BaseManager
                 'Septembre',
                 'Octobre',
                 'Novembre',
-                'Décembre'
+                'Décembre',
             ],
             'datasets' => [[
                 'label' => 'Croissance des membres',
@@ -144,8 +147,8 @@ class GroupMemberListManager extends BaseManager
                 'borderColor' => 'rgb(79, 70, 229)',
                 'tension' => 0.4,
                 'fill' => true,
-                'backgroundColor' => 'rgba(79, 70, 229, 0.1)'
-            ]]
+                'backgroundColor' => 'rgba(79, 70, 229, 0.1)',
+            ]],
         ]);
 
         $genderChart = $chartBuilder->createChart(Chart::TYPE_PIE);
@@ -155,9 +158,9 @@ class GroupMemberListManager extends BaseManager
                 'data' => [$menCount, $womenCount],
                 'backgroundColor' => [
                     'rgba(79, 70, 229, 0.8)',
-                    'rgba(236, 72, 153, 0.8)'
-                ]
-            ]]
+                    'rgba(236, 72, 153, 0.8)',
+                ],
+            ]],
         ]);
 
         return [
@@ -166,7 +169,7 @@ class GroupMemberListManager extends BaseManager
             'newMembers' => $newMembers,
             'genderRatio' => round($genderRatio),
             'membershipChart' => $membershipChart,
-            'genderChart' => $genderChart
+            'genderChart' => $genderChart,
         ];
     }
 }

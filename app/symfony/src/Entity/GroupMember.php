@@ -7,11 +7,13 @@ use App\Repository\GroupMemberRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
-use Vich\UploaderBundle\Mapping\Annotation as Vich;
+use Gedmo\Mapping\Annotation as Gedmo;
 use Symfony\Component\HttpFoundation\File\File;
+use Vich\UploaderBundle\Mapping\Annotation as Vich;
 
 #[ORM\Entity(repositoryClass: GroupMemberRepository::class)]
 #[Vich\Uploadable]
+#[Gedmo\SoftDeleteable(fieldName: 'deletedAt', timeAware: false, hardDelete: false)]
 class GroupMember
 {
     use TimestampableTrait;
@@ -45,14 +47,16 @@ class GroupMember
     #[Vich\UploadableField(mapping: 'member_pictures', fileNameProperty: 'picture')]
     private ?File $pictureFile = null;
 
+    #[ORM\Column(name: 'deleted_at', type: 'datetime', nullable: true)]
+    private ?\DateTime $deletedAt = null;
+
     public function __construct()
     {
         $this->groupMemberLists = new ArrayCollection();
 
         $randomColor = random_int(0, 0xFFFFFF);
-        $this->typeColor = '#' . str_pad(dechex($randomColor), 6, '0', STR_PAD_LEFT);
+        $this->typeColor = '#'.str_pad(dechex($randomColor), 6, '0', STR_PAD_LEFT);
     }
-
 
     public function getId(): ?int
     {
@@ -161,5 +165,17 @@ class GroupMember
     public function getPictureFile(): ?File
     {
         return $this->pictureFile;
+    }
+
+    public function getDeletedAt(): ?\DateTime
+    {
+        return $this->deletedAt;
+    }
+
+    public function setDeletedAt(?\DateTime $deletedAt): static
+    {
+        $this->deletedAt = $deletedAt;
+
+        return $this;
     }
 }

@@ -2,16 +2,17 @@
 
 namespace App\Controller\Middle;
 
-use App\Entity\GroupMember;
 use App\Entity\User;
+use App\Entity\GroupMember;
 use App\Form\GroupMemberType;
 use App\Manager\GroupMemberManager;
 use Knp\Component\Pager\PaginatorInterface;
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 
 #[Route('/middle/group-member', name: 'app_middle_group-member_')]
 #[IsGranted('VIEW_ENTITE')]
@@ -41,7 +42,7 @@ final class GroupMemberController extends AbstractController
             if ($request->isXmlHttpRequest()) {
                 return $this->json([
                     'success' => true,
-                    'message' => 'Groupe créé avec succès'
+                    'message' => 'Groupe créé avec succès',
                 ]);
             }
 
@@ -84,7 +85,7 @@ final class GroupMemberController extends AbstractController
         ]);
     }
 
-    #[Route('/delete/{id}', name: 'delete')]
+    #[Route('/delete/{id}', name: 'delete', methods: ['DELETE'])]
     public function delete(GroupMember $groupMember): Response
     {
         $currentUser = $this->getUser();
@@ -94,6 +95,9 @@ final class GroupMemberController extends AbstractController
 
         $this->groupMemberManager->delete($groupMember);
 
-        return $this->redirectToRoute('app_middle_group-member_list');
+        // Retourner une réponse JSON avec les bons headers
+        $response = new JsonResponse(['success' => true]);
+        $response->headers->set('Content-Type', 'application/json');
+        return $response;
     }
 }

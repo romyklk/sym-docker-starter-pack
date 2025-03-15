@@ -19,14 +19,14 @@
 				</div>
 
 				<div class="group__members-modal-body">
-					{{ form_start(form, {'attr': {'class': 'group__members-form', 'data-action': 'submit->member-selector#submitForm'}}) }}
+					{{ form_start(form, {attr: {class: 'group__members-form', 'data-action': 'submit->member-selector#submitForm'}}) }}
 					<div class="group__members-select-wrapper">
 						{{ form_widget(form.member, {
-											'attr': {
-												'class': 'group__members-select',
-												'size': '8'
-											}
-										}) }}
+                                            attr: {
+                                                class: 'group__members-select',
+                                                size: '8',
+                                            },
+                                        }) }}
 					</div>
 					<div class="group__members-modal-footer">
 						<button type="button" class="group__members-btn group__members-btn--cancel" data-action="member-selector#closeModal">
@@ -47,10 +47,12 @@
 			{% for groupMemberList in groupMemberLists %}
 				<div class="group__member-card">
 					<div class="group__member-content">
-						<img src="{{ groupMemberList.member.picture ? vich_uploader_asset(groupMemberList.member, 'pictureFile') : show_avatar(groupMemberList.member) }}" class="group__member-avatar" alt="{{ groupMemberList.member.userIdentifier }}">
+						<img src="{{ groupMemberList.member.picture ? vich_uploader_asset(groupMemberList.member, 'pictureFile') : show_avatar(groupMemberList.member) }}" class="group__member-avatar" alt="{{ groupMemberList.member.picture}}">
 
 						<div class="group__member-info">
 							<h4 class="group__member-name">{{ groupMemberList.member.userIdentifier }}</h4>
+							{% set memberForDelete = groupMemberList.member.userIdentifier %}
+
 							<ul class="group__member-details">
 								<li class="group__member-detail">
 									<i class="mdi mdi-email"></i>
@@ -78,3 +80,7 @@
 		{{ knp_pagination_render(groupMemberLists, 'pagination/custom_pagination.html.twig') }}
 	</div>
 </div>
+
+
+
+

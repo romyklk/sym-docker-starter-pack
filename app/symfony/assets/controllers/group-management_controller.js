@@ -24,11 +24,6 @@ export default class extends Controller {
                 credentials: 'same-origin'
             });
 
-            if (!response.ok) {
-                const error = await response.json();
-                throw new Error(error.error || 'Upload failed');
-            }
-
             const data = await response.json();
 
             if (data.success) {
@@ -45,30 +40,14 @@ export default class extends Controller {
                     imageContainer.innerHTML = '';
                     imageContainer.appendChild(newImage);
                 }
-
-                // Afficher un message de succès
-                const event = new CustomEvent('notify', {
-                    detail: { message: 'Image mise à jour avec succès', type: 'success' }
-                });
-                window.dispatchEvent(event);
             }
         } catch (error) {
             console.error('Upload error:', error);
-            const event = new CustomEvent('notify', {
-                detail: { message: error.message || 'Erreur lors de l\'upload', type: 'error' }
-            });
-            window.dispatchEvent(event);
         }
     }
 
     edit() {
         window.location.href = `/middle/group-member/edit/${this.groupId}`;
-    }
-
-    confirmDelete() {
-        if (confirm('Êtes-vous sûr de vouloir supprimer ce groupe ?')) {
-            window.location.href = `/middle/group-member/delete/${this.groupId}`;
-        }
     }
 
     get groupId() {

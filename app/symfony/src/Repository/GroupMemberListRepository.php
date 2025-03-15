@@ -26,7 +26,7 @@ class GroupMemberListRepository extends ServiceEntityRepository
     public function listMemberByGroup(GroupMember $group): array
     {
         return $this->createQueryBuilder(self::ALIAS)
-            ->leftJoin(self::ALIAS . '.groupe', 'groupe')
+            ->leftJoin(self::ALIAS.'.groupe', 'groupe')
             ->where('groupe = :groupe')
             ->setParameter('groupe', $group)
             ->getQuery()
@@ -36,8 +36,8 @@ class GroupMemberListRepository extends ServiceEntityRepository
     public function ifMemberIsset(GroupMember $groupMember, User $member): ?GroupMemberList
     {
         return $this->createQueryBuilder(self::ALIAS)
-            ->leftJoin(self::ALIAS . '.groupe', 'g')
-            ->leftJoin(self::ALIAS . '.member', 'm')
+            ->leftJoin(self::ALIAS.'.groupe', 'g')
+            ->leftJoin(self::ALIAS.'.member', 'm')
             ->andWhere('g.id = :group')
             ->andWhere('m.id = :member')
             ->setParameter('group', $groupMember->getId())
@@ -46,6 +46,9 @@ class GroupMemberListRepository extends ServiceEntityRepository
             ->getOneOrNullResult();
     }
 
+    /**
+     * @return array<string, int>
+     */
     public function getGroupStatistics(GroupMember $group): array
     {
         $conn = $this->getEntityManager()->getConnection();
@@ -71,22 +74,28 @@ class GroupMemberListRepository extends ServiceEntityRepository
             'active_members' => 0,
             'new_members' => 0,
             'men_count' => 0,
-            'women_count' => 0
+            'women_count' => 0,
         ];
     }
 
+    /**
+     * @return array<int, GroupMemberList>
+     */
     public function getMembersWithStats(GroupMember $group): array
     {
         return $this->createQueryBuilder(self::ALIAS)
             ->select(self::ALIAS, 'm')
-            ->leftJoin(self::ALIAS . '.groupe', 'g')
-            ->leftJoin(self::ALIAS . '.member', 'm')
+            ->leftJoin(self::ALIAS.'.groupe', 'g')
+            ->leftJoin(self::ALIAS.'.member', 'm')
             ->where('g = :groupe')
             ->setParameter('groupe', $group)
             ->getQuery()
             ->getResult();
     }
 
+    /**
+     * @return array<int, int>
+     */
     public function getMembershipGrowth(GroupMember $group): array
     {
         $conn = $this->getEntityManager()->getConnection();
@@ -105,14 +114,12 @@ class GroupMemberListRepository extends ServiceEntityRepository
         $stmt = $conn->prepare($sql);
         $result = $stmt->executeQuery(['groupId' => $group->getId()]);
 
-        // Initialiser un tableau avec tous les mois à 0
         $monthlyData = array_fill(1, 12, 0);
 
-        // Remplir avec les données réelles
         while ($row = $result->fetchAssociative()) {
-            $monthlyData[$row['month']] = (int)$row['member_count'];
+            $monthlyData[$row['month']] = (int) $row['member_count'];
         }
 
-        return array_values($monthlyData); // Retourner juste les valeurs dans l'ordre
+        return array_values($monthlyData);
     }
 }
