@@ -2,6 +2,7 @@
 
 namespace App\Twig\Runtime;
 
+use App\Entity\GroupMember;
 use App\Entity\User;
 use Twig\Extension\RuntimeExtensionInterface;
 
@@ -17,5 +18,10 @@ class AvatarRuntime implements RuntimeExtensionInterface
     public function showAvatar(User $user): string
     {
         return self::AVATAR_PATH.$user->getFirstName().'+'.$user->getLastName();
+    }
+
+    public function showLogo(GroupMember $groupMember): string
+    {
+        return self::AVATAR_PATH.$groupMember->getName();
     }
 }

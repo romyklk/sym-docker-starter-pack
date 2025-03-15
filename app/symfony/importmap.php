@@ -28,4 +28,7 @@ return [
     'stimulus-use' => [
         'version' => '0.52.3',
     ],
+    'chart.js' => [
+        'version' => '3.9.1',
+    ],
 ];

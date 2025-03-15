@@ -1,0 +1,128 @@
+<div class="group__panel" data-group-tabs-target="panel">
+
+    {{ include('middle/group-member-list/_group_stats_tab.html.twig') }}
+
+    <section class="mt-5">
+        <h3 class="group__management-title">Gestion</h3>
+        <div class="group__management" data-controller="group-management" data-upload-url="{{ path('app_middle_group-member-list_upload_picture', {id: groupMember.id}) }}" data-group-id="{{ groupMember.id }}">
+            <div class="group__management-content">
+                <div class="group__management-left">
+                    <div class="group__management-image-container">
+                        {% if groupMember.picture %}
+                            <img src="{{ vich_uploader_asset(groupMember, 'pictureFile') }}" alt="{{ groupMember.name }}" class="group__management-image">
+                        {% else %}
+                            <div class="group__management-image-placeholder">
+                                <img src="{{ show_logo(groupMember) }}" alt="groupe-{{ groupMember.name }}" class="group__management-image">
+                            </div>
+                        {% endif %}
+                        <button class="group__management-upload" data-action="group-management#triggerFileUpload">
+                            <i class="mdi mdi-camera"></i>
+                            <input type="file" class="hidden-file-input" data-group-management-target="fileInput" data-action="change->group-management#handleFileUpload" accept="image/*">
+                        </button>
+                    </div>
+                </div>
+
+                <div class="group__management-right">
+                    <div class="group__management-actions" data-controller="group-edit" data-group-edit-url-value="{{ path('app_middle_group-member_edit_group', {id: groupMember.id}) }}">
+                        <button class="group__management-action-btn" data-action="group-edit#editGroupe">
+                            <i class="mdi mdi-pencil"></i>
+                        </button>
+
+                        <!-- Modal d'édition du groupe -->
+                        <div class="group__members_edit-modal fade" tabindex="-1" data-group-edit-target="modal">
+                            <div class="group__members_edit-overlay"></div>
+                            <div class="group__members_edit-dialog">
+                                <div class="group__members_edit-content">
+                                    <div class="group__members_edit-header">
+                                        <h3 class="group__members_edit-title">Modifier le groupe {{ groupMember.name }}</h3>
+                                        <button type="button" class="group__members_edit-close" data-action="group-edit#closeModal">
+                                            <i class="mdi mdi-close"></i>
+                                        </button>
+                                    </div>
+                                    <form data-group-edit-target="form" data-action="submit->group-edit#submitForm">
+                                        <div class="group__members_edit-body">
+                                            <div class="form-group">
+                                                <label for="name" class="form-label">Nom du groupe</label>
+                                                <input type="text" id="name" name="name" class="form-control" value="{{ groupMember.name }}" required>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="description" class="form-label">Description</label>
+                                                <textarea id="description" name="description" class="form-control" rows="4">{{ groupMember.description }}</textarea>
+                                            </div>
+                                        </div>
+                                        <div class="group__members_edit-footer">
+                                            <button type="button" class="group__members_edit-btn group__members_edit-btn--cancel" data-action="group-edit#closeModal">Annuler</button>
+                                            <button type="submit" class="group__members_edit-btn group__members_edit-btn--confirm">
+                                                <i class="mdi mdi-content-save"></i>
+                                                Enregistrer
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div data-controller="group-delete" data-group-delete-delete-url-value="{{ path('app_middle_group-member_delete', {id: groupMember.id}) }}">
+                            <button type="button" class="group__management-action-btn group__management-action-btn--danger" data-action="group-delete#openModal">
+                                <i class="mdi mdi-delete"></i>
+                            </button>
+
+                            <!-- Modal de suppression du groupe -->
+                            <div class="delete-modal fade" tabindex="-1" data-group-delete-target="modal">
+                                <div class="delete-modal__dialog">
+                                    <div class="delete-modal__content">
+                                        <div class="delete-modal__icon">
+                                            <i class="mdi mdi-alert-circle-outline"></i>
+                                        </div>
+                                        <div class="delete-modal__body">
+                                            <h3 class="delete-modal__title">Êtes-vous sûr de vouloir supprimer le groupe "<span class="text-warning">{{ groupMember.name }}</span>" ?</h3>
+                                            <p class="delete-modal__text">Cette action est irréversible.</p>
+                                        </div>
+                                        <div class="delete-modal__footer">
+                                            <button type="button" class="delete-modal__btn delete-modal__btn--cancel" data-action="group-delete#closeModal">
+                                                Annuler
+                                            </button>
+                                            <button type="button" class="delete-modal__btn delete-modal__btn--confirm" data-action="group-delete#deleteGroup">
+                                                <i class="mdi mdi-delete"></i>
+                                                Supprimer
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="group__management-details">
+                        <div class="group__management-field">
+                            <span class="group__management-label">Nom du groupe</span>
+                            <h3 class="group__management-value">{{ groupMember.name }}</h3>
+                        </div>
+
+                        <div class="group__management-field">
+                            <span class="group__management-label">Description</span>
+                            <p class="group__management-value">{{ groupMember.description ?: 'Aucune description' }}</p>
+                        </div>
+
+                        <div class="group__management-field">
+                            <span class="group__management-label">Date de création</span>
+                            <p class="group__management-value">{{ groupMember.createdAt|date('d/m/Y') }}</p>
+                        </div>
+
+                        <div class="group__management-meta">
+                            <div class="group__management-stat">
+                                <i class="mdi mdi-account-circle"></i>
+                                <span>Gérer par Jean-Pierre</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+</div>
+
+<style>
+
+</style>

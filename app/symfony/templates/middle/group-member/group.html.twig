@@ -1,0 +1,124 @@
+{% extends 'base_app.html.twig' %}
+
+{% block title %}
+    {{ 'app.group-member.title'|trans }}
+{% endblock %}
+
+{% block content %}
+    <div class="group__header" data-controller="group-form">
+        <h1 class="group__title">{{ 'app.group-member.title'|trans }}</h1>
+        <button type="button" class="group__add-btn" data-action="click->group-form#openModal">
+            <i class="mdi mdi-plus-circle"></i>
+            {{ 'app.group-member.btn.show_form'|trans }}
+        </button>
+        <div class="modal-custom" data-group-form-target="modal">
+            <div class="modal-custom__content">
+                <div class="modal-custom__header">
+                    <h5 class="modal-custom__title">{{ 'app.group-member.title_edit'|trans }}</h5>
+                    <button type="button" class="btn-close" data-action="group-form#closeModal"></button>
+                </div>
+                <div class="modal-custom__body">
+                    {{ form_start(form, {
+                        attr: {
+                            class: 'needs-validation modal-custom__form',
+                            'data-group-form-target': 'form',
+                            'data-action': 'submit->group-form#submitForm',
+                        },
+                    }) }}
+                    <div class="form-group">
+                        {{ form_label(form.name, 'Nom du groupe') }}
+                        {{ form_widget(form.name, {
+                            attr: {
+                                class: 'form-control',
+                                placeholder: 'Ex: Groupe de prière',
+                            },
+                        }) }}
+                    </div>
+                    <div class="form-group">
+                        {{ form_label(form.description, 'Description') }}
+                        {{ form_widget(form.description, {
+                            attr: {
+                                class: 'form-control',
+                                placeholder: 'Décrivez brièvement le groupe...',
+                                rows: 3,
+                            },
+                        }) }}
+                    </div>
+                    <div class="form-group">
+                        <div class="form-file">
+                            <label class="form-file__label">
+                                <i class="mdi mdi-cloud-upload form-file__icon"></i>
+                                <span class="form-file__text">Glissez et déposez une image </span>
+                                {{ form_widget(form.pictureFile, {
+                                    attr: {
+                                        class: 'form-file__input',
+                                        accept: 'image/*',
+                                        'data-action': 'change->group-form#previewImage',
+                                    },
+                                }) }}
+                            </label>
+                            <div class="form-file__preview" data-group-form-target="preview"></div>
+                        </div>
+                    </div>
+                    <div class="modal-custom__footer">
+                        <button type="button" class="btn btn-secondary" data-action="group-form#closeModal">
+                            {{ 'app.common.cancel'|trans }}
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="mdi mdi-content-save me-2"></i>
+                            {{ 'app.group-member.btn.add'|trans }}
+                        </button>
+                    </div>
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="group__grid">
+        {% for groupMember in groupMembers %}
+            <div class="group__card">
+                <div class="group__card-header" style="background: {{ groupMember.typecolor }}">
+                    <h3 class="group__card-title text-white">{{ groupMember.name }}</h3>
+                    {% if groupMember.picture %}
+                        <img src="{{ vich_uploader_asset(groupMember, 'pictureFile') }}" class="group__card-image" alt="{{ groupMember.name }}">
+                    {% else %}
+                        <img src="{{ show_logo(groupMember) }}" class="group__card-image" alt="{{ groupMember.name }}">
+                    {% endif %}
+                </div>
+                <div class="group__card-body">
+                    <p class="group__card-description">{{ groupMember.description|word_limit(15) }}</p>
+
+                    {% if groupMember.groupMemberLists|length > 0 %}
+                        <div class="group__members">
+                            {% set randomMembers = groupMember.groupMemberLists|shuffle|slice(0, 3) %}
+                            {% for member in randomMembers %}
+                                {% if member.member.picture %}
+                                    <img src="{{ vich_uploader_asset(member.member, 'pictureFile') }}" class="group__member-avatar" alt="{{ member.member.userIdentifier }}">
+                                {% else %}
+                                    <img src="{{ show_avatar(member.member) }}" class="group__member-avatar" alt="{{ member.member.userIdentifier }}">
+                                {% endif %}
+                            {% endfor %}
+                            {% if groupMember.groupMemberLists|length > 3 %}
+                                <div class="group__member-count">+{{ groupMember.groupMemberLists|length - 3 }}</div>
+                            {% endif %}
+                        </div>
+                    {% else %}
+                        <p class="text-muted">{{ 'app.group-member.group.no_members'|trans }}</p>
+                    {% endif %}
+                </div>
+                <div class="group__card-footer">
+                    <a href="{{ path('app_middle_group-member-list_list', {id: groupMember.id}) }}" class="group__btn group__btn--primary">
+                        <i class="mdi mdi-eye me-1"></i>
+                        {{ 'app.group-member.group.action'|trans }}
+                    </a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination-custom">
+        {{ knp_pagination_render(groupMembers, 'pagination/custom_pagination.html.twig') }}
+    </div>
+{% endblock %}

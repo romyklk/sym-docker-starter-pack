@@ -4,12 +4,15 @@ namespace App\Manager;
 
 use App\Entity\GroupMember;
 use App\Entity\GroupMemberList;
+use App\Enum\GenderEnum;
 use App\Repository\ExpenseRepository;
 use App\Repository\GroupMemberListRepository;
 use App\Service\FlashMessageService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
+use Symfony\UX\Chartjs\Builder\ChartBuilderInterface;
+use Symfony\UX\Chartjs\Model\Chart;
 
 class GroupMemberListManager extends BaseManager
 {
@@ -70,11 +73,11 @@ class GroupMemberListManager extends BaseManager
     public function create(GroupMemberList $groupMemberList): void
     {
         if ($this->groupMemberListRepository->ifMemberIsset($groupMemberList->getGroupe(), $groupMemberList->getMember())) {
-            $this->flashMessageService->addFlashMessage(FlashMessageService::TYPE_WARNING, 'group_member_list.create.error');
+            $this->flashMessageService->addFlashMessage(FlashMessageService::TYPE_WARNING, 'app.group-member-list.action.create.warning');
         } else {
             $this->entityManager->persist($groupMemberList);
             $this->entityManager->flush();
-            $this->flashMessageService->addFlashMessage(FlashMessageService::TYPE_SUCCESS, 'group_member_list.create.success');
+            $this->flashMessageService->addFlashMessage(FlashMessageService::TYPE_SUCCESS, 'app.group-member-list.action.create.success');
         }
     }
 
@@ -82,7 +85,7 @@ class GroupMemberListManager extends BaseManager
     {
         $this->entityManager->flush();
 
-        $this->flashMessageService->addFlashMessage(FlashMessageService::TYPE_SUCCESS, 'group_member_list.update.success');
+        $this->flashMessageService->addFlashMessage(FlashMessageService::TYPE_SUCCESS, 'app.group-member-list.action.update.success');
     }
 
     public function delete(GroupMemberList $groupMemberList): void
@@ -90,6 +93,83 @@ class GroupMemberListManager extends BaseManager
         $this->entityManager->remove($groupMemberList);
         $this->entityManager->flush();
 
-        $this->flashMessageService->addFlashMessage(FlashMessageService::TYPE_SUCCESS, 'group_member_list.delete.success');
+        $this->flashMessageService->addFlashMessage(FlashMessageService::TYPE_SUCCESS, 'app.group-member-list.action.delete.success');
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function getGroupStats(GroupMember $group, ChartBuilderInterface $chartBuilder): array
+    {
+        $members = $this->listByGroup($group);
+
+        $totalMembers = count($members);
+
+        $menCount = count(array_filter($members, function ($member) {
+            return GenderEnum::MAN === $member->getMember()->getGender();
+        }));
+
+        $womenCount = count(array_filter($members, function ($member) {
+            return GenderEnum::WOMAN === $member->getMember()->getGender();
+        }));
+
+        $genderRatio = ($totalMembers > 0) ? ($menCount / $totalMembers) * 100 : 0;
+
+        $activeMembers = count(array_filter($members, function ($member) {
+            return $member->getMember()->isEnabled();
+        }));
+
+        $newMembers = count(array_filter($members, function ($member) {
+            return $member->getCreatedAt() > new \DateTime('-30 days');
+        }));
+
+        $membershipData = $this->groupMemberListRepository->getMembershipGrowth($group);
+
+        $membershipChart = $chartBuilder->createChart(Chart::TYPE_LINE);
+        $membershipChart->setData([
+            'labels' => [
+                'Janvier',
+                'Février',
+                'Mars',
+                'Avril',
+                'Mai',
+                'Juin',
+                'Juillet',
+                'Août',
+                'Septembre',
+                'Octobre',
+                'Novembre',
+                'Décembre',
+            ],
+            'datasets' => [[
+                'label' => 'Croissance des membres',
+                'data' => $membershipData,
+                'borderColor' => 'rgb(79, 70, 229)',
+                'tension' => 0.4,
+                'fill' => true,
+                'backgroundColor' => 'rgba(79, 70, 229, 0.1)',
+            ]],
+        ]);
+
+        $genderChart = $chartBuilder->createChart(Chart::TYPE_PIE);
+        $genderChart->setData([
+            'labels' => ['Hommes', 'Femmes'],
+            'datasets' => [[
+                'data' => [$menCount, $womenCount],
+                'backgroundColor' => [
+                    'rgba(79, 70, 229, 0.8)',
+                    'rgba(236, 72, 153, 0.8)',
+                ],
+            ]],
+        ]);
+
+        return [
+            'totalMembers' => $totalMembers,
+            'activeMembers' => $activeMembers,
+            'newMembers' => $newMembers,
+            'genderRatio' => round($genderRatio),
+            'membershipChart' => $membershipChart,
+            'genderChart' => $genderChart,
+        ];
     }
 }

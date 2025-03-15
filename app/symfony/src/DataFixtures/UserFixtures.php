@@ -237,12 +237,15 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
         $password = $this->passwordHasher->hashPassword(new User(), self::PASSWORD);
 
         foreach ($users as $index => $user) {
+            // Randomize the gender
+            $gender = 0 === rand(0, 1) ? GenderEnum::MAN : GenderEnum::WOMAN;
+
             $newUser = new User();
             $newUser->setFirstName($user['firstName']);
             $newUser->setLastName($user['lastName']);
             $newUser->setUsername($user['username']);
             $newUser->setRole(RoleEnum::ROLE_USER);
-            $newUser->setGender(GenderEnum::MAN);
+            $newUser->setGender($gender);
             $newUser->setEnabled(true);
             $newUser->setEmail($user['username']);
             $newUser->setPassword($password);

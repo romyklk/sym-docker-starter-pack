@@ -11,13 +11,8 @@ export default class extends Controller {
     }
 
     handleSubmit(event) {
-        // Prevent default form submission
         event.preventDefault();
-
-        // Get form data
         const formData = new FormData(this.element);
-
-        // Submit form using fetch
         fetch(this.element.action, {
             method: 'POST',
             body: formData,
@@ -27,7 +22,6 @@ export default class extends Controller {
             redirect: 'follow'
         })
             .then(response => {
-                // If response redirected, get the URL from meta tag or use default
                 if (response.redirected) {
                     const redirectMeta = document.querySelector('meta[name="redirect-url"]');
                     window.location.href = redirectMeta ? redirectMeta.getAttribute('content') : '/middle/member/list';
@@ -36,13 +30,11 @@ export default class extends Controller {
                 return response.text();
             })
             .then(html => {
-                if (!html) return; // Skip if we already redirected
-                
-                // Create a temporary element to parse the response
+                if (!html) return; 
+
                 const parser = new DOMParser();
                 const doc = parser.parseFromString(html, 'text/html');
 
-                // Check for validation errors
                 const newForm = doc.querySelector('form');
                 if (newForm) {
                     this.element.innerHTML = newForm.innerHTML;
@@ -71,7 +63,7 @@ export default class extends Controller {
         this.previewTarget.src = '#';
     }
 
-    // Handle drag and drop
+
     dragover(event) {
         event.preventDefault();
         this.element.classList.add('dragover');

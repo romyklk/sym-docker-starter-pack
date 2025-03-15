@@ -395,6 +395,43 @@ app:
         contact: "Contact"
         login: "Sign in"
         logout: "Sign out"
+    group-member:
+        title: "Group Management"
+        title_edit: "Edit Group Member"
+        btn:
+            show_form: "Show Form"
+            add: "Add"
+        group:
+            list: "Members"
+            name: "Group name"
+            description: "Group description"
+            number: "Number of members"
+            no_members: "No members"
+            action: "Manage"
+        profile_picture:
+            label: "Group profile picture"
+            help: "Click or drop your picture here"
+            delete: "Delete Group picture"
+    group-member-list:
+            title: "Groups"
+            table-header:
+                member: "Member List"
+            btn:
+                add: "Add to group"
+            action:
+                    create:
+                        success : "Member has been added to the group successfully"
+                        error: "Error adding member to the group"
+                        warning: "This member is already in the group"
+                    delete:
+                        success: "Member has been removed from the group successfully"
+                        error: "Error removing member from the group"
+                        warning: "This member is not in the group"
+                    update:
+                        success: "Member has been updated successfully"
+                        error: "Error updating member"
+                        warning: "This member is not in the group"
+
 form:
     gender:
         man: "Male"

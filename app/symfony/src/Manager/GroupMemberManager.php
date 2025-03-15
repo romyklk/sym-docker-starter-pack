@@ -40,7 +40,8 @@ class GroupMemberManager extends BaseManager
 
     public function delete(GroupMember $groupMember): void
     {
-        $this->entityManager->remove($groupMember);
+        $groupMember->setDeletedAt(new \DateTime());
+        $this->entityManager->persist($groupMember);
         $this->entityManager->flush();
 
         $this->flashMessageService->addFlashMessage(FlashMessageService::TYPE_SUCCESS, 'group_member.delete.success');
