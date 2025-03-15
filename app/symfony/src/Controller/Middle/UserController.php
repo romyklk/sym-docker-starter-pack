@@ -22,7 +22,8 @@ final class UserController extends AbstractController
     public function __construct(
         private readonly UserRegisterManager $userRegisterManager,
         private readonly TranslatorInterface $translator,
-    ) {}
+    ) {
+    }
 
     #[Route('/{token}/register', name: 'register')]
     public function register(
