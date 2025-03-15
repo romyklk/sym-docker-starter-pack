@@ -1,86 +1,82 @@
 <div class="group__panel" data-group-tabs-target="panel">
-	<div class="group__members-section" data-controller="member-selector">
-		<div class="group__members-header">
-			<h3 class="group__members-title">{{ groupMember.name }}</h3>
-			<button type="button" class="group__members-action-btn" data-action="member-selector#openModal">
-				<i class="mdi mdi-plus"></i>
-				<span>Ajouter un membre</span>
-			</button>
-		</div>
+    <div class="group__members-section" data-controller="member-selector">
+        <div class="group__members-header">
+            <h3 class="group__members-title">{{ groupMember.name }}</h3>
+            <button type="button" class="group__members-action-btn" data-action="member-selector#openModal">
+                <i class="mdi mdi-plus"></i>
+                <span>Ajouter un membre</span>
+            </button>
+        </div>
 
-		<!-- Modal pour l'ajout de membre -->
-		<div class="group__members-modal" data-member-selector-target="modal">
-			<div class="group__members-modal-content">
-				<div class="group__members-modal-header">
-					<h4 class="group__members-modal-title">Ajouter un membre</h4>
-					<button type="button" class="group__members-modal-close" data-action="member-selector#closeModal">
-						<i class="mdi mdi-close"></i>
-					</button>
-				</div>
+        <!-- Modal pour l'ajout de membre -->
+        <div class="group__members-modal" data-member-selector-target="modal">
+            <div class="group__members-modal-content">
+                <div class="group__members-modal-header">
+                    <h4 class="group__members-modal-title">Ajouter un membre</h4>
+                    <button type="button" class="group__members-modal-close" data-action="member-selector#closeModal">
+                        <i class="mdi mdi-close"></i>
+                    </button>
+                </div>
 
-				<div class="group__members-modal-body">
-					{{ form_start(form, {attr: {class: 'group__members-form', 'data-action': 'submit->member-selector#submitForm'}}) }}
-					<div class="group__members-select-wrapper">
-						{{ form_widget(form.member, {
+                <div class="group__members-modal-body">
+                    {{ form_start(form, {attr: {class: 'group__members-form', 'data-action': 'submit->member-selector#submitForm'}}) }}
+                    <div class="group__members-select-wrapper">
+                        {{ form_widget(form.member, {
                                             attr: {
                                                 class: 'group__members-select',
                                                 size: '8',
                                             },
                                         }) }}
-					</div>
-					<div class="group__members-modal-footer">
-						<button type="button" class="group__members-btn group__members-btn--cancel" data-action="member-selector#closeModal">
-							Annuler
-						</button>
-						<button type="submit" class="group__members-btn group__members-btn--submit">
-							<i class="mdi mdi-check"></i>
-							Ajouter
-						</button>
-					</div>
-					{{ form_end(form) }}
-				</div>
-			</div>
-		</div>
+                    </div>
+                    <div class="group__members-modal-footer">
+                        <button type="button" class="group__members-btn group__members-btn--cancel" data-action="member-selector#closeModal">
+                            Annuler
+                        </button>
+                        <button type="submit" class="group__members-btn group__members-btn--submit">
+                            <i class="mdi mdi-check"></i>
+                            Ajouter
+                        </button>
+                    </div>
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
 
-		<!-- Liste des membres -->
-		<div class="group__members-grid">
-			{% for groupMemberList in groupMemberLists %}
-				<div class="group__member-card">
-					<div class="group__member-content">
-						<img src="{{ groupMemberList.member.picture ? vich_uploader_asset(groupMemberList.member, 'pictureFile') : show_avatar(groupMemberList.member) }}" class="group__member-avatar" alt="{{ groupMemberList.member.picture}}">
+        <!-- Liste des membres -->
+        <div class="group__members-grid">
+            {% for groupMemberList in groupMemberLists %}
+                <div class="group__member-card">
+                    <div class="group__member-content">
+                        <img src="{{ groupMemberList.member.picture ? vich_uploader_asset(groupMemberList.member, 'pictureFile') : show_avatar(groupMemberList.member) }}" class="group__member-avatar" alt="{{ groupMemberList.member.picture }}">
 
-						<div class="group__member-info">
-							<h4 class="group__member-name">{{ groupMemberList.member.userIdentifier }}</h4>
-							{% set memberForDelete = groupMemberList.member.userIdentifier %}
+                        <div class="group__member-info">
+                            <h4 class="group__member-name">{{ groupMemberList.member.userIdentifier }}</h4>
+                            {% set memberForDelete = groupMemberList.member.userIdentifier %}
 
-							<ul class="group__member-details">
-								<li class="group__member-detail">
-									<i class="mdi mdi-email"></i>
-									<span>{{ groupMemberList.member.email }}</span>
-								</li>
-								{% if groupMemberList.member.phone %}
-									<li class="group__member-detail">
-										<i class="mdi mdi-phone"></i>
-										<span>{{ groupMemberList.member.phone }}</span>
-									</li>
-								{% endif %}
-							</ul>
-						</div>
+                            <ul class="group__member-details">
+                                <li class="group__member-detail">
+                                    <i class="mdi mdi-email"></i>
+                                    <span>{{ groupMemberList.member.email }}</span>
+                                </li>
+                                {% if groupMemberList.member.phone %}
+                                    <li class="group__member-detail">
+                                        <i class="mdi mdi-phone"></i>
+                                        <span>{{ groupMemberList.member.phone }}</span>
+                                    </li>
+                                {% endif %}
+                            </ul>
+                        </div>
 
-						<div class="group__member-actions">
-							<button class="group__member-btn group__member-btn--delete" data-controller="delete-confirm" data-action="delete-confirm#open" data-delete-confirm-url-template-value="{{ path('app_middle_group-member-list_delete', {id: 'MEMBER_ID'}) }}" data-member-id="{{ groupMemberList.id }}">
-								<i class="mdi mdi-delete"></i>
-							</button>
-						</div>
-					</div>
-				</div>
-			{% endfor %}
-		</div>
-		<!-- Pagination -->
-		{{ knp_pagination_render(groupMemberLists, 'pagination/custom_pagination.html.twig') }}
-	</div>
+                        <div class="group__member-actions">
+                            <button class="group__member-btn group__member-btn--delete" data-controller="delete-confirm" data-action="delete-confirm#open" data-delete-confirm-url-template-value="{{ path('app_middle_group-member-list_delete', {id: 'MEMBER_ID'}) }}" data-member-id="{{ groupMemberList.id }}">
+                                <i class="mdi mdi-delete"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        <!-- Pagination -->
+        {{ knp_pagination_render(groupMemberLists, 'pagination/custom_pagination.html.twig') }}
+    </div>
 </div>
-
-
-
-

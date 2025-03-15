@@ -40,7 +40,6 @@ class GroupMemberManager extends BaseManager
 
     public function delete(GroupMember $groupMember): void
     {
-
         $groupMember->setDeletedAt(new \DateTime());
         $this->entityManager->persist($groupMember);
         $this->entityManager->flush();

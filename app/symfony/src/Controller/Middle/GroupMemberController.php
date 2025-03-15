@@ -2,17 +2,17 @@
 
 namespace App\Controller\Middle;
 
-use App\Entity\User;
 use App\Entity\GroupMember;
+use App\Entity\User;
 use App\Form\GroupMemberType;
 use App\Manager\GroupMemberManager;
 use Knp\Component\Pager\PaginatorInterface;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 
 #[Route('/middle/group-member', name: 'app_middle_group-member_')]
 #[IsGranted('VIEW_ENTITE')]
@@ -21,7 +21,8 @@ final class GroupMemberController extends AbstractController
     public function __construct(
         public GroupMemberManager $groupMemberManager,
         private PaginatorInterface $paginator,
-    ) {}
+    ) {
+    }
 
     #[Route('/list', name: 'list')]
     public function list(Request $request): Response
@@ -62,27 +63,20 @@ final class GroupMemberController extends AbstractController
         ]);
     }
 
-    #[Route('/edit/{id}', name: 'edit')]
-    public function edit(GroupMember $groupMember, Request $request): Response
+    #[Route('/edit/{id}/group', name: 'edit_group', methods: ['POST'])]
+    public function editGroup(GroupMember $groupMember, Request $request): JsonResponse
     {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
             throw $this->createAccessDeniedException();
         }
 
-        $form = $this->createForm(GroupMemberType::class, $groupMember);
-        $form->handleRequest($request);
+        $groupMember->setName($request->request->get('name'));
+        $groupMember->setDescription($request->request->get('description'));
 
-        if ($form->isSubmitted() && $form->isValid()) {
-            $this->groupMemberManager->create($groupMember);
+        $this->groupMemberManager->create($groupMember);
 
-            return $this->redirectToRoute('app_middle_group-member_list');
-        }
-
-        return $this->render('middle/group-member/edit.html.twig', [
-            'groupMember' => $groupMember,
-            'form' => $form,
-        ]);
+        return new JsonResponse(['success' => true]);
     }
 
     #[Route('/delete/{id}', name: 'delete', methods: ['DELETE'])]
@@ -98,6 +92,7 @@ final class GroupMemberController extends AbstractController
         // Retourner une réponse JSON avec les bons headers
         $response = new JsonResponse(['success' => true]);
         $response->headers->set('Content-Type', 'application/json');
+
         return $response;
     }
 }
