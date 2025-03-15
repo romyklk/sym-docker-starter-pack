@@ -1,4 +1,4 @@
-{% extends "@DHAuditor/layout.html.twig" %}
+{% extends '@DHAuditor/layout.html.twig' %}
 
 {% import '@DHAuditor/Audit/helpers/helper.html.twig' as helper %}
 
@@ -7,7 +7,7 @@
 {% block dh_auditor_header %}
     <nav class="bg-white border border-gray-200 rounded flex" aria-label="Breadcrumb">
         <ol role="list" class="w-full mx-auto px-4 flex space-x-4 sm:px-6 lg:px-6">
-            {% include 'bundles/DHAuditorBundle/_header_links.html.twig' %}
+            {{ include('bundles/DHAuditorBundle/_header_links.html.twig') }}
 
             <li class="flex flex-grow items-center justify-between">
                 <div class="flex items-center">
@@ -60,7 +60,7 @@
                 {% for entry in entries %}
                     {% set i = i + 1 %}
                     <li>
-                        {{ include('@DHAuditor/Audit/entry.html.twig', {'entry': entry, 'is_last': i >= amount}) }}
+                        {{ include('@DHAuditor/Audit/entry.html.twig', {entry: entry, is_last: i >= amount}) }}
                     </li>
                 {% endfor %}
             </ul>

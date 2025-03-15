@@ -36,7 +36,6 @@ final class GroupMemberListController extends AbstractController
         GroupMember $groupMember,
         Request $request,
     ): Response {
-        
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
             throw $this->createAccessDeniedException();
