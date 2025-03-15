@@ -14,18 +14,14 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Security\Http\Attribute\CurrentUser;
-use Symfony\Component\Serializer\SerializerInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
-use Knp\Component\Pager\PaginatorInterface;
 
 #[Route('/user', name: 'app_middle_user_')]
 final class UserController extends AbstractController
 {
     public function __construct(
         private readonly UserRegisterManager $userRegisterManager,
-        private readonly SerializerInterface $serializer,
         private readonly TranslatorInterface $translator,
-        private readonly PaginatorInterface $paginator,
     ) {}
 
     #[Route('/{token}/register', name: 'register')]
