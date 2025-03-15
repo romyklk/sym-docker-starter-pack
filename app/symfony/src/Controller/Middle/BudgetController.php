@@ -6,6 +6,7 @@ use App\Entity\Budget;
 use App\Entity\User;
 use App\Form\BudgetType;
 use App\Manager\BudgetManager;
+use App\Service\PdfGeneratorService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -16,7 +17,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 #[IsGranted('VIEW_ENTITE')]
 final class BudgetController extends AbstractController
 {
-    public function __construct(public BudgetManager $budgetManager)
+    public function __construct(public BudgetManager $budgetManager, private PdfGeneratorService $pdfGeneratorService)
     {
     }
 
@@ -43,6 +44,7 @@ final class BudgetController extends AbstractController
 
         $budget = new Budget();
         $budget->setEntity($currentUser->getEntite());
+        $budget->setCreatedBy($currentUser);
         $form = $this->createForm(BudgetType::class, $budget);
         $form->handleRequest($request);
 
@@ -77,6 +79,25 @@ final class BudgetController extends AbstractController
 
         return $this->render('middle/budget/edit.html.twig', [
             'budget' => $budget,
+        ]);
+    }
+
+    #[Route('/pdf/{id}', name: 'pdf')]
+    public function downloadExpensePdf(Budget $budget): Response
+    {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            return $this->redirectToRoute('app_middle_member_list');
+        }
+
+        $pdf = $this->pdfGeneratorService->generatePdf(
+            strtoupper($budget->getName()),
+            'middle/budget/pdf.html.twig',
+            ['budget' => $budget]
+        );
+
+        return new Response($pdf, Response::HTTP_OK, [
+            'Content-Type' => 'application/pdf',
         ]);
     }
 

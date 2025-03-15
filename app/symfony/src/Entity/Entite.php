@@ -4,10 +4,12 @@ namespace App\Entity;
 
 use App\Entity\Traits\TimestampableTrait;
 use App\Repository\EntiteRepository;
+use DH\Auditor\Provider\Doctrine\Auditing\Annotation\Auditable;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
+#[Auditable]
 #[ORM\Entity(repositoryClass: EntiteRepository::class)]
 class Entite
 {
@@ -34,12 +36,6 @@ class Entite
     private ?Organization $organization = null;
 
     /**
-     * @var Collection<int, StorieEvent>
-     */
-    #[ORM\OneToMany(targetEntity: StorieEvent::class, mappedBy: 'entite')]
-    private Collection $storieEvents;
-
-    /**
      * @var Collection<int, Budget>
      */
     #[ORM\OneToMany(targetEntity: Budget::class, mappedBy: 'entity')]
@@ -51,12 +47,18 @@ class Entite
     #[ORM\OneToMany(targetEntity: GroupMember::class, mappedBy: 'entite')]
     private Collection $groupMembers;
 
+    /**
+     * @var Collection<int, Worship>
+     */
+    #[ORM\OneToMany(targetEntity: Worship::class, mappedBy: 'entity')]
+    private Collection $worships;
+
     public function __construct()
     {
         $this->users = new ArrayCollection();
-        $this->storieEvents = new ArrayCollection();
         $this->budgets = new ArrayCollection();
         $this->groupMembers = new ArrayCollection();
+        $this->worships = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -131,36 +133,6 @@ class Entite
     }
 
     /**
-     * @return Collection<int, StorieEvent>
-     */
-    public function getStorieEvents(): Collection
-    {
-        return $this->storieEvents;
-    }
-
-    public function addStorieEvent(StorieEvent $storieEvent): static
-    {
-        if (!$this->storieEvents->contains($storieEvent)) {
-            $this->storieEvents->add($storieEvent);
-            $storieEvent->setEntite($this);
-        }
-
-        return $this;
-    }
-
-    public function removeStorieEvent(StorieEvent $storieEvent): static
-    {
-        if ($this->storieEvents->removeElement($storieEvent)) {
-            // set the owning side to null (unless already changed)
-            if ($storieEvent->getEntite() === $this) {
-                $storieEvent->setEntite(null);
-            }
-        }
-
-        return $this;
-    }
-
-    /**
      * @return Collection<int, Budget>
      */
     public function getBudgets(): Collection
@@ -214,6 +186,36 @@ class Entite
             // set the owning side to null (unless already changed)
             if ($groupMember->getEntite() === $this) {
                 $groupMember->setEntite(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Worship>
+     */
+    public function getWorships(): Collection
+    {
+        return $this->worships;
+    }
+
+    public function addWorship(Worship $worship): static
+    {
+        if (!$this->worships->contains($worship)) {
+            $this->worships->add($worship);
+            $worship->setEntity($this);
+        }
+
+        return $this;
+    }
+
+    public function removeWorship(Worship $worship): static
+    {
+        if ($this->worships->removeElement($worship)) {
+            // set the owning side to null (unless already changed)
+            if ($worship->getEntity() === $this) {
+                $worship->setEntity(null);
             }
         }
 

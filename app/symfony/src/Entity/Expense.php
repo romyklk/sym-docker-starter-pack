@@ -4,8 +4,10 @@ namespace App\Entity;
 
 use App\Entity\Traits\TimestampableTrait;
 use App\Repository\ExpenseRepository;
+use DH\Auditor\Provider\Doctrine\Auditing\Annotation\Auditable;
 use Doctrine\ORM\Mapping as ORM;
 
+#[Auditable]
 #[ORM\Entity(repositoryClass: ExpenseRepository::class)]
 class Expense
 {
@@ -24,6 +26,12 @@ class Expense
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $note = null;
+
+    #[ORM\ManyToOne(inversedBy: 'expenses')]
+    private ?User $createdBy = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $document = null;
 
     public function getId(): ?int
     {
@@ -62,6 +70,30 @@ class Expense
     public function setNote(?string $note): static
     {
         $this->note = $note;
+
+        return $this;
+    }
+
+    public function getCreatedBy(): ?User
+    {
+        return $this->createdBy;
+    }
+
+    public function setCreatedBy(?User $createdBy): static
+    {
+        $this->createdBy = $createdBy;
+
+        return $this;
+    }
+
+    public function getDocument(): ?string
+    {
+        return $this->document;
+    }
+
+    public function setDocument(?string $document): static
+    {
+        $this->document = $document;
 
         return $this;
     }

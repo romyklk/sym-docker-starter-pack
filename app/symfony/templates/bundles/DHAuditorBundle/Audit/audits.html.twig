@@ -1,0 +1,41 @@
+{% extends "@DHAuditor/layout.html.twig" %}
+
+{% import '@DHAuditor/Audit/helpers/helper.html.twig' as helper %}
+
+{% block dh_auditor_header %}
+    <nav class="bg-white border border-gray-200 rounded flex" aria-label="Breadcrumb">
+        <ol role="list" class="max-w-screen-xl w-full mx-auto px-4 flex space-x-4 sm:px-6 lg:px-6">
+            {% include 'bundles/DHAuditorBundle/_header_links.html.twig' %}
+        </ol>
+    </nav>
+{% endblock %}
+
+{% block dh_auditor_content %}
+    <div class="auditor-audits mb-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+        {% for entity, table in audited %}
+            <a href="{{ path('dh_auditor_show_entity_history', {'entity': helper.namespaceToParam(entity)}) }}" id="audit-entity-{{ entity|escape|split('\\')|last|lower }}" class="auditor-audit bg-white overflow-hidden rounded border border-gray-200 hover:bg-blue-50 hover:border-blue-300 transition-all duration-300 group flex flex-col justify-between">
+                <div class="px-4 py-3 sm:px-4">
+                    <h3 class="text-lg leading-6 text-gray-900">
+                        <code class="text-pink-500">{{ table|escape }}</code>
+                    </h3>
+                    <p class="mt-1 max-w-2xl text-sm text-gray-500">
+                        {{ entity|escape }}
+                    </p>
+                </div>
+                <div class="border-t border-gray-200 px-4 py-2 bg-gray-50 group-hover:bg-blue-100 group-hover:border-blue-200 transition-all duration-300">
+                    <dl class="flex justify-between items-center">
+                        <dt class="text-sm font-medium text-gray-500">
+                            {% set count = reader.createQuery(entity).count()|number_format %}
+                            {{ count == 0 ? 'Aucune' : count }} modification{{ count > 1 ? 's' }}
+                        </dt>
+                        <dd class="text-sm text-gray-900 text-right">
+                            <div class="text-primary">
+                                {% trans from 'auditor' %}audit.audit_details.view_audit{% endtrans %}
+                            </div>
+                        </dd>
+                    </dl>
+                </div>
+            </a>
+        {% endfor %}
+    </div>
+{% endblock dh_auditor_content %}

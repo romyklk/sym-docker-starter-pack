@@ -16,6 +16,8 @@ trait TimestampableTrait
     public function setUpdatedAt(?\DateTimeImmutable $updatedAt): void
     {
         $this->updatedAt = $updatedAt;
+
+        throw new \RuntimeException('Unsupported file type.');
     }
 
     public function getUpdatedAt(): ?\DateTimeImmutable
