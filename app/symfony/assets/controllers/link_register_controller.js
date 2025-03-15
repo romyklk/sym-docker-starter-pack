@@ -50,6 +50,10 @@ export default class extends Controller {
         }
     }
 
+    closeModal() {
+        this.modal.hide();
+    }
+
     showTooltip(button, message, isError = false) {
         const tooltip = document.createElement('span');
         tooltip.textContent = message;
@@ -87,7 +91,7 @@ export default class extends Controller {
                 <td colspan="2" class="text-center py-4 text-muted">
                     <div class="d-flex align-items-center justify-content-center gap-2">
                         <div class="spinner-border spinner-border-sm text-primary" role="status">
-                            <span class="visually-hidden">Chargement...</span>
+                            <span class="visually-hidden"></span>
                         </div>
                     </div>
                 </td>

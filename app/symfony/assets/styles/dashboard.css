@@ -809,3 +809,7 @@ DASHBOARD
 .modal-header .btn-close:hover i {
     transform: scale(1.1);
 }
+
+.form-control{
+    padding: 0 1rem !important;
+}
