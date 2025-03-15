@@ -7,6 +7,7 @@ use App\Entity\GroupMemberList;
 use App\Entity\User;
 use App\Form\GroupMemberListType;
 use App\Manager\GroupMemberListManager;
+use Doctrine\ORM\EntityManagerInterface;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -15,6 +16,8 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Symfony\UX\Chartjs\Builder\ChartBuilderInterface;
+use Symfony\Component\HttpFoundation\JsonResponse;
+use Vich\UploaderBundle\Handler\UploadHandler;
 
 #[Route('/middle/group-member-list', name: 'app_middle_group-member-list_')]
 #[IsGranted('VIEW_ENTITE')]
@@ -24,7 +27,9 @@ final class GroupMemberListController extends AbstractController
         public GroupMemberListManager $groupMemberListManager,
         private PaginatorInterface $paginator,
         private TranslatorInterface $translator,
-        private ChartBuilderInterface $chartBuilder
+        private ChartBuilderInterface $chartBuilder,
+        private EntityManagerInterface $entityManager,
+        private UploadHandler $uploadHandler  // Ajout de l'UploadHandler
     ) {}
 
     #[Route('/list/{id}/group', name: 'list')]
@@ -83,5 +88,26 @@ final class GroupMemberListController extends AbstractController
         $this->groupMemberListManager->delete($groupMemberList);
 
         return $this->redirectToRoute('app_middle_group-member-list_list', ['id' => $groupMemberList->getGroupe()->getId()]);
+    }
+
+    #[Route('/upload-picture/{id}', name: 'upload_picture', methods: ['POST'])]
+    public function uploadPicture(Request $request, GroupMember $groupMember): JsonResponse
+    {
+        try {
+            $file = $request->files->get('pictureFile');
+            if (!$file) {
+                throw new \Exception('Aucun fichier reçu');
+            }
+
+            $groupMember->setPictureFile($file);
+            $this->entityManager->flush();
+
+            return $this->json([
+                'success' => true,
+                'imageUrl' => $request->getUriForPath('/uploads/members/' . $groupMember->getPicture())
+            ]);
+        } catch (\Exception $e) {
+            return $this->json(['success' => false, 'error' => $e->getMessage()], 400);
+        }
     }
 }

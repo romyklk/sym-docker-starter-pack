@@ -1246,16 +1246,35 @@
 	border-radius: 20px;
 	box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
 	overflow: hidden;
+	margin: 1rem;
+}
+
+.group__management-title {
+	font-size: 1.25rem;
+	color: #1E293B;
+	margin: 0 0 1.5rem;
+	font-weight: 600;
+	padding-left: 1rem;
+	border-left: 3px solid var(--indigo);
+	line-height: 1.4;
+	letter-spacing: -0.01em;
+}
+
+.group__management-title::before {
+	content: ' - ';
 }
 
 .group__management-content {
 	display: flex;
-	gap: 3rem;
+	gap: 2rem;
 	padding: 2rem;
+	flex-direction: row;
 }
 
 .group__management-left {
 	flex: 0 0 300px;
+	width: 100%;
+	max-width: 300px;
 }
 
 .group__management-right {
@@ -1263,113 +1282,67 @@
 	position: relative;
 }
 
-.group__management-image-container {
-	position: relative;
-	width: 100%;
-	aspect-ratio: 1;
-	border-radius: 15px;
-	overflow: hidden;
-	background: #f8fafc;
+@media(max-width: 768px) {
+	.group__management {
+		margin: 0.5rem;
+	}
+
+	.group__management-content {
+		flex-direction: column;
+		padding: 1rem;
+	}
+
+	.group__management-left {
+		flex: none;
+		max-width: 100%;
+		margin-bottom: 2rem;
+	}
+
+	.group__management-actions {
+		position: relative;
+		justify-content: flex-end;
+		margin-bottom: 1rem;
+	}
+
+	.group__management-image-container {
+		max-width: 300px;
+		margin: 0 auto;
+	}
+
+	.group__management-field {
+		margin-bottom: 1rem;
+	}
+
+	.group__management-value {
+		font-size: 0.95rem;
+	}
+
+	.group__management-meta {
+		margin-top: 1.5rem;
+		padding-top: 1.5rem;
+	}
 }
 
-.group__management-image {
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
-}
+@media(max-width: 480px) {
+	.group__management-content {
+		padding: 0.75rem;
+	}
 
-.group__management-image-placeholder {
-	width: 100%;
-	height: 100%;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	font-size: 4rem;
-	color: #94a3b8;
-}
+	.group__management-image-container {
+		max-width: 100%;
+	}
 
-.group__management-upload {
-	position: absolute;
-	bottom: 1rem;
-	right: 1rem;
-	width: 40px;
-	height: 40px;
-	border-radius: 50%;
-	background: #4f46e5;
-	color: white;
-	border: none;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	cursor: pointer;
-	transition: all 0.2s ease;
-}
+	.group__management-upload {
+		width: 36px;
+		height: 36px;
+		font-size: 0.9rem;
+	}
 
-.group__management-actions {
-	position: absolute;
-	top: 0;
-	right: 0;
-	display: flex;
-	gap: 0.5rem;
-}
-
-.group__management-action-btn {
-	width: 40px;
-	height: 40px;
-	border-radius: 10px;
-	border: none;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	cursor: pointer;
-	transition: all 0.2s ease;
-	background: #f1f5f9;
-	color: #64748b;
-}
-
-.group__management-action-btn:hover {
-	background: #e2e8f0;
-	color: #0f172a;
-}
-
-.group__management-action-btn--danger:hover {
-	background: #ef4444;
-	color: white;
-}
-
-.group__management-field {
-	margin-bottom: 1.5rem;
-}
-
-.group__management-label {
-	display: block;
-	font-size: 0.875rem;
-	color: #64748b;
-	margin-bottom: 0.5rem;
-}
-
-.group__management-value {
-	margin: 0;
-	color: #0f172a;
-	font-size: 1rem;
-}
-
-.group__management-meta {
-	margin-top: 2rem;
-	padding-top: 2rem;
-	border-top: 1px solid #e2e8f0;
-}
-
-.group__management-stat {
-	display: flex;
-	align-items: center;
-	gap: 0.5rem;
-	color: #64748b;
-	font-size: 0.875rem;
-}
-
-.hidden-file-input {
-	display: none;
+	.group__management-action-btn {
+		width: 36px;
+		height: 36px;
+		font-size: 0.9rem;
+	}
 }
 
 /* Styles pour l'onglet Messages */
@@ -1583,41 +1556,50 @@
 
 .group__stats-charts {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
 	gap: 2rem;
 	margin-top: 2rem;
 }
 
 /* Graphique en ligne (premier graphique) */
-.group__stats-chart:first-child {
+.group__stats-chart {
+	position: relative;
 	background: white;
 	border-radius: 15px;
 	padding: 1.5rem;
 	box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-	height: 300px;
+	min-height: 300px;
+	width: 100%;
+	overflow: hidden;
 }
 
-/* Graphique circulaire (deuxième graphique) */
+.group__stats-chart canvas {
+	max-width: 100% !important;
+	height: auto !important;
+	display: block;
+}
+
+/* Style spécifique pour le graphique circulaire */
 .group__stats-chart:last-child {
-	background: white;
-	border-radius: 15px;
-	padding: 1.5rem;
-	box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-	height: 300px;
 	display: flex;
 	align-items: center;
 	justify-content: center;
 }
 
-.group__stats-chart canvas {
-	max-width: 100%;
+.group__stats-chart:last-child canvas {
+	max-height: 250px;
+	width: auto !important;
 }
 
-/* Style spécifique pour le canvas du graphique circulaire */
-.group__stats-chart:last-child canvas {
-	height: 100% !important;
-	width: auto !important;
-	max-height: 400px;
+@media (max-width: 768px) {
+	.group__stats-charts {
+		grid-template-columns: 1fr;
+	}
+
+	.group__stats-chart {
+		min-height: 250px;
+		padding: 1rem;
+	}
 }
 
 .group__stats-empty {

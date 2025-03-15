@@ -6,11 +6,8 @@
 
 {% block stylesheets %}
 	{{ parent() }}
-	<style>
-	
-	</style>
+	<style></style>
 {% endblock %}
-
 
 
 {% block content %}
@@ -20,15 +17,15 @@
 	<div class="group__tabs-container" data-controller="group-tabs">
 
 		{{ include('middle/group-member-list/_group_tab.html.twig') }}
-		
+
 		<div class="group__tabs-body">
-			
+
 			{{ include('middle/group-member-list/_group_members_tab.html.twig') }}
 
-			{{ include('middle/group-member-list/_group_gestion_tab.html.twig') }}
+			{{ include('middle/group-member-list/_group_management_tab.html.twig') }}
 
 			{{ include('middle/group-member-list/_group_message_tab.html.twig') }}
-			
+
 		</div>
 	</div>
 
