@@ -1,0 +1,60 @@
+{% extends 'base_app.html.twig' %}
+
+{% block title %}{{ 'worship.index.title'|trans }}{% endblock %}
+
+{% block content %}
+    <div class="row">
+        {{ include('layouts/_flash_messages.html.twig') }}
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-md-9">
+            <h1>{{ 'worship.index.title'|trans }}</h1>
+        </div>
+        <div class="col-md-3">
+            <a class="btn btn-dark" href="{{ path('app_middle_worship_new') }}">
+                <i class="fa fa-plus"></i>
+                {{ 'app.btn.new'|trans }}
+            </a>
+        </div>
+    </div>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Subtitle</th>
+                <th>StartDate</th>
+                <th>EndDate</th>
+                <th>UpdatedAt</th>
+                <th>CreatedAt</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for worship in worships %}
+            <tr>
+                <td>{{ worship.id }}</td>
+                <td>{{ worship.name }}</td>
+                <td>{{ worship.subtitle }}</td>
+                <td>{{ worship.startDate ? worship.startDate|date('Y-m-d H:i:s') : '' }}</td>
+                <td>{{ worship.endDate ? worship.endDate|date('Y-m-d H:i:s') : '' }}</td>
+                <td>{{ worship.updatedAt ? worship.updatedAt|date('Y-m-d H:i:s') : '' }}</td>
+                <td>{{ worship.createdAt ? worship.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+                <td>
+                    <a class="btn btn-secondary" href="{{ path('app_middle_worship_edit', {id: worship.id}) }}">
+                        <i class="fa fa-edit"></i>
+                    </a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="16">
+                    {{ 'app.records.empty'|trans }}
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

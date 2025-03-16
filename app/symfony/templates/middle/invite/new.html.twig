@@ -1,0 +1,15 @@
+{% extends 'base_app.html.twig' %}
+
+{% block title %}New Invite{% endblock %}
+
+{% block content %}
+    <div class="row">
+        {{ include('layouts/_flash_messages.html.twig') }}
+    </div>
+
+    <h1>Create new Invite</h1>
+
+    {{ include('middle/invite/_form.html.twig') }}
+
+    <a href="{{ path('app_middle_invite_index') }}">back to list</a>
+{% endblock %}
