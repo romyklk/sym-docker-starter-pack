@@ -8,42 +8,40 @@
     </div>
 
     <div class="row">
-        <div class="col">
-            <div class="member-card__section">
-                <h5 class="member-card__section-title">Informations</h5>
-                <a href="{{ path('app_middle_budget_add') }}" class="btn btn-primary">
-                    Ajouter un budget
-                </a>
-                <div class="member-card__info-grid">
-                    <div class="table-responsive">
-                        <table id="budgetTable" class="table table-product list__table">
-                            <thead>
+        <div class="col-md-12">
+            <h5 class="member-card__section-title">Informations</h5>
+            <a href="{{ path('app_middle_budget_add') }}" class="btn btn-primary">
+                Ajouter un budget
+            </a>
+            <div class="card">
+                <div class="table-responsive">
+                    <table id="budgetTable" class="table table-product list__table">
+                        <thead>
+                            <tr>
+                                <th>#ID</th>
+                                <th>Somme</th>
+                                <th>Note</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for budget in budgets %}
                                 <tr>
-                                    <th>#ID</th>
-                                    <th>Somme</th>
-                                    <th>Note</th>
-                                    <th>Action</th>
+                                    <td>{{ budget.id }}</td>
+                                    <td>{{ budget.amount }}</td>
+                                    <td>{{ budget.note }}</td>
+                                    <td>
+                                        <a href="{{ path('app_middle_expense_list', {id: budget.id}) }}" class="btn btn-primary">
+                                            voir les depenses
+                                        </a>
+                                        <a target="_blank" href="{{ path('app_middle_budget_pdf', {id: budget.id}) }}" class="btn btn-warning">
+                                            Telecharger le Budget
+                                        </a>
+                                    </td>
                                 </tr>
-                            </thead>
-                            <tbody>
-                                {% for budget in budgets %}
-                                    <tr>
-                                        <td>{{ budget.id }}</td>
-                                        <td>{{ budget.amount }}</td>
-                                        <td>{{ budget.note }}</td>
-                                        <td>
-                                            <a href="{{ path('app_middle_expense_list', {id: budget.id}) }}" class="btn btn-primary">
-                                                voir les depenses
-                                            </a>
-                                            <a target="_blank" href="{{ path('app_middle_budget_pdf', {id: budget.id}) }}" class="btn btn-warning">
-                                                Telecharger le Budget
-                                            </a>
-                                        </td>
-                                    </tr>
-                                {% endfor %}
-                            </tbody>
-                        </table>
-                    </div>
+                            {% endfor %}
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>

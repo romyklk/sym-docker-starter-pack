@@ -1,0 +1,55 @@
+{% extends 'base_app.html.twig' %}
+
+{% block title %}Invite index{% endblock %}
+
+{% block content %}
+    <div class="row">
+        {{ include('layouts/_flash_messages.html.twig') }}
+    </div>
+
+    <h1>Invite index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Gender</th>
+                <th>LastName</th>
+                <th>FirstName</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Role</th>
+                <th>Type</th>
+                <th>UpdatedAt</th>
+                <th>CreatedAt</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for invite in invites %}
+            <tr>
+                <td>{{ invite.id }}</td>
+                <td>{{ invite.gender }}</td>
+                <td>{{ invite.lastName }}</td>
+                <td>{{ invite.firstName }}</td>
+                <td>{{ invite.email }}</td>
+                <td>{{ invite.phone }}</td>
+                <td>{{ invite.role }}</td>
+                <td>{{ invite.type }}</td>
+                <td>{{ invite.updatedAt ? invite.updatedAt|date('Y-m-d H:i:s') : '' }}</td>
+                <td>{{ invite.createdAt ? invite.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+                <td>
+                    <a href="{{ path('app_middle_invite_show', {id: invite.id}) }}">show</a>
+                    <a href="{{ path('app_middle_invite_edit', {id: invite.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="11">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_middle_invite_new') }}">Create new</a>
+{% endblock %}

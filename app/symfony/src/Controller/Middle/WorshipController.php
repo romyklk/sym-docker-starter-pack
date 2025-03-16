@@ -1,0 +1,109 @@
+<?php
+
+namespace App\Controller\Middle;
+
+use App\Entity\Invite;
+use App\Entity\User;
+use App\Entity\Worship;
+use App\Form\InviteType;
+use App\Form\WorshipType;
+use App\Manager\InviteManager;
+use App\Manager\WorshipManager;
+use App\Repository\WorshipRepository;
+use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
+
+#[Route('middle/worship', name: 'app_middle_worship_')]
+#[IsGranted('VIEW_ENTITE')]
+final class WorshipController extends AbstractController
+{
+    public function __construct(private readonly WorshipManager $worshipManager, private readonly InviteManager $inviteManager)
+    {
+    }
+
+    #[Route(name: 'index', methods: ['GET'])]
+    public function index(WorshipRepository $worshipRepository): Response
+    {
+        return $this->render('middle/worship/index.html.twig', [
+            'worships' => $worshipRepository->findAll(),
+        ]);
+    }
+
+    #[Route('/new', name: 'new', methods: ['GET', 'POST'])]
+    public function new(Request $request): Response
+    {
+        $worship = new Worship();
+        $form = $this->createForm(WorshipType::class, $worship);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $this->worshipManager->create($worship);
+
+            return $this->redirectToRoute('app_middle_worship_index', [], Response::HTTP_SEE_OTHER);
+        }
+
+        return $this->render('middle/worship/new.html.twig', [
+            'worship' => $worship,
+            'form' => $form,
+        ]);
+    }
+
+    #[Route('/{id}/edit', name: 'edit', methods: ['GET', 'POST'])]
+    public function edit(Request $request, Worship $worship): Response
+    {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            return $this->redirectToRoute('app_middle_member_list');
+        }
+
+        $form = $this->createForm(WorshipType::class, $worship);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $this->worshipManager->update($worship);
+
+            return $this->redirectToRoute('app_middle_invite_edit', ['id' => $worship], Response::HTTP_SEE_OTHER);
+        }
+
+        $invite = new Invite();
+        $invite->setWorship($worship);
+        $invite->setCreatedBy($currentUser);
+        $formInvite = $this->createForm(InviteType::class, $invite);
+        $formInvite->handleRequest($request);
+
+        if ($formInvite->isSubmitted() && $formInvite->isValid()) {
+            $this->inviteManager->create($invite);
+
+            return $this->redirectToRoute('app_middle_invite_edit', ['id' => $invite->getWorship()], Response::HTTP_SEE_OTHER);
+        }
+
+        return $this->render('middle/worship/edit.html.twig', [
+            'worship' => $worship,
+            'form' => $form,
+            'formInvite' => $formInvite,
+        ]);
+    }
+
+    #[Route('/{id}', name: 'delete', methods: ['GET', 'POST'])]
+    public function delete(Request $request, Worship $worship, EntityManagerInterface $entityManager): Response
+    {
+        if ($this->isCsrfTokenValid('delete'.$worship->getId(), $request->getPayload()->getString('_token'))) {
+            $entityManager->remove($worship);
+            $entityManager->flush();
+        }
+
+        return $this->redirectToRoute('app_middle_worship_index', [], Response::HTTP_SEE_OTHER);
+    }
+
+    #[Route('/{id}/invite', name: 'invite_delete', methods: ['GET', 'POST'])]
+    public function invite_delete(Request $request, Invite $invite): Response
+    {
+        $this->inviteManager->delete($invite);
+
+        return $this->redirectToRoute('app_middle_worship_edit', ['id' => $invite->getWorship()->getId()], Response::HTTP_SEE_OTHER);
+    }
+}
