@@ -1,10 +1,148 @@
+<style>
+	.navbar-profile {
+		position: relative;
+		display: inline-block;
+	}
+
+	.navbar-profile-button {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.2rem 0.5rem 0.2rem 0.3rem;
+		background: white;
+		border: 2px solid var(--purple);
+		border-radius: 50px;
+		color: var(--purple);
+		transition: all 0.2s ease;
+		cursor: pointer;
+		height: 42px;
+		min-width: 100px; 
+	}
+
+	.navbar-profile-button:hover {
+		background: var(--purple);
+		color: white;
+	}
+
+	.navbar-profile-avatar {
+		width: 34px;
+		height: 34px;
+		min-width: 34px;
+		border-radius: 50%;
+		overflow: hidden;
+		background: var(--purple);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.navbar-profile-avatar img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		border-radius: 50%;
+	}
+
+	.navbar-profile-name {
+		font-weight: 500;
+		margin: 0 0.2rem 0 0.2rem;
+		color: inherit;
+		white-space: nowrap;
+	}
+
+	.navbar-profile-dropdown {
+		position: absolute;
+		top: 120%;
+		right: 0;
+		min-width: 220px;
+		background: white;
+		border-radius: 12px;
+		box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+		opacity: 0;
+		visibility: hidden;
+		transform: translateY(-10px);
+		transition: all 0.3s ease;
+		z-index: 1000;
+	}
+
+	.navbar-profile.active .navbar-profile-dropdown {
+		opacity: 1;
+		visibility: visible;
+		transform: translateY(0);
+	}
+
+	.navbar-profile-dropdown-item {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		padding: 0.75rem 1rem;
+		color: #444;
+		text-decoration: none;
+		transition: all 0.2s ease;
+		border-radius: 8px;
+		margin: 0.25rem;
+	}
+
+	.navbar-profile-dropdown-item:hover {
+		background: rgba(100, 18, 243, 0.05);
+		color: var(--purple);
+	}
+
+	.navbar-profile-dropdown-item i {
+		font-size: 1.2rem;
+		width: 20px;
+		color: inherit;
+	}
+
+	.navbar-profile-dropdown-divider {
+		height: 1px;
+		background: #eee;
+		margin: 0.5rem 0;
+	}
+
+	.navbar-profile-dropdown-item--danger {
+		color: var(--danger);
+	}
+
+	.navbar-profile-dropdown-item--danger:hover {
+		background: rgba(220, 53, 69, 0.05);
+		color: var(--danger);
+	}
+
+	.navbar-profile-button .ux-icon {
+		font-size: 1.2rem;
+		margin-left: auto;
+		transition: transform 0.3s ease;
+		color: inherit;
+		width: 20px; 
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		transform: rotate(0deg);
+	}
+
+	.navbar-profile.active .ux-icon {
+		transform: rotate(-180deg);
+	}
+
+	@media(max-width: 768px) {
+		.navbar-profile-button {
+			min-width: auto;
+			padding: 0.2rem;
+		}
+
+		.navbar-profile-name {
+			display: none;
+		}
+	}
+</style>
+
 <!-- Navbar -->
 <nav class="navbar navbar-expand-lg fixed-top bg-white shadow-sm">
 	<div
 		class="container py-1">
 		<!-- Brand avec logo -->
 		<a href="{{ path('app_home') }}" class="navbar-brand d-flex align-items-center">
-
 			<img src="{{ asset('img/logo/logo.png') }}" alt="wrapkit" class="me-2" style="height: 40px; width: auto;">
 		</a>
 
@@ -24,39 +162,96 @@
 				</li>
 				<li class="nav-item mx-2">
 					<a class="nav-link fw-medium text-dark" href="#">{{ 'app.navbar.masses'|trans }}</a>
-
 				</li>
 				<li class="nav-item mx-2">
 					<a class="nav-link fw-medium text-dark" href="#">{{ 'app.navbar.events'|trans }}</a>
-
 				</li>
 				<li class="nav-item mx-2">
 					<a class="nav-link fw-medium text-dark" href="#">{{ 'app.navbar.contact'|trans }}</a>
-
 				</li>
 			</ul>
 		</div>
 
 		{% if app.user %}
-			<a class="btn btn-danger rounded-pill px-4 py-2 fw-medium d-flex align-items-center" href="{{ path('app_logout') }}">
-				{{ ux_icon('material-symbols:logout', {class: 'ux-icon'}) }}
-				{{ 'app.navbar.logout'|trans }}
-			</a>
+			<div class="navbar-profile">
+				<button class="navbar-profile-button" id="profileDropdownBtn">
+					<div class="navbar-profile-avatar">
+						{% if app.user.picture %}
+							<img src="{{ vich_uploader_asset(app.user, 'pictureFile') }}" alt="User Image">
+						{% else %}
+							<img src="{{ show_avatar(app.user) }}" alt="User Image">
+						{% endif %}
 
-			<a class="btn btn-primary rounded-pill px-4 py-2 fw-medium d-flex align-items-center mx-2" href="{{ path('app_middle_user_dashboard') }}">
-				{{ ux_icon('material-symbols:dashboard', {class: 'ux-icon'}) }}
-				dashboard
-			</a>
-			<a class="btn btn-primary rounded-pill px-4 py-2 fw-medium d-flex align-items-center" href="{{ path('app_middle_user_profil_account', {'id': app.user.id}) }}">
-				{{ ux_icon('et:profile-male', {class: 'ux-icon'}) }}
-				profil
-			</a>
+					</div>
+					<span class="navbar-profile-name d-none d-md-inline">{{ app.user.firstName }}</span>
+					{{ ux_icon('mdi:chevron-down', {class: 'ux-icon'}) }}
+
+				</button>
+				<div class="navbar-profile-dropdown" id="profileDropdownMenu">
+					<a href="{{ path('app_middle_user_profil_account', {'id': app.user.id}) }}" class="navbar-profile-dropdown-item">
+						<i class="mdi mdi-account"></i>
+						<span>{{ 'app.navbar.account'|trans }}</span>
+					</a>
+					<a href="{{ path('app_middle_user_dashboard') }}" class="navbar-profile-dropdown-item">
+						<i class="mdi mdi-view-dashboard"></i>
+						<span>{{ 'app.navbar.dashboard'|trans }}</span>
+					</a>
+					<div class="navbar-profile-dropdown-divider"></div>
+					<a href="{{ path('app_logout') }}" class="navbar-profile-dropdown-item navbar-profile-dropdown-item--danger">
+						<i class="mdi mdi-logout"></i>
+<span>{{ 'app.navbar.logout'|trans }}</span>
+
+					</a>
+				</div>
+			</div>
 		{% else %}
 			<a class="btn btn-primary rounded-pill px-4 py-2 fw-medium d-flex align-items-center" href="{{ path('app_login') }}">
 				{{ ux_icon('material-symbols:login', {class: 'ux-icon'}) }}
 				{{ 'app.navbar.login'|trans }}
 			</a>
 		{% endif %}
-
 	</div>
 </nav>
+
+<script>
+	document.addEventListener('DOMContentLoaded', function () {
+const profileBtn = document.getElementById('profileDropdownBtn');
+const profileDropdown = document.getElementById('profileDropdownMenu');
+const navbar = document.querySelector('.navbar-profile');
+
+if (profileBtn && profileDropdown) { 
+profileBtn.addEventListener('click', function (e) {
+e.stopPropagation();
+navbar.classList.toggle('active');
+});
+
+document.addEventListener('click', function (e) {
+if (! navbar.contains(e.target)) {
+navbar.classList.remove('active');
+}
+});
+
+document.addEventListener('keydown', function (e) {
+if (e.key === 'Escape') {
+navbar.classList.remove('active');
+}
+});
+
+const focusableElements = profileDropdown.querySelectorAll('a, button');
+const firstFocusable = focusableElements[0];
+const lastFocusable = focusableElements[focusableElements.length - 1];
+
+profileDropdown.addEventListener('keydown', function (e) {
+if (e.key === 'Tab') {
+if (e.shiftKey && document.activeElement === firstFocusable) {
+e.preventDefault();
+lastFocusable.focus();
+} else if (! e.shiftKey && document.activeElement === lastFocusable) {
+e.preventDefault();
+firstFocusable.focus();
+}
+}
+});
+}
+});
+</script>

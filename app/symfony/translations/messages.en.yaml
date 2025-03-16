@@ -403,6 +403,8 @@ app:
         contact: "Contact"
         login: "Sign in"
         logout: "Sign out"
+        dashboard: "Dashboard"
+        account: "Profile"
     group-member:
         title: "Group Management"
         title_edit: "Edit Group Member"

@@ -14,6 +14,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Security\Http\Attribute\CurrentUser;
+use Symfony\Component\Serializer\SerializerInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 #[Route('/user', name: 'app_middle_user_')]
@@ -21,6 +22,7 @@ final class UserController extends AbstractController
 {
     public function __construct(
         private readonly UserRegisterManager $userRegisterManager,
+        private readonly SerializerInterface $serializer,
         private readonly TranslatorInterface $translator,
     ) {
     }
@@ -59,7 +61,7 @@ final class UserController extends AbstractController
         }
 
         return $this->render('middle/user/register.html.twig', [
-            'form' => $form,
+            'form' => $form->createView(),
             'organization' => $linkRegister->getUser()->getEntite()->getOrganization(),
         ]);
     }
@@ -88,24 +90,27 @@ final class UserController extends AbstractController
             $members = [];
             foreach ($linkRegister->getLinkRegisterGroups() as $group) {
                 if ($member = $group->getMember()) {
-                    $members[] = [
-                        'id' => $member->getId(),
-                        'firstName' => $member->getFirstName(),
-                        'lastName' => $member->getLastName(),
-                    ];
+                    $members[] = $member;
                 }
             }
 
-            return new JsonResponse([
+            $data = [
                 'success' => true,
                 'members' => $members,
                 'total' => count($members),
+            ];
+
+            $json = $this->serializer->serialize($data, 'json', [
+                'circular_reference_handler' => function ($object) {
+                    return $object->getId();
+                },
             ]);
+
+            return new JsonResponse($json, Response::HTTP_OK, [], true);
         } catch (\Exception $e) {
             return new JsonResponse([
                 'success' => false,
                 'message' => $this->translator->trans('app.user.api.error.server_error'),
-                'debug' => $e->getMessage(),
             ], Response::HTTP_INTERNAL_SERVER_ERROR);
         }
     }
