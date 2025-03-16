@@ -1,0 +1,62 @@
+{% extends 'base_app.html.twig' %}
+
+{% block title %}{{ 'worship.edit.title'|trans }}{% endblock %}
+
+{% block content %}
+    <div class="row">
+        {{ include('layouts/_flash_messages.html.twig') }}
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-md-9">
+            <h1>{{ 'worship.edit.title'|trans }}</h1>
+        </div>
+        <div class="col-md-3">
+            <a class="btn btn-dark" href="{{ path('app_middle_worship_index') }}">
+                <i class="fa fa-arrow-left"></i>
+                {{ 'app.btn.back'|trans }}
+            </a>
+        </div>
+    </div>
+
+    {{ include('middle/worship/_form.html.twig', {button_label: 'Update'}) }}
+
+    <hr>
+    <div class="row">
+        <div class="col-md-12">
+            <h2>{{ 'invite.new.title'|trans }}</h2>
+        </div>
+    </div>
+
+    {{ include('middle/worship/invite/_form.html.twig', {button_label: 'Ajouter'}) }}
+
+    <div class="row">
+        <div class="col-md-12">
+            <h2>{{ 'worship.invites'|trans }}</h2>
+        </div>
+        <div class="col-md-12">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>{{ 'app.table.name'|trans }}</th>
+                        <th>{{ 'app.table.email'|trans }}</th>
+                        <th>{{ 'app.table.actions'|trans }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for invite in worship.invites %}
+                        <tr>
+                            <td>{{ invite }}</td>
+                            <td>{{ invite.email }}</td>
+                            <td>
+                                <a class="btn btn-danger" href="{{ path('app_middle_worship_invite_delete', {id: invite.id}) }}">
+                                    <i class="fa fa-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+    </div>
+
+{% endblock %}

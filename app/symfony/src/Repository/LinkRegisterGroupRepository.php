@@ -11,33 +11,10 @@ use Doctrine\Persistence\ManagerRegistry;
  */
 class LinkRegisterGroupRepository extends ServiceEntityRepository
 {
+    public const ALIAS = 'link_register_group';
+
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, LinkRegisterGroup::class);
     }
-
-    //    /**
-    //     * @return LinkRegisterGroup[] Returns an array of LinkRegisterGroup objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('l')
-    //            ->andWhere('l.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('l.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
-
-    //    public function findOneBySomeField($value): ?LinkRegisterGroup
-    //    {
-    //        return $this->createQueryBuilder('l')
-    //            ->andWhere('l.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
 }

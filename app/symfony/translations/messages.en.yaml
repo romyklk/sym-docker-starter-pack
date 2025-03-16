@@ -1,4 +1,12 @@
 app:
+    btn:
+        new: "New"
+        edit: "Edit"
+        delete: "Delete"
+        save: "Save"
+        cancel: "Cancel"
+        back: "Back"
+        confirm: "Confirm"
     amin:
         menu:
             user: "User"
@@ -426,3 +434,25 @@ form:
         code_postal: "Postal code"
         city: "City"
         birthdate: "Birth date"
+    worship:
+        name: "Nom"
+        subtitle: "Sous-titre"
+        startDate: "Date de début"
+        endDate: "Date de fin"
+        updatedAt: "Mis à jour le"
+        createdAt: "Créé le"
+        description: "Description"
+        theme: "Thème"
+        subtheme: "Sous-thème"
+        speaker: "Orateur"
+        leader: "Leader"
+        estimatedMembers: "Nombre de membres estimé"
+        speakerPhoto: "Photo de l'oranateur"
+        leaderPhoto: "Photo du leader"
+worship:
+    index:
+        title: "Liste des cultes"
+    edit:
+        title: "Modifier le culte"
+    add:
+        title: "Ajouter un culte"

@@ -1,0 +1,62 @@
+{% extends 'base_app.html.twig' %}
+
+{% block title %}Invite{% endblock %}
+
+{% block content %}
+    <div class="row">
+        {{ include('layouts/_flash_messages.html.twig') }}
+    </div>
+
+    <h1>Invite</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ invite.id }}</td>
+            </tr>
+            <tr>
+                <th>Gender</th>
+                <td>{{ invite.gender }}</td>
+            </tr>
+            <tr>
+                <th>LastName</th>
+                <td>{{ invite.lastName }}</td>
+            </tr>
+            <tr>
+                <th>FirstName</th>
+                <td>{{ invite.firstName }}</td>
+            </tr>
+            <tr>
+                <th>Email</th>
+                <td>{{ invite.email }}</td>
+            </tr>
+            <tr>
+                <th>Phone</th>
+                <td>{{ invite.phone }}</td>
+            </tr>
+            <tr>
+                <th>Role</th>
+                <td>{{ invite.role }}</td>
+            </tr>
+            <tr>
+                <th>Type</th>
+                <td>{{ invite.type }}</td>
+            </tr>
+            <tr>
+                <th>UpdatedAt</th>
+                <td>{{ invite.updatedAt ? invite.updatedAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>CreatedAt</th>
+                <td>{{ invite.createdAt ? invite.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_middle_invite_index') }}">back to list</a>
+
+    <a href="{{ path('app_middle_invite_edit', {id: invite.id}) }}">edit</a>
+
+    {{ include('middle/invite/_delete_form.html.twig') }}
+{% endblock %}
