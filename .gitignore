@@ -5,7 +5,7 @@
 !app/logs/.gitkeep
 todo.md
 
-public/uploads/*
+public/uploads/
 
 .idea
 .vscode
