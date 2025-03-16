@@ -1,54 +1,62 @@
 <!-- Navbar -->
 <nav class="navbar navbar-expand-lg fixed-top bg-white shadow-sm">
-    <div
-        class="container py-1">
-        <!-- Brand avec logo -->
-        <a href="{{ path('app_home') }}" class="navbar-brand d-flex align-items-center">
+	<div
+		class="container py-1">
+		<!-- Brand avec logo -->
+		<a href="{{ path('app_home') }}" class="navbar-brand d-flex align-items-center">
 
-            <img src="{{ asset('img/logo/logo.png') }}" alt="wrapkit" class="me-2" style="height: 40px; width: auto;">
-        </a>
+			<img src="{{ asset('img/logo/logo.png') }}" alt="wrapkit" class="me-2" style="height: 40px; width: auto;">
+		</a>
 
-        <!-- Toggler pour mobile -->
-        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
+		<!-- Toggler pour mobile -->
+		<button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+			<span class="navbar-toggler-icon"></span>
+		</button>
 
-        <!-- Liens de la navbar -->
-        <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
-            <ul class="navbar-nav align-items-center">
-                <li class="nav-item mx-2">
-                    <a href="{{ path('app_home') }}" class="nav-link active fw-medium text-dark" aria-current="page">{{ 'app.navbar.home'|trans }}</a>
+		<!-- Liens de la navbar -->
+		<div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+			<ul class="navbar-nav align-items-center">
+				<li class="nav-item mx-2">
+					<a href="{{ path('app_home') }}" class="nav-link active fw-medium text-dark" aria-current="page">{{ 'app.navbar.home'|trans }}</a>
+				</li>
+				<li class="nav-item mx-2">
+					<a class="nav-link fw-medium text-dark" href="#">{{ 'app.navbar.about'|trans }}</a>
+				</li>
+				<li class="nav-item mx-2">
+					<a class="nav-link fw-medium text-dark" href="#">{{ 'app.navbar.masses'|trans }}</a>
 
-                </li>
-                <li class="nav-item mx-2">
-                    <a class="nav-link fw-medium text-dark" href="#">{{ 'app.navbar.about'|trans }}</a>
-                </li>
-                <li class="nav-item mx-2">
-                    <a class="nav-link fw-medium text-dark" href="#">{{ 'app.navbar.masses'|trans }}</a>
+				</li>
+				<li class="nav-item mx-2">
+					<a class="nav-link fw-medium text-dark" href="#">{{ 'app.navbar.events'|trans }}</a>
 
-                </li>
-                <li class="nav-item mx-2">
-                    <a class="nav-link fw-medium text-dark" href="#">{{ 'app.navbar.events'|trans }}</a>
+				</li>
+				<li class="nav-item mx-2">
+					<a class="nav-link fw-medium text-dark" href="#">{{ 'app.navbar.contact'|trans }}</a>
 
-                </li>
-                <li class="nav-item mx-2">
-                    <a class="nav-link fw-medium text-dark" href="#">{{ 'app.navbar.contact'|trans }}</a>
+				</li>
+			</ul>
+		</div>
 
-                </li>
-            </ul>
-        </div>
+		{% if app.user %}
+			<a class="btn btn-danger rounded-pill px-4 py-2 fw-medium d-flex align-items-center" href="{{ path('app_logout') }}">
+				{{ ux_icon('material-symbols:logout', {class: 'ux-icon'}) }}
+				{{ 'app.navbar.logout'|trans }}
+			</a>
 
-{% if app.user %}
-    <a class="btn btn-danger rounded-pill px-4 py-2 fw-medium d-flex align-items-center" href="{{ path('app_logout') }}">
-        {{ ux_icon('material-symbols:logout', {class: 'ux-icon'}) }}
-        {{ 'app.navbar.logout'|trans }}
-    </a>
-{% else %}
-    <a class="btn btn-primary rounded-pill px-4 py-2 fw-medium d-flex align-items-center" href="{{ path('app_login') }}">
-        {{ ux_icon('material-symbols:login', {class: 'ux-icon'}) }}
-        {{ 'app.navbar.login'|trans }}
-    </a>
-{% endif %}
+			<a class="btn btn-primary rounded-pill px-4 py-2 fw-medium d-flex align-items-center mx-2" href="{{ path('app_middle_user_dashboard') }}">
+				{{ ux_icon('material-symbols:dashboard', {class: 'ux-icon'}) }}
+				dashboard
+			</a>
+			<a class="btn btn-primary rounded-pill px-4 py-2 fw-medium d-flex align-items-center" href="{{ path('app_middle_user_profil_account', {'id': app.user.id}) }}">
+				{{ ux_icon('et:profile-male', {class: 'ux-icon'}) }}
+				profil
+			</a>
+		{% else %}
+			<a class="btn btn-primary rounded-pill px-4 py-2 fw-medium d-flex align-items-center" href="{{ path('app_login') }}">
+				{{ ux_icon('material-symbols:login', {class: 'ux-icon'}) }}
+				{{ 'app.navbar.login'|trans }}
+			</a>
+		{% endif %}
 
-    </div>
+	</div>
 </nav>

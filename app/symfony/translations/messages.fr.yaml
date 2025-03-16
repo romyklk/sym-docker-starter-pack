@@ -378,8 +378,8 @@ app:
         masses: "Messes"
         events: "Nos événements"
         contact: "Contact"
-        login: "Se connecter"
-        logout: "Se déconnecter"
+        login: "Connexion"
+        logout: "Déconnexion"
 
     group-member:
         title: "Gestion des groupes"
