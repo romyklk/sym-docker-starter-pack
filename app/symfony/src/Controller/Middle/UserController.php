@@ -6,6 +6,7 @@ use App\Entity\LinkRegister;
 use App\Entity\User;
 use App\Form\UserRegisterType;
 use App\Manager\UserRegisterManager;
+use App\Repository\LinkRegisterRepository;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -24,8 +25,8 @@ final class UserController extends AbstractController
         private readonly UserRegisterManager $userRegisterManager,
         private readonly SerializerInterface $serializer,
         private readonly TranslatorInterface $translator,
-    ) {
-    }
+        private readonly LinkRegisterRepository $linkRegisterRepository,
+    ) {}
 
     #[Route('/{token}/register', name: 'register')]
     public function register(
@@ -87,30 +88,19 @@ final class UserController extends AbstractController
         }
 
         try {
-            $members = [];
-            foreach ($linkRegister->getLinkRegisterGroups() as $group) {
-                if ($member = $group->getMember()) {
-                    $members[] = $member;
-                }
-            }
+            $members = $this->linkRegisterRepository->findMembersForToken($linkRegister->getToken());
 
             $data = [
                 'success' => true,
                 'members' => $members,
-                'total' => count($members),
+                'total' => count($members)
             ];
 
-            $json = $this->serializer->serialize($data, 'json', [
-                'circular_reference_handler' => function ($object) {
-                    return $object->getId();
-                },
-            ]);
-
-            return new JsonResponse($json, Response::HTTP_OK, [], true);
+            return new JsonResponse($data, Response::HTTP_OK);
         } catch (\Exception $e) {
             return new JsonResponse([
                 'success' => false,
-                'message' => $this->translator->trans('app.user.api.error.server_error'),
+                'message' => $this->translator->trans('app.user.api.error.server_error')
             ], Response::HTTP_INTERNAL_SERVER_ERROR);
         }
     }

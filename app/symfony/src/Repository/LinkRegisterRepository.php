@@ -25,11 +25,24 @@ class LinkRegisterRepository extends ServiceEntityRepository
     public function listByOrganization(User $user): array
     {
         return $this->createQueryBuilder(self::ALIAS)
-            ->leftJoin(self::ALIAS.'.user', 'user')
+            ->leftJoin(self::ALIAS . '.user', 'user')
             ->leftJoin('user.entite', 'entite')
             ->andWhere('user.entite = :entite')
             ->setParameter('entite', $user->getEntite())
-            ->orderBy(self::ALIAS.'.createdAt', 'DESC')
+            ->orderBy(self::ALIAS . '.createdAt', 'DESC')
+            ->getQuery()
+            ->getResult();
+    }
+
+    public function findMembersForToken(string $token): array
+    {
+        return $this->createQueryBuilder('lr')
+            ->select('DISTINCT m.firstName, m.lastName')
+            ->leftJoin('lr.linkRegisterGroups', 'lrg')
+            ->leftJoin('lrg.member', 'm')
+            ->where('lr.token = :token')
+            ->andWhere('m.id IS NOT NULL')
+            ->setParameter('token', $token)
             ->getQuery()
             ->getResult();
     }
