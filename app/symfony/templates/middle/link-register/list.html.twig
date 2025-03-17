@@ -1,51 +1,51 @@
 {% extends 'base_app.html.twig' %}
 
 {% block title %}
-	{{ 'app.link-register.title'|trans }}
+    {{ 'app.link-register.title'|trans }}
 {% endblock %}
 
 {% set page_title = 'app.link-register.title'|trans %}
 
 {% block stylesheets %}
-	{{ parent() }}
-	<style>
-		.table-container {
-			position: relative;
-			max-height: 400px;
-			overflow-y: auto;
-			border: 1px solid var(--gray-200);
-			border-radius: 0.5rem;
-		}
+    {{ parent() }}
+    <style>
+        .table-container {
+            position: relative;
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid var(--gray-200);
+            border-radius: 0.5rem;
+        }
 
-		.table-container::-webkit-scrollbar {
-			width: 8px;
-		}
+        .table-container::-webkit-scrollbar {
+            width: 8px;
+        }
 
-		.table-container::-webkit-scrollbar-track {
-			background: #f1f1f1;
-			border-radius: 4px;
-		}
+        .table-container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
 
-		.table-container::-webkit-scrollbar-thumb {
-			background: var(--indigo);
-			border-radius: 4px;
-		}
+        .table-container::-webkit-scrollbar-thumb {
+            background: var(--indigo);
+            border-radius: 4px;
+        }
 
-		.table-container table {
-			width: 100%;
-			margin: 0;
-		}
+        .table-container table {
+            width: 100%;
+            margin: 0;
+        }
 
-		.table-container thead {
-			top: 0;
-			z-index: 2;
-			background: white;
-		}
+        .table-container thead {
+            top: 0;
+            z-index: 2;
+            background: white;
+        }
 
-		.table-container th {
-			background: white;
-			border-bottom: 2px solid var(--gray-200);
-		}
+        .table-container th {
+            background: white;
+            border-bottom: 2px solid var(--gray-200);
+        }
 
         .modal-body {
             max-height: 400px;
@@ -71,163 +71,163 @@
             background: white;
             z-index: 1;
         }
-	</style>
+    </style>
 {% endblock %}
 
 {% block content %}
 
-	<div class="row">
-		<div class="col-12">
-			{{ include('layouts/_flash_messages.html.twig') }}
-		</div>
-	</div>
+    <div class="row">
+        <div class="col-12">
+            {{ include('layouts/_flash_messages.html.twig') }}
+        </div>
+    </div>
 
-	<div class="container-fluid px-0" data-controller="link-register" data-link-register-copy-success-value="{{ 'app.link-register.copy.success'|trans }}" data-link-register-copy-error-value="{{ 'app.link-register.copy.error'|trans }}">
+    <div class="container-fluid px-0" data-controller="link-register" data-link-register-copy-success-value="{{ 'app.link-register.copy.success'|trans }}" data-link-register-copy-error-value="{{ 'app.link-register.copy.error'|trans }}">
 
-		<div class="row g-4">
-			<div class="col-12">
-				<div class="card shadow-sm">
-					<div class="card-header d-flex align-items-center">
-						<h5 class="card-title mb-0">{{ 'app.link-register.add'|trans }}</h5>
-					</div>
-					<div class="card-body py-4">
-						{{ form_start(form, {
+        <div class="row g-4">
+            <div class="col-12">
+                <div class="card shadow-sm">
+                    <div class="card-header d-flex align-items-center">
+                        <h5 class="card-title mb-0">{{ 'app.link-register.add'|trans }}</h5>
+                    </div>
+                    <div class="card-body py-4">
+                        {{ form_start(form, {
                             attr: {
                                 class: 'link-register-form',
                                 'data-turbo': 'false',
                             },
                         }) }}
-						<div class="row align-items-end g-3">
-							<div class="col-md-4">
-								<div class="form-group mb-0">
-									{{ form_row(form.expireDate, {
+                        <div class="row align-items-end g-3">
+                            <div class="col-md-4">
+                                <div class="form-group mb-0">
+                                    {{ form_row(form.expireDate, {
                                         row_attr: {class: 'mb-0'},
                                         attr: {class: 'form-control form-control-lg shadow-none'},
                                     }) }}
-								</div>
-							</div>
-							<div class="col-md-4">
-								<div class="form-group mb-0">
-									{{ form_row(form.categoryFonction, {
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group mb-0">
+                                    {{ form_row(form.categoryFonction, {
                                         row_attr: {class: 'mb-0'},
                                         attr: {class: 'form-control form-control-lg shadow-none'},
                                     }) }}
-								</div>
-							</div>
+                                </div>
+                            </div>
 
-							<div class="col-md-4">
-								<button type="submit" class="btn btn-primary btn-lg w-100 d-flex align-items-center justify-content-center gap-2 shadow-sm">
-									<i class="mdi mdi-plus-circle"></i>
-									<span>{{ 'app.link-register.button.add'|trans }}</span>
-								</button>
-							</div>
-						</div>
-						{{ form_end(form) }}
-					</div>
-				</div>
-			</div>
-			<div class="col-12 mt-5 ">
-				<div class="card shadow-sm">
-					<div class="card-header py-4">
-						<h5 class="card-title  mb-0 fw-semibold h3">{{ 'app.link-register.list'|trans }}</h5>
-					</div>
-					<div class="card-body p-0">
-						<div class="table-container" data-link-register-target="tableContainer" tabindex="0">
-							<table class="table mb-0">
-								<thead>
-									<tr>
-										<th class="link__register-header-cell link__register-header-cell--index">#</th>
-										<th class="link__register-header-cell">{{ 'app.link-register.title'|trans }}</th>
-										<th class="link__register-header-cell link__register-header-cell--date">{{ 'app.link-register.expire_date'|trans }}</th>
-										<th class="link__register-header-cell link__register-header-cell--center">{{ 'app.link-register.form.category_fonction.label'|trans }}</th>
-										<th class="link__register-header-cell link__register-header-cell--center">{{ 'app.link-register.user'|trans }}</th>
-										<th class="link__register-header-cell link__register-header-cell--center">{{ 'app.link-register.status.label'|trans }}</th>
-										<th class="link__register-header-cell link__register-header-cell--center">{{ 'app.link-register.action'|trans }}</th>
-									</tr>
-								</thead>
-								<tbody>
-									{% for link in pagination.items %}
-										<tr class="link__register-body-row">
-											<td class="link__register-body-cell link__register-body-cell--center">{{ (pagination.currentPageNumber - 1) * pagination.itemNumberPerPage + loop.index }}</td>
-											<td class="link__register-body-cell">
-												<div class="link__register-link">
-													<span class="link__register-text">{{ url('app_middle_user_register', {token: link.token}) }}</span>
-													<i class="mdi mdi-content-copy link__register-copy" data-action="click->link-register#copy"></i>
-												</div>
-											</td>
-											<td class="link__register-body-cell link__register-body-cell--center">{{ link.expireDate ? link.expireDate|date('d/m/Y') : 'N/A' }}</td>
-											<td class="link__register-body-cell link__register-body-cell--center">{{ link.categoryFonction.name }}</td>
-											<td class="link__register-body-cell link__register-body-cell--center">{{ link.linkRegisterGroups|length }}</td>
-											<td class="link__register-body-cell link__register-body-cell--center">
-												{% set is_expired = link.expireDate ? link.expireDate < date() : false %}
-												<span class="link__register-status {{ is_expired ? 'link__register-status--expired' : 'link__register-status--valid' }}">
-													{{ is_expired ? 'app.link-register.status.expired'|trans : 'app.link-register.status.valid'|trans }}
-												</span>
-											</td>
-											<td class="link__register-body-cell link__register-body-cell--center">
-												<a href="#" class="link__register-action" data-action="click->link-register#view" data-token="{{ link.token }}">
-													<i class="mdi mdi-eye"></i>
-												</a>
-											</td>
-										</tr>
-									{% else %}
-										<tr>
-											<td colspan="6" class="link__register-body-cell link__register-body-cell--center">{{ 'app.link-register.no_links'|trans }}</td>
-										</tr>
-									{% endfor %}
-								</tbody>
-							</table>
-						</div>
-						<div class="d-flex justify-content-between align-items-center p-3 border-top">
-							<div class="text-gray-600" style="font-size: 13px;">
-								{{ '1 à %count% sur %total% '|trans({'%count%': pagination.items|length, '%total%': pagination.getTotalItemCount}) }}
-							</div>
-							<div class="list__pagination-wrapper">
-								{{ knp_pagination_render(pagination, 'pagination/custom_pagination.html.twig') }}
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
+                            <div class="col-md-4">
+                                <button type="submit" class="btn btn-primary btn-lg w-100 d-flex align-items-center justify-content-center gap-2 shadow-sm">
+                                    <i class="mdi mdi-plus-circle"></i>
+                                    <span>{{ 'app.link-register.button.add'|trans }}</span>
+                                </button>
+                            </div>
+                        </div>
+                        {{ form_end(form) }}
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 mt-5 ">
+                <div class="card shadow-sm">
+                    <div class="card-header py-4">
+                        <h5 class="card-title  mb-0 fw-semibold h3">{{ 'app.link-register.list'|trans }}</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-container" data-link-register-target="tableContainer" tabindex="0">
+                            <table class="table mb-0">
+                                <thead>
+                                    <tr>
+                                        <th class="link__register-header-cell link__register-header-cell--index">#</th>
+                                        <th class="link__register-header-cell">{{ 'app.link-register.title'|trans }}</th>
+                                        <th class="link__register-header-cell link__register-header-cell--date">{{ 'app.link-register.expire_date'|trans }}</th>
+                                        <th class="link__register-header-cell link__register-header-cell--center">{{ 'app.link-register.form.category_fonction.label'|trans }}</th>
+                                        <th class="link__register-header-cell link__register-header-cell--center">{{ 'app.link-register.user'|trans }}</th>
+                                        <th class="link__register-header-cell link__register-header-cell--center">{{ 'app.link-register.status.label'|trans }}</th>
+                                        <th class="link__register-header-cell link__register-header-cell--center">{{ 'app.link-register.action'|trans }}</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for link in pagination.items %}
+                                        <tr class="link__register-body-row">
+                                            <td class="link__register-body-cell link__register-body-cell--center">{{ (pagination.currentPageNumber - 1) * pagination.itemNumberPerPage + loop.index }}</td>
+                                            <td class="link__register-body-cell">
+                                                <div class="link__register-link">
+                                                    <span class="link__register-text">{{ url('app_middle_user_register', {token: link.token}) }}</span>
+                                                    <i class="mdi mdi-content-copy link__register-copy" data-action="click->link-register#copy"></i>
+                                                </div>
+                                            </td>
+                                            <td class="link__register-body-cell link__register-body-cell--center">{{ link.expireDate ? link.expireDate|date('d/m/Y') : 'N/A' }}</td>
+                                            <td class="link__register-body-cell link__register-body-cell--center">{{ link.categoryFonction.name }}</td>
+                                            <td class="link__register-body-cell link__register-body-cell--center">{{ link.linkRegisterGroups|length }}</td>
+                                            <td class="link__register-body-cell link__register-body-cell--center">
+                                                {% set is_expired = link.expireDate ? link.expireDate < date() : false %}
+                                                <span class="link__register-status {{ is_expired ? 'link__register-status--expired' : 'link__register-status--valid' }}">
+                                                    {{ is_expired ? 'app.link-register.status.expired'|trans : 'app.link-register.status.valid'|trans }}
+                                                </span>
+                                            </td>
+                                            <td class="link__register-body-cell link__register-body-cell--center">
+                                                <a href="#" class="link__register-action" data-action="click->link-register#view" data-token="{{ link.token }}">
+                                                    <i class="mdi mdi-eye"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    {% else %}
+                                        <tr>
+                                            <td colspan="6" class="link__register-body-cell link__register-body-cell--center">{{ 'app.link-register.no_links'|trans }}</td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center p-3 border-top">
+                            <div class="text-gray-600" style="font-size: 13px;">
+                                {{ '1 à %count% sur %total% '|trans({'%count%': pagination.items|length, '%total%': pagination.getTotalItemCount}) }}
+                            </div>
+                            <div class="list__pagination-wrapper">
+                                {{ knp_pagination_render(pagination, 'pagination/custom_pagination.html.twig') }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-			{# MODAL #}
-			<div class="modal fade"
-			     id="userModal" 
-			     tabindex="-1" 
-			     role="dialog"
-			     aria-modal="true"
-			     aria-labelledby="userModalLabel">
-			    <div class="modal-dialog modal-dialog-centered" role="document">
-			        <div class="modal-content border-0 shadow-lg">
-			            <div class="modal-header border-0 bg-purple text-white py-4 px-4 d-flex justify-content-between align-items-center">
-			                <h5 class="modal-title h4 fw-bold mb-0" id="userModalLabel">{{ 'app.link-register.modal.title'|trans }}</h5>
-			                <button type="button" 
-			                        class="btn-close btn-close-white" 
-			                        data-bs-dismiss="modal"
-			                        data-action="link-register#closeModal"
-			                        aria-label="{{ 'app.link-register.modal.close'|trans }}"
-			                        tabindex="0">
-			                    <i class="mdi mdi-close fs-4"></i>
-			                </button>
-			            </div>
-			            <div class="modal-body p-4" data-link-register-target="tableContainer" tabindex="0">
-			                <table class="table table-hover align-middle mb-0">
-								<thead>
-									<tr class="bg-light">
-										<th class="py-3 px-4 border-0 text-uppercase text-muted small fw-semibold">{{ 'app.link-register.modal.firstname'|trans }}</th>
-										<th class="py-3 px-4 border-0 text-uppercase text-muted small fw-semibold">{{ 'app.link-register.modal.lastname'|trans }}</th>
-									</tr>
-								</thead>
-								<tbody data-link-register-target="membersList">
-									<tr>
-										<td colspan="2" class="text-center py-4 text-muted">{{ 'app.link-register.modal.loading'|trans }}</td>
-									</tbody>
-								</table>
-			            </div>
-			        </div>
-			    </div>
-			</div>
+            {# MODAL #}
+            <div class="modal fade"
+                 id="userModal"
+                 tabindex="-1"
+                 role="dialog"
+                 aria-modal="true"
+                 aria-labelledby="userModalLabel">
+                <div class="modal-dialog modal-dialog-centered" role="document">
+                    <div class="modal-content border-0 shadow-lg">
+                        <div class="modal-header border-0 bg-purple text-white py-4 px-4 d-flex justify-content-between align-items-center">
+                            <h5 class="modal-title h4 fw-bold mb-0" id="userModalLabel">{{ 'app.link-register.modal.title'|trans }}</h5>
+                            <button type="button"
+                                    class="btn-close btn-close-white"
+                                    data-bs-dismiss="modal"
+                                    data-action="link-register#closeModal"
+                                    aria-label="{{ 'app.link-register.modal.close'|trans }}"
+                                    tabindex="0">
+                                <i class="mdi mdi-close fs-4"></i>
+                            </button>
+                        </div>
+                        <div class="modal-body p-4" data-link-register-target="tableContainer" tabindex="0">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead>
+                                    <tr class="bg-light">
+                                        <th class="py-3 px-4 border-0 text-uppercase text-muted small fw-semibold">{{ 'app.link-register.modal.firstname'|trans }}</th>
+                                        <th class="py-3 px-4 border-0 text-uppercase text-muted small fw-semibold">{{ 'app.link-register.modal.lastname'|trans }}</th>
+                                    </tr>
+                                </thead>
+                                <tbody data-link-register-target="membersList">
+                                    <tr>
+                                        <td colspan="2" class="text-center py-4 text-muted">{{ 'app.link-register.modal.loading'|trans }}</td>
+                                    </tbody>
+                                </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-		</div>
+        </div>
 
-	{% endblock %}
+    {% endblock %}
