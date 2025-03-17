@@ -29,6 +29,8 @@ docker-restart: ## docker restart
 docker-down: ## docker down
 	$(DOCKER_DEV) down
 
+## ----- Project code Quality -----
+
 php-cs-fixer: ## php-cs-fixer
 	$(DOCKER_DEV) exec apache vendor/bin/php-cs-fixer fix src
 
@@ -48,7 +50,7 @@ migrate: ## execute migrations
 shell: ## Enter to apache container
 	$(DOCKER_DEV) exec apache bash
 
-docker-ccr: ## clean cache/delete assets and compile new assets
+docker-compile: ## clean cache/delete assets and compile new assets
 	$(DOCKER_DEV) exec apache sh -c 'php bin/console cache:clear && rm -rf public/assets/* && php bin/console asset-map:compile'
 
 quality: ## Exécute php-cs-fixer, twig-cs-fixer et phpstan

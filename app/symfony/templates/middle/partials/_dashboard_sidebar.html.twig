@@ -1,130 +1,130 @@
 <aside class="left-sidebar sidebar-dark" id="left-sidebar">
-	<div
-		id="sidebar" class="sidebar sidebar-with-footer">
-		<!-- Aplication Brand -->
-		<div class="app-brand">
-			<a href="">
-				<img src="https://api.dicebear.com/9.x/shapes/svg?seed=Andrea" alt="eglise ES" class="church-image">
-				<span class="brand-name">ES Church</span>
-			</a>
-		</div>
-		<!-- begin sidebar scrollbar -->
-		<div
-			class="sidebar-left" data-simplebar style="height: 100%;">
-			<!-- sidebar menu -->
-			<ul class="nav sidebar-inner" id="sidebar-menu">
-				<li class="active">
-					<a class="sidenav-item-link" href="{{ path('app_middle_user_dashboard') }}">
-						{{ ux_icon('material-symbols:dashboard', {class: 'ux-icon mr-2'}) }}
-						<span class="nav-text">Tableau de bord
-						</span>
-					</a>
-				</li>
-				<li class="section-title">
-					Gestion des membres
-				</li>
-				<li class="has-sub">
-					<a class="sidenav-item-link" href="javascript:void(0)" data-toggle="collapse" data-target="#ui-elements" aria-expanded="false" aria-controls="ui-elements">
-						{{ ux_icon('mdi:account-multiple-outline', {class: 'ux-icon mr-2'}) }}
-						<span class="nav-text">Membres</span>
-						<b class="caret"></b>
-					</a>
-					<ul class="collapse" id="ui-elements" data-parent="#sidebar-menu">
-						<div class="sub-menu">
-							<li>
-								<a class="sidenav-item-link" href="{{ path('app_middle_member_add') }}">
-									{{ ux_icon('ph:plus-fill', {class: 'ux-icon mr-2'}) }}
-									<span class="nav-text">{{ 'app.menu.addUser'|trans }}</span>
-								</a>
-							</li>
-							<li>
-								<a class="sidenav-item-link" href="{{ path('app_middle_member_list') }}">
-									{{ ux_icon('ic:baseline-list', {class: 'ux-icon mr-2'}) }}
-									<span class="nav-text">{{ 'app.menu.memberList'|trans }}</span>
-								</a>
-							</li>
-							<li>
-								<a class="sidenav-item-link" href="{{ path('app_middle_link-register_list') }}">
-									{{ ux_icon('mingcute:link-fill', {class: 'ux-icon mr-2'}) }}
-									<span class="nav-text">{{ 'app.menu.linkRegister'|trans }}</span>
-								</a>
-							</li>
-						</div>
-					</ul>
-				</li>
-				<li class="section-title">
-					Gestion des groupes
-				</li>
-				<li class="has-sub">
-					<a class="sidenav-item-link" href="javascript:void(0)" data-toggle="collapse" data-target="#users" aria-expanded="false" aria-controls="users">
-						{{ ux_icon('mdi:account-group', {class: 'ux-icon mr-2'}) }}
-						<span class="nav-text">Groupes</span>
-						<b class="caret"></b>
-					</a>
-					<ul class="collapse" id="users" data-parent="#sidebar-menu">
-						<div class="sub-menu">
-							<li>
-								<a class="sidenav-item-link" href="{{ path('app_middle_group-member_list') }}">
-									<span class="nav-text">Mes Groupes</span>
-								</a>
-							</li>
-						</div>
-					</ul>
-				</li>
-				<li>
-					<a class="sidenav-item-link" href="{{ path('app_middle_worship_index') }}">
-						<span class="nav-text">Mes cultes</span>
-					</a>
-				</li>
-				<li class="section-title">
-					Gestion financière
-				</li>
-				<li class="has-sub">
-					<a class="sidenav-item-link" href="javascript:void(0)" data-toggle="collapse" data-target="#finance" aria-expanded="false" aria-controls="finance">
-						{{ ux_icon('ic:outline-euro', {class: 'ux-icon mr-2'}) }}
-						<span class="nav-text">Finances</span>
-						<b class="caret"></b>
-					</a>
-					<ul class="collapse" id="finance" data-parent="#sidebar-menu">
-						<div class="sub-menu">
-							<li>
-								<a class="sidenav-item-link" href="{{ path('app_middle_budget_list') }}">
-									<span class="nav-text">Budget</span>
-								</a>
-							</li>
-							<li>
-								<a class="sidenav-item-link" href="">
-									<span class="nav-text">Dépenses</span>
-								</a>
-							</li>
-						</div>
-					</ul>
-				</li>
-			</ul>
-		</div>
+    <div
+        id="sidebar" class="sidebar sidebar-with-footer">
+        <!-- Aplication Brand -->
+        <div class="app-brand">
+            <a href="">
+                <img src="https://api.dicebear.com/9.x/shapes/svg?seed=Andrea" alt="eglise ES" class="church-image">
+                <span class="brand-name">ES Church</span>
+            </a>
+        </div>
+        <!-- begin sidebar scrollbar -->
+        <div
+            class="sidebar-left" data-simplebar style="height: 100%;">
+            <!-- sidebar menu -->
+            <ul class="nav sidebar-inner" id="sidebar-menu">
+                <li class="active">
+                    <a class="sidenav-item-link" href="{{ path('app_middle_user_dashboard') }}">
+                        {{ ux_icon('material-symbols:dashboard', {class: 'ux-icon mr-2'}) }}
+                        <span class="nav-text">Tableau de bord
+                        </span>
+                    </a>
+                </li>
+                <li class="section-title">
+                    Gestion des membres
+                </li>
+                <li class="has-sub">
+                    <a class="sidenav-item-link" href="javascript:void(0)" data-toggle="collapse" data-target="#ui-elements" aria-expanded="false" aria-controls="ui-elements">
+                        {{ ux_icon('mdi:account-multiple-outline', {class: 'ux-icon mr-2'}) }}
+                        <span class="nav-text">Membres</span>
+                        <b class="caret"></b>
+                    </a>
+                    <ul class="collapse" id="ui-elements" data-parent="#sidebar-menu">
+                        <div class="sub-menu">
+                            <li>
+                                <a class="sidenav-item-link" href="{{ path('app_middle_member_add') }}">
+                                    {{ ux_icon('ph:plus-fill', {class: 'ux-icon mr-2'}) }}
+                                    <span class="nav-text">{{ 'app.menu.addUser'|trans }}</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="sidenav-item-link" href="{{ path('app_middle_member_list') }}">
+                                    {{ ux_icon('ic:baseline-list', {class: 'ux-icon mr-2'}) }}
+                                    <span class="nav-text">{{ 'app.menu.memberList'|trans }}</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="sidenav-item-link" href="{{ path('app_middle_link-register_list') }}">
+                                    {{ ux_icon('mingcute:link-fill', {class: 'ux-icon mr-2'}) }}
+                                    <span class="nav-text">{{ 'app.menu.linkRegister'|trans }}</span>
+                                </a>
+                            </li>
+                        </div>
+                    </ul>
+                </li>
+                <li class="section-title">
+                    Gestion des groupes
+                </li>
+                <li class="has-sub">
+                    <a class="sidenav-item-link" href="javascript:void(0)" data-toggle="collapse" data-target="#users" aria-expanded="false" aria-controls="users">
+                        {{ ux_icon('mdi:account-group', {class: 'ux-icon mr-2'}) }}
+                        <span class="nav-text">Groupes</span>
+                        <b class="caret"></b>
+                    </a>
+                    <ul class="collapse" id="users" data-parent="#sidebar-menu">
+                        <div class="sub-menu">
+                            <li>
+                                <a class="sidenav-item-link" href="{{ path('app_middle_group-member_list') }}">
+                                    <span class="nav-text">Mes Groupes</span>
+                                </a>
+                            </li>
+                        </div>
+                    </ul>
+                </li>
+                <li>
+                    <a class="sidenav-item-link" href="{{ path('app_middle_worship_index') }}">
+                        <span class="nav-text">Mes cultes</span>
+                    </a>
+                </li>
+                <li class="section-title">
+                    Gestion financière
+                </li>
+                <li class="has-sub">
+                    <a class="sidenav-item-link" href="javascript:void(0)" data-toggle="collapse" data-target="#finance" aria-expanded="false" aria-controls="finance">
+                        {{ ux_icon('ic:outline-euro', {class: 'ux-icon mr-2'}) }}
+                        <span class="nav-text">Finances</span>
+                        <b class="caret"></b>
+                    </a>
+                    <ul class="collapse" id="finance" data-parent="#sidebar-menu">
+                        <div class="sub-menu">
+                            <li>
+                                <a class="sidenav-item-link" href="{{ path('app_middle_budget_list') }}">
+                                    <span class="nav-text">Budget</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="sidenav-item-link" href="">
+                                    <span class="nav-text">Dépenses</span>
+                                </a>
+                            </li>
+                        </div>
+                    </ul>
+                </li>
+            </ul>
+        </div>
 
-		<div class="sidebar-footer">
-			<div class="sidebar-footer-content">
+        <div class="sidebar-footer">
+            <div class="sidebar-footer-content">
 
-				<li style="text-align: center; list-style: none;  border-radius: 5px; display: flex; justify-content: center; align-items: center;"></li>
+                <li style="text-align: center; list-style: none;  border-radius: 5px; display: flex; justify-content: center; align-items: center;"></li>
 
-				<a class="text-white  bg-primary border-bottom border-4 py-4" href="{{ path('app_home') }}" style="text-decoration: none; width: 100%; text-align: center !important; display: block;" data-toggle="tooltip" title="Retour à l'accueil">
+                <a class="text-white  bg-primary border-bottom border-4 py-4" href="{{ path('app_home') }}" style="text-decoration: none; width: 100%; text-align: center !important; display: block;" data-toggle="tooltip" title="Retour à l'accueil">
 
-					<span style="font-weight: 500; display: block; text-align: center;">{{ ux_icon('tabler:home-filled', {class: 'ux-icon'}) }}</span>
-				</a>
-			</li>
-			<ul class="d-flex">
-				<li>
-					<a href="" data-toggle="tooltip" title="Réglages de profil">
-						<i class="mdi mdi-settings"></i>
-					</a>
-				</li>
-				<li>
-					<a href="#" data-toggle="tooltip" title="Messages de chat">
-						<i class="mdi mdi-chat-processing"></i>
-					</a>
-				</li>
-			</ul>
-		</div>
-	</div>
+                    <span style="font-weight: 500; display: block; text-align: center;">{{ ux_icon('tabler:home-filled', {class: 'ux-icon'}) }}</span>
+                </a>
+            </li>
+            <ul class="d-flex">
+                <li>
+                    <a href="" data-toggle="tooltip" title="Réglages de profil">
+                        <i class="mdi mdi-settings"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-toggle="tooltip" title="Messages de chat">
+                        <i class="mdi mdi-chat-processing"></i>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
 </div></aside>
