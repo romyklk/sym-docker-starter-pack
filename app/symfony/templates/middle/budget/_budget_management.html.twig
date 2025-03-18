@@ -1,210 +1,241 @@
-<div class="row mt-4 border-4">
-    <div class="col-lg-4 border-4 border-right border-white">
-        <div class="row justify-content-center budget__dashboard-hero-favorites-item mb-2">
-            <div class="col-12">
-                <h5 class="my-3 text-white text-center">
-                    Mes favoris
-                    <i class="fas fa-heart"></i>
-                </h5>
-            </div>
-        </div>
-        <div class="budget-card">
-            <div class="d-flex justify-content-between align-items-start mb-3">
-                <div class="d-flex align-items-center">
-                    <div class="category-icon">
-                        <i class="fas fa-shopping-basket"></i>
-                    </div>
-                    <div>
-                        <h5 class="category-name">Courses</h5>
-                        <p class="text-muted mb-0">5 transaction(s)</p>
-                    </div>
-                </div>
-                <div class="budget-amount">350 €</div>
-            </div>
+<div data-controller="budget-add-form" data-budget-add-form-url-value="{{ path('app_middle_budget_add') }}">
 
-            <div class="d-flex justify-content-between text-muted mb-2">
-                <span>242 € dépensés</span>
-                <span>108 € restants</span>
-            </div>
+	<div class="row mb-4">
+		<div class="col-12" style="text-align: right; padding-right: 2rem;">
+			<button type="button" class="budget__management-tab-add-button" data-action="budget-add-form#openModal" title="Ajouter un budget" style="transition: transform 0.3s ease; display: inline-flex; align-items: center;">
+				<i class="fas fa-plus-circle budget__management-tab-add-icon" style="transform-origin: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='rotate(90deg)'" onmouseout="this.style.transform='rotate(0)'"></i>
 
-            <div class="progress budget-bar">
-                <div class="progress-bar" role="progressbar" style="width: 70%" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
-            </div>
-        </div>
-    </div>
+				{# <span style="margin-left: 8px;"></span> #}
+			</button>
+		</div>
+	</div>
 
-    <div class="col-lg-8 bg-white">
-        <div class="row justify-content-center budget__dashboard-hero-favorites-item mb-2">
-            <div class="col-12">
-                <h5 class="my-3 text-white text-center">
-                    Ajouter un nouveau budget
-                    <i class="fas fa-pencil-alt"></i>
-                </h5>
-            </div>
-        </div>
+	<!-- Modal Native - Déplacée à l'intérieur du contrôleur -->
+	<div class="budget__management-modal" data-budget-add-form-target="modal" data-action="click->budget-add-form#closeOnBackdrop">
+		<div class="budget__management-modal__content">
+			<div class="budget__management-modal__header">
+				<h5 class="budget__management-modal__title">
+					<i class="fas fa-wallet"></i>
+					Nouveau Budget
+				</h5>
+				<button type="button" class="budget__management-modal__close" data-action="budget-add-form#closeModal">
+					<i class="fas fa-times"></i>
+				</button>
+			</div>
+			<div class="budget__management-modal__body">
+				{{ form_start(form, {
+                    attr: {
+                        class: 'budget__management-modal__form',
+                        'data-budget-add-form-target': 'form',
+                        'data-action': 'submit->budget-add-form#onSubmit',
+                        'data-turbo': 'false',
+                    },
+                }) }}
+				<div class="budget__management-tab-form-group">
+					{{ form_widget(form.name, {
+                        attr: {
+                            class: 'input' ~ (form.name.vars.valid ? '' : ' is-invalid'),
+                            placeholder: 'Nom du budget',
+                        },
+                    }) }}
+					{% if not form.name.vars.valid %}
+						<div class="error-message">
+							{{ form_errors(form.name) }}
+						</div>
+					{% endif %}
+				</div>
 
-        <div class="budget-add-form">
-            <form action="" method="post">
-                <div
-                    class="form-group d-flex flex-row align-items-center mb-3">
-                    <!-- Sélecteur de catégorie -->
-                    <div class="mr-3">
-                        <label>Catégorie</label>
-                        <select class="form-control form-control-sm">
-                            <option>Courses</option>
-                            <option>Logement</option>
-                            <option>Transport</option>
-                            <option>Loisirs</option>
-                            <option>Santé</option>
-                            <option>Autre</option>
-                        </select>
-                    </div>
+				<div class="budget__management-tab-form-group">
+					{{ form_widget(form.amount, {
+                        attr: {
+                            class: 'input' ~ (form.amount.vars.valid ? '' : ' is-invalid'),
+                            placeholder: 'Montant',
+                        },
+                    }) }}
+					{% if not form.amount.vars.valid %}
+						<div class="error-message">
+							{{ form_errors(form.amount) }}
+						</div>
+					{% endif %}
+				</div>
 
-                    <!-- Champ Montant -->
-                    <div class="mr-3">
-                        <label>Montant</label>
-                        <input type="text" class="form-control form-control-sm" placeholder="Montant en €">
-                    </div>
+				<div class="budget__management-tab-form-group">
+					{{ form_widget(form.note, {
+                        attr: {
+                            class: 'input' ~ (form.note.vars.valid ? '' : ' is-invalid'),
+                            placeholder: 'Description du budget',
+                        },
+                    }) }}
+					{% if not form.note.vars.valid %}
+						<div class="error-message">
+							{{ form_errors(form.note) }}
+						</div>
+					{% endif %}
+				</div>
 
-                    <!-- Bouton Ajouter -->
-                    <button class="btn btn-sm btn-add">Ajouter le budget</button>
-                </div>
-            </form>
-        </div>
+				<div class="budget__management-tab-form-actions">
+					<button type="button" class="budget__management-tab-form-cancel" data-action="budget-add-form#closeModal">Annuler</button>
+					<button type="submit" class="budget__management-tab-form-submit">
+						<i class="fas fa-check-circle"></i>
+						Créer le budget
+					</button>
+				</div>
+				{{ form_end(form) }}
+			</div>
+		</div>
+	</div>
 
-        <div class="row mt-3">
-            <div class="col-lg-6">
-                <div class="budget-card">
-                    <div class="d-flex justify-content-between align-items-start mb-3">
-                        <div class="d-flex align-items-center">
-                            <div class="category-icon">
-                                <i class="fas fa-home"></i>
-                            </div>
-                            <div>
-                                <h5 class="category-name">Logement</h5>
-                                <p class="text-muted mb-0">2 transaction(s)</p>
-                            </div>
-                        </div>
-                        <div class="budget-amount">800 €</div>
-                    </div>
+	<div class="row mt-4 border-4">
+		<div class="col-lg-4 border-4 border-right border-white">
+			<div class="row justify-content-center budget__dashboard-hero-favorites-item mb-2">
+				<div class="col-12">
+					<h5 class="my-3 text-white text-center">
+						Mes favoris
+						<i class="fas fa-heart"></i>
+					</h5>
+				</div>
+			</div>
+			<div class="budget-card">
+				<div class="d-flex justify-content-between align-items-start mb-3">
+					<div class="d-flex align-items-center">
+						<div class="category-icon">
+							<i class="fas fa-shopping-basket"></i>
+						</div>
+						<div>
+							<h5 class="category-name">Courses</h5>
+							<p class="text-muted mb-0">5 transaction(s)</p>
+						</div>
+					</div>
+					<div class="budget-amount">350 €</div>
+				</div>
 
-                    <div class="d-flex justify-content-between text-muted mb-2">
-                        <span>750 € dépensés</span>
-                        <span>50 € restants</span>
-                    </div>
+				<div class="d-flex justify-content-between text-muted mb-2">
+					<span>242 € dépensés</span>
+					<span>108 € restants</span>
+				</div>
 
-                    <div class="progress budget-bar">
-                        <div class="progress-bar" role="progressbar" style="width: 94%" aria-valuenow="94" aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-6">
-                <div class="budget-card">
-                    <div class="d-flex justify-content-between align-items-start mb-3">
-                        <div class="d-flex align-items-center">
-                            <div class="category-icon">
-                                <i class="fas fa-home"></i>
-                            </div>
-                            <div>
-                                <h5 class="category-name">Logement</h5>
-                                <p class="text-muted mb-0">2 transaction(s)</p>
-                            </div>
-                        </div>
-                        <div class="budget-amount">800 €</div>
-                    </div>
+				<div class="progress budget-bar">
+					<div class="progress-bar" role="progressbar" style="width: 70%" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
+				</div>
+			</div>
+		</div>
 
-                    <div class="d-flex justify-content-between text-muted mb-2">
-                        <span>750 € dépensés</span>
-                        <span>50 € restants</span>
-                    </div>
+		<div class="col-lg-8">
 
-                    <div class="progress budget-bar">
-                        <div class="progress-bar" role="progressbar" style="width: 94%" aria-valuenow="94" aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-                </div>
-            </div>
+			<div class="row justify-content-center  mb-2">
+				<div class="col-12 budget__dashboard-hero-favorites-content">
 
-        </div>
+					<h5 class="my-3 text-center text-white">
+						Mes budgets
+						<i class="fas fa-wallet"></i>
+					</h5>
+				</div>
 
-        <div class="row mt-3">
-            <div class="budget-management col-lg-12">
-                <h3 class="mb-4 text-center">
-                    Gestion du budget
-                    <span class="badge bg-primary text-white">En cours</span>
-                </h3>
-                <div class="budget-card">
-                    <div class="budget-details-header">
-                        <h5 class="mb-4">Détails du budget</h5>
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <div class="budget-info">
-                                <h6>Courses</h6>
-                                <p class="text-muted mb-0">Budget alloué: 350 €</p>
-                            </div>
-                            <div class="budget-status">
-                                <span class="badge badge-success">69% restant</span>
-                            </div>
-                            <div class="budget-status">
-                                <span class="badge badge-primary">telecher le budget</span>
-                            </div>
+				<turbo-frame id="budget-card-items">
+					<div class="row mt-3">
+						{% if budgets|length > 0 %}
+							{% for budget in budgets %}
+								<div class="col-lg-6">
+									<div class="budget-card">
+										<div class="d-flex justify-content-between align-items-start mb-3">
+											<div class="d-flex align-items-center">
+												<div class="category-icon">
+													<i class="fas fa-coins"></i>
+												</div>
+												<div>
+													<h5 class="category-name">{{ budget.name }}</h5>
+													<p class="text-muted mb-0">2 transaction(s)</p>
+												</div>
+											</div>
+											<div class="budget-amount">{{ budget.amount|number_format(2, ',', ' ') }}
+												€</div>
+										</div>
 
-                        </div>
-                    </div>
+										<div class="budget-status d-flex justify-content-between text-muted mb-2">
 
-                    <div class="transaction-form mb-4">
-                        <h6 class="mb-3">Ajouter une transaction</h6>
-                        <form action="" method="post">
-                            <div class="form-row">
-                                <div class="col-md-6 mb-3">
-                                    <label>Montant</label>
-                                    <div class="input-group">
-                                        <input type="number" class="form-control" placeholder="Montant">
-                                        <div class="input-group-append">
-                                            <span class="input-group-text">€</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-6 mb-3">
-                                    <label>Type</label>
-                                    <select class="form-control">
-                                        <option value="expense">Dépense (-)</option>
-                                        <option value="income">Versement (+)</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <label>Description</label>
-                                <input type="text" class="form-control" placeholder="Description de la transaction">
-                            </div>
-                            <button type="submit" class="btn btn-primary">Ajouter la transaction</button>
-                        </form>
-                    </div>
+											<span>750 € dépensés</span>
+											<span>50 € restants</span>
+										</div>
 
-                    <div class="recent-transactions">
-                        <h6 class="mb-3">Transactions récentes</h6>
-                        <div class="transaction-list">
-                            <div class="transaction-item">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <div class="transaction-info">
-                                        <p class="mb-0">Courses supermarché</p>
-                                        <small class="text-muted">15 mars 2024</small>
-                                    </div>
-                                    <span class="amount-badge expense">-42.50 €</span>
-                                </div>
-                            </div>
-                            <div class="transaction-item">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <div class="transaction-info">
-                                        <p class="mb-0">Remboursement courses</p>
-                                        <small class="text-muted">14 mars 2024</small>
-                                    </div>
-                                    <span class="amount-badge income">+15.00 €</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+										<div class="progress budget-bar">
+											<div class="progress-bar" role="progressbar" style="width: 94%" aria-valuenow="94" aria-valuemin="0" aria-valuemax="100"></div>
+										</div>
+									</div>
+								</div>
+							{% endfor %}
 
-        </div>
-    </div>
+							<div class="col-12">
+								<div class="d-flex justify-content-center w-100 mt-4">
+									{% set routeName = app.request.attributes.get('_route') %}
+									{% set routeParams = app.request.attributes.get('_route_params')|merge(app.request.query.all) %}
+									{{ knp_pagination_render(budgets, 'pagination/custom_pagination.html.twig', {
+                                        routeName: routeName,
+                                        routeParams: routeParams,
+                                        attr: {'data-turbo-frame': 'budget-card-items'},
+                                    }) }}
+								</div>
+							</div>
+						{% endif %}
+					</div>
+				</turbo-frame>
+
+				{# <div class="row mt-3">
+																				                                                                                                                                                <div class="budget-management col-lg-12">
+																				                                                                                                                                                    <h3 class="mb-4 text-center">
+																				                                                                                                                                                        Gestion du budget
+																				                                                                                                                                                        <span class="badge bg-primary text-white">En cours</span>
+																				                                                                                                                                                    </h3>
+																				                                                                                                                                                    <div class="budget-card">
+																				                                                                                                                                                        <div class="budget-details-header">
+																				                                                                                                                                                            <h5 class="mb-4">Détails du budget</h5>
+																				                                                                                                                                                            <div class="d-flex justify-content-between align-items-center mb-3">
+																				                                                                                                                                                                <div class="budget-info">
+																				                                                                                                                                                                    <h6>Courses</h6>
+																				                                                                                                                                                                    <p class="text-muted mb-0">Budget alloué: 350 €</p>
+																				                                                                                                                                                                </div>
+																				                                                                                                                                                                <div class="budget-status">
+																				                                                                                                                                                                    <span class="badge badge-success">69% restant</span>
+																				                                                                                                                                                                </div>
+																				                                                                                                                                                                <div class="budget-status">
+																				                                                                                                                                                                    <span class="badge badge-primary">telecher le budget</span>
+																				                                                                                                                                                                </div>
+																				
+																				                                                                                                                                                            </div>
+																				                                                                                                                                                        </div>
+																				
+																				                                                                                                                                                        <div class="transaction-form mb-4">
+																				                                                                                                                                                            <h6 class="mb-3">Ajouter une transaction</h6>
+																				
+																				                                                                                                                                                        </div>
+																				
+																				                                                                                                                                                        <div class="recent-transactions">
+																				                                                                                                                                                            <h6 class="mb-3">Transactions récentes</h6>
+																				                                                                                                                                                            <div class="transaction-list">
+																				                                                                                                                                                                <div class="transaction-item">
+																				                                                                                                                                                                    <div class="d-flex justify-content-between align-items-center">
+																				                                                                                                                                                                        <div class="transaction-info">
+																				                                                                                                                                                                            <p class="mb-0">Courses supermarché</p>
+																				                                                                                                                                                                            <small class="text-muted">15 mars 2024</small>
+																				                                                                                                                                                                        </div>
+																				                                                                                                                                                                        <span class="amount-badge expense">-42.50 €</span>
+																				                                                                                                                                                                    </div>
+																				                                                                                                                                                                </div>
+																				                                                                                                                                                                <div class="transaction-item">
+																				                                                                                                                                                                    <div class="d-flex justify-content-between align-items-center">
+																				                                                                                                                                                                        <div class="transaction-info">
+																				                                                                                                                                                                            <p class="mb-0">Remboursement courses</p>
+																				                                                                                                                                                                            <small class="text-muted">14 mars 2024</small>
+																				                                                                                                                                                                        </div>
+																				                                                                                                                                                                        <span class="amount-badge income">+15.00 €</span>
+																				                                                                                                                                                                    </div>
+																				                                                                                                                                                                </div>
+																				                                                                                                                                                            </div>
+																				                                                                                                                                                        </div>
+																				                                                                                                                                                    </div>
+																				                                                                                                                                                </div>
+																				
+																				                                                                                                                                            </div> #}
+			</div>
+		</div>
+	</div>
 </div>

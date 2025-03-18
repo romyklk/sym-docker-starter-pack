@@ -7,7 +7,9 @@ use App\Entity\User;
 use App\Form\BudgetType;
 use App\Manager\BudgetManager;
 use App\Service\PdfGeneratorService;
+use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -17,25 +19,15 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 #[IsGranted('VIEW_ENTITE')]
 final class BudgetController extends AbstractController
 {
-    public function __construct(public BudgetManager $budgetManager, private PdfGeneratorService $pdfGeneratorService)
-    {
+    public function __construct(
+        public BudgetManager $budgetManager,
+        private PdfGeneratorService $pdfGeneratorService,
+        private readonly PaginatorInterface $paginator,
+    ) {
     }
 
-    #[Route('/', name: 'list')]
-    public function index(): Response
-    {
-        $currentUser = $this->getUser();
-        if (!$currentUser instanceof User) {
-            return $this->redirectToRoute('app_middle_member_list');
-        }
-
-        return $this->render('middle/budget/list.html.twig', [
-            'budgets' => $this->budgetManager->listByEntity($currentUser->getEntite()),
-        ]);
-    }
-
-    #[Route('/add', name: 'add')]
-    public function add(Request $request): Response
+    #[Route('/', name: 'list', methods: ['GET'])]
+    public function index(Request $request): Response
     {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
@@ -46,18 +38,62 @@ final class BudgetController extends AbstractController
         $budget->setEntity($currentUser->getEntite());
         $budget->setCreatedBy($currentUser);
         $form = $this->createForm(BudgetType::class, $budget);
-        $form->handleRequest($request);
 
-        if ($form->isSubmitted() && $form->isValid()) {
-            $this->budgetManager->create($budget);
+        $pagination = $this->paginator->paginate(
+            $this->budgetManager->listByEntity($currentUser->getEntite()),
+            $request->query->getInt('page', 1),
+            8
+        );
 
-            return $this->redirectToRoute('app_middle_budget_list');
-        }
-
-        return $this->render('middle/budget/add.html.twig', [
-            'budget' => $budget,
-            'form' => $form->createView(),
+        return $this->render('middle/budget/list.html.twig', [
+            'budgets' => $pagination,
+            'form' => $form,
         ]);
+    }
+
+    #[Route('/add', name: 'add', methods: ['POST'])]
+    public function add(Request $request): JsonResponse
+    {
+        try {
+            $currentUser = $this->getUser();
+            if (!$currentUser instanceof User) {
+                return $this->json([
+                    'status' => 'error',
+                    'message' => 'Vous devez être connecté pour effectuer cette action.',
+                ], Response::HTTP_UNAUTHORIZED);
+            }
+
+            $budget = new Budget();
+            $budget->setEntity($currentUser->getEntite());
+            $budget->setCreatedBy($currentUser);
+
+            $form = $this->createForm(BudgetType::class, $budget);
+            $form->handleRequest($request);
+
+            if ($form->isSubmitted() && $form->isValid()) {
+                $this->budgetManager->create($budget);
+
+                return $this->json([
+                    'status' => 'success',
+                    'message' => 'budget.flashMessage.create',
+                ], Response::HTTP_OK);
+            }
+
+            $errors = [];
+            foreach ($form->getErrors(true) as $error) {
+                $errors[$error->getOrigin()->getName()] = $error->getMessage();
+            }
+
+            return $this->json([
+                'status' => 'validation_error',
+                'errors' => $errors,
+            ], Response::HTTP_OK);
+        } catch (\Exception $e) {
+            return $this->json([
+                'status' => 'error',
+                'message' => 'Une erreur est survenue',
+            ], Response::HTTP_OK);
+        }
     }
 
     #[Route('/edit/{id}', name: 'edit')]
