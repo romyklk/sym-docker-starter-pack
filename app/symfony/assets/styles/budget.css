@@ -1,556 +1,4 @@
-:root {
-    --amber-500: #6412f3;
-    --amber-600: #6412A3;
-    --primary-color: #f0ad4e;
-    --light-gray: #f8f9fa;
-    --dark-gray: #6c757d;
-}
-
-.budget_cootainer--main {
-    background-color: #f8f9fa;
-}
-
-.budget__dashboard-hero-section {
-    text-align: center;
-    padding: clamp(1rem, 1.2vw, 1rem) 0;
-}
-
-.budget__dashboard-hero-title {
-    font-size: 2rem;
-    font-weight: bold;
-    color: #333;
-}
-
-.budget__dashboard-hero-subtitle {
-    color: #666;
-}
-
-.budget-card {
-    display: flex;
-    flex-direction: column;
-    background: #ffffff;
-    border-radius: 16px;
-    padding: 1rem;
-    height: 150px;
-    box-shadow: rgba(149, 157, 165, 0.1) 0px 8px 24px;
-    transition: all 0.3s ease;
-    border: 1px solid rgba(226, 232, 240, 0.8);
-}
-
-.budget-card--favorite {
-    border-top: 4px solid var(--green);
-}
-
-.budget-card--favorite:hover {
-    border-top: 4px solid var(--primary);
-}
-
-.budget-card:hover {
-    transform: translateY(-5px);
-    box-shadow: rgba(100, 18, 243, 0.1) 0px 15px 30px;
-    cursor: pointer;
-}
-
-.budget-cards .budget-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 8px 8px 20px rgba(0, 0, 0, 0.08), -8px -8px 20px rgba(255, 255, 255, 0.9);
-    transition: all 0.3s ease;
-    cursor: pointer;
-}
-
-.category-icon {
-    background: linear-gradient(135deg, var(--gold), var(--orange));
-    border-radius: 12px;
-    width: 32px;
-    height: 32px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-right: 1rem;
-    box-shadow: rgba(100, 18, 243, 0.15) 0px 4px 12px;
-}
-
-.category-icon i {
-    color: white;
-    font-size: 1.25rem;
-}
-
-.category-name {
-    color: #2D3748;
-    font-size: 1.1rem;
-    font-weight: 600;
-    margin: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.transaction-count {
-    font-size: 0.8rem;
-    color: #777;
-}
-
-.budget-amount {
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: var(--indigo);
-    background: rgba(100, 18, 243, 0.1);
-    padding: 0.1rem 0.5rem;
-    border-radius: 12px;
-    white-space: nowrap;
-    margin-left: 1rem;
-}
-
-.budget-details {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.85rem;
-    color: #666;
-    margin-bottom: 8px;
-}
-
-.btn-filter {
-    background-color: purple;
-    border: none;
-    color: white;
-    padding: 0.5rem 1rem;
-    border-radius: 20px;
-    font-weight: 500;
-}
-
-.progress {
-    height: 8px;
-    border-radius: 4px;
-}
-
-.progress.budget-bar {
-    height: 0.5rem;
-    background-color: #EDF2F7;
-    border-radius: 1rem;
-    overflow: hidden;
-    margin-top: 0.5rem;
-}
-
-.progress-bar {
-    background: linear-gradient(135deg, var(--amber-500), var(--amber-600));
-    transition: width 0.5s ease;
-}
-
-.btn-add {
-    background-color: purple;
-    border: none;
-    color: white;
-    padding: 0.5rem 1rem;
-    font-weight: 500;
-}
-
-.transaction-table th {
-    font-weight: 500;
-    color: var(--dark-gray);
-    border-top: none;
-    padding: 1rem;
-}
-
-.transaction-row {
-    background-color: white;
-    margin-bottom: 0.5rem;
-}
-
-.transaction-row:nth-child(odd) {
-    background-color: #f8f9fa;
-}
-
-.transaction-row td {
-    padding: 1rem;
-    vertical-align: middle;
-}
-
-.transaction-icon {
-    background-color: #fff2e6;
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--primary-color);
-}
-
-.amount-pill {
-    background-color: #ffcc80;
-    color: #212529;
-    padding: 0.25rem 0.75rem;
-    border-radius: 20px;
-    font-size: 0.875rem;
-    font-weight: 500;
-}
-
-.stat-card {
-    background-color: white;
-    border-radius: 10px;
-    padding: 1.5rem;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
-    margin-bottom: 1.5rem;
-    height: 100%;
-}
-
-.stat-title {
-    font-size: 1rem;
-    font-weight: 500;
-    color: var(--dark-gray);
-    margin-bottom: 1rem;
-}
-
-.stat-value {
-    font-size: 1.75rem;
-    font-weight: bold;
-    margin-bottom: 0.5rem;
-}
-
-.stat-change {
-    font-size: 0.875rem;
-}
-
-.stat-change.positive {
-    color: #28a745;
-}
-
-.stat-change.negative {
-    color: #dc3545;
-}
-
-.chart-container {
-    position: relative;
-    height: 250px;
-    width: 100%;
-}
-
-.tab-content {
-    display: none;
-}
-
-.tab-content.active {
-    display: block;
-}
-
-.filter-bar {
-    background-color: white;
-    border-radius: 10px;
-    padding: 1rem;
-    margin-bottom: 1.5rem;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
-}
-
-.filter-input {
-    max-width: 200px;
-    display: inline-block;
-    margin-right: 1rem;
-}
-
-@media(max-width: 768px) {
-
-    .transaction-table th:nth-child(4),
-    .transaction-table td:nth-child(4) {
-        display: none;
-    }
-}
-
-/* Budget Management Styles */
-
-.budget-management .budget-card {
-    background: #ffffff;
-    border-radius: 15px;
-    padding: 25px;
-    transition: transform 0.2s ease-in-out;
-    margin-bottom: 30px;
-}
-
-.budget-details-header {
-    border-bottom: 2px solid #f0f2f5;
-    padding-bottom: 20px;
-    margin-bottom: 25px;
-}
-
-.budget-details-header h5 {
-    color: #2d3436;
-    font-weight: 600;
-    font-size: 1.25rem;
-}
-
-.budget-info h6 {
-    color: #2d3436;
-    font-weight: 600;
-    margin-bottom: 5px;
-}
-
-.budget-status .badge {
-    padding: 8px 12px;
-    border-radius: 20px;
-    font-weight: 500;
-    font-size: 0.875rem;
-}
-
-.budget-status>span:first-child {
-    color: var(--orange) !important;
-}
-
-.badge-success {
-    background: #00b894;
-}
-
-/* Formulaire de transaction */
-.transaction-form {
-    background: #f8fafc;
-    padding: 25px;
-    border-radius: 12px;
-    margin: 20px 0;
-    border: 1px solid #e9ecef;
-}
-
-.transaction-form h6 {
-    color: #2d3436;
-    font-weight: 600;
-    margin-bottom: 20px;
-}
-
-.form-control {
-    border: 1px solid #dee2e6;
-    border-radius: 8px;
-    padding: 12px;
-    transition: all 0.2s ease;
-}
-
-.form-control:focus {
-    border-color: #4834d4;
-    box-shadow: 0 0 0 0.2rem rgba(72, 52, 212, 0.15);
-}
-
-.input-group-text {
-    background: #f8fafc;
-    border: 1px solid #dee2e6;
-    color: #6c757d;
-}
-
-/* Liste des transactions */
-.recent-transactions {
-    margin-top: 30px;
-}
-
-.transaction-list {
-    max-height: 400px;
-    overflow-y: auto;
-    padding-right: 10px;
-}
-
-.transaction-list::-webkit-scrollbar {
-    width: 6px;
-}
-
-.transaction-list::-webkit-scrollbar-track {
-    background: #f1f1f1;
-    border-radius: 10px;
-}
-
-.transaction-list::-webkit-scrollbar-thumb {
-    background: #c8d6e5;
-    border-radius: 10px;
-}
-
-.transaction-item {
-    padding: 15px;
-    border-bottom: 1px solid #f0f2f5;
-    transition: background-color 0.2s ease;
-}
-
-.transaction-item:hover {
-    background-color: #f8fafc;
-}
-
-.transaction-item:last-child {
-    border-bottom: none;
-}
-
-.transaction-info p {
-    color: #2d3436;
-    font-weight: 500;
-    margin-bottom: 4px;
-}
-
-.transaction-info small {
-    color: #6c757d;
-    font-size: 0.8125rem;
-}
-
-.amount-badge {
-    font-weight: 600;
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-size: 0.875rem;
-}
-
-.amount-badge.expense {
-    background: #fff5f5;
-    color: #e74c3c;
-}
-
-.amount-badge.income {
-    background: #f0fff4;
-    color: #00b894;
-}
-
-/* Boutons */
-.btn-primary {
-    background: #4834d4;
-    border: none;
-    padding: 12px 24px;
-    border-radius: 8px;
-    font-weight: 500;
-    transition: all 0.2s ease;
-}
-
-.btn-primary:hover {
-    background: #3c2bb7;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(72, 52, 212, 0.2);
-}
-
-/* Animations */
-@keyframes slideIn {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.transaction-form,
-.recent-transactions {
-    animation: slideIn 0.3s ease-out;
-}
-
-/* Responsive Design */
-@media(max-width: 768px) {
-    .budget-management .budget-card {
-        padding: 20px;
-    }
-
-    .transaction-form {
-        padding: 20px;
-    }
-
-    .form-row>div {
-        margin-bottom: 15px;
-    }
-}
-
-.form-control {
-    border-radius: 20px;
-    padding: 0 1rem;
-    margin-bottom: 1rem;
-}
-
-input::-webkit-outer-spin-button,
-input::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-}
-
-.budget__dashboard-hero-favorites-item {
-    background-color: var(--primary);
-    color: white;
-    padding: 0.1rem;
-    text-align: center;
-}
-
-.budget__dashboard-hero-favorites-content {
-    background-color: var(--purple);
-    color: white;
-    padding: 0.1rem;
-    text-align: center;
-}
-
-.budget-add-form {
-    background: white;
-    padding: 0.5rem;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
-}
-
-.budget-add-form form {
-    display: flex;
-    align-items: center;
-    gap: 1.2rem;
-}
-
-.budget-add-form .form-group {
-    flex: 1;
-    min-width: 0;
-    margin: 0;
-}
-
-.budget-add-form .mr-3 {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-}
-
-.budget-add-form label {
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: #6c757d;
-    margin: 0;
-}
-
-.budget-add-form .form-control {
-    height: 42px;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
-    padding: 0.5rem 1rem;
-    font-size: 0.875rem;
-    transition: all 0.2s ease;
-}
-
-.budget-add-form .form-control:focus {
-    border-color: var(--indigo);
-    box-shadow: 0 0 0 2px rgba(100, 18, 243, 0.1);
-    outline: none;
-}
-
-.budget-add-form .btn-add {
-    height: 42px;
-    min-width: 150px;
-    margin-top: 1.5rem;
-    /* Pour aligner avec les inputs */
-    background-color: var(--indigo);
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-weight: 500;
-    transition: all 0.2s ease;
-}
-
-.budget-add-form .btn-add:hover {
-    background-color: var(--purple);
-    transform: translateY(-1px);
-    box-shadow: 0 4px 6px rgba(100, 18, 243, 0.1);
-}
-
-/* Responsive */
-@media(max-width: 992px) {
-    .budget-add-form form {
-        flex-direction: column;
-        gap: 1rem;
-    }
-
-    .budget-add-form .btn-add {
-        width: 100%;
-        margin-top: 1rem;
-    }
-}
-
+/* Budget Tabs */
 .budget__tabs-header {
     text-align: center;
     margin-bottom: 1.5rem;
@@ -569,38 +17,6 @@ input::-webkit-inner-spin-button {
 }
 
 .budget__tabs-link {
-    padding: 1rem 2rem;
-    font-size: 1rem;
-    background: transparent;
-    border: none;
-    color: var(--purple);
-    cursor: pointer;
-    transition: all 0.3s ease;
-    font-weight: 600;
-    position: relative;
-    border-radius: 8px;
-    margin-right: 0.5rem;
-}
-
-.budget__tabs-link:hover:not(.active) {
-    color: var(--indigo);
-    background: #c7def5;
-}
-
-.budget__tabs-link.active {
-    background: var(--indigo);
-    color: white;
-}
-
-.budget__tabs-icon {
-    margin-right: 0.5rem;
-    font-size: 1.6rem;
-    position: relative;
-    top: 1px;
-}
-
-/* Améliorations des onglets */
-.budget__tabs-link {
     padding: 0.8rem 1.5rem;
     font-size: 0.95rem;
     border-radius: 12px;
@@ -608,6 +24,11 @@ input::-webkit-inner-spin-button {
     position: relative;
     overflow: hidden;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: transparent;
+    border: none;
+    color: var(--purple);
+    cursor: pointer;
+    font-weight: 600;
 }
 
 .budget__tabs-link::before {
@@ -626,6 +47,11 @@ input::-webkit-inner-spin-button {
     transform: translateX(0);
 }
 
+.budget__tabs-link:hover:not(.active) {
+    color: var(--indigo);
+    background: #c7def5;
+}
+
 .budget__tabs-link.active {
     background: var(--indigo);
     color: white;
@@ -633,12 +59,54 @@ input::-webkit-inner-spin-button {
     box-shadow: 0 4px 12px rgba(100, 18, 243, 0.2);
 }
 
-/* Animation pour les cartes */
-.budget-card {
-    animation: fadeIn 0.5s ease-out;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+.budget__tabs-icon {
+    margin-right: 0.5rem;
+    font-size: 1.6rem;
+    position: relative;
+    top: 1px;
 }
 
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.5;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: middle;
+    cursor: pointer;
+    user-select: none;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    transition: all 0.2s;
+}
+
+.btn-indigo {
+    color: white;
+    background-color: var(--indigo);
+    border-color: var(--indigo);
+}
+
+.btn-indigo:hover {
+    background-color: var(--indigo-dark);
+    border-color: var(--indigo-dark);
+}
+
+/* Animations */
 @keyframes fadeIn {
     from {
         opacity: 0;
@@ -651,117 +119,233 @@ input::-webkit-inner-spin-button {
     }
 }
 
-/* Ajustement des éléments de tableau */
-.transaction-row {
-    transition: all 0.2s ease;
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-.transaction-row:hover {
-    background-color: rgba(100, 18, 243, 0.05) !important;
-    transform: translateX(5px);
+
+/* Budget Management  & Add budget form*/
+.budget-management {
+    position: relative;
+    width: 100%;
 }
 
-/* Style amélioré pour les badges */
-.amount-pill {
-    padding: 0.4rem 1rem;
-    border-radius: 20px;
-    font-weight: 600;
-    transition: all 0.2s ease;
-}
-
-.amount-pill:hover {
-    transform: scale(1.05);
-}
-
-/* Modal styles with BEM */
 .budget__management-tab-add-button {
-    padding: 0.8rem 1.5rem;
-    background: var(--amber-500);
+    background: linear-gradient(135deg, var(--purple), var(--indigo));
     border: none;
-    border-radius: 12px;
-    color: white;
-    font-weight: 600;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     transition: all 0.3s ease;
-    box-shadow: 0 4px 6px rgba(100, 18, 243, 0.1);
+    position: relative;
+    overflow: hidden;
 }
 
 .budget__management-tab-add-button:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 12px rgba(100, 18, 243, 0.2);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.budget__management-tab-add-button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .budget__management-tab-add-icon {
-    /* margin-right: 0.5rem; */
-    font-size: 1.25rem;
+    color: white;
+    font-size: 24px;
+    transform-origin: center;
+    transition: all 0.3s ease;
 }
 
-.budget__management-tab-modal-content {
-    border: none;
+.budget__management-tab-add-button:hover .budget__management-tab-add-icon {
+    transform: rotate(180deg) scale(1.2);
+}
+
+/* Ajout d'un effet de ripple */
+.budget__management-tab-add-button::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    transform: scale(0);
+    opacity: 0;
+    transition: all 0.4s ease-out;
+}
+
+.budget__management-tab-add-button:active::after {
+    transform: scale(2);
+    opacity: 0;
+}
+
+.budget__management-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+}
+
+.budget__management-modal.is-active {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.budget__management-modal__content {
+    background: white;
     border-radius: 16px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    width: 95%;
+    max-width: 540px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    transform: scale(0.95);
+    opacity: 0;
+    transition: all 0.3s ease-out;
 }
 
-.budget__management-tab-modal-header {
-    background: var(--amber-500);
+.budget__management-modal.is-active .budget__management-modal__content {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.budget__management-modal__header {
+    padding: 1.75rem;
+    border-bottom: none;
+    background: linear-gradient(135deg, var(--purple), var(--indigo));
     color: white;
     border-radius: 16px 16px 0 0;
-    padding: 1.5rem;
-    border: none;
+    position: relative;
 }
 
-.budget__management-tab-modal-title {
-    font-size: 1.25rem;
+.budget__management-modal__title {
+    font-size: 1.5rem;
     font-weight: 600;
     margin: 0;
     display: flex;
     align-items: center;
     gap: 0.75rem;
+    letter-spacing: -0.5px;
+    color: var(--white);
 }
 
-.budget__management-tab-modal-icon {
-    font-size: 1.5rem;
+.budget__management-modal__title i {
+    font-size: 1.75rem;
 }
 
-.budget__management-tab-modal-close {
+.budget__management-modal__close {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
     background: transparent;
     border: none;
     color: white;
     font-size: 1.25rem;
+    cursor: pointer;
     padding: 0.5rem;
-    transition: transform 0.2s ease;
+
+    transition: all 0.2s ease;
 }
 
-.budget__management-tab-modal-close:hover {
-    transform: rotate(90deg);
+.budget__management-modal__close:hover {
+    transform: translateY(-50%) rotate(90deg);
 }
 
-.budget__management-tab-modal-body {
+.budget__management-modal__body {
     padding: 2rem;
 }
 
 .budget__management-tab-form-group {
     margin-bottom: 1.5rem;
+    position: relative;
+    animation: fadeInUp 0.3s ease forwards;
+    animation-delay: calc(var(--animation-order) * 0.1s);
 }
 
-.budget__management-tab-form-label {
-    font-weight: 500;
-    color: #2d3436;
-    margin-bottom: 0.5rem;
-    display: block;
-}
-
-.budget__management-tab-form-input {
+.budget__management-tab-form-group .input {
     width: 100%;
-    padding: 0.75rem 1rem;
-    border: 2px solid #e2e8f0;
-    border-radius: 10px;
-    transition: all 0.2s ease;
+    padding: 1rem 0;
+    border: 2px solid rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: #f8f9fa;
+    color: #2d3748;
+    font-weight: 500;
 }
 
-.budget__management-tab-form-input:focus {
-    border-color: var(--amber-500);
-    box-shadow: 0 0 0 3px rgba(100, 18, 243, 0.1);
+.budget__management-tab-form-group .input[type="money"] {
+    padding-right: 3rem;
+    letter-spacing: 0.5px;
+}
+
+.budget__management-tab-form-group .input[type="money"]::-webkit-outer-spin-button,
+.budget__management-tab-form-group .input[type="money"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.budget__management-tab-form-group .input[type="money"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+.budget__management-tab-form-group textarea.input {
+    height: 100px;
+    resize: none;
+    line-height: 1.5;
+    padding-top: 0.75rem;
+}
+
+.budget__management-tab-form-group .input:focus {
+    border-color: var(--purple);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(var(--purple-rgb), 0.1);
     outline: none;
+}
+
+.budget__management-tab-form-group .input.is-invalid {
+    border-color: var(--danger);
+    background: rgba(var(--danger-rgb), 0.02);
+}
+
+.budget__management-tab-form-group .input.is-invalid:focus {
+    box-shadow: 0 0 0 4px rgba(var(--danger-rgb), 0.1);
+}
+
+.budget__management-tab-form-group .input::placeholder {
+    color: #a0aec0;
+    font-weight: 400;
+}
+
+.error-message {
+    color: var(--danger);
+    font-size: 0.875rem;
+    margin-top: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    transform: translateY(-10px);
+    animation: slideDown 0.3s ease forwards;
 }
 
 .budget__management-tab-form-actions {
@@ -773,227 +357,73 @@ input::-webkit-inner-spin-button {
 
 .budget__management-tab-form-cancel {
     padding: 0.75rem 1.5rem;
-    border: 2px solid #e2e8f0;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
     background: white;
-    border-radius: 10px;
-    color: #64748b;
+    color: #666;
     font-weight: 500;
+    cursor: pointer;
     transition: all 0.2s ease;
 }
 
 .budget__management-tab-form-cancel:hover {
-    background: #f8fafc;
-    border-color: #cbd5e1;
+    background: #f8f9fa;
+    border-color: #d0d0d0;
 }
 
 .budget__management-tab-form-submit {
     padding: 0.75rem 1.5rem;
-    background: var(--amber-500);
-    border: none;
-    border-radius: 10px;
+    background: linear-gradient(135deg, var(--purple), var(--indigo));
     color: white;
+    border: none;
+    border-radius: 8px;
     font-weight: 500;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    transition: all 0.2s ease;
-}
-
-.budget__management-tab-form-submit:hover {
-    background: var(--amber-600);
-    transform: translateY(-1px);
-    box-shadow: 0 4px 6px rgba(100, 18, 243, 0.1);
-}
-
-/* Modal styles natifs avec BEM */
-/* Modal principale */
-.budget__management-modal {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100vh;
-    background: rgba(0, 0, 0, 0.5);
-    z-index: 1000;
-    transition: all 0.3s ease;
-}
-
-.budget__management-modal--show {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.budget__management-modal__content {
-    width: 90%;
-    max-width: 350px;
-    background: white;
-    border-radius: 12px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-}
-
-/* Header de la modal */
-.budget__management-modal__header {
-    background: var(--amber-500);
-    padding: 1rem;
-    border-radius: 12px 12px 0 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.budget__management-modal__title {
-    color: white;
-    font-size: 1.1rem;
-    font-weight: 600;
-    margin: 0;
-}
-
-.budget__management-modal__close {
-    background: transparent;
-    border: none;
-    color: white;
     cursor: pointer;
-    transition: transform 0.2s;
-}
-
-.budget__management-modal__close:hover {
-    transform: rotate(90deg);
-}
-
-/* Corps de la modal */
-.budget__management-modal__body {
-    padding: 1.25rem;
-}
-
-/* Style des inputs */
-.budget__management-modal__form .input {
-    width: 100%;
-    height: 42px;
-    padding: 8px 12px;
-    margin-bottom: 15px;
-    border: 1px solid #e5e7eb;
-    border-radius: 8px;
-    font-size: 14px;
-    transition: all 0.2s ease;
-}
-
-.budget__management-modal__form textarea.input {
-    height: 150px;
-    resize: none;
-    line-height: 1.5;
-}
-
-.budget__management-modal__form .input:focus {
-    outline: none;
-    border-color: var(--amber-500);
-    box-shadow: 0 0 0 2px rgba(100, 18, 243, 0.1);
-}
-
-/* Cacher les flèches du input number */
-.budget__management-modal__form input[type="number"] {
-    -moz-appearance: textfield;
-    appearance: textfield;
-}
-
-.budget__management-modal__form input[type="number"]::-webkit-outer-spin-button,
-.budget__management-modal__form input[type="number"]::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-}
-
-/* Style pour le champ MoneyType */
-.budget__management-modal__form .input-group {
-    position: relative;
-    width: 100%;
-}
-
-.budget__management-modal__form .input-group .input {
-    width: 100%;
-    height: 42px;
-    padding: 8px 12px;
-    padding-right: 30px;
-    /* Espace pour le symbole € */
-    margin-bottom: 15px;
-    border: 1px solid #e5e7eb;
-    border-radius: 8px;
-    font-size: 14px;
-    transition: all 0.2s ease;
-}
-
-.budget__management-modal__form .input-group .input-group-text {
-    position: absolute;
-    right: 10px;
-    top: 50%;
-    transform: translateY(-50%);
-    background: transparent;
-    border: none;
-    color: #6b7280;
-    padding: 0;
-    font-size: 14px;
-    pointer-events: none;
-    margin-top: -8px;
-    /* Pour compenser le margin-bottom de l'input */
-}
-
-/* Actions de la modal */
-.budget__management-tab-form-actions {
     display: flex;
-    justify-content: flex-end;
+    align-items: center;
     gap: 0.75rem;
-    margin-top: 1.5rem;
-}
-
-.budget__management-tab-form-cancel,
-.budget__management-tab-form-submit {
-    padding: 8px 16px;
-    border-radius: 6px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.2s;
-}
-
-.budget__management-tab-form-cancel {
-    background: white;
-    border: 1px solid #e5e7eb;
-    color: #6b7280;
-}
-
-.budget__management-tab-form-submit {
-    background: var(--amber-500);
-    border: none;
-    color: white;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 6px rgba(var(--purple-rgb), 0.2);
 }
 
 .budget__management-tab-form-submit:hover {
-    background: var(--amber-600);
     transform: translateY(-1px);
+    box-shadow: 0 6px 8px rgba(var(--purple-rgb), 0.3);
 }
 
-/* Style des messages d'erreur */
-.error-message {
-    color: #dc3545;
-    font-size: 0.875rem;
-    margin-top: 0.25rem;
-    margin-bottom: 0.5rem;
+.budget__management-tab-form-submit:active {
+    transform: translateY(0);
 }
 
-.budget__management-modal__form input.is-invalid,
-.budget__management-modal__form textarea.is-invalid {
-    border-color: #dc3545;
+@keyframes slideDown {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-.budget__management-modal__form input.is-invalid:focus,
-.budget__management-modal__form textarea.is-invalid:focus {
-    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-/* Responsive */
-@media (max-width: 640px) {
+@media(max-width: 640px) {
     .budget__management-modal__content {
-        width: 95%;
+        width: 100%;
         margin: 1rem;
+        max-height: calc(100vh - 2rem);
+        overflow-y: auto;
+    }
+
+    .budget__management-modal__body {
+        padding: 1.5rem;
     }
 
     .budget__management-tab-form-actions {
@@ -1004,232 +434,76 @@ input::-webkit-inner-spin-button {
     .budget__management-tab-form-submit {
         width: 100%;
         justify-content: center;
-        text-align: center;
     }
 }
+
+.budget-management__header {
+    position: relative;
+    width: 100%;
+    padding: 1rem 0;
+}
+
+.budget-management__actions {
+    position: absolute;
+    right: 2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+}
+
+.input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-group .input {
+    padding-right: 2.5rem;
+}
+
+.input-group-text {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #666;
+    font-weight: 500;
+    pointer-events: none;
+}
+
+.budget__management-tab-form-group #budget_amount+.input-group-text {
+
+    display: none;
+}
+
+/* Masquer le symbole € automatique du MoneyType */
+.budget__management-tab-form-group .input-group .input-group {
+    display: contents !important;
+}
+
+.budget__management-tab-form-group .input-group .input-group .input-group-text {
+    display: none !important;
+}
+
+/* Budget Card Component */
+
+
+/* Budget Management Modal */
+
+
+
+
+
 
 /* Responsive Design */
-@media (max-width: 768px) {
-    .budget-card {
-        padding: 1.25rem;
-    }
-
-    .category-icon {
-        width: 40px;
-        height: 40px;
-    }
-
-    .category-name {
-        font-size: 1rem;
-    }
-
-    .budget-amount {
-        font-size: 1.25rem;
-        padding: 0.4rem 0.8rem;
-    }
-}
-
-@media (max-width: 576px) {
-    .budget-status {
+@media (max-width: 992px) {
+    .budget-add-form form {
         flex-direction: column;
-        gap: 0.5rem;
-        align-items: flex-start;
+        gap: 1rem;
     }
-}
 
-/* Nouvelle structure de grille pour les cartes */
-.budget-cards-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 1.5rem;
-    padding: 1rem;
-    width: 100%;
-}
-
-.budget-card__header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 0.1rem;
-}
-
-.budget-card__title {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    flex: 1;
-    min-width: 0;
-}
-
-.budget-card__info {
-    flex: 1;
-    min-width: 0;
-}
-
-.budget-card__status {
-    display: flex;
-    justify-content: space-between;
-    margin: 0.5rem 0;
-    width: 100%;
-    padding: 0.1rem 0;
-}
-
-.budget-card__progress {
-    margin-top: 0.1rem;
-}
-
-.budget-card__actions {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-}
-
-.budget-card__favorite-btn {
-    background: none;
-    border: none;
-    padding: 0.5rem;
-    cursor: pointer;
-    transition: transform 0.2s ease;
-}
-
-.budget-card__favorite-btn i {
-    color: #d1d5db;
-    font-size: 1.25rem;
-    transition: all 0.3s ease;
-}
-
-.budget-card__favorite-btn:hover i {
-    color: var(--gold);
-    transform: scale(1.1);
-}
-
-.budget-card__favorite-btn i.active {
-    color: var(--gold);
-}
-
-/* Ajustements responsive */
-@media (max-width: 768px) {
-    .budget-cards-grid {
-        grid-template-columns: 1fr;
+    .budget-add-form .btn-add {
+        width: 100%;
+        margin-top: 1rem;
     }
-}
-
-/* Nouvelle structure des favoris */
-.budget__favorites {
-    background: white;
-    border-radius: 16px;
-    overflow: hidden;
-    height: 480px;
-    /* Hauteur pour 5 éléments environ */
-}
-
-.budget__favorites-header {
-    background: var(--primary);
-    padding: 0.5rem;
-}
-
-.budget__favorites-table-wrapper {
-    max-height: calc(100% - 50px);
-    /* Hauteur totale moins la hauteur du header */
-    overflow-y: scroll;
-}
-
-/* Style de la scrollbar */
-.budget__favorites-table-wrapper::-webkit-scrollbar {
-    width: 8px;
-}
-
-.budget__favorites-table-wrapper::-webkit-scrollbar-track {
-    background: #f1f1f1;
-    border-radius: 8px;
-}
-
-.budget__favorites-table-wrapper::-webkit-scrollbar-thumb {
-    background: var(--amber-500);
-    border-radius: 8px;
-}
-
-/* Pour Firefox */
-.budget__favorites-table-wrapper {
-    scrollbar-width: thin;
-    scrollbar-color: var(--amber-500) #f1f1f1;
-}
-
-.budget__favorites-table {
-    width: 100%;
-}
-
-.budget__favorites-item {
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-    background: white;
-}
-
-.budget__favorites-item:hover {
-    transform: translateX(4px);
-    background-color: rgba(var(--bs-primary-rgb), 0.02);
-}
-
-.budget__favorites-content {
-    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-}
-
-.budget__favorites-info {
-    min-width: 0;
-    flex: 1;
-}
-
-.bg-gradient {
-    background: linear-gradient(135deg, var(--gold), var(--orange));
-}
-
-.budget__favorites-stats .progress-bar {
-    background: linear-gradient(135deg, var(--amber-500), var(--amber-600));
-}
-
-.budget__favorites-item:hover {
-    background: rgba(100, 18, 243, 0.05);
-}
-
-.budget__favorites-content {
-    padding: 1rem;
-}
-
-.budget__favorites-progress {
-    width: 100%;
-}
-
-/* Ajustements pour la grille */
-.budget__cards {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-}
-
-.budget__cards-header {
-    background: var(--purple);
-    padding: 0.5rem;
-    border-radius: 16px 16px 0 0;
-}
-
-.budget-cards-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 1.5rem;
-    padding: 1rem;
-}
-
-.budget-detail-zone {
-    cursor: pointer;
-    flex: 1;
-    padding: 1rem;
-}
-
-.budget-card__favorite-btn {
-    z-index: 2;
-    position: relative;
-}
-
-.category-icon {
-    z-index: 2;
-    position: relative;
 }

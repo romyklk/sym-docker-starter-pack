@@ -6,17 +6,22 @@ export default class extends Controller {
         url: String
     }
 
-    connect() { }
+    connect() {
+        // Initialiser l'état de la modal
+        this.modalTarget.style.display = 'none';
+    }
 
     openModal(event) {
         event.preventDefault();
-        this.modalTarget.classList.add('budget__management-modal--show');
+        this.modalTarget.style.display = 'flex';
         document.body.style.overflow = 'hidden';
+        this.modalTarget.classList.add('is-active');
     }
 
     closeModal() {
-        this.modalTarget.classList.remove('budget__management-modal--show');
+        this.modalTarget.style.display = 'none';
         document.body.style.overflow = 'auto';
+        this.modalTarget.classList.remove('is-active');
     }
 
     closeOnBackdrop(event) {

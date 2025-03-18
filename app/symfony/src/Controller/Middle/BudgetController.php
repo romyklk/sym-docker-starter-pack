@@ -23,7 +23,8 @@ final class BudgetController extends AbstractController
         public BudgetManager $budgetManager,
         private PdfGeneratorService $pdfGeneratorService,
         private readonly PaginatorInterface $paginator,
-    ) {}
+    ) {
+    }
 
     #[Route('/', name: 'list', methods: ['GET'])]
     public function index(Request $request): Response
@@ -175,7 +176,7 @@ final class BudgetController extends AbstractController
         }
 
         return $this->render('middle/budget/_budget_details.html.twig', [
-            'budget' => $budget
+            'budget' => $budget,
         ]);
     }
 }

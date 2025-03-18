@@ -1,20 +1,414 @@
+<style>
+	/* Styles pour la section liste des budgets */
+	.budget-list-section .card {
+		height: 100%;
+		border: none;
+		box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+		transition: transform 0.2s ease, box-shadow 0.2s ease;
+	}
+
+	.budget-list-section .card:hover {
+		transform: translateY(-2px);
+		box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+	}
+
+	.budget-list-section .card-header {
+		background: white;
+		border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+		padding: 1.25rem;
+	}
+
+	.budget-list-section .card-header h2 {
+		font-size: 1.25rem;
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		color: var(--dark);
+	}
+
+	.budget-list-section .card-header h2 i {
+		font-size: 1.5rem;
+	}
+
+	.budget-list-section .card-body {
+		background: rgba(var(--light-rgb), 0.5);
+	}
+
+	.budget-list-section .text-muted i {
+		opacity: 0.5;
+	}
+
+	.budget-list-section .dropdown-toggle::after {
+		display: none;
+	}
+
+	/* Responsive Design */
+	/* Mobile (< 576px) */
+	@media(max-width: 575.98px) {
+		.budget-list-section .card {
+			margin-bottom: 1rem;
+		}
+
+		.budget-list-section .card-header {
+			padding: 1rem;
+		}
+
+		.budget-list-section .card-header h2 {
+			font-size: 1.1rem;
+		}
+
+		.budget-list-section .card-body {
+			padding: 1rem;
+		}
+
+		.budget__management-tab-add-button {
+			width: 45px;
+			height: 45px;
+		}
+
+		.budget__management-tab-add-icon {
+			font-size: 20px;
+		}
+
+		.budget-management__actions {
+			right: 1rem;
+		}
+	}
+
+	/* Tablet (576px - 991.98px) */
+	@media(min-width: 576px) and(max-width: 991.98px) {
+		.budget-list-section .row {
+			margin-right: -0.5rem;
+			margin-left: -0.5rem;
+		}
+
+		.budget-list-section [class*="col-"] {
+			padding-right: 0.5rem;
+			padding-left: 0.5rem;
+		}
+
+		.budget-list-section .card-header h2 {
+			font-size: 1.15rem;
+		}
+
+		.budget-list-section .card-header .dropdown .btn {
+			padding: 0.4rem 0.8rem;
+		}
+	}
+
+	/* Desktop (≥992px) */
+	@media(min-width: 992px) {
+		.budget-list-section .row {
+			margin-right: -1rem;
+			margin-left: -1rem;
+		}
+
+		.budget-list-section [class*="col-"] {
+			padding-right: 1rem;
+			padding-left: 1rem;
+		}
+
+		.budget-list-section .card:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.12);
+		}
+
+		.budget-list-section .card-header .dropdown {
+			opacity: 0.7;
+			transition: opacity 0.2s ease;
+		}
+
+		.budget-list-section .card:hover .card-header .dropdown {
+			opacity: 1;
+		}
+	}
+
+	/* Large Desktop (≥1200px) */
+	@media(min-width: 1200px) {
+		.budget-list-section .container {
+			max-width: 1140px;
+			margin: 0 auto;
+		}
+
+		.budget-list-section .card-header {
+			padding: 1.5rem;
+		}
+
+		.budget-list-section .card-body {
+			padding: 1.5rem;
+		}
+	}
+
+	/* Force l'espacement entre les colonnes */
+	.budget-list-section .row {
+		margin-right: -1rem !important;
+		margin-left: -1rem !important;
+	}
+
+	.budget-list-section [class*="col-"] {
+		padding-right: 1rem !important;
+		padding-left: 1rem !important;
+	}
+
+	@media(max-width: 1199.98px) {
+		.budget-list-section .card:not(:last-child) {
+			margin-bottom: 2rem !important;
+		}
+	}
+
+	/* Styles pour les cartes de budget vide */
+	.empty-budget-state {
+		padding: 3rem 2rem;
+		text-align: center;
+		background: linear-gradient(to bottom, rgba(81, 70, 225, 0.02), rgba(81, 70, 225, 0.05));
+		border-radius: 16px;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 1.5rem;
+	}
+	.empty-budget-icon {
+		width: 80px;
+		height: 80px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: 50%;
+		background: white;
+		box-shadow: 0 8px 24px rgba(81, 70, 225, 0.12);
+	}
+	.empty-budget-icon i {
+		font-size: 2rem;
+		color: var(--indigo);
+		background: linear-gradient(135deg, #5146e1, #6c63ff);
+		-webkit-background-clip: text;
+		-webkit-text-fill-color: transparent;
+	}
+	.empty-budget-content h3 {
+		color: #2d3436;
+		font-size: 1.25rem;
+		font-weight: 600;
+		margin-bottom: 0.5rem;
+	}
+	.empty-budget-content p {
+		color: #64748b;
+		font-size: 0.95rem;
+		max-width: 400px;
+		margin: 0 auto;
+	}
+	.empty-budget-action {
+		margin-top: 0.5rem;
+	}
+	.btn-create-budget {
+		padding: 0.75rem 1.5rem;
+		border-radius: 12px;
+		background: linear-gradient(135deg, #5146e1, #6c63ff);
+		color: white;
+		font-weight: 500;
+		border: none;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		transition: all 0.3s ease;
+		box-shadow: 0 4px 12px rgba(81, 70, 225, 0.2);
+	}
+	.btn-create-budget:hover {
+		transform: translateY(-2px);
+		box-shadow: 0 6px 16px rgba(81, 70, 225, 0.3);
+	}
+
+	.empty-state {
+		padding: 2rem;
+		text-align: center;
+		background: rgba(81, 70, 225, 0.03);
+		border-radius: 12px;
+		border: 1px dashed rgba(81, 70, 225, 0.2);
+	}
+	.empty-state-icon {
+		font-size: 2.5rem;
+		color: rgba(81, 70, 225, 0.5);
+		margin-bottom: 1rem;
+	}
+	.empty-state-text {
+		color: #6b7280;
+		font-size: 0.95rem;
+		font-weight: 500;
+		margin: 0;
+		line-height: 1.5;
+	}
+	.empty-state-subtext {
+		color: #9ca3af;
+		font-size: 0.875rem;
+		margin-top: 0.5rem;
+	}
+
+	.budget-tracking-list {
+		max-height: calc(4 * 120px); /* Hauteur approximative pour 4 cartes */
+		overflow-y: auto;
+		scrollbar-width: thin;
+		scrollbar-color: rgba(81, 70, 225, 0.2) transparent;
+	}
+
+	.budget-tracking-list::-webkit-scrollbar {
+		width: 6px;
+	}
+
+	.budget-tracking-list::-webkit-scrollbar-track {
+		background: transparent;
+	}
+
+	.budget-tracking-list::-webkit-scrollbar-thumb {
+		background-color: rgba(81, 70, 225, 0.2);
+		border-radius: 3px;
+	}
+
+	.budget-tracking-list::-webkit-scrollbar-thumb:hover {
+		background-color: rgba(81, 70, 225, 0.4);
+	}
+
+	/* Support des touches clavier pour la navigation */
+	.budget-tracking-list:focus {
+		outline: none;
+		box-shadow: 0 0 0 2px rgba(81, 70, 225, 0.2);
+	}
+</style>
+
 {% set nonFavoriteCount = 0 %}
 
 <div
-	data-controller="budget-add-form budget-detail" data-budget-add-form-url-value="{{ path('app_middle_budget_add') }}">
-
-	<!-- Conteneur pour la modal -->
-	<div data-budget-detail-target="modal" class="budget__detail-modal"></div>
-
-	<div class="row mb-4">
-		<div class="col-12" style="text-align: right; padding-right: 2rem;">
-			<button type="button" class="budget__management-tab-add-button" data-action="budget-add-form#openModal" title="Ajouter un budget" style="transition: transform 0.3s ease; display: inline-flex; align-items: center;">
-				<i class="fas fa-plus-circle budget__management-tab-add-icon" style="transform-origin: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='rotate(90deg)'" onmouseout="this.style.transform='rotate(0)'"></i>
+	data-controller="budget-add-form budget-detail" data-budget-add-form-url-value="{{ path('app_middle_budget_add') }}" class="budget-management">
+	{# Section Bouton d'ajout #}
+	<div class="budget-management__header">
+		<div class="budget-management__actions">
+			<button type="button" class="budget__management-tab-add-button" data-action="budget-add-form#openModal" title="Ajouter un budget">
+				<i class="fas fa-plus-circle budget__management-tab-add-icon"></i>
 			</button>
 		</div>
 	</div>
 
-	<!-- Modal add budget -->
+	{# Section Liste des budgets #}
+	<div class="budget-list-section mt-4">
+		<div class="row gx-4 gy-4">
+			<div class="col-xl-4 mb-4 mb-xl-0">
+				<div class="card card-default h-100">
+					<div class="card-header d-flex justify-content-between align-items-center">
+						<h2 class="mb-0">
+							<i class="mdi mdi-chart-pie text-primary"></i>
+							Budget suivi
+						</h2>
+					</div>
+					<div class="card-body p-4">
+						<div class="budget-tracking-list" tabindex="0">
+							{% set hasFavorites = false %}
+
+							{% for budget in budgets %}
+								{% if budget.favorite %}
+									{% set hasFavorites = true %}
+									<div class="mb-3">
+										{{ include('middle/budget/_budget_card_item.html.twig', {budget: budget}) }}
+									</div>
+								{% endif %}
+							{% endfor %}
+
+							{% if not hasFavorites %}
+								<div class="empty-state">
+									<i class="mdi mdi-star-outline empty-state-icon"></i>
+									<p class="empty-state-text">Aucun budget suivi</p>
+									<p class="empty-state-subtext">Cliquez sur l'icône ♡ pour ajouter un budget à vos favoris</p>
+								</div>
+							{% endif %}
+						</div>
+					</div>
+				</div>
+			</div>
+
+			{# Bloc Budgets en cours - 8 colonnes #}
+			<div class="col-xl-8">
+				<div class="card card-default h-100">
+					<div class="card-header d-flex justify-content-between align-items-center">
+						<h2 class="mb-0">
+							<i class="mdi mdi-format-list-bulleted text-primary"></i>
+							Mes budgets en cours
+						</h2>
+						<div class="dropdown">
+							<button class="btn btn-transparent-dark btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">
+								<i class="mdi mdi-filter"></i>
+								Filtrer
+							</button>
+							<div class="dropdown-menu">
+								<a class="dropdown-item" href="#">Plus récents</a>
+								<a class="dropdown-item" href="#">Plus anciens</a>
+								<a class="dropdown-item" href="#">Montant (croissant)</a>
+								<a class="dropdown-item" href="#">Montant (décroissant)</a>
+							</div>
+						</div>
+					</div>
+					<div class="card-body p-4">
+						<turbo-frame id="budget-list">
+							<div class="budget-active-list">
+								<div class="row">
+
+									{% if budgets|length > 0 %}
+										{% for budget in budgets %}
+											{% if not budget.favorite %}
+												{% set nonFavoriteCount = nonFavoriteCount + 1 %}
+												<div class="col-md-6 mb-4">
+													{{ include('middle/budget/_budget_card_item.html.twig', {
+                                                                budget: budget,
+                                                            }) }}
+												</div>
+											{% endif %}
+										{% endfor %}
+
+										{# Déplacer la pagination ici, à l'intérieur du if budgets|length > 0 #}
+										{% if nonFavoriteCount > 0 %}
+
+											<div class="col-12">
+												<div class="mt-4 d-flex justify-content-center">
+													{{ knp_pagination_render(budgets, 'pagination/custom_pagination.html.twig', {
+                                                    template_parameters: {
+                                                        attr: {
+                                                            'data-turbo-frame': 'budget-list',
+                                                        },
+                                                    },
+                                                }) }}
+												</div>
+											</div>
+										{% endif %}
+
+									{% else %}
+										<div class="col-12">
+											<div class="empty-budget-state">
+												<div class="empty-budget-icon">
+													<i class="mdi mdi-wallet"></i>
+												</div>
+												<div class="empty-budget-content">
+													<h3>Aucun budget en cours</h3>
+													<p>Commencez à gérer vos finances en créant votre premier budget</p>
+													<div class="empty-budget-action">
+														<button type="button" class="btn-create-budget" data-action="budget-add-form#openModal">
+															<i class="fas fa-plus"></i>
+															Créer un budget
+														</button>
+													</div>
+												</div>
+											</div>
+										</div>
+
+									{% endif %}
+								</div>
+							</div>
+						</turbo-frame>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	{# Modal de détail #}
+	<div data-budget-detail-target="modal" class="budget__detail-modal"></div>
+
+	{# Modal d'ajout #}
 	<div class="budget__management-modal" data-budget-add-form-target="modal" data-action="click->budget-add-form#closeOnBackdrop">
 		<div class="budget__management-modal__content">
 			<div class="budget__management-modal__header">
@@ -22,61 +416,61 @@
 					<i class="fas fa-wallet"></i>
 					Nouveau Budget
 				</h5>
-				<button type="button" class="budget__management-modal__close" data-action="budget-add-form#closeModal">
+				<button type="button" class="budget__management-modal__close rounded-circle" data-action="budget-add-form#closeModal">
 					<i class="fas fa-times"></i>
 				</button>
 			</div>
 			<div class="budget__management-modal__body">
 				{{ form_start(form, {
-					attr: {
-						class: 'budget__management-modal__form',
-						'data-budget-add-form-target': 'form',
-						'data-action': 'submit->budget-add-form#onSubmit',
-						'data-turbo': 'false',
-					},
-				}) }}
-				<div class="budget__management-tab-form-group">
+                    attr: {
+                        class: 'budget__management-modal__form',
+                        'data-budget-add-form-target': 'form',
+                        'data-action': 'submit->budget-add-form#onSubmit',
+                        'data-turbo': 'false',
+                    },
+                }) }}
+				<div class="budget__management-tab-form-group" style="--animation-order: 1">
 					{{ form_widget(form.name, {
-						attr: {
-							class: 'input' ~ (form.name.vars.valid ? '' : ' is-invalid'),
-							placeholder: 'Nom du budget',
-						},
-					}) }}
+                        attr: {
+                            class: 'input' ~ (form.name.vars.valid ? '' : ' is-invalid'),
+                            placeholder: 'Nom du budget',
+                        },
+                    }) }}
 					{% if not form.name.vars.valid %}
 						<div class="error-message">
 							{{ form_errors(form.name) }}
 						</div>
 					{% endif %}
 				</div>
-
-				<div class="budget__management-tab-form-group">
-					{{ form_widget(form.amount, {
-						attr: {
-							class: 'input' ~ (form.amount.vars.valid ? '' : ' is-invalid'),
-							placeholder: 'Montant',
-						},
-					}) }}
+				<div class="budget__management-tab-form-group" style="--animation-order: 2">
+					<div class="input-group">
+						{{ form_widget(form.amount, {
+                            attr: {
+                                class: 'input' ~ (form.amount.vars.valid ? '' : ' is-invalid'),
+                                placeholder: 'Montant',
+                            },
+                        }) }}
+					</div>
 					{% if not form.amount.vars.valid %}
 						<div class="error-message">
 							{{ form_errors(form.amount) }}
 						</div>
 					{% endif %}
 				</div>
-
-				<div class="budget__management-tab-form-group">
+				<div class="budget__management-tab-form-group" style="--animation-order: 3">
 					{{ form_widget(form.note, {
-						attr: {
-							class: 'input' ~ (form.note.vars.valid ? '' : ' is-invalid'),
-							placeholder: 'Description du budget',
-						},
-					}) }}
+                        attr: {
+                            class: 'input' ~ (form.note.vars.valid ? '' : ' is-invalid'),
+                            placeholder: 'Description du budget',
+                            style: 'height: 100px; resize: none;',
+                        },
+                    }) }}
 					{% if not form.note.vars.valid %}
 						<div class="error-message">
 							{{ form_errors(form.note) }}
 						</div>
 					{% endif %}
 				</div>
-
 				<div class="budget__management-tab-form-actions">
 					<button type="button" class="budget__management-tab-form-cancel" data-action="budget-add-form#closeModal">Annuler</button>
 					<button type="submit" class="budget__management-tab-form-submit">
@@ -88,148 +482,20 @@
 			</div>
 		</div>
 	</div>
+	{{ include('middle/budget/_budget_details.html.twig') }}
+</div>
 
-	<div class="row mt-4">
-
-		<div class="col-lg-4">
-			<div class="budget__favorites">
-				<div class="budget__favorites-header">
-					<h5 class="text-white text-center py-2 mb-0">
-						Mes favoris
-						<i class="fas fa-heart"></i>
-					</h5>
-				</div>
-				<div class="budget__favorites-table-wrapper">
-					<table class="budget__favorites-table">
-						<tbody>
-							{% for budget in budgets %}
-								{% if budget.isFavorite %}
-									<tr class="budget__favorites-item" data-action="click->budget-detail#openModal" data-budget-id="{{ budget.id }}" data-budget-url="{{ path('app_middle_budget_details', {'id': budget.id}) }}">
-										<td class="budget__favorites-content p-3 border-bottom mb-3">
-											<div class="d-flex flex-column">
-												<div class="d-flex justify-content-between align-items-center mb-2">
-													<div class="d-flex align-items-center gap-3">
-														<div class="category-icon bg-gradient">
-															<a href="{{ path('app_middle_budget_toggle_favorite', {id: budget.id}) }}" class="budget-card__favorite-btn" title="{{ budget.isFavorite ? 'Retirer des favoris' : 'Ajouter aux favoris' }}">
-
-																<i class="fas fa-coins text-white {% if budget.isFavorite %}active{% endif %}"></i>
-															</a>
-
-														</div>
-														<div class="budget__favorites-info">
-															<h6 class="fw-bold mb-0">{{ budget.name }}</h6>
-															<span class="badge bg-light text-dark rounded-pill">
-																{{ budget.expenses|length }}
-																transaction(s)
-															</span>
-														</div>
-													</div>
-													<div class="badge bg-info text-white px-3 py-2 rounded-pill" style="font-size: 1rem;font-weight: 700;">
-														{{ budget.amount|number_format(2, ',', ' ') }}
-														€
-													</div>
-												</div>
-
-												<div class="budget__favorites-stats mt-2">
-													<div class="d-flex justify-content-between text-muted small mb-2">
-														<span class="text-danger">242 € dépensés</span>
-														<span class="text-success">108 € restants</span>
-													</div>
-													<div class="progress" style="height: 6px;">
-														<div class="progress-bar bg-gradient" role="progressbar" style="width: 70%" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
-													</div>
-												</div>
-											</div>
-										</td>
-									</tr>
-								{% endif %}
-							{% endfor %}
-						</tbody>
-					</table>
-				</div>
+{# Modal de détails Bootstrap #}
+<div class="modal fade" id="budgetDetailModal" tabindex="-1" role="dialog" aria-labelledby="budgetDetailModalLabel" aria-hidden="true">
+	<div class="modal-dialog modal-lg" role="document">
+		<div class="modal-content">
+			<div class="modal-header" style="background: linear-gradient(135deg, var(--indigo), var(--indigo-dark)); color: white;">
+				<h5 class="modal-title" id="budgetDetailModalLabel">Détails du budget</h5>
+				<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+					<span aria-hidden="true" style="color: white;">&times;</span>
+				</button>
 			</div>
-		</div>
-
-		<div class="col-lg-8">
-			<div class="budget__cards">
-				<div class="budget__cards-header">
-					<h5 class="text-white text-center py-2 mb-0">
-						Mes budgets
-						<i class="fas fa-wallet"></i>
-					</h5>
-				</div>
-
-				<turbo-frame id="budget-cards">
-					<div class="budget-cards-grid">
-						{% for budget in budgets %}
-							{% if not budget.isFavorite %}
-								<div class="budget-card" data-action="click->budget-detail#openModal" data-budget-id="{{ budget.id }}" data-budget-url="{{ path('app_middle_budget_details', {'id': budget.id}) }}">
-									<div class="budget-card__header">
-										<div class="budget-card__title">
-											<div class="category-icon">
-												<a href="{{ path('app_middle_budget_toggle_favorite', {id: budget.id}) }}" class="budget-card__favorite-btn" title="{{ budget.isFavorite ? 'Retirer des favoris' : 'Ajouter aux favoris' }}">
-
-													<i class="fas fa-heart {% if budget.isFavorite %}active{% endif %}"></i>
-												</a>
-
-											</div>
-											<div class="budget-card__info">
-												<h5 class="category-name">{{ budget.name }}</h5>
-												<p class="text-muted mb-0">{{ budget.expenses|length }}
-													transaction(s)</p>
-											</div>
-										</div>
-										<div class="budget-card__actions">
-											<div class="budget-amount">
-												{{ budget.amount|number_format(2, ',', ' ') }}
-												€
-											</div>
-										</div>
-									</div>
-
-									<div class="budget-card__status">
-										<span>242 € dépensés</span>
-										<span>108 € restants</span>
-									</div>
-
-									<div class="budget-card__progress">
-										<div class="progress budget-bar">
-											<div class="progress-bar" role="progressbar" style="width: 70%" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
-										</div>
-									</div>
-								</div>
-								{% set nonFavoriteCount = nonFavoriteCount + 1 %}
-							{% endif %}
-						{% endfor %}
-					</div>
-
-					{% if nonFavoriteCount > 0 %}
-						<div class="col-12">
-							<div class="d-flex justify-content-center w-100 mt-4">
-								{% set routeName = app.request.attributes.get('_route') %}
-								{% set routeParams = app.request.attributes.get('_route_params')|merge(app.request.query.all) %}
-								{{ knp_pagination_render(budgets, 'pagination/custom_pagination.html.twig', {
-									 routeName: routeName,
-									 routeParams: routeParams,
-									 attr: {'data-turbo-frame': 'budget-cards'},
-								 }) }}
-							</div>
-						</div>
-					{% endif %}
-
-					{% if budgets|length == 0 %}
-						<div class="col-12">
-							<div class="alert alert-info text-center" role="alert">
-								<i class="fas fa-info-circle"></i>
-								Aucun budget n'a été créé pour le moment.
-							</div>
-						</div>
-					{% endif %}
-				</turbo-frame>
-			</div>
+			<div class="modal-body" id="budgetDetailModalContent"><!-- Content will be loaded here --></div>
 		</div>
 	</div>
-
-	{{ include('middle/budget/_budget_details.html.twig') }}
-
 </div>
