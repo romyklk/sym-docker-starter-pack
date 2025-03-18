@@ -1,7 +1,10 @@
 {% set nonFavoriteCount = 0 %}
 
+<div
+	data-controller="budget-add-form budget-detail" data-budget-add-form-url-value="{{ path('app_middle_budget_add') }}">
 
-<div data-controller="budget-add-form" data-budget-add-form-url-value="{{ path('app_middle_budget_add') }}">
+	<!-- Conteneur pour la modal -->
+	<div data-budget-detail-target="modal" class="budget__detail-modal"></div>
 
 	<div class="row mb-4">
 		<div class="col-12" style="text-align: right; padding-right: 2rem;">
@@ -11,7 +14,7 @@
 		</div>
 	</div>
 
-	<!-- Modal Native - Déplacée à l'intérieur du contrôleur -->
+	<!-- Modal add budget -->
 	<div class="budget__management-modal" data-budget-add-form-target="modal" data-action="click->budget-add-form#closeOnBackdrop">
 		<div class="budget__management-modal__content">
 			<div class="budget__management-modal__header">
@@ -25,20 +28,20 @@
 			</div>
 			<div class="budget__management-modal__body">
 				{{ form_start(form, {
-                    attr: {
-                        class: 'budget__management-modal__form',
-                        'data-budget-add-form-target': 'form',
-                        'data-action': 'submit->budget-add-form#onSubmit',
-                        'data-turbo': 'false',
-                    },
-                }) }}
+					attr: {
+						class: 'budget__management-modal__form',
+						'data-budget-add-form-target': 'form',
+						'data-action': 'submit->budget-add-form#onSubmit',
+						'data-turbo': 'false',
+					},
+				}) }}
 				<div class="budget__management-tab-form-group">
 					{{ form_widget(form.name, {
-                        attr: {
-                            class: 'input' ~ (form.name.vars.valid ? '' : ' is-invalid'),
-                            placeholder: 'Nom du budget',
-                        },
-                    }) }}
+						attr: {
+							class: 'input' ~ (form.name.vars.valid ? '' : ' is-invalid'),
+							placeholder: 'Nom du budget',
+						},
+					}) }}
 					{% if not form.name.vars.valid %}
 						<div class="error-message">
 							{{ form_errors(form.name) }}
@@ -48,11 +51,11 @@
 
 				<div class="budget__management-tab-form-group">
 					{{ form_widget(form.amount, {
-                        attr: {
-                            class: 'input' ~ (form.amount.vars.valid ? '' : ' is-invalid'),
-                            placeholder: 'Montant',
-                        },
-                    }) }}
+						attr: {
+							class: 'input' ~ (form.amount.vars.valid ? '' : ' is-invalid'),
+							placeholder: 'Montant',
+						},
+					}) }}
 					{% if not form.amount.vars.valid %}
 						<div class="error-message">
 							{{ form_errors(form.amount) }}
@@ -62,11 +65,11 @@
 
 				<div class="budget__management-tab-form-group">
 					{{ form_widget(form.note, {
-                        attr: {
-                            class: 'input' ~ (form.note.vars.valid ? '' : ' is-invalid'),
-                            placeholder: 'Description du budget',
-                        },
-                    }) }}
+						attr: {
+							class: 'input' ~ (form.note.vars.valid ? '' : ' is-invalid'),
+							placeholder: 'Description du budget',
+						},
+					}) }}
 					{% if not form.note.vars.valid %}
 						<div class="error-message">
 							{{ form_errors(form.note) }}
@@ -101,13 +104,13 @@
 						<tbody>
 							{% for budget in budgets %}
 								{% if budget.isFavorite %}
-									<tr class="budget__favorites-item" style="cursor: pointer;">
+									<tr class="budget__favorites-item" data-action="click->budget-detail#openModal" data-budget-id="{{ budget.id }}" data-budget-url="{{ path('app_middle_budget_details', {'id': budget.id}) }}">
 										<td class="budget__favorites-content p-3 border-bottom mb-3">
 											<div class="d-flex flex-column">
 												<div class="d-flex justify-content-between align-items-center mb-2">
 													<div class="d-flex align-items-center gap-3">
 														<div class="category-icon bg-gradient">
-															<a href="{{ path('app_middle_budget_toggle_favorite', {'id': budget.id}) }}" class="budget-card__favorite-btn" title="{{ budget.isFavorite ? 'Retirer des favoris' : 'Ajouter aux favoris' }}">
+															<a href="{{ path('app_middle_budget_toggle_favorite', {id: budget.id}) }}" class="budget-card__favorite-btn" title="{{ budget.isFavorite ? 'Retirer des favoris' : 'Ajouter aux favoris' }}">
 
 																<i class="fas fa-coins text-white {% if budget.isFavorite %}active{% endif %}"></i>
 															</a>
@@ -156,16 +159,15 @@
 					</h5>
 				</div>
 
-
 				<turbo-frame id="budget-cards">
 					<div class="budget-cards-grid">
 						{% for budget in budgets %}
 							{% if not budget.isFavorite %}
-								<div class="budget-card">
+								<div class="budget-card" data-action="click->budget-detail#openModal" data-budget-id="{{ budget.id }}" data-budget-url="{{ path('app_middle_budget_details', {'id': budget.id}) }}">
 									<div class="budget-card__header">
 										<div class="budget-card__title">
 											<div class="category-icon">
-												<a href="{{ path('app_middle_budget_toggle_favorite', {'id': budget.id}) }}" class="budget-card__favorite-btn" title="{{ budget.isFavorite ? 'Retirer des favoris' : 'Ajouter aux favoris' }}">
+												<a href="{{ path('app_middle_budget_toggle_favorite', {id: budget.id}) }}" class="budget-card__favorite-btn" title="{{ budget.isFavorite ? 'Retirer des favoris' : 'Ajouter aux favoris' }}">
 
 													<i class="fas fa-heart {% if budget.isFavorite %}active{% endif %}"></i>
 												</a>
@@ -177,12 +179,7 @@
 													transaction(s)</p>
 											</div>
 										</div>
-										<div
-											class="budget-card__actions">
-											{# <a href="{{ path('app_middle_budget_toggle_favorite', {'id': budget.id}) }}" class="budget-card__favorite-btn" title="{{ budget.isFavorite ? 'Retirer des favoris' : 'Ajouter aux favoris' }}">
-																																																																																								
-																																																																																																				<i class="fas fa-heart {% if budget.isFavorite %}active{% endif %}"></i>
-																																																																																																			</a> #}
+										<div class="budget-card__actions">
 											<div class="budget-amount">
 												{{ budget.amount|number_format(2, ',', ' ') }}
 												€
@@ -205,7 +202,6 @@
 							{% endif %}
 						{% endfor %}
 					</div>
-
 
 					{% if nonFavoriteCount > 0 %}
 						<div class="col-12">
@@ -233,4 +229,7 @@
 			</div>
 		</div>
 	</div>
+
+	{{ include('middle/budget/_budget_details.html.twig') }}
+
 </div>

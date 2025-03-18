@@ -1217,3 +1217,19 @@ input::-webkit-inner-spin-button {
     gap: 1.5rem;
     padding: 1rem;
 }
+
+.budget-detail-zone {
+    cursor: pointer;
+    flex: 1;
+    padding: 1rem;
+}
+
+.budget-card__favorite-btn {
+    z-index: 2;
+    position: relative;
+}
+
+.category-icon {
+    z-index: 2;
+    position: relative;
+}

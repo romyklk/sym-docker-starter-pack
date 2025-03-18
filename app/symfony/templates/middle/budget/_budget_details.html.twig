@@ -1,0 +1,178 @@
+<div class="budget__detail-modal" data-budget-detail-target="modal">
+	<style>
+		.budget__detail-modal {
+			display: none;
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100vh;
+			background: rgba(0, 0, 0, 0.5);
+			z-index: 9999;
+			padding: 1rem;
+		}
+
+		.budget__detail-modal--active {
+			display: flex !important;
+			align-items: center;
+			justify-content: center;
+		}
+
+		.budget__detail-modal__content {
+			background: white;
+			width: 90%;
+			max-width: 800px;
+			border-radius: 16px;
+			position: relative;
+			transform: translateY(-20px);
+			opacity: 0;
+			transition: all 0.3s ease;
+		}
+
+		.budget__detail-modal--active .budget__detail-modal__content {
+			transform: translateY(0);
+			opacity: 1;
+		}
+
+		.budget__detail-modal__header {
+			background: var(--amber-500);
+			padding: 1.5rem;
+			border-radius: 16px 16px 0 0;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+		}
+
+		.budget__detail-modal__body {
+			padding: 2rem;
+			max-height: calc(100vh - 200px);
+			overflow-y: auto;
+		}
+
+		.budget__detail-info {
+			margin-bottom: 2rem;
+			border-bottom: 1px solid #e5e7eb;
+			padding-bottom: 1rem;
+		}
+
+		.budget__detail-info--grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+			gap: 1rem;
+			margin-top: 1rem;
+		}
+
+		.budget__detail-info--status {
+			display: inline-flex;
+			align-items: center;
+			padding: 0.5rem 1rem;
+			border-radius: 20px;
+			font-size: 0.875rem;
+			font-weight: 500;
+			background: rgba(100, 18, 243, 0.1);
+			color: var(--amber-500);
+		}
+
+		.budget__detail-form {
+			background: #f8fafc;
+			border-radius: 12px;
+			padding: 1.5rem;
+			margin-bottom: 2rem;
+		}
+
+		.budget__detail-form--grid {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 1rem;
+		}
+
+		.budget__detail-form--input {
+			width: 100%;
+			padding: 0.75rem 1rem;
+			border: 1px solid #e2e8f0;
+			border-radius: 8px;
+			transition: all 0.2s ease;
+		}
+
+		.budget__detail-form--input:focus {
+			border-color: var(--amber-500);
+			outline: none;
+			box-shadow: 0 0 0 3px rgba(100, 18, 243, 0.1);
+		}
+
+		.budget__detail-form--submit {
+			background: var(--amber-500);
+			color: white;
+			border: none;
+			padding: 0.75rem 1.5rem;
+			border-radius: 8px;
+			font-weight: 500;
+			cursor: pointer;
+			transition: all 0.2s ease;
+		}
+
+		.budget__detail-form--submit:hover {
+			background: var(--amber-600);
+			transform: translateY(-1px);
+		}
+
+		@media(max-width: 640px) {
+			.budget__detail-form--grid {
+				grid-template-columns: 1fr;
+			}
+		}
+	</style>
+
+	<div class="budget__detail-modal__content">
+		<div class="budget__detail-modal__header">
+			<h3 class="budget__detail-modal__title">Vote dimanche</h3>
+			<button class="budget__detail-modal__close" data-action="click->budget-detail#close">&times;</button>
+		</div>
+
+		<div class="budget__detail-modal__body">
+			<div class="budget__detail-info">
+				<div class="budget__detail-info--grid">
+					<div>
+						<h4>Budget alloué</h4>
+						<p>350
+														€</p>
+					</div>
+					<div>
+						<h4>Statut</h4>
+						<span class="budget__detail-info--status">
+							status
+						</span>
+					</div>
+				</div>
+			</div>
+
+			<div class="budget__detail-form">
+				<h4>Ajouter une transaction</h4>
+				<form data-action="submit->budget-detail#addTransaction">
+					<div class="budget__detail-form--grid">
+						<div>
+							<label>Montant</label>
+							<input type="number" class="budget__detail-form--input" data-budget-detail-target="amount" required>
+						</div>
+						<div>
+							<label>Type</label>
+							<select class="budget__detail-form--input" data-budget-detail-target="type" required>
+								<option value="expense">Dépense (-)</option>
+								<option value="income">Versement (+)</option>
+							</select>
+						</div>
+					</div>
+					<div class="mt-4">
+						<label>Description</label>
+						<input type="text" class="budget__detail-form--input" data-budget-detail-target="description" required>
+					</div>
+					<div class="mt-4">
+						<button type="submit" class="budget__detail-form--submit">
+							Ajouter la transaction
+						</button>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>

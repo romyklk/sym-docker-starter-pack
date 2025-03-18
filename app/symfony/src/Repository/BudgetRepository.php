@@ -25,10 +25,10 @@ class BudgetRepository extends ServiceEntityRepository
     public function getByEntity(Entite $entite): array
     {
         return $this->createQueryBuilder(self::ALIAS)
-            ->leftJoin(self::ALIAS . '.entity', 'entity')
-            ->andWhere(self::ALIAS . '.entity = :entity')
+            ->leftJoin(self::ALIAS.'.entity', 'entity')
+            ->andWhere(self::ALIAS.'.entity = :entity')
             ->setParameter('entity', $entite)
-            ->orderBy(self::ALIAS . '.createdAt', 'DESC')
+            ->orderBy(self::ALIAS.'.createdAt', 'DESC')
             ->getQuery()
             ->getResult();
     }

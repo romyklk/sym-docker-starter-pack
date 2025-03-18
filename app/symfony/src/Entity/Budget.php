@@ -47,7 +47,7 @@ class Budget
     public function __construct()
     {
         $this->expenses = new ArrayCollection();
-        $this->favorite = false; 
+        $this->favorite = false;
     }
 
     public function __toString(): string
@@ -158,6 +158,7 @@ class Budget
     public function setFavorite(bool $favorite): self
     {
         $this->favorite = $favorite;
+
         return $this;
     }
 }

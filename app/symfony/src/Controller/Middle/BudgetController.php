@@ -149,14 +149,14 @@ final class BudgetController extends AbstractController
         return $this->redirectToRoute('app_middle_budget_list');
     }
 
-    #[Route('/budget/{id}/toggle-favorite', name: 'toggle_favorite', methods: ['GET'])]
+    #[Route('/toggle-favorite/{id}', name: 'toggle_favorite', methods: ['GET'])]
     public function toggleFavorite(Budget $budget): Response
     {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
             return $this->redirectToRoute('app_middle_member_list');
         }
-        //Si l'utilisateur n'est pas le créateur du budget, on ne fait rien
+        // Si l'utilisateur n'est pas le créateur du budget, on ne fait rien
         if ($budget->getCreatedBy() !== $currentUser) {
             return $this->redirectToRoute('app_middle_budget_list');
         }
@@ -164,5 +164,18 @@ final class BudgetController extends AbstractController
         $this->budgetManager->toggleFavorite($budget);
 
         return $this->redirectToRoute('app_middle_budget_list');
+    }
+
+    #[Route('/details/{id}', name: 'details', methods: ['GET'])]
+    public function details(Budget $budget): Response
+    {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            return $this->redirectToRoute('app_middle_member_list');
+        }
+
+        return $this->render('middle/budget/_budget_details.html.twig', [
+            'budget' => $budget
+        ]);
     }
 }
