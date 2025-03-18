@@ -41,9 +41,13 @@ class Budget
     #[ORM\ManyToOne(inversedBy: 'budgets')]
     private ?User $createdBy = null;
 
+    #[ORM\Column(type: 'boolean')]
+    private bool $favorite;
+
     public function __construct()
     {
         $this->expenses = new ArrayCollection();
+        $this->favorite = false; 
     }
 
     public function __toString(): string
@@ -143,6 +147,17 @@ class Budget
     {
         $this->createdBy = $createdBy;
 
+        return $this;
+    }
+
+    public function isFavorite(): bool
+    {
+        return $this->favorite;
+    }
+
+    public function setFavorite(bool $favorite): self
+    {
+        $this->favorite = $favorite;
         return $this;
     }
 }

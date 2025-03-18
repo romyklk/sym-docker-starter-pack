@@ -26,13 +26,23 @@
 }
 
 .budget-card {
+    display: flex;
+    flex-direction: column;
     background: #ffffff;
     border-radius: 16px;
-    padding: 1.5rem;
-    margin-bottom: 1.5rem;
+    padding: 1rem;
+    height: 150px;
     box-shadow: rgba(149, 157, 165, 0.1) 0px 8px 24px;
     transition: all 0.3s ease;
     border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.budget-card--favorite {
+    border-top: 4px solid var(--green);
+}
+
+.budget-card--favorite:hover {
+    border-top: 4px solid var(--primary);
 }
 
 .budget-card:hover {
@@ -49,10 +59,10 @@
 }
 
 .category-icon {
-    background: linear-gradient(135deg, var(--purple), var(--indigo));
+    background: linear-gradient(135deg, var(--gold), var(--orange));
     border-radius: 12px;
-    width: 40px;
-    height: 40px;
+    width: 32px;
+    height: 32px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -69,7 +79,10 @@
     color: #2D3748;
     font-size: 1.1rem;
     font-weight: 600;
-    margin-bottom: 0.25rem;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .transaction-count {
@@ -84,6 +97,8 @@
     background: rgba(100, 18, 243, 0.1);
     padding: 0.1rem 0.5rem;
     border-radius: 12px;
+    white-space: nowrap;
+    margin-left: 1rem;
 }
 
 .budget-details {
@@ -275,9 +290,10 @@
     font-size: 0.875rem;
 }
 
-.budget-status>span:first-child{
+.budget-status>span:first-child {
     color: var(--orange) !important;
 }
+
 .badge-success {
     background: #00b894;
 }
@@ -1019,4 +1035,185 @@ input::-webkit-inner-spin-button {
         gap: 0.5rem;
         align-items: flex-start;
     }
+}
+
+/* Nouvelle structure de grille pour les cartes */
+.budget-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    padding: 1rem;
+    width: 100%;
+}
+
+.budget-card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.1rem;
+}
+
+.budget-card__title {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex: 1;
+    min-width: 0;
+}
+
+.budget-card__info {
+    flex: 1;
+    min-width: 0;
+}
+
+.budget-card__status {
+    display: flex;
+    justify-content: space-between;
+    margin: 0.5rem 0;
+    width: 100%;
+    padding: 0.1rem 0;
+}
+
+.budget-card__progress {
+    margin-top: 0.1rem;
+}
+
+.budget-card__actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.budget-card__favorite-btn {
+    background: none;
+    border: none;
+    padding: 0.5rem;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.budget-card__favorite-btn i {
+    color: #d1d5db;
+    font-size: 1.25rem;
+    transition: all 0.3s ease;
+}
+
+.budget-card__favorite-btn:hover i {
+    color: var(--gold);
+    transform: scale(1.1);
+}
+
+.budget-card__favorite-btn i.active {
+    color: var(--gold);
+}
+
+/* Ajustements responsive */
+@media (max-width: 768px) {
+    .budget-cards-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Nouvelle structure des favoris */
+.budget__favorites {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    height: 480px;
+    /* Hauteur pour 5 éléments environ */
+}
+
+.budget__favorites-header {
+    background: var(--primary);
+    padding: 0.5rem;
+}
+
+.budget__favorites-table-wrapper {
+    max-height: calc(100% - 50px);
+    /* Hauteur totale moins la hauteur du header */
+    overflow-y: scroll;
+}
+
+/* Style de la scrollbar */
+.budget__favorites-table-wrapper::-webkit-scrollbar {
+    width: 8px;
+}
+
+.budget__favorites-table-wrapper::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 8px;
+}
+
+.budget__favorites-table-wrapper::-webkit-scrollbar-thumb {
+    background: var(--amber-500);
+    border-radius: 8px;
+}
+
+/* Pour Firefox */
+.budget__favorites-table-wrapper {
+    scrollbar-width: thin;
+    scrollbar-color: var(--amber-500) #f1f1f1;
+}
+
+.budget__favorites-table {
+    width: 100%;
+}
+
+.budget__favorites-item {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    background: white;
+}
+
+.budget__favorites-item:hover {
+    transform: translateX(4px);
+    background-color: rgba(var(--bs-primary-rgb), 0.02);
+}
+
+.budget__favorites-content {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.budget__favorites-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.bg-gradient {
+    background: linear-gradient(135deg, var(--gold), var(--orange));
+}
+
+.budget__favorites-stats .progress-bar {
+    background: linear-gradient(135deg, var(--amber-500), var(--amber-600));
+}
+
+.budget__favorites-item:hover {
+    background: rgba(100, 18, 243, 0.05);
+}
+
+.budget__favorites-content {
+    padding: 1rem;
+}
+
+.budget__favorites-progress {
+    width: 100%;
+}
+
+/* Ajustements pour la grille */
+.budget__cards {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.budget__cards-header {
+    background: var(--purple);
+    padding: 0.5rem;
+    border-radius: 16px 16px 0 0;
+}
+
+.budget-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    padding: 1rem;
 }

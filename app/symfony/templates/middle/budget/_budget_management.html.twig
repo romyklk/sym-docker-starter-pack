@@ -1,11 +1,12 @@
+{% set nonFavoriteCount = 0 %}
+
+
 <div data-controller="budget-add-form" data-budget-add-form-url-value="{{ path('app_middle_budget_add') }}">
 
 	<div class="row mb-4">
 		<div class="col-12" style="text-align: right; padding-right: 2rem;">
 			<button type="button" class="budget__management-tab-add-button" data-action="budget-add-form#openModal" title="Ajouter un budget" style="transition: transform 0.3s ease; display: inline-flex; align-items: center;">
 				<i class="fas fa-plus-circle budget__management-tab-add-icon" style="transform-origin: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='rotate(90deg)'" onmouseout="this.style.transform='rotate(0)'"></i>
-
-				{# <span style="margin-left: 8px;"></span> #}
 			</button>
 		</div>
 	</div>
@@ -85,156 +86,150 @@
 		</div>
 	</div>
 
-	<div class="row mt-4 border-4">
-		<div class="col-lg-4 border-4 border-right border-white">
-			<div class="row justify-content-center budget__dashboard-hero-favorites-item mb-2">
-				<div class="col-12">
-					<h5 class="my-3 text-white text-center">
+	<div class="row mt-4">
+
+		<div class="col-lg-4">
+			<div class="budget__favorites">
+				<div class="budget__favorites-header">
+					<h5 class="text-white text-center py-2 mb-0">
 						Mes favoris
 						<i class="fas fa-heart"></i>
 					</h5>
 				</div>
-			</div>
-			<div class="budget-card">
-				<div class="d-flex justify-content-between align-items-start mb-3">
-					<div class="d-flex align-items-center">
-						<div class="category-icon">
-							<i class="fas fa-shopping-basket"></i>
-						</div>
-						<div>
-							<h5 class="category-name">Courses</h5>
-							<p class="text-muted mb-0">5 transaction(s)</p>
-						</div>
-					</div>
-					<div class="budget-amount">350 €</div>
-				</div>
+				<div class="budget__favorites-table-wrapper">
+					<table class="budget__favorites-table">
+						<tbody>
+							{% for budget in budgets %}
+								{% if budget.isFavorite %}
+									<tr class="budget__favorites-item" style="cursor: pointer;">
+										<td class="budget__favorites-content p-3 border-bottom mb-3">
+											<div class="d-flex flex-column">
+												<div class="d-flex justify-content-between align-items-center mb-2">
+													<div class="d-flex align-items-center gap-3">
+														<div class="category-icon bg-gradient">
+															<a href="{{ path('app_middle_budget_toggle_favorite', {'id': budget.id}) }}" class="budget-card__favorite-btn" title="{{ budget.isFavorite ? 'Retirer des favoris' : 'Ajouter aux favoris' }}">
 
-				<div class="d-flex justify-content-between text-muted mb-2">
-					<span>242 € dépensés</span>
-					<span>108 € restants</span>
-				</div>
+																<i class="fas fa-coins text-white {% if budget.isFavorite %}active{% endif %}"></i>
+															</a>
 
-				<div class="progress budget-bar">
-					<div class="progress-bar" role="progressbar" style="width: 70%" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
+														</div>
+														<div class="budget__favorites-info">
+															<h6 class="fw-bold mb-0">{{ budget.name }}</h6>
+															<span class="badge bg-light text-dark rounded-pill">
+																{{ budget.expenses|length }}
+																transaction(s)
+															</span>
+														</div>
+													</div>
+													<div class="badge bg-info text-white px-3 py-2 rounded-pill" style="font-size: 1rem;font-weight: 700;">
+														{{ budget.amount|number_format(2, ',', ' ') }}
+														€
+													</div>
+												</div>
+
+												<div class="budget__favorites-stats mt-2">
+													<div class="d-flex justify-content-between text-muted small mb-2">
+														<span class="text-danger">242 € dépensés</span>
+														<span class="text-success">108 € restants</span>
+													</div>
+													<div class="progress" style="height: 6px;">
+														<div class="progress-bar bg-gradient" role="progressbar" style="width: 70%" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
+													</div>
+												</div>
+											</div>
+										</td>
+									</tr>
+								{% endif %}
+							{% endfor %}
+						</tbody>
+					</table>
 				</div>
 			</div>
 		</div>
 
 		<div class="col-lg-8">
-
-			<div class="row justify-content-center  mb-2">
-				<div class="col-12 budget__dashboard-hero-favorites-content">
-
-					<h5 class="my-3 text-center text-white">
+			<div class="budget__cards">
+				<div class="budget__cards-header">
+					<h5 class="text-white text-center py-2 mb-0">
 						Mes budgets
 						<i class="fas fa-wallet"></i>
 					</h5>
 				</div>
 
-				<turbo-frame id="budget-card-items">
-					<div class="row mt-3">
-						{% if budgets|length > 0 %}
-							{% for budget in budgets %}
-								<div class="col-lg-6">
-									<div class="budget-card">
-										<div class="d-flex justify-content-between align-items-start mb-3">
-											<div class="d-flex align-items-center">
-												<div class="category-icon">
-													<i class="fas fa-coins"></i>
-												</div>
-												<div>
-													<h5 class="category-name">{{ budget.name }}</h5>
-													<p class="text-muted mb-0">2 transaction(s)</p>
-												</div>
+
+				<turbo-frame id="budget-cards">
+					<div class="budget-cards-grid">
+						{% for budget in budgets %}
+							{% if not budget.isFavorite %}
+								<div class="budget-card">
+									<div class="budget-card__header">
+										<div class="budget-card__title">
+											<div class="category-icon">
+												<a href="{{ path('app_middle_budget_toggle_favorite', {'id': budget.id}) }}" class="budget-card__favorite-btn" title="{{ budget.isFavorite ? 'Retirer des favoris' : 'Ajouter aux favoris' }}">
+
+													<i class="fas fa-heart {% if budget.isFavorite %}active{% endif %}"></i>
+												</a>
+
 											</div>
-											<div class="budget-amount">{{ budget.amount|number_format(2, ',', ' ') }}
-												€</div>
+											<div class="budget-card__info">
+												<h5 class="category-name">{{ budget.name }}</h5>
+												<p class="text-muted mb-0">{{ budget.expenses|length }}
+													transaction(s)</p>
+											</div>
 										</div>
-
-										<div class="budget-status d-flex justify-content-between text-muted mb-2">
-
-											<span>750 € dépensés</span>
-											<span>50 € restants</span>
+										<div
+											class="budget-card__actions">
+											{# <a href="{{ path('app_middle_budget_toggle_favorite', {'id': budget.id}) }}" class="budget-card__favorite-btn" title="{{ budget.isFavorite ? 'Retirer des favoris' : 'Ajouter aux favoris' }}">
+																																																																																								
+																																																																																																				<i class="fas fa-heart {% if budget.isFavorite %}active{% endif %}"></i>
+																																																																																																			</a> #}
+											<div class="budget-amount">
+												{{ budget.amount|number_format(2, ',', ' ') }}
+												€
+											</div>
 										</div>
+									</div>
 
+									<div class="budget-card__status">
+										<span>242 € dépensés</span>
+										<span>108 € restants</span>
+									</div>
+
+									<div class="budget-card__progress">
 										<div class="progress budget-bar">
-											<div class="progress-bar" role="progressbar" style="width: 94%" aria-valuenow="94" aria-valuemin="0" aria-valuemax="100"></div>
+											<div class="progress-bar" role="progressbar" style="width: 70%" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
 										</div>
 									</div>
 								</div>
-							{% endfor %}
-
-							<div class="col-12">
-								<div class="d-flex justify-content-center w-100 mt-4">
-									{% set routeName = app.request.attributes.get('_route') %}
-									{% set routeParams = app.request.attributes.get('_route_params')|merge(app.request.query.all) %}
-									{{ knp_pagination_render(budgets, 'pagination/custom_pagination.html.twig', {
-                                        routeName: routeName,
-                                        routeParams: routeParams,
-                                        attr: {'data-turbo-frame': 'budget-card-items'},
-                                    }) }}
-								</div>
-							</div>
-						{% endif %}
+								{% set nonFavoriteCount = nonFavoriteCount + 1 %}
+							{% endif %}
+						{% endfor %}
 					</div>
-				</turbo-frame>
 
-				{# <div class="row mt-3">
-																				                                                                                                                                                <div class="budget-management col-lg-12">
-																				                                                                                                                                                    <h3 class="mb-4 text-center">
-																				                                                                                                                                                        Gestion du budget
-																				                                                                                                                                                        <span class="badge bg-primary text-white">En cours</span>
-																				                                                                                                                                                    </h3>
-																				                                                                                                                                                    <div class="budget-card">
-																				                                                                                                                                                        <div class="budget-details-header">
-																				                                                                                                                                                            <h5 class="mb-4">Détails du budget</h5>
-																				                                                                                                                                                            <div class="d-flex justify-content-between align-items-center mb-3">
-																				                                                                                                                                                                <div class="budget-info">
-																				                                                                                                                                                                    <h6>Courses</h6>
-																				                                                                                                                                                                    <p class="text-muted mb-0">Budget alloué: 350 €</p>
-																				                                                                                                                                                                </div>
-																				                                                                                                                                                                <div class="budget-status">
-																				                                                                                                                                                                    <span class="badge badge-success">69% restant</span>
-																				                                                                                                                                                                </div>
-																				                                                                                                                                                                <div class="budget-status">
-																				                                                                                                                                                                    <span class="badge badge-primary">telecher le budget</span>
-																				                                                                                                                                                                </div>
-																				
-																				                                                                                                                                                            </div>
-																				                                                                                                                                                        </div>
-																				
-																				                                                                                                                                                        <div class="transaction-form mb-4">
-																				                                                                                                                                                            <h6 class="mb-3">Ajouter une transaction</h6>
-																				
-																				                                                                                                                                                        </div>
-																				
-																				                                                                                                                                                        <div class="recent-transactions">
-																				                                                                                                                                                            <h6 class="mb-3">Transactions récentes</h6>
-																				                                                                                                                                                            <div class="transaction-list">
-																				                                                                                                                                                                <div class="transaction-item">
-																				                                                                                                                                                                    <div class="d-flex justify-content-between align-items-center">
-																				                                                                                                                                                                        <div class="transaction-info">
-																				                                                                                                                                                                            <p class="mb-0">Courses supermarché</p>
-																				                                                                                                                                                                            <small class="text-muted">15 mars 2024</small>
-																				                                                                                                                                                                        </div>
-																				                                                                                                                                                                        <span class="amount-badge expense">-42.50 €</span>
-																				                                                                                                                                                                    </div>
-																				                                                                                                                                                                </div>
-																				                                                                                                                                                                <div class="transaction-item">
-																				                                                                                                                                                                    <div class="d-flex justify-content-between align-items-center">
-																				                                                                                                                                                                        <div class="transaction-info">
-																				                                                                                                                                                                            <p class="mb-0">Remboursement courses</p>
-																				                                                                                                                                                                            <small class="text-muted">14 mars 2024</small>
-																				                                                                                                                                                                        </div>
-																				                                                                                                                                                                        <span class="amount-badge income">+15.00 €</span>
-																				                                                                                                                                                                    </div>
-																				                                                                                                                                                                </div>
-																				                                                                                                                                                            </div>
-																				                                                                                                                                                        </div>
-																				                                                                                                                                                    </div>
-																				                                                                                                                                                </div>
-																				
-																				                                                                                                                                            </div> #}
+
+					{% if nonFavoriteCount > 0 %}
+						<div class="col-12">
+							<div class="d-flex justify-content-center w-100 mt-4">
+								{% set routeName = app.request.attributes.get('_route') %}
+								{% set routeParams = app.request.attributes.get('_route_params')|merge(app.request.query.all) %}
+								{{ knp_pagination_render(budgets, 'pagination/custom_pagination.html.twig', {
+									 routeName: routeName,
+									 routeParams: routeParams,
+									 attr: {'data-turbo-frame': 'budget-cards'},
+								 }) }}
+							</div>
+						</div>
+					{% endif %}
+
+					{% if budgets|length == 0 %}
+						<div class="col-12">
+							<div class="alert alert-info text-center" role="alert">
+								<i class="fas fa-info-circle"></i>
+								Aucun budget n'a été créé pour le moment.
+							</div>
+						</div>
+					{% endif %}
+				</turbo-frame>
 			</div>
 		</div>
 	</div>
