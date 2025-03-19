@@ -50,8 +50,8 @@
   --primary-gradient: linear-gradient(135deg, var(--purple)0%, var(--indigo)00%);
   --secondary-gradient: linear-gradient(135deg, var(--info-dark)0%, var(--blue) 100%);
   --expense-gradient: linear-gradient(135deg, var(--teal) 0%, var(--green) 100%);
-    --card-radius: 20px;
-      --transition-speed: 0.3s;
+  --card-radius: 20px;
+  --transition-speed: 0.3s;
 }
 
 *,

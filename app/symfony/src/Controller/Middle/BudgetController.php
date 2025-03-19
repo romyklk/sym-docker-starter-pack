@@ -2,18 +2,19 @@
 
 namespace App\Controller\Middle;
 
-use App\Entity\Budget;
 use App\Entity\User;
+use App\Entity\Budget;
 use App\Form\BudgetType;
 use App\Manager\BudgetManager;
 use App\Service\PdfGeneratorService;
-use Symfony\Bridge\Doctrine\Attribute\MapEntity;
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\HttpFoundation\JsonResponse;
+use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Bridge\Doctrine\Attribute\MapEntity;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 
 #[Route('/middle/budget', name: 'app_middle_budget_')]
 #[IsGranted('VIEW_ENTITE')]
@@ -22,6 +23,7 @@ final class BudgetController extends AbstractController
     public function __construct(
         public BudgetManager $budgetManager,
         private PdfGeneratorService $pdfGeneratorService,
+        private readonly PaginatorInterface $paginator,
     ) {
     }
 
@@ -38,8 +40,20 @@ final class BudgetController extends AbstractController
         $budget->setCreatedBy($currentUser);
         $form = $this->createForm(BudgetType::class, $budget);
 
-        $favoritBudgets = $this->budgetManager->listFavoriteByEntity($currentUser->getEntite());
-        $noFavoritBudgets = $this->budgetManager->listNotFavoriteByEntity($currentUser->getEntite());
+        //$favoritBudgets = $this->budgetManager->listFavoriteByEntity($currentUser->getEntite());
+        //$noFavoritBudgets = $this->budgetManager->listNotFavoriteByEntity($currentUser->getEntite());
+
+        $favoritBudgets = $this->paginator->paginate(
+            $this->budgetManager->listFavoriteByEntity($currentUser->getEntite()),
+            $request->query->getInt('page', 1),
+            6
+        );
+
+        $noFavoritBudgets = $this->paginator->paginate(
+            $this->budgetManager->listNotFavoriteByEntity($currentUser->getEntite()),
+            $request->query->getInt('page', 1),
+            10
+        );
 
         return $this->render('middle/budget/list.html.twig', [
             'budgets' => $noFavoritBudgets,

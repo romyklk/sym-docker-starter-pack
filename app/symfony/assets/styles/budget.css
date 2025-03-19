@@ -739,29 +739,30 @@
     margin-top: 0.5rem;
 }
 
-.budget-tracking-list {
+/* Scrollbar budget */
+/* .budget-tracking-list {
     max-height: calc(4 * 120px);
     overflow-y: auto;
     scrollbar-width: thin;
     scrollbar-color: rgba(81, 70, 225, 0.2) transparent;
-}
+} */
 
-.budget-tracking-list::-webkit-scrollbar {
+/* .budget-tracking-list::-webkit-scrollbar {
     width: 6px;
 }
-
-.budget-tracking-list::-webkit-scrollbar-track {
+ */
+/* .budget-tracking-list::-webkit-scrollbar-track {
     background: transparent;
-}
+} */
 
-.budget-tracking-list::-webkit-scrollbar-thumb {
+/* .budget-tracking-list::-webkit-scrollbar-thumb {
     background-color: rgba(81, 70, 225, 0.2);
     border-radius: 3px;
 }
 
 .budget-tracking-list::-webkit-scrollbar-thumb:hover {
     background-color: rgba(81, 70, 225, 0.4);
-}
+} */
 
 
 .budget-tracking-list:focus {
