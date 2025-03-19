@@ -3,6 +3,7 @@
 namespace App\Entity;
 
 use App\Entity\Traits\TimestampableTrait;
+use App\Enum\GenderEnum;
 use App\Repository\NewMemberRepository;
 use DH\Auditor\Provider\Doctrine\Auditing\Annotation\Auditable;
 use Doctrine\ORM\Mapping as ORM;
@@ -22,7 +23,7 @@ class NewMember
     private ?User $createdBy = null;
 
     #[ORM\Column(length: 255, nullable: true)]
-    private ?string $gender = null;
+    private ?GenderEnum $gender = null;
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $lastName = null;
@@ -67,12 +68,12 @@ class NewMember
         return $this;
     }
 
-    public function getGender(): ?string
+    public function getGender(): ?GenderEnum
     {
         return $this->gender;
     }
 
-    public function setGender(?string $gender): static
+    public function setGender(?GenderEnum $gender): static
     {
         $this->gender = $gender;
 
