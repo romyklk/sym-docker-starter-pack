@@ -34,7 +34,6 @@ class TypeDonation
         $this->donations = new ArrayCollection();
     }
 
-
     public function getId(): ?int
     {
         return $this->id;
