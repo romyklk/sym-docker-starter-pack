@@ -69,4 +69,20 @@ class BudgetManager extends BaseManager
 
         return $budget->isFavorite();
     }
+
+    /**
+     * @return Budget[]
+     */
+    public function listFavoriteByEntity(Entite $entite): array
+    {
+        return $this->budgetRepository->findAllFavoriteByEntity($entite);
+    }
+
+    /**
+     * @return Budget[]
+     */
+    public function listNotFavoriteByEntity(Entite $entite): array
+    {
+        return $this->budgetRepository->findAllNotFavoriteByEntity($entite);
+    }
 }

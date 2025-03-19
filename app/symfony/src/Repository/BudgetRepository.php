@@ -32,4 +32,36 @@ class BudgetRepository extends ServiceEntityRepository
             ->getQuery()
             ->getResult();
     }
+
+    /**
+     * @return Budget[]
+     */
+    public function findAllFavoriteByEntity(Entite $entite): array
+    {
+        return $this->createQueryBuilder(self::ALIAS)
+            ->leftJoin(self::ALIAS.'.entity', 'entity')
+            ->andWhere(self::ALIAS.'.entity = :entity')
+            ->andWhere(self::ALIAS.'.favorite = :favorite')
+            ->setParameter('entity', $entite)
+            ->setParameter('favorite', true)
+            ->orderBy(self::ALIAS.'.createdAt', 'DESC')
+            ->getQuery()
+            ->getResult();
+    }
+
+    /**
+     * @return Budget[]
+     */
+    public function findAllNotFavoriteByEntity(Entite $entite): array
+    {
+        return $this->createQueryBuilder(self::ALIAS)
+            ->leftJoin(self::ALIAS.'.entity', 'entity')
+            ->andWhere(self::ALIAS.'.entity = :entity')
+            ->andWhere(self::ALIAS.'.favorite = :favorite')
+            ->setParameter('entity', $entite)
+            ->setParameter('favorite', false)
+            ->orderBy(self::ALIAS.'.createdAt', 'DESC')
+            ->getQuery()
+            ->getResult();
+    }
 }

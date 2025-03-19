@@ -2,9 +2,9 @@
 
 namespace App\DataFixtures;
 
+use App\Entity\Budget;
 use App\Entity\Entite;
 use App\Entity\User;
-use App\Entity\Budget;
 use App\Enum\GenderEnum;
 use App\Enum\RoleEnum;
 use Doctrine\Bundle\FixturesBundle\Fixture;
@@ -21,7 +21,9 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
     public const BUDGET_PRIERE_REFERENCE = 'budget-priere';
     public const BUDGET_NOEL_REFERENCE = 'budget-noel';
 
-    public function __construct(private UserPasswordHasherInterface $passwordHasher) {}
+    public function __construct(private UserPasswordHasherInterface $passwordHasher)
+    {
+    }
 
     public function load(ObjectManager $manager): void
     {
@@ -260,7 +262,7 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
 
             // Assign entity to user (cycling through available entities)
             $entityReference = $this->getReference(
-                'entite-' . (($index % 3) + 1),
+                'entite-'.(($index % 3) + 1),
                 Entite::class
             );
             $newUser->setEntite($entityReference);
@@ -268,18 +270,17 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
             $manager->persist($newUser);
 
             // Ajouter une référence spécifique pour John
-            if ($user['username'] === 'john@gmail.com') {
+            if ('john@gmail.com' === $user['username']) {
                 $this->addReference('user-john', $newUser);
             }
 
             // Ajouter une référence numérotée pour tous les utilisateurs
-            $this->addReference('user-' . $index, $newUser);
+            $this->addReference('user-'.$index, $newUser);
         }
 
         $manager->flush();
 
-
-        //Recuperer l'utilisateur John
+        // Recuperer l'utilisateur John
         $johnUser = $manager->getRepository(User::class)->findOneBy(['username' => 'john@gmail.com']);
 
         // Budgets
@@ -405,7 +406,7 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
             $manager->persist($budget);
 
             // Ajouter une référence numérotée pour tous les budgets
-            $this->addReference('budget-' . $index, $budget);
+            $this->addReference('budget-'.$index, $budget);
 
             // Ajouter une référence spécifique pour les budgets principaux
             if (isset($budgetData['reference'])) {

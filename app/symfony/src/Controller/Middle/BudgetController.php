@@ -7,7 +7,6 @@ use App\Entity\User;
 use App\Form\BudgetType;
 use App\Manager\BudgetManager;
 use App\Service\PdfGeneratorService;
-use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -23,8 +22,8 @@ final class BudgetController extends AbstractController
     public function __construct(
         public BudgetManager $budgetManager,
         private PdfGeneratorService $pdfGeneratorService,
-        private readonly PaginatorInterface $paginator,
-    ) {}
+    ) {
+    }
 
     #[Route('/', name: 'list', methods: ['GET'])]
     public function index(Request $request): Response
@@ -39,14 +38,12 @@ final class BudgetController extends AbstractController
         $budget->setCreatedBy($currentUser);
         $form = $this->createForm(BudgetType::class, $budget);
 
-        $pagination = $this->paginator->paginate(
-            $this->budgetManager->listByEntity($currentUser->getEntite()),
-            $request->query->getInt('page', 1),
-            8
-        );
+        $favoritBudgets = $this->budgetManager->listFavoriteByEntity($currentUser->getEntite());
+        $noFavoritBudgets = $this->budgetManager->listNotFavoriteByEntity($currentUser->getEntite());
 
         return $this->render('middle/budget/list.html.twig', [
-            'budgets' => $pagination,
+            'budgets' => $noFavoritBudgets,
+            'favoritBudgets' => $favoritBudgets,
             'form' => $form,
         ]);
     }
@@ -150,11 +147,10 @@ final class BudgetController extends AbstractController
         return $this->redirectToRoute('app_middle_budget_list');
     }
 
-    #[Route('/toggle-favorite/{id}', name: 'toggle_favorite', methods: ['GET'])]
+    #[Route('/toggle-favorite/{id}', name: 'toggle_favorite', methods: ['POST'])]
     public function toggleFavorite(
-        #[MapEntity] Budget $budget
-        ): Response
-    {
+        #[MapEntity] Budget $budget,
+    ): Response {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
             return $this->redirectToRoute('app_middle_member_list');
@@ -166,15 +162,12 @@ final class BudgetController extends AbstractController
         $this->budgetManager->toggleFavorite($budget);
 
         return $this->redirectToRoute('app_middle_budget_list');
-    } 
-
-
+    }
 
     #[Route('/details/{id}', name: 'details', methods: ['GET'])]
     public function details(
-        #[MapEntity] Budget $budget
-    ): Response
-    {
+        #[MapEntity] Budget $budget,
+    ): Response {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
             return $this->redirectToRoute('app_middle_member_list');
