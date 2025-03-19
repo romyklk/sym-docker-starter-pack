@@ -13,7 +13,6 @@ export default class extends Controller {
 
         const budgetId = event.currentTarget.dataset.budgetId;
         const url = event.currentTarget.dataset.budgetUrl;
-        // Récupérer le nom du budget depuis les attributs de data ou du DOM
         const budgetName = event.currentTarget.closest('.budget-card').querySelector('.category-name').textContent.trim();
 
         try {
@@ -22,18 +21,15 @@ export default class extends Controller {
 
             const html = await response.text();
 
-            // Vérifier si l'élément existe
             const detailModal = document.getElementById('budgetDetailModalContent');
             if (detailModal) {
                 detailModal.innerHTML = html;
 
-                // Mettre à jour le titre de la modal avec le nom du budget
                 const modalTitle = document.getElementById('budgetDetailModalLabel');
                 if (modalTitle) {
                     modalTitle.textContent = `Détails du budget: ${budgetName}`;
                 }
 
-                // Utiliser Bootstrap 5 syntax
                 const bsModal = new bootstrap.Modal(document.getElementById('budgetDetailModal'));
                 bsModal.show();
             } else {
@@ -47,6 +43,5 @@ export default class extends Controller {
     }
 
     disconnect() {
-        // Clean up
     }
 }

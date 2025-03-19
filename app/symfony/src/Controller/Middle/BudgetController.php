@@ -2,19 +2,19 @@
 
 namespace App\Controller\Middle;
 
-use App\Entity\User;
 use App\Entity\Budget;
+use App\Entity\User;
 use App\Form\BudgetType;
 use App\Manager\BudgetManager;
 use App\Service\PdfGeneratorService;
 use Knp\Component\Pager\PaginatorInterface;
+use Symfony\Bridge\Doctrine\Attribute\MapEntity;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Bridge\Doctrine\Attribute\MapEntity;
-use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 
 #[Route('/middle/budget', name: 'app_middle_budget_')]
 #[IsGranted('VIEW_ENTITE')]
@@ -40,8 +40,8 @@ final class BudgetController extends AbstractController
         $budget->setCreatedBy($currentUser);
         $form = $this->createForm(BudgetType::class, $budget);
 
-        //$favoritBudgets = $this->budgetManager->listFavoriteByEntity($currentUser->getEntite());
-        //$noFavoritBudgets = $this->budgetManager->listNotFavoriteByEntity($currentUser->getEntite());
+        // $favoritBudgets = $this->budgetManager->listFavoriteByEntity($currentUser->getEntite());
+        // $noFavoritBudgets = $this->budgetManager->listNotFavoriteByEntity($currentUser->getEntite());
 
         $favoritBudgets = $this->paginator->paginate(
             $this->budgetManager->listFavoriteByEntity($currentUser->getEntite()),
