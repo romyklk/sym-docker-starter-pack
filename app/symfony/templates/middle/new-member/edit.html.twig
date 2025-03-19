@@ -1,0 +1,17 @@
+{% extends 'base_app.html.twig' %}
+
+{% block title %}Edit nouveau membre{% endblock %}
+
+{% block content %}
+    <div class="row">
+        {{ include('layouts/_flash_messages.html.twig') }}
+    </div>
+
+    <h1>Edit nouveau membre</h1>
+
+    {{ include('middle/new-member/_form.html.twig', {button_label: 'Update'}) }}
+
+    <a href="{{ path('app_middle_invite_index') }}">back to list</a>
+
+    {{ include('middle/invite/_delete_form.html.twig') }}
+{% endblock %}

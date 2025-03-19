@@ -3,6 +3,7 @@
 namespace App\Repository;
 
 use App\Entity\NewMember;
+use App\Entity\Worship;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -16,5 +17,19 @@ class NewMemberRepository extends ServiceEntityRepository
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, NewMember::class);
+    }
+
+    /**
+     * @return NewMember[]
+     */
+    public function getByWorship(Worship $worship): array
+    {
+        return $this->createQueryBuilder(self::ALIAS)
+            ->leftJoin(self::ALIAS.'.worship', 'worship')
+            ->leftJoin('worship.entity', 'entity')
+            ->andWhere('worship = :worship')
+            ->setParameter('worship', $worship)
+            ->getQuery()
+            ->getResult();
     }
 }
