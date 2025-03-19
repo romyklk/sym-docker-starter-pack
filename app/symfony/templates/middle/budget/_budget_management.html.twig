@@ -1,283 +1,125 @@
 <style>
-	/* Styles pour la section liste des budgets */
-	.budget-list-section .card {
+	/* Styles pour la modal de détails */
+	.budget__detail-modal {
+		display: none;
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100%;
 		height: 100%;
-		border: none;
-		box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
-		transition: transform 0.2s ease, box-shadow 0.2s ease;
+		background-color: rgba(0, 0, 0, 0.5);
+		z-index: 1050;
+		overflow-y: auto;
+		padding: 20px;
 	}
 
-	.budget-list-section .card:hover {
-		transform: translateY(-2px);
-		box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
-	}
-
-	.budget-list-section .card-header {
-		background: white;
-		border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-		padding: 1.25rem;
-	}
-
-	.budget-list-section .card-header h2 {
-		font-size: 1.25rem;
+	.budget__detail-modal--active {
 		display: flex;
 		align-items: center;
-		gap: 0.75rem;
-		color: var(--dark);
+		justify-content: center;
+		animation: fadeIn 0.3s ease;
 	}
 
-	.budget-list-section .card-header h2 i {
-		font-size: 1.5rem;
+	.budget__detail-modal__content {
+		background: white;
+		border-radius: 16px;
+		width: 100%;
+		max-width: 800px;
+		position: relative;
+		box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+		transform: translateY(20px);
+		opacity: 0;
+		animation: slideIn 0.3s ease forwards;
 	}
 
-	.budget-list-section .card-body {
-		background: rgba(var(--light-rgb), 0.5);
-	}
-
-	.budget-list-section .text-muted i {
-		opacity: 0.5;
-	}
-
-	.budget-list-section .dropdown-toggle::after {
-		display: none;
-	}
-
-	/* Responsive Design */
-	/* Mobile (< 576px) */
-	@media(max-width: 575.98px) {
-		.budget-list-section .card {
-			margin-bottom: 1rem;
+	@keyframes fadeIn {
+		from {
+			opacity: 0;
 		}
-
-		.budget-list-section .card-header {
-			padding: 1rem;
-		}
-
-		.budget-list-section .card-header h2 {
-			font-size: 1.1rem;
-		}
-
-		.budget-list-section .card-body {
-			padding: 1rem;
-		}
-
-		.budget__management-tab-add-button {
-			width: 45px;
-			height: 45px;
-		}
-
-		.budget__management-tab-add-icon {
-			font-size: 20px;
-		}
-
-		.budget-management__actions {
-			right: 1rem;
-		}
-	}
-
-	/* Tablet (576px - 991.98px) */
-	@media(min-width: 576px) and(max-width: 991.98px) {
-		.budget-list-section .row {
-			margin-right: -0.5rem;
-			margin-left: -0.5rem;
-		}
-
-		.budget-list-section [class*="col-"] {
-			padding-right: 0.5rem;
-			padding-left: 0.5rem;
-		}
-
-		.budget-list-section .card-header h2 {
-			font-size: 1.15rem;
-		}
-
-		.budget-list-section .card-header .dropdown .btn {
-			padding: 0.4rem 0.8rem;
-		}
-	}
-
-	/* Desktop (≥992px) */
-	@media(min-width: 992px) {
-		.budget-list-section .row {
-			margin-right: -1rem;
-			margin-left: -1rem;
-		}
-
-		.budget-list-section [class*="col-"] {
-			padding-right: 1rem;
-			padding-left: 1rem;
-		}
-
-		.budget-list-section .card:hover {
-			transform: translateY(-3px);
-			box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.12);
-		}
-
-		.budget-list-section .card-header .dropdown {
-			opacity: 0.7;
-			transition: opacity 0.2s ease;
-		}
-
-		.budget-list-section .card:hover .card-header .dropdown {
+		to {
 			opacity: 1;
 		}
 	}
 
-	/* Large Desktop (≥1200px) */
-	@media(min-width: 1200px) {
-		.budget-list-section .container {
-			max-width: 1140px;
-			margin: 0 auto;
-		}
-
-		.budget-list-section .card-header {
-			padding: 1.5rem;
-		}
-
-		.budget-list-section .card-body {
-			padding: 1.5rem;
+	@keyframes slideIn {
+		to {
+			transform: translateY(0);
+			opacity: 1;
 		}
 	}
 
-	/* Force l'espacement entre les colonnes */
-	.budget-list-section .row {
-		margin-right: -1rem !important;
-		margin-left: -1rem !important;
-	}
-
-	.budget-list-section [class*="col-"] {
-		padding-right: 1rem !important;
-		padding-left: 1rem !important;
-	}
-
-	@media(max-width: 1199.98px) {
-		.budget-list-section .card:not(:last-child) {
-			margin-bottom: 2rem !important;
-		}
-	}
-
-	/* Styles pour les cartes de budget vide */
-	.empty-budget-state {
-		padding: 3rem 2rem;
-		text-align: center;
-		background: linear-gradient(to bottom, rgba(81, 70, 225, 0.02), rgba(81, 70, 225, 0.05));
-		border-radius: 16px;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 1.5rem;
-	}
-	.empty-budget-icon {
-		width: 80px;
-		height: 80px;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		border-radius: 50%;
-		background: white;
-		box-shadow: 0 8px 24px rgba(81, 70, 225, 0.12);
-	}
-	.empty-budget-icon i {
-		font-size: 2rem;
-		color: var(--indigo);
-		background: linear-gradient(135deg, #5146e1, #6c63ff);
-		-webkit-background-clip: text;
-		-webkit-text-fill-color: transparent;
-	}
-	.empty-budget-content h3 {
-		color: #2d3436;
-		font-size: 1.25rem;
-		font-weight: 600;
-		margin-bottom: 0.5rem;
-	}
-	.empty-budget-content p {
-		color: #64748b;
-		font-size: 0.95rem;
-		max-width: 400px;
-		margin: 0 auto;
-	}
-	.empty-budget-action {
-		margin-top: 0.5rem;
-	}
-	.btn-create-budget {
-		padding: 0.75rem 1.5rem;
-		border-radius: 12px;
-		background: linear-gradient(135deg, #5146e1, #6c63ff);
-		color: white;
-		font-weight: 500;
-		border: none;
-		display: inline-flex;
-		align-items: center;
-		gap: 0.5rem;
-		transition: all 0.3s ease;
-		box-shadow: 0 4px 12px rgba(81, 70, 225, 0.2);
-	}
-	.btn-create-budget:hover {
-		transform: translateY(-2px);
-		box-shadow: 0 6px 16px rgba(81, 70, 225, 0.3);
-	}
-
-	.empty-state {
-		padding: 2rem;
-		text-align: center;
-		background: rgba(81, 70, 225, 0.03);
-		border-radius: 12px;
-		border: 1px dashed rgba(81, 70, 225, 0.2);
-	}
-	.empty-state-icon {
-		font-size: 2.5rem;
-		color: rgba(81, 70, 225, 0.5);
-		margin-bottom: 1rem;
-	}
-	.empty-state-text {
-		color: #6b7280;
-		font-size: 0.95rem;
-		font-weight: 500;
-		margin: 0;
-		line-height: 1.5;
-	}
-	.empty-state-subtext {
-		color: #9ca3af;
-		font-size: 0.875rem;
-		margin-top: 0.5rem;
-	}
-
+	/* Assurer que les éléments dans le conteneur scrollable sont cliquables */
 	.budget-tracking-list {
-		max-height: calc(4 * 120px); /* Hauteur approximative pour 4 cartes */
+		max-height: calc(4 * 120px);
 		overflow-y: auto;
 		scrollbar-width: thin;
 		scrollbar-color: rgba(81, 70, 225, 0.2) transparent;
+		pointer-events: auto;
 	}
 
-	.budget-tracking-list::-webkit-scrollbar {
-		width: 6px;
+	.budget-tracking-list .budget-card,
+	.budget-tracking-list .budget-details-trigger {
+		pointer-events: auto;
+		cursor: pointer;
 	}
 
-	.budget-tracking-list::-webkit-scrollbar-track {
-		background: transparent;
+	/* Empêcher la propagation des événements de défilement aux parents */
+	.budget-tracking-list {
+		overscroll-behavior: contain;
 	}
 
-	.budget-tracking-list::-webkit-scrollbar-thumb {
-		background-color: rgba(81, 70, 225, 0.2);
-		border-radius: 3px;
+	/* Styles pour centrer parfaitement la modal Bootstrap */
+	.modal-dialog {
+		display: flex;
+		align-items: center;
+		min-height: calc(100% - 3.5rem);
+		margin: 1.75rem auto;
 	}
 
-	.budget-tracking-list::-webkit-scrollbar-thumb:hover {
-		background-color: rgba(81, 70, 225, 0.4);
+	.modal.fade .modal-dialog {
+		transform: translate(0, -25px);
+		transition: transform 0.3s ease-out;
 	}
 
-	/* Support des touches clavier pour la navigation */
-	.budget-tracking-list:focus {
-		outline: none;
-		box-shadow: 0 0 0 2px rgba(81, 70, 225, 0.2);
+	.modal.show .modal-dialog {
+		transform: translate(0, 0);
+	}
+
+	@media(min-width: 576px) {
+		.modal-dialog {
+			max-width: 800px;
+			margin: 1.75rem auto;
+		}
+	}
+
+	/* Amélioration du style de la modal */
+	#budgetDetailModal .modal-content {
+		border: none;
+		border-radius: 16px;
+		box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+	}
+
+	#budgetDetailModal .modal-header {
+		border-top-left-radius: 16px;
+		border-top-right-radius: 16px;
+		padding: 1.2rem 1.5rem;
+	}
+
+	#budgetDetailModal .btn-close {
+		color: white;
+		opacity: 0.8;
+		transition: opacity 0.2s;
+	}
+
+	#budgetDetailModal .btn-close:hover {
+		opacity: 1;
 	}
 </style>
 
 {% set nonFavoriteCount = 0 %}
 
-<div
-	data-controller="budget-add-form budget-detail" data-budget-add-form-url-value="{{ path('app_middle_budget_add') }}" class="budget-management">
-	{# Section Bouton d'ajout #}
+<div data-controller="budget-add-form budget-detail" data-budget-add-form-url-value="{{ path('app_middle_budget_add') }}" class="budget-management">
+
 	<div class="budget-management__header">
 		<div class="budget-management__actions">
 			<button type="button" class="budget__management-tab-add-button" data-action="budget-add-form#openModal" title="Ajouter un budget">
@@ -286,7 +128,7 @@
 		</div>
 	</div>
 
-	{# Section Liste des budgets #}
+
 	<div class="budget-list-section mt-4">
 		<div class="row gx-4 gy-4">
 			<div class="col-xl-4 mb-4 mb-xl-0">
@@ -298,13 +140,14 @@
 						</h2>
 					</div>
 					<div class="card-body p-4">
-						<div class="budget-tracking-list" tabindex="0">
+
+						<div class="budget-tracking-list" tabindex="0" style="pointer-events: auto;">
 							{% set hasFavorites = false %}
 
 							{% for budget in budgets %}
 								{% if budget.favorite %}
 									{% set hasFavorites = true %}
-									<div class="mb-3">
+									<div class="mb-3" style="pointer-events: auto;">
 										{{ include('middle/budget/_budget_card_item.html.twig', {budget: budget}) }}
 									</div>
 								{% endif %}
@@ -318,6 +161,7 @@
 								</div>
 							{% endif %}
 						</div>
+
 					</div>
 				</div>
 			</div>
@@ -360,7 +204,7 @@
 											{% endif %}
 										{% endfor %}
 
-										{# Déplacer la pagination ici, à l'intérieur du if budgets|length > 0 #}
+
 										{% if nonFavoriteCount > 0 %}
 
 											<div class="col-12">
@@ -408,7 +252,7 @@
 	{# Modal de détail #}
 	<div data-budget-detail-target="modal" class="budget__detail-modal"></div>
 
-	{# Modal d'ajout #}
+	{# Modal d'ajout budger #}
 	<div class="budget__management-modal" data-budget-add-form-target="modal" data-action="click->budget-add-form#closeOnBackdrop">
 		<div class="budget__management-modal__content">
 			<div class="budget__management-modal__header">
@@ -482,20 +326,23 @@
 			</div>
 		</div>
 	</div>
-	{{ include('middle/budget/_budget_details.html.twig') }}
+
+
 </div>
 
-{# Modal de détails Bootstrap #}
-<div class="modal fade" id="budgetDetailModal" tabindex="-1" role="dialog" aria-labelledby="budgetDetailModalLabel" aria-hidden="true">
-	<div class="modal-dialog modal-lg" role="document">
+{# Modal de détails Bootstrap - Ajout de cette modal complète #}
+<div class="modal fade" id="budgetDetailModal" tabindex="-1" aria-labelledby="budgetDetailModalLabel" aria-hidden="true">
+	<div class="modal-dialog modal-dialog-centered modal-lg">
 		<div class="modal-content">
-			<div class="modal-header" style="background: linear-gradient(135deg, var(--indigo), var(--indigo-dark)); color: white;">
-				<h5 class="modal-title" id="budgetDetailModalLabel">Détails du budget</h5>
-				<button type="button" class="close" data-dismiss="modal" aria-label="Close">
-					<span aria-hidden="true" style="color: white;">&times;</span>
-				</button>
+			<div class="modal-header" style="background: linear-gradient(135deg, var(--purple), var(--indigo)); color: white;">
+				<h5 class="modal-title text-white" id="budgetDetailModalLabel"></h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
 			</div>
-			<div class="modal-body" id="budgetDetailModalContent"><!-- Content will be loaded here --></div>
+			<div
+				class="modal-body" id="budgetDetailModalContent">
+				{# Inclure le contenu du fichier _budget_details.html.twig ici #}
+				{% include 'middle/budget/_budget_details.html.twig' %}
+			</div>
 		</div>
 	</div>
 </div>

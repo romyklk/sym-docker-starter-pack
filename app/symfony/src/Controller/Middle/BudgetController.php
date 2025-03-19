@@ -8,6 +8,7 @@ use App\Form\BudgetType;
 use App\Manager\BudgetManager;
 use App\Service\PdfGeneratorService;
 use Knp\Component\Pager\PaginatorInterface;
+use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -23,8 +24,7 @@ final class BudgetController extends AbstractController
         public BudgetManager $budgetManager,
         private PdfGeneratorService $pdfGeneratorService,
         private readonly PaginatorInterface $paginator,
-    ) {
-    }
+    ) {}
 
     #[Route('/', name: 'list', methods: ['GET'])]
     public function index(Request $request): Response
@@ -151,13 +151,14 @@ final class BudgetController extends AbstractController
     }
 
     #[Route('/toggle-favorite/{id}', name: 'toggle_favorite', methods: ['GET'])]
-    public function toggleFavorite(Budget $budget): Response
+    public function toggleFavorite(
+        #[MapEntity] Budget $budget
+        ): Response
     {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
             return $this->redirectToRoute('app_middle_member_list');
         }
-        // Si l'utilisateur n'est pas le créateur du budget, on ne fait rien
         if ($budget->getCreatedBy() !== $currentUser) {
             return $this->redirectToRoute('app_middle_budget_list');
         }
@@ -165,10 +166,14 @@ final class BudgetController extends AbstractController
         $this->budgetManager->toggleFavorite($budget);
 
         return $this->redirectToRoute('app_middle_budget_list');
-    }
+    } 
+
+
 
     #[Route('/details/{id}', name: 'details', methods: ['GET'])]
-    public function details(Budget $budget): Response
+    public function details(
+        #[MapEntity] Budget $budget
+    ): Response
     {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {

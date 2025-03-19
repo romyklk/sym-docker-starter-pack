@@ -1,240 +1,247 @@
 <style>
-    .budget-card {
-        border-radius: 16px;
-        box-shadow: 0 4px 20px rgba(81, 70, 225, 0.08);
-        padding: 25px;
-        background-color: white;
-        border: 1px solid rgba(81, 70, 225, 0.1);
-        transition: all 0.3s ease;
-    }
+	.budget-card {
+		border-radius: 16px;
+		box-shadow: 0 4px 20px rgba(81, 70, 225, 0.08);
+		padding: 25px;
+		background-color: white;
+		border: 1px solid rgba(81, 70, 225, 0.1);
+		transition: all 0.3s ease;
+	}
 
-    .budget-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 8px 30px rgba(81, 70, 225, 0.15);
-    }
+	.budget-card:hover {
+		transform: translateY(-5px);
+		box-shadow: 0 8px 30px rgba(81, 70, 225, 0.15);
+		cursor: pointer;
+	}
 
-    .icon-circle {
-        width: 36px;
-        height: 36px;
-        border-radius: 14px;
-        background: linear-gradient(135deg, #5146e1, #6c63ff);
-        box-shadow: 0 4px 15px rgba(81, 70, 225, 0.2);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
+	.icon-circle {
+		width: 36px;
+		height: 36px;
+		border-radius: 14px;
+		background: linear-gradient(135deg, #5146e1, #6c63ff);
+		box-shadow: 0 4px 15px rgba(81, 70, 225, 0.2);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
 
-    .icon-circle.is-favorite {
-        background: linear-gradient(135deg, #ffd700, #ffa000);
-    }
+	.icon-circle.is-favorite {
+		background: linear-gradient(135deg, #ffd700, #ffa000);
+	}
 
-    .icon-circle i {
-        font-size: 16px;
-        color: white;
-    }
+	.icon-circle i {
+		font-size: 16px;
+		color: white;
+	}
 
-    .progress {
-        height: 8px;
-        border-radius: 8px;
-        background-color: #f0f0f0;
-        overflow: hidden;
-    }
+	.progress {
+		height: 8px;
+		border-radius: 8px;
+		background-color: #f0f0f0;
+		overflow: hidden;
+	}
 
-    .progress-bar {
-        background: linear-gradient(135deg, #5146e1, #6c63ff);
-        box-shadow: 0 2px 10px rgba(81, 70, 225, 0.2);
-        transition: width 0.4s ease;
-    }
+	.progress-bar {
+		background: linear-gradient(135deg, #5146e1, #6c63ff);
+		box-shadow: 0 2px 10px rgba(81, 70, 225, 0.2);
+		transition: width 0.4s ease;
+	}
 
-    .spent {
-        color: #f06292;
-        font-weight: 600;
-        font-size: 12px;
-        letter-spacing: -0.3px;
-    }
+	.spent {
+		color: #f06292;
+		font-weight: 600;
+		font-size: 12px;
+		letter-spacing: -0.3px;
+	}
 
-    .remaining {
-        color: #2ecc71;
-        font-weight: 600;
-        font-size: 12px;
-        letter-spacing: -0.3px;
-    }
+	.remaining {
+		color: #2ecc71;
+		font-weight: 600;
+		font-size: 12px;
+		letter-spacing: -0.3px;
+	}
 
-    .total-amount {
-        letter-spacing: -0.5px;
-        background-color: rgba(79, 70, 229, 0.1);
-        font-weight: 700;
-        color: var(--indigo);
-        padding: 0.375rem 0.5rem;
-        border-radius: 12px;
-        font-size: 1rem;
+	.total-amount {
+		letter-spacing: -0.5px;
+		background-color: rgba(79, 70, 229, 0.1);
+		font-weight: 700;
+		color: var(--indigo);
+		padding: 0.375rem 0.5rem;
+		border-radius: 12px;
+		font-size: 1rem;
 
-    }
+	}
 
-    .transactions {
-        color: #757575;
-        font-size: 12px;
-        opacity: 0.8;
-    }
+	.transactions {
+		color: #757575;
+		font-size: 12px;
+		opacity: 0.8;
+	}
 
-    .category-name {
-        font-weight: 600;
-        font-size: 12px;
-        color: #2d3436;
-        margin-bottom: 2px;
-    }
+	.category-name {
+		font-weight: 600;
+		font-size: 12px;
+		color: #2d3436;
+		margin-bottom: 2px;
+	}
 
-    /* Mobile - 393x852 */
-    @media screen and(max-width: 393px) {
-        .budget-card {
-            padding: 15px;
-            border-radius: 12px;
-        }
+	/* Mobile - 393x852 */
+	@media screen and(max-width: 393px) {
+		.budget-card {
+			padding: 15px;
+			border-radius: 12px;
+		}
 
-        .icon-circle {
-            width: 20px;
-            height: 20px;
-        }
+		.icon-circle {
+			width: 20px;
+			height: 20px;
+		}
 
-        .icon-circle i {
-            font-size: 16px;
-        }
+		.icon-circle i {
+			font-size: 16px;
+		}
 
-        .category-name {
-            font-size: 10px;
-        }
+		.category-name {
+			font-size: 10px;
+		}
 
-        .transactions {
-            font-size: 11px;
-        }
+		.transactions {
+			font-size: 11px;
+		}
 
-        .total-amount {
-            font-size: 0.8rem;
-            padding: 0.2rem 0.3rem;
-        }
+		.total-amount {
+			font-size: 0.8rem;
+			padding: 0.2rem 0.3rem;
+		}
 
-        .spent,
-        .remaining {
-            font-size: 10px;
-        }
+		.spent,
+		.remaining {
+			font-size: 10px;
+		}
 
-        .progress {
-            height: 8px;
-        }
-    }
+		.progress {
+			height: 8px;
+		}
+	}
 
-    /* Tablet - 768x1024 */
-    @media screen and(min-width: 394px) and(max-width: 768px) {
-        .budget-card {
-            padding: 20px;
-        }
+	/* Tablet - 768x1024 */
+	@media screen and(min-width: 394px) and(max-width: 768px) {
+		.budget-card {
+			padding: 20px;
+		}
 
-        .icon-circle {
-            width: 30px;
-            height: 30px;
-        }
+		.icon-circle {
+			width: 30px;
+			height: 30px;
+		}
 
-        .total-amount {
-            font-size: 1.3rem;
-        }
+		.total-amount {
+			font-size: 1.3rem;
+		}
 
-        .category-name {
-            font-size: 13px;
-        }
+		.category-name {
+			font-size: 13px;
+		}
 
-        .spent,
-        .remaining {
-            font-size: 12px;
-        }
-    }
+		.spent,
+		.remaining {
+			font-size: 12px;
+		}
+	}
 
-    /* Laptop - 900x1440 */
-    @media screen and(min-width: 769px) and(max-width: 1200px) {
-        .budget-card {
-            padding: 22px;
-        }
+	/* Laptop - 900x1440 */
+	@media screen and(min-width: 769px) and(max-width: 1200px) {
+		.budget-card {
+			padding: 22px;
+		}
 
-        .total-amount {
-            font-size: 1.4rem;
-        }
-    }
+		.total-amount {
+			font-size: 1.4rem;
+		}
+	}
 
-    /* Desktop - 1440x900 */
-    @media screen and(min-width: 1201px) {
-        .budget-card {
-            padding: 25px;
-        }
+	/* Desktop - 1440x900 */
+	@media screen and(min-width: 1201px) {
+		.budget-card {
+			padding: 25px;
+		}
 
-        .icon-circle {
-            width: 48px;
-            height: 48px;
-        }
+		.icon-circle {
+			width: 48px;
+			height: 48px;
+		}
 
-        .icon-circle i {
-            font-size: 20px;
-        }
+		.icon-circle i {
+			font-size: 20px;
+		}
 
-        .total-amount {
-            font-size: 1.5rem;
-        }
-    }
+		.total-amount {
+			font-size: 1.5rem;
+		}
+	}
 
-    /* Ajustements pour l'espacement en fonction de l'orientation */
-    @media screen and(orientation: landscape) {
-        .budget-card {
-            margin: 15px;
-        }
+	/* Ajustements pour l'espacement en fonction de l'orientation */
+	@media screen and(orientation: landscape) {
+		.budget-card {
+			margin: 15px;
+		}
 
-        .mb-3 {
-            margin-bottom: 1rem !important;
-        }
+		.mb-3 {
+			margin-bottom: 1rem !important;
+		}
 
-        .mt-3 {
-            margin-top: 1rem !important;
-        }
-    }
+		.mt-3 {
+			margin-top: 1rem !important;
+		}
+	}
 
-    /* Optimisations pour assurer la lisibilité */
-    @media screen and(max-width: 320px) {
-        .d-flex {
-            flex-direction: column;
-        }
+	/* Optimisations pour assurer la lisibilité */
+	@media screen and(max-width: 320px) {
+		.d-flex {
+			flex-direction: column;
+		}
 
-        .total-amount {
-            margin-top: 10px;
-        }
+		.total-amount {
+			margin-top: 10px;
+		}
 
-        .spent,
-        .remaining {
-            text-align: center;
-            width: 100%;
-            margin-top: 5px;
-        }
-    }
+		.spent,
+		.remaining {
+			text-align: center;
+			width: 100%;
+			margin-top: 5px;
+		}
+	}
 </style>
 
 <div class="budget-card my-2">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <div class="d-flex align-items-center">
-            <a href="{{ path('app_middle_budget_toggle_favorite', {id: budget.id}) }}" class="icon-circle mr-3 {{ budget.favorite ? 'is-favorite' : '' }}" title="{{ budget.favorite ? 'Retirer des favoris' : 'Ajouter aux favoris' }}">
-                <i class="fas fa-heart"></i>
-            </a>
+	<div class="d-flex justify-content-between align-items-center mb-3">
+		<div
+			class="d-flex align-items-center">
+			{# Zone du bouton favori isolée #}
+			<a href="{{ path('app_middle_budget_toggle_favorite', {id: budget.id}) }}" class="icon-circle mr-3 {{ budget.favorite ? 'is-favorite' : '' }}" onclick="event.stopPropagation();" title="{{ budget.favorite ? 'Retirer des favoris' : 'Ajouter aux favoris' }}">
+				<i class="fas fa-heart"></i>
+			</a>
 
-            <div>
-                <p class="category-name">{{ budget.name }}</p>
-                <small class="transactions">3 transactions</small>
-            </div>
-        </div>
-        <div class="total-amount">{{ budget.amount|number_format(2, ',', ' ') }}
-            €</div>
-    </div>
+			{# Zone cliquable pour les détails #}
+			<div class="budget-details-trigger" data-action="click->budget-detail#openModal" data-budget-id="{{ budget.id }}" data-budget-url="{{ path('app_middle_budget_details', {id: budget.id}) }}">
+				<p class="category-name">{{ budget.name }}</p>
+				<small class="transactions">3 transactions</small>
+			</div>
+		</div>
+		<div class="total-amount">{{ budget.amount|number_format(2, ',', ' ') }}
+			€</div>
+	</div>
 
-    <div class="progress mt-3">
-        <div class="progress-bar" role="progressbar" style="width: 69%" aria-valuenow="69" aria-valuemin="0" aria-valuemax="100"></div>
-    </div>
+	{# Ces éléments font aussi partie de la zone cliquable #}
+	<div class="budget-details-trigger" data-action="click->budget-detail#openModal" data-budget-id="{{ budget.id }}" data-budget-url="{{ path('app_middle_budget_details', {id: budget.id}) }}">
+		<div class="progress mt-3">
+			<div class="progress-bar" role="progressbar" style="width: 69%" aria-valuenow="69" aria-valuemin="0" aria-valuemax="100"></div>
+		</div>
 
-    <div class="d-flex justify-content-between mt-2">
-        <div class="spent">242,00 € dépensés</div>
-        <div class="remaining">108,00 € restants</div>
-    </div>
+		<div class="d-flex justify-content-between mt-2">
+			<div class="spent">242,00 € dépensés</div>
+			<div class="remaining">108,00 € restants</div>
+		</div>
+	</div>
 </div>

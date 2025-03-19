@@ -5,59 +5,48 @@ export default class extends Controller {
 
     connect() {
         console.log('BudgetDetailController connected');
-        // S'assurer que la modal est dans le bon état initial
-        if (this.hasModalTarget) {
-            this.modalTarget.style.display = 'none';
-        }
     }
 
     async openModal(event) {
-        console.log('openModal called', event);
         event.preventDefault();
         event.stopPropagation();
 
         const budgetId = event.currentTarget.dataset.budgetId;
         const url = event.currentTarget.dataset.budgetUrl;
-
-        console.log('Budget ID:', budgetId);
-        console.log('URL:', url);
+        // Récupérer le nom du budget depuis les attributs de data ou du DOM
+        const budgetName = event.currentTarget.closest('.budget-card').querySelector('.category-name').textContent.trim();
 
         try {
             const response = await fetch(url);
+            if (!response.ok) throw new Error('Network response was not ok');
+
             const html = await response.text();
-            console.log('Response received');
 
-            // Injecter le HTML dans la modal
-            this.modalTarget.innerHTML = html;
+            // Vérifier si l'élément existe
+            const detailModal = document.getElementById('budgetDetailModalContent');
+            if (detailModal) {
+                detailModal.innerHTML = html;
 
-            // Important: Attendre le prochain cycle de rendu
-            requestAnimationFrame(() => {
-                // Afficher la modal
-                this.modalTarget.classList.add('budget__detail-modal--active');
-                document.body.style.overflow = 'hidden';
-                console.log('Modal activated');
-            });
+                // Mettre à jour le titre de la modal avec le nom du budget
+                const modalTitle = document.getElementById('budgetDetailModalLabel');
+                if (modalTitle) {
+                    modalTitle.textContent = `Détails du budget: ${budgetName}`;
+                }
+
+                // Utiliser Bootstrap 5 syntax
+                const bsModal = new bootstrap.Modal(document.getElementById('budgetDetailModal'));
+                bsModal.show();
+            } else {
+                console.error('Element budgetDetailModalContent not found');
+                alert('Impossible d\'afficher les détails du budget. Veuillez réessayer.');
+            }
         } catch (error) {
-            console.error('Erreur lors du chargement des détails:', error);
+            console.error('Erreur:', error);
+            alert('Une erreur est survenue lors du chargement des détails.');
         }
-    }
-
-    close(event) {
-        console.log('close called');
-        if (event) {
-            event.preventDefault();
-            event.stopPropagation();
-        }
-        this.modalTarget.classList.remove('budget__detail-modal--active');
-        document.body.style.overflow = '';
-
-        // Nettoyer le contenu après la fermeture
-        setTimeout(() => {
-            this.modalTarget.innerHTML = '';
-        }, 300); // Attendre la fin de l'animation
     }
 
     disconnect() {
-        document.body.style.overflow = '';
+        // Clean up
     }
 }

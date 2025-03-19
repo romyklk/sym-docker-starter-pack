@@ -486,7 +486,288 @@
 }
 
 /* Budget Card Component */
+/* Styles pour la section liste des budgets */
+.budget-list-section .card {
+    height: 100%;
+    border: none;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
 
+.budget-list-section .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+.budget-list-section .card-header {
+    background: white;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 1.25rem;
+}
+
+.budget-list-section .card-header h2 {
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--dark);
+}
+
+.budget-list-section .card-header h2 i {
+    font-size: 1.5rem;
+}
+
+.budget-list-section .card-body {
+    background: rgba(var(--light-rgb), 0.5);
+}
+
+.budget-list-section .text-muted i {
+    opacity: 0.5;
+}
+
+.budget-list-section .dropdown-toggle::after {
+    display: none;
+}
+
+/* Responsive Design */
+
+@media(max-width: 575.98px) {
+    .budget-list-section .card {
+        margin-bottom: 1rem;
+    }
+
+    .budget-list-section .card-header {
+        padding: 1rem;
+    }
+
+    .budget-list-section .card-header h2 {
+        font-size: 1.1rem;
+    }
+
+    .budget-list-section .card-body {
+        padding: 1rem;
+    }
+
+    .budget__management-tab-add-button {
+        width: 45px;
+        height: 45px;
+    }
+
+    .budget__management-tab-add-icon {
+        font-size: 20px;
+    }
+
+    .budget-management__actions {
+        right: 1rem;
+    }
+}
+
+
+@media(min-width: 576px) and(max-width: 991.98px) {
+    .budget-list-section .row {
+        margin-right: -0.5rem;
+        margin-left: -0.5rem;
+    }
+
+    .budget-list-section [class*="col-"] {
+        padding-right: 0.5rem;
+        padding-left: 0.5rem;
+    }
+
+    .budget-list-section .card-header h2 {
+        font-size: 1.15rem;
+    }
+
+    .budget-list-section .card-header .dropdown .btn {
+        padding: 0.4rem 0.8rem;
+    }
+}
+
+
+@media(min-width: 992px) {
+    .budget-list-section .row {
+        margin-right: -1rem;
+        margin-left: -1rem;
+    }
+
+    .budget-list-section [class*="col-"] {
+        padding-right: 1rem;
+        padding-left: 1rem;
+    }
+
+    .budget-list-section .card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.12);
+    }
+
+    .budget-list-section .card-header .dropdown {
+        opacity: 0.7;
+        transition: opacity 0.2s ease;
+    }
+
+    .budget-list-section .card:hover .card-header .dropdown {
+        opacity: 1;
+    }
+}
+
+@media(min-width: 1200px) {
+    .budget-list-section .container {
+        max-width: 1140px;
+        margin: 0 auto;
+    }
+
+    .budget-list-section .card-header {
+        padding: 1.5rem;
+    }
+
+    .budget-list-section .card-body {
+        padding: 1.5rem;
+    }
+}
+
+
+.budget-list-section .row {
+    margin-right: -1rem !important;
+    margin-left: -1rem !important;
+}
+
+.budget-list-section [class*="col-"] {
+    padding-right: 1rem !important;
+    padding-left: 1rem !important;
+}
+
+@media(max-width: 1199.98px) {
+    .budget-list-section .card:not(:last-child) {
+        margin-bottom: 2rem !important;
+    }
+}
+
+/* Styles pour les cartes de budget vide */
+.empty-budget-state {
+    padding: 3rem 2rem;
+    text-align: center;
+    background: linear-gradient(to bottom, rgba(81, 70, 225, 0.02), rgba(81, 70, 225, 0.05));
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.empty-budget-icon {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 8px 24px rgba(81, 70, 225, 0.12);
+}
+
+.empty-budget-icon i {
+    font-size: 2rem;
+    color: var(--indigo);
+    background: linear-gradient(135deg, #5146e1, #6c63ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.empty-budget-content h3 {
+    color: #2d3436;
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.empty-budget-content p {
+    color: #64748b;
+    font-size: 0.95rem;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.empty-budget-action {
+    margin-top: 0.5rem;
+}
+
+.btn-create-budget {
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #5146e1, #6c63ff);
+    color: white;
+    font-weight: 500;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(81, 70, 225, 0.2);
+}
+
+.btn-create-budget:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(81, 70, 225, 0.3);
+}
+
+.empty-state {
+    padding: 2rem;
+    text-align: center;
+    background: rgba(81, 70, 225, 0.03);
+    border-radius: 12px;
+    border: 1px dashed rgba(81, 70, 225, 0.2);
+}
+
+.empty-state-icon {
+    font-size: 2.5rem;
+    color: rgba(81, 70, 225, 0.5);
+    margin-bottom: 1rem;
+}
+
+.empty-state-text {
+    color: #6b7280;
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.empty-state-subtext {
+    color: #9ca3af;
+    font-size: 0.875rem;
+    margin-top: 0.5rem;
+}
+
+.budget-tracking-list {
+    max-height: calc(4 * 120px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(81, 70, 225, 0.2) transparent;
+}
+
+.budget-tracking-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.budget-tracking-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.budget-tracking-list::-webkit-scrollbar-thumb {
+    background-color: rgba(81, 70, 225, 0.2);
+    border-radius: 3px;
+}
+
+.budget-tracking-list::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(81, 70, 225, 0.4);
+}
+
+
+.budget-tracking-list:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(81, 70, 225, 0.2);
+}
 
 /* Budget Management Modal */
 

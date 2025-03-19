@@ -7,7 +7,6 @@ export default class extends Controller {
     }
 
     connect() {
-        // Initialiser l'état de la modal
         this.modalTarget.style.display = 'none';
     }
 
