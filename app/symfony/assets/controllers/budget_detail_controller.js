@@ -4,7 +4,6 @@ export default class extends Controller {
     static targets = ['modal'];
 
     connect() {
-        console.log('BudgetDetailController connected');
     }
 
     async openModal(event) {
@@ -34,11 +33,9 @@ export default class extends Controller {
                 bsModal.show();
             } else {
                 console.error('Element budgetDetailModalContent not found');
-                alert('Impossible d\'afficher les détails du budget. Veuillez réessayer.');
             }
         } catch (error) {
             console.error('Erreur:', error);
-            alert('Une erreur est survenue lors du chargement des détails.');
         }
     }
 
