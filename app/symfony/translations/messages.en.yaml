@@ -93,20 +93,20 @@ app:
             required: "This value should not be blank"
             firstName:
                 required: "This value should not be blank"
-                min: "First name must contain at least {{ min }} characters"
-                max: "First name cannot exceed {{ max }} characters"
+                min: "First name must contain at least { min } characters"
+                max: "First name cannot exceed { max } characters"
             lastName:
                 required: "This value should not be blank"
-                min: "Last name must contain at least {{ min }} characters"
-                max: "Last name cannot exceed {{ max }} characters"
+                min: "Last name must contain at least { min } characters"
+                max: "Last name cannot exceed { max } characters"
             email:
                 required: "This value should not be blank"
                 format: "Please enter a valid email address"
                 exists: "This email address is already associated with an account"
             password:
                 required: "This value should not be blank"
-                min: "Password must contain at least {{ min }} characters"
-                max: "Password cannot exceed {{ max }} characters"
+                min: "Password must contain at least { min } characters"
+                max: "Password cannot exceed { max } characters"
                 match: "The passwords must match"
             gender:
                 required: "This value should not be blank"
@@ -253,12 +253,12 @@ app:
                     required: "This field is required"
                     firstName:
                         required: "First name is required"
-                        min: "First name must contain at least {{ min }} characters"
-                        max: "First name cannot exceed {{ max }} characters"
+                        min: "First name must contain at least { min } characters"
+                        max: "First name cannot exceed { max } characters"
                     lastName:
                         required: "Last name is required"
-                        min: "Last name must contain at least {{ min }} characters"
-                        max: "Last name cannot exceed {{ max }} characters"
+                        min: "Last name must contain at least { min } characters"
+                        max: "Last name cannot exceed { max } characters"
                     email:
                         required: "Email address is required"
                         format: "Please enter a valid email address"

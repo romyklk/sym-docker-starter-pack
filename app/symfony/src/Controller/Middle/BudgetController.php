@@ -7,7 +7,10 @@ use App\Entity\User;
 use App\Form\BudgetType;
 use App\Manager\BudgetManager;
 use App\Service\PdfGeneratorService;
+use Knp\Component\Pager\PaginatorInterface;
+use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -17,25 +20,15 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 #[IsGranted('VIEW_ENTITE')]
 final class BudgetController extends AbstractController
 {
-    public function __construct(public BudgetManager $budgetManager, private PdfGeneratorService $pdfGeneratorService)
-    {
+    public function __construct(
+        public BudgetManager $budgetManager,
+        private PdfGeneratorService $pdfGeneratorService,
+        private readonly PaginatorInterface $paginator,
+    ) {
     }
 
-    #[Route('/', name: 'list')]
-    public function index(): Response
-    {
-        $currentUser = $this->getUser();
-        if (!$currentUser instanceof User) {
-            return $this->redirectToRoute('app_middle_member_list');
-        }
-
-        return $this->render('middle/budget/list.html.twig', [
-            'budgets' => $this->budgetManager->listByEntity($currentUser->getEntite()),
-        ]);
-    }
-
-    #[Route('/add', name: 'add')]
-    public function add(Request $request): Response
+    #[Route('/', name: 'list', methods: ['GET'])]
+    public function index(Request $request): Response
     {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
@@ -46,18 +39,72 @@ final class BudgetController extends AbstractController
         $budget->setEntity($currentUser->getEntite());
         $budget->setCreatedBy($currentUser);
         $form = $this->createForm(BudgetType::class, $budget);
-        $form->handleRequest($request);
 
-        if ($form->isSubmitted() && $form->isValid()) {
-            $this->budgetManager->create($budget);
+        // $favoritBudgets = $this->budgetManager->listFavoriteByEntity($currentUser->getEntite());
+        // $noFavoritBudgets = $this->budgetManager->listNotFavoriteByEntity($currentUser->getEntite());
 
-            return $this->redirectToRoute('app_middle_budget_list');
-        }
+        $favoritBudgets = $this->paginator->paginate(
+            $this->budgetManager->listFavoriteByEntity($currentUser->getEntite()),
+            $request->query->getInt('page', 1),
+            6
+        );
 
-        return $this->render('middle/budget/add.html.twig', [
-            'budget' => $budget,
-            'form' => $form->createView(),
+        $noFavoritBudgets = $this->paginator->paginate(
+            $this->budgetManager->listNotFavoriteByEntity($currentUser->getEntite()),
+            $request->query->getInt('page', 1),
+            10
+        );
+
+        return $this->render('middle/budget/list.html.twig', [
+            'budgets' => $noFavoritBudgets,
+            'favoritBudgets' => $favoritBudgets,
+            'form' => $form,
         ]);
+    }
+
+    #[Route('/add', name: 'add', methods: ['POST'])]
+    public function add(Request $request): JsonResponse
+    {
+        try {
+            $currentUser = $this->getUser();
+            if (!$currentUser instanceof User) {
+                return $this->json([
+                    'status' => 'error',
+                    'message' => 'Vous devez être connecté pour effectuer cette action.',
+                ], Response::HTTP_UNAUTHORIZED);
+            }
+
+            $budget = new Budget();
+            $budget->setEntity($currentUser->getEntite());
+            $budget->setCreatedBy($currentUser);
+
+            $form = $this->createForm(BudgetType::class, $budget);
+            $form->handleRequest($request);
+
+            if ($form->isSubmitted() && $form->isValid()) {
+                $this->budgetManager->create($budget);
+
+                return $this->json([
+                    'status' => 'success',
+                    'message' => 'budget.flashMessage.create',
+                ], Response::HTTP_OK);
+            }
+
+            $errors = [];
+            foreach ($form->getErrors(true) as $error) {
+                $errors[$error->getOrigin()->getName()] = $error->getMessage();
+            }
+
+            return $this->json([
+                'status' => 'validation_error',
+                'errors' => $errors,
+            ], Response::HTTP_OK);
+        } catch (\Exception $e) {
+            return $this->json([
+                'status' => 'error',
+                'message' => 'Une erreur est survenue',
+            ], Response::HTTP_OK);
+        }
     }
 
     #[Route('/edit/{id}', name: 'edit')]
@@ -112,5 +159,36 @@ final class BudgetController extends AbstractController
         $this->budgetManager->delete($budget);
 
         return $this->redirectToRoute('app_middle_budget_list');
+    }
+
+    #[Route('/toggle-favorite/{id}', name: 'toggle_favorite', methods: ['POST'])]
+    public function toggleFavorite(
+        #[MapEntity] Budget $budget,
+    ): Response {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            return $this->redirectToRoute('app_middle_member_list');
+        }
+        if ($budget->getCreatedBy() !== $currentUser) {
+            return $this->redirectToRoute('app_middle_budget_list');
+        }
+
+        $this->budgetManager->toggleFavorite($budget);
+
+        return $this->redirectToRoute('app_middle_budget_list');
+    }
+
+    #[Route('/details/{id}', name: 'details', methods: ['GET'])]
+    public function details(
+        #[MapEntity] Budget $budget,
+    ): Response {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            return $this->redirectToRoute('app_middle_member_list');
+        }
+
+        return $this->render('middle/budget/_budget_details.html.twig', [
+            'budget' => $budget,
+        ]);
     }
 }

@@ -36,7 +36,9 @@
   --light: #f0f1f5;
   --dark: #31343d;
   --info-dark: #6493fa;
+  --gold: #f0ad4e;
   --smoke: #8a909d;
+  --gray-light: #e5e7eb;
   --breakpoint-xs: 0;
   --breakpoint-sm: 576px;
   --breakpoint-md: 768px;
@@ -45,6 +47,11 @@
   --breakpoint-xxl: 1500px;
   --font-family-sans-serif: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --font-family-monospace: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --primary-gradient: linear-gradient(135deg, var(--purple)0%, var(--indigo)00%);
+  --secondary-gradient: linear-gradient(135deg, var(--info-dark)0%, var(--blue) 100%);
+  --expense-gradient: linear-gradient(135deg, var(--teal) 0%, var(--green) 100%);
+  --card-radius: 20px;
+  --transition-speed: 0.3s;
 }
 
 *,
