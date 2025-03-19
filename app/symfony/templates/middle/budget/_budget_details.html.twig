@@ -1,0 +1,706 @@
+<style>
+
+    .budgetdetail-modal {
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 20px;
+        color: #333;
+        overflow-x: hidden;
+    }
+
+    @media(min-width: 576px) {
+        .budgetdetail-modal {
+            max-width: 540px;
+        }
+    }
+
+    /* Balance Cards Section */
+    .budgetdetail-modal__balance {
+        position: relative;
+        margin-bottom: 70px;
+    }
+
+    .budgetdetail-modal__balance-cards {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+
+    .budgetdetail-modal__balance-card {
+        flex: 1 1 calc(33.333% - 15px);
+        min-width: 100px;
+        border-radius: var(--card-radius);
+        padding: 20px 15px;
+        color: white;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+        overflow: hidden;
+        position: relative;
+    }
+
+    .budgetdetail-modal__balance-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .budgetdetail-modal__balance-card::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: rgba(255, 255, 255, 0.1);
+        transform: rotate(30deg);
+        transition: transform 0.6s ease-in-out;
+        z-index: 1;
+        opacity: 0;
+    }
+
+    .budgetdetail-modal__balance-card:hover::before {
+        opacity: 1;
+        transform: rotate(30deg) translate(10%, 10%);
+    }
+
+    .budgetdetail-modal__balance-card--solde {
+        background: var(--primary-gradient);
+    }
+
+    .budgetdetail-modal__balance-card--depense {
+        background: var(--secondary-gradient);
+    }
+
+    .budgetdetail-modal__balance-card--budget {
+        background: var(--expense-gradient);
+    }
+
+    .budgetdetail-modal__balance-card-amount {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 5px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .budgetdetail-modal__balance-card-currency {
+        font-size: 0.9rem;
+        opacity: 0.8;
+        margin-left: 2px;
+    }
+
+    .budgetdetail-modal__balance-card-label {
+        font-size: 0.8rem;
+        opacity: 0.8;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        position: relative;
+        z-index: 2;
+    }
+
+    /* Action Buttons Section */
+    .budgetdetail-modal__actions {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 40px;
+        flex-wrap: wrap;
+    }
+
+    .budgetdetail-modal__action {
+        flex: 1 1 calc(25% - 15px);
+        min-width: 70px;
+        border-radius: 15px;
+        height: 80px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        margin: 0 5px 10px;
+        transition: all var(--transition-speed);
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .budgetdetail-modal__action:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .budgetdetail-modal__action::after {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        background: linear-gradient(to bottom, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.1) 100%);
+        opacity: 0;
+        transition: opacity var(--transition-speed);
+    }
+
+    .budgetdetail-modal__action:hover::after {
+        opacity: 1;
+    }
+
+    {
+        # .budgetdetail-modal__action-icon {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            color: #555;
+            position: relative;
+            z-index: 2;
+            transition: color var(--transition-speed);
+        }
+        #
+    }
+    {
+        # .budgetdetail-modal__action:hover .budgetdetail-modal__action-icon {
+            color: #333;
+        }
+        #
+    }
+    .budgetdetail-modal__action-text {
+        font-size: 0.8rem;
+        color: #999;
+        position: relative;
+        z-index: 2;
+        transition: color var(--transition-speed);
+    }
+
+    .budgetdetail-modal__action:hover .budgetdetail-modal__action-text {
+        color: #666;
+    }
+
+    .budgetdetail-modal__action-badge {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+        color: white;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.8rem;
+        font-weight: bold;
+        z-index: 3;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Transactions Section */
+    .budgetdetail-modal__transaction {
+        margin-bottom: 30px;
+    }
+
+    .budgetdetail-modal__transaction-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .budgetdetail-modal__transaction-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        position: relative;
+    }
+
+    .budgetdetail-modal__transaction-title::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 40px;
+        height: 3px;
+        background: var(--primary-gradient);
+        border-radius: 3px;
+    }
+
+    .budgetdetail-modal__transaction-history {
+        color: #999;
+        text-decoration: none;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        transition: color var(--transition-speed);
+    }
+
+    .budgetdetail-modal__transaction-history:hover {
+        color: #666;
+        text-decoration: none;
+    }
+
+    .budgetdetail-modal__transaction-history i {
+        margin-left: 5px;
+        transition: transform var(--transition-speed);
+    }
+
+    .budgetdetail-modal__transaction-history:hover i {
+        transform: translateX(3px);
+    }
+
+    .budgetdetail-modal__transaction-item {
+        background-color: white;
+        border-radius: var(--card-radius);
+        padding: 20px;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transition: all var(--transition-speed);
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .budgetdetail-modal__transaction-item:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .budgetdetail-modal__transaction-item::after {
+        content: '';
+        position: absolute;
+        width: 5px;
+        height: 0;
+        top: 50%;
+        left: 0;
+        background: var(--primary-gradient);
+        transition: height var(--transition-speed), top var(--transition-speed);
+        border-radius: 0 3px 3px 0;
+    }
+
+    .budgetdetail-modal__transaction-item:hover::after {
+        height: 70%;
+        top: 15%;
+    }
+
+    .budgetdetail-modal__transaction-item--positive::after {
+        background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+    }
+
+    .budgetdetail-modal__transaction-item--negative::after {
+        background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+    }
+
+    .budgetdetail-modal__transaction-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 15px;
+        font-size: 1.5rem;
+        transition: all var(--transition-speed);
+    }
+
+    .budgetdetail-modal__transaction-item:hover .budgetdetail-modal__transaction-icon {
+        transform: scale(1.1);
+    }
+
+    .budgetdetail-modal__transaction-icon--apple {
+        background-color: #f2f2f7;
+        color: #333;
+    }
+
+    .budgetdetail-modal__transaction-icon--spotify {
+        background-color: #e6f9ef;
+        color: #1DB954;
+    }
+
+    .budgetdetail-modal__transaction-icon--ui8 {
+        background-color: #e6f4f9;
+        color: #0099ff;
+    }
+
+    .budgetdetail-modal__transaction-info {
+        flex-grow: 1;
+    }
+
+    .budgetdetail-modal__transaction-info-name {
+        font-weight: 600;
+        margin-bottom: 5px;
+        transition: color var(--transition-speed);
+    }
+
+    .budgetdetail-modal__transaction-item:hover .budgetdetail-modal__transaction-info-name {
+        color: #000;
+    }
+
+    .budgetdetail-modal__transaction-info-time {
+        font-size: 0.8rem;
+        color: #999;
+    }
+
+    .budgetdetail-modal__transaction-amount {
+        font-weight: 600;
+        text-align: right;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+    }
+
+    .budgetdetail-modal__transaction-amount--negative {
+        color: #ff3366;
+    }
+
+    .budgetdetail-modal__transaction-amount--positive {
+        color: #33cc66;
+    }
+
+    .budgetdetail-modal__transaction-indicator {
+        margin-top: 5px;
+        font-size: 0.8rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        transition: all var(--transition-speed);
+    }
+
+    .budgetdetail-modal__transaction-indicator--negative {
+        background-color: rgba(255, 51, 102, 0.1);
+        color: #ff3366;
+    }
+
+    .budgetdetail-modal__transaction-indicator--positive {
+        background-color: rgba(51, 204, 102, 0.1);
+        color: #33cc66;
+    }
+
+    .budgetdetail-modal__transaction-item:hover .budgetdetail-modal__transaction-indicator {
+        transform: scale(1.2);
+    }
+
+    /* Responsive Adjustments */
+    @media(max-width: 576px) {
+        .budgetdetail-modal__balance-cards {
+            flex-direction: column;
+        }
+
+        .budgetdetail-modal__balance-card {
+            margin-bottom: 15px;
+        }
+
+        .budgetdetail-modal__actions {
+            justify-content: space-around;
+        }
+
+        .budgetdetail-modal__action {
+            flex: 0 0 calc(50% - 20px);
+            margin-bottom: 20px;
+        }
+    }
+
+    /* Animations */
+    .animate-fade-in {
+        animation: fadeIn 0.5s ease-in-out;
+    }
+
+    .animate-slide-up {
+        animation: slideUp 0.5s ease-in-out;
+    }
+
+    .animate-slide-right {
+        animation: slideRight 0.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+
+    @keyframes slideUp {
+        from {
+            transform: translateY(20px);
+            opacity: 0;
+        }
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    @keyframes slideRight {
+        from {
+            transform: translateX(-20px);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+
+    /* Pulse animation for the active card */
+    @keyframes pulse {
+        0% {
+            box-shadow: 0 0 0 0 rgba(255, 0, 204, 0.4);
+        }
+        70% {
+            box-shadow: 0 0 0 10px rgba(255, 0, 204, 0);
+        }
+        100% {
+            box-shadow: 0 0 0 0 rgba(255, 0, 204, 0);
+        }
+    }
+
+    .pulse {
+        animation: pulse 2s infinite;
+    }
+
+    /* Styles pour les icônes */
+    .budgetdetail-modal__action-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background-color: rgba(255, 255, 255, 0.1);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        transition: all var(--transition-speed);
+        margin-bottom: 8px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .budgetdetail-modal__action:hover .budgetdetail-modal__action-icon {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .budgetdetail-modal__action-icon.icon-add {
+        background: linear-gradient(135deg, #0acb8e 0%, #09a876 100%);
+        color: white;
+    }
+
+    .budgetdetail-modal__action-icon.icon-expense {
+        background: linear-gradient(135deg, #6493fa 0%, #4b7af2 100%);
+        color: white;
+    }
+
+    .budgetdetail-modal__action-icon.icon-print {
+        background: linear-gradient(135deg, #9e6de0 0%, #7a4dbe 100%);
+        color: white;
+    }
+
+    .budgetdetail-modal__action-icon.icon-close {
+        background: linear-gradient(135deg, #fe5461 0%, #ea3a47 100%);
+        color: white;
+    }
+
+    /* Animation pour les icônes */
+    .budgetdetail-modal__action-icon svg {
+        font-size: 1.5rem;
+        transition: transform 0.3s ease;
+    }
+
+    .budgetdetail-modal__action:hover .budgetdetail-modal__action-icon svg {
+        transform: scale(1.15);
+        cursor: pointer;
+    }
+
+    /* Style pour les transactions */
+    .budgetdetail-modal__transaction-icon {
+        transition: all var(--transition-speed);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .budgetdetail-modal__transaction-icon::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: inherit;
+        opacity: 0;
+        transition: opacity var(--transition-speed);
+    }
+
+    .budgetdetail-modal__transaction-item:hover .budgetdetail-modal__transaction-icon::after {
+        opacity: 1;
+    }
+
+    /* Styles pour les badges */
+    .budgetdetail-modal__action-badge {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        min-width: 22px;
+        height: 22px;
+        border-radius: 11px;
+        background-color: #fe5461;
+        color: white;
+        font-size: 0.75rem;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        z-index: 3;
+        animation: pulse 2s infinite;
+    }
+
+    /* Amélioration des cartes de montants */
+    .budgetdetail-modal__balance-card {
+        transform: translateZ(0);
+        backface-visibility: hidden;
+        perspective: 1000px;
+    }
+
+    .budgetdetail-modal__balance-card:hover .budgetdetail-modal__balance-card-amount {
+        transform: translateY(-3px);
+    }
+
+    .budgetdetail-modal__balance-card-amount {
+        transition: transform 0.3s ease;
+    }
+</style>
+
+<div
+    class="budgetdetail-modal">
+    <!-- Balance Cards Section -->
+    <div class="budgetdetail-modal__balance animate-fade-in">
+        <div class="budgetdetail-modal__balance-cards">
+            <div class="budgetdetail-modal__balance-card budgetdetail-modal__balance-card--solde pulse">
+                <div class="budgetdetail-modal__balance-card-amount">
+                    2 421,88
+                    <span class="budgetdetail-modal__balance-card-currency">€</span>
+                </div>
+                <div class="budgetdetail-modal__balance-card-label">Solde</div>
+            </div>
+
+            <div class="budgetdetail-modal__balance-card budgetdetail-modal__balance-card--depense">
+                <div class="budgetdetail-modal__balance-card-amount">
+                    1 558.120
+                    <span class="budgetdetail-modal__balance-card-currency">€</span>
+                </div>
+                <div class="budgetdetail-modal__balance-card-label">Dépense</div>
+            </div>
+
+            <div class="budgetdetail-modal__balance-card budgetdetail-modal__balance-card--budget">
+                <div class="budgetdetail-modal__balance-card-amount">
+                    4 980,00
+                    <span class="budgetdetail-modal__balance-card-currency">€</span>
+                </div>
+                <div class="budgetdetail-modal__balance-card-label">Budget de base</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Action Buttons Section -->
+    <div class="budgetdetail-modal__actions animate-slide-up">
+        <div class="budgetdetail-modal__action">
+            <div class="budgetdetail-modal__action-icon icon-add">
+
+                <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewbox="0 0 16 16"><path fill="currentColor" d="M7 7V.5h2V7h6.5v2H9v6.5H7V9H.5V7z"/></svg>
+
+            </div>
+            <div class="budgetdetail-modal__action-text">Ajouter</div>
+        </div>
+
+        <div class="budgetdetail-modal__action">
+            <div class="budgetdetail-modal__action-icon icon-expense">
+                <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewbox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11zm7.318-19.539l-10.94 10.939"/></svg>
+
+            </div>
+            <div class="budgetdetail-modal__action-text">Dépenser</div>
+        </div>
+
+        <div class="budgetdetail-modal__action">
+            <div class="budgetdetail-modal__action-icon icon-print">
+                <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewbox="0 0 24 24"><path fill="currentColor" d="M16 8V5H8v3H6V3h12v5zM4 10h16zm14 2.5q.425 0 .713-.288T19 11.5t-.288-.712T18 10.5t-.712.288T17 11.5t.288.713t.712.287M16 19v-4H8v4zm2 2H6v-4H2v-6q0-1.275.875-2.137T5 8h14q1.275 0 2.138.863T22 11v6h-4zm2-6v-4q0-.425-.288-.712T19 10H5q-.425 0-.712.288T4 11v4h2v-2h12v2z"/></svg>
+
+            </div>
+            <div class="budgetdetail-modal__action-text">Print</div>
+        </div>
+
+        <div class="budgetdetail-modal__action">
+            <div class="budgetdetail-modal__action-icon icon-close">
+                <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewbox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M3.25 7A.75.75 0 0 1 4 6.25h16a.75.75 0 0 1 0 1.5H4A.75.75 0 0 1 3.25 7m0 5a.75.75 0 0 1 .75-.75h11a.75.75 0 0 1 0 1.5H4a.75.75 0 0 1-.75-.75m0 5a.75.75 0 0 1 .75-.75h5a.75.75 0 0 1 0 1.5H4a.75.75 0 0 1-.75-.75" clip-rule="evenodd"/></svg>
+            </div>
+            <div class="budgetdetail-modal__action-text">Détail</div>
+        </div>
+
+    </div>
+
+    <!-- Transactions Section -->
+    <div class="budgetdetail-modal__transaction animate-slide-right">
+        <div class="budgetdetail-modal__transaction-header">
+            <div class="budgetdetail-modal__transaction-title">Aujourd'hui</div>
+            <a href="#" class="budgetdetail-modal__transaction-history">
+                Historique
+                <i class="fas fa-chevron-right"></i>
+            </a>
+        </div>
+
+        <!-- Transaction Items -->
+        <div class="budgetdetail-modal__transaction-item budgetdetail-modal__transaction-item--negative">
+            <div class="budgetdetail-modal__transaction-icon budgetdetail-modal__transaction-icon--apple">
+                <i class="fab fa-apple"></i>
+            </div>
+            <div class="budgetdetail-modal__transaction-info">
+                <div class="budgetdetail-modal__transaction-info-name">Apple Store</div>
+                <div class="budgetdetail-modal__transaction-info-time">02:12 PM</div>
+            </div>
+            <div class="budgetdetail-modal__transaction-amount budgetdetail-modal__transaction-amount--negative">
+                - 57,320 €
+                <div class="budgetdetail-modal__transaction-indicator budgetdetail-modal__transaction-indicator--negative">
+                    <i class="fas fa-arrow-down"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="budgetdetail-modal__transaction-item budgetdetail-modal__transaction-item--positive">
+            <div class="budgetdetail-modal__transaction-icon budgetdetail-modal__transaction-icon--spotify">
+                <i class="fab fa-spotify"></i>
+            </div>
+            <div class="budgetdetail-modal__transaction-info">
+                <div class="budgetdetail-modal__transaction-info-name">Spotify</div>
+                <div class="budgetdetail-modal__transaction-info-time">02:12 PM</div>
+            </div>
+            <div class="budgetdetail-modal__transaction-amount budgetdetail-modal__transaction-amount--positive">
+                + 75,556 €
+                <div class="budgetdetail-modal__transaction-indicator budgetdetail-modal__transaction-indicator--positive">
+                    <i class="fas fa-arrow-up"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="budgetdetail-modal__transaction-item budgetdetail-modal__transaction-item--negative">
+            <div class="budgetdetail-modal__transaction-icon budgetdetail-modal__transaction-icon--ui8">
+                <i class="fas fa-cube"></i>
+            </div>
+            <div class="budgetdetail-modal__transaction-info">
+                <div class="budgetdetail-modal__transaction-info-name">Ui8 Store</div>
+                <div class="budgetdetail-modal__transaction-info-time">02:12 PM</div>
+            </div>
+            <div class="budgetdetail-modal__transaction-amount budgetdetail-modal__transaction-amount--negative">
+                - 25,416 €
+                <div class="budgetdetail-modal__transaction-indicator budgetdetail-modal__transaction-indicator--negative">
+                    <i class="fas fa-arrow-down"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{# MODAL POUR LES DETAIL DU BUDGET #}

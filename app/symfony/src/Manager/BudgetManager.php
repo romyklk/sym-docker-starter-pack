@@ -58,4 +58,31 @@ class BudgetManager extends BaseManager
 
         $this->flashMessageService->addFlashMessage('success', 'budget.flashMessage.delete');
     }
+
+    public function toggleFavorite(Budget $budget): bool
+    {
+        $budget->setFavorite(!$budget->isFavorite());
+        $this->entityManager->flush();
+        $this->flashMessageService->addFlashMessage(
+            'success', $budget->isFavorite() ? 'budget.flashMessage.favorite' : 'budget.flashMessage.unfavorite'
+        );
+
+        return $budget->isFavorite();
+    }
+
+    /**
+     * @return Budget[]
+     */
+    public function listFavoriteByEntity(Entite $entite): array
+    {
+        return $this->budgetRepository->findAllFavoriteByEntity($entite);
+    }
+
+    /**
+     * @return Budget[]
+     */
+    public function listNotFavoriteByEntity(Entite $entite): array
+    {
+        return $this->budgetRepository->findAllNotFavoriteByEntity($entite);
+    }
 }
