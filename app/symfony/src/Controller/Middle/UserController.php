@@ -6,6 +6,7 @@ use App\Entity\LinkRegister;
 use App\Entity\User;
 use App\Form\UserRegisterType;
 use App\Manager\UserRegisterManager;
+use App\Repository\LinkRegisterRepository;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -22,6 +23,7 @@ final class UserController extends AbstractController
     public function __construct(
         private readonly UserRegisterManager $userRegisterManager,
         private readonly TranslatorInterface $translator,
+        private readonly LinkRegisterRepository $linkRegisterRepository,
     ) {
     }
 
@@ -59,7 +61,7 @@ final class UserController extends AbstractController
         }
 
         return $this->render('middle/user/register.html.twig', [
-            'form' => $form,
+            'form' => $form->createView(),
             'organization' => $linkRegister->getUser()->getEntite()->getOrganization(),
         ]);
     }
@@ -85,27 +87,19 @@ final class UserController extends AbstractController
         }
 
         try {
-            $members = [];
-            foreach ($linkRegister->getLinkRegisterGroups() as $group) {
-                if ($member = $group->getMember()) {
-                    $members[] = [
-                        'id' => $member->getId(),
-                        'firstName' => $member->getFirstName(),
-                        'lastName' => $member->getLastName(),
-                    ];
-                }
-            }
+            $members = $this->linkRegisterRepository->findMembersForToken($linkRegister->getToken());
 
-            return new JsonResponse([
+            $data = [
                 'success' => true,
                 'members' => $members,
                 'total' => count($members),
-            ]);
+            ];
+
+            return new JsonResponse($data, Response::HTTP_OK);
         } catch (\Exception $e) {
             return new JsonResponse([
                 'success' => false,
                 'message' => $this->translator->trans('app.user.api.error.server_error'),
-                'debug' => $e->getMessage(),
             ], Response::HTTP_INTERNAL_SERVER_ERROR);
         }
     }

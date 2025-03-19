@@ -33,33 +33,6 @@
         color: #666;
     }
 
-    .nav-tabs {
-        border: 0 1px 0 0 #6412f3;
-    }
-
-    .nav-link {
-        border: none;
-        margin: 0 0.25rem;
-    }
-
-    .nav-tabs .nav-link {
-        border: 1px solid #6412f3;
-
-        color: #495057;
-        padding: 0.75rem 1.5rem;
-        font-weight: 500;
-        transition: all 0.3s ease;
-        border-bottom: none;
-    }
-
-    .nav-tabs .nav-link.active {
-        background-color: #6412f3;
-
-        border-bottom: 2px solid #6412f3;
-
-        color: white;
-    }
-
     .budget-card {
         border-radius: 8px;
         box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
@@ -542,37 +515,154 @@
             margin-top: 1rem;
         }
     }
+
+    .budget__tabs-header {
+        text-align: center;
+        margin-bottom: 1.5rem;
+        position: relative;
+    }
+
+    .budget__tabs-list {
+        display: inline-flex;
+        justify-content: center;
+        background: white;
+        padding: 0.5rem;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        position: relative;
+        border: 1px solid rgba(226, 232, 240, 0.8);
+    }
+
+    .budget__tabs-link {
+        padding: 1rem 2rem;
+        font-size: 1rem;
+        background: transparent;
+        border: none;
+        color: var(--purple);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-weight: 600;
+        position: relative;
+        border-radius: 8px;
+        margin-right: 0.5rem;
+    }
+
+    .budget__tabs-link:hover:not(.active) {
+        color: var(--indigo);
+        background: #c7def5;
+    }
+
+    .budget__tabs-link.active {
+        background: var(--indigo);
+        color: white;
+    }
+
+    .budget__tabs-icon {
+        margin-right: 0.5rem;
+        font-size: 1.6rem;
+        position: relative;
+        top: 1px;
+    }
+
+    /* Améliorations des onglets */
+    .budget__tabs-link {
+        padding: 0.8rem 1.5rem;
+        font-size: 0.95rem;
+        border-radius: 12px;
+        margin: 0 0.3rem;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .budget__tabs-link::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+
+    .budget__tabs-link:hover::before {
+        transform: translateX(0);
+    }
+
+    .budget__tabs-link.active {
+        background: var(--indigo);
+        color: white;
+        transform: scale(1.05);
+        box-shadow: 0 4px 12px rgba(100, 18, 243, 0.2);
+    }
+
+    /* Animation pour les cartes */
+    .budget-card {
+        animation: fadeIn 0.5s ease-out;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Ajustement des éléments de tableau */
+    .transaction-row {
+        transition: all 0.2s ease;
+    }
+
+    .transaction-row:hover {
+        background-color: rgba(100, 18, 243, 0.05) !important;
+        transform: translateX(5px);
+    }
+
+    /* Style amélioré pour les badges */
+    .amount-pill {
+        padding: 0.4rem 1rem;
+        border-radius: 20px;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+
+    .amount-pill:hover {
+        transform: scale(1.05);
+    }
 </style>{% endblock %}{% block content %}
 <div class="row">
     {{ include('layouts/_flash_messages.html.twig') }}
 </div>
 
-<div
-    class="container py-1 main-container">
+<div class="container py-1 main-container">
 
-    <!-- Hero Section -->
-    <section class="budget__dashboard-hero-section">
-        <h1 class="budget__dashboard-hero-title mb-3">Prenez le contrôle de vos finances</h1>
-        <p class="budget__dashboard-hero-subtitle mb-2">
-            Suivez vos budgets et vos dépenses en toute simplicité !
-        </p>
-    </section>
+    <div class="d-flex justify-content-center align-items-center mb-4 py-2 budget__tabs-header">
 
-    <div class="d-flex justify-content-center align-items-center mb-4 py-2">
-        <ul class="nav nav-tabs" id="mainBudgetTabs">
-            <li class="nav-item">
-                <a class="nav-link" href="#dashboard" data-tab="dashboard">Tableau de bord</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="#budgets" data-tab="budgets">Mes budgets</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="#expenses" data-tab="expenses">Mes dépenses</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link active" href="#transactions" data-tab="transactions">Mes Transactions</a>
-            </li>
-        </ul>
+        <div class="budget__tabs-header">
+            <h2 class="budget__tabs-title"></h2>
+            <div class="budget__tabs-list">
+                <button class="budget__tabs-link">
+                    <i class="fas fa-chart-line budget__tabs-icon"></i>
+                    Tableau de bord
+                </button>
+                <button class="budget__tabs-link">
+                    <i class="fas fa-euro-sign budget__tabs-icon"></i>
+                    Mes budgets
+                </button>
+                <button class="budget__tabs-link">
+                    <i class="fas fa-exchange-alt budget__tabs-icon"></i>
+                    Mes Transactions
+                </button>
+            </div>
+        </div>
+
     </div>
 
     <!-- Budgets Tab -->
@@ -700,6 +790,87 @@
 
                             <div class="progress budget-bar">
                                 <div class="progress-bar" role="progressbar" style="width: 94%" aria-valuenow="94" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="row mt-3">
+                    <div class="budget-management col-lg-12">
+                        <h3 class="mb-4 text-center">
+                            Gestion du budget
+                            <span class="badge bg-primary text-white">En cours</span>
+                        </h3>
+                        <div class="budget-card">
+                            <div class="budget-details-header">
+                                <h5 class="mb-4">Détails du budget</h5>
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <div class="budget-info">
+                                        <h6>Courses</h6>
+                                        <p class="text-muted mb-0">Budget alloué: 350 €</p>
+                                    </div>
+                                    <div class="budget-status">
+                                        <span class="badge badge-success">69% restant</span>
+                                    </div>
+                                    <div class="budget-status">
+                                        <span class="badge badge-primary">telecher le budget</span>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="transaction-form mb-4">
+                                <h6 class="mb-3">Ajouter une transaction</h6>
+                                <form action="" method="post">
+                                    <div class="form-row">
+                                        <div class="col-md-6 mb-3">
+                                            <label>Montant</label>
+                                            <div class="input-group">
+                                                <input type="number" class="form-control" placeholder="Montant">
+                                                <div class="input-group-append">
+                                                    <span class="input-group-text">€</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label>Type</label>
+                                            <select class="form-control">
+                                                <option value="expense">Dépense (-)</option>
+                                                <option value="income">Versement (+)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Description</label>
+                                        <input type="text" class="form-control" placeholder="Description de la transaction">
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">Ajouter la transaction</button>
+                                </form>
+                            </div>
+
+                            <div class="recent-transactions">
+                                <h6 class="mb-3">Transactions récentes</h6>
+                                <div class="transaction-list">
+                                    <div class="transaction-item">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div class="transaction-info">
+                                                <p class="mb-0">Courses supermarché</p>
+                                                <small class="text-muted">15 mars 2024</small>
+                                            </div>
+                                            <span class="amount-badge expense">-42.50 €</span>
+                                        </div>
+                                    </div>
+                                    <div class="transaction-item">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div class="transaction-info">
+                                                <p class="mb-0">Remboursement courses</p>
+                                                <small class="text-muted">14 mars 2024</small>
+                                            </div>
+                                            <span class="amount-badge income">+15.00 €</span>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -861,251 +1032,59 @@
         </div>
     </div>
 
-    <!-- Dépenses -->
-    <div id="expenses" class="tab-content">
-        <div
-            class="row">
-            <!-- Budget Cards -->
-            <section class="budget-cards">
-                <h3 class="mb-4 text-center">
-                    Liste des dépenses
-                </h3>
-                <div
-                    class="row">
-                    <!-- Alimentation -->
-                    <div class="col-md-4">
-                        <div class="budget-card border">
-                            <div class="d-flex justify-content-between align-items-start mb-4">
-                                <div class="d-flex">
-                                    <div class="category-icon">
-                                        <i class="fas fa-apple-alt food-icon"></i>
-                                    </div>
-                                    <div>
-                                        <p class="category-name">Alimentation</p>
-                                        <p class="transaction-count">2 transaction(s)</p>
-                                    </div>
-                                </div>
-                                <span class="budget-amount">500 €</span>
-                            </div>
-                            <div class="budget-details">
-                                <span>80 € dépensés</span>
-                                <span>420 € restants</span>
-                            </div>
-                            <div class="progress">
-                                <div class="progress-bar" role="progressbar" style="width: 16%" aria-valuenow="16" aria-valuemin="0" aria-valuemax="100"></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Santé -->
-                    <div class="col-md-4">
-                        <div class="budget-card border">
-                            <div class="d-flex justify-content-between align-items-start mb-4">
-                                <div class="d-flex">
-                                    <div class="category-icon">
-                                        <i class="fas fa-pills health-icon"></i>
-                                    </div>
-                                    <div>
-                                        <p class="category-name">Santé</p>
-                                        <p class="transaction-count">1 transaction(s)</p>
-                                    </div>
-                                </div>
-                                <span class="budget-amount">150 €</span>
-                            </div>
-                            <div class="budget-details">
-                                <span>45 € dépensés</span>
-                                <span>105 € restants</span>
-                            </div>
-                            <div class="progress">
-                                <div class="progress-bar" role="progressbar" style="width: 30%" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100"></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Éducation -->
-                    <div class="col-md-4">
-                        <div class="budget-card border">
-                            <div class="d-flex justify-content-between align-items-start mb-4">
-                                <div class="d-flex">
-                                    <div class="category-icon">
-                                        <i class="fas fa-graduation-cap education-icon"></i>
-                                    </div>
-                                    <div>
-                                        <p class="category-name">Éducation</p>
-                                        <p class="transaction-count">1 transaction(s)</p>
-                                    </div>
-                                </div>
-                                <span class="budget-amount">400 €</span>
-                            </div>
-                            <div class="budget-details">
-                                <span>100 € dépensés</span>
-                                <span>300 € restants</span>
-                            </div>
-                            <div class="progress">
-                                <div class="progress-bar" role="progressbar" style="width: 25%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Maison -->
-                    <div class="col-md-4">
-                        <div class="budget-card border">
-                            <div class="d-flex justify-content-between align-items-start mb-4">
-                                <div class="d-flex">
-                                    <div class="category-icon">
-                                        <i class="fas fa-home home-icon"></i>
-                                    </div>
-                                    <div>
-                                        <p class="category-name">Maison</p>
-                                        <p class="transaction-count">1 transaction(s)</p>
-                                    </div>
-                                </div>
-                                <span class="budget-amount">600 €</span>
-                            </div>
-                            <div class="budget-details">
-                                <span>250 € dépensés</span>
-                                <span>350 € restants</span>
-                            </div>
-                            <div class="progress">
-                                <div class="progress-bar" role="progressbar" style="width: 42%" aria-valuenow="42" aria-valuemin="0" aria-valuemax="100"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </div>
-
-        <!-- Budgets Management -->
-        <div class="row mt-4">
-            <div class="budget-management col-lg-12">
-                <h3 class="mb-4 text-center">
-                    Gestion du budget
-                    <span class="badge bg-primary text-white">En cours</span>
-                </h3>
-                <div class="budget-card">
-                    <div class="budget-details-header">
-                        <h5 class="mb-4">Détails du budget</h5>
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <div class="budget-info">
-                                <h6>Courses</h6>
-                                <p class="text-muted mb-0">Budget alloué: 350 €</p>
-                            </div>
-                            <div class="budget-status">
-                                <span class="badge badge-success">69% restant</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="transaction-form mb-4">
-                        <h6 class="mb-3">Ajouter une transaction</h6>
-                        <form action="" method="post">
-                            <div class="form-row">
-                                <div class="col-md-6 mb-3">
-                                    <label>Montant</label>
-                                    <div class="input-group">
-                                        <input type="number" class="form-control" placeholder="Montant">
-                                        <div class="input-group-append">
-                                            <span class="input-group-text">€</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-6 mb-3">
-                                    <label>Type</label>
-                                    <select class="form-control">
-                                        <option value="expense">Dépense (-)</option>
-                                        <option value="income">Versement (+)</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <label>Description</label>
-                                <input type="text" class="form-control" placeholder="Description de la transaction">
-                            </div>
-                            <button type="submit" class="btn btn-primary">Ajouter la transaction</button>
-                        </form>
-                    </div>
-
-                    <div class="recent-transactions">
-                        <h6 class="mb-3">Transactions récentes</h6>
-                        <div class="transaction-list">
-                            <div class="transaction-item">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <div class="transaction-info">
-                                        <p class="mb-0">Courses supermarché</p>
-                                        <small class="text-muted">15 mars 2024</small>
-                                    </div>
-                                    <span class="amount-badge expense">-42.50 €</span>
-                                </div>
-                            </div>
-                            <div class="transaction-item">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <div class="transaction-info">
-                                        <p class="mb-0">Remboursement courses</p>
-                                        <small class="text-muted">14 mars 2024</small>
-                                    </div>
-                                    <span class="amount-badge income">+15.00 €</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </div>
 </div>{% endblock %}{% block javascripts %}
 {{ parent() }}
 <script>
-    document.addEventListener('DOMContentLoaded', function () { // Get all tab links and content
-const tabLinks = document.querySelectorAll('#mainBudgetTabs .nav-link');
-const tabContents = document.querySelectorAll('.tab-content');
+    document.addEventListener('DOMContentLoaded', function () { // Sélectionner tous les onglets et contenus
+const tabs = document.querySelectorAll('.budget__tabs-link');
+const contents = document.querySelectorAll('.tab-content');
 
-// Function to show a tab
-function showTab(tabId) { // Hide all tab contents
-tabContents.forEach(content => {
-content.style.display = 'none';
+// Fonction pour activer un onglet
+function activateTab(tabId) { // Désactiver tous les onglets et contenus
+tabs.forEach(tab => tab.classList.remove('active'));
+contents.forEach(content => {
 content.classList.remove('active');
+content.style.display = 'none';
 });
 
-// Remove active class from all tabs
-tabLinks.forEach(link => {
-link.classList.remove('active');
-});
+// Activer l'onglet et le contenu sélectionné
+const selectedTab = document.querySelector (`[data-tab="${tabId}"]`);
+const selectedContent = document.getElementById(tabId);
 
-// Show the selected tab content and mark tab as active
-const selectedTab = document.querySelector (`#${tabId}`);
-const selectedLink = document.querySelector (`[data-tab="${tabId}"]`);
-
-if (selectedTab) {
-selectedTab.style.display = 'block';
+if (selectedTab)
 selectedTab.classList.add('active');
+
+if (selectedContent) {
+selectedContent.classList.add('active');
+selectedContent.style.display = 'block';
+}
 }
 
-if (selectedLink) {
-selectedLink.classList.add('active');
-}
-
-// Update URL hash without scrolling
-history.pushState(null, '', `#${tabId}`);
-}
-
-// Add click event listeners to all tab links
-tabLinks.forEach(link => {
-link.addEventListener('click', (e) => {
-e.preventDefault();
-const tabId = link.getAttribute('data-tab');
-showTab(tabId);
-});
+// Ajouter les attributs data-tab aux onglets
+tabs.forEach((tab, index) => {
+const tabId = ['dashboard', 'budgets', 'transactions'][index];
+tab.setAttribute('data-tab', tabId);
 });
 
-// Show tab based on URL hash or default to first tab
-const hash = window.location.hash.replace('#', '') || 'transactions';
-showTab(hash);
+// Ajouter les événements de clic
+tabs.forEach(tab => {
+tab.addEventListener('click', () => {
+const tabId = tab.getAttribute('data-tab');
+activateTab(tabId);
 
-// Handle browser back/forward buttons
-window.addEventListener('popstate', () => {
-const hash = window.location.hash.replace('#', '') || 'transactions';
-showTab(hash);
+// Animation des cartes
+const cards = document.querySelectorAll('.budget-card');
+cards.forEach((card, index) => {
+card.style.animation = 'none';
+card.offsetHeight; // Forcer le reflow
+card.style.animation = `fadeIn 0.5s ease-out ${
+index * 0.1
+}s`;
 });
+});
+});
+
+// Activer le premier onglet par défaut
+activateTab('dashboard');
 });
 </script>{% endblock %}

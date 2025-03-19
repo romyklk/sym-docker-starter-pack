@@ -33,4 +33,20 @@ class LinkRegisterRepository extends ServiceEntityRepository
             ->getQuery()
             ->getResult();
     }
+
+    /**
+     * @return array<array{firstName: string, lastName: string}>
+     */
+    public function findMembersForToken(string $token): array
+    {
+        return $this->createQueryBuilder('lr')
+            ->select('DISTINCT m.firstName, m.lastName')
+            ->leftJoin('lr.linkRegisterGroups', 'lrg')
+            ->leftJoin('lrg.member', 'm')
+            ->where('lr.token = :token')
+            ->andWhere('m.id IS NOT NULL')
+            ->setParameter('token', $token)
+            ->getQuery()
+            ->getResult();
+    }
 }

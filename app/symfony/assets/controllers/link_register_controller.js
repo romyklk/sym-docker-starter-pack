@@ -1,7 +1,7 @@
 import { Controller } from '@hotwired/stimulus';
 
 export default class extends Controller {
-    static targets = ['membersList']
+    static targets = ['membersList', 'tableContainer']
     static values = {
         copySuccess: String,
         copyError: String
@@ -9,35 +9,79 @@ export default class extends Controller {
 
     connect() {
         this.modal = new bootstrap.Modal(document.getElementById('userModal'));
+        this.initializeKeyboardNavigation();
+    }
+
+    initializeKeyboardNavigation() {
+        if (this.hasTableContainerTarget) {
+            const container = this.tableContainerTarget;
+
+            container.addEventListener('keydown', (e) => {
+                const rowHeight = 40;
+                const pageSize = container.clientHeight;
+
+                switch (e.key) {
+                    case 'ArrowDown':
+                        e.preventDefault();
+                        container.scrollBy({ top: rowHeight, behavior: 'smooth' });
+                        break;
+                    case 'ArrowUp':
+                        e.preventDefault();
+                        container.scrollBy({ top: -rowHeight, behavior: 'smooth' });
+                        break;
+                    case 'PageDown':
+                        e.preventDefault();
+                        container.scrollBy({ top: pageSize, behavior: 'smooth' });
+                        break;
+                    case 'PageUp':
+                        e.preventDefault();
+                        container.scrollBy({ top: -pageSize, behavior: 'smooth' });
+                        break;
+                    case 'Home':
+                        e.preventDefault();
+                        container.scrollTo({ top: 0, behavior: 'smooth' });
+                        break;
+                    case 'End':
+                        e.preventDefault();
+                        container.scrollTo({ top: container.scrollHeight, behavior: 'smooth' });
+                        break;
+                }
+            });
+        }
     }
 
     async copy(event) {
         event.preventDefault();
-        const button = event.currentTarget;
-        const linkText = button.previousElementSibling.textContent;
+        const target = event.currentTarget;
+        const linkText = target.previousElementSibling.textContent;
 
         try {
-            await navigator.clipboard.writeText(linkText);
-            this.showTooltip(button, this.copySuccessValue, false);
+            await navigator.clipboard.writeText(linkText.trim());
+            target.style.color = 'var(--success)';
+            this.showTooltip(target, this.copySuccessValue, false);
         } catch (error) {
-            this.showTooltip(button, this.copyErrorValue, true);
+            target.style.color = 'var(--danger)';
+            this.showTooltip(target, this.copyErrorValue, true);
         }
     }
 
     async view(event) {
         event.preventDefault();
-        const button = event.currentTarget;
-        const token = button.dataset.token;
+        const token = event.currentTarget.dataset.token;
 
         this.modal.show();
         this.membersListTarget.innerHTML = this.getLoadingTemplate();
 
         try {
             const response = await fetch(`/user/${token}/members`, {
-                headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Accept': 'application/json'
+                }
             });
 
-            const data = await response.json();
+            const result = await response.json();
+            const data = typeof result === 'string' ? JSON.parse(result) : result;
 
             if (data.success) {
                 this.membersListTarget.innerHTML = data.members.map(member => this.getMemberRowTemplate(member)).join('') || this.getEmptyTemplate();
@@ -51,7 +95,9 @@ export default class extends Controller {
     }
 
     closeModal() {
-        this.modal.hide();
+        if (this.modal) {
+            this.modal.hide();
+        }
     }
 
     showTooltip(button, message, isError = false) {
