@@ -10,7 +10,8 @@ class DateFormatRuntime implements RuntimeExtensionInterface
 {
     public function __construct(
         private RequestStack $requestStack,
-    ) {}
+    ) {
+    }
 
     /**
      * Format date according to user's locale.

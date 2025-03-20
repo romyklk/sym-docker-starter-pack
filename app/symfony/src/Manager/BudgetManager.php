@@ -45,19 +45,22 @@ class BudgetManager extends BaseManager
 
     public function edit(Budget $budget): void
     {
+        $initialAmount = $budget->getAmount();
+        $budget->setAmount($initialAmount);
+
         $this->entityManager->persist($budget);
         $this->entityManager->flush();
 
         $this->flashMessageService->addFlashMessage('success', 'budget.flashMessage.edit');
     }
 
-    public function delete(Budget $budget): void
-    {
-        $this->entityManager->remove($budget);
-        $this->entityManager->flush();
+    /*  public function delete(Budget $budget): void
+     {
+         $this->entityManager->remove($budget);
+         $this->entityManager->flush();
 
-        $this->flashMessageService->addFlashMessage('success', 'budget.flashMessage.delete');
-    }
+         $this->flashMessageService->addFlashMessage('success', 'budget.flashMessage.delete');
+     } */
 
     public function toggleFavorite(Budget $budget): bool
     {

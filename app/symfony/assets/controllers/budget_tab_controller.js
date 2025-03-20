@@ -3,7 +3,7 @@ import { Controller } from '@hotwired/stimulus';
 export default class extends Controller {
     static targets = ['tab', 'content']
     static values = {
-        activeTab: { type: String, default: 'dashboard' }
+        activeTab: { type: String, default: 'budgets' }
     }
 
     connect() {

@@ -108,17 +108,22 @@ final class BudgetController extends AbstractController
             return $this->redirectToRoute('app_middle_member_list');
         }
 
+        if ($budget->getEntity() !== $currentUser->getEntite()) {
+            return $this->redirectToRoute('app_middle_budget_list');
+        }
+
         $form = $this->createForm(BudgetType::class, $budget);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
             $this->budgetManager->edit($budget);
 
-            return $this->redirectToRoute('app_middle_budget_list');
+            return $this->redirectToRoute('app_middle_budget_details', ['id' => $budget->getId()]);
         }
 
         return $this->render('middle/budget/edit.html.twig', [
             'budget' => $budget,
+            'form' => $form,
         ]);
     }
 
@@ -141,7 +146,7 @@ final class BudgetController extends AbstractController
         ]);
     }
 
-    #[Route('/delete/{id}', name: 'delete')]
+    /*   #[Route('/delete/{id}', name: 'delete')]
     public function delete(Budget $budget): Response
     {
         $currentUser = $this->getUser();
@@ -152,7 +157,7 @@ final class BudgetController extends AbstractController
         $this->budgetManager->delete($budget);
 
         return $this->redirectToRoute('app_middle_budget_list');
-    }
+    } */
 
     #[Route('/toggle-favorite/{id}', name: 'toggle_favorite', methods: ['POST'])]
     public function toggleFavorite(
@@ -180,8 +185,21 @@ final class BudgetController extends AbstractController
             return $this->redirectToRoute('app_middle_member_list');
         }
 
-
         return $this->render('middle/budget/show.html.twig', [
+            'budget' => $budget,
+        ]);
+    }
+
+    #[Route('/details/{id}/description', name: 'description', methods: ['GET'])]
+    public function description(
+        #[MapEntity] Budget $budget,
+    ): Response {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            return $this->redirectToRoute('app_middle_member_list');
+        }
+
+        return $this->render('middle/budget/description.html.twig', [
             'budget' => $budget,
         ]);
     }
