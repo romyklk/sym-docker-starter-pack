@@ -52,6 +52,17 @@
   --expense-gradient: linear-gradient(135deg, var(--teal) 0%, var(--green) 100%);
   --card-radius: 20px;
   --transition-speed: 0.3s;
+  /* BUDGET DETAILS */
+  --budget-card-radius: 16px;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);
+    --shadow-lg: 0 16px 32px rgba(0, 0, 0, 0.15);
+  
+    --budget-gradient-primary: linear-gradient(135deg, var(--indigo) 0%, var(--purple) 100%);
+    --budget-gradient-secondary: linear-gradient(135deg, var(--cyan) 0%, var(--info-dark) 100%);
+    --budget-gradient-expense: linear-gradient(135deg, var(--orange) 0%, var(--yellow) 100%);
+    --budget-gradient-success: linear-gradient(135deg, var(--green) 0%, var(--teal) 100%);
+    --budget-gradient-danger: linear-gradient(135deg, var(--red) 0%, var(--danger) 100%);
 }
 
 *,

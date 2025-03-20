@@ -40,14 +40,7 @@ final class BudgetController extends AbstractController
         $budget->setCreatedBy($currentUser);
         $form = $this->createForm(BudgetType::class, $budget);
 
-        // $favoritBudgets = $this->budgetManager->listFavoriteByEntity($currentUser->getEntite());
-        // $noFavoritBudgets = $this->budgetManager->listNotFavoriteByEntity($currentUser->getEntite());
-
-        $favoritBudgets = $this->paginator->paginate(
-            $this->budgetManager->listFavoriteByEntity($currentUser->getEntite()),
-            $request->query->getInt('page', 1),
-            6
-        );
+        $favoritBudgets = $this->budgetManager->listFavoriteByEntity($currentUser->getEntite());
 
         $noFavoritBudgets = $this->paginator->paginate(
             $this->budgetManager->listNotFavoriteByEntity($currentUser->getEntite()),
@@ -187,7 +180,8 @@ final class BudgetController extends AbstractController
             return $this->redirectToRoute('app_middle_member_list');
         }
 
-        return $this->render('middle/budget/_budget_details.html.twig', [
+
+        return $this->render('middle/budget/show.html.twig', [
             'budget' => $budget,
         ]);
     }

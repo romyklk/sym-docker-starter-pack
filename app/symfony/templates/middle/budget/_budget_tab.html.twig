@@ -1,18 +1,22 @@
 <div class="d-flex justify-content-center align-items-center mb-4 py-2 budget__tabs-header">
     <div class="budget__tabs-header">
         <h2 class="budget__tabs-title"></h2>
-        <div class="budget__tabs-list">
-            <button class="budget__tabs-link" data-budget-tab-target="tab" data-tab="dashboard" data-action="click->budget-tab#switch">
+        <div
+            class="budget__tabs-list">
+            {# <button class="budget__tabs-link" data-budget-tab-target="tab" data-tab="dashboard" data-action="click->budget-tab#switch">
+                                        <i class="fas fa-chart-line budget__tabs-icon"></i>
+<i class="fas fa-exchange-alt budget__tabs-icon"></i>
+<i class="fas fa-euro-sign budget__tabs-icon"></i>
+DELETE
+</button> #}
+            <button
+                class="budget__tabs-link" data-budget-tab-target="tab" data-tab="budgets" data-action="click->budget-tab#switch">
                 <i class="fas fa-chart-line budget__tabs-icon"></i>
-                Tableau de bord
-            </button>
-            <button class="budget__tabs-link" data-budget-tab-target="tab" data-tab="budgets" data-action="click->budget-tab#switch">
-                <i class="fas fa-euro-sign budget__tabs-icon"></i>
-                Mes budgets
+                Tableau de Bord
             </button>
             <button class="budget__tabs-link" data-budget-tab-target="tab" data-tab="transactions" data-action="click->budget-tab#switch">
-                <i class="fas fa-exchange-alt budget__tabs-icon"></i>
-                Mes Transactions
+            <i class="fas fa-euro-sign budget__tabs-icon"></i>
+                Cotisations
             </button>
         </div>
     </div>

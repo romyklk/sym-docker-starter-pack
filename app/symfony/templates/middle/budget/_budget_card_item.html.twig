@@ -225,26 +225,30 @@
                     <i class="fas fa-heart {{ budget.favorite ? 'is-favorite' : '' }}  icon-circle mr-3 {{ budget.favorite ? 'is-favorite' : '' }} text-white"></i>
                 </button>
             </form>
+            <a
+                href="{{ path('app_middle_budget_details', {id: budget.id}) }}">
 
-            {# Zone cliquable pour les détails #}
-            <div class="budget-details-trigger" data-action="click->budget-detail#openModal" data-budget-id="{{ budget.id }}" data-budget-url="{{ path('app_middle_budget_details', {id: budget.id}) }}">
-                <p class="category-name">{{ budget.name }}</p>
-                <small class="transactions">3 transactions</small>
+                {# Zone cliquable pour les détails #}
+                <div class="budget-details-trigger" {# data-action="click->budget-detail#openModal" data-budget-id="{{ budget.id }}" data-budget-url="{{ path('app_middle_budget_details', {id: budget.id}) }}" #}>
+                    <p class="category-name">{{ budget.name|word_limit(3) }}</p>
+                    <small class="transactions">3 transactions</small>
+                </div>
+            </div>
+            <div class="total-amount">{{ budget.amount|number_format(2, ',', ' ') }}
+                €</div>
+        </div>
+
+        {# Ces éléments font aussi partie de la zone cliquable #}
+        <div class="budget-details-trigger" {# data-action="click->budget-detail#openModal" data-budget-id="{{ budget.id }}" data-budget-url="{{ path('app_middle_budget_details', {id: budget.id}) }}" #}>
+            <div class="progress mt-3">
+                <div class="progress-bar" role="progressbar" style="width: 69%" aria-valuenow="69" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+
+            <div class="d-flex justify-content-between mt-2">
+                <div class="spent">242,00 € dépensés</div>
+                <div class="remaining">108,00 € restants</div>
             </div>
         </div>
-        <div class="total-amount">{{ budget.amount|number_format(2, ',', ' ') }}
-            €</div>
-    </div>
+    </a>
 
-    {# Ces éléments font aussi partie de la zone cliquable #}
-    <div class="budget-details-trigger" data-action="click->budget-detail#openModal" data-budget-id="{{ budget.id }}" data-budget-url="{{ path('app_middle_budget_details', {id: budget.id}) }}">
-        <div class="progress mt-3">
-            <div class="progress-bar" role="progressbar" style="width: 69%" aria-valuenow="69" aria-valuemin="0" aria-valuemax="100"></div>
-        </div>
-
-        <div class="d-flex justify-content-between mt-2">
-            <div class="spent">242,00 € dépensés</div>
-            <div class="remaining">108,00 € restants</div>
-        </div>
-    </div>
 </div>

@@ -50,11 +50,15 @@
 
     /* Assurer que les éléments dans le conteneur scrollable sont cliquables */
     .budget-tracking-list {
-        max-height: calc(4 * 120px);
+        max-height: calc(9 * 120px);
         overflow-y: auto;
         scrollbar-width: thin;
-        scrollbar-color: rgba(81, 70, 225, 0.2) transparent;
+        scrollbar-color: var(--primary) transparent;
         pointer-events: auto;
+        transition: overflow-y 0.3s ease;
+    }
+    .budget-tracking-list:hover {
+        overflow-y: auto;
     }
 
     .budget-tracking-list .budget-card,
@@ -66,6 +70,28 @@
     /* Empêcher la propagation des événements de défilement aux parents */
     .budget-tracking-list {
         overscroll-behavior: contain;
+    }
+
+    .budget-tracking-list::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .budget-tracking-list::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .budget-tracking-list::-webkit-scrollbar-thumb {
+        background-color: rgba(81, 70, 225, 0.2);
+        border-radius: 3px;
+    }
+
+    .budget-tracking-list::-webkit-scrollbar-thumb:hover {
+        background-color: rgba(81, 70, 225, 0.4);
+    }
+
+    .budget-tracking-list:focus {
+        outline: none;
+        box-shadow: 0 0 0 2px rgba(81, 70, 225, 0.2);
     }
 
     /* Styles pour centrer parfaitement la modal Bootstrap */
@@ -139,16 +165,13 @@
                         </h2>
                     </div>
                     <div class="card-body p-4">
-                        <div tabindex="0">
+                        <div tabindex="0" class="budget-tracking-list">
                             {% if favoritBudgets|length > 0 %}
                                 {% for favoritBudget in favoritBudgets %}
                                     <div class="mb-3" style="pointer-events: auto;">
                                         {{ include('middle/budget/_budget_card_item.html.twig', {budget: favoritBudget}) }}
                                     </div>
                                 {% endfor %}
-                                <div class="mt-4 d-flex justify-content-center">
-                                    {{ knp_pagination_render(favoritBudgets, 'pagination/custom_pagination.html.twig') }}
-                                </div>
 
                             {% else %}
                                 <div class="empty-state">
@@ -172,7 +195,7 @@
                             <i class="mdi mdi-format-list-bulleted text-primary"></i>
                             Mes budgets en cours
                         </h2>
-                        <div class="dropdown">
+                        {# <div class="dropdown">
                             <button class="btn btn-transparent-dark btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">
                                 <i class="mdi mdi-filter"></i>
                                 Filtrer
@@ -183,7 +206,7 @@
                                 <a class="dropdown-item" href="#">Montant (croissant)</a>
                                 <a class="dropdown-item" href="#">Montant (décroissant)</a>
                             </div>
-                        </div>
+                        </div> #}
                     </div>
                     <div class="card-body p-4">
 
