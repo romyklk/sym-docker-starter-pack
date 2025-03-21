@@ -7,6 +7,8 @@ app:
         cancel: "Annuler"
         back: "Retour"
         confirm: "Confirmer"
+        new-members: "Nouveau membre"
+        donation: "Donation"
     amin:
         menu:
             user: "Utilisateurs"
