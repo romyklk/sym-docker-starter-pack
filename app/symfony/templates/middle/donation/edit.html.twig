@@ -1,0 +1,23 @@
+{% extends 'base_app.html.twig' %}
+
+{% block title %}Edit Donation{% endblock %}
+
+{% block content %}
+    <div class="row">
+        {{ include('layouts/_flash_messages.html.twig') }}
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-md-9">
+            <h1>{{ 'donation.edit.title'|trans }}</h1>
+        </div>
+        <div class="col-md-3">
+            <a class="btn btn-dark" href="{{ path('app_middle_donation_index') }}">
+                <i class="fa fa-arrow-left"></i>
+                {{ 'app.btn.back'|trans }}
+            </a>
+        </div>
+    </div>
+
+    {{ include('middle/donation/_form.html.twig', {button_label: 'Update'}) }}
+{% endblock %}

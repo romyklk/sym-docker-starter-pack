@@ -18,8 +18,7 @@
             <tr>
                 <th>Id</th>
                 <th>Gender</th>
-                <th>LastName</th>
-                <th>FirstName</th>
+                <th>Name</th>
                 <th>Email</th>
                 <th>Phone</th>
                 <th>UpdatedAt</th>
@@ -32,8 +31,7 @@
             <tr>
                 <td>{{ newMember.id }}</td>
                 <td>{{ newMember.gender|trans }}</td>
-                <td>{{ newMember.lastName }}</td>
-                <td>{{ newMember.firstName }}</td>
+                <td>{{ newMember }}</td>
                 <td>{{ newMember.email }}</td>
                 <td>{{ newMember.phone }}</td>
                 <td>{{ newMember.updatedAt ? newMember.updatedAt|date('Y-m-d H:i:s') : '' }}</td>

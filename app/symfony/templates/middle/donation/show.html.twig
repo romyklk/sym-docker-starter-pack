@@ -1,0 +1,56 @@
+{% extends 'base_app.html.twig' %}
+
+{% block title %}Donation{% endblock %}
+
+{% block content %}
+    <div class="row">
+        {{ include('layouts/_flash_messages.html.twig') }}
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-md-9">
+            <h1>{{ 'donation.edit.title'|trans }}</h1>
+        </div>
+        <div class="col-md-3">
+            <a class="btn btn-dark" href="{{ path('app_middle_donation_index') }}">
+                <i class="fa fa-arrow-left"></i>
+                {{ 'app.btn.back'|trans }}
+            </a>
+        </div>
+    </div>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ donation.id }}</td>
+            </tr>
+            <tr>
+                <th>Name</th>
+                <td>{{ donation.name }}</td>
+            </tr>
+            <tr>
+                <th>Note</th>
+                <td>{{ donation.note }}</td>
+            </tr>
+            <tr>
+                <th>Amount</th>
+                <td>{{ donation.amount }}</td>
+            </tr>
+            <tr>
+                <th>DateDonation</th>
+                <td>{{ donation.dateDonation ? donation.dateDonation|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>UpdatedAt</th>
+                <td>{{ donation.updatedAt ? donation.updatedAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>CreatedAt</th>
+                <td>{{ donation.createdAt ? donation.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_middle_donation_edit', {id: donation.id}) }}">edit</a>
+{% endblock %}
