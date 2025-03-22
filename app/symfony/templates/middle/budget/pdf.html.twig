@@ -65,6 +65,18 @@
           font-size: 17px;
   
     }
+
+.greenColor{
+    color:green;
+}
+       .main h3 {
+         color: rgb(43, 43, 43);
+  
+    }
+
+    .redColor{
+        color: rgb(158, 20, 20)
+    }
         .rue{
          position: absolute;
           top: 17;
@@ -239,9 +251,9 @@ right:0;
         <div class="main" style="display: inline-block; width: 50%;   height: 125%; font-size: 14px;">
             <h2 id="infoBudget"> Information budget</h2>
             <h3 class="ev1" >Budget: {{ budget.name }}</h3>
-            <h3 class="ev2">Montant: {{ budget.amount }} €</h3>
-            <h3 class="ev3">Création: 07 mars 2025 à 18:23 </h3>
-            <h3 class="ev4">Crée par: Joseline Muraux</h3>
+            <h3 class="ev2">Montant initial: <b class="greenColor">{{ budget.amount }} €</b></h3>
+            <h3 class="ev3">Création: {{budget.createdAt|format_datetime(locale:'fr')}} </h3>
+            <h3 class="ev4">Crée par: {{budget.createdBY}}</h3>
             </div>
     </div>
 
@@ -269,11 +281,12 @@ right:0;
     {% for expense in budget.expenses %}
         <tr>
                 <td>{{ expense.note }}</td>
-                <td>{{ expense.amount }}</td>
+                <td class="redColor">- {{ expense.amount }}</td>
                 <td>Oui</td>
-                <td>10/03/2025</td>
-                <td>14:30</td>
-                <td>Admin</td>
+                <td>{{ expense.createdAt|format_datetime(pattern: 'EEE d MMMM yyyy', locale: 'fr') }}</td>
+                <td>{{expense.createdAt|format_datetime(pattern: 'HH:mm', locale: 'fr')}}</td>
+
+                <td>{{expense.createdBy}}</td>
             </tr>
         {% set total = total + expense.amount %}
     {% endfor %}
@@ -283,7 +296,7 @@ right:0;
 
 
     <div class="total">
-    <h2 id="nbr"> Nombre de dépense: 6</h2>
+    <h2 id="nbr"> Nombre de dépense: {{budget.expenses|length}}</h2>
         <h2 id="depenses"> Montant dépensé: {{ total }} €</h2>
         {% set remaining = budget.amount - total %}
         <h2 id="reste"> Reste:  {{ remaining }} €</h2>
@@ -293,6 +306,9 @@ right:0;
         <div class="footer">
         &copy; Church Manager 2025
         </div>
+
+
+
 
 
 
