@@ -1,0 +1,495 @@
+{# {% extends 'base_app.html.twig' %}
+
+{% block title %}
+    {{ 'app.expense.list.title'|trans }}
+{% endblock %}
+
+{% block content %}
+    <div class="container py-5">
+        <style>
+            .expenses-container {
+                max-width: 1100px;
+                margin: 0 auto;
+            }
+
+            .expenses-header {
+                margin-bottom: 2rem;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+
+            .expenses-title {
+                font-size: 1.75rem;
+                font-weight: 700;
+                margin-bottom: 0.5rem;
+                background: linear-gradient(120deg, var(--indigo) 0%, var(--purple) 100%);
+                -webkit-background-clip: text;
+                background-clip: text;
+                color: transparent;
+                display: inline-block;
+            }
+
+            .expense-subtitle {
+                font-size: 1rem;
+                color: var(--smoke);
+                margin-bottom: 0;
+            }
+
+            .expenses-actions {
+                display: flex;
+                gap: 1rem;
+            }
+
+            .btn-action {
+                display: inline-flex;
+                align-items: center;
+                padding: 0.6rem 1.25rem;
+                font-weight: 600;
+                border-radius: 8px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                text-decoration: none;
+            }
+
+            .btn-primary {
+                background: linear-gradient(90deg, var(--indigo) 0%, var(--purple) 100%);
+                color: white;
+                box-shadow: 0 4px 15px -3px rgba(99, 102, 241, 0.4);
+            }
+
+            .btn-primary:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 8px 20px -5px rgba(99, 102, 241, 0.5);
+                color: white;
+            }
+
+            .btn-secondary {
+                background: #f3f4f6;
+                color: #4b5563;
+            }
+
+            .btn-secondary:hover {
+                background: #e5e7eb;
+                transform: translateY(-3px);
+                color: #374151;
+                text-decoration: none;
+            }
+
+            .btn-action svg {
+                margin-right: 0.5rem;
+            }
+
+            .expenses-card {
+                background: white;
+                border-radius: 12px;
+                box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.1);
+                overflow: hidden;
+            }
+
+            .expenses-summary {
+                padding: 1.5rem;
+                background: linear-gradient(120deg, rgba(99, 102, 241, 0.08) 0%, rgba(139, 92, 246, 0.08) 100%);
+                border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+                display: flex;
+                flex-wrap: wrap;
+                gap: 2rem;
+            }
+
+            .summary-item {
+                flex: 1;
+                min-width: 180px;
+            }
+
+            .summary-label {
+                font-size: 0.875rem;
+                font-weight: 500;
+                color: var(--smoke);
+                text-transform: uppercase;
+                letter-spacing: 0.025em;
+                margin-bottom: 0.5rem;
+            }
+
+            .summary-value {
+                font-size: 1.5rem;
+                font-weight: 700;
+                color: var(--dark);
+                display: flex;
+                align-items: center;
+            }
+
+            .summary-icon {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 32px;
+                height: 32px;
+                border-radius: 8px;
+                margin-right: 0.75rem;
+            }
+
+            .summary-icon.budget {
+                background-color: rgba(99, 102, 241, 0.1);
+                color: var(--indigo);
+            }
+
+            .summary-icon.income {
+                background-color: rgba(34, 197, 94, 0.1);
+                color: var(--green);
+            }
+
+            .summary-icon.expense {
+                background-color: rgba(239, 68, 68, 0.1);
+                color: var(--red);
+            }
+
+            .expenses-table-container {
+                padding: 1.5rem;
+                overflow-x: auto;
+            }
+
+            .expenses-table {
+                width: 100%;
+                border-collapse: separate;
+                border-spacing: 0;
+            }
+
+            .expenses-table th {
+                font-size: 0.875rem;
+                font-weight: 600;
+                color: var(--smoke);
+                text-transform: uppercase;
+                letter-spacing: 0.025em;
+                padding: 1rem;
+                text-align: left;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            }
+
+            .expenses-table td {
+                padding: 1rem;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+                color: var(--dark);
+            }
+
+            .expenses-table tr:last-child td {
+                border-bottom: none;
+            }
+
+            .expense-amount {
+                font-weight: 600;
+            }
+
+            .expense-amount.positive {
+                color: var(--green);
+            }
+
+            .expense-amount.negative {
+                color: var(--red);
+            }
+
+            .expense-date {
+                color: var(--smoke);
+                font-size: 0.875rem;
+            }
+
+            .expense-actions {
+                display: flex;
+                gap: 0.5rem;
+            }
+
+            .expense-action-btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 32px;
+                height: 32px;
+                border-radius: 6px;
+                background-color: #f3f4f6;
+                color: #4b5563;
+                transition: all 0.2s ease;
+                border: none;
+                cursor: pointer;
+            }
+
+            .expense-action-btn:hover {
+                background-color: #e5e7eb;
+                color: #374151;
+            }
+
+            .expense-action-btn.edit:hover {
+                background-color: rgba(99, 102, 241, 0.1);
+                color: var(--indigo);
+            }
+
+            .expense-action-btn.delete:hover {
+                background-color: rgba(239, 68, 68, 0.1);
+                color: var(--red);
+            }
+
+            .expense-action-btn.view:hover {
+                background-color: rgba(34, 197, 94, 0.1);
+                color: var(--green);
+            }
+
+            .expense-note {
+                max-width: 300px;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .expense-has-document {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 24px;
+                height: 24px;
+                border-radius: 4px;
+                background-color: rgba(99, 102, 241, 0.1);
+                color: var(--indigo);
+                margin-right: 0.5rem;
+            }
+
+            .empty-state {
+                padding: 3rem 1rem;
+                text-align: center;
+            }
+
+            .empty-state-icon {
+                width: 64px;
+                height: 64px;
+                margin: 0 auto 1.5rem;
+                color: var(--smoke);
+            }
+
+            .empty-state-title {
+                font-size: 1.25rem;
+                font-weight: 600;
+                margin-bottom: 0.75rem;
+                color: var(--dark);
+            }
+
+            .empty-state-text {
+                font-size: 1rem;
+                color: var(--smoke);
+                max-width: 400px;
+                margin: 0 auto 2rem;
+            }
+
+            @media(max-width: 768px) {
+                .expenses-header {
+                    flex-direction: column;
+                    align-items: flex-start;
+                }
+
+                .expenses-actions {
+                    width: 100%;
+                    justify-content: space-between;
+                }
+
+                .btn-action {
+                    flex: 1;
+                    justify-content: center;
+                }
+
+                .expense-note {
+                    max-width: 150px;
+                }
+            }
+        </style>
+
+        <div class="row mb-4">
+            {{ include('layouts/_flash_messages.html.twig') }}
+        </div>
+
+        <div class="expenses-container">
+            <div class="expenses-header">
+                <div>
+                    <h1 class="expenses-title">Transactions du budget</h1>
+                    <p class="expense-subtitle">{{ budget.name }}</p>
+                </div>
+
+                <div class="expenses-actions">
+                    <a href="{{ path('app_middle_expense_add', {id: budget.id}) }}" class="btn-action btn-primary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 5v14"></path>
+                            <path d="M5 12h14"></path>
+                        </svg>
+                        Ajouter
+                    </a>
+
+                    <a href="{{ path('app_middle_budget_details', {id: budget.id}) }}" class="btn-action btn-secondary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19 12H5"></path>
+                            <path d="M12 19l-7-7 7-7"></path>
+                        </svg>
+                        Retour
+                    </a>
+                </div>
+            </div>
+
+            <div class="expenses-card">
+                <div class="expenses-summary">
+                    <div class="summary-item">
+                        <div class="summary-label">Solde actuel</div>
+                        <div class="summary-value">
+                            <div class="summary-icon budget">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                                    <line x1="1" y1="10" x2="23" y2="10"></line>
+                                    <path d="M12 15a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"></path>
+                                </svg>
+                            </div>
+                            {{ budget.amount|number_format(2, ',', ' ') }}
+                            €
+                        </div>
+                    </div>
+
+                    {% set totalIncome = 0 %}
+                    {% set totalExpense = 0 %}
+
+                    {% for expense in expenses %}
+                        {% if expense.amount > 0 %}
+                            {% set totalIncome = totalIncome + expense.amount %}
+                        {% else %}
+                            {% set totalExpense = totalExpense + expense.amount|abs %}
+                        {% endif %}
+                    {% endfor %}
+
+                    <div class="summary-item">
+                        <div class="summary-label">Entrées</div>
+                        <div class="summary-value">
+                            <div class="summary-icon income">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 19V5"></path>
+                                    <path d="m5 12 7-7 7 7"></path>
+                                </svg>
+                            </div>
+                            {{ totalIncome|number_format(2, ',', ' ') }}
+                            €
+                        </div>
+                    </div>
+
+                    <div class="summary-item">
+                        <div class="summary-label">Sorties</div>
+                        <div class="summary-value">
+                            <div class="summary-icon expense">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 5v14"></path>
+                                    <path d="m5 12 7 7 7-7"></path>
+                                </svg>
+                            </div>
+                            {{ totalExpense|number_format(2, ',', ' ') }}
+                            €
+                        </div>
+                    </div>
+                </div>
+
+                <div class="expenses-table-container">
+                    {% if expenses|length > 0 %}
+                        <table class="expenses-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Note</th>
+                                    <th>Document</th>
+                                    <th>Montant</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for expense in expenses %}
+                                    <tr>
+                                        <td>
+                                            <div class="expense-date">{{ expense.createdAt|format_date_localized }}</div>
+                                        </td>
+                                        <td>
+                                            <div class="expense-note">
+                                                {{ expense.note|default('Aucune note') }}
+                                            </div>
+                                        </td>
+                                        <td>
+                                            {% if expense.document %}
+                                                <a href="{{ vich_uploader_asset(expense, 'documentFile') }}" class="expense-has-document" target="_blank" title="Voir le document">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                                        <polyline points="14 2 14 8 20 8"></polyline>
+                                                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                                                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                                                        <polyline points="10 9 9 9 8 9"></polyline>
+                                                    </svg>
+                                                </a>
+                                            {% else %}
+                                                -
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            <div class="expense-amount {{ expense.amount > 0 ? 'positive' : 'negative' }}">
+                                                {{ expense.amount|number_format(2, ',', ' ') }}
+                                                €
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="expense-actions">
+                                                {% if expense.document %}
+                                                    <a href="{{ vich_uploader_asset(expense, 'documentFile') }}" class="expense-action-btn view" title="Voir le document" target="_blank">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                                            <circle cx="12" cy="12" r="3"></circle>
+                                                        </svg>
+                                                    </a>
+                                                {% endif %}
+
+                                                <a href="" class="expense-action-btn edit" title="Modifier la transaction">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                                    </svg>
+                                                </a>
+
+                                                <form method="POST" action="" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cette transaction ?');" style="display: inline;">
+                                                    <button type="submit" class="expense-action-btn delete" title="Supprimer la transaction">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                            <path d="M3 6h18"></path>
+                                                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path>
+                                                            <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                                            <line x1="10" y1="11" x2="10" y2="17"></line>
+                                                            <line x1="14" y1="11" x2="14" y2="17"></line>
+                                                        </svg>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    {% else %}
+                        <div class="empty-state">
+                            <svg class="empty-state-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="8" y1="6" x2="21" y2="6"></line>
+                                <line x1="8" y1="12" x2="21" y2="12"></line>
+                                <line x1="8" y1="18" x2="21" y2="18"></line>
+                                <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                                <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                                <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                            </svg>
+                            <h3 class="empty-state-title">Aucune transaction</h3>
+                            <p class="empty-state-text">Ce budget ne contient pas encore de transactions. Ajoutez une transaction pour commencer à gérer ce budget.</p>
+                            <a href="{{ path('app_middle_expense_add', {id: budget.id}) }}" class="btn-action btn-primary">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 5v14"></path>
+                                    <path d="M5 12h14"></path>
+                                </svg>
+                                Ajouter une transaction
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+ #}

@@ -5,9 +5,11 @@ namespace App\Controller\Middle;
 use App\Entity\Budget;
 use App\Entity\Expense;
 use App\Entity\User;
-use App\Form\ExpenseType;
+use App\Form\ExpenseAddType;
+use App\Form\ExpenseWithdrawType;
 use App\Manager\ExpenseManager;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\Form\FormError;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -29,62 +31,168 @@ final class ExpenseController extends AbstractController
             return $this->redirectToRoute('app_middle_member_list');
         }
 
-        $expense = new Expense();
-        $expense->setBudget($budget);
-        $expense->setCreatedBy($currentUser);
-        $form = $this->createForm(ExpenseType::class, $expense);
-        $form->handleRequest($request);
+        $expenses = $this->expenseManager->getByBudget($budget);
 
-        if ($form->isSubmitted() && $form->isValid()) {
-            $this->expenseManager->create($expense);
-
-            return $this->redirectToRoute('app_middle_expense_list', ['id' => $budget->getId()]);
-        }
-
-        return $this->render('middle/expense/index.html.twig', [
-            'expenses' => $this->expenseManager->getByBudget($budget),
+        return $this->render('middle/expense/list.html.twig', [
+            'expenses' => $expenses,
             'budget' => $budget,
-            'form' => $form,
         ]);
     }
 
     #[Route('/add/{id}/expense', name: 'add')]
     public function add(Budget $budget, Request $request): Response
     {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            return $this->redirectToRoute('app_middle_member_list');
+        }
+
         $expense = new Expense();
         $expense->setBudget($budget);
-        $form = $this->createForm(ExpenseType::class, $expense);
+        $expense->setCreatedBy($currentUser);
+
+        $form = $this->createForm(ExpenseAddType::class, $expense);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $this->expenseManager->create($expense);
+            try {
+                $this->expenseManager->create($expense);
+                $token = $this->generateConfirmationToken($expense->getId(), $request);
 
-            return $this->redirectToRoute('app_middle_expense_list', ['id' => $budget->getId()]);
+                return $this->redirectToRoute('app_middle_expense_confirm_transaction', [
+                    'id' => $expense->getId(),
+                    'token' => $token,
+                ]);
+            } catch (\Exception $e) {
+                $form->addError(new FormError('Une erreur est survenue lors de la création du dépôt. Veuillez réessayer.'));
+            }
         }
 
-        return $this->render('middle/expense/add.html.twig');
+        return $this->render('middle/expense/add.html.twig', [
+            'form' => $form,
+            'budget' => $budget,
+        ]);
     }
 
-    #[Route('/edit/{id}', name: 'edit')]
-    public function edit(Expense $expense, Request $request): Response
+    #[Route('/document/{id}', name: 'document')]
+    public function viewDocument(Expense $expense): Response
     {
-        $form = $this->createForm(ExpenseType::class, $expense);
-        $form->handleRequest($request);
-
-        if ($form->isSubmitted() && $form->isValid()) {
-            $this->expenseManager->edit($expense);
-
-            return $this->redirectToRoute('app_middle_expense_list', ['id' => $expense->getBudget()->getId()]);
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            return $this->redirectToRoute('app_middle_member_list');
         }
 
-        return $this->render('middle/expense/edit.html.twig');
-    }
+        if ($expense->getBudget()->getEntity() !== $currentUser->getEntite()) {
+            throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce document');
+        }
 
-    #[Route('/delete/{id}', name: 'delete')]
-    public function delete(Expense $expense): Response
-    {
-        $this->expenseManager->delete($expense);
+        if (!$expense->getDocument()) {
+            throw $this->createNotFoundException('Ce document n\'existe pas');
+        }
 
         return $this->redirectToRoute('app_middle_expense_list', ['id' => $expense->getBudget()->getId()]);
+    }
+
+    #[Route('/withdraw/{id}', name: 'withdraw')]
+    public function withdraw(Budget $budget, Request $request): Response
+    {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            return $this->redirectToRoute('app_middle_member_list');
+        }
+
+        $currentBalance = $this->expenseManager->getBalance($budget);
+
+        if ($currentBalance <= 0) {
+            $this->addFlash('danger', 'Ce budget n\'a pas de fonds disponibles pour un retrait.');
+
+            return $this->redirectToRoute('app_middle_budget_details', ['id' => $budget->getId()]);
+        }
+
+        $expense = new Expense();
+        $expense->setBudget($budget);
+        $expense->setCreatedBy($currentUser);
+
+        $form = $this->createForm(ExpenseWithdrawType::class, $expense, [
+            'max_amount' => $currentBalance,
+        ]);
+
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            try {
+                $this->expenseManager->withdraw($budget, $expense);
+
+                $token = $this->generateConfirmationToken($expense->getId(), $request);
+
+                return $this->redirectToRoute('app_middle_expense_confirm_transaction', [
+                    'id' => $expense->getId(),
+                    'token' => $token,
+                ]);
+            } catch (\Exception $e) {
+                $form->addError(new FormError('Une erreur est survenue lors du retrait. Veuillez réessayer.'));
+            }
+        }
+
+        return $this->render('middle/expense/withdraw.html.twig', [
+            'form' => $form,
+            'budget' => $budget,
+            'currentBalance' => $currentBalance,
+        ]);
+    }
+
+    #[Route('/confirmation/{id}/{token}', name: 'confirm_transaction')]
+    public function confirmTransaction(Expense $expense, string $token, Request $request): Response
+    {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            return $this->redirectToRoute('app_middle_member_list');
+        }
+
+        if ($expense->getBudget()->getEntity() !== $currentUser->getEntite()) {
+            throw $this->createAccessDeniedException('Vous n\'avez pas accès à cette transaction');
+        }
+        $session = $request->getSession();
+        $sessionKey = 'expense_confirmation_'.$expense->getId();
+        $sessionData = $session->get($sessionKey);
+
+        if (!$sessionData || !is_array($sessionData)) {
+            $this->addFlash('warning', 'Cette page de confirmation n\'est plus accessible ou a déjà été consultée.');
+
+            return $this->redirectToRoute('app_middle_budget_details', ['id' => $expense->getBudget()->getId()]);
+        }
+
+        $storedToken = $sessionData['token'];
+        $expiresAt = $sessionData['expires_at'];
+
+        if ($expiresAt < time() || $storedToken !== $token) {
+            $this->addFlash('warning', 'Cette page de confirmation a expiré ou n\'est plus valide.');
+            $session->remove($sessionKey);
+
+            return $this->redirectToRoute('app_middle_budget_details', ['id' => $expense->getBudget()->getId()]);
+        }
+
+        $session->remove($sessionKey);
+
+        $budget = $expense->getBudget();
+
+        return $this->render('middle/expense/confirmation.html.twig', [
+            'expense' => $expense,
+            'budget' => $budget,
+            'isDeposit' => $expense->getAmount() > 0,
+        ]);
+    }
+
+    private function generateConfirmationToken(int $expenseId, Request $request): string
+    {
+        $token = bin2hex(random_bytes(16));
+
+        $sessionKey = 'expense_confirmation_'.$expenseId;
+        $sessionData = [
+            'token' => $token,
+            'expires_at' => time() + 300,
+        ];
+        $request->getSession()->set($sessionKey, $sessionData);
+
+        return $token;
     }
 }

@@ -135,6 +135,10 @@ final class BudgetController extends AbstractController
             return $this->redirectToRoute('app_middle_member_list');
         }
 
+        if ($budget->getEntity() !== $currentUser->getEntite()) {
+            return $this->redirectToRoute('app_middle_budget_list');
+        }
+
         $pdf = $this->pdfGeneratorService->generatePdf(
             strtoupper($budget->getName()),
             'middle/budget/pdf.html.twig',
@@ -145,19 +149,6 @@ final class BudgetController extends AbstractController
             'Content-Type' => 'application/pdf',
         ]);
     }
-
-    /*   #[Route('/delete/{id}', name: 'delete')]
-    public function delete(Budget $budget): Response
-    {
-        $currentUser = $this->getUser();
-        if (!$currentUser instanceof User) {
-            return $this->redirectToRoute('app_middle_member_list');
-        }
-
-        $this->budgetManager->delete($budget);
-
-        return $this->redirectToRoute('app_middle_budget_list');
-    } */
 
     #[Route('/toggle-favorite/{id}', name: 'toggle_favorite', methods: ['POST'])]
     public function toggleFavorite(
@@ -179,14 +170,33 @@ final class BudgetController extends AbstractController
     #[Route('/details/{id}', name: 'details', methods: ['GET'])]
     public function details(
         #[MapEntity] Budget $budget,
+        Request $request,
     ): Response {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
             return $this->redirectToRoute('app_middle_member_list');
         }
 
+        if ($budget->getEntity() !== $currentUser->getEntite()) {
+            return $this->redirectToRoute('app_middle_budget_list');
+        }
+
+        $sortedTransactions = $budget->getExpenses()->toArray();
+        usort($sortedTransactions, function ($a, $b) {
+            return $b->getCreatedAt() <=> $a->getCreatedAt();
+        });
+
+        $sortedPagination = $this->paginator->paginate(
+            $sortedTransactions,
+            $request->query->getInt('page', 1),
+            10
+        );
+
         return $this->render('middle/budget/show.html.twig', [
             'budget' => $budget,
+            'sumary' => $this->budgetManager->getBudgetWithTransactionSummary($budget),
+            'sortedPagination' => $sortedPagination,
+            'sortedTransactions' => $sortedTransactions,
         ]);
     }
 

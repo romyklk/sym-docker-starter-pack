@@ -13,6 +13,7 @@ class DateFormatExtension extends AbstractExtension
         return [
             new TwigFilter('format_date_localized', [DateFormatRuntime::class, 'formatDateLocalized']),
             new TwigFilter('format_month_year', [DateFormatRuntime::class, 'formatMonthYear']),
+            new TwigFilter('format_datetime_localized', [DateFormatRuntime::class, 'formatDateTimeLocalized']),
         ];
     }
 }
