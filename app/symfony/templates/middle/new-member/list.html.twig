@@ -1,0 +1,50 @@
+{% extends 'base_app.html.twig' %}
+
+{% block title %}{{ 'new-member.title'|trans }}{% endblock %}
+
+{% block content %}
+    <div class="row">
+        {{ include('layouts/_flash_messages.html.twig') }}
+    </div>
+
+    {{ include('middle/new-member/_form.html.twig') }}
+
+    <hr>
+
+    <h1>{{ 'new-member.title'|trans }}</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Gender</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>UpdatedAt</th>
+                <th>CreatedAt</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for newMember in newMembers %}
+            <tr>
+                <td>{{ newMember.id }}</td>
+                <td>{{ newMember.gender|trans }}</td>
+                <td>{{ newMember }}</td>
+                <td>{{ newMember.email }}</td>
+                <td>{{ newMember.phone }}</td>
+                <td>{{ newMember.updatedAt ? newMember.updatedAt|date('Y-m-d H:i:s') : '' }}</td>
+                <td>{{ newMember.createdAt ? newMember.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+                <td>
+                    <a href="{{ path('app_middle_new-member_edit', {id: newMember.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="11">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

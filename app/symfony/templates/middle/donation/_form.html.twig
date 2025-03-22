@@ -1,0 +1,55 @@
+{{ form_start(form) }}
+<div class="row">
+    <div class="col-md-6">
+        <div class="form-group">
+            {{ form_row(form.name) }}
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            {{ form_row(form.note) }}
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-6">
+        <div class="form-group">
+            {{ form_row(form.amount) }}
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            {{ form_row(form.dateDonation) }}
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-4">
+        <div class="form-group">
+            {{ form_row(form.typeOperation) }}
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="form-group">
+            {{ form_row(form.typeDonation) }}
+        </div>
+    </div>
+    {% if form.worship is defined %}
+        <div class="col-md-4">
+            <div class="form-group">
+                {{ form_row(form.worship) }}
+            </div>
+        </div>
+    {% endif %}
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <div class="form-group">
+            <button class="btn btn-success">
+                <i class="fa fa-save"></i>
+                {{ button_label|default('Enregistrer') }}
+            </button>
+        </div>
+    </div>
+</div>
+{{ form_end(form) }}

@@ -47,6 +47,12 @@ class Donation
     #[ORM\OneToMany(targetEntity: StorieOperation::class, mappedBy: 'donation')]
     private Collection $storieOperations;
 
+    #[ORM\ManyToOne(inversedBy: 'donations')]
+    private ?TypeDonation $typeDonation = null;
+
+    #[ORM\ManyToOne(inversedBy: 'donations')]
+    private ?Worship $worship = null;
+
     public function __construct()
     {
         $this->storieSoldes = new ArrayCollection();
@@ -174,6 +180,30 @@ class Donation
                 $storieOperation->setDonation(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getTypeDonation(): ?TypeDonation
+    {
+        return $this->typeDonation;
+    }
+
+    public function setTypeDonation(?TypeDonation $typeDonation): static
+    {
+        $this->typeDonation = $typeDonation;
+
+        return $this;
+    }
+
+    public function getWorship(): ?Worship
+    {
+        return $this->worship;
+    }
+
+    public function setWorship(?Worship $worship): static
+    {
+        $this->worship = $worship;
 
         return $this;
     }

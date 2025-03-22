@@ -46,6 +46,12 @@
                     <a class="btn btn-secondary" href="{{ path('app_middle_worship_edit', {id: worship.id}) }}">
                         <i class="fa fa-edit"></i>
                     </a>
+                    <a class="btn btn-primary" href="{{ path('app_middle_new-member_list', {id: worship.id}) }}">
+                        <i class="fa fa-user"></i> {{ 'app.btn.new-members'|trans }}
+                    </a>
+                    <a class="btn btn-primary" href="{{ path('app_middle_donation_add_worship', {id: worship.id}) }}">
+                        <i class="fa fa-user"></i> {{ 'app.btn.donation'|trans }}
+                    </a>
                 </td>
             </tr>
         {% else %}
