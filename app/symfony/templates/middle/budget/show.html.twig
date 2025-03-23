@@ -1002,12 +1002,6 @@
 					<div class="balance-card__amount">
 						{{ budget.amount|number_format(2, ',', ' ') }}<span class="balance-card__currency">€</span>
 					</div>
-					{# <div class="balance-card__trend balance-card__trend--positive">
-															                                                                                                                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-															                                                                                                                                                    <path d="M7 17l9.2-9.2M17 17V7H7"></path>
-															                                                                                                                                                </svg>
-															                                                                                                                                                +12,4% depuis le mois dernier
-															                                                                                                                                            </div> #}
 				</div>
 
 				<div class="balance-card balance-card--depense">
@@ -1056,7 +1050,7 @@
 						</div>
 					</a>
 				{% endif %}
-				<a href="{{path('app_middle_budget_pdf', {id: budget.id}) }})}}" class="action-card-link">
+				<a href="{{path('app_middle_budget_pdf', {id: budget.id}) }})}}" class="action-card-link" target="_blank">
 
 					<div class="action-card">
 						<div class="action-card__icon action-card__icon--print">
