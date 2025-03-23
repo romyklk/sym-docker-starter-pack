@@ -40,24 +40,30 @@ final class BudgetController extends AbstractController
         $budget->setCreatedBy($currentUser);
         $form = $this->createForm(BudgetType::class, $budget);
 
-        // $favoritBudgets = $this->budgetManager->listFavoriteByEntity($currentUser->getEntite());
-        // $noFavoritBudgets = $this->budgetManager->listNotFavoriteByEntity($currentUser->getEntite());
+        $favoritBudgets = $this->budgetManager->listFavoriteByEntity($currentUser->getEntite());
+        $noFavoritBudgets = $this->budgetManager->listNotFavoriteByEntity($currentUser->getEntite());
 
-        $favoritBudgets = $this->paginator->paginate(
-            $this->budgetManager->listFavoriteByEntity($currentUser->getEntite()),
-            $request->query->getInt('page', 1),
-            6
-        );
+        $favoritBudgetsData = [];
+        foreach ($favoritBudgets as $budget) {
+            $budgetSummary = $this->budgetManager->getBudgetWithTransactionSummary($budget, $currentUser->getEntite());
+            $favoritBudgetsData[] = $budgetSummary;
+        }
 
-        $noFavoritBudgets = $this->paginator->paginate(
-            $this->budgetManager->listNotFavoriteByEntity($currentUser->getEntite()),
+        $noFavoritBudgetsData = [];
+        foreach ($noFavoritBudgets as $budget) {
+            $budgetSummary = $this->budgetManager->getBudgetWithTransactionSummary($budget, $currentUser->getEntite());
+            $noFavoritBudgetsData[] = $budgetSummary;
+        }
+
+        $paginatedNoFavoritBudgetsData = $this->paginator->paginate(
+            $noFavoritBudgetsData,
             $request->query->getInt('page', 1),
             10
         );
 
         return $this->render('middle/budget/list.html.twig', [
-            'budgets' => $noFavoritBudgets,
-            'favoritBudgets' => $favoritBudgets,
+            'budgets' => $paginatedNoFavoritBudgetsData,
+            'favoritBudgets' => $favoritBudgetsData,
             'form' => $form,
         ]);
     }
@@ -115,17 +121,22 @@ final class BudgetController extends AbstractController
             return $this->redirectToRoute('app_middle_member_list');
         }
 
+        if ($budget->getEntity() !== $currentUser->getEntite()) {
+            return $this->redirectToRoute('app_middle_budget_list');
+        }
+
         $form = $this->createForm(BudgetType::class, $budget);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
             $this->budgetManager->edit($budget);
 
-            return $this->redirectToRoute('app_middle_budget_list');
+            return $this->redirectToRoute('app_middle_budget_details', ['id' => $budget->getId()]);
         }
 
         return $this->render('middle/budget/edit.html.twig', [
             'budget' => $budget,
+            'form' => $form,
         ]);
     }
 
@@ -137,6 +148,10 @@ final class BudgetController extends AbstractController
             return $this->redirectToRoute('app_middle_member_list');
         }
 
+        if ($budget->getEntity() !== $currentUser->getEntite()) {
+            return $this->redirectToRoute('app_middle_budget_list');
+        }
+
         $pdf = $this->pdfGeneratorService->generatePdf(
             strtoupper($budget->getName()),
             'middle/budget/pdf.html.twig',
@@ -146,19 +161,6 @@ final class BudgetController extends AbstractController
         return new Response($pdf, Response::HTTP_OK, [
             'Content-Type' => 'application/pdf',
         ]);
-    }
-
-    #[Route('/delete/{id}', name: 'delete')]
-    public function delete(Budget $budget): Response
-    {
-        $currentUser = $this->getUser();
-        if (!$currentUser instanceof User) {
-            return $this->redirectToRoute('app_middle_member_list');
-        }
-
-        $this->budgetManager->delete($budget);
-
-        return $this->redirectToRoute('app_middle_budget_list');
     }
 
     #[Route('/toggle-favorite/{id}', name: 'toggle_favorite', methods: ['POST'])]
@@ -181,13 +183,46 @@ final class BudgetController extends AbstractController
     #[Route('/details/{id}', name: 'details', methods: ['GET'])]
     public function details(
         #[MapEntity] Budget $budget,
+        Request $request,
     ): Response {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
             return $this->redirectToRoute('app_middle_member_list');
         }
 
-        return $this->render('middle/budget/_budget_details.html.twig', [
+        if ($budget->getEntity() !== $currentUser->getEntite()) {
+            return $this->redirectToRoute('app_middle_budget_list');
+        }
+
+        $sortedTransactions = $budget->getExpenses()->toArray();
+        usort($sortedTransactions, function ($a, $b) {
+            return $b->getCreatedAt() <=> $a->getCreatedAt();
+        });
+
+        $sortedPagination = $this->paginator->paginate(
+            $sortedTransactions,
+            $request->query->getInt('page', 1),
+            10
+        );
+
+        return $this->render('middle/budget/show.html.twig', [
+            'budget' => $budget,
+            'sumary' => $this->budgetManager->getBudgetWithTransactionSummary($budget, $currentUser->getEntite()),
+            'sortedPagination' => $sortedPagination,
+            'sortedTransactions' => $sortedTransactions,
+        ]);
+    }
+
+    #[Route('/details/{id}/description', name: 'description', methods: ['GET'])]
+    public function description(
+        #[MapEntity] Budget $budget,
+    ): Response {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            return $this->redirectToRoute('app_middle_member_list');
+        }
+
+        return $this->render('middle/budget/description.html.twig', [
             'budget' => $budget,
         ]);
     }

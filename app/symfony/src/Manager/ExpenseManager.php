@@ -32,25 +32,48 @@ class ExpenseManager extends BaseManager
 
     public function create(Expense $expense): void
     {
+        $budget = $expense->getBudget();
+        if (!$budget) {
+            throw new \InvalidArgumentException('Une transaction doit être associée à un budget');
+        }
+
+        $amount = abs($expense->getAmount());
+        $expense->setAmount($amount);
+
+        $budget->setAmount($budget->getAmount() + $amount);
+
         $this->entityManager->persist($expense);
+        $this->entityManager->persist($budget);
         $this->entityManager->flush();
 
         $this->flashMessageService->addFlashMessage('success', 'expense.flashMessage.create');
     }
 
-    public function edit(Expense $expense): void
+    public function withdraw(Budget $budget, Expense $expense): void
     {
+        $withdrawalAmount = abs($expense->getAmount());
+
+        $currentAmount = $budget->getAmount();
+
+        if ($currentAmount < $withdrawalAmount) {
+            throw new \InvalidArgumentException('Fonds insuffisants pour cette opération');
+        }
+
+        $expense->setAmount(-$withdrawalAmount);
+
+        $budget->setAmount($currentAmount - $withdrawalAmount);
+
         $this->entityManager->persist($expense);
+        $this->entityManager->persist($budget);
         $this->entityManager->flush();
 
-        $this->flashMessageService->addFlashMessage('success', 'expense.flashMessage.edit');
+        $this->flashMessageService->addFlashMessage('success', 'expense.flashMessage.withdraw');
     }
 
-    public function delete(Expense $expense): void
+    public function getBalance(Budget $budget): float
     {
-        $this->entityManager->remove($expense);
-        $this->entityManager->flush();
+        $this->entityManager->refresh($budget);
 
-        $this->flashMessageService->addFlashMessage('success', 'expense.flashMessage.delete');
+        return $budget->getAmount();
     }
 }

@@ -36,7 +36,6 @@ class BudgetManager extends BaseManager
         $this->entityManager->persist($budget);
         $this->entityManager->flush();
 
-        // send mail by message
         $budgetMessage = new BudgetMessage($budget);
         $this->messageBus->dispatch($budgetMessage);
 
@@ -45,18 +44,13 @@ class BudgetManager extends BaseManager
 
     public function edit(Budget $budget): void
     {
+        $initialAmount = $budget->getAmount();
+        $budget->setAmount($initialAmount);
+
         $this->entityManager->persist($budget);
         $this->entityManager->flush();
 
         $this->flashMessageService->addFlashMessage('success', 'budget.flashMessage.edit');
-    }
-
-    public function delete(Budget $budget): void
-    {
-        $this->entityManager->remove($budget);
-        $this->entityManager->flush();
-
-        $this->flashMessageService->addFlashMessage('success', 'budget.flashMessage.delete');
     }
 
     public function toggleFavorite(Budget $budget): bool
@@ -64,7 +58,8 @@ class BudgetManager extends BaseManager
         $budget->setFavorite(!$budget->isFavorite());
         $this->entityManager->flush();
         $this->flashMessageService->addFlashMessage(
-            'success', $budget->isFavorite() ? 'budget.flashMessage.favorite' : 'budget.flashMessage.unfavorite'
+            'success',
+            $budget->isFavorite() ? 'budget.flashMessage.favorite' : 'budget.flashMessage.unfavorite'
         );
 
         return $budget->isFavorite();
@@ -84,5 +79,25 @@ class BudgetManager extends BaseManager
     public function listNotFavoriteByEntity(Entite $entite): array
     {
         return $this->budgetRepository->findAllNotFavoriteByEntity($entite);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function getBudgetWithTransactionSummary(Budget $budget, Entite $entite): array
+    {
+        $deposits = $this->budgetRepository->getDepositsSum($budget, $entite);
+        $withdrawals = $this->budgetRepository->getWithdrawalsSum($budget, $entite);
+
+        $total = $budget->getAmount() - $withdrawals;
+
+        return [
+            'budget' => $budget,
+            'deposits' => $deposits,
+            'withdrawals' => $withdrawals,
+            'total' => $total,
+            'transaction_count' => count($budget->getExpenses()),
+            'percentage_used' => $budget->getAmount() > 0 ? min(100, ($withdrawals / $budget->getAmount()) * 100) : 0,
+        ];
     }
 }

@@ -1,6 +1,8 @@
 {% extends 'base_app.html.twig' %}
 
-{% block title %}{{ 'budget.title'|trans }}{% endblock %}
+{% block title %}
+    {{ 'budget.title'|trans }}
+{% endblock %}
 
 {% block content %}
     <div class="row">
@@ -13,10 +15,10 @@
                 <h5 class="member-card__section-title">Ajouter un budget</h5>
                 <div class="member-card_form-new-budget">
                     {{ form_start(form) }}
-                        {{ form_row(form.name) }}
-                        {{ form_row(form.note) }}
-                        {{ form_row(form.amount) }}
-                        <button type="submit" class="btn btn-primary">Ajouter</button>
+                    {{ form_row(form.name) }}
+                    {{ form_row(form.note) }}
+                    {{ form_row(form.amount) }}
+                    <button type="submit" class="btn btn-primary">Ajouter</button>
                     {{ form_end(form) }}
                 </div>
             </div>

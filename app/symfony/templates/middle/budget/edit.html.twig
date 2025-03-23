@@ -1,23 +1,404 @@
 {% extends 'base_app.html.twig' %}
 
-{% block title %}{{ 'budget.title'|trans }}{% endblock %}
+{% block title %}
+    {{ 'budget.edit'|trans }}
+{% endblock %}
 
 {% block content %}
     <div class="row">
         {{ include('layouts/_flash_messages.html.twig') }}
     </div>
 
-    <div class="row">
-        <div class="col">
-            <div class="member-card__section">
-                <h5 class="member-card__section-title">Editer un budget</h5>
-                <div class="member-card__form_edit">
-                    {{ form_start(form) }}
-                        {{ form_row(form.name) }}
-                        {{ form_row(form.amount) }}
-                        <button type="submit" class="btn btn-primary">Modifier</button>
-                    {{ form_end(form) }}
+    <div class="budget-edit">
+        <style>
+            .budget-edit {
+                max-width: 900px;
+                margin: 0 auto;
+                padding: 2rem 1rem;
+                color: var(--dark);
+                font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            }
+
+            /* Header Section */
+            .budget-edit-header {
+                position: relative;
+                margin-bottom: 3rem;
+                padding: 2rem 0;
+                border-radius: var(--budget-card-radius, 12px);
+                overflow: hidden;
+            }
+
+            .budget-edit-header__background {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(120deg, var(--indigo) 0%, var(--cyan) 100%);
+                opacity: 0.07;
+                z-index: 0;
+            }
+
+            .budget-edit-header__graphic {
+                position: absolute;
+                top: -20px;
+                right: -20px;
+                width: 200px;
+                height: 200px;
+                background: radial-gradient(circle, rgba(99, 102, 241, 0.3) 0%, rgba(79, 70, 229, 0) 70%);
+                border-radius: 50%;
+            }
+
+            .budget-edit-header__graphic::before {
+                content: '';
+                position: absolute;
+                top: 50px;
+                left: 50px;
+                width: 120px;
+                height: 120px;
+                background: radial-gradient(circle, rgba(99, 102, 241, 0.2) 0%, rgba(79, 70, 229, 0) 70%);
+                border-radius: 50%;
+            }
+
+            .budget-edit-header__content {
+                position: relative;
+                z-index: 1;
+                display: flex;
+                align-items: center;
+            }
+
+            .budget-edit-header__icon-wrapper {
+                margin-right: 1.5rem;
+            }
+
+            .budget-edit-header__icon {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 64px;
+                height: 64px;
+                border-radius: 16px;
+                background: linear-gradient(120deg, var(--indigo) 0%, var(--purple) 100%);
+                color: white;
+                box-shadow: 0 8px 16px -4px rgba(99, 102, 241, 0.3);
+                animation: float 3s ease-in-out infinite;
+            }
+
+            @keyframes float {
+                0% {
+                    transform: translateY(0);
+                }
+                50% {
+                    transform: translateY(-6px);
+                }
+                100% {
+                    transform: translateY(0);
+                }
+            }
+
+            .budget-edit-header__title {
+                font-size: 1.75rem;
+                font-weight: 800;
+                color: var(--dark);
+                margin-bottom: 0.5rem;
+                background: linear-gradient(120deg, var(--indigo) 0%, var(--purple) 100%);
+                -webkit-background-clip: text;
+                background-clip: text;
+                color: transparent;
+                display: inline-block;
+            }
+
+            .budget-edit-header__subtitle {
+                font-size: 1rem;
+                color: var(--smoke);
+            }
+
+            /* Form Card */
+            .budget-form-card {
+                position: relative;
+                background: white;
+                border-radius: var(--budget-card-radius, 12px);
+                box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.1);
+                overflow: hidden;
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+                margin-bottom: 2rem;
+            }
+
+            .budget-form-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.15);
+            }
+
+            /* Current Amount Display */
+            .current-amount {
+                position: relative;
+                padding: 1.5rem;
+                background: linear-gradient(120deg, rgba(99, 102, 241, 0.08) 0%, rgba(139, 92, 246, 0.08) 100%);
+                border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            }
+
+            .current-amount__label {
+                font-size: 0.875rem;
+                font-weight: 600;
+                color: var(--smoke);
+                margin-bottom: 0.5rem;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+            }
+
+            .current-amount__value {
+                font-size: 2rem;
+                font-weight: 700;
+                color: var(--indigo);
+            }
+
+            .current-amount__badge {
+                display: inline-flex;
+                align-items: center;
+                margin-left: 0.75rem;
+                padding: 0.25rem 0.75rem;
+                border-radius: 1rem;
+                background: rgba(99, 102, 241, 0.15);
+                color: var(--indigo);
+                font-size: 0.75rem;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+            }
+
+            .current-amount__badge svg {
+                margin-right: 0.375rem;
+            }
+
+            /* Form Section */
+            .budget-form {
+                padding: 1.5rem;
+            }
+
+            .form-group {
+                margin-bottom: 1.5rem;
+            }
+
+            .form-label {
+                display: block;
+                font-weight: 600;
+                color: var(--dark);
+                margin-bottom: 0.5rem;
+            }
+
+            .form-control {
+                display: block;
+                width: 100%;
+                padding: 0.75rem 1rem;
+                font-size: 1rem;
+                line-height: 1.5;
+                color: var(--dark);
+                background-color: #fff;
+                background-clip: padding-box;
+                border: 1px solid rgba(0, 0, 0, 0.1);
+                border-radius: 0.5rem;
+                transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+            }
+
+            .form-control:focus {
+                border-color: var(--indigo);
+                box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+                outline: 0;
+            }
+
+            textarea.form-control {
+                height: 50px;
+                resize: none;
+            }
+
+            .hide-input {
+                display: none;
+            }
+            .hide-input + .input-group-text {
+                display: none;
+            }
+
+            .form-text {
+                margin-top: 0.25rem;
+                font-size: 0.875rem;
+                color: var(--smoke);
+            }
+
+            /* Form Actions */
+            .form-actions {
+                display: flex;
+                justify-content: space-between;
+                margin-top: 2rem;
+            }
+
+            .btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                padding: 0.75rem 1.5rem;
+                font-weight: 600;
+                border: none;
+                border-radius: 0.5rem;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
+
+            .btn svg {
+                margin-right: 0.5rem;
+            }
+
+            .btn-primary {
+                background: linear-gradient(90deg, var(--indigo) 0%, var(--purple) 100%);
+                color: white;
+                box-shadow: 0 4px 15px -3px rgba(99, 102, 241, 0.4);
+            }
+
+            .btn-primary:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 8px 20px -5px rgba(99, 102, 241, 0.5);
+            }
+
+            .btn-primary:active {
+                transform: translateY(0);
+                box-shadow: 0 4px 15px -5px rgba(99, 102, 241, 0.4);
+            }
+
+            .btn-secondary {
+                background: #f3f4f6;
+                color: #4b5563;
+            }
+
+            .btn-secondary:hover {
+                background: #e5e7eb;
+                transform: translateY(-3px);
+            }
+
+            /* Animations */
+            .fade-in {
+                animation: fadeIn 0.6s ease-out;
+            }
+
+            .slide-up {
+                animation: slideUp 0.6s ease-out;
+            }
+
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                }
+                to {
+                    opacity: 1;
+                }
+            }
+
+            @keyframes slideUp {
+                from {
+                    transform: translateY(30px);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateY(0);
+                    opacity: 1;
+                }
+            }
+
+            /* Responsive adjustments */
+            @media(max-width: 768px) {
+                .budget-edit-header__content {
+                    flex-direction: column;
+                    text-align: center;
+                }
+
+                .budget-edit-header__icon-wrapper {
+                    margin-right: 0;
+                    margin-bottom: 1rem;
+                }
+
+                .form-actions {
+                    flex-direction: column;
+                    gap: 1rem;
+                }
+
+                .form-actions .btn {
+                    width: 100%;
+                }
+            }
+        </style>
+
+        <!-- Header avec effet visuel -->
+        <div class="budget-edit-header fade-in">
+            <div class="budget-edit-header__background">
+                <div class="budget-edit-header__graphic"></div>
+            </div>
+            <div class="budget-edit-header__content">
+                <div class="budget-edit-header__icon-wrapper">
+                    <div class="budget-edit-header__icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path>
+                        </svg>
+                    </div>
                 </div>
+                <div>
+                    <h1 class="budget-edit-header__title">Modification du budget</h1>
+                    <p class="budget-edit-header__subtitle">Vous pouvez mettre à jour le nom et la description du budget</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card de formulaire -->
+        <div
+            class="budget-form-card slide-up">
+            <!-- Affichage du montant actuel -->
+            <div class="current-amount">
+                <div class="current-amount__label">Montant initial du budget</div>
+                <div class="current-amount__value">{{ budget.amount|number_format(2, ',', ' ') }}
+                    €</div>
+                <div class="current-amount__badge">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="0.84em" height="1em" viewbox="0 0 20 24"><path fill="currentColor" d="M3.5 6.5V10H2a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V12a2 2 0 0 0-2-2h-1.5V6.5a6.5 6.5 0 1 0-13 0M6 10V6.5a4 4 0 0 1 8 0V10zm2 5.5a2 2 0 1 1 3.092 1.676l-.008.005s.195 1.18.415 2.57v.001a.75.75 0 0 1-.749.749H9.248a.75.75 0 0 1-.749-.749v-.001l.415-2.57a2 2 0 0 1-.916-1.68z"/></svg>
+
+                    Non modifiable
+                </div>
+            </div>
+
+            <!-- Formulaire -->
+            <div class="budget-form">
+                {{ form_start(form, {attr: {class: 'budget-edit-form'}}) }}
+
+                {{ form_widget(form.amount, {attr: {class: 'hide-input'}}) }}
+
+                <div class="form-group">
+                    {{ form_label(form.name, 'Nom du budget', {label_attr: {class: 'form-label'}}) }}
+                    {{ form_widget(form.name, {attr: {class: 'form-control'}}) }}
+                    {{ form_errors(form.name) }}
+                    <div class="form-text">Choisissez un nom clair et descriptif pour ce budget</div>
+                </div>
+
+                <div class="form-group">
+                    {{ form_label(form.note, 'Description', {label_attr: {class: 'form-label'}}) }}
+                    {{ form_widget(form.note, {attr: {class: 'form-control', rows: 6}}) }}
+                    {{ form_errors(form.note) }}
+                    <div class="form-text">Ajoutez des détails sur l'objectif et l'utilisation de ce budget</div>
+                </div>
+
+                <div class="form-actions">
+                    <a href="{{ path('app_middle_budget_details', {id: budget.id}) }}" class="btn btn-secondary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19 12H5"></path>
+                            <path d="M12 19l-7-7 7-7"></path>
+                        </svg>
+                        Annuler
+                    </a>
+                    <button type="submit" class="btn btn-primary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                            <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                            <polyline points="7 3 7 8 15 8"></polyline>
+                        </svg>
+                        Enregistrer les modifications
+                    </button>
+                </div>
+
+                {{ form_end(form) }}
             </div>
         </div>
     </div>

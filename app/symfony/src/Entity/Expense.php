@@ -6,9 +6,12 @@ use App\Entity\Traits\TimestampableTrait;
 use App\Repository\ExpenseRepository;
 use DH\Auditor\Provider\Doctrine\Auditing\Annotation\Auditable;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\HttpFoundation\File\File;
+use Vich\UploaderBundle\Mapping\Annotation as Vich;
 
 #[Auditable]
 #[ORM\Entity(repositoryClass: ExpenseRepository::class)]
+#[Vich\Uploadable]
 class Expense
 {
     use TimestampableTrait;
@@ -24,7 +27,7 @@ class Expense
     #[ORM\Column]
     private ?float $amount = null;
 
-    #[ORM\Column(length: 255, nullable: true)]
+    #[ORM\Column(length: 255)]
     private ?string $note = null;
 
     #[ORM\ManyToOne(inversedBy: 'expenses')]
@@ -32,6 +35,9 @@ class Expense
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $document = null;
+
+    #[Vich\UploadableField(mapping: 'expense_documents', fileNameProperty: 'document')]
+    private ?File $documentFile = null;
 
     public function getId(): ?int
     {
@@ -96,5 +102,19 @@ class Expense
         $this->document = $document;
 
         return $this;
+    }
+
+    public function getDocumentFile(): ?File
+    {
+        return $this->documentFile;
+    }
+
+    public function setDocumentFile(?File $documentFile = null): void
+    {
+        $this->documentFile = $documentFile;
+
+        if (null !== $documentFile) {
+            $this->updatedAt = new \DateTimeImmutable();
+        }
     }
 }

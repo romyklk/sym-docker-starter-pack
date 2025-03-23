@@ -19,37 +19,37 @@ class BudgetType extends AbstractType
     {
         $builder
             ->add('amount', MoneyType::class, [
-                'label' => 'app.middle.budget.amount',
+                'label' => 'app.budget.add.amount',
                 'constraints' => [
                     new NotBlank([
-                        'message' => 'Le montant est obligatoire',
+                        'message' => 'app.budget.form.error.amount',
                     ]),
                     new Positive([
-                        'message' => 'Le montant doit être supérieur à 0',
+                        'message' => 'app.budget.form.error.amount_positive',
                     ]),
                 ],
             ])
             ->add('name', TextType::class, [
-                'label' => 'app.middle.budget.name',
+                'label' => 'app.budget.form.name',
                 'constraints' => [
                     new NotBlank([
-                        'message' => 'Le nom du budget est obligatoire',
+                        'message' => 'app.budget.form.error.name',
                     ]),
                     new Length([
                         'min' => 2,
                         'max' => 100,
-                        'minMessage' => 'Le nom doit faire au moins {{ limit }} caractères',
-                        'maxMessage' => 'Le nom ne peut pas dépasser {{ limit }} caractères',
+                        'minMessage' => 'app.budget.form.error.min_name_length',
+                        'maxMessage' => 'app.budget.form.error.max_name_length',
                     ]),
                 ],
             ])
             ->add('note', TextareaType::class, [
-                'label' => 'app.middle.budget.note',
+                'label' => 'app.budget.form.description',
                 'required' => false,
                 'constraints' => [
                     new Length([
                         'max' => 255,
-                        'maxMessage' => 'La description ne peut pas dépasser {{ limit }} caractères',
+                        'maxMessage' => 'app.budget.form.error.description',
                     ]),
                 ],
             ])
