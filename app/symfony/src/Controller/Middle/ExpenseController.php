@@ -21,58 +21,59 @@ final class ExpenseController extends AbstractController
 {
     public function __construct(
         public ExpenseManager $expenseManager,
-    ) {}
+    ) {
+    }
 
-/*     #[Route('/list/{id}/expense', name: 'list')]
-    public function list(Budget $budget, Request $request): Response
-    {
-        $currentUser = $this->getUser();
-        if (!$currentUser instanceof User) {
-            return $this->redirectToRoute('app_middle_member_list');
-        }
-
-        $expenses = $this->expenseManager->getByBudget($budget);
-
-        return $this->render('middle/expense/list.html.twig', [
-            'expenses' => $expenses,
-            'budget' => $budget,
-        ]);
-    } */
-
-/*     #[Route('/add/{id}/expense', name: 'add')]
-    public function add(Budget $budget, Request $request): Response
-    {
-        $currentUser = $this->getUser();
-        if (!$currentUser instanceof User) {
-            return $this->redirectToRoute('app_middle_member_list');
-        }
-
-        $expense = new Expense();
-        $expense->setBudget($budget);
-        $expense->setCreatedBy($currentUser);
-
-        $form = $this->createForm(ExpenseAddType::class, $expense);
-        $form->handleRequest($request);
-
-        if ($form->isSubmitted() && $form->isValid()) {
-            try {
-                $this->expenseManager->create($expense);
-                $token = $this->generateConfirmationToken($expense->getId(), $request);
-
-                return $this->redirectToRoute('app_middle_expense_confirm_transaction', [
-                    'id' => $expense->getId(),
-                    'token' => $token,
-                ]);
-            } catch (\Exception $e) {
-                $form->addError(new FormError('Une erreur est survenue lors de la création du dépôt. Veuillez réessayer.'));
+    /*     #[Route('/list/{id}/expense', name: 'list')]
+        public function list(Budget $budget, Request $request): Response
+        {
+            $currentUser = $this->getUser();
+            if (!$currentUser instanceof User) {
+                return $this->redirectToRoute('app_middle_member_list');
             }
-        }
 
-        return $this->render('middle/expense/add.html.twig', [
-            'form' => $form,
-            'budget' => $budget,
-        ]);
-    } */
+            $expenses = $this->expenseManager->getByBudget($budget);
+
+            return $this->render('middle/expense/list.html.twig', [
+                'expenses' => $expenses,
+                'budget' => $budget,
+            ]);
+        } */
+
+    /*     #[Route('/add/{id}/expense', name: 'add')]
+        public function add(Budget $budget, Request $request): Response
+        {
+            $currentUser = $this->getUser();
+            if (!$currentUser instanceof User) {
+                return $this->redirectToRoute('app_middle_member_list');
+            }
+
+            $expense = new Expense();
+            $expense->setBudget($budget);
+            $expense->setCreatedBy($currentUser);
+
+            $form = $this->createForm(ExpenseAddType::class, $expense);
+            $form->handleRequest($request);
+
+            if ($form->isSubmitted() && $form->isValid()) {
+                try {
+                    $this->expenseManager->create($expense);
+                    $token = $this->generateConfirmationToken($expense->getId(), $request);
+
+                    return $this->redirectToRoute('app_middle_expense_confirm_transaction', [
+                        'id' => $expense->getId(),
+                        'token' => $token,
+                    ]);
+                } catch (\Exception $e) {
+                    $form->addError(new FormError('Une erreur est survenue lors de la création du dépôt. Veuillez réessayer.'));
+                }
+            }
+
+            return $this->render('middle/expense/add.html.twig', [
+                'form' => $form,
+                'budget' => $budget,
+            ]);
+        } */
 
     #[Route('/document/{id}', name: 'document')]
     public function viewDocument(Expense $expense): Response
@@ -152,7 +153,7 @@ final class ExpenseController extends AbstractController
             throw $this->createAccessDeniedException('Vous n\'avez pas accès à cette transaction');
         }
         $session = $request->getSession();
-        $sessionKey = 'expense_confirmation_' . $expense->getId();
+        $sessionKey = 'expense_confirmation_'.$expense->getId();
         $sessionData = $session->get($sessionKey);
 
         if (!$sessionData || !is_array($sessionData)) {
@@ -186,7 +187,7 @@ final class ExpenseController extends AbstractController
     {
         $token = bin2hex(random_bytes(16));
 
-        $sessionKey = 'expense_confirmation_' . $expenseId;
+        $sessionKey = 'expense_confirmation_'.$expenseId;
         $sessionData = [
             'token' => $token,
             'expires_at' => time() + 300,
