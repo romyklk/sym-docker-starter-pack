@@ -2,18 +2,19 @@
 
 namespace App\Controller\Middle;
 
+use App\Entity\User;
 use App\Entity\Budget;
 use App\Entity\Expense;
-use App\Entity\User;
+use App\Form\ExpenseType;
 use App\Form\ExpenseAddType;
-use App\Form\ExpenseWithdrawType;
 use App\Manager\ExpenseManager;
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use App\Form\ExpenseWithdrawType;
 use Symfony\Component\Form\FormError;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 
 #[Route('/middle/expense', name: 'app_middle_expense_')]
 #[IsGranted('VIEW_ENTITE')]
@@ -114,7 +115,7 @@ final class ExpenseController extends AbstractController
         $expense->setBudget($budget);
         $expense->setCreatedBy($currentUser);
 
-        $form = $this->createForm(ExpenseWithdrawType::class, $expense, [
+        $form = $this->createForm(ExpenseType::class, $expense, [
             'max_amount' => $currentBalance,
         ]);
 

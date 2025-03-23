@@ -3,8 +3,6 @@ app:
         title: "Budget"
         create: "Créer un budget"
         cancel: "Annuler"
-        detail_title: "Vue d'ensemble du budget"
-        detail_description: "Consultez et gérez vos finances avec précision"
         period: "Période active"
         current_balance: "Solde actuel"
         total_expense: "Dépense totale"
