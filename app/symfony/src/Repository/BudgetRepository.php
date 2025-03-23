@@ -65,28 +65,36 @@ class BudgetRepository extends ServiceEntityRepository
             ->getResult();
     }
 
-    public function getDepositsSum(Budget $budget): float
+    public function getDepositsSum(Budget $budget, Entite $entite): float
     {
-        $result = $this->createQueryBuilder('b')
+        $queryBuilder = $this->createQueryBuilder('b')
             ->select('SUM(e.amount) as total')
             ->leftJoin('b.expenses', 'e')
             ->where('b.id = :budgetId')
             ->andWhere('e.amount > 0')
+            ->andWhere('b.entity = :entite')
             ->setParameter('budgetId', $budget->getId())
+            ->setParameter('entite', $entite);
+
+        $result = $queryBuilder
             ->getQuery()
             ->getSingleScalarResult();
 
         return $result ? (float) $result : 0.0;
     }
 
-    public function getWithdrawalsSum(Budget $budget): float
+    public function getWithdrawalsSum(Budget $budget, Entite $entite): float
     {
-        $result = $this->createQueryBuilder('b')
+        $queryBuilder = $this->createQueryBuilder('b')
             ->select('ABS(SUM(e.amount)) as total')
             ->leftJoin('b.expenses', 'e')
             ->where('b.id = :budgetId')
             ->andWhere('e.amount < 0')
+            ->andWhere('b.entity = :entite')
             ->setParameter('budgetId', $budget->getId())
+            ->setParameter('entite', $entite);
+
+        $result = $queryBuilder
             ->getQuery()
             ->getSingleScalarResult();
 

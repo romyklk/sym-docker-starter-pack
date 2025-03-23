@@ -19,7 +19,6 @@ class ExpenseWithdrawType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        // Vérifier que max_amount est fourni, sinon utiliser 0 pour empêcher tout retrait
         if (!isset($options['max_amount'])) {
             throw new \InvalidArgumentException('L\'option "max_amount" est obligatoire pour ExpenseWithdrawType');
         }

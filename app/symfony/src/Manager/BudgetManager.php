@@ -84,18 +84,20 @@ class BudgetManager extends BaseManager
     /**
      * @return array<string, mixed>
      */
-    public function getBudgetWithTransactionSummary(Budget $budget): array
+    public function getBudgetWithTransactionSummary(Budget $budget, Entite $entite): array
     {
-        $deposits = $this->budgetRepository->getDepositsSum($budget);
+        $deposits = $this->budgetRepository->getDepositsSum($budget, $entite);
+        $withdrawals = $this->budgetRepository->getWithdrawalsSum($budget, $entite);
 
-        $withdrawals = $this->budgetRepository->getWithdrawalsSum($budget);
+        $total = $budget->getAmount() - $withdrawals;
 
         return [
             'budget' => $budget,
             'deposits' => $deposits,
             'withdrawals' => $withdrawals,
-            'total' => $deposits - $withdrawals,
+            'total' => $total,
             'transaction_count' => count($budget->getExpenses()),
+            'percentage_used' => $budget->getAmount() > 0 ? min(100, ($withdrawals / $budget->getAmount()) * 100) : 0,
         ];
     }
 }

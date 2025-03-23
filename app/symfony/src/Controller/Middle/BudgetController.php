@@ -41,16 +41,29 @@ final class BudgetController extends AbstractController
         $form = $this->createForm(BudgetType::class, $budget);
 
         $favoritBudgets = $this->budgetManager->listFavoriteByEntity($currentUser->getEntite());
+        $noFavoritBudgets = $this->budgetManager->listNotFavoriteByEntity($currentUser->getEntite());
 
-        $noFavoritBudgets = $this->paginator->paginate(
-            $this->budgetManager->listNotFavoriteByEntity($currentUser->getEntite()),
+        $favoritBudgetsData = [];
+        foreach ($favoritBudgets as $budget) {
+            $budgetSummary = $this->budgetManager->getBudgetWithTransactionSummary($budget, $currentUser->getEntite());
+            $favoritBudgetsData[] = $budgetSummary;
+        }
+
+        $noFavoritBudgetsData = [];
+        foreach ($noFavoritBudgets as $budget) {
+            $budgetSummary = $this->budgetManager->getBudgetWithTransactionSummary($budget, $currentUser->getEntite());
+            $noFavoritBudgetsData[] = $budgetSummary;
+        }
+
+        $paginatedNoFavoritBudgetsData = $this->paginator->paginate(
+            $noFavoritBudgetsData,
             $request->query->getInt('page', 1),
             10
         );
 
         return $this->render('middle/budget/list.html.twig', [
-            'budgets' => $noFavoritBudgets,
-            'favoritBudgets' => $favoritBudgets,
+            'budgets' => $paginatedNoFavoritBudgetsData,
+            'favoritBudgets' => $favoritBudgetsData,
             'form' => $form,
         ]);
     }
@@ -194,7 +207,7 @@ final class BudgetController extends AbstractController
 
         return $this->render('middle/budget/show.html.twig', [
             'budget' => $budget,
-            'sumary' => $this->budgetManager->getBudgetWithTransactionSummary($budget),
+            'sumary' => $this->budgetManager->getBudgetWithTransactionSummary($budget, $currentUser->getEntite()),
             'sortedPagination' => $sortedPagination,
             'sortedTransactions' => $sortedTransactions,
         ]);

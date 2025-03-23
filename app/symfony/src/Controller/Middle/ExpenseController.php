@@ -19,11 +19,11 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 #[IsGranted('VIEW_ENTITE')]
 final class ExpenseController extends AbstractController
 {
-    public function __construct(public ExpenseManager $expenseManager)
-    {
-    }
+    public function __construct(
+        public ExpenseManager $expenseManager,
+    ) {}
 
-    #[Route('/list/{id}/expense', name: 'list')]
+/*     #[Route('/list/{id}/expense', name: 'list')]
     public function list(Budget $budget, Request $request): Response
     {
         $currentUser = $this->getUser();
@@ -37,9 +37,9 @@ final class ExpenseController extends AbstractController
             'expenses' => $expenses,
             'budget' => $budget,
         ]);
-    }
+    } */
 
-    #[Route('/add/{id}/expense', name: 'add')]
+/*     #[Route('/add/{id}/expense', name: 'add')]
     public function add(Budget $budget, Request $request): Response
     {
         $currentUser = $this->getUser();
@@ -72,7 +72,7 @@ final class ExpenseController extends AbstractController
             'form' => $form,
             'budget' => $budget,
         ]);
-    }
+    } */
 
     #[Route('/document/{id}', name: 'document')]
     public function viewDocument(Expense $expense): Response
@@ -152,7 +152,7 @@ final class ExpenseController extends AbstractController
             throw $this->createAccessDeniedException('Vous n\'avez pas accès à cette transaction');
         }
         $session = $request->getSession();
-        $sessionKey = 'expense_confirmation_'.$expense->getId();
+        $sessionKey = 'expense_confirmation_' . $expense->getId();
         $sessionData = $session->get($sessionKey);
 
         if (!$sessionData || !is_array($sessionData)) {
@@ -186,7 +186,7 @@ final class ExpenseController extends AbstractController
     {
         $token = bin2hex(random_bytes(16));
 
-        $sessionKey = 'expense_confirmation_'.$expenseId;
+        $sessionKey = 'expense_confirmation_' . $expenseId;
         $sessionData = [
             'token' => $token,
             'expires_at' => time() + 300,

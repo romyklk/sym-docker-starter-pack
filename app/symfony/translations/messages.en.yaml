@@ -1,4 +1,63 @@
 app:
+    budget:
+        title: "Budget"
+        create: "Create a budget"
+        cancel: "Cancel"
+        detail_title: "Budget Overview"
+        detail_description: "View and manage your finances with precision"
+        period: "Active period"
+        current_balance: "Current balance"
+        total_expense: "Total expense"
+        initial_budget: "Initial budget"
+        ongoing: "Ongoing"
+        ended: "Ended"
+        no_transaction: "No transaction found"
+        no_transaction_message: "You have no transactions at the moment."
+        action:
+            spent: "New expense"
+            spent_message: "Make a withdrawal"
+            print: "Print"
+            print_message: "Generate PDF"
+            detail: "Budget details"
+            detail_message: "View description"
+            edit: "Edit budget"
+            edit_message: "Edit the budget"
+
+
+
+        tabs:
+            dashboard: "Dashboard"
+            transactions: "Contributions"
+        management:
+            favorite: "Tracked Budget"
+            no_favorite_title: "No tracked budget"
+            no_favorite_message: "Click the ♡ icon to add a budget to your favorites"
+            in_progress: "My ongoing budgets"
+            no_in_progress_title: "No ongoing budget"
+            no_in_progress_message: "Start managing your finances by creating your first budget"
+        form:
+            title: "Create a budget"
+            name: "Budget name"
+            amount: "Amount"
+            description: "Description of the budget"
+            create: "Create"
+            cancel: "Cancel"
+
+            error:
+                name: "The budget name is required"
+                amount: "The budget amount is required"
+                amount_invalid: "The budget amount must be a number"
+                amount_positive: "The amount must be greater than 0"
+                description: "The description cannot exceed 255 characters"
+                min_name_length: "The budget name must be at least 3 characters long"
+                max_name_length: "The budget name cannot exceed 255 characters"
+        card:
+            spent: "Spent"
+            remaining: "Remaining"
+            add_to_favorites: "Add to favorites"
+            remove_from_favorites: "Remove from favorites"
+
+
     btn:
         new: "New"
         edit: "Edit"
