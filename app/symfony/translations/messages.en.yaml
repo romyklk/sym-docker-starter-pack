@@ -3,8 +3,6 @@ app:
         title: "Budget"
         create: "Create a budget"
         cancel: "Cancel"
-        detail_title: "Budget Overview"
-        detail_description: "View and manage your finances with precision"
         period: "Active period"
         current_balance: "Current balance"
         total_expense: "Total expense"

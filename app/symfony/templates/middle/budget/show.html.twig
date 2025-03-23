@@ -966,17 +966,15 @@
 
                     </div>
                     <div class="budget-header__content">
-                        <h1 class="budget-header__title">{{ 'app.budget.detail_title'|trans }}</h1>
+                        <h1 class="budget-header__title">{{ budget.name }}</h1>
 
-                        <p class="budget-header__subtitle">{{ 'app.budget.detail_description'|trans }}</p>
+                        <p class="budget-header__subtitle">{{ budget.note }}</p>
 
                         <div class="budget-header__period">
                             <span class="budget-header__period-text">{{ 'app.budget.period'|trans }}</span>
 
                             <span class="budget-header__period-value">
                                 {{ budget.createdAt|format_month_year }}
-                                -
-                                {{ 'now'|date('U')|format_month_year }}
                             </span>
                             {% if budget.amount > 0 %}
                                 <span class="budget-header__period-badge">{{ 'app.budget.ongoing'|trans }}</span>
@@ -1004,12 +1002,6 @@
                     <div class="balance-card__amount">
                         {{ budget.amount|number_format(2, ',', ' ') }}<span class="balance-card__currency">€</span>
                     </div>
-                    {# <div class="balance-card__trend balance-card__trend--positive">
-                                                                                                                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                                                                                                                                    <path d="M7 17l9.2-9.2M17 17V7H7"></path>
-                                                                                                                                                </svg>
-                                                                                                                                                +12,4% depuis le mois dernier
-                                                                                                                                            </div> #}
                 </div>
 
                 <div class="balance-card balance-card--depense">
@@ -1023,12 +1015,6 @@
                     <div class="balance-card__amount">
                         {{ sumary.withdrawals|number_format(2, ',', ' ') }}<span class="balance-card__currency">€</span>
                     </div>
-                    {# <div class="balance-card__trend balance-card__trend--negative">
-                                                                                                                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                                                                                                                                    <path d="M7 7l9.2 9.2M7 7v10h10"></path>
-                                                                                                                                                </svg>
-                                                                                                                                                +8,7% depuis le mois dernier
-                                                                                                                                            </div> #}
                 </div>
 
                 <div class="balance-card balance-card--budget">
@@ -1042,13 +1028,6 @@
                         {{ initalBudget|number_format(2, ',', ' ') }}<span class="balance-card__currency">€</span>
 
                     </div>
-                    {# <div class="balance-card__trend balance-card__trend--positive">
-                                                                                                                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                                                                                                                                    <circle cx="12" cy="12" r="10"></circle>
-                                                                                                                                                    <path d="M8 14l4-4 4 4"></path>
-                                                                                                                                                </svg>
-                                                                                                                                                100% disponible
-                                                                                                                                            </div> #}
                 </div>
             </div>
 
@@ -1059,10 +1038,7 @@
                     <a href="{{ path('app_middle_expense_withdraw', {id: budget.id}) }}" class="action-card-link">
                         <div class="action-card">
                             <div class="action-card__icon action-card__icon--expense">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
-                                    <path d="M6 14h12v8H6z"></path>
-                                </svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewbox="0 0 16 16"><path fill="currentColor" d="M7 7V.5h2V7h6.5v2H9v6.5H7V9H.5V7z"/></svg>
                             </div>
                             <div class="action-card__content">
                                 <div class="action-card__title">
@@ -1074,21 +1050,23 @@
                         </div>
                     </a>
                 {% endif %}
+                <a href="{{ path('app_middle_budget_pdf', {id: budget.id}) }})}}" class="action-card-link" target="_blank">
 
-                <div class="action-card">
-                    <div class="action-card__icon action-card__icon--print">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
-                            <path d="M6 14h12v8H6z"></path>
-                        </svg>
+                    <div class="action-card">
+                        <div class="action-card__icon action-card__icon--print">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                                <path d="M6 14h12v8H6z"></path>
+                            </svg>
+                        </div>
+                        <div class="action-card__content">
+                            <div class="action-card__title">{{ 'app.budget.action.print'|trans }}</div>
+
+                            <div class="action-card__description">{{ 'app.budget.action.print_message'|trans }}</div>
+
+                        </div>
                     </div>
-                    <div class="action-card__content">
-                        <div class="action-card__title">{{ 'app.budget.action.print'|trans }}</div>
-
-                        <div class="action-card__description">{{ 'app.budget.action.print_message'|trans }}</div>
-
-                    </div>
-                </div>
+                </a>
 
                 <div class="action-card">
                     <div class="action-card__icon action-card__icon--detail">

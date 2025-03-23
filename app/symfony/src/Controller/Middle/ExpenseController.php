@@ -6,7 +6,7 @@ use App\Entity\Budget;
 use App\Entity\Expense;
 use App\Entity\User;
 use App\Form\ExpenseAddType;
-use App\Form\ExpenseWithdrawType;
+use App\Form\ExpenseType;
 use App\Manager\ExpenseManager;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\FormError;
@@ -114,7 +114,7 @@ final class ExpenseController extends AbstractController
         $expense->setBudget($budget);
         $expense->setCreatedBy($currentUser);
 
-        $form = $this->createForm(ExpenseWithdrawType::class, $expense, [
+        $form = $this->createForm(ExpenseType::class, $expense, [
             'max_amount' => $currentBalance,
         ]);
 
