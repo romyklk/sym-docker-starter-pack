@@ -2,7 +2,6 @@
 
 namespace App\DataFixtures;
 
-use App\Entity\Budget;
 use App\Entity\Entite;
 use App\Entity\User;
 use App\Enum\GenderEnum;
@@ -278,39 +277,6 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
             $this->addReference('user-'.$index, $newUser);
         }
 
-        $manager->flush();
-
-        // Recuperer l'utilisateur John
-        $johnUser = $manager->getRepository(User::class)->findOneBy(['username' => 'john@gmail.com']);
-
-        // Budgets
-        $budgets = [
-            [
-                'name' => 'Organisation de la fête de fin d\'année',
-                'note' => 'Organisation de la fête de fin d\'année pour les enfants de l\'église',
-                'amount' => 50000,
-                'reference' => self::BUDGET_FETE_REFERENCE,
-            ]
-        ];
-
-        foreach ($budgets as $index => $budgetData) {
-            $budget = new Budget();
-            $budget->setName($budgetData['name']);
-            $budget->setNote($budgetData['note']);
-            $budget->setAmount($budgetData['amount']);
-            $budget->setEntity($johnUser->getEntite());
-            $budget->setCreatedBy($johnUser);
-
-            $manager->persist($budget);
-
-            // Ajouter une référence numérotée pour tous les budgets
-            $this->addReference('budget-'.$index, $budget);
-
-            // Ajouter une référence spécifique pour les budgets principaux
-            if (isset($budgetData['reference'])) {
-                $this->addReference($budgetData['reference'], $budget);
-            }
-        }
         $manager->flush();
     }
 
