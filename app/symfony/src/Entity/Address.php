@@ -58,7 +58,7 @@ class Address
 
     public function __toString(): string
     {
-        return $this->street . ', ' . $this->postalCode . ' ' . $this->city . ', ' . $this->country;
+        return $this->street.', '.$this->postalCode.' '.$this->city.', '.$this->country;
     }
 
     public function getId(): ?int
