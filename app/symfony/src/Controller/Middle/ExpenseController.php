@@ -5,11 +5,11 @@ namespace App\Controller\Middle;
 use App\Entity\Budget;
 use App\Entity\Expense;
 use App\Entity\User;
-use App\Form\ExpenseAddType;
 use App\Form\ExpenseType;
 use App\Manager\ExpenseManager;
+use App\Security\Voter\UserBudgetVoter;
+use App\Service\DocumentService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\Form\FormError;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -17,92 +17,44 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/middle/expense', name: 'app_middle_expense_')]
 #[IsGranted('VIEW_ENTITE')]
+#[IsGranted(UserBudgetVoter::IS_AUTHENTICATED_USER)]
 final class ExpenseController extends AbstractController
 {
     public function __construct(
         public ExpenseManager $expenseManager,
+        private DocumentService $documentService,
     ) {
     }
-
-    /*     #[Route('/list/{id}/expense', name: 'list')]
-        public function list(Budget $budget, Request $request): Response
-        {
-            $currentUser = $this->getUser();
-            if (!$currentUser instanceof User) {
-                return $this->redirectToRoute('app_middle_member_list');
-            }
-
-            $expenses = $this->expenseManager->getByBudget($budget);
-
-            return $this->render('middle/expense/list.html.twig', [
-                'expenses' => $expenses,
-                'budget' => $budget,
-            ]);
-        } */
-
-    /*     #[Route('/add/{id}/expense', name: 'add')]
-        public function add(Budget $budget, Request $request): Response
-        {
-            $currentUser = $this->getUser();
-            if (!$currentUser instanceof User) {
-                return $this->redirectToRoute('app_middle_member_list');
-            }
-
-            $expense = new Expense();
-            $expense->setBudget($budget);
-            $expense->setCreatedBy($currentUser);
-
-            $form = $this->createForm(ExpenseAddType::class, $expense);
-            $form->handleRequest($request);
-
-            if ($form->isSubmitted() && $form->isValid()) {
-                try {
-                    $this->expenseManager->create($expense);
-                    $token = $this->generateConfirmationToken($expense->getId(), $request);
-
-                    return $this->redirectToRoute('app_middle_expense_confirm_transaction', [
-                        'id' => $expense->getId(),
-                        'token' => $token,
-                    ]);
-                } catch (\Exception $e) {
-                    $form->addError(new FormError('Une erreur est survenue lors de la création du dépôt. Veuillez réessayer.'));
-                }
-            }
-
-            return $this->render('middle/expense/add.html.twig', [
-                'form' => $form,
-                'budget' => $budget,
-            ]);
-        } */
 
     #[Route('/document/{id}', name: 'document')]
     public function viewDocument(Expense $expense): Response
     {
-        $currentUser = $this->getUser();
-        if (!$currentUser instanceof User) {
-            return $this->redirectToRoute('app_middle_member_list');
-        }
+        $this->denyAccessUnlessGranted(UserBudgetVoter::ACCESS_DOCUMENT, $expense, 'Vous n\'avez pas accès à ce document');
 
-        if ($expense->getBudget()->getEntity() !== $currentUser->getEntite()) {
-            throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce document');
-        }
+        return $this->documentService->getDocumentResponse($expense->getDocument());
+    }
 
-        if (!$expense->getDocument()) {
-            throw $this->createNotFoundException('Ce document n\'existe pas');
-        }
-
-        return $this->redirectToRoute('app_middle_expense_list', ['id' => $expense->getBudget()->getId()]);
+    #[Route('/expense/{id}', name: 'expense')]
+    #[IsGranted(UserBudgetVoter::ACCESS_EXPENSE, 'expense')]
+    public function expense(Expense $expense): Response
+    {
+        return $this->render('middle/expense/show.html.twig', [
+            'expense' => $expense,
+        ]);
     }
 
     #[Route('/withdraw/{id}', name: 'withdraw')]
+    #[IsGranted(UserBudgetVoter::ACCESS_BUDGET, 'budget')]
     public function withdraw(Budget $budget, Request $request): Response
     {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
-            return $this->redirectToRoute('app_middle_member_list');
+            throw $this->createAccessDeniedException('Utilisateur non autorisé');
         }
 
         $currentBalance = $this->expenseManager->getBalance($budget);
+        $totalExpense = $this->expenseManager->getTotalExpensesByBudget($budget, $currentUser->getEntite());
+        $currentBalance -= $totalExpense;
 
         if ($currentBalance <= 0) {
             $this->addFlash('danger', 'Ce budget n\'a pas de fonds disponibles pour un retrait.');
@@ -112,6 +64,7 @@ final class ExpenseController extends AbstractController
 
         $expense = new Expense();
         $expense->setBudget($budget);
+
         $expense->setCreatedBy($currentUser);
 
         $form = $this->createForm(ExpenseType::class, $expense, [
@@ -119,19 +72,15 @@ final class ExpenseController extends AbstractController
         ]);
 
         $form->handleRequest($request);
+
         if ($form->isSubmitted() && $form->isValid()) {
-            try {
-                $this->expenseManager->withdraw($budget, $expense);
+            $this->expenseManager->withdraw($budget, $expense);
+            $token = $this->generateConfirmationToken($expense->getId(), $request);
 
-                $token = $this->generateConfirmationToken($expense->getId(), $request);
-
-                return $this->redirectToRoute('app_middle_expense_confirm_transaction', [
-                    'id' => $expense->getId(),
-                    'token' => $token,
-                ]);
-            } catch (\Exception $e) {
-                $form->addError(new FormError('Une erreur est survenue lors du retrait. Veuillez réessayer.'));
-            }
+            return $this->redirectToRoute('app_middle_expense_confirm_transaction', [
+                'id' => $expense->getId(),
+                'token' => $token,
+            ]);
         }
 
         return $this->render('middle/expense/withdraw.html.twig', [
@@ -142,16 +91,9 @@ final class ExpenseController extends AbstractController
     }
 
     #[Route('/confirmation/{id}/{token}', name: 'confirm_transaction')]
+    #[IsGranted(UserBudgetVoter::ACCESS_EXPENSE, 'expense')]
     public function confirmTransaction(Expense $expense, string $token, Request $request): Response
     {
-        $currentUser = $this->getUser();
-        if (!$currentUser instanceof User) {
-            return $this->redirectToRoute('app_middle_member_list');
-        }
-
-        if ($expense->getBudget()->getEntity() !== $currentUser->getEntite()) {
-            throw $this->createAccessDeniedException('Vous n\'avez pas accès à cette transaction');
-        }
         $session = $request->getSession();
         $sessionKey = 'expense_confirmation_'.$expense->getId();
         $sessionData = $session->get($sessionKey);
@@ -174,19 +116,21 @@ final class ExpenseController extends AbstractController
 
         $session->remove($sessionKey);
 
-        $budget = $expense->getBudget();
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            throw $this->createAccessDeniedException('Utilisateur non autorisé');
+        }
 
         return $this->render('middle/expense/confirmation.html.twig', [
             'expense' => $expense,
-            'budget' => $budget,
-            'isDeposit' => $expense->getAmount() > 0,
+            'budget' => $expense->getBudget(),
+            'currentBalance' => $this->expenseManager->getBalance($expense->getBudget()) - $this->expenseManager->getTotalExpensesByBudget($expense->getBudget(), $currentUser->getEntite()),
         ]);
     }
 
     private function generateConfirmationToken(int $expenseId, Request $request): string
     {
         $token = bin2hex(random_bytes(16));
-
         $sessionKey = 'expense_confirmation_'.$expenseId;
         $sessionData = [
             'token' => $token,

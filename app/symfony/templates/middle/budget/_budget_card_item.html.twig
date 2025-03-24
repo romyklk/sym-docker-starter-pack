@@ -213,10 +213,8 @@
         }
     }
 </style>
-{% set initailBudget = budget.withdrawals + budget.budget.amount %}
-{% set remaining = budget.budget.amount - budget.withdrawals %}
-{% set used_percentage = (budget.withdrawals / initailBudget) * 100 %}
-{% set used_percentage = used_percentage < 0 ? 0 : (used_percentage > 100 ? 100 : used_percentage) %}
+
+{% set remaining = budget.budget.amount - budget.deposits %}
 
 <div class="budget-card my-2">
     <div class="d-flex justify-content-between align-items-center mb-3">
@@ -224,7 +222,6 @@
             <form action="{{ path('app_middle_budget_toggle_favorite', {id: budget.budget.id}) }}" method="POST" style="display: inline;">
                 <input type="hidden" name="_token" value="{{ csrf_token('toggle_favorite') }}">
                 <button type="submit" style="background: none; border: none; cursor: pointer;" title="{{ budget.budget.favorite ? 'app.budget.card.remove_from_favorites'|trans : 'app.budget.card.add_to_favorites'|trans }}">
-
                     <i class="fas fa-heart {{ budget.budget.favorite ? 'is-favorite' : '' }}  icon-circle mr-3 {{ budget.budget.favorite ? 'is-favorite' : '' }} text-white"></i>
                 </button>
             </form>
@@ -239,29 +236,26 @@
                         <small class="transactions">{{ budget.budget.expenses|length }}
                             transaction</small>
                     {% endif %}
-
                 </div>
             </div>
             <div class="total-amount d-flex align-items-center">
-                {{ initailBudget|number_format(2, ',', ' ') }}
-                €
+                {{ budget.budget.amount|number_format(2, ',', ' ') }}€
             </div>
         </div>
 
         <div class="budget-details-trigger">
             <div class="progress mt-3">
 
-                <div class="progress-bar {% if used_percentage > 80 %}bg-danger{% elseif used_percentage > 60 %}bg-warning{% else %}bg-success{% endif %}" role="progressbar" style="width: {{ used_percentage|round }}%" aria-valuenow="{{ used_percentage|round }}" aria-valuemin="0" aria-valuemax="100"></div>
+                <div class="progress-bar" role="progressbar" style="width: {{ budget.budget.getUsagePercentage(budget.deposits) }}%" aria-valuenow="{{ budget.budget.getUsagePercentage(budget.deposits) }}" aria-valuemin="0" aria-valuemax="100"></div>
+
             </div>
             <div class="d-flex justify-content-between mt-2">
                 <div class="spent">
-                    {{ budget.withdrawals|number_format(2, ',', ' ') }}
-                    €
+                    {{ budget.deposits|number_format(2, ',', ' ') }}€
                     {{ 'app.budget.card.spent'|trans }}
                 </div>
                 <div class="remaining">
-                    {{ budget.budget.amount|number_format(2, ',', ' ') }}
-                    €
+                    {{ remaining|number_format(2, ',', ' ') }}€
                     {{ 'app.budget.card.remaining'|trans }}
                 </div>
             </div>

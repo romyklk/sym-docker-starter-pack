@@ -6,6 +6,7 @@ use App\Entity\Budget;
 use App\Entity\Entite;
 use App\Message\BudgetMessage;
 use App\Repository\BudgetRepository;
+use App\Repository\ExpenseRepository;
 use App\Service\FlashMessageService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Messenger\MessageBusInterface;
@@ -19,6 +20,7 @@ class BudgetManager extends BaseManager
         FlashMessageService $flashMessageService,
         MessageBusInterface $messageBus,
         public BudgetRepository $budgetRepository,
+        public ExpenseRepository $expenseRepository,
     ) {
         parent::__construct($entityManager, $flashMessageService, $messageBus, $translator);
     }
@@ -86,18 +88,11 @@ class BudgetManager extends BaseManager
      */
     public function getBudgetWithTransactionSummary(Budget $budget, Entite $entite): array
     {
-        $deposits = $this->budgetRepository->getDepositsSum($budget, $entite);
-        $withdrawals = $this->budgetRepository->getWithdrawalsSum($budget, $entite);
-
-        $total = $budget->getAmount() - $withdrawals;
+        $deposits = $this->expenseRepository->getTotalExpensesByBudget($budget, $entite);
 
         return [
             'budget' => $budget,
             'deposits' => $deposits,
-            'withdrawals' => $withdrawals,
-            'total' => $total,
-            'transaction_count' => count($budget->getExpenses()),
-            'percentage_used' => $budget->getAmount() > 0 ? min(100, ($withdrawals / $budget->getAmount()) * 100) : 0,
         ];
     }
 }

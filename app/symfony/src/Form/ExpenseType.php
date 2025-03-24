@@ -55,7 +55,7 @@ class ExpenseType extends AbstractType
                         'message' => 'Veuillez entrer une note pour ce retrait',
                     ]),
                     new Length([
-                        'max' => 100,
+                        'max' => 20,
                         'maxMessage' => 'La note ne peut pas dépasser {{ limit }} caractères',
                     ]),
                 ],
