@@ -7,6 +7,17 @@ parameters:
     app.email.admin: '%env(APP_EMAIL_ADMIN)%'
     app.email.service: '%env(APP_EMAIL_SERVICE)%'
 
+# Paramètres pour les documents
+    app.uploads_directory: '%kernel.project_dir%/public/uploads'
+    app.expense_documents_directory: '%app.uploads_directory%/expense_documents'
+    app.default_mime_types:
+        - pdf
+        - jpg
+        - jpeg
+        - png
+        - webp
+        - avif
+
 services:
     # default configuration for services in *this* file
     _defaults:

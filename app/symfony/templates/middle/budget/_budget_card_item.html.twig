@@ -9,7 +9,9 @@
     }
 
     .budget-card:hover {
-        transform: translateY(-2px);
+        transform: translateY(-5px);
+        box-shadow: 0 8px 30px rgba(81, 70, 225, 0.15);
+        cursor: pointer;
     }
 
     .icon-circle {
@@ -83,10 +85,6 @@
         margin-bottom: 2px;
     }
 
-    .remaining.overdrawn {
-        color: var(--orange);
-    }
-
     /* Mobile - 393x852 */
     @media screen and(max-width: 393px) {
         .budget-card {
@@ -126,6 +124,7 @@
         }
     }
 
+    /* Tablet - 768x1024 */
     @media screen and(min-width: 394px) and(max-width: 768px) {
         .budget-card {
             padding: 20px;
@@ -150,6 +149,7 @@
         }
     }
 
+    /* Laptop - 900x1440 */
     @media screen and(min-width: 769px) and(max-width: 1200px) {
         .budget-card {
             padding: 22px;
@@ -160,6 +160,7 @@
         }
     }
 
+    /* Desktop - 1440x900 */
     @media screen and(min-width: 1201px) {
         .budget-card {
             padding: 25px;
@@ -179,6 +180,7 @@
         }
     }
 
+    /* Ajustements pour l'espacement en fonction de l'orientation */
     @media screen and(orientation: landscape) {
         .budget-card {
             margin: 15px;
@@ -193,6 +195,7 @@
         }
     }
 
+    /* Optimisations pour assurer la lisibilité */
     @media screen and(max-width: 320px) {
         .d-flex {
             flex-direction: column;
@@ -212,13 +215,9 @@
 </style>
 
 {% set remaining = budget.budget.amount - budget.deposits %}
-{% set used_percentage = (budget.deposits / budget.budget.amount) * 100 %}
-
-{% set used_percentage = used_percentage < 0 ? 0 : (used_percentage > 100 ? 100 : used_percentage) %}
 
 <div class="budget-card my-2">
     <div class="d-flex justify-content-between align-items-center mb-3">
-
         <div class="d-flex align-items-center">
             <form action="{{ path('app_middle_budget_toggle_favorite', {id: budget.budget.id}) }}" method="POST" style="display: inline;">
                 <input type="hidden" name="_token" value="{{ csrf_token('toggle_favorite') }}">
@@ -226,9 +225,9 @@
                     <i class="fas fa-heart {{ budget.budget.favorite ? 'is-favorite' : '' }}  icon-circle mr-3 {{ budget.budget.favorite ? 'is-favorite' : '' }} text-white"></i>
                 </button>
             </form>
+            <a href="{{ path('app_middle_budget_details', {id: budget.budget.id}) }}">
 
-            <div class="budget-details-trigger">
-                <a href="{{ path('app_middle_budget_details', {id: budget.budget.id}) }}" class="text-decoration-none">
+                <div class="budget-details-trigger">
                     <p class="category-name">{{ budget.budget.name|word_limit(3) }}</p>
                     {% if budget.budget.expenses|length > 1 %}
                         <small class="transactions">{{ budget.budget.expenses|length }}
@@ -237,41 +236,30 @@
                         <small class="transactions">{{ budget.budget.expenses|length }}
                             transaction</small>
                     {% endif %}
-                </a>
+                </div>
+            </div>
+            <div class="total-amount d-flex align-items-center">
+                {{ budget.budget.amount|number_format(2, ',', ' ') }}€
             </div>
         </div>
 
-        <a href="{{ path('app_middle_budget_details', {id: budget.budget.id}) }}" class="text-decoration-none">
-            <div class="total-amount d-flex align-items-center">
-                <a href="{{ path('app_middle_budget_details', {id: budget.budget.id}) }}" class="text-decoration-none">
-                    {{ budget.budget.amount|number_format(2, ',', ' ') }}€
-                </a>
-            </div>
-        </a>
-    </div>
-
-    <a href="{{ path('app_middle_budget_details', {id: budget.budget.id}) }}" class="text-decoration-none">
         <div class="budget-details-trigger">
             <div class="progress mt-3">
-                <div class="progress-bar {% if used_percentage > 80 %}bg-danger{% elseif used_percentage > 60 %}bg-warning{% else %}bg-success{% endif %}" role="progressbar" style="width: {{ used_percentage|round }}%" aria-valuenow="{{ used_percentage|round }}" aria-valuemin="0" aria-valuemax="100"></div>
+
+                <div class="progress-bar" role="progressbar" style="width: {{ budget.budget.getUsagePercentage(budget.deposits) }}%" aria-valuenow="{{ budget.budget.getUsagePercentage(budget.deposits) }}" aria-valuemin="0" aria-valuemax="100"></div>
+
             </div>
             <div class="d-flex justify-content-between mt-2">
                 <div class="spent">
                     {{ budget.deposits|number_format(2, ',', ' ') }}€
                     {{ 'app.budget.card.spent'|trans }}
                 </div>
-                {% if remaining >= 0 %}
-                    <div class="remaining">
-                        {{ remaining|number_format(2, ',', ' ') }}€
-                        {{ 'app.budget.card.remaining'|trans }}
-                    </div>
-                {% else %}
-                    <div class="remaining overdrawn">
-                        {{ remaining|number_format(2, ',', ' ') }}€
-                        {{ 'app.budget.card.overdrawn'|trans }}
-                    </div>
-                {% endif %}
+                <div class="remaining">
+                    {{ remaining|number_format(2, ',', ' ') }}€
+                    {{ 'app.budget.card.remaining'|trans }}
+                </div>
             </div>
         </div>
     </a>
+
 </div>

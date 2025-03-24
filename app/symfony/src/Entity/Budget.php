@@ -161,4 +161,20 @@ class Budget
 
         return $this;
     }
+
+    public function getTransactionCount(): int
+    {
+        return count($this->getExpenses());
+    }
+
+    public function getUsagePercentage(float $usedAmount): float
+    {
+        if ($this->amount <= 0) {
+            return 0;
+        }
+
+        $percentage = ($usedAmount / $this->amount) * 100;
+
+        return min(100, $percentage);
+    }
 }

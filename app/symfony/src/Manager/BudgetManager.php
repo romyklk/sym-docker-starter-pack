@@ -93,8 +93,6 @@ class BudgetManager extends BaseManager
         return [
             'budget' => $budget,
             'deposits' => $deposits,
-            'transaction_count' => count($budget->getExpenses()),
-            'percentage_used' => $budget->getAmount() > 0 ? min(100, ($deposits / $budget->getAmount()) * 100) : 0,
         ];
     }
 }

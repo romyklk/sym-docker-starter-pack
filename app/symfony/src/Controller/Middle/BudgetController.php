@@ -6,9 +6,9 @@ use App\Entity\Budget;
 use App\Entity\User;
 use App\Form\BudgetType;
 use App\Manager\BudgetManager;
+use App\Security\Voter\UserBudgetVoter;
 use App\Service\PdfGeneratorService;
 use Knp\Component\Pager\PaginatorInterface;
-use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -18,6 +18,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/middle/budget', name: 'app_middle_budget_')]
 #[IsGranted('VIEW_ENTITE')]
+#[IsGranted(UserBudgetVoter::IS_AUTHENTICATED_USER)]
 final class BudgetController extends AbstractController
 {
     public function __construct(
@@ -32,7 +33,7 @@ final class BudgetController extends AbstractController
     {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
-            return $this->redirectToRoute('app_middle_member_list');
+            throw $this->createAccessDeniedException('app_middle_member_list');
         }
 
         $budget = new Budget();
@@ -74,10 +75,7 @@ final class BudgetController extends AbstractController
         try {
             $currentUser = $this->getUser();
             if (!$currentUser instanceof User) {
-                return $this->json([
-                    'status' => 'error',
-                    'message' => 'Vous devez être connecté pour effectuer cette action.',
-                ], Response::HTTP_UNAUTHORIZED);
+                throw $this->createAccessDeniedException('app_middle_member_list');
             }
 
             $budget = new Budget();
@@ -114,17 +112,9 @@ final class BudgetController extends AbstractController
     }
 
     #[Route('/edit/{id}', name: 'edit')]
+    #[IsGranted(UserBudgetVoter::ACCESS_BUDGET, 'budget')]
     public function edit(Budget $budget, Request $request): Response
     {
-        $currentUser = $this->getUser();
-        if (!$currentUser instanceof User) {
-            return $this->redirectToRoute('app_middle_member_list');
-        }
-
-        if ($budget->getEntity() !== $currentUser->getEntite()) {
-            return $this->redirectToRoute('app_middle_budget_list');
-        }
-
         $form = $this->createForm(BudgetType::class, $budget);
         $form->handleRequest($request);
 
@@ -141,17 +131,9 @@ final class BudgetController extends AbstractController
     }
 
     #[Route('/pdf/{id}', name: 'pdf')]
+    #[IsGranted(UserBudgetVoter::ACCESS_BUDGET, 'budget')]
     public function downloadExpensePdf(Budget $budget): Response
     {
-        $currentUser = $this->getUser();
-        if (!$currentUser instanceof User) {
-            return $this->redirectToRoute('app_middle_member_list');
-        }
-
-        if ($budget->getEntity() !== $currentUser->getEntite()) {
-            return $this->redirectToRoute('app_middle_budget_list');
-        }
-
         $pdf = $this->pdfGeneratorService->generatePdf(
             strtoupper($budget->getName()),
             'middle/budget/pdf.html.twig',
@@ -164,13 +146,14 @@ final class BudgetController extends AbstractController
     }
 
     #[Route('/toggle-favorite/{id}', name: 'toggle_favorite', methods: ['POST'])]
-    public function toggleFavorite(
-        #[MapEntity] Budget $budget,
-    ): Response {
+    #[IsGranted(UserBudgetVoter::ACCESS_BUDGET, 'budget')]
+    public function toggleFavorite(Budget $budget): Response
+    {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
-            return $this->redirectToRoute('app_middle_member_list');
+            throw $this->createAccessDeniedException('app_middle_member_list');
         }
+
         if ($budget->getCreatedBy() !== $currentUser) {
             return $this->redirectToRoute('app_middle_budget_list');
         }
@@ -181,17 +164,12 @@ final class BudgetController extends AbstractController
     }
 
     #[Route('/details/{id}', name: 'details', methods: ['GET'])]
-    public function details(
-        #[MapEntity] Budget $budget,
-        Request $request,
-    ): Response {
+    #[IsGranted(UserBudgetVoter::ACCESS_BUDGET, 'budget')]
+    public function details(Budget $budget, Request $request): Response
+    {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
-            return $this->redirectToRoute('app_middle_member_list');
-        }
-
-        if ($budget->getEntity() !== $currentUser->getEntite()) {
-            return $this->redirectToRoute('app_middle_budget_list');
+            throw $this->createAccessDeniedException('app_middle_member_list');
         }
 
         $sortedTransactions = $budget->getExpenses()->toArray();
@@ -214,14 +192,9 @@ final class BudgetController extends AbstractController
     }
 
     #[Route('/details/{id}/description', name: 'description', methods: ['GET'])]
-    public function description(
-        #[MapEntity] Budget $budget,
-    ): Response {
-        $currentUser = $this->getUser();
-        if (!$currentUser instanceof User) {
-            return $this->redirectToRoute('app_middle_member_list');
-        }
-
+    #[IsGranted(UserBudgetVoter::ACCESS_BUDGET, 'budget')]
+    public function description(Budget $budget): Response
+    {
         return $this->render('middle/budget/description.html.twig', [
             'budget' => $budget,
         ]);

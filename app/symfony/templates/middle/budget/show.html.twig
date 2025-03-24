@@ -1187,16 +1187,16 @@
             <div class="transactions slide-right" style="animation-delay: 0.3s">
                 <div class="transactions__header">
                     <h2 class="transactions__title">
-                        {% if summary.transaction_count > 1 %}
+                        {% if budget.getTransactionCount > 1 %}
                             Transactions
                         {% else %}
                             Transaction
                         {% endif %}
-                        <span class="transactions__count">{{ summary.transaction_count }}</span>
+                        <span class="transactions__count">{{ budget.getTransactionCount }}</span>
                     </h2>
                 </div>
 
-                {% if summary.transaction_count > 0 %}
+                {% if budget.getTransactionCount > 0 %}
 
                     <div class="transaction-list">
                         {% for transaction in sortedPagination %}
