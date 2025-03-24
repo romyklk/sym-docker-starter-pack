@@ -39,6 +39,9 @@ class Expense
     #[Vich\UploadableField(mapping: 'expense_documents', fileNameProperty: 'document')]
     private ?File $documentFile = null;
 
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $description = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -116,5 +119,17 @@ class Expense
         if (null !== $documentFile) {
             $this->updatedAt = new \DateTimeImmutable();
         }
+    }
+
+    public function getDescription(): ?string
+    {
+        return $this->description;
+    }
+
+    public function setDescription(?string $description): static
+    {
+        $this->description = $description;
+
+        return $this;
     }
 }

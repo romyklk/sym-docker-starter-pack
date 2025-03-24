@@ -53,6 +53,9 @@ class Entite
     #[ORM\OneToMany(targetEntity: Worship::class, mappedBy: 'entity')]
     private Collection $worships;
 
+    #[ORM\ManyToOne(inversedBy: 'entites')]
+    private ?Address $address = null;
+
     public function __construct()
     {
         $this->users = new ArrayCollection();
@@ -218,6 +221,18 @@ class Entite
                 $worship->setEntity(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getAddress(): ?Address
+    {
+        return $this->address;
+    }
+
+    public function setAddress(?Address $address): static
+    {
+        $this->address = $address;
 
         return $this;
     }

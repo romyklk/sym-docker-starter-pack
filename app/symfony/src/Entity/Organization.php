@@ -38,10 +38,17 @@ class Organization
     #[ORM\OneToMany(targetEntity: Entite::class, mappedBy: 'organization')]
     private Collection $entites;
 
+    /**
+     * @var Collection<int, User>
+     */
+    #[ORM\OneToMany(targetEntity: User::class, mappedBy: 'organization')]
+    private Collection $users;
+
     public function __construct()
     {
         $this->subscriptions = new ArrayCollection();
         $this->entites = new ArrayCollection();
+        $this->users = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -127,6 +134,36 @@ class Organization
             // set the owning side to null (unless already changed)
             if ($entite->getOrganization() === $this) {
                 $entite->setOrganization(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, User>
+     */
+    public function getUsers(): Collection
+    {
+        return $this->users;
+    }
+
+    public function addUser(User $user): static
+    {
+        if (!$this->users->contains($user)) {
+            $this->users->add($user);
+            $user->setOrganization($this);
+        }
+
+        return $this;
+    }
+
+    public function removeUser(User $user): static
+    {
+        if ($this->users->removeElement($user)) {
+            // set the owning side to null (unless already changed)
+            if ($user->getOrganization() === $this) {
+                $user->setOrganization(null);
             }
         }
 
