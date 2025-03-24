@@ -143,6 +143,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(targetEntity: Invite::class, mappedBy: 'createdBy')]
     private Collection $invites;
 
+    #[ORM\ManyToOne(inversedBy: 'users')]
+    private ?Organization $organization = null;
+
     public function __construct()
     {
         $this->linkRegisters = new ArrayCollection();
@@ -646,6 +649,18 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
                 $invite->setCreatedBy(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getOrganization(): ?Organization
+    {
+        return $this->organization;
+    }
+
+    public function setOrganization(?Organization $organization): static
+    {
+        $this->organization = $organization;
 
         return $this;
     }
