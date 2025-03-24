@@ -60,15 +60,15 @@ class ExpenseType extends AbstractType
                     ]),
                 ],
             ])
-           /*  ->add('description', TextareaType::class, [
-                'required' => false,
-                'constraints' => [
-                    new Length([
-                        'max' => 255,
-                        'maxMessage' => 'La description ne peut pas dépasser {{ limit }} caractères',
-                    ]),
-                ],
-            ]) */
+           ->add('description', TextareaType::class, [
+               'required' => false,
+               'constraints' => [
+                   new Length([
+                       'max' => 255,
+                       'maxMessage' => 'La description ne peut pas dépasser {{ limit }} caractères',
+                   ]),
+               ],
+           ])
             ->add('documentFile', FileType::class, [
                 'required' => false,
                 'mapped' => true,
