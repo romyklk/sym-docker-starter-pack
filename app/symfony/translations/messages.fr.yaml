@@ -52,6 +52,7 @@ app:
             remaining: "Restants"
             add_to_favorites: "Ajouter aux favoris"
             remove_from_favorites: "Retirer des favoris"
+            overdrawn: "Découvert"
 
     btn:
         new: "Nouveau"

@@ -3,6 +3,7 @@
 namespace App\Repository;
 
 use App\Entity\Budget;
+use App\Entity\Entite;
 use App\Entity\Expense;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
@@ -30,5 +31,22 @@ class ExpenseRepository extends ServiceEntityRepository
             ->setParameter('budget', $budget)
             ->getQuery()
             ->getResult();
+    }
+
+    public function getTotalExpensesByBudget(Budget $budget, Entite $entite): float
+    {
+        $queryBuilder = $this->createQueryBuilder('e')
+            ->select('SUM(e.amount) as total')
+            ->join('e.budget', 'b')
+            ->where('e.budget = :budget')
+            ->andWhere('b.entity = :entite')
+            ->setParameter('budget', $budget)
+            ->setParameter('entite', $entite);
+
+        $result = $queryBuilder
+            ->getQuery()
+            ->getSingleScalarResult();
+
+        return $result ? (float) $result : 0.0;
     }
 }

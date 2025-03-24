@@ -3,6 +3,7 @@
 namespace App\Manager;
 
 use App\Entity\Budget;
+use App\Entity\Entite;
 use App\Entity\Expense;
 use App\Repository\ExpenseRepository;
 use App\Service\FlashMessageService;
@@ -30,41 +31,19 @@ class ExpenseManager extends BaseManager
         return $this->expenseRepository->getByBudget($budget);
     }
 
-    public function create(Expense $expense): void
-    {
-        $budget = $expense->getBudget();
-        if (!$budget) {
-            throw new \InvalidArgumentException('Une transaction doit être associée à un budget');
-        }
-
-        $amount = abs($expense->getAmount());
-        $expense->setAmount($amount);
-
-        $budget->setAmount($budget->getAmount() + $amount);
-
-        $this->entityManager->persist($expense);
-        $this->entityManager->persist($budget);
-        $this->entityManager->flush();
-
-        $this->flashMessageService->addFlashMessage('success', 'expense.flashMessage.create');
-    }
-
     public function withdraw(Budget $budget, Expense $expense): void
     {
         $withdrawalAmount = abs($expense->getAmount());
 
-        $currentAmount = $budget->getAmount();
+        $currentAmount = $this->getBalance($budget);
 
         if ($currentAmount < $withdrawalAmount) {
             throw new \InvalidArgumentException('Fonds insuffisants pour cette opération');
         }
 
-        $expense->setAmount(-$withdrawalAmount);
-
-        $budget->setAmount($currentAmount - $withdrawalAmount);
+        $expense->setAmount($withdrawalAmount);
 
         $this->entityManager->persist($expense);
-        $this->entityManager->persist($budget);
         $this->entityManager->flush();
 
         $this->flashMessageService->addFlashMessage('success', 'expense.flashMessage.withdraw');
@@ -75,5 +54,10 @@ class ExpenseManager extends BaseManager
         $this->entityManager->refresh($budget);
 
         return $budget->getAmount();
+    }
+
+    public function getTotalExpensesByBudget(Budget $budget, Entite $entite): float
+    {
+        return $this->expenseRepository->getTotalExpensesByBudget($budget, $entite);
     }
 }

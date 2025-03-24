@@ -5,13 +5,14 @@ namespace App\Controller\Middle;
 use App\Entity\Budget;
 use App\Entity\Expense;
 use App\Entity\User;
-use App\Form\ExpenseAddType;
 use App\Form\ExpenseType;
 use App\Manager\ExpenseManager;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\FormError;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpFoundation\ResponseHeaderBag;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
@@ -24,63 +25,12 @@ final class ExpenseController extends AbstractController
     ) {
     }
 
-    /*     #[Route('/list/{id}/expense', name: 'list')]
-        public function list(Budget $budget, Request $request): Response
-        {
-            $currentUser = $this->getUser();
-            if (!$currentUser instanceof User) {
-                return $this->redirectToRoute('app_middle_member_list');
-            }
-
-            $expenses = $this->expenseManager->getByBudget($budget);
-
-            return $this->render('middle/expense/list.html.twig', [
-                'expenses' => $expenses,
-                'budget' => $budget,
-            ]);
-        } */
-
-    /*     #[Route('/add/{id}/expense', name: 'add')]
-        public function add(Budget $budget, Request $request): Response
-        {
-            $currentUser = $this->getUser();
-            if (!$currentUser instanceof User) {
-                return $this->redirectToRoute('app_middle_member_list');
-            }
-
-            $expense = new Expense();
-            $expense->setBudget($budget);
-            $expense->setCreatedBy($currentUser);
-
-            $form = $this->createForm(ExpenseAddType::class, $expense);
-            $form->handleRequest($request);
-
-            if ($form->isSubmitted() && $form->isValid()) {
-                try {
-                    $this->expenseManager->create($expense);
-                    $token = $this->generateConfirmationToken($expense->getId(), $request);
-
-                    return $this->redirectToRoute('app_middle_expense_confirm_transaction', [
-                        'id' => $expense->getId(),
-                        'token' => $token,
-                    ]);
-                } catch (\Exception $e) {
-                    $form->addError(new FormError('Une erreur est survenue lors de la création du dépôt. Veuillez réessayer.'));
-                }
-            }
-
-            return $this->render('middle/expense/add.html.twig', [
-                'form' => $form,
-                'budget' => $budget,
-            ]);
-        } */
-
     #[Route('/document/{id}', name: 'document')]
     public function viewDocument(Expense $expense): Response
     {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
-            return $this->redirectToRoute('app_middle_member_list');
+            return $this->redirectToRoute('app_login');
         }
 
         if ($expense->getBudget()->getEntity() !== $currentUser->getEntite()) {
@@ -91,7 +41,45 @@ final class ExpenseController extends AbstractController
             throw $this->createNotFoundException('Ce document n\'existe pas');
         }
 
-        return $this->redirectToRoute('app_middle_expense_list', ['id' => $expense->getBudget()->getId()]);
+        $documentPath = $this->getParameter('kernel.project_dir').'/public/uploads/expense_documents/'.$expense->getDocument();
+
+        if (!file_exists($documentPath)) {
+            throw $this->createNotFoundException('Le fichier physique n\'existe pas');
+        }
+
+        $mimeType = mime_content_type($documentPath);
+
+        $response = new BinaryFileResponse($documentPath);
+        $response->headers->set('Content-Type', $mimeType);
+
+        $fileExtension = pathinfo($expense->getDocument(), PATHINFO_EXTENSION);
+        $disposition = in_array(strtolower($fileExtension), ['pdf', 'jpg', 'jpeg', 'png', 'webp', 'avif'])
+            ? ResponseHeaderBag::DISPOSITION_INLINE
+            : ResponseHeaderBag::DISPOSITION_ATTACHMENT;
+
+        $response->setContentDisposition(
+            $disposition,
+            $expense->getDocument()
+        );
+
+        return $response;
+    }
+
+    #[Route('/expense/{id}', name: 'expense')]
+    public function expense(Expense $expense): Response
+    {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            return $this->redirectToRoute('app_middle_member_list');
+        }
+
+        if ($expense->getBudget()->getEntity() !== $currentUser->getEntite()) {
+            return $this->redirectToRoute('app_middle_budget_list');
+        }
+
+        return $this->render('middle/expense/show.html.twig', [
+            'expense' => $expense,
+        ]);
     }
 
     #[Route('/withdraw/{id}', name: 'withdraw')]
@@ -103,6 +91,8 @@ final class ExpenseController extends AbstractController
         }
 
         $currentBalance = $this->expenseManager->getBalance($budget);
+        $totalExpense = $this->expenseManager->getTotalExpensesByBudget($budget, $currentUser->getEntite());
+        $currentBalance -= $totalExpense;
 
         if ($currentBalance <= 0) {
             $this->addFlash('danger', 'Ce budget n\'a pas de fonds disponibles pour un retrait.');
@@ -119,6 +109,7 @@ final class ExpenseController extends AbstractController
         ]);
 
         $form->handleRequest($request);
+
         if ($form->isSubmitted() && $form->isValid()) {
             try {
                 $this->expenseManager->withdraw($budget, $expense);
@@ -173,13 +164,12 @@ final class ExpenseController extends AbstractController
         }
 
         $session->remove($sessionKey);
-
         $budget = $expense->getBudget();
 
         return $this->render('middle/expense/confirmation.html.twig', [
             'expense' => $expense,
             'budget' => $budget,
-            'isDeposit' => $expense->getAmount() > 0,
+            'currentBalance' => $this->expenseManager->getBalance($budget) - $this->expenseManager->getTotalExpensesByBudget($budget, $currentUser->getEntite()),
         ]);
     }
 

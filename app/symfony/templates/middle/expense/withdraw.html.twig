@@ -231,6 +231,13 @@
             color: var(--text-muted);
         }
 
+        .budget__transaction-section-form-textarea {
+            min-height: 80px;
+            field-sizing: content;
+            resize:none;
+            max-height: 200px;
+        }
+
         /* File Upload Area */
         .budget__transaction-section-upload {
             position: relative;
@@ -512,13 +519,24 @@
 
                     <div class="budget__transaction-section-form-group">
                         {{ form_label(form.note, 'Note *', {label_attr: {class: 'budget__transaction-section-form-label'}}) }}
-                        {{ form_widget(form.note, {attr: {class: 'budget__transaction-section-form-control budget__transaction-section-form-textarea' ~ (form.note.vars.errors|length > 0 ? ' is-invalid' : ''), placeholder: 'Description obligatoire du retrait...'}}) }}
+                        {{ form_widget(form.note, {attr: {class: 'budget__transaction-section-form-control budget__transaction-section-form-text' ~ (form.note.vars.errors|length > 0 ? ' is-invalid' : ''), placeholder: 'Description obligatoire du retrait...'}}) }}
                         {% if form.note.vars.errors|length > 0 %}
                             <div class="budget__transaction-section-form-error">
                                 {{ form_errors(form.note) }}
                             </div>
                         {% endif %}
-                        <span class="budget__transaction-section-form-hint">Ajoutez une description note pour identifier ce retrait (max 100 caractères).</span>
+                        <span class="budget__transaction-section-form-hint">Ajoutez note pour identifier ce retrait (max 20 caractères).</span>
+                    </div>
+
+                    <div class="budget__transaction-section-form-group">
+                        {{ form_label(form.description, 'Description', {label_attr: {class: 'budget__transaction-section-form-label'}}) }}
+                        {{ form_widget(form.description, {attr: {class: 'budget__transaction-section-form-control budget__transaction-section-form-textarea' ~ (form.description.vars.errors|length > 0 ? ' is-invalid' : ''), placeholder: 'Description du retrait...'}}) }}
+                        {% if form.description.vars.errors|length > 0 %}
+                            <div class="budget__transaction-section-form-error">
+                                {{ form_errors(form.description) }}
+                            </div>
+                        {% endif %}
+                        <span class="budget__transaction-section-form-hint">Ajoutez une description note pour identifier ce retrait (max 255 caractères).</span>
                     </div>
 
                 </div>

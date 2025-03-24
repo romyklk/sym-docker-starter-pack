@@ -298,13 +298,13 @@
 
         <div
             class="budget-desc-container">
-            <!-- En-tête simple -->
+         
             <div class="budget-desc-header">
                 <h1 class="budget-desc-title">{{ budget.name }}</h1>
                 <p class="budget-desc-subtitle">Description détaillée du budget et informations complémentaires.</p>
             </div>
 
-            <!-- Bande d'information minimaliste -->
+       
             <div class="budget-info-strip">
                 <div class="budget-info-item">
                     <div class="budget-info-icon">
@@ -315,7 +315,7 @@
                         </svg>
                     </div>
                     <div class="budget-info-details">
-                        <div class="budget-info-label">Solde Actuel</div>
+                        <div class="budget-info-label">Montant du budget</div>
                         <div class="budget-info-value">{{ budget.amount|number_format(2, ',', ' ') }}
                             €</div>
 
@@ -333,7 +333,7 @@
                     </div>
                     <div class="budget-info-details">
                         <div class="budget-info-label">Créé le</div>
-                        <div class="budget-info-value">{{ budget.createdAt|format_date_localized }}</div>
+                        <div class="budget-info-value">{{ budget.createdAt|format_datetime_localized }}</div>
                     </div>
                 </div>
 
@@ -351,7 +351,6 @@
                 </div>
             </div>
 
-            <!-- Contenu de la description -->
             <div class="budget-desc-content">
                 <div class="budget-desc-note">
                     {% if budget.note %}

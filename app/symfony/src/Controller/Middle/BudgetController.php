@@ -207,7 +207,7 @@ final class BudgetController extends AbstractController
 
         return $this->render('middle/budget/show.html.twig', [
             'budget' => $budget,
-            'sumary' => $this->budgetManager->getBudgetWithTransactionSummary($budget, $currentUser->getEntite()),
+            'summary' => $this->budgetManager->getBudgetWithTransactionSummary($budget, $currentUser->getEntite()),
             'sortedPagination' => $sortedPagination,
             'sortedTransactions' => $sortedTransactions,
         ]);
