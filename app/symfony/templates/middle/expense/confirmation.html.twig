@@ -726,13 +726,12 @@
 
         <div
             class="transaction-receipt">
-           
+
             <div class="transaction-receipt__effects">
                 <div class="transaction-receipt__effect-circle"></div>
                 <div class="transaction-receipt__effect-circle"></div>
             </div>
 
-          
             <header class="transaction-receipt__header">
                 <div class="transaction-receipt__status">
                     <span class="transaction-receipt__status-icon">
@@ -751,7 +750,6 @@
                 </p>
             </header>
 
-     
             <div class="transaction-receipt__amount">
                 <div class="transaction-receipt__amount-value">{{ expense.amount|number_format(2, ',', ' ') }}
                     €</div>
@@ -761,10 +759,9 @@
                 </div>
             </div>
 
-  
             <div
                 class="transaction-receipt__content">
-              
+
                 <div class="transaction-receipt__details">
                     <div class="transaction-receipt__detail">
                         <div class="transaction-receipt__detail-label">Date</div>
@@ -789,7 +786,6 @@
                     </div>
                 </div>
 
-
                 <div class="transaction-receipt__description">
                     <div class="transaction-receipt__description-header">
                         <div class="transaction-receipt__description-icon">
@@ -809,7 +805,6 @@
                     {% endif %}
 
                 </div>
-
 
                 {% if expense.document %}
                     <a href="{{ path('app_middle_expense_document', {id: expense.id}) }}" target="_blank" class="transaction-receipt__document">
@@ -846,14 +841,12 @@
                     </a>
                 {% endif %}
 
-
                 <div class="transaction-receipt__balance">
                     <div class="transaction-receipt__balance-label">Solde actuel du budget</div>
                     <div class="transaction-receipt__balance-amount">
                         {{ currentBalance|number_format(2, ',', ' ') }}€
                     </div>
                 </div>
-
 
                 <div class="transaction-receipt__actions">
                     <a href="{{ path('app_middle_budget_details', {id: budget.id}) }}" class="transaction-receipt__actions-button">
@@ -866,7 +859,6 @@
                     </a>
                 </div>
             </div>
-
 
             <footer class="transaction-receipt__footer">
                 Transaction enregistrée le
