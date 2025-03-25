@@ -37,38 +37,38 @@ class ExpenseType extends AbstractType
                 ],
                 'constraints' => [
                     new NotBlank([
-                        'message' => 'Veuillez entrer un montant',
+                        'message' => 'app.expense.form.amount.required',
                     ]),
                     new GreaterThan([
                         'value' => 0,
-                        'message' => 'Le montant du retrait doit être positif',
+                        'message' => 'app.expense.form.amount.positive',
                     ]),
                     new LessThanOrEqual([
                         'value' => $maxAmount,
-                        'message' => 'Le montant du retrait ne peut pas dépasser le solde disponible',
+                        'message' => 'app.expense.form.amount.balance',
                     ]),
                 ],
             ])
             ->add('note', TextType::class, [
                 'constraints' => [
                     new NotBlank([
-                        'message' => 'Veuillez entrer une note pour ce retrait',
+                        'message' => 'app.expense.form.note.required',
                     ]),
                     new Length([
                         'max' => 20,
-                        'maxMessage' => 'La note ne peut pas dépasser {{ limit }} caractères',
+                        'maxMessage' => 'app.expense.form.note.max',
                     ]),
                 ],
             ])
-           ->add('description', TextareaType::class, [
-               'required' => false,
-               'constraints' => [
-                   new Length([
-                       'max' => 255,
-                       'maxMessage' => 'La description ne peut pas dépasser {{ limit }} caractères',
-                   ]),
-               ],
-           ])
+            ->add('description', TextareaType::class, [
+                'required' => false,
+                'constraints' => [
+                    new Length([
+                        'max' => 255,
+                        'maxMessage' => 'app.expense.form.description.max',
+                    ]),
+                ],
+            ])
             ->add('documentFile', FileType::class, [
                 'required' => false,
                 'mapped' => true,
@@ -80,7 +80,7 @@ class ExpenseType extends AbstractType
                             'image/jpeg',
                             'image/png',
                         ],
-                        'mimeTypesMessage' => 'Veuillez télécharger un document PDF, JPG ou PNG valide',
+                        'mimeTypesMessage' => 'app.expense.form.document.invalid',
                     ]),
                 ],
             ]);

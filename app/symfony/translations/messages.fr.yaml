@@ -1,4 +1,18 @@
 app:
+    expense: 
+        flashMessage: 
+            withdraw: "La dépense a été enregistrée avec succès"
+        error:
+            insufficient_funds: "Fonds insuffisants pour cette opération"
+            document_access_denied: "Vous n'avez pas accès à ce document"
+            unauthorized_user: "Utilisateur non autorisé"
+            no_funds: "Ce budget n'a pas de fonds disponibles pour un retrait."
+        confirm:
+            page_expired: "Cette page de confirmation n'est plus accessible ou a déjà été consultée."
+            token_invalid: "Cette page de confirmation a expiré ou n'est plus valide."
+
+
+
     pdf_print:
         title: "Relevé de budget"
         print_date: "Généré le"
@@ -35,6 +49,9 @@ app:
         ended: "Terminé"
         no_transaction: "Aucune transaction"
         no_transaction_message: "Vous n'avez aucune transaction pour le moment"
+        no_description: "Aucune description disponible"
+        back_button: "Retour aux budgets"
+
         action: 
             spent: "Nouvelle dépense"
             spent_message: "Effectuer un retrait"
@@ -44,6 +61,23 @@ app:
             detail_message: "Voir la description"
             edit: "Modifier le budget"
             edit_message: "Modifier le budget"
+            edit_title: "Modification du budget" 
+            edit_subtitle: "Vous pouvez mettre à jour le nom et la description du budget"
+            edit_amount_title: "Montant initial du budget"
+            edit_amount_subtitle: "Non modifiable"
+        
+        flashMessage:
+            edit: "Le budget a été modifié avec succès"
+            unfavorite: "Le budget a été retiré des favoris"
+            favorite: "Le budget a été ajouté aux favoris"
+            create: "Le budget a été créé avec succès"
+            error: 
+                create: "Une erreur est survenue"
+
+
+
+
+
 
         tabs:
             dashboard: "Tableau de bord"
@@ -62,21 +96,67 @@ app:
             description: "Description du budget"
             create: "Créer le budget"
             cancel: "Annuler"
+            edit:
+                name: "Nom du budget"
+                name_help: "Choisissez un nom clair et descriptif pour ce budget"
+                description: "Description"
+                description_help: "Ajoutez des détails sur l'objectif et l'utilisation de ce budget"
+                update: "Enregistrer les modifications"
 
-            error:
-                name: "Le nom du budget est obligatoire"
-                amount: "Le montant du budget est requis"
-                amount_invalid: "Le montant du budget doit être un nombre"
-                amount_positive: "Le montant doit être supérieur à 0"
-                description: "La description ne peut pas dépasser 255 caractères"
-                min_name_length: "Le nom du budget doit contenir au moins 3 caractères"
-                max_name_length: "Le nom du budget ne peut pas dépasser 255 caractères"
         card:
             spent: "Dépenses"
             remaining: "Restants"
             add_to_favorites: "Ajouter aux favoris"
             remove_from_favorites: "Retirer des favoris"
             overdrawn: "Découvert"
+        withdraw:
+            title: "Retrait de fonds"
+            subtitle: "Effectuer un retrait depuis le budget"
+            balance: "Solde disponible"
+            amount: "Montant du retrait"
+            amount_help: "Entrez le montant à retirer du budget"
+            note: "Note"
+            note_placeholder: "Note obligatoire du retrait..."
+            note_hint: "Ajoutez note pour identifier ce retrait (max 20 caractères)."
+            description: "Description"
+            description_placeholder: "Description du retrait..."
+            description_hint: "Ajoutez une description  pour identifier ce retrait (max 255 caractères)."
+            document: "Document justificatif (optionnel)"
+            document_help: "Déposez votre fichier ici"
+            document_hint: "Formats acceptés: PDF, JPG, PNG (max. 5MB)"
+            selected_file: "Fichier sélectionné"
+            submit: "Effectuer le retrait"
+            cancel: "Annuler"
+            confirm:
+                title: "Confirmation de transaction"
+                success_title: "Dépense enregistrée"
+                success_subtitle: "La dépense a été correctement enregistrée"
+                amount_label: "Montant débité"
+                details:
+                    date: "Date"
+                    type: "Type"
+                    type_value: "Retrait"
+                    budget: "Budget"
+                    reference: "Référence"
+                note_label: "Note"
+                description_label: "Description"
+                document:
+                    title: "Document justificatif"
+                    pdf: "Document PDF joint à la transaction"
+                    image: "Image jointe à la transaction"
+                balance_label: "Solde actuel du budget"
+                return_button: "Retour au budget"
+                footer: "Transaction enregistrée le"
+
+            
+        information:
+            subtitle: "Description détaillée du budget et informations complémentaires."
+            amount: "Montant du budget"
+            created: "Créé le"
+            entite_name: "Entité"
+            empty_description: "Aucune description disponible pour ce budget."
+            back: "Retour aux détails du budget"
+
 
     btn:
         new: "Nouveau"
@@ -127,10 +207,8 @@ app:
         form:
             expire_date:
                 label: "Date d'expiration"
-                invalid: "La date d'expiration doit être supérieure ou égale à aujourd'hui"
             category_fonction:
                 label: "Catégorie"
-                required: "Vous devez sélectionner une catégorie"
     terms:
         accept: "J'accepte les termes"
         link: "Conditions d'utilisation"

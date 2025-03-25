@@ -301,7 +301,7 @@
 
             <div class="budget-desc-header">
                 <h1 class="budget-desc-title">{{ budget.name }}</h1>
-                <p class="budget-desc-subtitle">Description détaillée du budget et informations complémentaires.</p>
+                <p class="budget-desc-subtitle">{{'app.budget.information.subtitle'|trans}}</p>
             </div>
 
             <div class="budget-info-strip">
@@ -314,7 +314,7 @@
                         </svg>
                     </div>
                     <div class="budget-info-details">
-                        <div class="budget-info-label">Montant du budget</div>
+                        <div class="budget-info-label">{{'app.budget.information.amount'|trans}}</div>
                         <div class="budget-info-value">{{ budget.amount|number_format(2, ',', ' ') }}
                             €</div>
 
@@ -331,7 +331,7 @@
                         </svg>
                     </div>
                     <div class="budget-info-details">
-                        <div class="budget-info-label">Créé le</div>
+                        <div class="budget-info-label">{{'app.budget.information.created'|trans}}</div>
                         <div class="budget-info-value">{{ budget.createdAt|format_datetime_localized }}</div>
                     </div>
                 </div>
@@ -344,7 +344,7 @@
                         </svg>
                     </div>
                     <div class="budget-info-details">
-                        <div class="budget-info-label">Entité</div>
+                        <div class="budget-info-label">{{'app.budget.information.entite_name'|trans}}</div>
                         <div class="budget-info-value">{{ budget.entity.name }}</div>
                     </div>
                 </div>
@@ -355,7 +355,7 @@
                     {% if budget.note %}
                         {{ budget.note|raw }}
                     {% else %}
-                        <p class="budget-desc-empty">Aucune description disponible pour ce budget.</p>
+                        <p class="budget-desc-empty">{{'app.budget.information.no_description'|trans}}</p>
                     {% endif %}
                 </div>
             </div>
@@ -366,7 +366,7 @@
                         <path d="M19 12H5"></path>
                         <path d="M12 19l-7-7 7-7"></path>
                     </svg>
-                    Retour aux détails du budget
+                    {{'app.budget.information.back'|trans}}
                 </a>
             </div>
 

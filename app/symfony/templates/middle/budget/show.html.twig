@@ -1173,9 +1173,7 @@
                             </div>
                             <div class="action-card__content">
                                 <div class="action-card__title">{{ 'app.budget.action.edit'|trans }}</div>
-
                                 <div class="action-card__description">{{ 'app.budget.action.edit_message'|trans }}</div>
-
                             </div>
 
                         </div>
@@ -1205,7 +1203,7 @@
                                     {% if transaction.description %}
                                         {{ transaction.description|raw }}
                                     {% else %}
-                                        <span class="tooltip-text-empty">Aucune description disponible</span>
+                                        <span class="tooltip-text-empty">{{'app.budget.no_description'|trans}}</span>
                                     {% endif %}
                                 </div>
 
@@ -1283,7 +1281,7 @@
                         <path d="M19 12H5"></path>
                     </svg>
                 </span>
-                <span class="back-button__text">Retour aux budgets</span>
+                <span class="back-button__text">{{'app.budget.back_button'|trans}}</span>
             </a>
         </div>
     {% endblock %}

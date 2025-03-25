@@ -1,0 +1,31 @@
+app:
+    expense:
+        form:
+            amount:
+                required: "Le montant du retrait est obligatoire"
+                positive: "Le montant du retrait doit être supérieur à 0"
+                balance: "Le montant du retrait ne peut pas dépasser le solde disponible"
+            note:
+                required: "La note est obligatoire"
+                max: "La note ne peut pas dépasser {{ limit }} caractères"
+            description:
+                max: "La description ne peut pas dépasser {{ limit }} caractères"
+            document:
+                invalid: "Veuillez télécharger un document PDF, JPG ou PNG valide (max. 5MB)"
+    budget:
+        form:
+            error:
+                name: "Le nom du budget est obligatoire"
+                amount: "Le montant du budget est obligatoire"
+                amount_invalid: "Le montant du budget doit être un nombre"
+                amount_positive: "Le montant doit être supérieur à 0"
+                description: "La description ne peut pas dépasser 255 caractères"
+                min_name_length: "Le nom du budget doit contenir au moins 2 caractères"
+                max_name_length: "Le nom du budget ne peut pas dépasser 100 caractères"
+
+    link-register:
+        form:
+            expire_date:
+                invalid: "La date d'expiration doit être supérieure ou égale à aujourd'hui"
+            category_fonction:
+                required: "Vous devez sélectionner une catégorie"
