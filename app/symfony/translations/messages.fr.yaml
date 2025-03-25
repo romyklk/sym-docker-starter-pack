@@ -1,4 +1,28 @@
 app:
+    pdf_print:
+        title: "Relevé de budget"
+        print_date: "Généré le"
+        print_message: "Church Manager France, données chiffrées et sécurisées"
+        budget_title: "Information budget"
+        budget_name: "Budget"
+        budget_amount: "Montant initial"
+        budget_period: "Création"
+        budget_author: "Créé par"
+        budget_description: "Détails"
+        expense_title: "Dépenses"
+        expense_date: "Date"
+        expense_amount: "Montant"
+        expense_hour: "Heure"
+        expense_editor: "Éditeur"
+        expense_status: "Reçu"
+        expense_transaction: "Nombre de transactions"
+        expense_spent: "Montant dépensé"
+        expense_remaining: "Reste"
+        
+
+
+
+
     budget:
         title: "Budget"
         create: "Créer un budget"

@@ -1,4 +1,25 @@
 app:
+    pdf_print:
+        title: "Budget Statement"
+        print_date: "Generated on"
+        print_message: "Church Manager France, secure and encrypted data"
+        budget_title: "Budget Information"
+        budget_name: "Budget"
+        budget_amount: "Initial Amount"
+        budget_period: "Created on"
+        budget_author: "Created by"
+        budget_description: "Details"
+        expense_title: "Expenses"
+        expense_date: "Date"
+        expense_amount: "Amount"
+        expense_hour: "Time"
+        expense_editor: "Editor"
+        expense_status: "Receipt"
+        expense_transaction: "Number of Transactions"
+        expense_spent: "Amount Spent"
+        expense_remaining: "Remaining Balance"
+
+
     budget:
         title: "Budget"
         create: "Create a budget"
