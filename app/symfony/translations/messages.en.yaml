@@ -587,12 +587,29 @@ app:
         logout: "Sign out"
         dashboard: "Dashboard"
         account: "Profile"
-    group-member:
+    group_member:
         title: "Group Management"
         title_edit: "Edit Group Member"
+        create:
+            success: "The group has been created successfully"
+            error: "Error creating the group"
+        delete:
+            success: "The group has been deleted successfully"
+            error: "Error deleting the group"
+
         btn:
             show_form: "Show Form"
             add: "Add"
+            cancel: "Cancel"
+            edit: "Edit"
+            delete: "Delete"
+        form:
+            name: "Group name"
+            placeholder: "Prayer Group"
+            placeholder_name: "Faith Fellowship "
+            description: "Group description"
+            placeholder_description: "Group description"
+            
         group:
             list: "Members"
             name: "Group name"
@@ -604,10 +621,13 @@ app:
             label: "Group profile picture"
             help: "Click or drop your picture here"
             delete: "Delete Group picture"
-    group-member-list:
+    group_member_list:
             title: "Groups"
-            table-header:
+            table_header:
                 member: "Member List"
+            upload_picture:
+                success: "Member picture uploaded successfully"
+                error: "Error uploading member picture"
             btn:
                 add: "Add to group"
             action:
@@ -623,6 +643,38 @@ app:
                         success: "Member has been updated successfully"
                         error: "Error updating member"
                         warning: "This member is not in the group"
+            modal:
+                title: "You confirm the deletion of the member?"
+                text: "This action is irreversible."
+                cancel: "Cancel"
+                confirm: "Delete"
+            tab:
+                gestion: "Management"
+                message: "Messages"
+                member: "Members"
+            stats:
+                title: "Statistics"
+                total_members: "Total Members"
+                active_members: "Active Members"
+                new_members: "New Members"
+                gender_ratio: "Gender Ratio"
+            form:
+                btn: "Add a member"
+                cancel: "Cancel"
+                submit: "Add"
+            edit:
+                title: "Edit Group"
+                group_name: "Group name"
+                description: "Group description"
+                save: "Save"
+                cancel: "Cancel"
+                assigned_to: "Assigned to"
+                created_at: "Created at"
+            delete:
+                title: "You confirm the deletion of the group"
+                text: "This action is irreversible."
+                cancel: "Cancel"
+                confirm: "Delete"
 
 form:
     gender:

@@ -35,7 +35,7 @@ class GroupMemberManager extends BaseManager
         $this->entityManager->persist($groupMember);
         $this->entityManager->flush();
 
-        $this->flashMessageService->addFlashMessage(FlashMessageService::TYPE_SUCCESS, 'group_member.create.success');
+        $this->flashMessageService->addFlashMessage(FlashMessageService::TYPE_SUCCESS, 'app.group_member.create.success');
     }
 
     public function delete(GroupMember $groupMember): void
@@ -44,6 +44,6 @@ class GroupMemberManager extends BaseManager
         $this->entityManager->persist($groupMember);
         $this->entityManager->flush();
 
-        $this->flashMessageService->addFlashMessage(FlashMessageService::TYPE_SUCCESS, 'group_member.delete.success');
+        $this->flashMessageService->addFlashMessage(FlashMessageService::TYPE_SUCCESS, 'app.group_member.delete.success');
     }
 }

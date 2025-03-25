@@ -13,6 +13,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 #[Route('/middle/group-member', name: 'app_middle_group-member_')]
 #[IsGranted('VIEW_ENTITE')]
@@ -21,6 +22,7 @@ final class GroupMemberController extends AbstractController
     public function __construct(
         public GroupMemberManager $groupMemberManager,
         private PaginatorInterface $paginator,
+        private TranslatorInterface $translator,
     ) {
     }
 
@@ -36,18 +38,32 @@ final class GroupMemberController extends AbstractController
         $form = $this->createForm(GroupMemberType::class, $groupMember);
         $form->handleRequest($request);
 
-        if ($form->isSubmitted() && $form->isValid()) {
-            $groupMember->setEntite($currentUser->getEntite());
-            $this->groupMemberManager->create($groupMember);
+        if ($form->isSubmitted()) {
+            if ($form->isValid()) {
+                $groupMember->setEntite($currentUser->getEntite());
+                $this->groupMemberManager->create($groupMember);
 
-            if ($request->isXmlHttpRequest()) {
+                if ($request->isXmlHttpRequest()) {
+                    return $this->json([
+                        'success' => true,
+                        'message' => $this->translator->trans('app.group_member.create.success'),
+                    ]);
+                }
+
+                return $this->redirectToRoute('app_middle_group-member_list');
+            } elseif ($request->isXmlHttpRequest()) {
+                $errors = [];
+                foreach ($form->getErrors(true) as $error) {
+                    $fieldName = $error->getOrigin()->getName();
+                    $errors[$fieldName] = $error->getMessage();
+                }
+
+                // Retourner les erreurs en JSON avec un statut 422 (Unprocessable Entity)
                 return $this->json([
-                    'success' => true,
-                    'message' => 'Groupe créé avec succès',
-                ]);
+                    'success' => false,
+                    'errors' => $errors,
+                ], Response::HTTP_UNPROCESSABLE_ENTITY);
             }
-
-            return $this->redirectToRoute('app_middle_group-member_list');
         }
 
         $query = $this->groupMemberManager->listGroupByEntite($currentUser->getEntite());

@@ -33,6 +33,8 @@ export default class extends Controller {
 
     async submitForm(event) {
         event.preventDefault();
+        
+        this.clearErrors();
 
         try {
             const formData = new FormData(this.formTarget);
@@ -44,11 +46,17 @@ export default class extends Controller {
                 }
             });
 
-            const result = await response.json();
+            if (response.ok || response.status === 422) {
+                const result = await response.json();
 
-            if (result.success) {
-                this.closeModal();
-                window.location.reload();
+                if (result.success) {
+                    this.closeModal();
+                    window.location.reload();
+                } else if (result.errors) {
+                    this.displayErrors(result.errors);
+                }
+            } else {
+                console.error('Erreur HTTP:', response.status);
             }
         } catch (error) {
             console.error('Erreur:', error);
@@ -64,6 +72,30 @@ export default class extends Controller {
                 this.previewTarget.style.display = 'block';
             };
             reader.readAsDataURL(file);
+        }
+    }
+
+    clearErrors() {
+        const errorElements = this.formTarget.querySelectorAll('.invalid-feedback');
+        errorElements.forEach(element => element.remove());
+        
+        const formControls = this.formTarget.querySelectorAll('.form-control');
+        formControls.forEach(control => control.classList.remove('is-invalid'));
+    }
+
+    displayErrors(errors) {
+        for (const [fieldName, errorMessage] of Object.entries(errors)) {
+            const inputField = this.formTarget.querySelector(`[name="group_member[${fieldName}]"]`);
+            
+            if (inputField) {
+                inputField.classList.add('is-invalid');
+                
+                const errorElement = document.createElement('div');
+                errorElement.classList.add('invalid-feedback');
+                errorElement.textContent = errorMessage;
+                
+                inputField.parentNode.insertBefore(errorElement, inputField.nextSibling);
+            }
         }
     }
 }

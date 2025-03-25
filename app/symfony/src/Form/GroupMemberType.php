@@ -18,8 +18,17 @@ class GroupMemberType extends AbstractType
         $builder
             ->add('name', TextType::class, [
                 'constraints' => [
-                    new Assert\NotBlank(),
-                    new Assert\Length(['min' => 3, 'max' => 255]),
+                    new Assert\NotBlank(
+                        [
+                            'message' => 'app.group_member.form.name.not_blank',
+                        ]
+                    ),
+                    new Assert\Length([
+                        'min' => 3,
+                        'max' => 80,
+                        'minMessage' => 'app.group_member.form.name.min_length',
+                        'maxMessage' => 'app.group_member.form.name.max_length',
+                    ]),
                 ],
                 'attr' => [
                     'class' => 'form-control',

@@ -55,7 +55,7 @@ final class GroupMemberListController extends AbstractController
             if ($request->isXmlHttpRequest()) {
                 return $this->json([
                     'success' => true,
-                    'message' => $this->translator->trans('app.group-member-list.action.create.success'),
+                    'message' => $this->translator->trans('app.group_member_list.action.create.success'),
                 ]);
             }
 
@@ -94,14 +94,14 @@ final class GroupMemberListController extends AbstractController
         try {
             $file = $request->files->get('pictureFile');
             if (!$file) {
-                $this->addFlash('error', 'Aucun fichier reçu');
-                throw new \Exception('Aucun fichier reçu');
+                $this->addFlash('error', $this->translator->trans('app.group_member_list.upload_picture.error'));
+                throw new \Exception($this->translator->trans('app.group_member_list.upload_picture.error'));
             }
 
             $groupMember->setPictureFile($file);
             $this->entityManager->flush();
 
-            $this->addFlash('success', 'La photo a été mise à jour avec succès');
+            $this->addFlash('success', $this->translator->trans('app.group_member_list.upload_picture.success'));
 
             return $this->json([
                 'success' => true,
