@@ -17,7 +17,7 @@ class BudgetType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        $isEdit = $builder->getData() && $builder->getData()->getId() !== null;
+        $isEdit = $builder->getData() && null !== $builder->getData()->getId();
 
         if (!$isEdit) {
             $builder->add('amount', MoneyType::class, [
@@ -31,7 +31,7 @@ class BudgetType extends AbstractType
                     ]),
                 ],
             ]);
-        };
+        }
         $builder
             ->add('name', TextType::class, [
                 'label' => 'app.budget.form.name',

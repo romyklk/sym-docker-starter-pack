@@ -2,19 +2,19 @@
 
 namespace App\Controller\Middle;
 
-use App\Entity\User;
 use App\Entity\Budget;
 use App\Entity\Expense;
+use App\Entity\User;
 use App\Form\ExpenseType;
 use App\Manager\ExpenseManager;
-use App\Service\DocumentService;
 use App\Security\Voter\UserBudgetVoter;
+use App\Service\DocumentService;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Contracts\Translation\TranslatorInterface;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 #[Route('/middle/expense', name: 'app_middle_expense_')]
 #[IsGranted('VIEW_ENTITE')]
@@ -25,8 +25,8 @@ final class ExpenseController extends AbstractController
         public ExpenseManager $expenseManager,
         private DocumentService $documentService,
         private TranslatorInterface $translator,
-
-    ) {}
+    ) {
+    }
 
     #[Route('/document/{id}', name: 'document')]
     public function viewDocument(Expense $expense): Response
@@ -97,7 +97,7 @@ final class ExpenseController extends AbstractController
     public function confirmTransaction(Expense $expense, string $token, Request $request): Response
     {
         $session = $request->getSession();
-        $sessionKey = 'expense_confirmation_' . $expense->getId();
+        $sessionKey = 'expense_confirmation_'.$expense->getId();
         $sessionData = $session->get($sessionKey);
 
         if (!$sessionData || !is_array($sessionData)) {
@@ -133,7 +133,7 @@ final class ExpenseController extends AbstractController
     private function generateConfirmationToken(int $expenseId, Request $request): string
     {
         $token = bin2hex(random_bytes(16));
-        $sessionKey = 'expense_confirmation_' . $expenseId;
+        $sessionKey = 'expense_confirmation_'.$expenseId;
         $sessionData = [
             'token' => $token,
             'expires_at' => time() + 300,
