@@ -38,9 +38,13 @@ app:
 
 
     budget:
-        title: "Budget"
+        title: "Gestion de Budget"
+        detail: "Détails du budget"
+        list: "Liste des budgets"
         create: "Créer un budget"
+        edit: "Modifier le budget"
         cancel: "Annuler"
+        description: "Description du budget"
         period: "Période active"
         current_balance: "Solde actuel"
         total_expense: "Dépense totale"

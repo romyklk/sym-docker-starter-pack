@@ -48,8 +48,12 @@ app:
 
 
     budget:
-        title: "Budget"
+        title: "Budget Management"
+        detail: "Budget Details"
+        list: "Budget List"
+        edit: "Edit Budget"
         create: "Create a budget"
+        description: "Description of the budget"
         cancel: "Cancel"
         period: "Active period"
         current_balance: "Current balance"
