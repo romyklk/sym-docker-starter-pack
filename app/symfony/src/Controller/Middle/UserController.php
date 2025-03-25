@@ -70,20 +70,12 @@ final class UserController extends AbstractController
     public function getMembers(
         Request $request,
         #[MapEntity(mapping: ['token' => 'token'])] LinkRegister $linkRegister,
-        #[CurrentUser] ?UserInterface $currentUser,
     ): JsonResponse {
         if (!$request->isXmlHttpRequest()) {
             return new JsonResponse([
                 'success' => false,
                 'message' => $this->translator->trans('app.user.api.error.bad_request'),
             ], Response::HTTP_BAD_REQUEST);
-        }
-
-        if (!$currentUser) {
-            return new JsonResponse([
-                'success' => false,
-                'message' => $this->translator->trans('app.user.api.error.not_authenticated'),
-            ], Response::HTTP_UNAUTHORIZED);
         }
 
         try {
