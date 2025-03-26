@@ -241,7 +241,7 @@
 				<h3 class="rue">
 					{{ budget.entity.address.street }}<br>
 				</h3>
-				{{ budget.entity.address.postalCode | default('') ? '<h3 class="code-cp">' ~ budget.entity.address.postalCode ~ '</h3>' : '' }}
+				{{ (budget.entity.address.postalCode ? '<h3 class="code-cp">' ~ budget.entity.address.postalCode ~ '</h3>' : '') | raw }}
 
 				<h3 class="ville">{{ budget.entity.address.city }}</h3>
 
