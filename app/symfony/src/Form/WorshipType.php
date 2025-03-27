@@ -5,72 +5,201 @@ namespace App\Form;
 use App\Entity\Worship;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\DateTimeType;
-use Symfony\Component\Form\Extension\Core\Type\NumberType;
+use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Validator\Constraints\Callback;
+use Symfony\Component\Validator\Constraints\GreaterThanOrEqual;
+use Symfony\Component\Validator\Constraints\Image;
+use Symfony\Component\Validator\Constraints\Length;
+use Symfony\Component\Validator\Constraints\NotBlank;
+use Symfony\Component\Validator\Constraints\Type;
+use Symfony\Component\Validator\Context\ExecutionContextInterface;
+use Vich\UploaderBundle\Form\Type\VichFileType;
 
 class WorshipType extends AbstractType
 {
+    public function buildForm(FormBuilderInterface $builder, array $options): void
+    {
+        $builder
+            ->add('name', TextType::class, [
+                'label' => 'Nom du culte',
+                'attr' => ['placeholder' => 'Ex: Culte dominical'],
+                'constraints' => [
+                    new NotBlank(['message' => 'Le nom du culte ne peut pas être vide.']),
+                    new Length([
+                        'min' => 2,
+                        'max' => 255,
+                        'minMessage' => 'Le nom du culte doit contenir au moins {{ limit }} caractères.',
+                        'maxMessage' => 'Le nom du culte ne peut pas dépasser {{ limit }} caractères.',
+                    ]),
+                ],
+            ])
+            ->add('subtitle', TextType::class, [
+                'label' => 'Sous-titre',
+                'required' => false,
+                'attr' => ['placeholder' => 'Ex: Célébration spéciale'],
+                'constraints' => [
+                    new Length([
+                        'max' => 255,
+                        'maxMessage' => 'Le sous-titre ne peut pas dépasser {{ limit }} caractères.',
+                    ]),
+                ],
+            ])
+            ->add('startDate', DateTimeType::class, [
+                'label' => 'Date et heure de début',
+                'widget' => 'single_text',
+                'html5' => true,
+                'constraints' => [
+                    new NotBlank(['message' => 'La date de début est requise.']),
+                ],
+            ])
+            ->add('endDate', DateTimeType::class, [
+                'label' => 'Date et heure de fin',
+                'widget' => 'single_text',
+                'html5' => true,
+                'constraints' => [
+                    new NotBlank(['message' => 'La date de fin est requise.']),
+                    new Callback([$this, 'validateEndDate']),
+                ],
+            ])
+            ->add('theme', TextType::class, [
+                'label' => 'Thème',
+                'required' => false,
+                'attr' => ['placeholder' => 'Ex: La foi et la persévérance'],
+                'constraints' => [
+                    new Length([
+                        'max' => 255,
+                        'maxMessage' => 'Le thème ne peut pas dépasser {{ limit }} caractères.',
+                    ]),
+                ],
+            ])
+            ->add('subtheme', TextType::class, [
+                'label' => 'Sous-thème',
+                'required' => false,
+                'attr' => ['placeholder' => 'Ex: Construire sur le roc'],
+                'constraints' => [
+                    new Length([
+                        'max' => 255,
+                        'maxMessage' => 'Le sous-thème ne peut pas dépasser {{ limit }} caractères.',
+                    ]),
+                ],
+            ])
+            ->add('speaker', TextType::class, [
+                'label' => 'Prédicateur',
+                'required' => false,
+                'attr' => ['placeholder' => 'Ex: Pasteur André Martin'],
+                'constraints' => [
+                    new Length([
+                        'max' => 255,
+                        'maxMessage' => 'Le nom du prédicateur ne peut pas dépasser {{ limit }} caractères.',
+                    ]),
+                ],
+            ])
+            ->add('speakerPhotoFile', VichFileType::class, [
+                'label' => 'Photo du prédicateur',
+                'required' => false,
+                'allow_delete' => true,
+                'delete_label' => 'Supprimer la photo',
+                'download_uri' => false,
+                'attr' => [
+                    'class' => 'form-control-file',
+                    'accept' => 'image/*',
+                ],
+                'help' => 'Formats acceptés: JPG, PNG. Taille max: 2Mo',
+                'constraints' => [
+                    new Image([
+                        'maxSize' => '2M',
+                        'mimeTypes' => ['image/jpeg', 'image/jpg', 'image/png'],
+                        'mimeTypesMessage' => 'Veuillez télécharger une image valide (JPEG, JPG ou PNG)',
+                    ]),
+                ],
+            ])
+            ->add('leader', TextType::class, [
+                'label' => 'Modérateur',
+                'required' => false,
+                'attr' => ['placeholder' => 'Ex: Diacre Robert Leroy'],
+                'constraints' => [
+                    new Length([
+                        'max' => 255,
+                        'maxMessage' => 'Le nom du leader ne peut pas dépasser {{ limit }} caractères.',
+                    ]),
+                ],
+            ])
+            ->add('leaderPhotoFile', VichFileType::class, [
+                'label' => 'Photo du modérateur',
+                'required' => false,
+                'allow_delete' => true,
+                'delete_label' => 'Supprimer la photo',
+                'download_uri' => false,
+                'attr' => [
+                    'class' => 'form-control-file',
+                    'accept' => 'image/*',
+                ],
+                'help' => 'Formats acceptés: JPG, PNG. Taille max: 2Mo',
+                'constraints' => [
+                    new Image([
+                        'maxSize' => '2M',
+                        'mimeTypes' => ['image/jpeg', 'image/jpg', 'image/png'],
+                        'mimeTypesMessage' => 'Veuillez télécharger une image valide (JPEG, JPG ou PNG)',
+                    ]),
+                ],
+            ])
+            ->add('estimatedMembers', IntegerType::class, [
+                'label' => 'Nombre estimé de participants',
+                'required' => true,
+                'attr' => [
+                    'min' => 1,
+                    'placeholder' => 'Ex: 100',
+                    'value' => 1,
+                ],
+                'data' => 1,
+                'constraints' => [
+                    new NotBlank([
+                        'message' => 'Veuillez saisir le nombre estimé de participants.',
+                    ]),
+                    new Type([
+                        'type' => 'integer',
+                        'message' => 'Veuillez saisir un nombre entier.',
+                    ]),
+                    new GreaterThanOrEqual([
+                        'value' => 1,
+                        'message' => 'Le nombre doit être au moins égal à 1.',
+                    ]),
+                ],
+            ])
+            ->add('description', TextareaType::class, [
+                'label' => 'Description',
+                'required' => false,
+                'attr' => ['rows' => 4, 'placeholder' => 'Décrivez le contenu et les objectifs du culte...'],
+            ])
+        ;
+    }
+
+    public function validateEndDate(\DateTimeInterface $value, ExecutionContextInterface $context): void
+    {
+        $form = $context->getRoot();
+        $startDate = $form->get('startDate')->getData();
+
+        if (!$startDate) {
+            return;
+        }
+
+        $startTimestamp = $startDate->getTimestamp();
+        $endTimestamp = $value->getTimestamp();
+
+        if ($endTimestamp <= $startTimestamp) {
+            $context->buildViolation('La date de fin doit être ultérieure ou égale à la date de début.')
+                ->addViolation();
+        }
+    }
+
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
             'data_class' => Worship::class,
         ]);
-    }
-
-    public function buildForm(FormBuilderInterface $builder, array $options): void
-    {
-        $builder
-            ->add('name', TextType::class, [
-                'label' => 'form.worship.name',
-                'required' => true,
-            ])
-            ->add('subtitle', TextType::class, [
-                'label' => 'form.worship.subtitle',
-                'required' => true,
-            ])
-            ->add('startDate', DateTimeType::class, [
-                'label' => 'form.worship.startDate',
-                'widget' => 'single_text',
-            ])
-            ->add('endDate', DateTimeType::class, [
-                'label' => 'form.worship.endDate',
-                'widget' => 'single_text',
-            ])
-            ->add('description', TextareaType::class, [
-                'label' => 'form.worship.description',
-                'required' => false,
-            ])
-            ->add('theme', TextType::class, [
-                'label' => 'form.worship.theme',
-                'required' => false,
-            ])
-            ->add('subtheme', TextType::class, [
-                'label' => 'form.worship.subtheme',
-                'required' => false,
-            ])
-            ->add('speaker', TextType::class, [
-                'label' => 'form.worship.speaker',
-                'required' => false,
-            ])
-            ->add('leader', TextType::class, [
-                'label' => 'form.worship.leader',
-                'required' => false,
-            ])
-            ->add('estimatedMembers', NumberType::class, [
-                'label' => 'form.worship.estimatedMembers',
-                'html5' => true,
-            ])
-            ->add('speakerPhoto', TextType::class, [
-                'label' => 'form.worship.speakerPhoto',
-                'required' => false,
-            ])
-            ->add('leaderPhoto', TextType::class, [
-                'label' => 'form.worship.leaderPhoto',
-                'required' => false,
-            ])
-        ;
     }
 }
