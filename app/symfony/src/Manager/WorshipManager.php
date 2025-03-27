@@ -166,7 +166,7 @@ class WorshipManager extends BaseManager
     {
         $this->flashMessageService->addFlashMessage(
             FlashMessageService::TYPE_ERROR,
-            'Une erreur est survenue lors de la récupération des données: ' . $exception->getMessage()
+            'Une erreur est survenue lors de la récupération des données: '.$exception->getMessage()
         );
 
         list($currentUser, $userEntity) = $this->getUserAndEntity();
