@@ -7,6 +7,7 @@ use App\Entity\Worship;
 use App\Repository\WorshipRepository;
 use App\Service\FlashMessageService;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\QueryBuilder;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Request;
@@ -68,95 +69,132 @@ class WorshipManager extends BaseManager
     public function getFilteredAndPaginatedWorships(Request $request): array
     {
         try {
-            $worships = null;
-            $sort = 'w.createdAt';
-            $direction = 'desc';
-            $filters = [];
+            $filters = $this->extractFiltersFromRequest($request);
+            list($currentUser, $userEntity) = $this->getUserAndEntity();
+            list($sort, $direction) = $this->getSortingParameters($request);
 
-            $currentUser = $this->security->getUser();
-            $userEntity = null;
+            $queryBuilder = $this->worshipRepository->findFiltered($filters, $currentUser, $userEntity);
 
-            if ($currentUser instanceof User) {
-                $userEntity = $currentUser->getEntite();
-            }
+            $worships = $this->paginateResults($queryBuilder, $request);
 
-            $filters = [];
-
-            if ($request->query->has('upcoming')) {
-                $filters['upcoming'] = true;
-            } elseif ($request->query->has('ongoing')) {
-                $filters['ongoing'] = true;
-            } elseif ($request->query->has('past')) {
-                $filters['past'] = true;
-            } elseif ($request->query->has('thisMonth')) {
-                $filters['thisMonth'] = true;
-            }
-
-            if ($request->query->has('myWorships')) {
-                $filters['myWorships'] = true;
-            }
-
-            if ($request->query->has('search') && !empty($request->query->get('search'))) {
-                $filters['search'] = $request->query->get('search');
-            }
-
-            $sort = $request->query->get('sort', 'w.createdAt');
-            $direction = $request->query->get('direction', 'desc');
-
-            $user = null;
-            if ($currentUser instanceof User) {
-                $user = $currentUser;
-            }
-
-            $queryBuilder = $this->worshipRepository->findFiltered($filters, $user, $userEntity);
-
-            $worships = $this->paginator->paginate(
-                $queryBuilder,
-                $request->query->getInt('page', 1),
-                10,
-                [
-                    'defaultSortFieldName' => 'w.createdAt',
-                    'defaultSortDirection' => 'desc',
-                    'sortFieldParameterName' => 'sort',
-                    'sortDirectionParameterName' => 'direction',
-                ]
-            );
+            return [
+                'worships' => $worships,
+                'currentSort' => $sort,
+                'currentDirection' => $direction,
+                'filters' => $filters,
+            ];
         } catch (\Exception $e) {
-            $this->flashMessageService->addFlashMessage(
-                FlashMessageService::TYPE_ERROR,
-                'Une erreur est survenue lors de la récupération des données: '.$e->getMessage()
-            );
-
-            $currentUser = $this->security->getUser();
-            $userEntity = null;
-
-            if ($currentUser instanceof User) {
-                $userEntity = $currentUser->getEntite();
-            }
-
-            $queryBuilder = $this->worshipRepository->createQueryBuilder('w');
-
-            if ($currentUser instanceof User && $userEntity) {
-                $queryBuilder->andWhere('w.entity = :entity')
-                    ->setParameter('entity', $userEntity);
-            }
-
-            $worships = $this->paginator->paginate(
-                $queryBuilder,
-                $request->query->getInt('page', 1),
-                10
-            );
-
-            $sort = 'w.createdAt';
-            $direction = 'desc';
-            $filters = [];
+            return $this->handleException($e, $request);
         }
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function extractFiltersFromRequest(Request $request): array
+    {
+        $filters = [];
+
+        foreach (['upcoming', 'ongoing', 'past', 'thisMonth'] as $timeFilter) {
+            if ($request->query->has($timeFilter)) {
+                $filters[$timeFilter] = true;
+                break;
+            }
+        }
+
+        if ($request->query->has('myWorships')) {
+            $filters['myWorships'] = true;
+        }
+
+        if ($request->query->has('search') && !empty($request->query->get('search'))) {
+            $filters['search'] = $request->query->get('search');
+        }
+
+        return $filters;
+    }
+
+    /**
+     * @return array{0: ?User, 1: ?object}
+     */
+    private function getUserAndEntity(): array
+    {
+        $currentUser = $this->security->getUser();
+        $userEntity = null;
+
+        if ($currentUser instanceof User) {
+            $userEntity = $currentUser->getEntite();
+
+            return [$currentUser, $userEntity];
+        }
+
+        return [null, null];
+    }
+
+    /**
+     * @return array{0: string, 1: string}
+     */
+    private function getSortingParameters(Request $request): array
+    {
+        $sort = $request->query->get('sort', 'w.createdAt');
+        $direction = $request->query->get('direction', 'desc');
+
+        return [$sort, $direction];
+    }
+
+    /**
+     * @return \Knp\Component\Pager\Pagination\PaginationInterface<int, Worship>
+     */
+    private function paginateResults(QueryBuilder $queryBuilder, Request $request)
+    {
+        return $this->paginator->paginate(
+            $queryBuilder,
+            $request->query->getInt('page', 1),
+            10,
+            [
+                'defaultSortFieldName' => 'w.createdAt',
+                'defaultSortDirection' => 'desc',
+                'sortFieldParameterName' => 'sort',
+                'sortDirectionParameterName' => 'direction',
+            ]
+        );
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function handleException(\Exception $exception, Request $request): array
+    {
+        $this->flashMessageService->addFlashMessage(
+            FlashMessageService::TYPE_ERROR,
+            'Une erreur est survenue lors de la récupération des données: ' . $exception->getMessage()
+        );
+
+        list($currentUser, $userEntity) = $this->getUserAndEntity();
+        $queryBuilder = $this->createFallbackQueryBuilder($currentUser, $userEntity);
+
+        $worships = $this->paginator->paginate(
+            $queryBuilder,
+            $request->query->getInt('page', 1),
+            10
+        );
 
         return [
             'worships' => $worships,
-            'currentSort' => $sort,
-            'currentDirection' => $direction,
-            'filters' => $filters,
+            'currentSort' => 'w.createdAt',
+            'currentDirection' => 'desc',
+            'filters' => [],
         ];
+    }
+
+    private function createFallbackQueryBuilder(?User $currentUser, ?object $userEntity): QueryBuilder
+    {
+        $queryBuilder = $this->worshipRepository->createQueryBuilder('w');
+
+        if ($currentUser instanceof User && $userEntity) {
+            $queryBuilder->andWhere('w.entity = :entity')
+                ->setParameter('entity', $userEntity);
+        }
+
+        return $queryBuilder;
     }
 }

@@ -66,7 +66,6 @@ final class WorshipController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $this->worshipManager->update($worship);
 
-            // return $this->redirectToRoute('app_middle_worship_edit', ['id' => $worship->getId()], Response::HTTP_SEE_OTHER);
             return $this->redirectToRoute('app_middle_worship_index', [], Response::HTTP_SEE_OTHER);
         }
 
@@ -88,16 +87,6 @@ final class WorshipController extends AbstractController
             'formInvite' => $formInvite,
         ]);
     }
-
-    /*     #[Route('/{id}', name: 'delete', methods: ['GET', 'POST'])]
-    public function delete(Request $request, Worship $worship): Response
-    {
-        if ($this->isCsrfTokenValid('delete'.$worship->getId(), $request->getPayload()->getString('_token'))) {
-            $this->worshipManager->delete($worship);
-        }
-
-        return $this->redirectToRoute('app_middle_worship_index', [], Response::HTTP_SEE_OTHER);
-    } */
 
     #[Route('/{id}/invite', name: 'invite_delete', methods: ['GET', 'POST'])]
     public function invite_delete(Request $request, Invite $invite): Response
