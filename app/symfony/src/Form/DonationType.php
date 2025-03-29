@@ -10,11 +10,16 @@ use App\Entity\Worship;
 use App\Repository\WorshipRepository;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\Extension\Core\Type\NumberType;
+use Symfony\Component\Form\Extension\Core\Type\DateType;
+use Symfony\Component\Form\Extension\Core\Type\MoneyType;
+use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
+use Symfony\Component\Validator\Constraints\Length;
+use Symfony\Component\Validator\Constraints\NotBlank;
+use Symfony\Component\Validator\Constraints\Positive;
 
 class DonationType extends AbstractType
 {
@@ -51,21 +56,53 @@ class DonationType extends AbstractType
                 'label' => 'Nom',
                 'attr' => [
                     'class' => 'form-control',
+                    'placeholder' => 'Nom du donateur',
+                ],
+                'constraints' => [
+                    new NotBlank([
+                        'message' => 'Le nom du donateur est obligatoire',
+                    ]),
+                    new Length([
+                        'min' => 2,
+                        'max' => 100,
+                        'minMessage' => 'Le nom doit contenir au moins {{ limit }} caractères',
+                        'maxMessage' => 'Le nom ne peut pas dépasser {{ limit }} caractères',
+                    ]),
                 ],
             ])
-            ->add('note', TextType::class, [
+            ->add('note', TextareaType::class, [
                 'label' => 'Note',
                 'attr' => [
                     'class' => 'form-control',
+                    'placeholder' => 'Description ou informations supplémentaires',
+                    'rows' => 3,
+                ],
+                'required' => false,
+                'constraints' => [
+                    new Length([
+                        'max' => 255,
+                        'maxMessage' => 'La note ne peut pas dépasser {{ limit }} caractères',
+                    ]),
                 ],
             ])
-            ->add('amount', NumberType::class, [
-                'label' => 'Montant',
+            ->add('amount', MoneyType::class, [
+                'label' => 'Montant du don',
                 'attr' => [
                     'class' => 'form-control',
+                    'placeholder' => 'Montant du don',
+                ],
+                'html5' => true,
+                'constraints' => [
+                    new NotBlank([
+                        'message' => 'Le montant est obligatoire',
+                    ]),
+                    new Positive([
+                        'message' => 'Le montant doit être supérieur à zéro',
+                    ]),
                 ],
             ])
-            ->add('dateDonation', null, [
+            ->add('dateDonation', DateType::class, [
+                'label' => 'Date du don',
                 'widget' => 'single_text',
                 'attr' => [
                     'class' => 'form-control',
@@ -74,7 +111,7 @@ class DonationType extends AbstractType
             ->add('typeOperation', EntityType::class, [
                 'class' => TypeOperation::class,
                 'choice_label' => function (TypeOperation $typeOperation) {
-                    return sprintf('%s', 'type_operation.'.$typeOperation->getName());
+                    return $typeOperation->getName();
                 },
                 'choice_value' => 'name',
                 'attr' => [
@@ -84,7 +121,7 @@ class DonationType extends AbstractType
             ->add('typeDonation', EntityType::class, [
                 'class' => TypeDonation::class,
                 'choice_label' => function (TypeDonation $typeDonation) {
-                    return sprintf('%s', 'type_donation.'.$typeDonation->getName());
+                    return $typeDonation->getName();
                 },
                 'choice_value' => 'name',
                 'attr' => [
@@ -108,8 +145,7 @@ class DonationType extends AbstractType
                             ->setParameter('entite', $entite)
                         ;
                     },
-                ])
-            ;
+                ]);
         }
     }
 }
