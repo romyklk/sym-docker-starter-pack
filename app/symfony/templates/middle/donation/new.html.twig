@@ -1,23 +1,149 @@
 {% extends 'base_app.html.twig' %}
 
-{% block title %}New Donation{% endblock %}
+{% block title %}Nouveau don
+{% endblock %}
 
 {% block content %}
-    <div class="row">
-        {{ include('layouts/_flash_messages.html.twig') }}
+    <div class="donation__form-page">
+        <div class="row">
+            {{ include('layouts/_flash_messages.html.twig') }}
+        </div>
+
+        <div class="donation__form-header mb-4">
+            <div class="col-md-8">
+                <h1 class="donation__form-page-title">{{ 'donation.new.title'|trans }}</h1>
+                <div class="donation__form-page-title-underline"></div>
+                <p class="donation__form-page-subtitle text-muted">Complétez le formulaire pour ajouter un nouveau don</p>
+            </div>
+            <div class="col-md-4 text-right">
+                <a class="btn donation__form-back-btn" href="{{ path('app_middle_donation_index') }}">
+                    <i class="fa fa-arrow-left mr-2"></i>
+                    {{ 'app.btn.back'|trans }}
+                </a>
+            </div>
+        </div>
+
+        <div class="card donation__form-page-card">
+            <div class="card-body">
+                <div class="donation__form-icon-container">
+                    <div class="donation__form-icon">
+                        <i class="fa fa-hand-holding-heart"></i>
+                    </div>
+                </div>
+                {{ include('middle/donation/_form.html.twig') }}
+            </div>
+        </div>
     </div>
 
-    <div class="row mb-3">
-        <div class="col-md-9">
-            <h1>{{ 'donation.new.title'|trans }}</h1>
-        </div>
-        <div class="col-md-3">
-            <a class="btn btn-dark" href="{{ path('app_middle_donation_index') }}">
-                <i class="fa fa-arrow-left"></i>
-                {{ 'app.btn.back'|trans }}
-            </a>
-        </div>
-    </div>
+    <style>
+        .donation__form-page {
+            padding: 25px 15px;
+            background-color: #f9fafc;
+        }
 
-    {{ include('middle/donation/_form.html.twig') }}
+        .donation__form-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+
+        .donation__form-page-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #2d3748;
+            position: relative;
+        }
+
+        .donation__form-page-title-underline {
+            width: 70px;
+            height: 4px;
+            background: linear-gradient(90deg, #4a6cf7, #6a91f8);
+            border-radius: 2px;
+            margin-bottom: 15px;
+        }
+
+        .donation__form-page-subtitle {
+            font-size: 1.1rem;
+            color: #64748b;
+            margin-bottom: 0;
+        }
+
+        .donation__form-back-btn {
+            border: 1px solid #e2e8f0;
+            color: #4a5568;
+            background-color: white;
+            border-radius: 8px;
+            padding: 10px 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .donation__form-back-btn:hover {
+            background-color: var(--red);
+            border-color: #ef4444;
+            color: white;
+
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
+        }
+
+        .donation__form-page-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            background-color: white;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .donation__form-page-card:hover {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+            transform: translateY(-3px);
+        }
+
+        .donation__form-icon-container {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .donation__form-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4a6cf7, #6a91f8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: 0 8px 15px rgba(74, 108, 247, 0.25);
+            margin-top: -45px;
+        }
+
+        @media(max-width: 767px) {
+            .donation__form-header {
+                flex-direction: column;
+            }
+
+            .donation__form-page-title {
+                font-size: 1.8rem;
+            }
+
+            .donation__form-back-btn {
+                margin-top: 15px;
+                align-self: flex-start;
+            }
+
+            .col-md-4.text-right {
+                text-align: left !important;
+                margin-top: 1rem;
+            }
+        }
+    </style>
 {% endblock %}
