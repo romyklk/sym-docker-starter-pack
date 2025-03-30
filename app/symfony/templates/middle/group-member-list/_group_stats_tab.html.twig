@@ -1,6 +1,6 @@
 {% if stats.totalMembers > 0 %}
     <section>
-        <h3 class="group__management-title">Statistiques</h3>
+        <h3 class="group__management-title">{{ 'app.group_member_list.stats.title'|trans }}</h3>
         <div class="group__stats">
             <div class="group__stats-grid">
                 <div class="group__stats-card">
@@ -8,7 +8,7 @@
                         <i class="fas fa-users"></i>
                     </div>
                     <div class="group__stats-info">
-                        <h3 class="group__stats-title">Total Membres</h3>
+                        <h3 class="group__stats-title">{{ 'app.group_member_list.stats.total_members'|trans }}</h3>
                         <p class="group__stats-value">{{ stats.totalMembers }}</p>
                     </div>
                 </div>
@@ -18,7 +18,7 @@
                         <i class="fas fa-user-check"></i>
                     </div>
                     <div class="group__stats-info">
-                        <h3 class="group__stats-title">Membres Actifs</h3>
+                        <h3 class="group__stats-title">{{ 'app.group_member_list.stats.active_members'|trans }}</h3>
                         <p class="group__stats-value">{{ stats.activeMembers }}</p>
                     </div>
                 </div>
@@ -28,7 +28,7 @@
                         <i class="fas fa-user-plus"></i>
                     </div>
                     <div class="group__stats-info">
-                        <h3 class="group__stats-title">Nouveaux ce mois</h3>
+                        <h3 class="group__stats-title">{{ 'app.group_member_list.stats.new_members'|trans }}</h3>
                         <p class="group__stats-value">{{ stats.newMembers }}</p>
                     </div>
                 </div>
@@ -38,7 +38,7 @@
                         <i class="fas fa-venus-mars"></i>
                     </div>
                     <div class="group__stats-info">
-                        <h3 class="group__stats-title">Répartition H/F</h3>
+                        <h3 class="group__stats-title">{{ 'app.group_member_list.stats.gender_ratio'|trans }}</h3>
                         <p class="group__stats-value">{{ stats.genderRatio }}%</p>
                     </div>
                 </div>

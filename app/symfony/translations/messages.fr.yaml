@@ -548,14 +548,27 @@ app:
         dashboard: "Tableau de bord"
         account: "Mon profil"
 
-    group-member:
+    group_member:
         title: "Gestion des groupes"
         title_edit: "Gestion des groupes"
+        create:
+            success: "Le groupe a été créé avec succès"
+            error: "Erreur lors de la création du groupe"
+        delete:
+            success: "Le groupe a été supprimé avec succès"
+            error: "Erreur lors de la suppression du groupe"
         btn:
             show_form: "Ajouter un groupe"
             add: "Ajouter"
             edit: "Modifier"
             delete: "Supprimer"
+            cancel: "Annuler"
+        form:
+            name: "Nom du groupe"
+            placeholder: "Communauté de foi"
+            description: "Description du groupe"
+            placeholder_description: "Description du groupe"
+
         group:
             list: "Membres"
             name: "Nom du groupe"
@@ -567,12 +580,15 @@ app:
             label: "Photo de profil du groupe"
             help: "Cliquez ou déposez votre photo ici"
             delete: "Supprimer la photo du groupe"
-    group-member-list:
+    group_member_list:
             title: "Groupes"
-            table-header:
+            table_header:
                 member: "Liste des membres"
             btn:
                 add: "Ajouter au groupe"
+            upload_picture:
+                success: "La photo du membre a été téléchargée avec succès"
+                error: "Erreur lors du téléchargement de la photo du membre"
             action:
                     create:
                         success : "Le membre a bien été ajouté au groupe"
@@ -586,7 +602,38 @@ app:
                         success: "Le membre a bien été mis à jour"
                         error: "Erreur lors de la mise à jour du membre"
                         warning: "Ce membre n'est pas dans le groupe"
-
+            modal:
+                title: "Vous confirmez la suppression du membre ?"
+                text: "Cette action est irréversible."
+                cancel: "Annuler"
+                confirm: "Supprimer"
+            tab:
+                gestion: "Gestion"
+                message: "Messages"
+                member: "Membres"
+            stats:
+                title: "Statistiques"
+                totalMembers: "Nombre total de membres"
+                active_members: "Nombre de membres actifs"
+                new_members: "Nombre de nouveaux membres"
+                gender_ratio: "Ratio genre"
+            form:
+                btn: "Ajouter un membre"
+                cancel: "Annuler"
+                submit: "Ajouter"
+            edit:
+                title: "Modifier le groupe"
+                group_name: "Nom du groupe"
+                description: "Description du groupe"
+                save: "Enregistrer"
+                cancel: "Annuler"
+                assigned_to: "Gérer par "
+                created_at: "Créé le"
+            delete:
+                title: "Vous confirmez la suppression du groupe "
+                text: "Cette action est irréversible."
+                cancel: "Annuler"
+                confirm: "Supprimer"
 
 
 form:

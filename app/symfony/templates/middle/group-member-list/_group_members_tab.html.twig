@@ -4,7 +4,7 @@
             <h3 class="group__members-title">{{ groupMember.name }}</h3>
             <button type="button" class="group__members-action-btn" data-action="member-selector#openModal">
                 <i class="mdi mdi-plus"></i>
-                <span>Ajouter un membre</span>
+                <span>{{ 'app.group_member_list.form.btn'|trans }}</span>
             </button>
         </div>
 
@@ -12,7 +12,7 @@
         <div class="group__members-modal" data-member-selector-target="modal">
             <div class="group__members-modal-content">
                 <div class="group__members-modal-header">
-                    <h4 class="group__members-modal-title">Ajouter un membre</h4>
+                    <h4 class="group__members-modal-title">{{ 'app.group_member_list.form.btn'|trans }}</h4>
                     <button type="button" class="group__members-modal-close" data-action="member-selector#closeModal">
                         <i class="mdi mdi-close"></i>
                     </button>
@@ -30,11 +30,11 @@
                     </div>
                     <div class="group__members-modal-footer">
                         <button type="button" class="group__members-btn group__members-btn--cancel" data-action="member-selector#closeModal">
-                            Annuler
+                            {{ 'app.group_member_list.form.cancel'|trans }}
                         </button>
                         <button type="submit" class="group__members-btn group__members-btn--submit">
                             <i class="mdi mdi-check"></i>
-                            Ajouter
+                            {{ 'app.group_member_list.form.submit'|trans }}
                         </button>
                     </div>
                     {{ form_end(form) }}

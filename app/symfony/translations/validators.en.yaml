@@ -29,3 +29,10 @@ app:
                 invalid: "The expiration date must be greater than or equal to today"
             category_fonction:
                 required: "You must select a category"
+
+    group_member:
+        form:
+            name:
+                not_blank: "The group member name is required"
+                min_length: "The group member name must be at least {{ limit }} characters long"
+                max_length: "The group member name cannot exceed {{ limit }} characters"

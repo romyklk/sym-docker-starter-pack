@@ -73,11 +73,11 @@ class GroupMemberListManager extends BaseManager
     public function create(GroupMemberList $groupMemberList): void
     {
         if ($this->groupMemberListRepository->ifMemberIsset($groupMemberList->getGroupe(), $groupMemberList->getMember())) {
-            $this->flashMessageService->addFlashMessage(FlashMessageService::TYPE_WARNING, 'app.group-member-list.action.create.warning');
+            $this->flashMessageService->addFlashMessage(FlashMessageService::TYPE_WARNING, 'app.group_member_list.action.create.warning');
         } else {
             $this->entityManager->persist($groupMemberList);
             $this->entityManager->flush();
-            $this->flashMessageService->addFlashMessage(FlashMessageService::TYPE_SUCCESS, 'app.group-member-list.action.create.success');
+            $this->flashMessageService->addFlashMessage(FlashMessageService::TYPE_SUCCESS, 'app.group_member_list.action.create.success');
         }
     }
 
@@ -85,7 +85,7 @@ class GroupMemberListManager extends BaseManager
     {
         $this->entityManager->flush();
 
-        $this->flashMessageService->addFlashMessage(FlashMessageService::TYPE_SUCCESS, 'app.group-member-list.action.update.success');
+        $this->flashMessageService->addFlashMessage(FlashMessageService::TYPE_SUCCESS, 'app.group_member_list.action.update.success');
     }
 
     public function delete(GroupMemberList $groupMemberList): void
@@ -93,7 +93,7 @@ class GroupMemberListManager extends BaseManager
         $this->entityManager->remove($groupMemberList);
         $this->entityManager->flush();
 
-        $this->flashMessageService->addFlashMessage(FlashMessageService::TYPE_SUCCESS, 'app.group-member-list.action.delete.success');
+        $this->flashMessageService->addFlashMessage(FlashMessageService::TYPE_SUCCESS, 'app.group_member_list.action.delete.success');
     }
 
     /**
