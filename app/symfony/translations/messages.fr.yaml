@@ -1,5 +1,7 @@
 app:
-    expense: 
+    dashboard:
+        title: "Tableau de bord"
+       
         flashMessage: 
             withdraw: "La dépense a été enregistrée avec succès"
         error:

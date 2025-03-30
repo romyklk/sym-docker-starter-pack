@@ -1,4 +1,7 @@
 app:
+    dashboard:
+        title: "Dashboard"
+        
     expense: 
         flashMessage: 
             withdraw: "Expense recorded successfully"
