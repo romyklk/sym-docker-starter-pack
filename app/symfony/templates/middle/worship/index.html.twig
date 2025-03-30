@@ -1,66 +1,831 @@
 {% extends 'base_app.html.twig' %}
 
-{% block title %}{{ 'worship.index.title'|trans }}{% endblock %}
+{% block title %}
+    {{ 'worship.index.title'|trans }}
+{% endblock %}
 
-{% block content %}
-    <div class="row">
-        {{ include('layouts/_flash_messages.html.twig') }}
-    </div>
+{% block stylesheets %}
+    {{ parent() }}
+    <style>:root
+    {
+        --worship-primary: var(--primary);
+        --worship-secondary: var(--secondary);
+        --worship-success: var(--success);
+        --worship-warning: var(--warning);
+        --worship-shadow-hover: 0 8px 24px rgba(149, 100, 230, 0.15);
+        --worship-gradient-primary: linear-gradient(135deg, #9e6de0 0%, #6a4cac 100%);
+        --worship-gradient-secondary: linear-gradient(135deg, #6493fa 0%, #4a7bdd 100%);
+        --worship-transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+        --worship-card-height: 380px;
+        --worship-header-height: 120px;
+        --worship-body-height: 170px;
+        --worship-footer-height: 54px;
+    }
 
-    <div class="row mb-3">
-        <div class="col-md-9">
-            <h1>{{ 'worship.index.title'|trans }}</h1>
+    .worship {
+        margin-bottom: 2rem;
+    }
+
+    /* En-tête de la section */
+    .worship__header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        position: relative;
+    }
+
+    .worship__header:after {
+        content: "";
+        position: absolute;
+        bottom: -0.75rem;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        background: linear-gradient(to right, var(--worship-primary), transparent);
+    }
+
+    .worship__title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--text-dark);
+        margin: 0;
+        position: relative;
+        padding-left: 0.75rem;
+    }
+
+    .worship__title:before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 15%;
+        height: 70%;
+        width: 3px;
+        border-radius: 3px;
+        background: var(--worship-primary);
+    }
+
+    .worship__add-button {
+        padding: 0.5rem 1rem;
+        border-radius: 50px;
+        transition: var(--worship-transition);
+        background: var(--worship-gradient-primary);
+        border: none;
+        color: white;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.85rem;
+        box-shadow: 0 3px 8px rgba(149, 100, 230, 0.2);
+    }
+
+    .worship__add-button:hover {
+        box-shadow: 0 5px 15px rgba(149, 100, 230, 0.3);
+        transform: translateY(-2px);
+        text-decoration: none;
+        color: white;
+    }
+
+    .worship__add-button i {
+        font-size: 0.75rem;
+    }
+
+    /* Filtres */
+    .worship__filters {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 1.5rem;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .worship__filter {
+        border: none;
+        background: transparent;
+        border-radius: 50px;
+        padding: 0.4rem 0.75rem;
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        transition: var(--worship-transition);
+        position: relative;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .worship__filter:before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        border-radius: 50px;
+        background: var(--gray-bg);
+        z-index: -1;
+        transition: var(--worship-transition);
+    }
+
+    .worship__filter:hover:before,
+    .worship__filter--active:before {
+        background: var(--worship-primary);
+    }
+
+    .worship__filter:hover,
+    .worship__filter--active {
+        color: white;
+        text-decoration: none;
+    }
+
+    /* Options de tri */
+    .worship__header-actions {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .worship__sort-options {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.8rem;
+    }
+
+    .worship__sort-options span {
+        color: var(--text-muted);
+    }
+
+    .worship__sort-link {
+        padding: 0.25rem 0.5rem;
+        border-radius: 4px;
+        color: var(--text-dark);
+        transition: var(--worship-transition);
+    }
+
+    .worship__sort-link:hover,
+    .worship__sort-link.active {
+        background-color: var(--gray-bg);
+        color: var(--worship-primary);
+        text-decoration: none;
+    }
+
+    /* Recherche */
+    .worship__search {
+        margin-left: auto;
+        max-width: 250px;
+    }
+
+    .worship__search-form .input-group {
+        border-radius: 50px;
+        overflow: hidden;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+
+    .worship__search-form .form-control {
+        border-top-left-radius: 50px;
+        border-bottom-left-radius: 50px;
+        border: 1px solid #e5e7eb;
+        border-right: none;
+        padding-left: 1rem;
+    }
+
+    .worship__search-form .btn {
+        border-top-right-radius: 50px;
+        border-bottom-right-radius: 50px;
+        background: var(--worship-gradient-primary);
+        border: none;
+        padding-right: 1rem;
+    }
+
+    /* Grille des cartes - exactement 2 par ligne */
+    .worship__grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    /* Carte de culte avec système de flip */
+    .worship-card-container {
+        position: relative;
+        height: var(--worship-card-height);
+        perspective: 1000px;
+    }
+
+    /* Checkbox caché pour gérer le flip */
+    .worship-card-flip {
+        position: absolute;
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    /* Le conteneur de la carte */
+    .worship-card {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+        transition: transform 0.8s;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    /* Style des faces avant et arrière */
+    .worship-card__front,
+    .worship-card__back {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #fff;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* La face arrière est retournée initialement */
+    .worship-card__back {
+        transform: rotateY(180deg);
+    }
+
+    /* Quand la checkbox est cochée, on retourne la carte */
+    .worship-card-flip:checked + .worship-card {
+        transform: rotateY(180deg);
+    }
+
+    /* Hover effect sur la carte */
+    .worship-card:hover {
+        box-shadow: var(--worship-shadow-hover);
+    }
+
+    /* En-tête de carte avec hauteur fixe */
+    .worship-card__header {
+        padding: 1.2rem;
+        background: var(--worship-gradient-primary);
+        color: white;
+        position: relative;
+        height: var(--worship-header-height);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .worship-card__header:before {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: 60px;
+        height: 60px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 100% 0 0 0;
+    }
+
+    /* Corps de carte avec hauteur fixe */
+    .worship-card__body {
+        padding: 1.2rem;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        height: var(--worship-body-height);
+        overflow: hidden;
+    }
+
+    /* Pied de carte avec hauteur fixe */
+    .worship-card__footer {
+        padding: 0.75rem 1.2rem;
+        background-color: rgba(246, 247, 251, 0.5);
+        display: flex;
+        justify-content: space-between;
+        gap: 0.5rem;
+        border-top: 1px solid rgba(229, 231, 235, 0.5);
+        height: var(--worship-footer-height);
+    }
+
+    /* Styles pour l'ID de la carte */
+    .worship-card__id {
+        position: absolute;
+        top: 0.5rem;
+        right: 0.5rem;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(5px);
+        -webkit-backdrop-filter: blur(5px);
+        border-radius: 50px;
+        padding: 0.15rem 0.5rem;
+        font-size: 0.7rem;
+        font-weight: 500;
+    }
+
+    /* Styles pour le titre et sous-titre */
+    .worship-card__title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin: 0;
+        padding-right: 1.5rem;
+        line-height: 1.3;
+    }
+
+    .worship-card__subtitle {
+        font-size: 0.8rem;
+        opacity: 0.85;
+        margin-top: 0.25rem;
+        font-weight: 400;
+    }
+
+    /* Styles pour les dates */
+    .worship-card__dates {
+        margin-top: auto;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        font-size: 0.75rem;
+    }
+
+    .worship-card__date-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        background: rgba(255, 255, 255, 0.15);
+        padding: 0.25rem 0.5rem;
+        border-radius: 50px;
+    }
+
+    .worship-card__date-item i {
+        font-size: 0.7rem;
+    }
+
+    /* Styles pour les informations */
+    .worship-card__info-row {
+        display: flex;
+        flex-wrap: wrap;
+        margin-bottom: 0.5rem;
+        gap: 0.5rem;
+    }
+
+    .worship-card__info {
+        margin-bottom: 0.25rem;
+        display: inline-flex;
+        align-items: center;
+        flex: 1 0 45%;
+        min-width: 120px;
+        font-size: 0.8rem;
+    }
+
+    .worship-card:hover .worship-card__info i {
+        transform: scale(1.15);
+        color: var(--indigo);
+    }
+
+    .worship-card__info i {
+        margin-right: 0.5rem;
+        color: var(--text-muted);
+        width: 14px;
+        text-align: center;
+        transition: transform 0.3s ease;
+    }
+
+    /* Photos des intervenants */
+    .worship-card__people {
+        margin-top: auto;
+        display: flex;
+        gap: 1rem;
+        justify-content: space-between;
+    }
+
+    .worship-card__person {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .worship-card__person-photo {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background-size: cover;
+        background-position: center;
+        margin-bottom: 0.3rem;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        border: 2px solid #fff;
+    }
+
+    .worship-card__person-photo.speaker {
+        border-color: var(--worship-primary);
+    }
+
+    .worship-card__person-photo.leader {
+        border-color: var(--success);
+    }
+
+    .worship-card__person-photo.no-photo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--gray-bg);
+    }
+
+    .worship-card__person-photo.no-photo i {
+        font-size: 1rem;
+        color: var(--text-muted);
+    }
+
+    .worship-card__person-role {
+        font-size: 0.65rem;
+        color: var(--text-muted);
+    }
+
+    .worship-card__person-name {
+        font-size: 0.75rem;
+        font-weight: 500;
+        width: 100%;
+        max-width: 180px;
+        white-space: nowrap;
+        overflow: hidden;
+        /*text-overflow: ellipsis;*/
+    }
+
+    /* Bouton de détail qui déclenche le flip */
+    .worship-card__details-btn {
+        margin: 0 auto;
+        background: var(--gray-bg);
+        border: none;
+        border-radius: 50px;
+        color: var(--worship-primary);
+        font-size: 0.75rem;
+        padding: 0.4rem 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+        cursor: pointer;
+        transition: var(--worship-transition);
+    }
+
+    .worship-card__details-btn:hover {
+        background: var(--worship-primary);
+        color: white;
+    }
+
+    /* Face arrière de la carte */
+    .worship-card__back-header {
+        padding: 1.2rem;
+        background: var(--worship-gradient-secondary);
+        color: white;
+        position: relative;
+        height: var(--worship-header-height);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .worship-card__back-title {
+        font-size: 1.2rem;
+        font-weight: 600;
+        text-align: center;
+    }
+
+    .worship-card__back-body {
+        padding: 1.2rem;
+        flex: 1;
+        overflow-y: auto;
+        height: var(--worship-body-height);
+    }
+
+    .worship-card__back-section {
+        margin-bottom: 1rem;
+    }
+
+    .worship-card__back-section-title {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        color: var(--indigo);
+        font-weight: 700;
+        margin-bottom: 0.3rem;
+        padding-bottom: 0.2rem;
+
+    }
+
+    .worship-card__back-content {
+        font-size: 0.85rem;
+    }
+
+    .worship-card__back-footer {
+        padding: 0.75rem 1.2rem;
+        background-color: rgba(246, 247, 251, 0.5);
+        display: flex;
+        justify-content: center;
+        border-top: 1px solid rgba(229, 231, 235, 0.5);
+        height: var(--worship-footer-height);
+    }
+
+    /* Bouton pour revenir à la face avant */
+    .worship-card__back-btn {
+        background: var(--gray-bg);
+        border: none;
+        border-radius: 50px;
+        color: var(--worship-primary);
+        font-size: 0.75rem;
+        padding: 0.4rem 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+        cursor: pointer;
+        transition: var(--worship-transition);
+    }
+
+    .worship-card__back-btn:hover {
+        background: var(--worship-primary);
+        color: white;
+    }
+
+    /* Boutons d'action */
+    .worship-card__btn-group {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .worship-card__btn {
+        border-radius: 6px;
+        padding: 0.35rem 0.6rem;
+        font-size: 0.75rem;
+        transition: var(--worship-transition);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .worship-card__btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+        text-decoration: none;
+    }
+
+    .worship-card__btn--edit {
+        background: var(--worship-gradient-secondary);
+        color: white;
+        border: none;
+    }
+
+    .worship-card__btn--edit:hover {
+        color: white;
+    }
+
+    .worship-card__btn--members {
+        background: white;
+        color: var(--success);
+        border: 1px solid var(--success);
+    }
+
+    .worship-card__btn--members:hover {
+        background: var(--success);
+        color: white;
+    }
+
+    .worship-card__btn--donation {
+        background: white;
+        color: var(--warning);
+        border: 1px solid var(--warning);
+    }
+
+    .worship-card__btn--donation:hover {
+        background: var(--warning);
+        color: white;
+    }
+
+    .worship-card__btn i {
+        font-size: 0.7rem;
+    }
+
+    /* État vide */
+    .worship__empty {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 2.5rem 1.5rem;
+        background: linear-gradient(135deg, #f8f9fa 0%, #f0f1f5 100%);
+        border-radius: 12px;
+        color: var(--text-muted);
+        border: 1px dashed rgba(149, 100, 230, 0.2);
+    }
+
+    .worship__empty-icon {
+        font-size: 2.5rem;
+        color: var(--worship-primary);
+        margin-bottom: 1rem;
+        opacity: 0.6;
+    }
+
+    .worship__empty h3 {
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+        color: var(--text-dark);
+    }
+
+    .worship__empty p:last-child {
+        font-size: 0.85rem;
+        margin-top: 1rem;
+        color: var(--worship-primary);
+    }
+
+    @media(max-width: 992px) {
+        .worship__grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media(max-width: 768px) {
+        .worship__header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .worship__add-button {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .worship-card__footer {
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+
+        .worship-card__btn-group {
+            width: 100%;
+            justify-content: space-between;
+        }
+
+        .worship__filter {
+            flex: 1;
+            text-align: center;
+        }
+
+        .worship-card__person-name {
+            max-width: 180px;
+        }
+
+        .worship__header-actions {
+            flex-direction: column;
+            align-items: flex-start;
+            width: 100%;
+        }
+
+        .worship__sort-options {
+            width: 100%;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .worship__search {
+            width: 100%;
+            max-width: 100%;
+            margin-top: 1rem;
+        }
+
+        .worship__filters {
+            flex-wrap: wrap;
+        }
+
+        .worship__filter {
+            flex: 1;
+            text-align: center;
+            min-width: 80px;
+        }
+    }
+
+    /* Style des champs */
+    .worship-form .form-group {
+        margin-bottom: 1.2rem;
+    }
+
+    /* Style pour les badges de statut */
+    .worship-card__badge {
+        position: absolute;
+        top: 0.5rem;
+        right: 0.5rem;
+        border-radius: 50px;
+        padding: 0.15rem 0.5rem;
+        font-size: 0.7rem;
+        font-weight: 500;
+        backdrop-filter: blur(5px);
+        -webkit-backdrop-filter: blur(5px);
+    }
+
+    .worship-card__badge--completed {
+        background-color: rgba(220, 53, 69, 0.85);
+        color: white;
+    }
+
+    .worship-card__badge--planned {
+        background-color: rgba(0, 123, 255, 0.85);
+        color: white;
+    }
+
+    .worship-card__badge--soon {
+        background-color: rgba(255, 193, 7, 0.85);
+        color: white;
+    }
+
+    .worship-card__badge--ongoing {
+        background-color: rgba(40, 167, 69, 0.85);
+        color: white;
+    }
+
+</style>{% endblock %}{% block content %}
+<div class="worship">
+    {% if app.flashes|length > 0 %}
+        <div class="row">
+            {{ include('layouts/_flash_messages.html.twig') }}
         </div>
-        <div class="col-md-3">
-            <a class="btn btn-dark" href="{{ path('app_middle_worship_new') }}">
-                <i class="fa fa-plus"></i>
+    {% endif %}
+
+    <div class="worship__header">
+        <h1 class="worship__title">{{ 'worship.index.title'|trans }}</h1>
+        <div class="worship__header-actions">
+            <div class="worship__sort-options">
+                <span>Trier par:
+                </span>
+                <a href="{{ path('app_middle_worship_index', app.request.query.all|merge({sort: 'w.startDate', direction: 'asc'})) }}" class="worship__sort-link {{ app.request.query.get('sort') == 'w.startDate' and app.request.query.get('direction') == 'asc' ? 'active' : '' }}">
+                    <i class="fa fa-calendar"></i>
+                    Date
+                    <i class="fa fa-arrow-up"></i>
+                </a>
+                <a href="{{ path('app_middle_worship_index', app.request.query.all|merge({sort: 'w.startDate', direction: 'desc'})) }}" class="worship__sort-link {{ app.request.query.get('sort') == 'w.startDate' and app.request.query.get('direction') == 'desc' ? 'active' : '' }}">
+                    <i class="fa fa-calendar"></i>
+                    Date
+                    <i class="fa fa-arrow-down"></i>
+                </a>
+                <a href="{{ path('app_middle_worship_index', app.request.query.all|merge({sort: 'w.createdAt', direction: 'desc'})) }}" class="worship__sort-link {{ (app.request.query.get('sort') == 'w.createdAt' or app.request.query.get('sort') == null) and app.request.query.get('direction') == 'desc' ? 'active' : '' }}">
+                    <i class="fa fa-clock"></i>
+                    Ajout récent
+                </a>
+            </div>
+            <a class="worship__add-button" href="{{ path('app_middle_worship_new') }}">
+                <i class="fa fa-plus-circle"></i>
                 {{ 'app.btn.new'|trans }}
             </a>
         </div>
     </div>
 
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>Name</th>
-                <th>Subtitle</th>
-                <th>StartDate</th>
-                <th>EndDate</th>
-                <th>UpdatedAt</th>
-                <th>CreatedAt</th>
-                <th>actions</th>
-            </tr>
-        </thead>
-        <tbody>
+    <div class="worship__filters">
+        <a href="{{ path('app_middle_worship_index') }}" class="worship__filter {{ not (app.request.query.has('upcoming') or app.request.query.has('ongoing') or app.request.query.has('past') or app.request.query.has('thisMonth') or app.request.query.has('myWorships')) ? 'worship__filter--active' : '' }}">
+            <i class="fa fa-list"></i>
+            Tous les cultes
+        </a>
+        <a href="{{ path('app_middle_worship_index', {ongoing: '1'}) }}" class="worship__filter {{ app.request.query.has('ongoing') ? 'worship__filter--active' : '' }}">
+            <i class="fa fa-play-circle"></i>
+            En cours
+        </a>
+        <a href="{{ path('app_middle_worship_index', {upcoming: '1'}) }}" class="worship__filter {{ app.request.query.has('upcoming') ? 'worship__filter--active' : '' }}">
+            <i class="fa fa-calendar-alt"></i>
+            À venir
+        </a>
+        <a href="{{ path('app_middle_worship_index', {past: '1'}) }}" class="worship__filter {{ app.request.query.has('past') ? 'worship__filter--active' : '' }}">
+            <i class="fa fa-history"></i>
+            Passés
+        </a>
+        <a href="{{ path('app_middle_worship_index', {thisMonth: '1'}) }}" class="worship__filter {{ app.request.query.has('thisMonth') ? 'worship__filter--active' : '' }}">
+            <i class="fa fa-calendar-check"></i>
+            Ce mois
+        </a>
+        <a href="{{ path('app_middle_worship_index', {myWorships: '1'}) }}" class="worship__filter {{ app.request.query.has('myWorships') ? 'worship__filter--active' : '' }}">
+            <i class="fa fa-user-check"></i>
+            Mes cultes
+        </a>
+        <div class="worship__search ml-auto">
+            <form method="get" action="{{ path('app_middle_worship_index') }}" class="worship__search-form">
+                <div class="input-group">
+                    <input type="text" name="search" class="form-control form-control-sm" placeholder="Rechercher..." value="{{ app.request.query.get('search') }}">
+                    <div class="input-group-append">
+                        <button type="submit" class="btn btn-sm btn-primary">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="worship__grid">
         {% for worship in worships %}
-            <tr>
-                <td>{{ worship.id }}</td>
-                <td>{{ worship.name }}</td>
-                <td>{{ worship.subtitle }}</td>
-                <td>{{ worship.startDate ? worship.startDate|date('Y-m-d H:i:s') : '' }}</td>
-                <td>{{ worship.endDate ? worship.endDate|date('Y-m-d H:i:s') : '' }}</td>
-                <td>{{ worship.updatedAt ? worship.updatedAt|date('Y-m-d H:i:s') : '' }}</td>
-                <td>{{ worship.createdAt ? worship.createdAt|date('Y-m-d H:i:s') : '' }}</td>
-                <td>
-                    <a class="btn btn-secondary" href="{{ path('app_middle_worship_edit', {id: worship.id}) }}">
-                        <i class="fa fa-edit"></i>
-                    </a>
-                    <a class="btn btn-primary" href="{{ path('app_middle_new-member_list', {id: worship.id}) }}">
-                        <i class="fa fa-user"></i> {{ 'app.btn.new-members'|trans }}
-                    </a>
-                    <a class="btn btn-primary" href="{{ path('app_middle_donation_add_worship', {id: worship.id}) }}">
-                        <i class="fa fa-user"></i> {{ 'app.btn.donation'|trans }}
-                    </a>
-                </td>
-            </tr>
+            {{ include('middle/worship/_worship_card.html.twig', {worship: worship}) }}
         {% else %}
-            <tr>
-                <td colspan="16">
-                    {{ 'app.records.empty'|trans }}
-                </td>
-            </tr>
+            <div class="worship__empty">
+                <i class="fa fa-church worship__empty-icon"></i>
+                <h3>Aucun culte trouvé</h3>
+                <p>{{ 'app.records.empty'|trans }}</p>
+                <p>Commencez par créer un nouveau culte en cliquant sur le bouton "Nouveau"</p>
+            </div>
         {% endfor %}
-        </tbody>
-    </table>
-{% endblock %}
+    </div>
+
+    <!-- Pagination -->
+    <div class="text-center mt-4">
+        <div class="pagination-custom d-inline-block">
+            {{ knp_pagination_render(worships, 'pagination/custom_pagination.html.twig') }}
+        </div>
+    </div>
+</div>{% endblock %}

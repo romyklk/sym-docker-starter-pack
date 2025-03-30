@@ -1,55 +1,312 @@
-{{ form_start(form) }}
-<div class="row">
-    <div class="col-md-6">
-        <div class="form-group">
-            {{ form_row(form.name) }}
-        </div>
-    </div>
-    <div class="col-md-6">
-        <div class="form-group">
-            {{ form_row(form.note) }}
-        </div>
-    </div>
-</div>
-<div class="row">
-    <div class="col-md-6">
-        <div class="form-group">
-            {{ form_row(form.amount) }}
-        </div>
-    </div>
-    <div class="col-md-6">
-        <div class="form-group">
-            {{ form_row(form.dateDonation) }}
-        </div>
-    </div>
-</div>
-<div class="row">
-    <div class="col-md-4">
-        <div class="form-group">
-            {{ form_row(form.typeOperation) }}
-        </div>
-    </div>
-    <div class="col-md-4">
-        <div class="form-group">
-            {{ form_row(form.typeDonation) }}
-        </div>
-    </div>
-    {% if form.worship is defined %}
-        <div class="col-md-4">
-            <div class="form-group">
-                {{ form_row(form.worship) }}
+<div class="donation__form">
+    {{ form_start(form, {attr: {class: 'donation__form-container'}}) }}
+
+    <div class="donation__form-section">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="donation__form-group">
+                    {{ form_label(form.name, null, {label_attr: {class: 'donation__form-label'}}) }}
+                    <div class="donation__form-input-container">
+                        <span class="donation__form-input-icon">
+                            <i class="fa fa-user"></i>
+                        </span>
+                        {{ form_widget(form.name, {attr: {class: 'form-control donation__form-input', placeholder: 'Nom du donateur'}}) }}
+                    </div>
+                    <div class="donation__form-error">
+                        {{ form_errors(form.name) }}
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="donation__form-group">
+                    {{ form_label(form.amount, null, {label_attr: {class: 'donation__form-label'}}) }}
+                    <div class="donation__form-input-container">
+                        <span class="donation__form-input-icon">
+                            <i class="fa fa-euro-sign"></i>
+                        </span>
+                        {{ form_widget(form.amount, {attr: {class: 'form-control donation__form-input donation__form-input--currency', placeholder: 'Montant du don'}}) }}
+                        <div class="donation__form-currency-symbol">€</div>
+                    </div>
+                    <div class="donation__form-error">
+                        {{ form_errors(form.amount) }}
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="donation__form-group">
+                    {{ form_label(form.dateDonation, null, {label_attr: {class: 'donation__form-label'}}) }}
+                    <div class="donation__form-input-container">
+                        <span class="donation__form-input-icon">
+                            <i class="fa fa-calendar"></i>
+                        </span>
+                        {{ form_widget(form.dateDonation, {attr: {class: 'form-control donation__form-input'}}) }}
+                    </div>
+                    <div class="donation__form-error">
+                        {{ form_errors(form.dateDonation) }}
+                    </div>
+                </div>
             </div>
         </div>
-    {% endif %}
-</div>
-<div class="row">
-    <div class="col-md-12">
-        <div class="form-group">
-            <button class="btn btn-success">
-                <i class="fa fa-save"></i>
-                {{ button_label|default('Enregistrer') }}
-            </button>
+    </div>
+
+    <div class="donation__form-section">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="donation__form-group">
+                    {{ form_label(form.note, null, {label_attr: {class: 'donation__form-label'}}) }}
+                    <div class="donation__form-input-container">
+                        <span class="donation__form-input-icon">
+                            <i class="fa fa-comment-alt"></i>
+                        </span>
+                        {{ form_widget(form.note, {attr: {class: 'form-control donation__form-input donation__form-textarea', placeholder: 'Note ou commentaire (optionnel)'}}) }}
+                    </div>
+                    <div class="donation__form-error">
+                        {{ form_errors(form.note) }}
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
+
+    <div class="donation__form-section">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="donation__form-group">
+                    {{ form_label(form.typeOperation, null, {label_attr: {class: 'donation__form-label'}}) }}
+                    <div class="donation__form-input-container">
+                        <span class="donation__form-input-icon">
+                            <i class="fa fa-exchange-alt"></i>
+                        </span>
+                        {{ form_widget(form.typeOperation, {attr: {class: 'form-control donation__form-select'}}) }}
+                    </div>
+                    <div class="donation__form-error">
+                        {{ form_errors(form.typeOperation) }}
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="donation__form-group">
+                    {{ form_label(form.typeDonation, null, {label_attr: {class: 'donation__form-label'}}) }}
+                    <div class="donation__form-input-container">
+                        <span class="donation__form-input-icon">
+                            <i class="fa fa-tag"></i>
+                        </span>
+                        {{ form_widget(form.typeDonation, {attr: {class: 'form-control donation__form-select'}}) }}
+                    </div>
+                    <div class="donation__form-error">
+                        {{ form_errors(form.typeDonation) }}
+                    </div>
+                </div>
+            </div>
+            {% if form.worship is defined %}
+                <div class="col-md-4">
+                    <div class="donation__form-group">
+                        {{ form_label(form.worship, null, {label_attr: {class: 'donation__form-label'}}) }}
+                        <div class="donation__form-input-container">
+                            <span class="donation__form-input-icon">
+                                <i class="fa fa-church"></i>
+                            </span>
+                            {{ form_widget(form.worship, {attr: {class: 'form-control donation__form-select'}}) }}
+                        </div>
+                        <div class="donation__form-error">
+                            {{ form_errors(form.worship) }}
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="donation__form-section donation__form-actions-section">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="donation__form-actions">
+                    <button class="btn donation__form-submit">
+                        <i class="fa fa-save mr-2"></i>
+                        {{ button_label|default('Enregistrer le don') }}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{ form_rest(form) }}
+    {{ form_end(form) }}
 </div>
-{{ form_end(form) }}
+
+<style>
+    .donation__form {
+        position: relative;
+        padding: 10px 5px;
+    }
+
+    .donation__form-container {
+        position: relative;
+    }
+
+    .donation__form-section {
+        padding-bottom: 5px;
+    }
+
+    .donation__form-section:last-of-type {
+        border-bottom: none;
+    }
+
+    .donation__form-group {
+        margin-bottom: 10px;
+        position: relative;
+    }
+
+    .donation__form-label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #334155;
+        transition: color 0.3s ease;
+    }
+
+    .donation__form-input-container {
+        position: relative;
+    }
+
+    .donation__form-input-icon {
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #64748b;
+        z-index: 1;
+        background-color: #f8f9fa;
+        border-right: 1px solid #e9ecef;
+        border-top-left-radius: 8px;
+        border-bottom-left-radius: 8px;
+        pointer-events: none;
+    }
+
+    .donation__form-input,
+    .donation__form-select {
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        font-size: 1rem;
+        width: 100%;
+        transition: all 0.3s ease;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        background-color: #fff;
+        position: relative;
+        z-index: 2;
+    }
+
+    .donation__form-input::placeholder {
+        color: #a0aec0;
+        opacity: 0.7;
+        position: relative;
+        z-index: 2;
+    }
+
+    .donation__form-input--currency {
+        padding-right: 30px;
+    }
+
+    .donation__form-input:focus,
+    .donation__form-select:focus {
+        border-color: #4a6cf7;
+        box-shadow: 0 0 0 3px rgba(74, 108, 247, 0.15);
+        outline: none;
+    }
+
+    .donation__form-input:focus::placeholder {
+        opacity: 0.4;
+    }
+
+    .donation__form-group:hover .donation__form-label {
+        color: #4a6cf7;
+    }
+
+    .donation__form-currency-symbol {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #64748b;
+        font-weight: 500;
+    }
+
+    .donation__form-textarea {
+        min-height: 70px;
+        resize: none;
+        field-sizing: content;
+    }
+
+    .donation__form-error {
+        color: #ef4444;
+        font-size: 0.75rem;
+        margin-top: 5px;
+        min-height: 18px;
+        font-weight: 500;
+    }
+
+    .donation__form-actions-section {
+        margin-top: 30px;
+        padding-top: 20px;
+        margin-bottom: 0;
+    }
+
+    .donation__form-actions {
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    .donation__form-submit {
+        background: linear-gradient(135deg, #4a6cf7, #6a91f8);
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 8px;
+        font-weight: 600;
+        letter-spacing: 0.3px;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(74, 108, 247, 0.25);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .donation__form-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(74, 108, 247, 0.35);
+        color: var(--white);
+    }
+
+    .donation__form-submit:after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(255, 255, 255, 0.1);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.5s ease;
+    }
+
+    .donation__form-submit:hover:after {
+        transform: scaleX(1);
+    }
+
+    /* Ajustements responsive */
+    @media(max-width: 767px) {
+
+        .donation__form-actions {
+            justify-content: center;
+        }
+
+        .donation__form-submit {
+            width: 100%;
+        }
+    }
+</style>

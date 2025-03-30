@@ -9,9 +9,12 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\HttpFoundation\File\File;
+use Vich\UploaderBundle\Mapping\Annotation as Vich;
 
 #[Auditable]
 #[ORM\Entity(repositoryClass: WorshipRepository::class)]
+#[Vich\Uploadable]
 class Worship
 {
     use TimestampableTrait;
@@ -54,8 +57,14 @@ class Worship
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $speakerPhoto = null;
 
+    #[Vich\UploadableField(mapping: 'worship_images', fileNameProperty: 'speakerPhoto')]
+    private ?File $speakerPhotoFile = null;
+
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $leaderPhoto = null;
+
+    #[Vich\UploadableField(mapping: 'worship_images', fileNameProperty: 'leaderPhoto')]
+    private ?File $leaderPhotoFile = null;
 
     #[ORM\ManyToOne(inversedBy: 'worships')]
     private ?User $createdBy = null;
@@ -230,6 +239,22 @@ class Worship
         return $this;
     }
 
+    public function getSpeakerPhotoFile(): ?File
+    {
+        return $this->speakerPhotoFile;
+    }
+
+    public function setSpeakerPhotoFile(?File $speakerPhotoFile = null): static
+    {
+        $this->speakerPhotoFile = $speakerPhotoFile;
+
+        if (null !== $speakerPhotoFile) {
+            $this->updatedAt = new \DateTimeImmutable();
+        }
+
+        return $this;
+    }
+
     public function getLeaderPhoto(): ?string
     {
         return $this->leaderPhoto;
@@ -238,6 +263,22 @@ class Worship
     public function setLeaderPhoto(?string $leaderPhoto): static
     {
         $this->leaderPhoto = $leaderPhoto;
+
+        return $this;
+    }
+
+    public function getLeaderPhotoFile(): ?File
+    {
+        return $this->leaderPhotoFile;
+    }
+
+    public function setLeaderPhotoFile(?File $leaderPhotoFile = null): static
+    {
+        $this->leaderPhotoFile = $leaderPhotoFile;
+
+        if (null !== $leaderPhotoFile) {
+            $this->updatedAt = new \DateTimeImmutable();
+        }
 
         return $this;
     }

@@ -9,8 +9,6 @@ use App\Form\InviteType;
 use App\Form\WorshipType;
 use App\Manager\InviteManager;
 use App\Manager\WorshipManager;
-use App\Repository\WorshipRepository;
-use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -21,16 +19,18 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 #[IsGranted('VIEW_ENTITE')]
 final class WorshipController extends AbstractController
 {
-    public function __construct(private readonly WorshipManager $worshipManager, private readonly InviteManager $inviteManager)
-    {
+    public function __construct(
+        private readonly WorshipManager $worshipManager,
+        private readonly InviteManager $inviteManager,
+    ) {
     }
 
     #[Route(name: 'index', methods: ['GET'])]
-    public function index(WorshipRepository $worshipRepository): Response
+    public function index(Request $request): Response
     {
-        return $this->render('middle/worship/index.html.twig', [
-            'worships' => $worshipRepository->findAll(),
-        ]);
+        $result = $this->worshipManager->getFilteredAndPaginatedWorships($request);
+
+        return $this->render('middle/worship/index.html.twig', $result);
     }
 
     #[Route('/new', name: 'new', methods: ['GET', 'POST'])]
@@ -66,7 +66,7 @@ final class WorshipController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $this->worshipManager->update($worship);
 
-            return $this->redirectToRoute('app_middle_invite_edit', ['id' => $worship], Response::HTTP_SEE_OTHER);
+            return $this->redirectToRoute('app_middle_worship_index', [], Response::HTTP_SEE_OTHER);
         }
 
         $invite = new Invite();
@@ -78,7 +78,7 @@ final class WorshipController extends AbstractController
         if ($formInvite->isSubmitted() && $formInvite->isValid()) {
             $this->inviteManager->create($invite);
 
-            return $this->redirectToRoute('app_middle_invite_edit', ['id' => $invite->getWorship()], Response::HTTP_SEE_OTHER);
+            return $this->redirectToRoute('app_middle_worship_edit', ['id' => $invite->getWorship()->getId()], Response::HTTP_SEE_OTHER);
         }
 
         return $this->render('middle/worship/edit.html.twig', [
@@ -88,22 +88,17 @@ final class WorshipController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}', name: 'delete', methods: ['GET', 'POST'])]
-    public function delete(Request $request, Worship $worship, EntityManagerInterface $entityManager): Response
-    {
-        if ($this->isCsrfTokenValid('delete'.$worship->getId(), $request->getPayload()->getString('_token'))) {
-            $entityManager->remove($worship);
-            $entityManager->flush();
-        }
-
-        return $this->redirectToRoute('app_middle_worship_index', [], Response::HTTP_SEE_OTHER);
-    }
-
     #[Route('/{id}/invite', name: 'invite_delete', methods: ['GET', 'POST'])]
     public function invite_delete(Request $request, Invite $invite): Response
     {
         $this->inviteManager->delete($invite);
 
-        return $this->redirectToRoute('app_middle_worship_edit', ['id' => $invite->getWorship()->getId()], Response::HTTP_SEE_OTHER);
+        return $this->redirectToRoute(
+            'app_middle_worship_edit',
+            [
+                'id' => $invite->getWorship()->getId(),
+            ],
+            Response::HTTP_SEE_OTHER
+        );
     }
 }

@@ -2,8 +2,11 @@
 
 namespace App\Repository;
 
+use App\Entity\Entite;
+use App\Entity\User;
 use App\Entity\Worship;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
@@ -11,10 +14,66 @@ use Doctrine\Persistence\ManagerRegistry;
  */
 class WorshipRepository extends ServiceEntityRepository
 {
-    public const ALIAS = 'worship';
-
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, Worship::class);
+    }
+
+    /**
+     * @param array<string, mixed> $filters
+     */
+    public function findFiltered(array $filters = [], ?User $user = null, ?Entite $entite = null): QueryBuilder
+    {
+        $qb = $this->createQueryBuilder('w');
+
+        if ($entite) {
+            $qb->andWhere('w.entity = :entity')
+                ->setParameter('entity', $entite);
+        }
+
+        if (!empty($filters['myWorships']) && $user) {
+            $qb->andWhere('w.createdBy = :user')
+                ->setParameter('user', $user);
+        }
+
+        if (!empty($filters['upcoming'])) {
+            $tomorrow = new \DateTimeImmutable('tomorrow midnight');
+            $qb->andWhere('w.startDate >= :tomorrow')
+                ->setParameter('tomorrow', $tomorrow);
+        }
+
+        if (!empty($filters['ongoing'])) {
+            $todayStart = new \DateTimeImmutable('today midnight');
+            $todayEnd = new \DateTimeImmutable('today 23:59:59');
+
+            $qb->andWhere('w.startDate BETWEEN :todayStart AND :todayEnd')
+                ->setParameter('todayStart', $todayStart)
+                ->setParameter('todayEnd', $todayEnd);
+        }
+
+        if (!empty($filters['past'])) {
+            $today = new \DateTimeImmutable('today midnight');
+            $qb->andWhere('w.startDate < :today')
+                ->setParameter('today', $today);
+        }
+
+        if (!empty($filters['thisMonth'])) {
+            $firstDayOfMonth = new \DateTimeImmutable('first day of this month midnight');
+            $lastDayOfMonth = new \DateTimeImmutable('last day of this month 23:59:59');
+
+            $qb->andWhere('w.startDate BETWEEN :firstDay AND :lastDay')
+                ->setParameter('firstDay', $firstDayOfMonth)
+                ->setParameter('lastDay', $lastDayOfMonth);
+        }
+        if (!empty($filters['search'])) {
+            $qb->andWhere($qb->expr()->orX(
+                $qb->expr()->like('w.name', ':search'),
+                $qb->expr()->like('w.theme', ':search'),
+                $qb->expr()->like('w.description', ':search')
+            ))
+                ->setParameter('search', '%'.$filters['search'].'%');
+        }
+
+        return $qb;
     }
 }
