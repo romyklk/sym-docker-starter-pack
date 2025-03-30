@@ -1,7 +1,7 @@
 {% extends 'base_app.html.twig' %}
 
 {% block title %}
-    {{ 'Retrait de fonds'|trans }}
+    {{ 'app.budget.withdraw.title'|trans }}
 {% endblock %}
 
 {% block content %}
@@ -471,8 +471,8 @@
     <div class="budget__transaction-section">
         <div class="budget__transaction-section-card">
             <div class="budget__transaction-section-header">
-                <h2 class="budget__transaction-section-title">Retrait de fonds</h2>
-                <p class="budget__transaction-section-subtitle">Effectuer un retrait depuis le budget "{{ budget.name }}"</p>
+                <h2 class="budget__transaction-section-title">{{ 'app.budget.withdraw.title'|trans }}</h2>
+                <p class="budget__transaction-section-subtitle">{{ 'app.budget.withdraw.subtitle'|trans }} "{{ budget.name }}"</p>
             </div>
 
             <div class="budget__transaction-section-body">
@@ -486,7 +486,7 @@
                     </div>
                     <div class="budget__transaction-section-summary-details">
                         <h4>{{ budget.name }}</h4>
-                        <p>Solde disponible:
+                        <p>{{ 'app.budget.withdraw.balance'|trans }}:
                             <span class="budget__transaction-section-summary-amount">{{ currentBalance|number_format(2, ',', ' ') }}
                                 €</span>
                         </p>
@@ -505,44 +505,50 @@
 
                 <div class="budget__transaction-section-form-section">
                     <div class="budget__transaction-section-form-group">
-                        {{ form_label(form.amount, 'Montant du retrait *', {label_attr: {class: 'budget__transaction-section-form-label'}}) }}
+                        <div class="d-flex align-items-center">
+                            {{ form_label(form.amount, 'app.budget.withdraw.amount'|trans, {label_attr: {class: 'budget__transaction-section-form-label mb-0'}}) }}
+                            <span class="text-danger ml-1" style="font-weight: 600;">*</span>
+                        </div>
                         {{ form_widget(form.amount, {attr: {class: 'budget__transaction-section-form-control' ~ (form.amount.vars.errors|length > 0 ? ' is-invalid' : ''), id: 'withdrawal_amount', placeholder: 'Ex: 150,50', inputmode: 'decimal', max: currentBalance, 'data-withdrawal-form-target': 'amount'}}) }}
                         {% if form.amount.vars.errors|length > 0 %}
                             <div class="budget__transaction-section-form-error">
                                 {{ form_errors(form.amount) }}
                             </div>
                         {% endif %}
-                        <span class="budget__transaction-section-form-hint" id="amount-help">Entrez le montant à retirer du budget (maximum
+                        <span class="budget__transaction-section-form-hint" id="amount-help">{{ 'app.budget.withdraw.amount_help'|trans }} (maximum
                             {{ currentBalance|number_format(2, ',', ' ') }}
                             €)</span>
                     </div>
 
                     <div class="budget__transaction-section-form-group">
-                        {{ form_label(form.note, 'Note *', {label_attr: {class: 'budget__transaction-section-form-label'}}) }}
-                        {{ form_widget(form.note, {attr: {class: 'budget__transaction-section-form-control budget__transaction-section-form-text' ~ (form.note.vars.errors|length > 0 ? ' is-invalid' : ''), placeholder: 'Description obligatoire du retrait...'}}) }}
+                        <div class="d-flex align-items-center">
+                            {{ form_label(form.note, 'app.budget.withdraw.note'|trans, {label_attr: {class: 'budget__transaction-section-form-label mb-0'}}) }}
+                            <span class="text-danger ml-1" style="font-weight: 600;">*</span>
+                        </div>
+                        {{ form_widget(form.note, {attr: {class: 'budget__transaction-section-form-control budget__transaction-section-form-text' ~ (form.note.vars.errors|length > 0 ? ' is-invalid' : ''), placeholder: 'app.budget.withdraw.note_placeholder'|trans}}) }}
                         {% if form.note.vars.errors|length > 0 %}
                             <div class="budget__transaction-section-form-error">
                                 {{ form_errors(form.note) }}
                             </div>
                         {% endif %}
-                        <span class="budget__transaction-section-form-hint">Ajoutez note pour identifier ce retrait (max 20 caractères).</span>
+                        <span class="budget__transaction-section-form-hint">{{ 'app.budget.withdraw.note_hint'|trans }}</span>
                     </div>
 
                     <div class="budget__transaction-section-form-group">
-                        {{ form_label(form.description, 'Description', {label_attr: {class: 'budget__transaction-section-form-label'}}) }}
-                        {{ form_widget(form.description, {attr: {class: 'budget__transaction-section-form-control budget__transaction-section-form-textarea' ~ (form.description.vars.errors|length > 0 ? ' is-invalid' : ''), placeholder: 'Description du retrait...'}}) }}
+                        {{ form_label(form.description, 'app.budget.withdraw.description'|trans, {label_attr: {class: 'budget__transaction-section-form-label'}}) }}
+                        {{ form_widget(form.description, {attr: {class: 'budget__transaction-section-form-control budget__transaction-section-form-textarea' ~ (form.description.vars.errors|length > 0 ? ' is-invalid' : ''), placeholder: 'app.budget.withdraw.description_placeholder'|trans}}) }}
                         {% if form.description.vars.errors|length > 0 %}
                             <div class="budget__transaction-section-form-error">
                                 {{ form_errors(form.description) }}
                             </div>
                         {% endif %}
-                        <span class="budget__transaction-section-form-hint">Ajoutez une description note pour identifier ce retrait (max 255 caractères).</span>
+                        <span class="budget__transaction-section-form-hint">{{ 'app.budget.withdraw.description_hint'|trans }}</span>
                     </div>
 
                 </div>
 
                 <div class="budget__transaction-section-form-section">
-                    <h3 class="budget__transaction-section-form-title">Document justificatif (optionnel)</h3>
+                    <h3 class="budget__transaction-section-form-title">{{ 'app.budget.withdraw.document'|trans }}</h3>
 
                     <div class="budget__transaction-section-upload">
                         <svg class="budget__transaction-section-upload-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -551,11 +557,11 @@
                             <path d="M12 12v6"></path>
                             <path d="m15 15-3-3-3 3"></path>
                         </svg>
-                        <p class="budget__transaction-section-upload-message">Déposez votre fichier ici</p>
+                        <p class="budget__transaction-section-upload-message">{{ 'app.budget.withdraw.document_help'|trans }}</p>
 
                         {{ form_widget(form.documentFile, {attr: {class: 'budget__transaction-section-upload-input' ~ (form.documentFile.vars.errors|length > 0 ? ' is-invalid' : ''), onchange: 'updateFileName(this)'}}) }}
 
-                        <p class="budget__transaction-section-form-hint mt-3">Formats acceptés: PDF, JPG, PNG (max. 5MB)</p>
+                        <p class="budget__transaction-section-form-hint mt-3">{{ 'app.budget.withdraw.document_hint'|trans }}</p>
                         {% if form.documentFile.vars.errors|length > 0 %}
                             <div class="budget__transaction-section-form-error">
                                 {{ form_errors(form.documentFile) }}
@@ -571,14 +577,14 @@
                             <path d="M19 12H5"></path>
                             <path d="M12 19l-7-7 7-7"></path>
                         </svg>
-                        Annuler
+                        {{ 'app.budget.withdraw.cancel'|trans }}
                     </a>
                     <button type="submit" class="budget__transaction-section-btn-action budget__transaction-section-btn-withdraw" id="submit-button">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
                             <path d="M6 14h12v8H6z"></path>
                         </svg>
-                        Effectuer le retrait
+                        {{ 'app.budget.withdraw.submit'|trans }}
                     </button>
                 </div>
 
@@ -591,7 +597,7 @@
         function updateFileName(input) {
 const fileNameDisplay = document.getElementById('selected-file-name');
 if (input.files && input.files[0]) {
-fileNameDisplay.textContent = "Fichier sélectionné: " + input.files[0].name;
+fileNameDisplay.textContent = "{{ 'app.budget.withdraw.selected_file'|trans }}: " + input.files[0].name;
 fileNameDisplay.style.display = 'block';
 } else {
 fileNameDisplay.textContent = '';

@@ -14,6 +14,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 #[Route('/middle/expense', name: 'app_middle_expense_')]
 #[IsGranted('VIEW_ENTITE')]
@@ -23,13 +24,14 @@ final class ExpenseController extends AbstractController
     public function __construct(
         public ExpenseManager $expenseManager,
         private DocumentService $documentService,
+        private TranslatorInterface $translator,
     ) {
     }
 
     #[Route('/document/{id}', name: 'document')]
     public function viewDocument(Expense $expense): Response
     {
-        $this->denyAccessUnlessGranted(UserBudgetVoter::ACCESS_DOCUMENT, $expense, 'Vous n\'avez pas accès à ce document');
+        $this->denyAccessUnlessGranted(UserBudgetVoter::ACCESS_DOCUMENT, $expense, $this->translator->trans('app.expense.error.document_access_denied'));
 
         return $this->documentService->getDocumentResponse($expense->getDocument());
     }
@@ -49,7 +51,7 @@ final class ExpenseController extends AbstractController
     {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
-            throw $this->createAccessDeniedException('Utilisateur non autorisé');
+            throw $this->createAccessDeniedException($this->translator->trans('app.expense.error.unauthorized_user'));
         }
 
         $currentBalance = $this->expenseManager->getBalance($budget);
@@ -57,7 +59,7 @@ final class ExpenseController extends AbstractController
         $currentBalance -= $totalExpense;
 
         if ($currentBalance <= 0) {
-            $this->addFlash('danger', 'Ce budget n\'a pas de fonds disponibles pour un retrait.');
+            $this->addFlash('danger', $this->translator->trans('app.expense.error.no_funds'));
 
             return $this->redirectToRoute('app_middle_budget_details', ['id' => $budget->getId()]);
         }
@@ -99,7 +101,7 @@ final class ExpenseController extends AbstractController
         $sessionData = $session->get($sessionKey);
 
         if (!$sessionData || !is_array($sessionData)) {
-            $this->addFlash('warning', 'Cette page de confirmation n\'est plus accessible ou a déjà été consultée.');
+            $this->addFlash('warning', $this->translator->trans('app.expense.confirm.page_expired'));
 
             return $this->redirectToRoute('app_middle_budget_details', ['id' => $expense->getBudget()->getId()]);
         }
@@ -108,7 +110,7 @@ final class ExpenseController extends AbstractController
         $expiresAt = $sessionData['expires_at'];
 
         if ($expiresAt < time() || $storedToken !== $token) {
-            $this->addFlash('warning', 'Cette page de confirmation a expiré ou n\'est plus valide.');
+            $this->addFlash('warning', $this->translator->trans('app.expense.confirm.token_invalid'));
             $session->remove($sessionKey);
 
             return $this->redirectToRoute('app_middle_budget_details', ['id' => $expense->getBudget()->getId()]);
@@ -118,7 +120,7 @@ final class ExpenseController extends AbstractController
 
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
-            throw $this->createAccessDeniedException('Utilisateur non autorisé');
+            throw $this->createAccessDeniedException($this->translator->trans('app.expense.error.unauthorized_user'));
         }
 
         return $this->render('middle/expense/confirmation.html.twig', [

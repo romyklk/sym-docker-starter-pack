@@ -41,7 +41,7 @@ class BudgetManager extends BaseManager
         $budgetMessage = new BudgetMessage($budget);
         $this->messageBus->dispatch($budgetMessage);
 
-        $this->flashMessageService->addFlashMessage('success', 'budget.flashMessage.create');
+        $this->flashMessageService->addFlashMessage('success', 'app.budget.flashMessage.create');
     }
 
     public function edit(Budget $budget): void
@@ -52,7 +52,7 @@ class BudgetManager extends BaseManager
         $this->entityManager->persist($budget);
         $this->entityManager->flush();
 
-        $this->flashMessageService->addFlashMessage('success', 'budget.flashMessage.edit');
+        $this->flashMessageService->addFlashMessage('success', 'app.budget.flashMessage.edit');
     }
 
     public function toggleFavorite(Budget $budget): bool
@@ -61,7 +61,7 @@ class BudgetManager extends BaseManager
         $this->entityManager->flush();
         $this->flashMessageService->addFlashMessage(
             'success',
-            $budget->isFavorite() ? 'budget.flashMessage.favorite' : 'budget.flashMessage.unfavorite'
+            $budget->isFavorite() ? 'app.budget.flashMessage.favorite' : 'app.budget.flashMessage.unfavorite'
         );
 
         return $budget->isFavorite();

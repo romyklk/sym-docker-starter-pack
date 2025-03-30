@@ -1,0 +1,55 @@
+{% extends 'base_app.html.twig' %}
+
+{% block title %}
+    {{ 'app.expense.title'|trans }}
+{% endblock %}
+
+{% block content %}
+    <div class="row">
+        {{ include('layouts/_flash_messages.html.twig') }}
+    </div>
+
+    <div class="row">
+        <div class="col">
+            <div class="member-card__section">
+                <h5 class="member-card__section-title">{{ 'app.expense.title_edit'|trans }}</h5>
+                <div class="member-card__form_edit">
+                    {{ form_start(form) }}
+                    {{ form_row(form.note) }}
+                    {{ form_row(form.amount) }}
+                    <button type="submit" class="btn btn-primary">{{ 'app.expense.btn.add'|trans }}</button>
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col">
+            <div class="member-card__section">
+                <h5 class="member-card__section-title">{{ 'app.expense.title_list'|trans }}</h5>
+                <div class="member-card__list">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th scope="col">{{ 'app.expense.table.note'|trans }}</th>
+                                <th scope="col">{{ 'app.expense.table.amount'|trans }}</th>
+                                <th scope="col">{{ 'app.expense.table.date'|trans }}</th>
+                                <th scope="col">{{ 'app.expense.table.actions'|trans }}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for expense in expenses %}
+                                <tr>
+                                    <td>{{ expense.note }}</td>
+                                    <td>{{ expense.amount }}</td>
+                                    <td>{{ expense.createdAt|format_datetime('medium', 'short') }}</td>
+                                    <td></td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

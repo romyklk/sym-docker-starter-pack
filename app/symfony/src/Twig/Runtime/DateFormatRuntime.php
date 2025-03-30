@@ -14,7 +14,7 @@ class DateFormatRuntime implements RuntimeExtensionInterface
     }
 
     /**
-     * Format date according to user's locale.
+     * Format date.
      */
     public function formatDateLocalized(\DateTimeInterface|string $date, ?string $format = null): string
     {
@@ -22,7 +22,6 @@ class DateFormatRuntime implements RuntimeExtensionInterface
             return '';
         }
 
-        // Convert string timestamp to DateTime if necessary
         if (is_string($date)) {
             if (is_numeric($date)) {
                 $date = (new \DateTime())->setTimestamp((int) $date);
@@ -35,24 +34,21 @@ class DateFormatRuntime implements RuntimeExtensionInterface
             }
         }
 
-        // Get locale from session, default to fr if not set
+        if (null !== $format) {
+            return $date->format($format);
+        }
+
         $locale = $this->requestStack->getCurrentRequest()?->getLocale() ?? 'fr';
 
-        // Format options
-        $intlDateFormatter = new \IntlDateFormatter(
-            $locale,
-            \IntlDateFormatter::LONG,
-            \IntlDateFormatter::NONE,
-            null,
-            null,
-            $format
-        );
-
-        return $intlDateFormatter->format($date);
+        if ('en' == $locale) {
+            return $date->format('F j, Y');
+        } else {
+            return $date->format('j F Y');
+        }
     }
 
     /**
-     * Format date to show only month and year according to user's locale.
+     * show only month.
      */
     public function formatMonthYear(\DateTimeInterface|string $date): string
     {
@@ -60,7 +56,6 @@ class DateFormatRuntime implements RuntimeExtensionInterface
             return '';
         }
 
-        // Convert string timestamp to DateTime if necessary
         if (is_string($date)) {
             if (is_numeric($date)) {
                 $date = (new \DateTime())->setTimestamp((int) $date);
@@ -73,24 +68,17 @@ class DateFormatRuntime implements RuntimeExtensionInterface
             }
         }
 
-        // Get locale from session, default to fr if not set
         $locale = $this->requestStack->getCurrentRequest()?->getLocale() ?? 'fr';
 
-        // Format month and year only
-        $formatter = new \IntlDateFormatter(
-            $locale,
-            \IntlDateFormatter::LONG,
-            \IntlDateFormatter::NONE,
-            null,
-            null,
-            'MMMM yyyy'
-        );
-
-        return $formatter->format($date);
+        if ('en' == $locale) {
+            return $date->format('F Y');
+        } else {
+            return $date->format('F Y');
+        }
     }
 
     /**
-     * Format datetime with both date and time according to user's locale.
+     * Format datetime.
      */
     public function formatDateTimeLocalized(\DateTimeInterface|string $date, ?string $dateFormat = null, ?string $timeFormat = null, ?string $separator = ' à '): string
     {
@@ -98,7 +86,6 @@ class DateFormatRuntime implements RuntimeExtensionInterface
             return '';
         }
 
-        // Convert string timestamp to DateTime if necessary
         if (is_string($date)) {
             if (is_numeric($date)) {
                 $date = (new \DateTime())->setTimestamp((int) $date);
@@ -111,34 +98,62 @@ class DateFormatRuntime implements RuntimeExtensionInterface
             }
         }
 
-        // Get locale from session, default to fr if not set
         $locale = $this->requestStack->getCurrentRequest()?->getLocale() ?? 'fr';
 
-        // Format date part
-        $dateFormatter = new \IntlDateFormatter(
-            $locale,
-            $dateFormat ?? \IntlDateFormatter::LONG,
-            \IntlDateFormatter::NONE,
-            null,
-            null,
-            null
-        );
+        if ('en' == $locale) {
+            $formattedDate = $date->format('F j, Y');
+            $formattedTime = $date->format('g:i A');
+        } else {
+            $formattedDate = $date->format('j F Y');
+            $formattedTime = $date->format('H:i');
+        }
 
-        $formattedDate = $dateFormatter->format($date);
-
-        // Format time part
-        $timeFormatter = new \IntlDateFormatter(
-            $locale,
-            \IntlDateFormatter::NONE,
-            $timeFormat ?? \IntlDateFormatter::SHORT,
-            null,
-            null,
-            null
-        );
-
-        $formattedTime = $timeFormatter->format($date);
-
-        // Combine with the separator
         return $formattedDate.$separator.$formattedTime;
+    }
+
+    /**
+     * Format time only with timezone.
+     */
+    public function formatTimeWithTimezone(\DateTimeInterface|string $date, ?string $format = null, bool $showTimezone = true): string
+    {
+        if (!$date) {
+            return '';
+        }
+
+        if (is_string($date)) {
+            if (is_numeric($date)) {
+                $date = (new \DateTime())->setTimestamp((int) $date);
+            } else {
+                try {
+                    $date = new \DateTime($date);
+                } catch (\Exception $e) {
+                    return '';
+                }
+            }
+        }
+
+        // Si un format personnalisé est fourni, utiliser DateTime::format
+        if (null !== $format) {
+            $formattedTime = $date->format($format);
+
+            if ($showTimezone) {
+                $timezone = $date->getTimezone()->getName();
+                $formattedTime .= ' ('.$timezone.')';
+            }
+
+            return $formattedTime;
+        }
+
+        // Si on ne veut pas afficher le fuseau horaire, utiliser un format simple
+        if (!$showTimezone) {
+            return $date->format('H:i');
+        }
+
+        // Sinon utiliser un format direct avec le timezone
+        $formattedTime = $date->format('H:i:s');
+        $timezone = $date->getTimezone()->getName();
+        $formattedTime .= ' ('.$timezone.')';
+
+        return $formattedTime;
     }
 }

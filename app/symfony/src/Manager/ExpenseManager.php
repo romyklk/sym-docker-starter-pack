@@ -38,7 +38,7 @@ class ExpenseManager extends BaseManager
         $currentAmount = $this->getBalance($budget);
 
         if ($currentAmount < $withdrawalAmount) {
-            throw new \InvalidArgumentException('Fonds insuffisants pour cette opération');
+            throw new \InvalidArgumentException($this->translator->trans('app.expense.error.insufficient_funds'));
         }
 
         $expense->setAmount($withdrawalAmount);
@@ -46,7 +46,7 @@ class ExpenseManager extends BaseManager
         $this->entityManager->persist($expense);
         $this->entityManager->flush();
 
-        $this->flashMessageService->addFlashMessage('success', 'expense.flashMessage.withdraw');
+        $this->flashMessageService->addFlashMessage('success', 'app.expense.flashMessage.withdraw');
     }
 
     public function getBalance(Budget $budget): float

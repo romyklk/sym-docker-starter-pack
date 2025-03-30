@@ -90,7 +90,7 @@ final class BudgetController extends AbstractController
 
                 return $this->json([
                     'status' => 'success',
-                    'message' => 'budget.flashMessage.create',
+                    'message' => 'app.budget.flashMessage.create',
                 ], Response::HTTP_OK);
             }
 
@@ -106,7 +106,7 @@ final class BudgetController extends AbstractController
         } catch (\Exception $e) {
             return $this->json([
                 'status' => 'error',
-                'message' => 'Une erreur est survenue',
+                'message' => 'app.budget.flashMessage.error.create',
             ], Response::HTTP_OK);
         }
     }

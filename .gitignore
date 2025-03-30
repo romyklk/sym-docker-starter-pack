@@ -9,6 +9,7 @@ public/uploads/
 .vscode
 .DS_Store
 Thumbs.db
+.php-cs-fixer.cache
 
 docker-compose.override.yml
 

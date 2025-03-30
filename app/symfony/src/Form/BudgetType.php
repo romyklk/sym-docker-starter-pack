@@ -17,9 +17,11 @@ class BudgetType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        $builder
-            ->add('amount', MoneyType::class, [
-                'label' => 'app.budget.add.amount',
+        $isEdit = $builder->getData() && null !== $builder->getData()->getId();
+
+        if (!$isEdit) {
+            $builder->add('amount', MoneyType::class, [
+                'label' => 'app.budget.form.amount',
                 'constraints' => [
                     new NotBlank([
                         'message' => 'app.budget.form.error.amount',
@@ -28,7 +30,9 @@ class BudgetType extends AbstractType
                         'message' => 'app.budget.form.error.amount_positive',
                     ]),
                 ],
-            ])
+            ]);
+        }
+        $builder
             ->add('name', TextType::class, [
                 'label' => 'app.budget.form.name',
                 'constraints' => [
