@@ -1,0 +1,159 @@
+<div class="worship-card-container">
+    <input type="checkbox" class="worship-card-flip" id="card-flip-{{ worship.id }}">
+    <div
+        class="worship-card">
+        <!-- Face avant -->
+        <div class="worship-card__front">
+            <div class="worship-card__header">
+                <div>
+                    {{ include('middle/worship/_worship_badge.html.twig', {worship: worship}) }}
+                    <h2 class="worship-card__title text-white text-center">{{ worship.name|upper }}</h2>
+                    {% if worship.subtitle %}
+                        <div class="worship-card__subtitle">{{ worship.subtitle }}</div>
+                    {% endif %}
+                </div>
+                <div class="worship-card__dates">
+                    {% if worship.startDate %}
+                        <div class="worship-card__date-item">
+                            <i class="fa fa-calendar"></i>
+                            <span>{{ worship.startDate|date('d/m/Y H:i') }}</span>
+                        </div>
+                    {% endif %}
+                    {% if worship.endDate %}
+                        <div class="worship-card__date-item">
+                            <i class="fa fa-clock"></i>
+                            <span>{{ worship.endDate|date('d/m/Y H:i') }}</span>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="worship-card__body">
+                <div class="worship-card__info-row">
+                    {% if worship.theme %}
+                        <div class="worship-card__info">
+                            <i class="fa fa-bookmark text-primary"></i>
+                            <span>{{ worship.theme }}</span>
+                        </div>
+                    {% endif %}
+                    {% if worship.estimatedMembers %}
+                        <div class="worship-card__info">
+                            <i class="fa fa-users text-primary"></i>
+                            <span>{{ worship.estimatedMembers }}
+                                participants</span>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="worship-card__info-row">
+                    {% if worship.speaker %}
+                        <div class="worship-card__info">
+                            <i class="fa fa-microphone text-primary"></i>
+                            <span>{{ worship.speaker }}</span>
+                        </div>
+                    {% endif %}
+                    {% if worship.leader %}
+                        <div class="worship-card__info">
+                            <i class="fa fa-user text-primary"></i>
+
+                            <span>{{ worship.leader }}</span>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="worship-card__people d-flex justify-content-around">
+                    {% if worship.speaker %}
+                        <div class="worship-card__person">
+                            {% if worship.speakerPhoto %}
+                                <div class="worship-card__person-photo speaker" style="background-image: url('{{ asset('uploads/worship/' ~ worship.speakerPhoto) }}')"></div>
+                            {% else %}
+                                <div class="worship-card__person-photo speaker no-photo">
+                                    <i class="fa fa-microphone"></i>
+                                </div>
+                            {% endif %}
+                            <span class="worship-card__person-role text-primary">Prédicateur</span>
+
+                            <span class="worship-card__person-name">{{ worship.speaker }}Prédicateur</span>
+
+                        </div>
+                    {% endif %}
+                    {% if worship.leader %}
+                        <div class="worship-card__person">
+                            {% if worship.leaderPhoto %}
+                                <div class="worship-card__person-photo leader" style="background-image: url('{{ asset('uploads/worship/' ~ worship.leaderPhoto) }}')"></div>
+                            {% else %}
+                                <div class="worship-card__person-photo leader no-photo">
+                                    <i class="fa fa-user"></i>
+                                </div>
+                            {% endif %}
+                            <span class="worship-card__person-role text-primary">Leader</span>
+                            <span class="worship-card__person-name">{{ worship.leader }}</span>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <!-- Bouton pour déclencher le flip -->
+                <label for="card-flip-{{ worship.id }}" class="worship-card__details-btn mt-1">
+                    <i class="fa fa-info-circle"></i>
+                    Voir détails
+                </label>
+            </div>
+            <div class="worship-card__footer">
+                <div class="worship-card__btn-group">
+                    <a href="{{ path('app_middle_new-member_list', {id: worship.id}) }}" class="worship-card__btn worship-card__btn--members">
+                        <i class="fa fa-user-plus"></i>
+                        {{ 'app.btn.new-members'|trans }}
+                    </a>
+                </div>
+                <div class="worship-card__btn-group">
+                    <a href="{{ path('app_middle_donation_add_worship', {id: worship.id}) }}" class="worship-card__btn worship-card__btn--donation">
+                        <i class="fa fa-hand-holding-usd"></i>
+                        {{ 'app.btn.donation'|trans }}
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Face arrière -->
+        <div class="worship-card__back">
+            <div class="worship-card__back-header">
+                {{ include('middle/worship/_worship_badge.html.twig', {worship: worship}) }}
+                <h3 class="worship-card__back-title text-white">{{ worship.name }}</h3>
+            </div>
+            <div class="worship-card__back-body">
+                {% if worship.theme %}
+                    <div class="worship-card__back-section">
+                        <div class="worship-card__back-section-title">Thème</div>
+                        <div class="worship-card__back-content">{{ worship.theme }}</div>
+                    </div>
+                {% endif %}
+                {% if worship.subtheme %}
+                    <div class="worship-card__back-section">
+                        <div class="worship-card__back-section-title">Sous-thème</div>
+                        <div class="worship-card__back-content">{{ worship.subtheme }}</div>
+                    </div>
+                {% endif %}
+                {% if worship.description %}
+                    <div class="worship-card__back-section">
+                        <div class="worship-card__back-section-title">Description</div>
+                        <div class="worship-card__back-content">{{ worship.description }}</div>
+                    </div>
+                {% endif %}
+            </div>
+            <div class="worship-card__back-footer d-flex justify-content-between">
+                <div>
+                    <a href="{{ path('app_middle_worship_edit', {id: worship.id}) }}" class="worship-card__btn worship-card__btn--edit">
+                        <i class="fa fa-edit"></i>
+                        Modifier
+                    </a>
+                </div>
+                <div>
+                    <!-- Bouton pour retourner à la face avant -->
+                    <label for="card-flip-{{ worship.id }}" class="worship-card__back-btn">
+                        <i class="fa fa-arrow-left"></i>
+                        Retour
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

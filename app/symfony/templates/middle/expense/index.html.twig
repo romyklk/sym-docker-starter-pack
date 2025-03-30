@@ -1,6 +1,8 @@
 {% extends 'base_app.html.twig' %}
 
-{% block title %}{{ 'app.expense.title'|trans }}{% endblock %}
+{% block title %}
+    {{ 'app.expense.title'|trans }}
+{% endblock %}
 
 {% block content %}
     <div class="row">
@@ -28,22 +30,22 @@
                 <div class="member-card__list">
                     <table class="table">
                         <thead>
-                        <tr>
-                            <th scope="col">{{ 'app.expense.table.note'|trans }}</th>
-                            <th scope="col">{{ 'app.expense.table.amount'|trans }}</th>
-                            <th scope="col">{{ 'app.expense.table.date'|trans }}</th>
-                            <th scope="col">{{ 'app.expense.table.actions'|trans }}</th>
-                        </tr>
+                            <tr>
+                                <th scope="col">{{ 'app.expense.table.note'|trans }}</th>
+                                <th scope="col">{{ 'app.expense.table.amount'|trans }}</th>
+                                <th scope="col">{{ 'app.expense.table.date'|trans }}</th>
+                                <th scope="col">{{ 'app.expense.table.actions'|trans }}</th>
+                            </tr>
                         </thead>
                         <tbody>
-                        {% for expense in expenses %}
-                            <tr>
-                                <td>{{ expense.note }}</td>
-                                <td>{{ expense.amount }}</td>
-                                <td>{{ expense.createdAt|date('d/m/Y H:i') }}</td>
-                                <td></td>
-                            </tr>
-                        {% endfor %}
+                            {% for expense in expenses %}
+                                <tr>
+                                    <td>{{ expense.note }}</td>
+                                    <td>{{ expense.amount }}</td>
+                                    <td>{{ expense.createdAt|format_datetime('medium', 'short') }}</td>
+                                    <td></td>
+                                </tr>
+                            {% endfor %}
                         </tbody>
                     </table>
                 </div>

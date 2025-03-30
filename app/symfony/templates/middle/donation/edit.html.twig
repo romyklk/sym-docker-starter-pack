@@ -1,23 +1,179 @@
 {% extends 'base_app.html.twig' %}
 
-{% block title %}Edit Donation{% endblock %}
+{% block title %}Modifier le don
+{% endblock %}
 
 {% block content %}
-    <div class="row">
-        {{ include('layouts/_flash_messages.html.twig') }}
+    <div class="donation__form-page">
+        <div class="row">
+            {{ include('layouts/_flash_messages.html.twig') }}
+        </div>
+
+        <div class="donation__form-header mb-4">
+            <div class="col-md-8">
+                <h1 class="donation__form-page-title">{{ 'donation.edit.title'|trans }}</h1>
+                <div class="donation__form-page-title-underline"></div>
+                <p class="donation__form-page-subtitle text-muted">Modifiez les informations du don de
+                    {{ donation.name }}</p>
+            </div>
+            <div class="col-md-4 text-right">
+                <div class="donation__form-actions-group">
+                    <a class="btn donation__form-back-btn mr-2" href="{{ path('app_middle_donation_show', {id: donation.id}) }}">
+                        <i class="fa fa-eye mr-2"></i>
+                        {{ 'app.btn.view'|trans }}
+                    </a>
+                    <a class="btn donation__form-cancel-btn" href="{{ path('app_middle_donation_index') }}">
+                        <i class="fa fa-arrow-left mr-2"></i>
+                        {{ 'app.btn.back'|trans }}
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card donation__form-page-card">
+            <div class="card-body">
+
+                {{ include('middle/donation/_form.html.twig', {
+                    button_label: 'Mettre à jour le don',
+                }) }}
+            </div>
+        </div>
     </div>
 
-    <div class="row mb-3">
-        <div class="col-md-9">
-            <h1>{{ 'donation.edit.title'|trans }}</h1>
-        </div>
-        <div class="col-md-3">
-            <a class="btn btn-dark" href="{{ path('app_middle_donation_index') }}">
-                <i class="fa fa-arrow-left"></i>
-                {{ 'app.btn.back'|trans }}
-            </a>
-        </div>
-    </div>
+    <style>
+        .donation__form-page {
 
-    {{ include('middle/donation/_form.html.twig', {button_label: 'Update'}) }}
+            background-color: #f9fafc;
+        }
+
+        .donation__form-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+
+        .donation__form-page-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #2d3748;
+            position: relative;
+        }
+
+        .donation__form-page-title-underline {
+            width: 70px;
+            height: 4px;
+            background: linear-gradient(90deg, #4a6cf7, #6a91f8);
+            margin-bottom: 15px;
+        }
+
+        .donation__form-page-subtitle {
+            font-size: 1.1rem;
+            color: #64748b;
+            margin-bottom: 0;
+        }
+
+        .donation__form-page-card {
+            border: none;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            background-color: white;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .donation__form-icon-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .donation__form-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: 0 8px 15px rgba(74, 108, 247, 0.25);
+            margin-top: -45px;
+        }
+
+        .donation__form-icon--edit {
+            background: linear-gradient(135deg, #eab308, #facc15);
+            box-shadow: 0 8px 15px rgba(234, 179, 8, 0.25);
+        }
+
+        .donation__form-actions-group {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .donation__form-back-btn {
+            color: white;
+            background: linear-gradient(90deg, #4a6cf7, #6a91f8);
+            border-radius: 8px;
+            padding: 10px 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .donation__form-back-btn:hover {
+            color: white;
+            background: linear-gradient(90deg, #6a91f8, #4a6cf7);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
+        }
+
+        .donation__form-cancel-btn {
+            border: 1px solid #fee2e2;
+            color: #ef4444;
+            background-color: white;
+            border-radius: 8px;
+            padding: 10px 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .donation__form-cancel-btn:hover {
+            background-color: #fee2e2;
+            color: #b91c1c;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Responsive */
+        @media(max-width: 767px) {
+            .donation__form-header {
+                flex-direction: column;
+            }
+
+            .donation__form-page-title {
+                font-size: 1.8rem;
+            }
+
+            .donation__form-actions-group {
+                flex-direction: column;
+                margin-top: 15px;
+            }
+
+            .donation__form-back-btn,
+            .donation__form-cancel-btn {
+                width: 100%;
+                margin: 5px 0;
+                text-align: center;
+            }
+
+            .col-md-4.text-right {
+                text-align: left !important;
+                margin-top: 1rem;
+            }
+        }
+    </style>
 {% endblock %}

@@ -40,9 +40,10 @@ class DonationRepository extends ServiceEntityRepository
     {
         return $this->createQueryBuilder(self::ALIAS)
             ->leftJoin(self::ALIAS.'.worship', 'worship')
-            ->leftJoin('worship.entite', 'entite')
+            ->leftJoin('worship.entity', 'entite')
             ->andWhere('entite = :entite')
             ->setParameter('entite', $entite)
+            ->orderBy(self::ALIAS.'.createdAt', 'DESC')
             ->getQuery()
             ->getResult();
     }

@@ -1,0 +1,16 @@
+{% set now = 'now'|date('U') %}
+{% set worshipDate = worship.startDate|date('U') %}
+{% set todayStart = 'now'|date('Y-m-d 00:00:00')|date('U') %}
+{% set todayEnd = 'now'|date('Y-m-d 23:59:59')|date('U') %}
+{% set diff = worshipDate - now %}
+{% set daysDiff = diff / (24 * 3600) %}
+
+{% if worshipDate >= todayStart and worshipDate <= todayEnd %}
+    <span class="worship-card__badge worship-card__badge--ongoing">En cours</span>
+{% elseif worshipDate < todayStart %}
+    <span class="worship-card__badge worship-card__badge--completed">Terminé</span>
+{% elseif daysDiff <= 7 %}
+    <span class="worship-card__badge worship-card__badge--soon">Bientôt</span>
+{% else %}
+    <span class="worship-card__badge worship-card__badge--planned">Planifié</span>
+{% endif %}

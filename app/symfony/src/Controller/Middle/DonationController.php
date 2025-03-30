@@ -6,8 +6,7 @@ use App\Entity\Donation;
 use App\Entity\Worship;
 use App\Form\DonationType;
 use App\Manager\DonationManager;
-use App\Repository\DonationRepository;
-use Doctrine\ORM\EntityManagerInterface;
+use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -18,29 +17,33 @@ final class DonationController extends AbstractController
 {
     public function __construct(
         private DonationManager $donationManager,
+        private PaginatorInterface $paginator,
     ) {
     }
 
     #[IsGranted('VIEW_ENTITE')]
     #[Route('/middle/donation', name: 'app_middle_donation_index', methods: ['GET'])]
-    public function index(DonationRepository $donationRepository): Response
+    public function index(Request $request): Response
     {
         return $this->render('middle/donation/index.html.twig', [
-            'donations' => $donationRepository->findAll(),
+            'donations' => $this->paginator->paginate(
+                $this->donationManager->getByCurrentUserEntite(),
+                $request->query->getInt('page', 1),
+                10
+            ),
         ]);
     }
 
     #[IsGranted('VIEW_ENTITE')]
     #[Route('/middle/donation/new', name: 'app_middle_donation_new', methods: ['GET', 'POST'])]
-    public function new(Request $request, EntityManagerInterface $entityManager): Response
+    public function new(Request $request): Response
     {
         $donation = new Donation();
         $form = $this->createForm(DonationType::class, $donation);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $entityManager->persist($donation);
-            $entityManager->flush();
+            $this->donationManager->create($donation);
 
             return $this->redirectToRoute('app_middle_donation_index', [], Response::HTTP_SEE_OTHER);
         }
@@ -53,7 +56,7 @@ final class DonationController extends AbstractController
 
     #[IsGranted('VIEW_ENTITE')]
     #[Route('/middle/donation/add/{id}/worship', name: 'app_middle_donation_add_worship', methods: ['GET', 'POST'])]
-    public function addByWorship(Worship $worship, Request $request, EntityManagerInterface $entityManager): Response
+    public function addByWorship(Worship $worship, Request $request): Response
     {
         $donation = new Donation();
         $donation->setWorship($worship);
@@ -61,8 +64,7 @@ final class DonationController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $entityManager->persist($donation);
-            $entityManager->flush();
+            $this->donationManager->create($donation);
 
             return $this->redirectToRoute('app_middle_worship_index', [], Response::HTTP_SEE_OTHER);
         }
@@ -86,13 +88,13 @@ final class DonationController extends AbstractController
 
     #[IsGranted('VIEW_ENTITE')]
     #[Route('/middle/donation/{id}/edit', name: 'app_middle_donation_edit', methods: ['GET', 'POST'])]
-    public function edit(Request $request, Donation $donation, EntityManagerInterface $entityManager): Response
+    public function edit(Request $request, Donation $donation): Response
     {
         $form = $this->createForm(DonationType::class, $donation);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $entityManager->flush();
+            $this->donationManager->edit($donation);
 
             return $this->redirectToRoute('app_middle_donation_index', [], Response::HTTP_SEE_OTHER);
         }
@@ -105,11 +107,10 @@ final class DonationController extends AbstractController
 
     #[IsGranted('VIEW_ENTITE')]
     #[Route('/middle/donation/{id}', name: 'app_middle_donation_delete', methods: ['POST'])]
-    public function delete(Request $request, Donation $donation, EntityManagerInterface $entityManager): Response
+    public function delete(Request $request, Donation $donation): Response
     {
         if ($this->isCsrfTokenValid('delete'.$donation->getId(), $request->getPayload()->getString('_token'))) {
-            $entityManager->remove($donation);
-            $entityManager->flush();
+            $this->donationManager->delete($donation);
         }
 
         return $this->redirectToRoute('app_middle_donation_index', [], Response::HTTP_SEE_OTHER);
