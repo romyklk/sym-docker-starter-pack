@@ -566,12 +566,12 @@
         <div class="donation__form-header mb-4">
             <div class="col-md-8">
                 <h1 class="donation__form-page-title">
-                    <i class="fa fa-hand-holding-heart"></i>
+                    <i class="fas fa-hand-holding-heart"></i>
                     Détails du don
                 </h1>
                 <div class="donation__form-page-title-underline"></div>
                 <p class="donation__form-page-subtitle text-muted">
-                    <i class="fa fa-info-circle"></i>
+                    <i class="fas fa-info-circle"></i>
                     Informations détaillées sur le don de
                     {{ donation.name }}
                 </p>
@@ -579,11 +579,11 @@
             <div class="col-md-4 text-right">
                 <div class="donation__form-actions-group">
                     <a class="btn donation__form-back-btn mr-2" href="{{ path('app_middle_donation_index') }}">
-                        <i class="fa fa-arrow-left mr-2"></i>
+                        <i class="fas fa-arrow-left mr-2"></i>
                         {{ 'app.btn.back'|trans }}
                     </a>
                     <a class="btn donation__form-edit-btn" href="{{ path('app_middle_donation_edit', {id: donation.id}) }}">
-                        <i class="fa fa-edit mr-2"></i>
+                        <i class="fas fa-edit mr-2"></i>
                         {{ 'app.btn.edit'|trans }}
                     </a>
                 </div>
@@ -597,13 +597,13 @@
                         <div class="col-md-6">
                             <div class="donation__form-detail-group">
                                 <h3 class="donation__form-detail-title">
-                                    <i class="fa fa-info-circle"></i>
+                                    <i class="fas fa-info-circle"></i>
                                     Informations générales
                                 </h3>
 
                                 <div class="donation__form-detail-item">
                                     <div class="donation__form-detail-label">
-                                        <i class="fa fa-user"></i>
+                                        <i class="fas fa-user"></i>
                                         Donateur
                                     </div>
                                     <div class="donation__form-detail-value">{{ donation.name }}</div>
@@ -621,7 +621,7 @@
 
                                 <div class="donation__form-detail-item">
                                     <div class="donation__form-detail-label">
-                                        <i class="fa fa-calendar-alt"></i>
+                                        <i class="fas fa-calendar-alt"></i>
                                         Date du don
                                     </div>
                                     <div class="donation__form-detail-value">
@@ -631,18 +631,18 @@
 
                                 <div class="donation__form-detail-item">
                                     <div class="donation__form-detail-label">
-                                        <i class="fa fa-tag"></i>
+                                        <i class="fas fa-tag"></i>
                                         Type de don
                                     </div>
                                     <div class="donation__form-detail-value">
                                         {% if donation.typeDonation %}
                                             <span class="donation__form-detail-badge donation__form-detail-badge--primary">
-                                                <i class="fa fa-check-circle mr-1"></i>
+                                                <i class="fas fa-check-circle mr-1"></i>
                                                 {{ donation.typeDonation.name }}
                                             </span>
                                         {% else %}
                                             <span class="donation__form-detail-badge donation__form-detail-badge--neutral">
-                                                <i class="fa fa-minus-circle mr-1"></i>
+                                                <i class="fas fa-minus-circle mr-1"></i>
                                                 Non spécifié
                                             </span>
                                         {% endif %}
@@ -654,13 +654,13 @@
                         <div class="col-md-6">
                             <div class="donation__form-detail-group">
                                 <h3 class="donation__form-detail-title">
-                                    <i class="fa fa-list-alt"></i>
+                                    <i class="fas fa-list-alt"></i>
                                     Détails complémentaires
                                 </h3>
 
                                 <div class="donation__form-detail-item">
                                     <div class="donation__form-detail-label">
-                                        <i class="fa fa-sticky-note"></i>
+                                        <i class="fas fa-sticky-note"></i>
                                         Note
                                     </div>
                                     <div class="donation__form-detail-value donation__form-detail-value--note">
@@ -670,18 +670,18 @@
 
                                 <div class="donation__form-detail-item">
                                     <div class="donation__form-detail-label">
-                                        <i class="fa fa-church"></i>
+                                        <i class="fas fa-church"></i>
                                         Culte associé
                                     </div>
                                     <div class="donation__form-detail-value">
                                         {% if donation.worship %}
                                             <span class="donation__form-detail-badge donation__form-detail-badge--accent">
-                                                <i class="fa fa-bookmark mr-1"></i>
+                                                <i class="fas fa-bookmark mr-1"></i>
                                                 {{ donation.worship.name }}
                                             </span>
                                         {% else %}
                                             <span class="donation__form-detail-badge donation__form-detail-badge--neutral">
-                                                <i class="fa fa-minus-circle mr-1"></i>
+                                                <i class="fas fa-minus-circle mr-1"></i>
                                                 Aucun culte associé
                                             </span>
                                         {% endif %}
@@ -689,19 +689,19 @@
                                 </div>
                                 <div class="donation__form-detail-item">
                                     <div class="donation__form-detail-label">
-                                        <i class="fa fa-random"></i>
+                                        <i class="fas fa-random"></i>
                                         Type d'opération
                                     </div>
 
                                     <div class="donation__form-detail-value">
                                         {% if donation.typeOperation %}
                                             <span class="donation__form-detail-badge donation__form-detail-badge--primary">
-                                                <i class="fa fa-check-circle mr-1"></i>
+                                                <i class="fas fa-check-circle mr-1"></i>
                                                 {{ donation.typeOperation.name }}
                                             </span>
                                         {% else %}
                                             <span class="donation__form-detail-badge donation__form-detail-badge--neutral">
-                                                <i class="fa fa-minus-circle mr-1"></i>
+                                                <i class="fas fa-minus-circle mr-1"></i>
                                                 Non spécifié
                                             </span>
                                         {% endif %}
@@ -716,7 +716,7 @@
 
                 <div class="donation__form-actions mt-4 pt-3 border-top">
                     <button type="button" id="delete-btn-{{ donation.id }}" class="btn donation__form-delete-btn">
-                        <i class="fa fa-trash-alt mr-2"></i>
+                        <i class="fas fa-trash-alt mr-2"></i>
                         {{ 'app.btn.delete'|trans }}
                     </button>
 
@@ -724,7 +724,7 @@
                         <div class="modal-container">
                             <div class="modal-icon">
                                 <div class="modal-icon-circle modal-pulse">
-                                    <i class="fa fa-exclamation-triangle"></i>
+                                    <i class="fas fa-exclamation-triangle"></i>
                                 </div>
                             </div>
                             <div class="modal-content">
@@ -739,7 +739,7 @@
                                 </div>
 
                                 <div class="modal-warning">
-                                    <i class="fa fa-exclamation-circle"></i>
+                                    <i class="fas fa-exclamation-circle"></i>
                                     Cette action est irréversible et ne pourra pas être annulée ultérieurement.
                                 </div>
 
@@ -748,7 +748,7 @@
                                     <form method="post" action="{{ path('app_middle_donation_delete', {id: donation.id}) }}" id="delete-form-{{ donation.id }}">
                                         <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ donation.id) }}">
                                         <button type="submit" class="modal-btn-confirm">
-                                            <i class="fa fa-trash-alt"></i>
+                                            <i class="fas fa-trash-alt"></i>
                                             Confirmer
                                         </button>
                                     </form>

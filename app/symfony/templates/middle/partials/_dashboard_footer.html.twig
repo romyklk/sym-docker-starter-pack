@@ -3,15 +3,10 @@
     <div class="copyright bg-white text-center">
         <p>
             &copy;
-            <span id="copy-year"></span>
+            <span id="copy-year">{{ 'now'|date('Y') }}</span>
             Church Manager
             <a class="text-primary" href="http://www.churchmamanger.com/" target="_blank">Church Manager</a>.
 
         </p>
     </div>
-    <script>
-        var d = new Date();
-var year = d.getFullYear();
-document.getElementById("copy-year").innerHTML = year;
-    </script>
 </footer>

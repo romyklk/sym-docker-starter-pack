@@ -12,6 +12,77 @@
         .edit-button:hover {
             opacity: 0.8;
         }
+
+.status-badge {
+    display: inline-block;
+    width: fit-content;
+    min-width: 80px;
+    text-align: center;
+    padding: 0.25rem 0.75rem;
+}
+
+.profile-info {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section {
+    border-radius: 10px;
+    margin: 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    background: var(--purple);
+    border: 1px solid var(--light);
+}
+
+.section h3 {
+    color: var(--white);
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 20px;
+    padding: 10px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    background: var(--white);
+    padding: 24px;
+
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.info-item label {
+    color: #6b7280;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.info-item span {
+    color: #1a1a1a;
+    font-size: 15px;
+}
+
+@media(max-width: 1024px) {
+    .info-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 640px) {
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 16px;
+    }
+}
     </style>
 {% endblock %}
 
@@ -85,76 +156,3 @@
     {% endif %}
 
 </div>
-
-<style>
-
-.status-badge {
-    display: inline-block;
-    width: fit-content;
-    min-width: 80px;
-    text-align: center;
-    padding: 0.25rem 0.75rem;
-}
-
-.profile-info {
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-.section {
-    border-radius: 10px;
-    margin: 20px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-    background: var(--purple);
-    border: 1px solid var(--light);
-}
-
-.section h3 {
-    color: var(--white);
-    font-size: 18px;
-    font-weight: 600;
-    margin: 0 20px;
-    padding: 10px;
-}
-
-.info-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    background: var(--white);
-    padding: 24px;
-
-}
-
-.info-item {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.info-item label {
-    color: #6b7280;
-    font-size: 14px;
-    font-weight: 500;
-}
-
-.info-item span {
-    color: #1a1a1a;
-    font-size: 15px;
-}
-
-@media(max-width: 1024px) {
-    .info-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media(max-width: 640px) {
-    .info-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .section {
-        padding: 16px;
-    }
-}</style>

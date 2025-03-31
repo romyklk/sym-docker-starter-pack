@@ -1,7 +1,12 @@
 app:
+    account: "Mon compte"
+    message: "Message"
+    activity: "Activité"
+    settings: "Paramètres"
+    logout: "Déconnexion"
     dashboard:
         title: "Tableau de bord"
-       
+    
         flashMessage: 
             withdraw: "La dépense a été enregistrée avec succès"
         error:

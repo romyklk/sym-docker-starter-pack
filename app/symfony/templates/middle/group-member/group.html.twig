@@ -29,7 +29,7 @@
     <div class="group__header" data-controller="group-form">
         <h1 class="group__title">{{ 'app.group_member.title'|trans }}</h1>
         <button type="button" class="group__add-btn" data-action="click->group-form#openModal">
-            <i class="mdi mdi-plus-circle"></i>
+            <i class="fa-solid fa-circle-plus"></i>
             {{ 'app.group_member.btn.show_form'|trans }}
         </button>
         <div class="modal-custom" data-group-form-target="modal">
@@ -48,7 +48,6 @@
                     }) }}
                     <div class="form-group">
                         {{ form_label(form.name, 'app.group_member.form.name'|trans) }}
-
                         {{ form_widget(form.name, {
                             attr: {
                                 class: 'form-control',
@@ -71,7 +70,7 @@
                     <div class="form-group">
                         <div class="form-file">
                             <label class="form-file__label">
-                                <i class="mdi mdi-cloud-upload form-file__icon"></i>
+                                <i class="fa-solid fa-cloud-arrow-up form-file__icon"></i>
                                 <span class="form-file__text">
                                     {{ 'app.group_member.profile_picture.label'|trans }}
                                 </span>
@@ -90,10 +89,9 @@
                     <div class="modal-custom__footer">
                         <button type="button" class="btn btn-secondary" data-action="group-form#closeModal">
                             {{ 'app.group_member.btn.cancel'|trans }}
-
                         </button>
                         <button type="submit" class="btn btn-primary">
-                            <i class="mdi mdi-content-save me-2"></i>
+                            <i class="fa-solid fa-floppy-disk"></i>
                             {{ 'app.group_member.btn.add'|trans }}
                         </button>
                     </div>
@@ -116,7 +114,6 @@
                 </div>
                 <div class="group__card-body">
                     <p class="group__card-description">{{ groupMember.description|word_limit(15) }}</p>
-
                     {% if groupMember.groupMemberLists|length > 0 %}
                         <div class="group__members">
                             {% set randomMembers = groupMember.groupMemberLists|shuffle|slice(0, 3) %}
@@ -137,7 +134,7 @@
                 </div>
                 <div class="group__card-footer">
                     <a href="{{ path('app_middle_group-member-list_list', {id: groupMember.id}) }}" class="group__btn group__btn--primary">
-                        <i class="mdi mdi-eye me-1"></i>
+                        <i class="fa-solid fa-eye  me-1"></i>
                         {{ 'app.group_member.group.action'|trans }}
                     </a>
                 </div>
