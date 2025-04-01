@@ -184,23 +184,21 @@
 
                     </div>
                     <span class="navbar-profile-name d-none d-md-inline">{{ app.user.firstName }}</span>
-                    {{ ux_icon('mdi:chevron-down', {class: 'ux-icon'}) }}
-
+                    <i class="fa-solid fa-chevron-down ux-icon"></i>
                 </button>
                 <div class="navbar-profile-dropdown" id="profileDropdownMenu">
                     <a href="{{ path('app_middle_user_profil_account', {id: app.user.id}) }}" class="navbar-profile-dropdown-item">
-                        <i class="mdi mdi-account"></i>
+                        <i class="fa-regular fa-circle-user"></i>
                         <span>{{ 'app.navbar.account'|trans }}</span>
                     </a>
                     <a href="{{ path('app_middle_user_dashboard') }}" class="navbar-profile-dropdown-item">
-                        <i class="mdi mdi-view-dashboard"></i>
+                        <i class="fa-solid fa-gauge"></i>
                         <span>{{ 'app.navbar.dashboard'|trans }}</span>
                     </a>
                     <div class="navbar-profile-dropdown-divider"></div>
                     <a href="{{ path('app_logout') }}" class="navbar-profile-dropdown-item navbar-profile-dropdown-item--danger">
-                        <i class="mdi mdi-logout"></i>
-<span>{{ 'app.navbar.logout'|trans }}</span>
-
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>{{ 'app.navbar.logout'|trans }}</span>
                     </a>
                 </div>
             </div>

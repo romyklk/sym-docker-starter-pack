@@ -8,7 +8,7 @@
                     {{ form_label(form.name, null, {label_attr: {class: 'donation__form-label'}}) }}
                     <div class="donation__form-input-container">
                         <span class="donation__form-input-icon">
-                            <i class="fa fa-user"></i>
+                            <i class="fas fa-user"></i>
                         </span>
                         {{ form_widget(form.name, {attr: {class: 'form-control donation__form-input', placeholder: 'Nom du donateur'}}) }}
                     </div>
@@ -22,7 +22,7 @@
                     {{ form_label(form.amount, null, {label_attr: {class: 'donation__form-label'}}) }}
                     <div class="donation__form-input-container">
                         <span class="donation__form-input-icon">
-                            <i class="fa fa-euro-sign"></i>
+                            <i class="fas fa-euro-sign"></i>
                         </span>
                         {{ form_widget(form.amount, {attr: {class: 'form-control donation__form-input donation__form-input--currency', placeholder: 'Montant du don'}}) }}
                         <div class="donation__form-currency-symbol">€</div>
@@ -37,7 +37,7 @@
                     {{ form_label(form.dateDonation, null, {label_attr: {class: 'donation__form-label'}}) }}
                     <div class="donation__form-input-container">
                         <span class="donation__form-input-icon">
-                            <i class="fa fa-calendar"></i>
+                            <i class="fas fa-calendar-alt"></i>
                         </span>
                         {{ form_widget(form.dateDonation, {attr: {class: 'form-control donation__form-input'}}) }}
                     </div>
@@ -56,7 +56,7 @@
                     {{ form_label(form.note, null, {label_attr: {class: 'donation__form-label'}}) }}
                     <div class="donation__form-input-container">
                         <span class="donation__form-input-icon">
-                            <i class="fa fa-comment-alt"></i>
+                            <i class="fas fa-comment-alt"></i>
                         </span>
                         {{ form_widget(form.note, {attr: {class: 'form-control donation__form-input donation__form-textarea', placeholder: 'Note ou commentaire (optionnel)'}}) }}
                     </div>
@@ -75,7 +75,7 @@
                     {{ form_label(form.typeOperation, null, {label_attr: {class: 'donation__form-label'}}) }}
                     <div class="donation__form-input-container">
                         <span class="donation__form-input-icon">
-                            <i class="fa fa-exchange-alt"></i>
+                            <i class="fas fa-exchange-alt"></i>
                         </span>
                         {{ form_widget(form.typeOperation, {attr: {class: 'form-control donation__form-select'}}) }}
                     </div>
@@ -89,7 +89,7 @@
                     {{ form_label(form.typeDonation, null, {label_attr: {class: 'donation__form-label'}}) }}
                     <div class="donation__form-input-container">
                         <span class="donation__form-input-icon">
-                            <i class="fa fa-tag"></i>
+                            <i class="fas fa-tag"></i>
                         </span>
                         {{ form_widget(form.typeDonation, {attr: {class: 'form-control donation__form-select'}}) }}
                     </div>
@@ -104,7 +104,7 @@
                         {{ form_label(form.worship, null, {label_attr: {class: 'donation__form-label'}}) }}
                         <div class="donation__form-input-container">
                             <span class="donation__form-input-icon">
-                                <i class="fa fa-church"></i>
+                                <i class="fas fa-church"></i>
                             </span>
                             {{ form_widget(form.worship, {attr: {class: 'form-control donation__form-select'}}) }}
                         </div>
@@ -122,7 +122,7 @@
             <div class="col-md-12">
                 <div class="donation__form-actions">
                     <button class="btn donation__form-submit">
-                        <i class="fa fa-save mr-2"></i>
+                        <i class="fas fa-save mr-2"></i>
                         {{ button_label|default('Enregistrer le don') }}
                     </button>
                 </div>

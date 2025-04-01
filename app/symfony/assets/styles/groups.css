@@ -408,7 +408,9 @@
 	object-fit: cover;
 	border-radius: 6px;
 }
-
+#group_member_description {
+	resize: none;
+}
 
 @media(max-width: 768px) {
 	.modal-custom__content {

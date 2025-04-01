@@ -16,7 +16,7 @@
                             </div>
                         {% endif %}
                         <button class="group__management-upload" data-action="group-management#triggerFileUpload">
-                            <i class="mdi mdi-camera"></i>
+                            <i class="fa-solid fa-camera"></i>
                             <input type="file" class="hidden-file-input" data-group-management-target="fileInput" data-action="change->group-management#handleFileUpload" accept="image/*">
                         </button>
                     </div>
@@ -25,7 +25,7 @@
                 <div class="group__management-right">
                     <div class="group__management-actions" data-controller="group-edit" data-group-edit-url-value="{{ path('app_middle_group-member_edit_group', {id: groupMember.id}) }}">
                         <button class="group__management-action-btn" data-action="group-edit#editGroupe">
-                            <i class="mdi mdi-pencil"></i>
+                            <i class="fa-solid fa-pencil"></i>
                         </button>
 
                         <!-- Modal d'édition du groupe -->
@@ -47,13 +47,13 @@
                                             </div>
                                             <div class="form-group">
                                                 <label for="description" class="form-label">{{ 'app.group_member_list.edit.description'|trans }}</label>
-                                                <textarea id="description" name="description" class="form-control" rows="4">{{ groupMember.description }}</textarea>
+                                                <textarea id="description" name="description" class="form-control" rows="4" style="resize:none;">{{ groupMember.description }}</textarea>
                                             </div>
                                         </div>
                                         <div class="group__members_edit-footer">
                                             <button type="button" class="group__members_edit-btn group__members_edit-btn--cancel" data-action="group-edit#closeModal">{{ 'app.group_member_list.edit.cancel'|trans }}</button>
                                             <button type="submit" class="group__members_edit-btn group__members_edit-btn--confirm">
-                                                <i class="mdi mdi-content-save"></i>
+                                                <i class="fa-solid fa-floppy-disk"></i>
                                                 {{ 'app.group_member_list.edit.save'|trans }}
                                             </button>
                                         </div>
@@ -64,7 +64,7 @@
 
                         <div data-controller="group-delete" data-group-delete-delete-url-value="{{ path('app_middle_group-member_delete', {id: groupMember.id}) }}">
                             <button type="button" class="group__management-action-btn group__management-action-btn--danger" data-action="group-delete#openModal">
-                                <i class="mdi mdi-delete"></i>
+                                <i class="fa-solid fa-trash"></i>
                             </button>
 
                             <!-- Modal de suppression du groupe -->
@@ -72,7 +72,7 @@
                                 <div class="delete-modal__dialog">
                                     <div class="delete-modal__content">
                                         <div class="delete-modal__icon">
-                                            <i class="mdi mdi-alert-circle-outline"></i>
+                                            <i class="fa-solid fa-triangle-exclamation"></i>
                                         </div>
                                         <div class="delete-modal__body">
                                             <h3 class="delete-modal__title">{{ 'app.group_member_list.delete.title'|trans }} "<span class="text-warning">{{ groupMember.name }}</span>" ?</h3>
@@ -83,7 +83,7 @@
                                                 {{ 'app.group_member_list.delete.cancel'|trans }}
                                             </button>
                                             <button type="button" class="delete-modal__btn delete-modal__btn--confirm" data-action="group-delete#deleteGroup">
-                                                <i class="mdi mdi-delete"></i>
+                                                <i class="fa-solid fa-trash"></i>
                                                 {{ 'app.group_member_list.delete.confirm'|trans }}
                                             </button>
                                         </div>
@@ -98,7 +98,6 @@
                             <span class="group__management-label">{{ 'app.group_member_list.edit.title'|trans }}</span>
                             <h3 class="group__management-value">{{ groupMember.name }}</h3>
                         </div>
-
                         <div class="group__management-field">
                             <span class="group__management-label">{{ 'app.group_member_list.edit.description'|trans }}</span>
                             <p class="group__management-value">{{ groupMember.description ?: 'Aucune description' }}</p>
@@ -111,7 +110,7 @@
 
                         <div class="group__management-meta">
                             <div class="group__management-stat">
-                                <i class="mdi mdi-account-circle"></i>
+                                <i class="fa-solid fa-circle-user"></i>
                                 <span>{{ 'app.group_member_list.edit.assigned_to'|trans }} Jean-Pierre</span>
                             </div>
                         </div>

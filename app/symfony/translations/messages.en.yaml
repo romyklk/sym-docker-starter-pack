@@ -1,4 +1,9 @@
 app:
+    account: "Account"
+    message: "Message"
+    activity: "Activity"
+    settings: "Settings"
+    logout: "Sign out"
     dashboard:
         title: "Dashboard"
         

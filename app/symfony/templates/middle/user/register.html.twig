@@ -31,7 +31,6 @@
                     </div>
                     <div class="card-body p-5" data-turbo="false">
                         {{ form_start(form) }}
-
                         <div class="row g-4">
                             <div class="col-md-6">
                                 <div class="form-group">
@@ -71,7 +70,6 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     {{ form_label(form.firstName, 'app.register.form.firstName'|trans, {label_attr: {class: 'register__form-label'}}) }}<span class="register__form-required">*</span>
-
                                     <div class="register__form-floating">
                                         <i class="bi bi-person register__form-icon"></i>
                                         {{ form_widget(form.firstName, {attr: {class: 'register__form-control register__form-control--icon', placeholder: 'app.register.placeholder.firstname'|trans, autocomplete: 'given-name'}}) }}
@@ -89,7 +87,6 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     {{ form_label(form.lastName, 'app.register.form.lastName'|trans, {label_attr: {class: 'register__form-label'}}) }}<span class="register__form-required">*</span>
-
                                     <div class="register__form-floating">
                                         <i class="bi bi-person register__form-icon"></i>
                                         {{ form_widget(form.lastName, {attr: {class: 'register__form-control register__form-control--icon', placeholder: 'app.register.placeholder.lastname'|trans, autocomplete: 'family-name'}}) }}
@@ -107,7 +104,6 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     {{ form_label(form.email, 'app.register.form.email'|trans, {label_attr: {class: 'register__form-label'}}) }}<span class="register__form-required">*</span>
-
                                     <div class="register__form-floating">
                                         <i class="bi bi-envelope register__form-icon"></i>
                                         {{ form_widget(form.email, {attr: {class: 'register__form-control register__form-control--icon', placeholder: 'app.register.placeholder.email'|trans, autocomplete: 'email'}}) }}
@@ -125,7 +121,6 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     {{ form_label(form.phone, 'app.member.add.form.phone'|trans, {label_attr: {class: 'register__form-label'}}) }}
-
                                     <div class="register__form-floating">
                                         <i class="bi bi-telephone register__form-icon"></i>
                                         {{ form_widget(form.phone, {attr: {class: 'register__form-control register__form-control--icon', placeholder: 'app.member.add.form.placeholder.phone'|trans}}) }}
@@ -138,13 +133,11 @@
                                             {% endfor %}
                                         </div>
                                     {% endif %}
-
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     {{ form_label(form.password.first, 'app.register.password.label'|trans, {label_attr: {class: 'register__form-label'}}) }}<span class="register__form-required">*</span>
-
                                     <div class="register__form-floating position-relative">
                                         <i class="bi bi-lock register__form-icon"></i>
                                         {{ form_widget(form.password.first, {attr: {class: 'register__form-control register__form-control--icon'}}) }}
@@ -165,7 +158,6 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     {{ form_label(form.password.second, 'app.register.password.confirmation_label'|trans, {label_attr: {class: 'register__form-label'}}) }}<span class="register__form-required">*</span>
-
                                     <div class="register__form-floating position-relative">
                                         <i class="bi bi-lock register__form-icon"></i>
                                         {{ form_widget(form.password.second, {attr: {class: 'register__form-control register__form-control--icon'}}) }}
@@ -194,7 +186,6 @@
                             <div class="col-12">
                                 <div class="register__form-group-file">
                                     {{ form_label(form.pictureFile, 'app.register.form.profile_picture.label'|trans, {label_attr: {class: 'register__form-label'}}) }}
-
                                     <div class="dropzone-wrapper position-relative">
                                         {{ form_widget(form.pictureFile, {attr: {class: 'position-absolute w-100 h-100 top-0 start-0 opacity-0', style: 'cursor: pointer; z-index: 2;'}}) }}
                                         <div class="text-center position-relative" style="z-index: 1;">

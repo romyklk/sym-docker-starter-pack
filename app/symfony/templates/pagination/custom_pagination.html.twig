@@ -2,7 +2,6 @@
     <nav aria-label="Navigation des pages" class="list__pagination-nav">
         {% set currentPageText = 'Page ' ~ current ~ ' sur ' ~ pageCount %}
         <div class="sr-only" role="status" aria-live="polite">{{ currentPageText }}</div>
-
         <ul class="list__pagination d-flex justify-content-center align-items-center">
             {% if first is defined and current != first %}
                 <li class="list__pagination-item list__pagination-item--first">

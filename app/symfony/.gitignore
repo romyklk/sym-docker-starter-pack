@@ -8,6 +8,8 @@
 /vendor/
 
 public/uploads/
+.php-cs-fixer.php
+.php-cs-fixer.cache
 
 ###< symfony/framework-bundle ###
 /app/symfony/.php-cs-fixer.php
