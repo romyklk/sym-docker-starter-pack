@@ -37,7 +37,9 @@ final class WorshipController extends AbstractController
     public function new(Request $request): Response
     {
         $worship = new Worship();
-        $form = $this->createForm(WorshipType::class, $worship);
+        $worship->setEstimatedMembers(0);
+
+        $form = $this->createForm(WorshipType::class, $worship, ['creation_mode' => true]);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
@@ -60,7 +62,7 @@ final class WorshipController extends AbstractController
             return $this->redirectToRoute('app_middle_member_list');
         }
 
-        $form = $this->createForm(WorshipType::class, $worship);
+        $form = $this->createForm(WorshipType::class, $worship, ['creation_mode' => true]);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
@@ -100,5 +102,24 @@ final class WorshipController extends AbstractController
             ],
             Response::HTTP_SEE_OTHER
         );
+    }
+
+    #[Route('/{id}/update-participants', name: 'update_participants', methods: ['POST'])]
+    public function updateParticipants(Request $request, Worship $worship): Response
+    {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            return $this->redirectToRoute('app_login');
+        }
+
+        $data = json_decode($request->getContent(), true);
+        $participants = isset($data['participants']) ? (int) $data['participants'] : null;
+
+        $success = $this->worshipManager->updateParticipants($worship, $participants, $currentUser);
+
+        return $this->json([
+            'success' => $success,
+            'redirect' => $this->generateUrl('app_middle_worship_index'),
+        ]);
     }
 }

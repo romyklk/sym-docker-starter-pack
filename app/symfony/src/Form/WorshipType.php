@@ -147,15 +147,21 @@ class WorshipType extends AbstractType
                     ]),
                 ],
             ])
-            ->add('estimatedMembers', IntegerType::class, [
+            ->add('description', TextareaType::class, [
+                'label' => 'Description',
+                'required' => false,
+                'attr' => ['rows' => 4, 'placeholder' => 'Décrivez le contenu et les objectifs du culte...'],
+            ])
+        ;
+
+        if (!$options['creation_mode']) {
+            $builder->add('estimatedMembers', IntegerType::class, [
                 'label' => 'Nombre estimé de participants',
                 'required' => true,
                 'attr' => [
                     'min' => 1,
                     'placeholder' => 'Ex: 100',
-                    'value' => 1,
                 ],
-                'data' => 1,
                 'constraints' => [
                     new NotBlank([
                         'message' => 'Veuillez saisir le nombre estimé de participants.',
@@ -169,13 +175,8 @@ class WorshipType extends AbstractType
                         'message' => 'Le nombre doit être au moins égal à 1.',
                     ]),
                 ],
-            ])
-            ->add('description', TextareaType::class, [
-                'label' => 'Description',
-                'required' => false,
-                'attr' => ['rows' => 4, 'placeholder' => 'Décrivez le contenu et les objectifs du culte...'],
-            ])
-        ;
+            ]);
+        }
     }
 
     public function validateEndDate(\DateTimeInterface $value, ExecutionContextInterface $context): void
@@ -200,6 +201,7 @@ class WorshipType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => Worship::class,
+            'creation_mode' => false,
         ]);
     }
 }

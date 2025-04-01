@@ -1,0 +1,164 @@
+{# Styles pour la modale des participants #}
+<style>
+.form-error-message {
+    color: var(--danger);
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+    display: none;
+}
+
+.form-control.is-invalid {
+    border-color: var(--danger);
+}
+
+.form-control.is-invalid:focus {
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+.shake {
+    animation: shake 0.6s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+#updateParticipantsModal .modal-content {
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+#updateParticipantsModal .modal-header {
+    background: linear-gradient(135deg, var(--indigo) 0%, var(--purple) 100%);
+    color: white;
+    border-bottom: none;
+    padding: 20px 25px;
+}
+
+#updateParticipantsModal .modal-title {
+    font-weight: 600;
+    font-size: 1.2rem;
+    color: white;
+}
+
+#updateParticipantsModal .close {
+    color: white;
+    opacity: 0.8;
+    text-shadow: none;
+    transition: all 0.2s;
+}
+
+#updateParticipantsModal .close:hover {
+    opacity: 1;
+    transform: rotate(90deg);
+}
+
+#updateParticipantsModal .modal-body {
+    padding: 25px;
+}
+
+#updateParticipantsModal .form-group label {
+    font-weight: 500;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+}
+
+#updateParticipantsModal .form-control {
+    border-radius: 8px;
+    padding: 12px 15px;
+    border: 2px solid #e5e7eb;
+    transition: all 0.3s;
+    font-size: 1rem;
+}
+
+#updateParticipantsModal .form-control:focus {
+    border-color: var(--indigo);
+    box-shadow: 0 0 0 3px rgba(102, 16, 242, 0.1);
+}
+
+#updateParticipantsModal .modal-footer {
+    border-top: none;
+    padding: 15px 25px 25px;
+}
+
+#updateParticipantsModal .btn {
+    border-radius: 50px;
+    padding: 10px 24px;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+#updateParticipantsModal .btn-secondary {
+    background-color: #f1f2f6;
+    border: none;
+    color: #6c757d;
+}
+
+#updateParticipantsModal .btn-secondary:hover {
+    background-color: #e9ecef;
+    transform: translateY(-2px);
+}
+
+#updateParticipantsModal .btn-primary {
+    background: linear-gradient(135deg, var(--indigo) 0%, var(--purple) 100%);
+    border: none;
+}
+
+#updateParticipantsModal .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(102, 16, 242, 0.2);
+}
+
+#participantsCount {
+    font-size: 1.5rem;
+    text-align: center;
+    font-weight: 600;
+    color: var(--indigo);
+    height: 60px;
+}
+
+.participants-icon {
+    text-align: center;
+    font-size: 48px;
+    color: var(--indigo);
+    margin-bottom: 15px;
+}
+</style>
+
+<div class="modal fade" id="updateParticipantsModal" tabindex="-1" role="dialog" aria-labelledby="updateParticipantsModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="updateParticipantsModalTitle">
+                    <i class="fa fa-users mr-2"></i>Nombre de participants
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="participants-icon">
+                    <i class="fa fa-users"></i>
+                </div>
+                <form id="updateParticipantsForm">
+                    <div class="form-group">
+                        <label for="participantsCount">Combien de personnes ont participé à ce culte?</label>
+                        <input type="number" class="form-control" id="participantsCount"
+                               placeholder="Minimum 1" min="1" required>
+                        <div class="form-error-message" id="participantsError"></div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Annuler</button>
+                <button type="button" class="btn btn-primary" id="saveParticipants">
+                    <i class="fa fa-save mr-2"></i>Enregistrer
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

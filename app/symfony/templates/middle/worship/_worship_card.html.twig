@@ -98,12 +98,12 @@
                 {% set now = 'now'|date('U') %}
                 {% if worship.endDate and now > worship.endDate|date('U') %}
                     <h3 class="worship-card__back-title text-white">
-                        {% if worship.estimatedMembers %}
+                        {% if worship.estimatedMembers > 0 %}
                             {{ worship.estimatedMembers }} Participants
                         {% else %}
-                            <a href="{# {{ path('app_middle_worship_edit', {id: worship.id}) }}#participants #}" class="btn btn-sm btn-light">
-                                <i class="fa fa-users"></i>Nombre de participants
-                            </a>
+                            <button type="button" class="btn btn-sm btn-light update-participants-btn" data-worship-id="{{ worship.id }}">
+                                <i class="fa fa-users"></i>Ajouter Participants
+                            </button>
                         {% endif %}
                     </h3>
                 {% endif %}
