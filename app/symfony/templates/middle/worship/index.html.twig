@@ -198,21 +198,19 @@
         padding-right: 1rem;
     }
 
-    /* Grille des cartes - exactement 2 par ligne */
+    /* Grille des cartes */
     .worship__grid {
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(3, 1fr);
         gap: 1.5rem;
     }
 
-    /* Carte de culte avec système de flip */
     .worship-card-container {
         position: relative;
         height: var(--worship-card-height);
         perspective: 1000px;
     }
 
-    /* Checkbox caché pour gérer le flip */
     .worship-card-flip {
         position: absolute;
         opacity: 0;
@@ -220,7 +218,6 @@
         height: 0;
     }
 
-    /* Le conteneur de la carte */
     .worship-card {
         position: absolute;
         width: 100%;
@@ -231,7 +228,6 @@
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
     }
 
-    /* Style des faces avant et arrière */
     .worship-card__front,
     .worship-card__back {
         position: absolute;
@@ -245,22 +241,18 @@
         flex-direction: column;
     }
 
-    /* La face arrière est retournée initialement */
     .worship-card__back {
         transform: rotateY(180deg);
     }
 
-    /* Quand la checkbox est cochée, on retourne la carte */
     .worship-card-flip:checked + .worship-card {
         transform: rotateY(180deg);
     }
 
-    /* Hover effect sur la carte */
     .worship-card:hover {
         box-shadow: var(--worship-shadow-hover);
     }
 
-    /* En-tête de carte avec hauteur fixe */
     .worship-card__header {
         padding: 1.2rem;
         background: var(--worship-gradient-primary);
@@ -283,7 +275,6 @@
         border-radius: 100% 0 0 0;
     }
 
-    /* Corps de carte avec hauteur fixe */
     .worship-card__body {
         padding: 1.2rem;
         flex: 1;
@@ -293,18 +284,93 @@
         overflow: hidden;
     }
 
-    /* Pied de carte avec hauteur fixe */
     .worship-card__footer {
         padding: 0.75rem 1.2rem;
-        background-color: rgba(246, 247, 251, 0.5);
         display: flex;
         justify-content: space-between;
-        gap: 0.5rem;
-        border-top: 1px solid rgba(229, 231, 235, 0.5);
-        height: var(--worship-footer-height);
+        gap: 0.8rem;
+        border-top: none;
+        background-color: transparent;
     }
 
-    /* Styles pour l'ID de la carte */
+    .worship-card__footer .worship-card__btn-group {
+        flex: 1;
+    }
+
+    .worship-card__btn {
+        width: 100%;
+        border-radius: 30px;
+        padding: 0.5rem 0.75rem;
+        font-size: 0.8rem;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        text-decoration: none;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .worship-card__btn::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.2);
+        transition: all 0.4s ease;
+        z-index: 0;
+    }
+
+    .worship-card__btn:hover::before {
+        left: 0;
+    }
+
+    .worship-card__btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        text-decoration: none;
+    }
+
+    .worship-card__btn:active {
+        transform: translateY(-1px);
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .worship-card__btn i {
+        font-size: 0.9rem;
+        position: relative;
+        z-index: 1;
+    }
+
+    .worship-card__btn span {
+        position: relative;
+        z-index: 1;
+    }
+
+    .worship-card__btn--edit {
+        background: var(--budget-gradient-secondary);
+        color: white;
+        border: none;
+    }
+
+    .worship-card__btn--members {
+        background: var(--budget-gradient-success);
+        color: white;
+        border: none;
+    }
+
+    .worship-card__btn--donation {
+        background: var(--budget-gradient-expense);
+        color: white;
+        border: none;
+    }
+
     .worship-card__id {
         position: absolute;
         top: 0.5rem;
@@ -318,7 +384,6 @@
         font-weight: 500;
     }
 
-    /* Styles pour le titre et sous-titre */
     .worship-card__title {
         font-size: 1.1rem;
         font-weight: 600;
@@ -334,7 +399,6 @@
         font-weight: 400;
     }
 
-    /* Styles pour les dates */
     .worship-card__dates {
         margin-top: auto;
         display: flex;
@@ -356,7 +420,6 @@
         font-size: 0.7rem;
     }
 
-    /* Styles pour les informations */
     .worship-card__info-row {
         display: flex;
         flex-wrap: wrap;
@@ -386,7 +449,6 @@
         transition: transform 0.3s ease;
     }
 
-    /* Photos des intervenants */
     .worship-card__people {
         margin-top: auto;
         display: flex;
@@ -410,14 +472,29 @@
         margin-bottom: 0.3rem;
         box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
         border: 2px solid #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
 
     .worship-card__person-photo.speaker {
         border-color: var(--worship-primary);
+        background-color: var(--gray-bg);
+    }
+
+    .worship-card__person-photo.speaker i {
+        color: var(--worship-primary);
+        font-size: 1rem;
     }
 
     .worship-card__person-photo.leader {
         border-color: var(--success);
+        background-color: var(--gray-bg);
+    }
+
+    .worship-card__person-photo.leader i {
+        color: var(--success);
+        font-size: 1rem;
     }
 
     .worship-card__person-photo.no-photo {
@@ -447,7 +524,6 @@
         /*text-overflow: ellipsis;*/
     }
 
-    /* Bouton de détail qui déclenche le flip */
     .worship-card__details-btn {
         margin: 0 auto;
         background: var(--gray-bg);
@@ -461,14 +537,18 @@
         gap: 0.3rem;
         cursor: pointer;
         transition: var(--worship-transition);
+        justify-content: center;
+        font-weight: 500;
     }
 
     .worship-card__details-btn:hover {
         background: var(--worship-primary);
         color: white;
+        transform: translateY(-3px);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        text-decoration: none;
     }
 
-    /* Face arrière de la carte */
     .worship-card__back-header {
         padding: 1.2rem;
         background: var(--worship-gradient-secondary);
@@ -484,6 +564,22 @@
         font-size: 1.2rem;
         font-weight: 600;
         text-align: center;
+    }
+
+    .worship-card__back-title .btn-light {
+        background-color: rgba(255, 255, 255, 0.85);
+        color: var(--indigo);
+        font-size: 0.8rem;
+        padding: 0.3rem 0.7rem;
+        border-radius: 30px;
+        border: none;
+        transition: all 0.3s ease;
+    }
+
+    .worship-card__back-title .btn-light:hover {
+        background-color: #ffffff;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+        transform: translateY(-2px);
     }
 
     .worship-card__back-body {
@@ -515,13 +611,18 @@
         padding: 0.75rem 1.2rem;
         background-color: rgba(246, 247, 251, 0.5);
         display: flex;
-        justify-content: center;
+        justify-content: space-between;
+        gap: 0.75rem;
         border-top: 1px solid rgba(229, 231, 235, 0.5);
         height: var(--worship-footer-height);
     }
 
-    /* Bouton pour revenir à la face avant */
+    .worship-card__back-footer .worship-card__btn,
     .worship-card__back-btn {
+        flex: 1;
+        width: 50%;
+        max-width: none;
+        margin: 0 auto;
         background: var(--gray-bg);
         border: none;
         border-radius: 50px;
@@ -533,107 +634,42 @@
         gap: 0.3rem;
         cursor: pointer;
         transition: var(--worship-transition);
+        justify-content: center;
+        font-weight: 500;
+        box-sizing: border-box;
     }
 
+    .worship-card__back-footer .worship-card__btn--edit {
+        background: var(--budget-gradient-secondary);
+        color: white;
+        width: 50%;
+        flex: 1;
+    }
+
+    .worship-card__back-btn {
+        background: var(--indigo);
+        color: white;
+        width: 50%;
+        flex: 1;
+    }
+
+    .worship-card__back-footer .worship-card__btn:hover,
     .worship-card__back-btn:hover {
         background: var(--worship-primary);
         color: white;
-    }
-
-    /* Boutons d'action */
-    .worship-card__btn-group {
-        display: flex;
-        gap: 0.5rem;
-    }
-
-    .worship-card__btn {
-        border-radius: 6px;
-        padding: 0.35rem 0.6rem;
-        font-size: 0.75rem;
-        transition: var(--worship-transition);
-        display: inline-flex;
-        align-items: center;
-        gap: 0.25rem;
-        text-decoration: none;
-        font-weight: 500;
-    }
-
-    .worship-card__btn:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+        transform: translateY(-3px);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
         text-decoration: none;
     }
 
-    .worship-card__btn--edit {
-        background: var(--worship-gradient-secondary);
-        color: white;
-        border: none;
+    .worship-card__back-footer .worship-card__btn--edit:hover {
+        background: var(--budget-gradient-secondary);
+        transform: translateY(-3px);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
     }
 
-    .worship-card__btn--edit:hover {
-        color: white;
-    }
-
-    .worship-card__btn--members {
-        background: white;
-        color: var(--success);
-        border: 1px solid var(--success);
-    }
-
-    .worship-card__btn--members:hover {
-        background: var(--success);
-        color: white;
-    }
-
-    .worship-card__btn--donation {
-        background: white;
-        color: var(--warning);
-        border: 1px solid var(--warning);
-    }
-
-    .worship-card__btn--donation:hover {
-        background: var(--warning);
-        color: white;
-    }
-
-    .worship-card__btn i {
-        font-size: 0.7rem;
-    }
-
-    /* État vide */
-    .worship__empty {
-        grid-column: 1 / -1;
-        text-align: center;
-        padding: 2.5rem 1.5rem;
-        background: linear-gradient(135deg, #f8f9fa 0%, #f0f1f5 100%);
-        border-radius: 12px;
-        color: var(--text-muted);
-        border: 1px dashed rgba(149, 100, 230, 0.2);
-    }
-
-    .worship__empty-icon {
-        font-size: 2.5rem;
-        color: var(--worship-primary);
-        margin-bottom: 1rem;
-        opacity: 0.6;
-    }
-
-    .worship__empty h3 {
-        font-size: 1.2rem;
-        margin-bottom: 0.5rem;
-        color: var(--text-dark);
-    }
-
-    .worship__empty p:last-child {
-        font-size: 0.85rem;
-        margin-top: 1rem;
-        color: var(--worship-primary);
-    }
-
-    @media(max-width: 992px) {
-        .worship__grid {
-            grid-template-columns: 1fr;
-        }
+    .worship-card__back-btn:hover {
+        background: var(--purple);
     }
 
     @media(max-width: 768px) {
@@ -646,6 +682,15 @@
         .worship__add-button {
             width: 100%;
             justify-content: center;
+        }
+
+        .worship-card__footer {
+            flex-direction: row;
+        }
+
+        .worship-card__btn {
+            padding: 0.45rem 0.6rem;
+            font-size: 0.75rem;
         }
 
         .worship-card__footer {
@@ -694,9 +739,29 @@
             text-align: center;
             min-width: 80px;
         }
+
+        .worship-card__details-btn,
+        .worship-card__back-footer .worship-card__btn,
+        .worship-card__back-btn {
+            font-size: 0.7rem;
+            padding: 0.35rem 0.8rem;
+        }
+
+        .worship-card__back-footer {
+            flex-direction: row;
+            gap: 1rem;
+        }
+
+        .worship-card__back-footer .worship-card__btn,
+        .worship-card__back-btn {
+            width: 50%;
+            flex: 1;
+            padding: 0 0.6rem;
+            font-size: 0.75rem;
+            height: 34px;
+        }
     }
 
-    /* Style des champs */
     .worship-form .form-group {
         margin-bottom: 1.2rem;
     }
