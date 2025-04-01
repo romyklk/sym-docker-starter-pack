@@ -4,6 +4,8 @@ namespace App\Entity;
 
 use App\Entity\Traits\TimestampableTrait;
 use App\Enum\GenderEnum;
+use App\Enum\InvitedByEnum;
+use App\Enum\ReceptionFeedbackEnum;
 use App\Repository\NewMemberRepository;
 use DH\Auditor\Provider\Doctrine\Auditing\Annotation\Auditable;
 use Doctrine\ORM\Mapping as ORM;
@@ -45,6 +47,15 @@ class NewMember
 
     #[ORM\ManyToOne(inversedBy: 'newMembers')]
     private ?Worship $worship = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?InvitedByEnum $invitedBy = null;
+
+    #[ORM\Column(nullable: true)]
+    private ?bool $hasChurch = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?ReceptionFeedbackEnum $receptionFeedback = null;
 
     public function __toString(): string
     {
@@ -160,6 +171,42 @@ class NewMember
     public function setWorship(?Worship $worship): static
     {
         $this->worship = $worship;
+
+        return $this;
+    }
+
+    public function getInvitedBy(): ?InvitedByEnum
+    {
+        return $this->invitedBy;
+    }
+
+    public function setInvitedBy(?InvitedByEnum $invitedBy): static
+    {
+        $this->invitedBy = $invitedBy;
+
+        return $this;
+    }
+
+    public function hasChurch(): ?bool
+    {
+        return $this->hasChurch;
+    }
+
+    public function setHasChurch(?bool $hasChurch): static
+    {
+        $this->hasChurch = $hasChurch;
+
+        return $this;
+    }
+
+    public function getReceptionFeedback(): ?ReceptionFeedbackEnum
+    {
+        return $this->receptionFeedback;
+    }
+
+    public function setReceptionFeedback(?ReceptionFeedbackEnum $receptionFeedback): static
+    {
+        $this->receptionFeedback = $receptionFeedback;
 
         return $this;
     }

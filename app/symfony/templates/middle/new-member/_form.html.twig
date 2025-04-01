@@ -55,7 +55,32 @@
         </div>
     </div>
 
-    {# Quatrième ligne: Description (textarea) #}
+    {# 4 ligne #}
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="form-group newMember__form-group">
+                {{ form_label(form.invitedBy, null, {label_attr: {class: 'newMember__form-label'}}) }}
+                {{ form_widget(form.invitedBy, {attr: {class: 'form-control newMember__form-input', placeholder: 'Qui vous a invité ?'}}) }}
+                {{ form_errors(form.invitedBy, {attr: {class: 'newMember__form-error'}}) }}
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-group newMember__form-group">
+                {{ form_label(form.hasChurch, null, {label_attr: {class: 'newMember__form-label'}}) }}
+                {{ form_widget(form.hasChurch, {attr: {class: 'form-control newMember__form-input', placeholder: 'Avez-vous une église ?'}}) }}
+                {{ form_errors(form.hasChurch, {attr: {class: 'newMember__form-error'}}) }}
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-group newMember__form-group">
+                {{ form_label(form.receptionFeedback, null, {label_attr: {class: 'newMember__form-label'}}) }}
+                {{ form_widget(form.receptionFeedback, {attr: {class: 'form-control newMember__form-input', placeholder: 'Comment avez-vous trouvé l’accueil ?'}}) }}
+                {{ form_errors(form.receptionFeedback, {attr: {class: 'newMember__form-error'}}) }}
+            </div>
+        </div>
+    </div>
+
+    {# 5 ligne: Description (textarea) #}
     <div class="row mb-4">
         <div class="col-md-12">
             <div class="form-group newMember__form-group">

@@ -4,6 +4,8 @@ namespace App\Form;
 
 use App\Entity\NewMember;
 use App\Enum\GenderEnum;
+use App\Enum\InvitedByEnum;
+use App\Enum\ReceptionFeedbackEnum;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
@@ -97,6 +99,48 @@ class NewMemberType extends AbstractType
                 'attr' => [
                     'class' => 'form-control',
                 ],
+            ])
+            ->add('receptionFeedback', ChoiceType::class, [
+                'label' => 'app.register.receptionFeedback',
+                'attr' => [
+                    'class' => 'form-control',
+                ],
+                'choices' => ReceptionFeedbackEnum::cases(),
+                'choice_label' => fn (ReceptionFeedbackEnum $receptionFeedback) => 'form.receptionFeedback.'.strtolower($receptionFeedback->name),
+                'choice_value' => fn (?ReceptionFeedbackEnum $receptionFeedback) => $receptionFeedback?->value,
+                'translation_domain' => 'messages',
+                'expanded' => false,
+                'multiple' => false,
+                'required' => false,
+            ])
+            ->add('invitedBy', ChoiceType::class, [
+                'label' => 'app.register.invitedBy',
+                'attr' => [
+                    'class' => 'form-control',
+                ],
+                'choices' => InvitedByEnum::cases(),
+                'choice_label' => fn (InvitedByEnum $invitedBy) => 'form.invitedBy.'.strtolower($invitedBy->name),
+                'choice_value' => fn (?InvitedByEnum $invitedBy) => $invitedBy?->value,
+                'translation_domain' => 'messages',
+                'expanded' => false,
+                'multiple' => false,
+                'required' => false,
+            ])
+            ->add('hasChurch', ChoiceType::class, [
+                'label' => 'app.register.hasChurch',
+                'attr' => [
+                    'class' => 'form-control',
+                ],
+                'choices' => [
+                    'form.hasChurch.yes' => true,
+                    'form.hasChurch.no' => false,
+                ],
+                'choice_label' => fn (bool $hasChurch) => 'form.hasChurch.'.($hasChurch ? 'yes' : 'no'),
+                'choice_value' => fn (?bool $hasChurch) => $hasChurch,
+                'translation_domain' => 'messages',
+                'expanded' => false,
+                'multiple' => false,
+                'required' => false,
             ])
             ->add('description', TextareaType::class, [
                 'required' => false,
