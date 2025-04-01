@@ -374,7 +374,7 @@
                 </div>
 
                 <div class="worship-form-row">
-                    <div class="worship-form-col worship-form-col-3">
+                    <div class="worship-form-col worship-form-col-6">
                         <div class="form-group">
                             <label for="{{ form.startDate.vars.id }}" class="form-label required">{{ form.startDate.vars.label }}
                                 <span class="text-danger">*</span>
@@ -391,7 +391,7 @@
                             {% endif %}
                         </div>
                     </div>
-                    <div class="worship-form-col worship-form-col-3">
+                    <div class="worship-form-col worship-form-col-6">
                         <div class="form-group">
                             <label for="{{ form.endDate.vars.id }}" class="form-label required">{{ form.endDate.vars.label }}
                                 <span class="text-danger">*</span>
@@ -408,6 +408,7 @@
                             {% endif %}
                         </div>
                     </div>
+                    {% if form.estimatedMembers is defined %}
                     <div class="worship-form-col worship-form-col-3">
                         <div class="form-group">
                             <label for="{{ form.estimatedMembers.vars.id }}" class="form-label required">{{ form.estimatedMembers.vars.label }}
@@ -421,10 +422,11 @@
                                     {{ form_errors(form.estimatedMembers) }}
                                 </div>
                             {% else %}
-                                <small class="form-text">Nombre estimé de participants attendus(min:1)</small>
+                                <small class="form-text">Nombre estimé de participants attendus (min:1)</small>
                             {% endif %}
                         </div>
                     </div>
+                    {% endif %}
                 </div>
             </div>
 

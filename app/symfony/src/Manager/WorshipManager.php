@@ -63,6 +63,46 @@ class WorshipManager extends BaseManager
         $this->flashMessageService->addFlashMessage(FlashMessageService::TYPE_SUCCESS, 'worship.delete.success');
     }
 
+    public function updateParticipants(Worship $worship, ?int $participants, User $user): bool
+    {
+        if ($worship->getEntity() !== $user->getEntite()) {
+            $this->flashMessageService->addFlashMessage(
+                FlashMessageService::TYPE_ERROR,
+                'Vous n\'avez pas les droits pour modifier ce culte'
+            );
+
+            return false;
+        }
+
+        if (null === $participants || $participants < 1) {
+            $this->flashMessageService->addFlashMessage(
+                FlashMessageService::TYPE_ERROR,
+                'Le nombre de participants doit être au moins de 1'
+            );
+
+            return false;
+        }
+
+        try {
+            $worship->setEstimatedMembers($participants);
+            $this->entityManager->flush();
+
+            $this->flashMessageService->addFlashMessage(
+                FlashMessageService::TYPE_SUCCESS,
+                'worship.update.success'
+            );
+
+            return true;
+        } catch (\Exception $e) {
+            $this->flashMessageService->addFlashMessage(
+                FlashMessageService::TYPE_ERROR,
+                'Une erreur est survenue lors de la mise à jour: '.$e->getMessage()
+            );
+
+            return false;
+        }
+    }
+
     /**
      * @return array<string, mixed>
      */
