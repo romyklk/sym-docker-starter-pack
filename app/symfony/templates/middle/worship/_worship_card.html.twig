@@ -12,7 +12,7 @@
                         <div class="worship-card__subtitle">{{ worship.subtitle }}</div>
                     {% endif %}
                 </div>
-                <div class="worship-card__dates">
+                <div class="worship-card__dates d-flex justify-content-between">
                     {% if worship.startDate %}
                         <div class="worship-card__date-item">
                             <i class="fa fa-calendar"></i>
@@ -35,13 +35,6 @@
                             <span>{{ worship.theme }}</span>
                         </div>
                     {% endif %}
-                    {% if worship.estimatedMembers %}
-                        <div class="worship-card__info">
-                            <i class="fa fa-users text-primary"></i>
-                            <span>{{ worship.estimatedMembers }}
-                                participants</span>
-                        </div>
-                    {% endif %}
                 </div>
 
                 <div class="worship-card__info-row">
@@ -50,45 +43,43 @@
                             <i class="fa fa-microphone text-primary"></i>
                             <span>{{ worship.speaker }}</span>
                         </div>
+                        {% else %}
+                        <div class="worship-card__info">
+                            <i class="fa fa-microphone text-primary"></i>
+                            <span>N/C</span>
+                        </div>
                     {% endif %}
                     {% if worship.leader %}
                         <div class="worship-card__info">
                             <i class="fa fa-user text-primary"></i>
-
                             <span>{{ worship.leader }}</span>
+                        </div>
+                        {% else %}
+                        <div class="worship-card__info">
+                            <i class="fa fa-user text-primary"></i>
+                            <span>N/C</span>
                         </div>
                     {% endif %}
                 </div>
 
                 <div class="worship-card__people d-flex justify-content-around">
-                    {% if worship.speaker %}
-                        <div class="worship-card__person">
-                            {% if worship.speakerPhoto %}
-                                <div class="worship-card__person-photo speaker" style="background-image: url('{{ asset('uploads/worship/' ~ worship.speakerPhoto) }}')"></div>
-                            {% else %}
-                                <div class="worship-card__person-photo speaker no-photo">
-                                    <i class="fa fa-microphone"></i>
-                                </div>
+                    <div class="worship-card__person">
+                        <div class="worship-card__person-photo speaker" {% if worship.speakerPhoto %}style="background-image: url('{{ asset('uploads/worship/' ~ worship.speakerPhoto) }}')"{% endif %}>
+                            {% if not worship.speakerPhoto %}
+                                <i class="fa fa-microphone"></i>
                             {% endif %}
-                            <span class="worship-card__person-role text-primary">Prédicateur</span>
-
-                            <span class="worship-card__person-name">{{ worship.speaker }}Prédicateur</span>
-
                         </div>
-                    {% endif %}
-                    {% if worship.leader %}
-                        <div class="worship-card__person">
-                            {% if worship.leaderPhoto %}
-                                <div class="worship-card__person-photo leader" style="background-image: url('{{ asset('uploads/worship/' ~ worship.leaderPhoto) }}')"></div>
-                            {% else %}
-                                <div class="worship-card__person-photo leader no-photo">
-                                    <i class="fa fa-user"></i>
-                                </div>
+                        <span class="worship-card__person-role text-primary">Prédicateur</span>
+                    </div>
+
+                    <div class="worship-card__person">
+                        <div class="worship-card__person-photo leader" {% if worship.leaderPhoto %}style="background-image: url('{{ asset('uploads/worship/' ~ worship.leaderPhoto) }}')"{% endif %}>
+                            {% if not worship.leaderPhoto %}
+                                <i class="fa fa-user"></i>
                             {% endif %}
-                            <span class="worship-card__person-role text-primary">Leader</span>
-                            <span class="worship-card__person-name">{{ worship.leader }}</span>
                         </div>
-                    {% endif %}
+                        <span class="worship-card__person-role text-primary">Leader</span>
+                    </div>
                 </div>
 
                 <!-- Bouton pour déclencher le flip -->
@@ -97,27 +88,41 @@
                     Voir détails
                 </label>
             </div>
-            <div class="worship-card__footer">
-                <div class="worship-card__btn-group">
-                    <a href="{{ path('app_middle_new-member_list', {id: worship.id}) }}" class="worship-card__btn worship-card__btn--members">
-                        <i class="fa fa-user-plus"></i>
-                        {{ 'app.btn.new-members'|trans }}
-                    </a>
-                </div>
-                <div class="worship-card__btn-group">
-                    <a href="{{ path('app_middle_donation_add_worship', {id: worship.id}) }}" class="worship-card__btn worship-card__btn--donation">
-                        <i class="fa fa-hand-holding-usd"></i>
-                        {{ 'app.btn.donation'|trans }}
-                    </a>
-                </div>
-            </div>
         </div>
 
         <!-- Face arrière -->
         <div class="worship-card__back">
             <div class="worship-card__back-header">
                 {{ include('middle/worship/_worship_badge.html.twig', {worship: worship}) }}
-                <h3 class="worship-card__back-title text-white">{{ worship.name }}</h3>
+
+                {% set now = 'now'|date('U') %}
+                {% if worship.endDate and now > worship.endDate|date('U') %}
+                    <h3 class="worship-card__back-title text-white">
+                        {% if worship.estimatedMembers %}
+                            {{ worship.estimatedMembers }} Participants
+                        {% else %}
+                            <a href="{# {{ path('app_middle_worship_edit', {id: worship.id}) }}#participants #}" class="btn btn-sm btn-light">
+                                <i class="fa fa-users"></i>Nombre de participants
+                            </a>
+                        {% endif %}
+                    </h3>
+                {% endif %}
+
+                <!-- Boutons d'action dans l'en-tête -->
+                <div class="worship-card__footer">
+                    <div class="worship-card__btn-group">
+                        <a href="{{ path('app_middle_new-member_list', {id: worship.id}) }}" class="worship-card__btn worship-card__btn--members">
+                            <i class="fa fa-user-plus"></i>
+                            <span>{{ 'app.btn.new-members'|trans }}</span>
+                        </a>
+                    </div>
+                    <div class="worship-card__btn-group">
+                        <a href="{{ path('app_middle_donation_add_worship', {id: worship.id}) }}" class="worship-card__btn worship-card__btn--donation">
+                            <i class="fa fa-hand-holding-usd"></i>
+                            <span>{{ 'app.btn.donation'|trans }}</span>
+                        </a>
+                    </div>
+                </div>
             </div>
             <div class="worship-card__back-body">
                 {% if worship.theme %}
@@ -139,20 +144,17 @@
                     </div>
                 {% endif %}
             </div>
-            <div class="worship-card__back-footer d-flex justify-content-between">
-                <div>
-                    <a href="{{ path('app_middle_worship_edit', {id: worship.id}) }}" class="worship-card__btn worship-card__btn--edit">
-                        <i class="fa fa-edit"></i>
-                        Modifier
-                    </a>
-                </div>
-                <div>
-                    <!-- Bouton pour retourner à la face avant -->
-                    <label for="card-flip-{{ worship.id }}" class="worship-card__back-btn">
-                        <i class="fa fa-arrow-left"></i>
-                        Retour
-                    </label>
-                </div>
+            <div class="worship-card__back-footer">
+                <a href="{{ path('app_middle_worship_edit', {id: worship.id}) }}" class="worship-card__btn worship-card__btn--edit">
+                    <i class="fa fa-edit"></i>
+                    <span>Modifier</span>
+                </a>
+
+                <!-- Bouton pour retourner à la face avant -->
+                <label for="card-flip-{{ worship.id }}" class="worship-card__back-btn">
+                    <i class="fa fa-arrow-left"></i>
+                    <span>Retour</span>
+                </label>
             </div>
         </div>
     </div>
