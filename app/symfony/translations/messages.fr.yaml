@@ -639,8 +639,6 @@ app:
                 text: "Cette action est irréversible."
                 cancel: "Annuler"
                 confirm: "Supprimer"
-
-
 form:
     gender:
         man: "Homme"
@@ -687,7 +685,20 @@ form:
         estimatedMembers: "Nombre de membres estimé"
         speakerPhoto: "Photo de l'oranateur"
         leaderPhoto: "Photo du leader"
-
+    hasChurch:
+        no: "Non"
+        yes: "Oui"
+    invitedBy:
+        social_media: "Réseaux sociaux"
+        came_by_myself: "Venu de lui-même"
+        invited_by_church_member: "Invité par un membre de l'église"
+        referred_by_external_person: "Référé par une personne externe"
+    receptionFeedback:
+        excellent: "Excellent"
+        good: "Bon"
+        average: "Moyen"
+        poor: "Mauvais"
+        very_poor: "Très mauvais"
 worship:
     index:
         title: "Culte"

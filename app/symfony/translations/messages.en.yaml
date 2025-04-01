@@ -6,9 +6,9 @@ app:
     logout: "Sign out"
     dashboard:
         title: "Dashboard"
-        
-    expense: 
-        flashMessage: 
+
+    expense:
+        flashMessage:
             withdraw: "Expense recorded successfully"
         error:
             insufficient_funds: "Insufficient funds for this operation"
@@ -33,7 +33,6 @@ app:
             document:
                 invalid: "The document must be a PDF, JPG, or PNG file(not exceed 5MB)"
 
-
     pdf_print:
         title: "Budget Statement"
         print_date: "Generated on"
@@ -54,7 +53,6 @@ app:
         expense_spent: "Amount Spent"
         expense_remaining: "Remaining Balance"
 
-
     budget:
         title: "Budget Management"
         detail: "Budget Details"
@@ -73,7 +71,6 @@ app:
         no_transaction_message: "You have no transactions at the moment."
         no_description: "No description"
         back_button: "Back to budget"
-
 
         action:
             spent: "New expense"
@@ -96,10 +93,6 @@ app:
             create: "Budget created successfully"
             error:
                 create: "An error occurred"
-
-
-
-
 
         tabs:
             dashboard: "Dashboard"
@@ -125,7 +118,6 @@ app:
                 description_help: "Add details about the purpose and use of this budget"
                 update: "Save Changes"
 
-
             error:
                 name: "The budget name is required"
                 amount: "The budget amount is required"
@@ -140,7 +132,7 @@ app:
             add_to_favorites: "Add to favorites"
             remove_from_favorites: "Remove from favorites"
             overdrawn: "Overdrawn"
-        
+
         withdraw:
             title: "Fund Withdrawal"
             subtitle: "Make a withdrawal from the budget"
@@ -186,7 +178,6 @@ app:
             entite_name: "Entity"
             empty_description: "No description available for this budget."
             back: "Back to budget details"
-
 
     btn:
         new: "New"
@@ -235,11 +226,11 @@ app:
         button:
             add: "Add"
         form:
-            expire_date: 
+            expire_date:
                 label: "Expiration Date"
             category_fonction:
                 label: "Category"
-            
+
     terms:
         accept: "I agree to the"
         link: "Terms of Service"
@@ -563,7 +554,7 @@ app:
         list:
             title: "Church Groups"
             young_adults: "Young Adults"
-            member_count: "{count} Members"
+            member_count: "{ count } Members"
             meeting: "Meeting"
             meeting_time: "Friday 7:00 PM"
             leader: "Leader"
@@ -617,7 +608,7 @@ app:
             placeholder_name: "Faith Fellowship "
             description: "Group description"
             placeholder_description: "Group description"
-            
+
         group:
             list: "Members"
             name: "Group name"
@@ -730,6 +721,20 @@ form:
         estimatedMembers: "Nombre de membres estimé"
         speakerPhoto: "Photo de l'oranateur"
         leaderPhoto: "Photo du leader"
+    hasChurch:
+        no: "No"
+        yes: "Yes"
+    invitedBy:
+        social_media: "Social Media"
+        came_by_myself: "Came by myself"
+        invited_by_church_member: "Invited by a church member"
+        referred_by_external_person: "Referred by an external person"
+    receptionFeedback:
+        excellent: "Excellent"
+        good: "Good"
+        average: "Average"
+        poor: "Poor"
+        very_poor: "Very Poor"
 worship:
     index:
         title: "Liste des cultes"
