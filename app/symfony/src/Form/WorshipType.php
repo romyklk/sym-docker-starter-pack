@@ -182,7 +182,7 @@ class WorshipType extends AbstractType
 
     public function validateStartDate(?\DateTimeInterface $value, ExecutionContextInterface $context): void
     {
-        if ($value === null) {
+        if (null === $value) {
             return;
         }
 
@@ -195,16 +195,15 @@ class WorshipType extends AbstractType
         }
     }
 
-
     public function validateEndDate(?\DateTimeInterface $value, ExecutionContextInterface $context): void
     {
-        if ($value === null) {
+        if (null === $value) {
             return;
         }
 
         $startDate = $context->getRoot()->get('startDate')->getData();
 
-        if ($startDate === null) {
+        if (null === $startDate) {
             return;
         }
 
