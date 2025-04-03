@@ -3,6 +3,7 @@
 namespace App\Entity;
 
 use App\Entity\Traits\TimestampableTrait;
+use App\Enum\OperationTypeEnum;
 use App\Repository\DonationRepository;
 use DH\Auditor\Provider\Doctrine\Auditing\Annotation\Auditable;
 use Doctrine\Common\Collections\ArrayCollection;
@@ -32,8 +33,8 @@ class Donation
     #[ORM\Column(nullable: true)]
     private ?\DateTimeImmutable $dateDonation = null;
 
-    #[ORM\ManyToOne(inversedBy: 'donations')]
-    private ?TypeOperation $typeOperation = null;
+    #[ORM\Column(type: 'string', length: 50, nullable: true, enumType: OperationTypeEnum::class)]
+    private ?OperationTypeEnum $typeOperation = null;
 
     /**
      * @var Collection<int, StorieSolde>
@@ -112,12 +113,12 @@ class Donation
         return $this;
     }
 
-    public function getTypeOperation(): ?TypeOperation
+    public function getTypeOperation(): ?OperationTypeEnum
     {
         return $this->typeOperation;
     }
 
-    public function setTypeOperation(?TypeOperation $typeOperation): static
+    public function setTypeOperation(?OperationTypeEnum $typeOperation): static
     {
         $this->typeOperation = $typeOperation;
 
