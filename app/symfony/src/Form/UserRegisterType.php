@@ -2,9 +2,11 @@
 
 namespace App\Form;
 
+use App\Entity\CategoryFonction;
 use App\Entity\Fonction;
 use App\Entity\User;
 use App\Enum\GenderEnum;
+use App\Manager\UserRegisterManager;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
@@ -22,15 +24,27 @@ use Vich\UploaderBundle\Form\Type\VichImageType;
 
 class UserRegisterType extends AbstractType
 {
+    private ?CategoryFonction $categoryFonction = null;
+
+    public function __construct(
+        private readonly UserRegisterManager $userRegisterManager,
+    ) {
+    }
+
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
             'data_class' => User::class,
         ]);
+
+        $resolver->setDefined(['category_fonction']);
+        $resolver->setAllowedTypes('category_fonction', ['null', CategoryFonction::class]);
     }
 
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
+        $this->categoryFonction = $options['category_fonction'] ?? null;
+
         $builder
             ->add('lastName', TextType::class, [
                 'label' => 'app.register.form.lastName',
@@ -101,7 +115,8 @@ class UserRegisterType extends AbstractType
                     new NotBlank([
                         'message' => 'Please enter your password.',
                     ]),
-                ],          'first_options' => [
+                ],
+                'first_options' => [
                     'label' => 'app.register.password.label',
                     'attr' => [
                         'class' => 'register__form-control register__form-control--icon',
@@ -131,6 +146,7 @@ class UserRegisterType extends AbstractType
                         'message' => 'app.register.validation.function.required',
                     ]),
                 ],
+                'choices' => $this->userRegisterManager->getFunctionsByCategory($this->categoryFonction),
             ])
             ->add('phone', TelType::class, [
                 'label' => 'app.register.form.phone',

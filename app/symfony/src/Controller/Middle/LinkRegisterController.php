@@ -47,26 +47,17 @@ final class LinkRegisterController extends AbstractController
             return $this->redirectToRoute('app_middle_link-register_list');
         }
 
-        $status = $request->query->get('status', 'all');
-        $page = $request->query->getInt('page', 1);
+        $filters = [
+            'status' => $request->query->get('status', 'all'),
+            'sort' => $request->query->get('sort', 'date_desc'),
+        ];
 
-        $links = $this->linkRegisterManager->listByOrganization($user);
-
-        if ('active' === $status) {
-            $links = array_filter($links, function ($link) {
-                return $link->getExpireDate() > new \DateTime();
-            });
-        } elseif ('expired' === $status) {
-            $links = array_filter($links, function ($link) {
-                return $link->getExpireDate() <= new \DateTime();
-            });
-        }
-
-        $links = array_values($links);
+        // Récupération des liens filtrés
+        $links = $this->linkRegisterManager->getFilteredLinks($user, $filters);
 
         $pagination = $this->paginator->paginate(
             $links,
-            $page,
+            $request->query->getInt('page', 1),
             10,
             [
                 'defaultSortFieldName' => 'expireDate',
@@ -77,7 +68,8 @@ final class LinkRegisterController extends AbstractController
         return $this->render('middle/link-register/list.html.twig', [
             'pagination' => $pagination,
             'form' => $form->createView(),
-            'currentStatus' => $status,
+            'currentStatus' => $filters['status'],
+            'currentSort' => $filters['sort'],
         ]);
     }
 }

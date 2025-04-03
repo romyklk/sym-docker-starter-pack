@@ -2,6 +2,8 @@
 
 namespace App\Manager;
 
+use App\Entity\CategoryFonction;
+use App\Entity\Fonction;
 use App\Entity\LinkRegister;
 use App\Entity\LinkRegisterGroup;
 use App\Entity\User;
@@ -67,5 +69,17 @@ class UserRegisterManager extends BaseManager
 
         $this->entityManager->persist($linkRegisterGroup);
         $this->entityManager->flush();
+    }
+
+    /**
+     * @return Fonction[]
+     */
+    public function getFunctionsByCategory(?CategoryFonction $categoryFonction = null): array
+    {
+        if (null === $categoryFonction) {
+            return $this->entityManager->getRepository(Fonction::class)->findBy([], ['name' => 'ASC']);
+        }
+
+        return $this->entityManager->getRepository(Fonction::class)->findBy(['category' => $categoryFonction], ['name' => 'ASC']);
     }
 }

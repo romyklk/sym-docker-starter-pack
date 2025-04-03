@@ -45,7 +45,9 @@ final class UserController extends AbstractController
             return $this->redirectToRoute('app_login');
         }
 
-        $form = $this->createForm(UserRegisterType::class, $userRegister);
+        $form = $this->createForm(UserRegisterType::class, $userRegister, [
+            'category_fonction' => $linkRegister->getCategoryFonction(),
+        ]);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
