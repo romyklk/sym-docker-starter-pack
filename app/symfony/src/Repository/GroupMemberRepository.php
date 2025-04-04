@@ -28,6 +28,7 @@ class GroupMemberRepository extends ServiceEntityRepository
             ->leftJoin(self::ALIAS.'.entite', 'entite')
             ->where('entite = :entity')
             ->setParameter('entity', $entite)
+            ->orderBy(self::ALIAS.'.createdAt', 'DESC')
             ->getQuery()
             ->getResult();
     }
