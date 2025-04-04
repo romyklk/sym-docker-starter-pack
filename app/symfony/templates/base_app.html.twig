@@ -10,17 +10,17 @@
                 {{ 'app.dashboard'|trans }}
             {% endblock %}
         </title>
+<!-- Page Specific Scripts -->
+        {% block javascripts %}
+            {{ importmap('app') }}
+        {% endblock %}
+
         {% block stylesheets %}
+         {{ importmap('app') }}
             <link href="{{ asset('styles/style.css') }}" rel="stylesheet"/>
-            <link href="{{ asset('styles/dashboard.css') }}" rel="stylesheet"/>
             <link href="{{ asset('plugins/material/css/materialdesignicons.min.css') }}" rel="stylesheet"/>
             <link href="{{ asset('plugins/simplebar/simplebar.css') }}" rel="stylesheet"/>
             <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-        {% endblock %}
-
-        <!-- Page Specific Scripts -->
-        {% block javascripts %}
-            {{ importmap('app') }}
         {% endblock %}
 
     </head>
