@@ -52,7 +52,6 @@ final class LinkRegisterController extends AbstractController
             'sort' => $request->query->get('sort', 'date_desc'),
         ];
 
-        // Récupération des liens filtrés
         $links = $this->linkRegisterManager->getFilteredLinks($user, $filters);
 
         $pagination = $this->paginator->paginate(
