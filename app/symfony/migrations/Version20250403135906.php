@@ -14,7 +14,7 @@ final class Version20250403135906 extends AbstractMigration
 {
     public function getDescription(): string
     {
-        return '';
+        return 'Conversion des relations avec type_operation en champs enum directs. Remplace les clés étrangères type_operation_id par des champs VARCHAR avec enum dans les tables donation, storie_operation et storie_solde.';
     }
 
     public function up(Schema $schema): void

@@ -111,7 +111,7 @@ class DonationType extends AbstractType
             ])
             ->add('typeOperation', ChoiceType::class, [
                 'choices' => OperationTypeEnum::cases(),
-                'choice_label' => fn (OperationTypeEnum $typeOperation) => $typeOperation->name,
+                'choice_label' => fn (OperationTypeEnum $typeOperation) => 'operation.type.'.strtolower($typeOperation->name),
                 'choice_value' => fn (?OperationTypeEnum $typeOperation) => $typeOperation?->value,
                 'attr' => [
                     'class' => 'form-control',

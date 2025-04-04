@@ -6,7 +6,6 @@ use App\Entity\Donation;
 use App\Entity\Entite;
 use App\Entity\User;
 use App\Entity\Worship;
-use App\Enum\OperationTypeEnum;
 use App\Repository\DonationRepository;
 use App\Service\FlashMessageService;
 use Doctrine\ORM\EntityManagerInterface;
@@ -64,10 +63,6 @@ class DonationManager extends BaseManager
 
     public function create(Donation $donation): void
     {
-        if (null === $donation->getTypeOperation()) {
-            $donation->setTypeOperation(OperationTypeEnum::CASH);
-        }
-
         $this->entityManager->persist($donation);
         $this->entityManager->flush();
 
