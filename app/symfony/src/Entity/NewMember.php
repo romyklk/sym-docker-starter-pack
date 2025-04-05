@@ -9,12 +9,18 @@ use App\Enum\ReceptionFeedbackEnum;
 use App\Repository\NewMemberRepository;
 use DH\Auditor\Provider\Doctrine\Auditing\Annotation\Auditable;
 use Doctrine\ORM\Mapping as ORM;
+use Gedmo\Mapping\Annotation as Gedmo;
 
 #[Auditable]
 #[ORM\Entity(repositoryClass: NewMemberRepository::class)]
+#[Gedmo\SoftDeleteable(fieldName: 'deletedAt', timeAware: false, hardDelete: false)]
+#[ORM\HasLifecycleCallbacks]
 class NewMember
 {
     use TimestampableTrait;
+
+    #[ORM\Column(name: 'deleted_at', type: 'datetime', nullable: true)]
+    private ?\DateTime $deletedAt = null;
 
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -207,6 +213,18 @@ class NewMember
     public function setReceptionFeedback(?ReceptionFeedbackEnum $receptionFeedback): static
     {
         $this->receptionFeedback = $receptionFeedback;
+
+        return $this;
+    }
+
+    public function getDeletedAt(): ?\DateTime
+    {
+        return $this->deletedAt;
+    }
+
+    public function setDeletedAt(?\DateTime $deletedAt): static
+    {
+        $this->deletedAt = $deletedAt;
 
         return $this;
     }
