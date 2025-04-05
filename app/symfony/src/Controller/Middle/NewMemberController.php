@@ -49,7 +49,7 @@ final class NewMemberController extends AbstractController
         return $this->render('middle/new-member/list.html.twig', [
             'newMembers' => $newMembers,
             'form' => $form,
-            'worship' => $worship
+            'worship' => $worship,
         ]);
     }
 
@@ -78,9 +78,7 @@ final class NewMemberController extends AbstractController
     #[Route('/new-member/{id}/details', name: 'details', methods: ['GET'])]
     public function details(
         #[MapEntity] NewMember $newMember,
-
-        ): Response
-    {
+    ): Response {
         return $this->render('middle/new-member/details.html.twig', [
             'newMember' => $newMember,
         ]);
