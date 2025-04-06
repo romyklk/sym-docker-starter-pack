@@ -1,35 +1,35 @@
 <style>
-.sidenav-item-link i{
-    width: 20px;
-    height: auto;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin-right: 8px;
-    font-size: 14px;
-    vertical-align: middle;
-}
+    .sidenav-item-link i {
+        width: 20px;
+        height: auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 8px;
+        font-size: 14px;
+        vertical-align: middle;
+    }
 
-.sub-menu .sidenav-item-link i {
-    width: 16px;
-    margin-right: 5px;
-    text-align: center;
-}
+    .sub-menu .sidenav-item-link i {
+        width: 16px;
+        margin-right: 5px;
+        text-align: center;
+    }
 
-.sidenav-item-link .nav-text {
-    vertical-align: middle;
-    display: inline-block;
-}
+    .sidenav-item-link .nav-text {
+        vertical-align: middle;
+        display: inline-block;
+    }
 
-.sub-menu .sidenav-item-link {
-    display: flex;
-    align-items: center;
-    padding: 6px 15px;
-}
+    .sub-menu .sidenav-item-link {
+        display: flex;
+        align-items: center;
+        padding: 6px 15px;
+    }
 
-.sub-menu .sidenav-item-link .nav-text {
-    margin-left: 3px;
-}
+    .sub-menu .sidenav-item-link .nav-text {
+        margin-left: 3px;
+    }
 </style>
 
 <aside class="left-sidebar sidebar-dark" id="left-sidebar">
@@ -48,7 +48,8 @@
             <!-- sidebar menu -->
             <ul class="nav sidebar-inner" id="sidebar-menu">
                 <li class="active">
-                    <a class="sidenav-item-link" href="{{ path('app_middle_user_dashboard') }}"><i class="fa-solid fa-gauge ux-icon mr-2"></i>
+                    <a class="sidenav-item-link" href="{{ path('app_middle_user_dashboard') }}">
+                        <i class="fa-solid fa-gauge ux-icon mr-2"></i>
                         <span class="nav-text">Tableau de bord
                         </span>
                     </a>
@@ -66,13 +67,13 @@
                         <div class="sub-menu">
                             <li>
                                 <a class="sidenav-item-link" href="{{ path('app_middle_member_add') }}">
-                                <i class="fa-solid fa-user-plus ux-icon"></i>
+                                    <i class="fa-solid fa-user-plus ux-icon"></i>
                                     <span class="nav-text">{{ 'app.menu.addUser'|trans }}</span>
                                 </a>
                             </li>
                             <li>
                                 <a class="sidenav-item-link" href="{{ path('app_middle_member_list') }}">
-                                <i class="fa-solid fa-list-ol ux-icon"></i>
+                                    <i class="fa-solid fa-list-ol ux-icon"></i>
                                     <span class="nav-text">{{ 'app.menu.memberList'|trans }}</span>
                                 </a>
                             </li>
@@ -88,14 +89,14 @@
 
                 <li>
                     <a class="sidenav-item-link" href="{{ path('app_middle_group-member_list') }}">
-                    <i class="fa-solid fa-people-group ux-icon mr-2"></i>
+                        <i class="fa-solid fa-people-group ux-icon mr-2"></i>
                         <span class="nav-text">Groupes</span>
                     </a>
                 </li>
 
                 <li>
                     <a class="sidenav-item-link" href="{{ path('app_middle_budget_list') }}">
-                    <i class="fa-solid fa-euro-sign ux-icon mr-2"></i>
+                        <i class="fa-solid fa-euro-sign ux-icon mr-2"></i>
                         <span class="nav-text">Budget</span>
 
                     </a>
@@ -113,6 +114,12 @@
                         <span class="nav-text">Nos dons</span>
                     </a>
                 </li>
+                <li>
+                    <a class="sidenav-item-link" href="">
+                        <i class="fa-solid fa-calendar-days  ux-icon mr-2"></i>
+                        <span class="nav-text">Calendrier</span>
+                    </a>
+                </li>
             </ul>
         </div>
 
@@ -124,20 +131,22 @@
                 <a class="text-white  bg-primary border-bottom border-4 py-4" href="{{ path('app_home') }}" style="text-decoration: none; width: 100%; text-align: center !important; display: block;" data-toggle="tooltip" title="Retour à l'accueil">
 
                     <span style="font-weight: 500; display: block; text-align: center;">
-                    <i class="fa-solid fa-house ux-icon"></i>                </a>
-            </li>
-            <ul class="d-flex">
-                <li>
-                    <a href="" data-toggle="tooltip" title="Réglages de profil">
-                        <i class="fa-solid fa-gear"></i>
+                        <i class="fa-solid fa-house ux-icon"></i>
                     </a>
                 </li>
-                <li>
-                    <a href="#" data-toggle="tooltip" title="Messages de chat">
-                        <i class="fa-solid fa-comment-dots"></i>
-                    </a>
-                </li>
-            </ul>
+                <ul class="d-flex">
+                    <li>
+                        <a href="" data-toggle="tooltip" title="Réglages de profil">
+                            <i class="fa-solid fa-gear"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" data-toggle="tooltip" title="Messages de chat">
+                            <i class="fa-solid fa-comment-dots"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
         </div>
     </div>
-</div></aside>
+</aside>
