@@ -1,17 +1,333 @@
 {% extends 'base_app.html.twig' %}
 
-{% block title %}Edit Invite{% endblock %}
+{% block title %}
+{{ 'Modifier l\'invitation'|trans }}
+{% endblock %}
 
 {% block content %}
-    <div class="row">
-        {{ include('layouts/_flash_messages.html.twig') }}
+<div class="invite-container">
+<style>
+    /* Variables globales */
+    :root {
+        --invite-primary: var(--primary, #9e6de0);
+        --invite-primary-dark: var(--indigo, #6610f2);
+        --invite-primary-light: var(--primary-light, rgba(67, 97, 238, 0.08));
+        --invite-secondary: var(--secondary, #fd5190);
+        --invite-gradient: var(--primary-gradient, linear-gradient(135deg, var(--primary, #9e6de0) 0%, var(--indigo, #6610f2) 100%));
+        --invite-text: var(--text-dark, #111827);
+        --invite-text-light: var(--text-muted, #6b7280);
+        --invite-border: var(--border-light, #e5e7eb);
+        --invite-bg: var(--white, #ffffff);
+        --invite-bg-alt: var(--gray-bg, #f9fafb);
+        --invite-radius: var(--radius-lg, 16px);
+        --invite-shadow: var(--shadow-md, 0 8px 24px rgba(0, 0, 0, 0.12));
+        --invite-transition: var(--transition, all 0.3s cubic-bezier(0.4, 0, 0.2, 1));
+    }
+
+    /* Composant principal */
+    .invite {
+        width: 100%;
+        max-width: 1100px;
+        display: grid;
+        grid-template-columns: 5fr 7fr;
+        background: var(--invite-bg);
+        border-radius: var(--invite-radius);
+        overflow: hidden;
+        box-shadow: var(--invite-shadow);
+        animation: invite-appear 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        position: relative;
+    }
+
+    @keyframes invite-appear {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Partie visuelle */
+    .invite__visual {
+        background: var(--invite-gradient);
+        padding: 2.5rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        color: white;
+        position: relative;
+        overflow: hidden;
+        min-height: 100%;
+    }
+
+    .invite__visual::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: url("data:image/svg+xml, %3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5z' fill='rgba(255, 255, 255, 0.1)' fill-rule='evenodd'/%3E%3C/svg%3E");
+        opacity: 0.3;
+    }
+
+    .invite__visual-header {
+        position: relative;
+        z-index: 1;
+        animation: slide-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .invite__visual-title {
+        font-size: 3rem;
+        font-weight: 800;
+        margin: 0 0 1rem;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+        color: white;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .invite__visual-subtitle {
+        font-size: 1.25rem;
+        font-weight: 400;
+        margin: 0;
+        opacity: 0.9;
+        max-width: 90%;
+        line-height: 1.5;
+    }
+
+    @keyframes slide-up {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .invite__visual-worship {
+        position: relative;
+        z-index: 1;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(12px);
+        border-radius: var(--radius-lg, 16px);
+        padding: 1.5rem;
+        margin-top: 2.5rem;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        animation: slide-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        animation-delay: 0.2s;
+        opacity: 0;
+        transform: translateY(30px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .invite__visual-worship-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin: 0 0 1rem;
+        display: flex;
+        align-items: center;
+        letter-spacing: -0.01em;
+        color: white;
+    }
+
+    .invite__visual-worship-title svg {
+        margin-right: 0.75rem;
+        width: 22px;
+        height: 22px;
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+    }
+
+    .invite__visual-worship-info {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+
+    .invite__visual-worship-item {
+        display: flex;
+        align-items: center;
+        font-size: 1.05rem;
+        transition: transform 0.3s ease;
+    }
+
+    .invite__visual-worship-item:hover {
+        transform: translateX(5px);
+    }
+
+    .invite__visual-worship-item svg {
+        width: 18px;
+        height: 18px;
+        margin-right: 0.75rem;
+        opacity: 0.9;
+        filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+    }
+
+    .invite__visual-decoration {
+        position: absolute;
+        bottom: -50px;
+        right: -50px;
+        width: 250px;
+        height: 250px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        z-index: 0;
+    }
+
+    .invite__visual-decoration:before {
+        content: '';
+        position: absolute;
+        top: 50px;
+        left: 50px;
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+    }
+    /* Partie formulaire */
+    .invite__form {
+        padding: 2.5rem;
+        overflow-y: auto;
+        background-color: var(--invite-bg);
+        position: relative;
+    }
+
+    .invite__form::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url("data:image/svg+xml, %3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5z' fill='%23f5f5f5' fill-rule='evenodd'/%3E%3C/svg%3E");
+        opacity: 0.4;
+        z-index: 0;
+    }
+
+    .invite__form-header {
+        margin-bottom: 1.75rem;
+        position: relative;
+        z-index: 1;
+        animation: slide-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .invite__form-title {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: var(--invite-text);
+        margin: 0 0 0.5rem;
+        letter-spacing: -0.02em;
+        background: var(--invite-gradient);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        display: inline-block;
+    }
+
+    .invite__form-subtitle {
+        color: var(--invite-text-light);
+        margin: 0;
+        font-size: 1.05rem;
+        line-height: 1.5;
+    }
+
+    /* Responsive */
+    @media(max-width: 768px) {
+        .invite {
+            grid-template-columns: 1fr;
+        }
+
+        .invite__visual {
+            padding: 1.75rem;
+            min-height: 200px;
+        }
+
+        .invite__form {
+            padding: 1.75rem;
+        }
+
+        .invite__visual-worship-info {
+            grid-template-columns: 1fr;
+        }
+    }
+    /* Reset et base */
+    .invite-container {
+        color: var(--invite-text);
+        background: linear-gradient(135deg, #f9f7ff 0%, #f5f0ff 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem 1rem;
+        margin: -1.5rem;
+        overflow-x: hidden;
+    }
+
+    .invite-container * {
+        box-sizing: border-box;
+    }
+</style>
+
+<div class="row mb-4">
+    {{ include('layouts/_flash_messages.html.twig') }}
+</div>
+
+<div class="invite">
+    <!-- Partie visuelle avec les informations du culte -->
+    <div class="invite__visual">
+        <div class="invite__visual-header">
+            <h1 class="invite__visual-title">{{ 'Modifier l\'invitation'|trans }}
+</h1>
+<p class="invite__visual-subtitle">{{ 'Personnalisez les détails de votre invitation'|trans }}</p></div>{% if invite.worship %}
+<div class="invite__visual-worship">
+    <h2 class="invite__visual-worship-title">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+        </svg>
+        {{ invite.worship.name ?: 'Culte'|trans }}
+    </h2>
+    <div class="invite__visual-worship-info">
+        {% if invite.worship.startDate %}
+            <div class="invite__visual-worship-item">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <span>{{ invite.worship.startDate|date('d/m/Y H:i') }}</span>
+            </div>
+        {% endif %}
+        {% if invite.worship.theme %}
+            <div class="invite__visual-worship-item">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                </svg>
+                <span>{{ invite.worship.theme }}</span>
+            </div>
+        {% endif %}
+        {% if invite.worship.speaker %}
+            <div class="invite__visual-worship-item">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                </svg>
+                <span>{{ invite.worship.speaker }}</span>
+            </div>
+        {% endif %}
+        {% if invite.worship.leader %}
+            <div class="invite__visual-worship-item">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/>
+                </svg>
+                <span>{{ invite.worship.leader }}</span>
+            </div>
+        {% endif %}
     </div>
+</div>{% endif %}<div class="invite__visual-decoration"></div></div><!-- Partie formulaire --><div class="invite__form"><div class="invite__form-header">
+<h2 class="invite__form-title">{{ 'Modifier les informations'|trans }}</h2>
+<p class="invite__form-subtitle">{{ 'Tous les champs marqués d\'un * sont obligatoires'|trans }}</p>
+        </div>
 
-    <h1>Edit Invite</h1>
-
-    {{ include('middle/invite/_form.html.twig', {button_label: 'Update'}) }}
-
-    <a href="{{ path('app_middle_invite_index') }}">back to list</a>
-
-    {{ include('middle/invite/_delete_form.html.twig') }}
-{% endblock %}
+        {{ include('middle/invite/_form.html.twig', {button_label: 'Mettre à jour'|trans, back_url: path('app_middle_worship_index')}) }}
+</div></div></div>{% endblock %}

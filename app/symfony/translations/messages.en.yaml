@@ -681,6 +681,17 @@ form:
         woman: "Female"
     MAN: "Male"
     WOMAN: "Female"
+    invite_form:
+        firstName: "First Name"
+        firstName_placeholder: "Guest's first name"
+        lastName: "Last Name"
+        lastName_placeholder: "Guest's last name"
+        email: "Email"
+        email_placeholder: "example@email.com"
+        phone: "Phone"
+        phone_placeholder: "+33 XXX XXX XXXX"
+        role: "Role"
+        type: "Invitation Type"
     client:
         name: "Client name"
         type: "Client type"
@@ -735,6 +746,15 @@ form:
         average: "Average"
         poor: "Poor"
         very_poor: "Very Poor"
+    invite:
+        role:
+            role_invite: "Invited"
+            role_speaker: "Speaker"
+            role_leader: "Leader"
+            role_member: "Member"
+        type:
+            type_invite: "Invitation"
+            type_speaker: "Speaker"
 worship:
     index:
         title: "Liste des cultes"

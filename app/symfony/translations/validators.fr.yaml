@@ -37,4 +37,20 @@ app:
                 min_length: "Le nom du membre du groupe doit contenir au moins {{ limit }} caractères"
                 max_length: "Le nom du membre du groupe ne peut pas dépasser {{ limit }} caractères"
 
+    invite:
+        validation:
+            firstName:
+                required: "Le prénom est obligatoire"
+                min_length: "Le prénom doit contenir au moins {{ limit }} caractères"
+                max_length: "Le prénom ne peut pas dépasser {{ limit }} caractères"
+            lastName:
+                required: "Le nom est obligatoire"
+                min_length: "Le nom doit contenir au moins {{ limit }} caractères"
+                max_length: "Le nom ne peut pas dépasser {{ limit }} caractères"
+            email:
+                invalid: "L'adresse email n'est pas valide"
+            role:
+                required: "Le rôle est obligatoire"
+            type:
+                required: "Le type d'invitation est obligatoire"
         

@@ -1,55 +1,562 @@
 {% extends 'base_app.html.twig' %}
 
-{% block title %}Invite index{% endblock %}
+{% block title %}
+    {{ 'Gestion des invitations'|trans }}
+{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+    /* Variables */:root
+    {
+        --invite-primary: var(--primary, #9e6de0);
+        --invite-primary-light: rgba(158, 109, 224, 0.1);
+        --invite-secondary: var(--secondary, #fd5190);
+        --invite-indigo: var(--indigo, #6610f2);
+        --invite-indigo-light: rgba(102, 16, 242, 0.1);
+        --invite-gradient: linear-gradient(135deg, var(--primary, #9e6de0) 0%, var(--indigo, #6610f2) 100%);
+        --invite-success: #10b981;
+        --invite-warning: #f59e0b;
+        --invite-danger: #ef4444;
+        --invite-info: #3b82f6;
+        --invite-text: #1f2937;
+        --invite-text-light: #6b7280;
+        --invite-border: #e5e7eb;
+        --invite-bg: #ffffff;
+        --invite-bg-alt: #f9fafb;
+        --invite-radius: 8px;
+        --invite-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.05);
+        --invite-transition: all 0.2s ease;
+    }
+
+    /* Animation de fondu */
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Animation de pulse */
+    @keyframes pulse {
+        0% {
+            transform: scale(1);
+        }
+        50% {
+            transform: scale(1.02);
+        }
+        100% {
+            transform: scale(1);
+        }
+    }
+
+    /* Animation de slide */
+    @keyframes slideInRight {
+        from {
+            transform: translateX(20px);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+
+    /* Container principal */
+    .invites-container {
+        padding: 1.5rem;
+        animation: fadeIn 0.4s ease-out forwards;
+    }
+
+    /* En-tête de la page */
+    .invites-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--invite-border);
+    }
+
+    .invites-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--invite-text);
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .invites-title-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        background: var(--invite-primary-light);
+        border-radius: 8px;
+        color: var(--invite-primary);
+    }
+
+    .invites-actions {
+        display: flex;
+        gap: 0.75rem;
+    }
+
+    .invite-btn {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+        font-weight: 500;
+        font-size: 0.875rem;
+        transition: var(--invite-transition);
+        text-decoration: none;
+        gap: 0.5rem;
+        border: none;
+        cursor: pointer;
+    }
+
+    .invite-btn-primary {
+        background: var(--invite-gradient);
+        color: white;
+        box-shadow: 0 2px 6px rgba(102, 16, 242, 0.2);
+    }
+
+    .invite-btn-primary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 8px rgba(102, 16, 242, 0.25);
+        color: white;
+    }
+
+    .invite-btn-secondary {
+        background: var(--invite-bg-alt);
+        color: var(--invite-text-light);
+        border: 1px solid var(--invite-border);
+    }
+
+    .invite-btn-secondary:hover {
+        background: #f3f4f6;
+        color: var(--invite-text);
+        transform: translateY(-1px);
+    }
+
+    /* Tableau des invités */
+    .invites-table-container {
+        max-width: 1000px;
+        margin: 0 auto;
+        animation: fadeIn 0.4s ease-out forwards;
+        background-color: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+    }
+
+    .invites-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.875rem;
+        border: none;
+    }
+
+    .invites-table th {
+        font-weight: 700;
+        text-align: center;
+        padding: 1rem 1.25rem;
+        border-bottom: 1px solid #f3f4f6;
+        position: relative;
+        font-size: 0.8rem;
+        letter-spacing: 0.3px;
+        background-color: var(--purple);
+        color: white;
+    }
+
+    .invites-table thead tr {
+        background: #f9fafb;
+    }
+
+    .invites-table td {
+        padding: 1rem 1.25rem;
+        border-bottom: 1px solid #f3f4f6;
+        color: #1f2937;
+        vertical-align: middle;
+        font-size: 0.875rem;
+    }
+
+    .invites-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .invites-table tbody tr {
+        transition: var(--invite-transition);
+        cursor: pointer;
+    }
+
+    .invites-table tbody tr:hover {
+        background-color: #f9fafb;
+    }
+
+    .invites-table-name {
+        font-weight: 500;
+        color: #1f2937;
+    }
+
+    .invites-table-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.25rem 0.75rem;
+        border-radius: 20px;
+        font-size: 0.7rem;
+        font-weight: 500;
+        letter-spacing: 0.3px;
+    }
+
+    .invites-table-badge-success {
+        background-color: rgba(16, 185, 129, 0.1);
+        color: #10b981;
+    }
+
+    .invites-table-badge-danger {
+        background-color: rgba(239, 68, 68, 0.1);
+        color: #ef4444;
+    }
+
+    .invites-table-actions {
+        display: flex;
+        gap: 0.5rem;
+        justify-content: flex-end;
+    }
+
+    .invite-card-action {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--invite-text-light);
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: var(--invite-transition);
+        padding: 0.5rem 0.75rem;
+        border-radius: 8px;
+    }
+
+    .invite-card-action:hover {
+        background: rgba(0, 0, 0, 0.05);
+        color: var(--invite-text);
+    }
+
+    .invite-card-action-view {
+        color: var(--invite-info);
+    }
+
+    .invite-card-action-edit {
+        color: var(--invite-primary);
+    }
+
+    .invite-card-action-delete {
+        color: var(--invite-danger);
+    }
+
+    /* État vide */
+    .invites-empty {
+        text-align: center;
+        padding: 3rem 1.5rem;
+        background: var(--invite-bg);
+        border-radius: var(--invite-radius);
+        box-shadow: var(--invite-shadow);
+        margin-top: 1.5rem;
+        animation: fadeIn 0.4s ease-out forwards;
+    }
+
+    .invites-empty-icon {
+        width: 64px;
+        height: 64px;
+        margin: 0 auto 1.25rem;
+        color: var(--invite-text-light);
+        opacity: 0.6;
+    }
+
+    .invites-empty-title {
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: var(--invite-text);
+        margin-bottom: 0.5rem;
+    }
+
+    .invites-empty-text {
+        color: var(--invite-text-light);
+        margin-bottom: 1.5rem;
+        font-size: 0.875rem;
+        max-width: 450px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* Responsive */
+    @media(max-width: 768px) {
+        .invites-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .invites-table-container {
+            overflow-x: auto;
+        }
+
+        .invites-table {
+            min-width: 450px;
+        }
+    }
+
+    /* Animation au survol des boutons */
+    .invite-btn-primary:hover {
+        animation: pulse 1s infinite;
+    }
+
+    /* Animation des lignes du tableau - sans JavaScript */
+    .invites-table tbody tr {
+        animation: fadeIn 0.3s ease-out forwards;
+        animation-delay: calc(var(--index) * 0.03s);
+        opacity: 0;
+        transition: var(--invite-transition);
+    }
+
+    .invites-table tbody tr:hover {
+        background-color: var(--invite-primary-light);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Barre de recherche */
+    .invites-search-container {
+        margin-bottom: 1.5rem;
+        max-width: 1000px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .invites-search-form {
+        width: 100%;
+    }
+
+    .invites-search-input-group {
+        display: flex;
+        gap: 0.5rem;
+        width: 100%;
+    }
+
+    .invites-search-input-wrapper {
+        position: relative;
+        flex-grow: 1;
+    }
+
+    .invites-search-icon {
+        position: absolute;
+        left: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--invite-text-light);
+    }
+
+    .invites-search-input {
+        width: 100%;
+        padding: 0.75rem 1rem 0.75rem 2.5rem;
+        border-radius: var(--invite-radius);
+        border: 1px solid var(--invite-border);
+        font-size: 0.875rem;
+        color: var(--invite-text);
+        transition: var(--invite-transition);
+        background: var(--invite-bg);
+    }
+
+    .invites-search-input:focus {
+        outline: none;
+        border-color: var(--invite-primary);
+        box-shadow: 0 0 0 3px var(--invite-primary-light);
+    }
+
+    .invites-search-clear {
+        position: absolute;
+        right: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--invite-text-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.05);
+        transition: var(--invite-transition);
+    }
+
+    .invites-search-clear:hover {
+        background: rgba(0, 0, 0, 0.1);
+        color: var(--invite-text);
+    }
+
+    .invites-search-btn {
+        white-space: nowrap;
+    }
+
+    /* Styles pour la redirection sans JavaScript */
+    /* Style pour les lignes du corps du tableau uniquement */
+    tbody .invite-row {
+        position: relative;
+        transition: all 0.2s ease;
+        text-align: center;
+        cursor: pointer;
+    }
+
+    /* Empêcher le clic sur l'en-tête du tableau */
+    thead tr {
+        cursor: default;
+        pointer-events: none; /* Désactive complètement les événements de pointeur */
+    }
+
+    /* Technique pour rendre toute la ligne cliquable sans JavaScript */
+    tbody .invite-row td:first-child {
+        position: relative;
+    }
+
+    /* Le lien dans la première cellule est positionné pour couvrir toute la ligne */
+    tbody .invite-row td:first-child a.invite-link {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100vw; /* S'étend sur toute la largeur de la vue */
+        height: 100%;
+        z-index: 2;
+        opacity: 0;
+        font-size: 0;
+        text-indent: -9999px; /* Cache le texte du lien */
+    }
+
+</style>
+{% endblock %}
 
 {% block content %}
-    <div class="row">
-        {{ include('layouts/_flash_messages.html.twig') }}
+<div class="invites-container">
+    {{ include('layouts/_flash_messages.html.twig') }}
+
+    <div class="invites-header">
+        <h1 class="invites-title">
+            <span class="invites-title-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewbox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                </svg>
+            </span>
+            {{ 'Gestion des invitations'|trans }}
+        </h1>
+
+        <div class="invites-actions">
+            <a href="{{ path('app_middle_worship_index') }}" class="invite-btn invite-btn-secondary">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewbox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 17l-5-5m0 0l5-5m-5 5h12"/>
+                </svg>
+                {{ 'Retour aux cultes'|trans }}
+            </a>
+
+            <a href="" class="invite-btn invite-btn-primary">
+                <i class="fa-solid fa-file-arrow-down"></i>
+                {{ 'Exporter'|trans }}
+            </a>
+        </div>
     </div>
 
-    <h1>Invite index</h1>
+    {% if invites|length > 0 %}
+        <!-- Barre de recherche-->
+        <div class="invites-search-container">
+            <form method="get" action="{{ path('app_middle_invite_index') }}" class="invites-search-form">
+                <div class="invites-search-input-group">
+                    <div class="invites-search-input-wrapper">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewbox="0 0 24 24" stroke="currentColor" class="invites-search-icon">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                        <input type="text" name="search" placeholder="{{ 'Rechercher par nom, prénom ou culte'|trans }}" value="{{ searchQuery }}" class="invites-search-input" />
+                        {% if searchQuery is not empty %}
+                            <a href="{{ path('app_middle_invite_index') }}" class="invites-search-clear" title="{{ 'Effacer la recherche'|trans }}">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewbox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                </svg>
+                            </a>
+                        {% endif %}
+                    </div>
+                    <button type="submit" class="invite-btn invite-btn-primary invites-search-btn">
+                        {{ 'Rechercher'|trans }}
+                    </button>
+                </div>
+            </form>
+        </div>
 
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>Gender</th>
-                <th>LastName</th>
-                <th>FirstName</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Role</th>
-                <th>Type</th>
-                <th>UpdatedAt</th>
-                <th>CreatedAt</th>
-                <th>actions</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for invite in invites %}
-            <tr>
-                <td>{{ invite.id }}</td>
-                <td>{{ invite.gender }}</td>
-                <td>{{ invite.lastName }}</td>
-                <td>{{ invite.firstName }}</td>
-                <td>{{ invite.email }}</td>
-                <td>{{ invite.phone }}</td>
-                <td>{{ invite.role }}</td>
-                <td>{{ invite.type }}</td>
-                <td>{{ invite.updatedAt ? invite.updatedAt|date('Y-m-d H:i:s') : '' }}</td>
-                <td>{{ invite.createdAt ? invite.createdAt|date('Y-m-d H:i:s') : '' }}</td>
-                <td>
-                    <a href="{{ path('app_middle_invite_show', {id: invite.id}) }}">show</a>
-                    <a href="{{ path('app_middle_invite_edit', {id: invite.id}) }}">edit</a>
-                </td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="11">no records found</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
+        <div class="invites-table-container">
+            <table class="invites-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>{{ 'Nom'|trans }}</th>
+                        <th>{{ 'Prénom'|trans }}</th>
+                        <th>{{ 'Type'|trans }}</th>
+                        <th>{{ 'Culte'|trans }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for invite in invites %}
+                        <tr style="--index: {{ loop.index }}" class="invite-row">
+                            <td>
+                                {{ (invites.currentPageNumber - 1) * invites.itemNumberPerPage + loop.index }}
+                                <a href="{{ path('app_middle_invite_show', {id: invite.id}) }}" class="invite-link">{{ 'Voir'|trans }}</a>
+                            </td>
+                            <td>{{ invite.lastName }}</td>
+                            <td>{{ invite.firstName }}</td>
+                            <td>
+                                {% if invite.type %}
+                                    <span class="invites-table-badge invites-table-badge-success">{{ invite.type.value }}</span>
+                                {% else %}
+                                    <span class="invites-table-badge invites-table-badge-danger">{{ 'Non défini'|trans }}</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ invite.worship ? invite.worship.name : 'Non spécifié' }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
 
-    <a href="{{ path('app_middle_invite_new') }}">Create new</a>
+        </div>
+    {% else %}
+        <div class="invites-empty">
+            <div class="invites-empty-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+                </svg>
+            </div>
+            <h3 class="invites-empty-title">{{ 'Aucune invitation trouvée'|trans }}</h3>
+
+            <p class="invites-empty-text">{{ 'Commencez par créer une nouvelle invitation pour un culte.'|trans }}</p>
+
+            <a href="{{ path('app_middle_worship_index') }}" class="invite-btn invite-btn-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewbox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+                </svg>
+                {{ 'Sélectionner un culte'|trans }}
+            </a>
+        </div>
+    {% endif %}
+    <!-- Pagination -->
+    <div class="text-center mt-4">
+        <div class="pagination-custom d-inline-block">
+            {{ knp_pagination_render(invites, 'pagination/custom_pagination.html.twig') }}
+        </div>
+    </div>
+
+</div>
+
 {% endblock %}

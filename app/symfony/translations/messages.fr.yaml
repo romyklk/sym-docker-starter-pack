@@ -645,6 +645,17 @@ form:
         woman: "Femme"
     MAN: "Homme"
     WOMAN: "Femme"
+    invite_form:
+        firstName: "Prénom"
+        firstName_placeholder: "Prénom de l'invité"
+        lastName: "Nom"
+        lastName_placeholder: "Nom de l'invité"
+        email: "Email"
+        email_placeholder: "exemple@email.com"
+        phone: "Téléphone"
+        phone_placeholder: "+33 6 XX XX XX XX"
+        role: "Rôle"
+        type: "Type d'invitation"
     client:
         name: "Nom du client"
         type: "Type de client"
@@ -699,6 +710,15 @@ form:
         average: "Moyen"
         poor: "Mauvais"
         very_poor: "Très mauvais"
+    invite:
+        role:
+            role_invite: "Invité"
+            role_speaker: "Orateur"
+            role_leader: "Leader"
+            role_member: "Membre"
+        type:
+            type_invite: "Invitation"
+            type_speaker: "Intervenant"
 worship:
     index:
         title: "Culte"
