@@ -51,15 +51,13 @@ export default class extends Controller {
 
     loadGoogleMapsAPI(apiKey) {
         const script = document.createElement('script');
-        script.src = `https://maps.googleapis.com/maps/api/js?key=${apiKey}&libraries=places`;
+        script.src = `https://maps.googleapis.com/maps/api/js?key=${apiKey}&libraries=places&callback=initGoogleMapsAutocomplete&loading=async`;
         script.async = true;
         script.defer = true;
-        script.type = 'text/javascript';
-        script.loading = 'async';
-
-        script.onload = () => {
+        window.initGoogleMapsAutocomplete = () => {
             this.initializeAutocomplete();
         };
+
         script.onerror = () => {
             console.error('Erreur lors du chargement de l\'API Google Maps');
         };
