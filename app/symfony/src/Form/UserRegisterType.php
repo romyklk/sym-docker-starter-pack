@@ -101,7 +101,8 @@ class UserRegisterType extends AbstractType
                     new NotBlank([
                         'message' => 'Please enter your password.',
                     ]),
-                ],          'first_options' => [
+                ],
+                'first_options' => [
                     'label' => 'app.register.password.label',
                     'attr' => [
                         'class' => 'register__form-control register__form-control--icon',
