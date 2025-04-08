@@ -1,64 +1,1191 @@
 {% extends 'base_app.html.twig' %}
 
-{% block title %}Dashboard{% endblock %}
+{% block title %}Dashboard
+{% endblock %}
 
+{% block stylesheets %}
+    {{ parent() }}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.7.0/chart.min.js"></script>
+    <style>
+        .percentage-down {
+            color: red;
+        }
+        .percentage-up {
+            color: green;
+        }
+    </style>
+{% endblock %}
 {% block content %}
-    <!-- Top Statistics -->
-    <div class="container-fluid px-0">
-        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3">
-            <div class="col mt-2">
-                <div class="stats-card h-100 p-4">
-                    <h6 class="text-muted fs-6 mb-3">Membres Actifs</h6>
-                    <div class="d-flex align-items-center mb-2">
-                        <h2 class="fs-1 fw-bold mb-0">2,845</h2>
-                        <span class="trend-indicator trend-up ms-2">
-                            <i class="fas fa-arrow-up"></i>
-                            <span class="fs-6">12.5%</span>
-                        </span>
+    <section class="entity__dashboard">
+        <div
+            class="container-fluid">
+            <!-- Header Section -->
+            <header class="entity__dashboard-header">
+                <div class="row align-items-center">
+                    <div class="col-md-4">
+                        <div class="entity__dashboard-greeting">
+                            <p class="entity__dashboard-greeting-text">{{ app.user.entite.name }}</p>
+                            <h1 class="entity__dashboard-greeting-name">Hello,
+                                {{ app.user.getUserIdentifier }}
+                                <span class="wave-emoji">👋</span>
+                            </h1>
+                        </div>
                     </div>
-                    <small class="text-muted fs-7">vs mois dernier</small>
-                </div>
-            </div>
-            <div class="col mt-2">
-                <div class="stats-card h-100 p-4">
-                    <h6 class="text-muted fs-6 mb-3">Budget</h6>
-                    <div class="d-flex align-items-center mb-2">
-                        <h2 class="fs-1 fw-bold mb-0">48.2k €</h2>
-                        <span class="trend-indicator trend-up ms-2">
-                            <i class="fas fa-arrow-up"></i>
-                            <span class="fs-6">8.2%</span>
-                        </span>
+                    <div class="col-md-8">
+                        <nav class="entity__dashboard-nav">
+                            <ul class="entity__dashboard-nav-list">
+                                <li class="entity__dashboard-nav-item">
+                                    <a href="#dashboard" class="active" data-section="dashboard">
+                                        <i class="fas fa-th-large"></i>
+                                        <span>Dashboard</span>
+                                    </a>
+                                </li>
+                                <li class="entity__dashboard-nav-item">
+                                    <a href="#statistics" data-section="statistics">
+                                        <i class="fas fa-chart-bar"></i>
+                                        <span>Statistics</span>
+                                    </a>
+                                </li>
+                                <li class="entity__dashboard-nav-item">
+                                    <a href="#members" data-section="members">
+                                        <i class="fas fa-users"></i>
+                                        <span>Members</span>
+                                    </a>
+                                </li>
+                                <li class="entity__dashboard-nav-item">
+                                    <a href="#reports" data-section="reports">
+                                        <i class="fas fa-file-alt"></i>
+                                        <span>Reports</span>
+                                    </a>
+                                </li>
+                                <li class="entity__dashboard-nav-item">
+                                    <a href="#settings" data-section="settings">
+                                        <i class="fas fa-cog"></i>
+                                        <span>Settings</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </nav>
                     </div>
-                    <small class="text-muted fs-7">vs mois dernier</small>
                 </div>
-            </div>
-            <div class="col mt-2">
-                <div class="stats-card h-100 p-4">
-                    <h6 class="text-muted fs-6 mb-3">Evolution</h6>
-                    <div class="d-flex align-items-center mb-2">
-                        <h2 class="fs-1 fw-bold mb-0">2.4%</h2>
-                        <span class="trend-indicator trend-down ms-2">
-                            <i class="fas fa-arrow-down"></i>
-                            <span class="fs-6">0.5%</span>
-                        </span>
-                    </div>
-                    <small class="text-muted fs-7">vs mois dernier</small>
-                </div>
-            </div>
-            <div class="col mt-2">
-                <div class="stats-card h-100 p-4">
-                    <h6 class="text-muted fs-6 mb-3">Dons</h6>
-                    <div class="d-flex align-items-center mb-2">
-                        <h2 class="fs-1 fw-bold mb-0">856 €</h2>
-                        <span class="trend-indicator trend-up ms-2">
-                            <i class="fas fa-arrow-up"></i>
-                            <span class="fs-6">4.8%</span>
-                        </span>
-                    </div>
-                    <small class="text-muted fs-7">vs mois dernier</small>
-                </div>
-            </div>
-        </div>
-    </div>
+            </header>
 
+            <!-- Stats Cards Section -->
+            <section class="entity__dashboard-stats">
+                <div
+                    class="row">
+                    <!-- Membres Actifs-->
+
+                    <div class="col-md-3">
+                        <div class="entity__dashboard-card entity__dashboard-card--blue">
+                            <div class="entity__dashboard-card-content">
+                                <div class="entity__dashboard-card-icon">
+                                    <i class="fas fa-users fa-2x"></i>
+                                </div>
+                                <div class="entity__dashboard-card-info">
+                                    <p class="entity__dashboard-card-title">Membres Actifs</p>
+                                    <h2 class="entity__dashboard-card-value">5418</h2>
+                                </div>
+                            </div>
+                            <div class="entity__dashboard-card-footer">
+<span class="entity__dashboard-card-percentage percentage-down">-20.04%
+
+                                </span>
+<i class="fas fa-arrow-down percentage-down"></i>
+
+                                <div class="entity__dashboard-card-chart">
+                                    <canvas id="mrrChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Budget -->
+
+                    <div class="col-md-3">
+                        <div class="entity__dashboard-card entity__dashboard-card--green">
+                            <div class="entity__dashboard-card-content">
+                                <div class="entity__dashboard-card-icon">
+                                    <i class="fas fa-euro-sign fa-2x"></i>
+                                </div>
+                                <div class="entity__dashboard-card-info">
+                                    <p class="entity__dashboard-card-title">Budget</p>
+                                    <h2 class="entity__dashboard-card-value">1,200,000 €</h2>
+                                </div>
+                            </div>
+                            <div class="entity__dashboard-card-footer">
+<span class="entity__dashboard-card-percentage percentage-up">+20.04%
+
+                                </span>
+                                <i class="fas fa-arrow-up percentage-up"></i>
+                                <div class="entity__dashboard-card-chart">
+                                    <canvas id="customersChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Active Customers Card -->
+                    <div class="col-md-3">
+                        <div class="entity__dashboard-card entity__dashboard-card--white">
+                            <div class="entity__dashboard-card-content">
+                                <div class="entity__dashboard-card-icon">
+                                    <i class="fa-solid fa-chart-pie fa-2x"></i>
+                                </div>
+                                <div class="entity__dashboard-card-info">
+                                    <p class="entity__dashboard-card-title">Evolution</p>
+                                    <h2 class="entity__dashboard-card-value">82.72%</h2>
+                                </div>
+                            </div>
+                            <div class="entity__dashboard-card-footer">
+                                <span class="entity__dashboard-card-percentage percentage-up">+20.04%
+                                </span>
+                                <i class="fas fa-arrow-up percentage-up"></i>
+                                <div class="entity__dashboard-card-chart">
+                                    <canvas id="activeChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dons-->
+
+                    <div class="col-md-3">
+                        <div class="entity__dashboard-card entity__dashboard-card--yellow">
+                            <div class="entity__dashboard-card-content">
+                                <div class="entity__dashboard-card-icon">
+                                    <i class="fas fa-money-check-alt fa-2x"></i>
+                                </div>
+                                <div class="entity__dashboard-card-info">
+                                    <p class="entity__dashboard-card-title">Dons</p>
+
+                                    <h2 class="entity__dashboard-card-value">8.452 €</h2>
+                                </div>
+                            </div>
+                            <div class="entity__dashboard-card-footer">
+<span class="entity__dashboard-card-percentage percentage-up">+20.04%
+
+                                </span>
+<i class="fas fa-arrow-up percentage-up"></i>
+
+                                <div class="entity__dashboard-card-chart">
+                                    <canvas id="rankingChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts Section -->
+            <section class="entity__dashboard-charts">
+                <div
+                    class="row">
+
+                    <!-- Growth Chart -->
+                    <div class="col-md-8">
+                        <div class="entity__dashboard-chart-card">
+                            <div class="entity__dashboard-chart-header">
+                                <h3 class="entity__dashboard-chart-title">Growth</h3>
+                                <div class="entity__dashboard-date-picker">
+                                    <button class="entity__dashboard-date-button">
+                                        <i class="far fa-calendar-alt"></i>
+                                        1 Jan 2032
+                                        <i class="fas fa-chevron-down"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="entity__dashboard-chart-body">
+                                <div class="entity__dashboard-growth-chart-container">
+                                    <canvas id="growthChart"></canvas>
+                                </div>
+                                <div class="entity__dashboard-chart-days">
+                                    <span>Sat</span>
+                                    <span>Sun</span>
+                                    <span class="active">Mon</span>
+                                    <span>Tue</span>
+                                    <span>Wed</span>
+                                    <span>Thu</span>
+                                    <span>Fri</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Analytics Chart -->
+                    <div class="col-md-4">
+                        <div class="entity__dashboard-chart-card">
+                            <div class="entity__dashboard-chart-header">
+                                <h3 class="entity__dashboard-chart-title">Analytics</h3>
+                                <button class="entity__dashboard-chart-options">
+                                    <i class="fas fa-ellipsis-v fa-lg"></i>
+                                </button>
+                            </div>
+                            <div class="entity__dashboard-chart-body">
+                                <div class="entity__dashboard-donut-container">
+                                    <canvas id="analyticsChart"></canvas>
+                                    <div class="entity__dashboard-donut-center">
+                                        <p class="entity__dashboard-donut-label">Total</p>
+                                        <h3 class="entity__dashboard-donut-value">$82,548</h3>
+                                    </div>
+                                </div>
+                                <div class="entity__dashboard-chart-legend">
+                                    <div class="entity__dashboard-legend-item">
+                                        <span class="entity__dashboard-legend-color entity__dashboard-legend-color--purple"></span>
+                                        <span class="entity__dashboard-legend-text">Sales</span>
+                                    </div>
+                                    <div class="entity__dashboard-legend-item">
+                                        <span class="entity__dashboard-legend-color entity__dashboard-legend-color--yellow"></span>
+                                        <span class="entity__dashboard-legend-text">Distribute</span>
+                                    </div>
+                                    <div class="entity__dashboard-legend-item">
+                                        <span class="entity__dashboard-legend-color entity__dashboard-legend-color--green"></span>
+                                        <span class="entity__dashboard-legend-text">Returns</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Calendar Section -->
+            <section class="entity__dashboard-calendar-section">
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="entity__dashboard-chart-card">
+                            <div class="entity__dashboard-chart-header">
+                                <h3 class="entity__dashboard-chart-title">Calendar</h3>
+                                <div class="entity__dashboard-calendar-controls">
+                                    <button class="entity__dashboard-calendar-nav-btn">
+                                        <svg width="16" height="16" viewbox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M10 4L6 8L10 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </button>
+                                    <span class="entity__dashboard-calendar-month">January 2032</span>
+                                    <button class="entity__dashboard-calendar-nav-btn">
+                                        <svg width="16" height="16" viewbox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="entity__dashboard-chart-body">
+                                <div class="entity__dashboard-calendar">
+                                    <div class="entity__dashboard-calendar-weekdays">
+                                        <div>Sun</div>
+                                        <div>Mon</div>
+                                        <div>Tue</div>
+                                        <div>Wed</div>
+                                        <div>Thu</div>
+                                        <div>Fri</div>
+                                        <div>Sat</div>
+                                    </div>
+                                    <div
+                                        class="entity__dashboard-calendar-days" id="calendarDays"><!-- Calendar days will be generated by JavaScript -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="entity__dashboard-chart-card">
+                            <div class="entity__dashboard-chart-header">
+                                <h3 class="entity__dashboard-chart-title">Upcoming Events</h3>
+                                <button class="entity__dashboard-chart-options">
+                                    <i class="fas fa-ellipsis-v fa-lg"></i>
+                                </button>
+                            </div>
+                            <div class="entity__dashboard-chart-body">
+                                <div class="entity__dashboard-events-list">
+                                    <div class="entity__dashboard-event">
+                                        <div class="entity__dashboard-event-date">
+                                            <div class="entity__dashboard-event-day">12</div>
+                                            <div class="entity__dashboard-event-month">Jan</div>
+                                        </div>
+                                        <div class="entity__dashboard-event-content">
+                                            <h4 class="entity__dashboard-event-title">Product Launch Meeting</h4>
+                                            <p class="entity__dashboard-event-time">10:00 AM - 11:30 AM</p>
+                                            <div class="entity__dashboard-event-attendees">
+                                                <div class="entity__dashboard-event-avatar" title="John Doe">JD</div>
+                                                <div class="entity__dashboard-event-avatar" title="Sarah Smith">SS</div>
+                                                <div class="entity__dashboard-event-avatar" title="Mike Johnson">MJ</div>
+                                                <div class="entity__dashboard-event-avatar entity__dashboard-event-avatar--more">+2</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="entity__dashboard-event">
+                                        <div class="entity__dashboard-event-date">
+                                            <div class="entity__dashboard-event-day">15</div>
+                                            <div class="entity__dashboard-event-month">Jan</div>
+                                        </div>
+                                        <div class="entity__dashboard-event-content">
+                                            <h4 class="entity__dashboard-event-title">Quarterly Review</h4>
+                                            <p class="entity__dashboard-event-time">2:00 PM - 4:00 PM</p>
+                                            <div class="entity__dashboard-event-attendees">
+                                                <div class="entity__dashboard-event-avatar" title="John Doe">JD</div>
+                                                <div class="entity__dashboard-event-avatar" title="Sarah Smith">SS</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="entity__dashboard-event">
+                                        <div class="entity__dashboard-event-date">
+                                            <div class="entity__dashboard-event-day">20</div>
+                                            <div class="entity__dashboard-event-month">Jan</div>
+                                        </div>
+                                        <div class="entity__dashboard-event-content">
+                                            <h4 class="entity__dashboard-event-title">Team Building</h4>
+                                            <p class="entity__dashboard-event-time">All Day</p>
+                                            <div class="entity__dashboard-event-attendees">
+                                                <div class="entity__dashboard-event-avatar" title="John Doe">JD</div>
+                                                <div class="entity__dashboard-event-avatar" title="Sarah Smith">SS</div>
+                                                <div class="entity__dashboard-event-avatar" title="Mike Johnson">MJ</div>
+                                                <div class="entity__dashboard-event-avatar entity__dashboard-event-avatar--more">+8</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Groups Section -->
+            <section class="entity__dashboard-groups-section">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="entity__dashboard-chart-card">
+                            <div class="entity__dashboard-chart-header">
+                                <h3 class="entity__dashboard-chart-title">Ministères & Groupes</h3>
+                                <button class="entity__dashboard-add-btn">
+                                    <i class="fas fa-plus"></i>
+                                    Ajouter un groupe
+                                </button>
+                            </div>
+                            <div class="entity__dashboard-chart-body">
+                                <div class="entity__dashboard-groups">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="entity__dashboard-group">
+                                                <div class="entity__dashboard-group-header">
+                                                    <div class="entity__dashboard-group-icon entity__dashboard-group-icon--purple">
+                                                        <i class="fas fa-music fa-lg"></i>
+                                                    </div>
+                                                    <div class="entity__dashboard-group-info">
+                                                        <h4 class="entity__dashboard-group-name">Équipe de Louange</h4>
+                                                        <p class="entity__dashboard-group-count">12 membres</p>
+                                                    </div>
+                                                    <div class="entity__dashboard-group-menu">
+                                                        <button class="entity__dashboard-group-menu-btn">
+                                                            <i class="fas fa-ellipsis-v"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                                <div class="entity__dashboard-group-members">
+                                                    <div class="entity__dashboard-group-avatar" title="Jean Dupont">JD</div>
+                                                    <div class="entity__dashboard-group-avatar" title="Marie Claire">MC</div>
+                                                    <div class="entity__dashboard-group-avatar" title="Pierre Martin">PM</div>
+                                                    <div class="entity__dashboard-group-avatar" title="Sophie Laurent">SL</div>
+                                                    <div class="entity__dashboard-group-avatar entity__dashboard-group-avatar--more">+8</div>
+                                                </div>
+                                                <div class="entity__dashboard-group-progress">
+                                                    <div class="entity__dashboard-group-progress-label">
+                                                        <span>Répétition Hebdomadaire</span>
+                                                        <span>80%</span>
+                                                    </div>
+                                                    <div class="entity__dashboard-group-progress-bar">
+                                                        <div class="entity__dashboard-group-progress-fill" style="width: 80%;"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="entity__dashboard-group">
+                                                <div class="entity__dashboard-group-header">
+                                                    <div class="entity__dashboard-group-icon entity__dashboard-group-icon--green">
+                                                        <i class="fas fa-hands-helping fa-lg"></i>
+                                                    </div>
+                                                    <div class="entity__dashboard-group-info">
+                                                        <h4 class="entity__dashboard-group-name">Groupe d'Accueil</h4>
+                                                        <p class="entity__dashboard-group-count">8 membres</p>
+                                                    </div>
+                                                    <div class="entity__dashboard-group-menu">
+                                                        <button class="entity__dashboard-group-menu-btn">
+                                                            <i class="fas fa-ellipsis-v"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                                <div class="entity__dashboard-group-members">
+                                                    <div class="entity__dashboard-group-avatar" title="Thomas Petit">TP</div>
+                                                    <div class="entity__dashboard-group-avatar" title="Lucie Bernard">LB</div>
+                                                    <div class="entity__dashboard-group-avatar" title="David Robert">DR</div>
+                                                    <div class="entity__dashboard-group-avatar entity__dashboard-group-avatar--more">+5</div>
+                                                </div>
+                                                <div class="entity__dashboard-group-progress">
+                                                    <div class="entity__dashboard-group-progress-label">
+                                                        <span>Formation Nouveaux</span>
+                                                        <span>65%</span>
+                                                    </div>
+                                                    <div class="entity__dashboard-group-progress-bar">
+                                                        <div class="entity__dashboard-group-progress-fill" style="width: 65%;"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="entity__dashboard-group">
+                                                <div class="entity__dashboard-group-header">
+                                                    <div class="entity__dashboard-group-icon entity__dashboard-group-icon--blue">
+                                                        <i class="fas fa-child fa-lg"></i>
+                                                    </div>
+                                                    <div class="entity__dashboard-group-info">
+                                                        <h4 class="entity__dashboard-group-name">École du Dimanche</h4>
+                                                        <p class="entity__dashboard-group-count">15 membres</p>
+                                                    </div>
+                                                    <div class="entity__dashboard-group-menu">
+                                                        <button class="entity__dashboard-group-menu-btn">
+                                                            <i class="fas fa-ellipsis-v"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                                <div class="entity__dashboard-group-members">
+                                                    <div class="entity__dashboard-group-avatar" title="Nadine Moreau">NM</div>
+                                                    <div class="entity__dashboard-group-avatar" title="Paul Blanc">PB</div>
+                                                    <div class="entity__dashboard-group-avatar" title="Julie Dubois">JD</div>
+                                                    <div class="entity__dashboard-group-avatar" title="Michel Leroy">ML</div>
+                                                    <div class="entity__dashboard-group-avatar entity__dashboard-group-avatar--more">+11</div>
+                                                </div>
+                                                <div class="entity__dashboard-group-progress">
+                                                    <div class="entity__dashboard-group-progress-label">
+                                                        <span>Programme Trimestriel</span>
+                                                        <span>90%</span>
+                                                    </div>
+                                                    <div class="entity__dashboard-group-progress-bar">
+                                                        <div class="entity__dashboard-group-progress-fill" style="width: 90%;"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recent Activities Section -->
+            <section class="entity__dashboard-activities-section">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="entity__dashboard-chart-card">
+                            <div class="entity__dashboard-chart-header">
+                                <h3 class="entity__dashboard-chart-title">Activités Récentes</h3>
+                                <button class="entity__dashboard-view-all-btn">Voir Tout</button>
+                            </div>
+                            <div class="entity__dashboard-chart-body">
+                                <div class="entity__dashboard-activities">
+                                    <div class="entity__dashboard-activity">
+                                        <div class="entity__dashboard-activity-icon entity__dashboard-activity-icon--green">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                        <div class="entity__dashboard-activity-content">
+                                            <p class="entity__dashboard-activity-text">
+                                                <strong>Marie Claire</strong>
+                                                a complété la tâche
+                                                <strong>Préparer la louange du dimanche</strong>
+                                            </p>
+                                            <p class="entity__dashboard-activity-time">Il y a 2 heures</p>
+                                        </div>
+                                    </div>
+                                    <div class="entity__dashboard-activity">
+                                        <div class="entity__dashboard-activity-icon entity__dashboard-activity-icon--blue">
+                                            <i class="fas fa-file-alt"></i>
+                                        </div>
+                                        <div class="entity__dashboard-activity-content">
+                                            <p class="entity__dashboard-activity-text">
+                                                <strong>Pasteur Thomas</strong>
+                                                a ajouté un document
+                                                <strong>Planning des prédications</strong>
+                                            </p>
+                                            <p class="entity__dashboard-activity-time">Il y a 5 heures</p>
+                                        </div>
+                                    </div>
+                                    <div class="entity__dashboard-activity">
+                                        <div class="entity__dashboard-activity-icon entity__dashboard-activity-icon--purple">
+                                            <i class="fas fa-calendar-alt"></i>
+                                        </div>
+                                        <div class="entity__dashboard-activity-content">
+                                            <p class="entity__dashboard-activity-text">
+                                                <strong>Jean Dupont</strong>
+                                                a planifié une réunion
+                                                <strong>Conseil des anciens</strong>
+                                            </p>
+                                            <p class="entity__dashboard-activity-time">Hier</p>
+                                        </div>
+                                    </div>
+                                    <div class="entity__dashboard-activity">
+                                        <div class="entity__dashboard-activity-icon entity__dashboard-activity-icon--yellow">
+                                            <i class="fas fa-user-plus"></i>
+                                        </div>
+                                        <div class="entity__dashboard-activity-content">
+                                            <p class="entity__dashboard-activity-text">
+                                                <strong>Lucie Bernard</strong>
+                                                a ajouté
+                                                <strong>3 nouveaux membres</strong>
+                                            </p>
+                                            <p class="entity__dashboard-activity-time">Hier</p>
+                                        </div>
+                                    </div>
+                                    <div class="entity__dashboard-activity">
+                                        <div class="entity__dashboard-activity-icon entity__dashboard-activity-icon--red">
+                                            <i class="fas fa-exclamation-circle"></i>
+                                        </div>
+                                        <div class="entity__dashboard-activity-content">
+                                            <p class="entity__dashboard-activity-text">
+                                                <strong>Système</strong>
+                                                a signalé un problème dans
+                                                <strong>le traitement des dons</strong>
+                                            </p>
+                                            <p class="entity__dashboard-activity-time">Il y a 2 jours</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="entity__dashboard-chart-card">
+                            <div class="entity__dashboard-chart-header">
+                                <h3 class="entity__dashboard-chart-title">Tâches</h3>
+                                <button class="entity__dashboard-add-btn">
+                                    <i class="fas fa-plus"></i>
+                                    Ajouter une tâche
+                                </button>
+                            </div>
+                            <div class="entity__dashboard-chart-body">
+                                <div class="entity__dashboard-tasks">
+                                    <div class="entity__dashboard-task">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="task1">
+                                            <label class="form-check-label" for="task1">
+                                                Réviser le planning des services du mois
+                                            </label>
+                                        </div>
+                                        <div class="entity__dashboard-task-meta">
+                                            <span class="entity__dashboard-task-priority entity__dashboard-task-priority--high">Urgent</span>
+                                            <span class="entity__dashboard-task-due">Aujourd'hui</span>
+                                        </div>
+                                    </div>
+                                    <div class="entity__dashboard-task">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="task2">
+                                            <label class="form-check-label" for="task2">
+                                                Préparer la réunion des responsables
+                                            </label>
+                                        </div>
+                                        <div class="entity__dashboard-task-meta">
+                                            <span class="entity__dashboard-task-priority entity__dashboard-task-priority--medium">Normal</span>
+                                            <span class="entity__dashboard-task-due">Demain</span>
+                                        </div>
+                                    </div>
+                                    <div class="entity__dashboard-task">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="task3" checked>
+                                            <label class="form-check-label" for="task3">
+                                                Envoyer le bulletin hebdomadaire
+                                            </label>
+                                        </div>
+                                        <div class="entity__dashboard-task-meta">
+                                            <span class="entity__dashboard-task-priority entity__dashboard-task-priority--low">Faible</span>
+                                            <span class="entity__dashboard-task-due">Complété</span>
+                                        </div>
+                                    </div>
+                                    <div class="entity__dashboard-task">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="task4">
+                                            <label class="form-check-label" for="task4">
+                                                Approuver les demandes d'utilisation des salles
+                                            </label>
+                                        </div>
+                                        <div class="entity__dashboard-task-meta">
+                                            <span class="entity__dashboard-task-priority entity__dashboard-task-priority--high">Urgent</span>
+                                            <span class="entity__dashboard-task-due">15 Jan</span>
+                                        </div>
+                                    </div>
+                                    <div class="entity__dashboard-task">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="task5">
+                                            <label class="form-check-label" for="task5">
+                                                Organiser la formation des nouveaux bénévoles
+                                            </label>
+                                        </div>
+                                        <div class="entity__dashboard-task-meta">
+                                            <span class="entity__dashboard-task-priority entity__dashboard-task-priority--medium">Normal</span>
+                                            <span class="entity__dashboard-task-due">18 Jan</span>
+                                        </div>
+                                    </div>
+                                    <div class="entity__dashboard-task">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="task6">
+                                            <label class="form-check-label" for="task6">
+                                                Finaliser le budget trimestriel
+                                            </label>
+                                        </div>
+                                        <div class="entity__dashboard-task-meta">
+                                            <span class="entity__dashboard-task-priority entity__dashboard-task-priority--high">Urgent</span>
+                                            <span class="entity__dashboard-task-due">20 Jan</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Team Member & RDV Section -->
+            <section class="entity__dashboard-team-rdv-section">
+                <div
+                    class="row">
+                    <!-- RDV à venir - Col-8 -->
+                    <div class="col-md-8">
+                        <div class="entity__dashboard-chart-card">
+                            <div class="entity__dashboard-chart-header">
+                                <h3 class="entity__dashboard-chart-title">Rendez-vous à venir</h3>
+                                <button class="entity__dashboard-add-btn">
+                                    <i class="fas fa-plus"></i>
+                                    Nouveau RDV
+                                </button>
+                            </div>
+                            <div class="entity__dashboard-chart-body">
+                                <div
+                                    class="entity__dashboard-rdv-list">
+                                    <!-- RDV 1 - Confirmé - Physique -->
+                                    <div class="entity__dashboard-rdv-item">
+                                        <div class="entity__dashboard-rdv-header">
+                                            <div class="entity__dashboard-rdv-datetime">
+                                                <i class="fas fa-calendar-alt"></i>
+                                                Aujourd'hui à 14:30
+                                            </div>
+                                            <div class="entity__dashboard-rdv-status entity__dashboard-rdv-status--confirmed">
+                                                Confirmé
+                                            </div>
+                                        </div>
+                                        <div class="entity__dashboard-rdv-content">
+                                            <div class="entity__dashboard-rdv-type entity__dashboard-rdv-type--physical">
+                                                <i class="fas fa-building fa-lg"></i>
+                                            </div>
+                                            <div class="entity__dashboard-rdv-details">
+                                                <h4 class="entity__dashboard-rdv-title">Entretien pastoral</h4>
+                                                <p class="entity__dashboard-rdv-with">
+                                                    <i class="fas fa-user"></i>
+                                                    Famille Durand
+                                                </p>
+                                                <p class="entity__dashboard-rdv-location">
+                                                    <i class="fas fa-map-marker-alt"></i>
+                                                    Bureau pastoral, Bâtiment principal
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div class="entity__dashboard-rdv-actions">
+                                            <button class="entity__dashboard-rdv-action entity__dashboard-rdv-action--view">
+                                                <i class="fas fa-eye"></i>
+                                                Détails
+                                            </button>
+                                            <button class="entity__dashboard-rdv-action entity__dashboard-rdv-action--edit">
+                                                <i class="fas fa-edit"></i>
+                                                Modifier
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <!-- RDV 2 - Confirmé - Téléphonique -->
+                                    <div class="entity__dashboard-rdv-item">
+                                        <div class="entity__dashboard-rdv-header">
+                                            <div class="entity__dashboard-rdv-datetime">
+                                                <i class="fas fa-calendar-alt"></i>
+                                                Demain à 10:00
+                                            </div>
+                                            <div class="entity__dashboard-rdv-status entity__dashboard-rdv-status--confirmed">
+                                                Confirmé
+                                            </div>
+                                        </div>
+                                        <div class="entity__dashboard-rdv-content">
+                                            <div class="entity__dashboard-rdv-type entity__dashboard-rdv-type--phone">
+                                                <i class="fas fa-phone-alt fa-lg"></i>
+                                            </div>
+                                            <div class="entity__dashboard-rdv-details">
+                                                <h4 class="entity__dashboard-rdv-title">Point hebdomadaire</h4>
+                                                <p class="entity__dashboard-rdv-with">
+                                                    <i class="fas fa-users"></i>
+                                                    Équipe de direction
+                                                </p>
+                                                <p class="entity__dashboard-rdv-location">
+                                                    <i class="fas fa-phone-alt"></i>
+                                                    Appel téléphonique
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div class="entity__dashboard-rdv-actions">
+                                            <button class="entity__dashboard-rdv-action entity__dashboard-rdv-action--view">
+                                                <i class="fas fa-eye"></i>
+                                                Détails
+                                            </button>
+                                            <button class="entity__dashboard-rdv-action entity__dashboard-rdv-action--edit">
+                                                <i class="fas fa-edit"></i>
+                                                Modifier
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <!-- RDV 3 - En attente - Vidéo -->
+                                    <div class="entity__dashboard-rdv-item">
+                                        <div class="entity__dashboard-rdv-header">
+                                            <div class="entity__dashboard-rdv-datetime">
+                                                <i class="fas fa-calendar-alt"></i>
+                                                18 Jan 2023 à 16:00
+                                            </div>
+                                            <div class="entity__dashboard-rdv-status entity__dashboard-rdv-status--pending">
+                                                En attente
+                                            </div>
+                                        </div>
+                                        <div class="entity__dashboard-rdv-content">
+                                            <div class="entity__dashboard-rdv-type entity__dashboard-rdv-type--video">
+                                                <i class="fas fa-video fa-lg"></i>
+                                            </div>
+                                            <div class="entity__dashboard-rdv-details">
+                                                <h4 class="entity__dashboard-rdv-title">Conseil d'administration</h4>
+                                                <p class="entity__dashboard-rdv-with">
+                                                    <i class="fas fa-users"></i>
+                                                    Membres du CA
+                                                </p>
+                                                <p class="entity__dashboard-rdv-location">
+                                                    <i class="fas fa-video"></i>
+                                                    Visioconférence Zoom
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div class="entity__dashboard-rdv-actions">
+                                            <button class="entity__dashboard-rdv-action entity__dashboard-rdv-action--view">
+                                                <i class="fas fa-eye"></i>
+                                                Détails
+                                            </button>
+                                            <button class="entity__dashboard-rdv-action entity__dashboard-rdv-action--edit">
+                                                <i class="fas fa-edit"></i>
+                                                Modifier
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <!-- RDV 4 - Confirmé - WhatsApp -->
+                                    <div class="entity__dashboard-rdv-item">
+                                        <div class="entity__dashboard-rdv-header">
+                                            <div class="entity__dashboard-rdv-datetime">
+                                                <i class="fas fa-calendar-alt"></i>
+                                                20 Jan 2023 à 11:30
+                                            </div>
+                                            <div class="entity__dashboard-rdv-status entity__dashboard-rdv-status--cancelled">
+                                                Annulé
+                                            </div>
+                                        </div>
+                                        <div class="entity__dashboard-rdv-content">
+                                            <div class="entity__dashboard-rdv-type entity__dashboard-rdv-type--whatsapp">
+                                                <i class="fab fa-whatsapp fa-lg"></i>
+                                            </div>
+                                            <div class="entity__dashboard-rdv-details">
+                                                <h4 class="entity__dashboard-rdv-title">Discussion préparation baptême</h4>
+                                                <p class="entity__dashboard-rdv-with">
+                                                    <i class="fas fa-user-friends"></i>
+                                                    Nouveaux baptisés
+                                                </p>
+                                                <p class="entity__dashboard-rdv-location">
+                                                    <i class="fab fa-whatsapp"></i>
+                                                    Groupe WhatsApp "Baptêmes 2023"
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div class="entity__dashboard-rdv-actions">
+                                            <button class="entity__dashboard-rdv-action entity__dashboard-rdv-action--view">
+                                                <i class="fas fa-eye"></i>
+                                                Détails
+                                            </button>
+                                            <button class="entity__dashboard-rdv-action entity__dashboard-rdv-action--edit">
+                                                <i class="fas fa-edit"></i>
+                                                Reprogrammer
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Team Members - Col-4 -->
+                    <div class="col-md-4">
+                        <div class="entity__dashboard-chart-card">
+                            <div class="entity__dashboard-chart-header">
+                                <h3 class="entity__dashboard-chart-title">Équipe de Direction</h3>
+                                <button class="entity__dashboard-add-btn">
+                                    <i class="fas fa-plus"></i>
+                                    Ajouter
+                                </button>
+                            </div>
+                            <div class="entity__dashboard-chart-body">
+                                <div
+                                    class="entity__dashboard-team-members">
+                                    <!-- Member 1 -->
+                                    <div class="entity__dashboard-team-square">
+                                        <div class="entity__dashboard-team-photo">
+                                            <img src="https://randomuser.me/api/portraits/women/42.jpg" alt="avatar" class="object-fit-cover">
+                                        </div>
+                                        <div class="entity__dashboard-team-content">
+                                            <div class="entity__dashboard-team-header">
+                                                <div class="entity__dashboard-team-details">
+                                                    <h4 class="entity__dashboard-team-name">Pasteur Thomas</h4>
+                                                    <span class="entity__dashboard-team-role">Pasteur Principal</span>
+                                                </div>
+                                                <div class="entity__dashboard-team-actions">
+                                                    <button class="entity__dashboard-team-action" title="Options">
+                                                        <i class="fas fa-ellipsis-v"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div class="entity__dashboard-team-info">
+                                                <div class="entity__dashboard-team-contact">
+                                                    <i class="fas fa-envelope"></i>
+                                                    pasteur@eglise.fr
+                                                </div>
+                                                <div class="entity__dashboard-team-contact">
+                                                    <i class="fas fa-phone"></i>
+                                                    06 12 34 56 78
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Member 2 -->
+                                    <div class="entity__dashboard-team-square">
+                                        <div class="entity__dashboard-team-photo">
+                                            <img src="https://randomuser.me/api/portraits/men/29.jpg" alt="Jean Dupont" class="object-fit-cover">
+
+                                        </div>
+                                        <div class="entity__dashboard-team-content">
+                                            <div class="entity__dashboard-team-header">
+                                                <div class="entity__dashboard-team-details">
+                                                    <h4 class="entity__dashboard-team-name">Jean Dupont</h4>
+                                                    <span class="entity__dashboard-team-role">Ancien</span>
+                                                </div>
+                                                <div class="entity__dashboard-team-actions">
+                                                    <button class="entity__dashboard-team-action" title="Options">
+                                                        <i class="fas fa-ellipsis-v"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div class="entity__dashboard-team-info">
+                                                <div class="entity__dashboard-team-contact">
+                                                    <i class="fas fa-envelope"></i>
+                                                    jean@eglise.fr
+                                                </div>
+                                                <div class="entity__dashboard-team-contact">
+                                                    <i class="fas fa-phone"></i>
+                                                    06 23 45 67 89
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Member 3 -->
+                                    <div class="entity__dashboard-team-square">
+                                        <div class="entity__dashboard-team-photo">
+                                            <img src="https://randomuser.me/api/portraits/women/30.jpg" alt="Marie Claire" class="object-fit-cover">
+                                        </div>
+                                        <div class="entity__dashboard-team-content">
+                                            <div class="entity__dashboard-team-header">
+                                                <div class="entity__dashboard-team-details">
+                                                    <h4 class="entity__dashboard-team-name">Marie Claire</h4>
+                                                    <span class="entity__dashboard-team-role">Responsable Louange</span>
+                                                </div>
+                                                <div class="entity__dashboard-team-actions">
+                                                    <button class="entity__dashboard-team-action" title="Options">
+                                                        <i class="fas fa-ellipsis-v"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div class="entity__dashboard-team-info">
+                                                <div class="entity__dashboard-team-contact">
+                                                    <i class="fas fa-envelope"></i>
+                                                    marie@eglise.fr
+                                                </div>
+                                                <div class="entity__dashboard-team-contact">
+                                                    <i class="fas fa-phone"></i>
+                                                    06 34 56 78 90
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Member 4 -->
+                                    <div class="entity__dashboard-team-square">
+                                        <div class="entity__dashboard-team-photo">
+                                            <img src="https://randomuser.me/api/portraits/men/31.jpg" alt="Pierre Laurent" class="object-fit-cover">
+                                        </div>
+                                        <div class="entity__dashboard-team-content">
+                                            <div class="entity__dashboard-team-header">
+                                                <div class="entity__dashboard-team-details">
+                                                    <h4 class="entity__dashboard-team-name">Pierre Laurent</h4>
+                                                    <span class="entity__dashboard-team-role">Trésorier</span>
+                                                </div>
+                                                <div class="entity__dashboard-team-actions">
+                                                    <button class="entity__dashboard-team-action" title="Options">
+                                                        <i class="fas fa-ellipsis-v"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div class="entity__dashboard-team-info">
+                                                <div class="entity__dashboard-team-contact">
+                                                    <i class="fas fa-envelope"></i>
+                                                    pierre@eglise.fr
+                                                </div>
+                                                <div class="entity__dashboard-team-contact">
+                                                    <i class="fas fa-phone"></i>
+                                                    06 45 67 89 01
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Actions Section -->
+            <section class="entity__dashboard-quick-actions">
+                <h3 class="entity__dashboard-quick-actions-title">Actions rapides</h3>
+                <div class="row">
+                    <div class="col-6 col-md-3">
+                        <div class="entity__dashboard-quick-action-card">
+                            <div class="entity__dashboard-quick-action-icon entity__dashboard-quick-action-icon--blue">
+                                <i class="fas fa-calendar-plus"></i>
+                            </div>
+                            <h4 class="entity__dashboard-quick-action-title">Créer un événement</h4>
+                            <p class="entity__dashboard-quick-action-desc">Planifier un nouveau service</p>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="entity__dashboard-quick-action-card">
+                            <div class="entity__dashboard-quick-action-icon entity__dashboard-quick-action-icon--orange">
+                                <i class="fas fa-hand-holding-usd"></i>
+                            </div>
+                            <h4 class="entity__dashboard-quick-action-title">Enregistrer un don</h4>
+                            <p class="entity__dashboard-quick-action-desc">Ajouter une nouvelle contribution</p>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="entity__dashboard-quick-action-card">
+                            <div class="entity__dashboard-quick-action-icon entity__dashboard-quick-action-icon--red">
+                                <i class="fas fa-chart-pie"></i>
+                            </div>
+                            <h4 class="entity__dashboard-quick-action-title">Rapports</h4>
+                            <p class="entity__dashboard-quick-action-desc">Générer des rapports</p>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="entity__dashboard-quick-action-card">
+                            <div class="entity__dashboard-quick-action-icon entity__dashboard-quick-action-icon--purple">
+                                <i class="fa-solid fa-user-plus"></i>
+                            </div>
+                            <h4 class="entity__dashboard-quick-action-title">Ajouter un membre</h4>
+                            <p class="entity__dashboard-quick-action-desc">Enregistrer un nouveau membre</p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Events and Activity Section -->
+            <section class="entity__dashboard-events-activity">
+                <div
+                    class="row">
+                    <!-- Events List -->
+                    <div class="col-md-7">
+                        <div class="entity__dashboard-chart-card">
+                            <div class="entity__dashboard-section-header">
+                                <h3 class="entity__dashboard-section-title">Événements à venir</h3>
+                                <a href="#" class="entity__dashboard-view-all">Voir tout</a>
+                            </div>
+                            <div
+                                class="entity__dashboard-chart-body">
+                                <!-- Event 1 -->
+                                <div class="entity__dashboard-event-item">
+                                    <div class="entity__dashboard-event-date-box">
+                                        <div class="entity__dashboard-event-month">JUN</div>
+                                        <div class="entity__dashboard-event-day">22</div>
+                                    </div>
+                                    <div class="entity__dashboard-event-details">
+                                        <h4 class="entity__dashboard-event-name">Culte dominical</h4>
+                                        <div class="entity__dashboard-event-time">
+                                            <i class="fas fa-clock"></i>
+                                            10:00 - 12:00
+                                        </div>
+                                        <div class="entity__dashboard-event-location">
+                                            <i class="fas fa-map-marker-alt"></i>
+                                            Salle principale
+                                        </div>
+                                    </div>
+                                    <div class="entity__dashboard-avatar-group">
+                                        <div class="entity__dashboard-avatar">
+                                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Participant">
+                                        </div>
+                                        <div class="entity__dashboard-avatar">
+                                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Participant">
+                                        </div>
+                                        <div class="entity__dashboard-avatar">
+                                            <img src="https://randomuser.me/api/portraits/men/59.jpg" alt="Participant">
+                                        </div>
+                                        <div class="entity__dashboard-avatar-more">+5</div>
+                                    </div>
+                                </div>
+
+                                <!-- Event 2 -->
+                                <div class="entity__dashboard-event-item">
+                                    <div class="entity__dashboard-event-date-box">
+                                        <div class="entity__dashboard-event-month">JUN</div>
+                                        <div class="entity__dashboard-event-day">24</div>
+                                    </div>
+                                    <div class="entity__dashboard-event-details">
+                                        <h4 class="entity__dashboard-event-name">Réunion des leaders</h4>
+                                        <div class="entity__dashboard-event-time">
+                                            <i class="fas fa-clock"></i>
+                                            18:30 - 20:00
+                                        </div>
+                                        <div class="entity__dashboard-event-location">
+                                            <i class="fas fa-map-marker-alt"></i>
+                                            Salle de conférence
+                                        </div>
+                                    </div>
+                                    <div class="entity__dashboard-avatar-group">
+                                        <div class="entity__dashboard-avatar">
+                                            <img src="https://randomuser.me/api/portraits/women/33.jpg" alt="Participant">
+                                        </div>
+                                        <div class="entity__dashboard-avatar">
+                                            <img src="https://randomuser.me/api/portraits/men/41.jpg" alt="Participant">
+                                        </div>
+                                        <div class="entity__dashboard-avatar">
+                                            <img src="https://randomuser.me/api/portraits/women/67.jpg" alt="Participant">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Event 3 -->
+                                <div class="entity__dashboard-event-item">
+                                    <div class="entity__dashboard-event-date-box">
+                                        <div class="entity__dashboard-event-month">JUN</div>
+                                        <div class="entity__dashboard-event-day">28</div>
+                                    </div>
+                                    <div class="entity__dashboard-event-details">
+                                        <h4 class="entity__dashboard-event-name">Groupe de prière</h4>
+                                        <div class="entity__dashboard-event-time">
+                                            <i class="fas fa-clock"></i>
+                                            19:00 - 20:30
+                                        </div>
+                                        <div class="entity__dashboard-event-location">
+                                            <i class="fas fa-map-marker-alt"></i>
+                                            Salle communautaire
+                                        </div>
+                                    </div>
+                                    <div class="entity__dashboard-avatar-group">
+                                        <div class="entity__dashboard-avatar">
+                                            <img src="https://randomuser.me/api/portraits/women/22.jpg" alt="Participant">
+                                        </div>
+                                        <div class="entity__dashboard-avatar">
+                                            <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Participant">
+                                        </div>
+                                        <div class="entity__dashboard-avatar-more">+8</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Activity -->
+                    <div class="col-md-5">
+                        <div class="entity__dashboard-chart-card">
+                            <div class="entity__dashboard-section-header">
+                                <h3 class="entity__dashboard-section-title">Activité récente</h3>
+                                <a href="#" class="entity__dashboard-view-all">Voir tout</a>
+                            </div>
+                            <div
+                                class="entity__dashboard-chart-body">
+                                <!-- Activity 1 -->
+                                <div class="entity__dashboard-activity-item">
+                                    <div class="entity__dashboard-activity-icon entity__dashboard-activity-icon--primary">
+                                        <i class="fas fa-user-plus"></i>
+                                    </div>
+                                    <div class="entity__dashboard-activity-content">
+                                        <p class="entity__dashboard-activity-text">
+                                            <span class="entity__dashboard-activity-text-bold">Marie Lambert</span>
+                                            a rejoint l'église
+                                        </p>
+                                        <p class="entity__dashboard-activity-time">Il y a 2 heures</p>
+                                    </div>
+                                </div>
+
+                                <!-- Activity 2 -->
+                                <div class="entity__dashboard-activity-item">
+                                    <div class="entity__dashboard-activity-icon entity__dashboard-activity-icon--success">
+                                        <i class="fas fa-hand-holding-heart"></i>
+                                    </div>
+                                    <div class="entity__dashboard-activity-content">
+                                        <p class="entity__dashboard-activity-text">
+                                            <span class="entity__dashboard-activity-text-bold">Pierre Dumont</span>
+                                            a fait un don de
+                                            <span class="entity__dashboard-activity-text-bold">120€</span>
+                                        </p>
+                                        <p class="entity__dashboard-activity-time">Hier</p>
+                                    </div>
+                                </div>
+
+                                <!-- Activity 3 -->
+                                <div class="entity__dashboard-activity-item">
+                                    <div class="entity__dashboard-activity-icon entity__dashboard-activity-icon--warning">
+                                        <i class="fas fa-calendar-check"></i>
+                                    </div>
+                                    <div class="entity__dashboard-activity-content">
+                                        <p class="entity__dashboard-activity-text">
+                                            <span class="entity__dashboard-activity-text-bold">Nouvel événement</span>
+                                            créé: Retraite spirituelle
+                                        </p>
+                                        <p class="entity__dashboard-activity-time">Il y a 2 jours</p>
+                                    </div>
+                                </div>
+
+                                <!-- Activity 4 -->
+                                <div class="entity__dashboard-activity-item">
+                                    <div class="entity__dashboard-activity-icon entity__dashboard-activity-icon--info">
+                                        <i class="fas fa-tasks"></i>
+                                    </div>
+                                    <div class="entity__dashboard-activity-content">
+                                        <p class="entity__dashboard-activity-text">
+                                            <span class="entity__dashboard-activity-text-bold">Tâche terminée:</span>
+                                            Mise à jour de la liste des membres
+                                        </p>
+                                        <p class="entity__dashboard-activity-time">Il y a 3 jours</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </section>
+{% endblock %}
+{% block javascripts %}
+    {{ parent() }}
+    <script src="{{ asset('js/main-dashboard.js') }}"></script>
 {% endblock %}
