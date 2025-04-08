@@ -67,11 +67,20 @@ final class NewMemberController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $this->newMemberManager->update($newMember);
 
-            return $this->redirectToRoute('app_middle_new-member_edit', ['id' => $newMember->getId()]);
+            return $this->redirectToRoute('app_middle_new-member_list', ['id' => $newMember->getWorship()->getId()]);
         }
 
         return $this->render('middle/new-member/edit.html.twig', [
             'form' => $form->createView(),
+        ]);
+    }
+
+    #[Route('/new-member/{id}/details', name: 'details', methods: ['GET'])]
+    public function details(
+        #[MapEntity] NewMember $newMember,
+    ): Response {
+        return $this->render('middle/new-member/details.html.twig', [
+            'newMember' => $newMember,
         ]);
     }
 
@@ -80,6 +89,6 @@ final class NewMemberController extends AbstractController
     {
         $this->newMemberManager->delete($newMember);
 
-        return $this->redirectToRoute('app_middle_user_dashboard');
+        return $this->redirectToRoute('app_middle_new-member_list', ['id' => $newMember->getWorship()->getId()]);
     }
 }
