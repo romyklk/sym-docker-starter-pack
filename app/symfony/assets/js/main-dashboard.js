@@ -94,7 +94,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // Create small line charts for each stat card
-    createSmallLineChart('mrrChart', '#22c55e');
+    createSmallLineChart('mrrChart', '#dc3545');
     createSmallLineChart('customersChart', '#22c55e');
     createSmallLineChart('activeChart', '#22c55e');
     createSmallLineChart('rankingChart', '#22c55e');
