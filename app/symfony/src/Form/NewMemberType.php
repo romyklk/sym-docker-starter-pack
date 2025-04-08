@@ -22,6 +22,9 @@ class NewMemberType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => NewMember::class,
+            'csrf_protection' => true,
+            'csrf_field_name' => '_token',
+            'csrf_token_id' => 'new_member_form',
         ]);
     }
 
