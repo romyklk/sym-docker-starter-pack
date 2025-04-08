@@ -167,38 +167,39 @@
                             </div>
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col-12 mb-3">
-                            <div class="form-group">
-                                {{ form_label(form.address) }}
-                                <span class="required-star">{{ 'app.form.required'|trans }}</span>
-                                {{ form_widget(form.address) }}
-                                <span class="text-danger">
-                                    {% if form_errors(form.address) %}
-                                        {{ 'app.member.edit.error.required'|trans }}
-                                    {% endif %}
-                                </span>
+                    <div data-controller="address-autocomplete">
+                        <div class="row">
+                            <div class="col-12 mb-3">
+                                <div class="form-group">
+                                    {{ form_label(form.address) }}
+                                    <span class="required-star">{{ 'app.form.required'|trans }}</span>
+                                    {{ form_widget(form.address, {attr: {'data-address-autocomplete-target': 'address'}}) }}
+                                    <span class="text-danger">
+                                        {% if form_errors(form.address) %}
+                                            {{ 'app.member.edit.error.required'|trans }}
+                                        {% endif %}
+                                    </span>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <div class="form-group">
-                                {{ form_label(form.code_postal) }}
-                                <span class="required-star">{{ 'app.form.required'|trans }}</span>
-                                {{ form_widget(form.code_postal) }}
-                                <span class="text-danger">
-                                    {% if form_errors(form.code_postal) %}
-                                        {{ 'app.member.edit.error.required'|trans }}
-                                    {% endif %}
-                                </span>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group">
+                                    {{ form_label(form.code_postal) }}
+                                    <span class="required-star">{{ 'app.form.required'|trans }}</span>
+                                    {{ form_widget(form.code_postal, {attr: {'data-address-autocomplete-target': 'postalCode'}}) }}
+                                    <span class="text-danger">
+                                        {% if form_errors(form.code_postal) %}
+                                            {{ 'app.member.edit.error.required'|trans }}
+                                        {% endif %}
+                                    </span>
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <div class="form-group">
-                                {{ form_label(form.city) }}
-                                <span class="required-star">{{ 'app.form.required'|trans }}</span>
-                                {{ form_widget(form.city) }}
+                            <div class="col-md-6 mb-3">
+                                <div class="form-group">
+                                    {{ form_label(form.city) }}
+                                    <span class="required-star">{{ 'app.form.required'|trans }}</span>
+                                    {{ form_widget(form.city, {attr: {'data-address-autocomplete-target': 'city'}}) }}
                                 <span class="text-danger">
                                     {% if form_errors(form.city) %}
                                         {{ 'app.member.edit.error.required'|trans }}
