@@ -1,4 +1,92 @@
-{{ form_start(form) }}
-    {{ form_widget(form) }}
-    <button class="btn btn-primary">{{ button_label|default('Save') }}</button>
+
+{{ form_start(form, {attr: {class: 'invite__form-content'}}) }}
+    <!-- Informations personnelles -->
+    <div class="invite__form-section">
+        <h3 class="invite__form-section-title">{{ 'Identité'|trans }}</h3>
+
+        <div class="invite__form-row-3">
+            {% if form.gender is defined %}
+            <div class="invite__form-group">
+                {{ form_label(form.gender, 'Genre'|trans, {label_attr: {class: 'invite__form-label'}}) }}<span class="invite__form-required">*</span>
+                {{ form_widget(form.gender, {attr: {class: 'invite__form-control'}}) }}
+                {% if form.gender.vars.errors|length > 0 %}
+                    <div class="invite__form-error">{{ form_errors(form.gender) }}</div>
+                {% endif %}
+            </div>
+            {% endif %}
+
+            <div class="invite__form-group">
+                {{ form_label(form.firstName, 'Prénom'|trans, {label_attr: {class: 'invite__form-label'}}) }}<span class="invite__form-required">*</span>
+                {{ form_widget(form.firstName, {attr: {class: 'invite__form-control', placeholder: 'Prénom'}}) }}
+                {% if form.firstName.vars.errors|length > 0 %}
+                    <div class="invite__form-error">{{ form_errors(form.firstName) }}</div>
+                {% endif %}
+            </div>
+
+            <div class="invite__form-group">
+                {{ form_label(form.lastName, 'Nom'|trans, {label_attr: {class: 'invite__form-label'}}) }}<span class="invite__form-required">*</span>
+                {{ form_widget(form.lastName, {attr: {class: 'invite__form-control', placeholder: 'Nom'}}) }}
+                {% if form.lastName.vars.errors|length > 0 %}
+                    <div class="invite__form-error">{{ form_errors(form.lastName) }}</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Coordonnées -->
+    <div class="invite__form-section">
+        <h3 class="invite__form-section-title">{{ 'Contact'|trans }}</h3>
+        <div class="invite__form-row">
+            <div class="invite__form-group">
+                {{ form_label(form.email, 'Email'|trans, {label_attr: {class: 'invite__form-label'}}) }}<span class="invite__form-required">*</span>
+                {{ form_widget(form.email, {attr: {class: 'invite__form-control', placeholder: 'exemple@email.com'}}) }}
+                {% if form.email.vars.errors|length > 0 %}
+                    <div class="invite__form-error">{{ form_errors(form.email) }}</div>
+                {% endif %}
+            </div>
+            <div class="invite__form-group">
+                {{ form_label(form.phone, 'Téléphone'|trans, {label_attr: {class: 'invite__form-label'}}) }}<span class="invite__form-required">*</span>
+                {{ form_widget(form.phone, {attr: {class: 'invite__form-control', placeholder: '+33 6 XX XX XX XX'}}) }}
+                {% if form.phone.vars.errors|length > 0 %}
+                    <div class="invite__form-error">{{ form_errors(form.phone) }}</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Rôle et type -->
+    <div class="invite__form-section">
+        <h3 class="invite__form-section-title">{{ 'Participation'|trans }}</h3>
+        <div class="invite__form-row">
+            <div class="invite__form-group">
+                {{ form_label(form.role, 'Rôle'|trans, {label_attr: {class: 'invite__form-label'}}) }}<span class="invite__form-required">*</span>
+                {{ form_widget(form.role, {attr: {class: 'invite__form-control'}}) }}
+                {% if form.role.vars.errors|length > 0 %}
+                    <div class="invite__form-error">{{ form_errors(form.role) }}</div>
+                {% endif %}
+            </div>
+            <div class="invite__form-group">
+                {{ form_label(form.type, 'Type'|trans, {label_attr: {class: 'invite__form-label'}}) }}<span class="invite__form-required">*</span>
+                {{ form_widget(form.type, {attr: {class: 'invite__form-control'}}) }}
+                {% if form.type.vars.errors|length > 0 %}
+                    <div class="invite__form-error">{{ form_errors(form.type) }}</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="invite__form-actions">
+        <a href="{{ back_url|default(path('app_middle_worship_index')) }}" class="invite__form-btn invite__form-btn-secondary">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+        </a>
+        <button type="submit" class="invite__form-btn invite__form-btn-primary">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+            </svg>
+            {{ button_label|default('Enregistrer'|trans) }}
+        </button>
+    </div>
 {{ form_end(form) }}

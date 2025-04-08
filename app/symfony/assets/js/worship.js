@@ -1,119 +1,140 @@
 document.addEventListener('DOMContentLoaded', function () {
-    const modal = document.getElementById('updateParticipantsModal');
-    let currentWorshipId = null;
-
-    function showFormError(message) {
-        const errorElement = document.getElementById('participantsError');
-        const inputElement = document.getElementById('participantsCount');
+    function showFormError(errorElement, inputElement, message) {
+        if (!errorElement || !inputElement) return;
+        
         errorElement.textContent = message;
         errorElement.style.display = 'block';
-        inputElement.classList.add('is-invalid');
-        inputElement.closest('.form-group').classList.add('shake');
-        setTimeout(() => {
-            inputElement.closest('.form-group').classList.remove('shake');
-        }, 600);
+        inputElement.classList.add('error');
+        
+        const formGroup = inputElement.closest('.worship-popover__participants-form-group');
+        if (formGroup) {
+            formGroup.classList.add('shake');
+            setTimeout(() => {
+                formGroup.classList.remove('shake');
+            }, 600);
+        }
     }
-
-    function resetFormErrors() {
-        const errorElement = document.getElementById('participantsError');
-        const inputElement = document.getElementById('participantsCount');
+    
+    function resetFormErrors(errorElement, inputElement) {
+        if (!errorElement || !inputElement) return;
+        
         errorElement.textContent = '';
         errorElement.style.display = 'none';
-        inputElement.classList.remove('is-invalid');
+        inputElement.classList.remove('error');
     }
-    function showModal() {
-        modal.classList.add('show');
-        modal.style.display = 'block';
-        document.body.classList.add('modal-open');
-        const backdrop = document.createElement('div');
-        backdrop.className = 'modal-backdrop fade show';
-        document.body.appendChild(backdrop);
-        setTimeout(() => {
-            document.getElementById('participantsCount').focus();
-        }, 500);
-    }
-
-    function closeModal() {
-        modal.classList.remove('show');
-        modal.style.display = 'none';
-        document.body.classList.remove('modal-open');
-
-        const backdrop = document.querySelector('.modal-backdrop');
-        if (backdrop) {
-            backdrop.parentNode.removeChild(backdrop);
+    
+    const styleElement = document.createElement('style');
+    styleElement.textContent = `
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
         }
-    }
-
-    document.querySelectorAll('.update-participants-btn').forEach(btn => {
-        btn.addEventListener('click', function () {
-            currentWorshipId = this.getAttribute('data-worship-id');
-            resetFormErrors();
-            showModal();
+        
+        .shake {
+            animation: shake 0.6s ease-in-out;
+        }
+    `;
+    document.head.appendChild(styleElement);
+    
+    const toggles = document.querySelectorAll('.worship-popover__participants-toggle');
+    toggles.forEach(toggle => {
+        toggle.addEventListener('change', function() {
+            if (this.checked) {
+                const worshipId = this.id.split('-')[2];
+                const inputId = `participantsCount-${worshipId}`;
+                const inputElement = document.getElementById(inputId);
+                
+                if (inputElement) {
+                    setTimeout(() => {
+                        inputElement.focus();
+                    }, 300);
+                }
+            }
         });
     });
-
-    modal.querySelector('.close').addEventListener('click', closeModal);
-    modal.querySelector('.btn-secondary').addEventListener('click', closeModal);
-
-    modal.addEventListener('click', function (event) {
-        if (event.target === modal) {
-            closeModal();
-        }
-    });
-
-    document.getElementById('participantsCount').addEventListener('keypress', function (e) {
-        if (e.key === 'Enter') {
-            e.preventDefault();
-            document.getElementById('saveParticipants').click();
-        }
-    });
-
-    document.getElementById('participantsCount').addEventListener('input', function () {
-        resetFormErrors();
-    });
-
-    document.getElementById('saveParticipants').addEventListener('click', function () {
-        const participants = document.getElementById('participantsCount').value;
-
-        if (participants === '' || parseInt(participants) < 1) {
-            showFormError('Le nombre de participants doit être au moins de 1');
-            return;
-        }
-
-        const saveBtn = document.getElementById('saveParticipants');
-        saveBtn.innerHTML = '<i class="fa fa-spinner fa-spin mr-2"></i>';
-        saveBtn.disabled = true;
-
-        fetch(`/middle/worship/${currentWorshipId}/update-participants`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-Requested-With': 'XMLHttpRequest'
-            },
-            body: JSON.stringify({
-                participants: parseInt(participants)
+    
+    const submitButtons = document.querySelectorAll('.worship-popover__participants-submit');
+    
+    submitButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const worshipId = this.getAttribute('data-worship-id');
+            const inputId = `participantsCount-${worshipId}`;
+            const errorId = `participantsError-${worshipId}`;
+            const toggleId = `participants-toggle-${worshipId}`;
+            
+            const inputElement = document.getElementById(inputId);
+            const errorElement = document.getElementById(errorId);
+            const toggleElement = document.getElementById(toggleId);
+            
+            if (!inputElement) return;
+            
+            const participants = inputElement.value;
+            
+            if (participants === '' || parseInt(participants) < 1) {
+                showFormError(errorElement, inputElement, 'Minimum 1');
+                return;
+            }
+            
+            const originalButtonContent = this.innerHTML;
+            this.innerHTML = '<i class="fa fa-spinner fa-spin"></i>';
+            this.disabled = true;
+            
+            fetch(`/middle/worship/${worshipId}/update-participants`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                body: JSON.stringify({
+                    participants: parseInt(participants)
+                })
             })
-        })
             .then(response => response.json())
             .then(data => {
-                closeModal();
                 window.location.href = data.redirect;
             })
             .catch(error => {
-                saveBtn.innerHTML = '<i class="fa fa-save mr-2"></i>Enregistrer';
-                saveBtn.disabled = false;
-                showFormError('Une erreur de connexion est survenue');
+                this.innerHTML = originalButtonContent;
+                this.disabled = false;
+                showFormError(errorElement, inputElement, 'Erreur');
+                console.error('Erreur lors de la mise à jour des participants:', error);
             });
+        });
     });
-
-    // Réinitialiser le formulaire à chaque ouverture de la modale
-    const resetModalForm = function () {
-        document.getElementById('participantsCount').value = '';
-        resetFormErrors();
-    };
-
-    // Assigner l'initialisation du formulaire à l'événement d'affichage de la modale
-    document.querySelectorAll('.update-participants-btn').forEach(btn => {
-        btn.addEventListener('click', resetModalForm);
+    
+    const inputFields = document.querySelectorAll('.worship-popover__participants-input');
+    
+    inputFields.forEach(input => {
+        const worshipId = input.id.split('-')[1];
+        const errorId = `participantsError-${worshipId}`;
+        const errorElement = document.getElementById(errorId);
+        
+        input.addEventListener('input', function() {
+            resetFormErrors(errorElement, this);
+        });
+        
+        input.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                const submitButton = this.closest('.worship-popover__participants-form-group')
+                    .querySelector('.worship-popover__participants-submit');
+                if (submitButton) {
+                    submitButton.click();
+                }
+            }
+        });
+        
+        input.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                const worshipId = this.id.split('-')[1];
+                const toggleId = `participants-toggle-${worshipId}`;
+                const toggleElement = document.getElementById(toggleId);
+                
+                if (toggleElement) {
+                    toggleElement.checked = false;
+                }
+            }
+        });
     });
 });
