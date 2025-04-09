@@ -1,55 +1,123 @@
 {% extends 'base_app.html.twig' %}
 
-{% block title %}Invite index{% endblock %}
+{% block title %}
+    {{ 'Gestion des invitations'|trans }}
+{% endblock %}
 
 {% block content %}
-    <div class="row">
-        {{ include('layouts/_flash_messages.html.twig') }}
+<div class="invites-container">
+    {{ include('layouts/_flash_messages.html.twig') }}
+
+    <div class="invites-header">
+        <h1 class="invites-title">
+            <span class="invites-title-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewbox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                </svg>
+            </span>
+            {{ 'Gestion des invitations'|trans }}
+        </h1>
+
+        <div class="invites-actions">
+            <a href="{{ path('app_middle_worship_index') }}" class="invite-btn invite-btn-secondary">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewbox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 17l-5-5m0 0l5-5m-5 5h12"/>
+                </svg>
+                {{ 'Retour aux cultes'|trans }}
+            </a>
+
+            <a href="" class="invite-btn invite-btn-primary">
+                <i class="fa-solid fa-file-arrow-down"></i>
+                {{ 'Exporter'|trans }}
+            </a>
+        </div>
     </div>
 
-    <h1>Invite index</h1>
+    {% if invites|length > 0 %}
+        <!-- Barre de recherche-->
+        <div class="invites-search-container">
+            <form method="get" action="{{ path('app_middle_invite_index') }}" class="invites-search-form">
+                <div class="invites-search-input-group">
+                    <div class="invites-search-input-wrapper">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewbox="0 0 24 24" stroke="currentColor" class="invites-search-icon">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                        <input type="text" name="search" placeholder="{{ 'Rechercher par nom, prénom ou culte'|trans }}" value="{{ searchQuery }}" class="invites-search-input" />
+                        {% if searchQuery is not empty %}
+                            <a href="{{ path('app_middle_invite_index') }}" class="invites-search-clear" title="{{ 'Effacer la recherche'|trans }}">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewbox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                </svg>
+                            </a>
+                        {% endif %}
+                    </div>
+                    <button type="submit" class="invite-btn invite-btn-primary invites-search-btn">
+                        {{ 'Rechercher'|trans }}
+                    </button>
+                </div>
+            </form>
+        </div>
 
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>Gender</th>
-                <th>LastName</th>
-                <th>FirstName</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Role</th>
-                <th>Type</th>
-                <th>UpdatedAt</th>
-                <th>CreatedAt</th>
-                <th>actions</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for invite in invites %}
-            <tr>
-                <td>{{ invite.id }}</td>
-                <td>{{ invite.gender }}</td>
-                <td>{{ invite.lastName }}</td>
-                <td>{{ invite.firstName }}</td>
-                <td>{{ invite.email }}</td>
-                <td>{{ invite.phone }}</td>
-                <td>{{ invite.role }}</td>
-                <td>{{ invite.type }}</td>
-                <td>{{ invite.updatedAt ? invite.updatedAt|date('Y-m-d H:i:s') : '' }}</td>
-                <td>{{ invite.createdAt ? invite.createdAt|date('Y-m-d H:i:s') : '' }}</td>
-                <td>
-                    <a href="{{ path('app_middle_invite_show', {id: invite.id}) }}">show</a>
-                    <a href="{{ path('app_middle_invite_edit', {id: invite.id}) }}">edit</a>
-                </td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="11">no records found</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
+        <div class="invites-table-container">
+            <table class="invites-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>{{ 'Nom'|trans }}</th>
+                        <th>{{ 'Prénom'|trans }}</th>
+                        <th>{{ 'Type'|trans }}</th>
+                        <th>{{ 'Culte'|trans }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for invite in invites %}
+                        <tr style="--index: {{ loop.index }}" class="invite-row">
+                            <td>
+                                {{ (invites.currentPageNumber - 1) * invites.itemNumberPerPage + loop.index }}
+                                <a href="{{ path('app_middle_invite_show', {id: invite.id}) }}" class="invite-link">{{ 'Voir'|trans }}</a>
+                            </td>
+                            <td>{{ invite.lastName }}</td>
+                            <td>{{ invite.firstName }}</td>
+                            <td>
+                                {% if invite.type %}
+                                    <span class="invites-table-badge invites-table-badge-success">{{ invite.type.value }}</span>
+                                {% else %}
+                                    <span class="invites-table-badge invites-table-badge-danger">{{ 'Non défini'|trans }}</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ invite.worship ? invite.worship.name : 'Non spécifié' }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
 
-    <a href="{{ path('app_middle_invite_new') }}">Create new</a>
+        </div>
+    {% else %}
+        <div class="invites-empty">
+            <div class="invites-empty-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+                </svg>
+            </div>
+            <h3 class="invites-empty-title">{{ 'Aucune invitation trouvée'|trans }}</h3>
+
+            <p class="invites-empty-text">{{ 'Commencez par créer une nouvelle invitation pour un culte.'|trans }}</p>
+
+            <a href="{{ path('app_middle_worship_index') }}" class="invite-btn invite-btn-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewbox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+                </svg>
+                {{ 'Sélectionner un culte'|trans }}
+            </a>
+        </div>
+    {% endif %}
+    <!-- Pagination -->
+    <div class="text-center mt-4">
+        <div class="pagination-custom d-inline-block">
+            {{ knp_pagination_render(invites, 'pagination/custom_pagination.html.twig') }}
+        </div>
+    </div>
+
+</div>
+
 {% endblock %}

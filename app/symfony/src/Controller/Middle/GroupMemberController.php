@@ -58,7 +58,6 @@ final class GroupMemberController extends AbstractController
                     $errors[$fieldName] = $error->getMessage();
                 }
 
-                // Retourner les erreurs en JSON avec un statut 422 (Unprocessable Entity)
                 return $this->json([
                     'success' => false,
                     'errors' => $errors,

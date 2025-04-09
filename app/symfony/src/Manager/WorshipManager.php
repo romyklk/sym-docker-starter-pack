@@ -8,6 +8,7 @@ use App\Repository\WorshipRepository;
 use App\Service\FlashMessageService;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\QueryBuilder;
+use Knp\Component\Pager\Pagination\PaginationInterface;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Request;
@@ -182,7 +183,7 @@ class WorshipManager extends BaseManager
     }
 
     /**
-     * @return \Knp\Component\Pager\Pagination\PaginationInterface<int, Worship>
+     * @return PaginationInterface<int, Worship>
      */
     private function paginateResults(QueryBuilder $queryBuilder, Request $request)
     {

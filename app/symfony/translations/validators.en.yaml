@@ -23,6 +23,18 @@ app:
                 min_name_length: "The budget name must be at least {{ limit }} characters long"
                 max_name_length: "The budget name cannot exceed {{ limit }} characters"
 
+    donation:
+        form:
+            name:
+                required: "The donor name is required"
+                min_length: "The name must be at least {{ limit }} characters long"
+                max_length: "The name cannot exceed {{ limit }} characters"
+            amount:
+                required: "The amount is required"
+                positive: "The amount must be greater than zero"
+            note:
+                max: "The note cannot exceed {{ limit }} characters"
+
     link-register:
         form:
             expire_date:
@@ -36,3 +48,20 @@ app:
                 not_blank: "The group member name is required"
                 min_length: "The group member name must be at least {{ limit }} characters long"
                 max_length: "The group member name cannot exceed {{ limit }} characters"
+
+    invite:
+        validation:
+            firstName:
+                required: "First name is required"
+                min_length: "First name must be at least {{ limit }} characters long"
+                max_length: "First name cannot exceed {{ limit }} characters"
+            lastName:
+                required: "Last name is required"
+                min_length: "Last name must be at least {{ limit }} characters long"
+                max_length: "Last name cannot exceed {{ limit }} characters"
+            email:
+                invalid: "Email address is not valid"
+            role:
+                required: "Role is required"
+            type:
+                required: "Invitation type is required"

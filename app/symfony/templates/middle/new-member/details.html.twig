@@ -1,0 +1,464 @@
+{% extends 'base_app.html.twig' %}
+
+{% block title %}
+    {{ 'new-member.details.title'|trans({'%name%': newMember}) }}
+{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        .newMember__details-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            max-width: 800px;
+            margin: 2rem auto;
+        }
+
+        .newMember__details-header {
+            background: var(--primary);
+            color: white;
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        .newMember__details-title {
+            font-size: 1.5rem;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .newMember__details-initial {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .newMember__details-body {
+            padding: 2rem;
+        }
+
+        .newMember__details-section {
+            margin-bottom: 2rem;
+        }
+
+        .newMember__details-section-title {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .newMember__details-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .newMember__details-info-item {
+            margin-bottom: 1rem;
+        }
+
+        .newMember__details-info-item--full {
+            grid-column: 1 / -1;
+        }
+
+        .newMember__details-label {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-bottom: 0.25rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .newMember__details-value {
+            font-size: 1rem;
+            color: #1a202c;
+            font-weight: 500;
+        }
+
+        .newMember__details-value--empty {
+            color: #a0aec0;
+            font-style: italic;
+            font-weight: normal;
+        }
+
+        .newMember__details-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .newMember__details-badge--success {
+            background-color: rgba(72, 187, 120, 0.2);
+            color: #2f855a;
+        }
+
+        .newMember__details-badge--warning {
+            background-color: rgba(237, 137, 54, 0.2);
+            color: #c05621;
+        }
+
+        .newMember__details-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .newMember__details-btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .newMember__details-btn--primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 10px rgba(149, 100, 230, 0.3);
+        }
+
+        .newMember__details-btn--primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(149, 100, 230, 0.4);
+            color: white;
+        }
+
+        .newMember__details-btn--secondary {
+            background: #f7fafc;
+            color: #4a5568;
+            border: 1px solid #e2e8f0;
+        }
+
+        .newMember__details-btn--secondary:hover {
+            background: #edf2f7;
+            color: #2d3748;
+            text-decoration: none;
+        }
+
+        /* Styles pour le popover de confirmation */
+        .newMember__details-confirm {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            width: 400px;
+            max-width: 90vw;
+            overflow: hidden;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border: none;
+            animation: newMember__details-confirm-fade-in 0.2s ease-out;
+            text-align: center;
+            position: relative;
+        }
+
+        .newMember__details-confirm-close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: none;
+            border: none;
+            font-size: 20px;
+            line-height: 1;
+            color: #ccc;
+            cursor: pointer;
+            padding: 0;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.2s ease;
+            z-index: 10;
+        }
+
+        .newMember__details-confirm-close:hover {
+            color: #999;
+        }
+
+        @keyframes newMember__details-confirm-fade-in {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -55%);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%);
+            }
+        }
+
+        .newMember__details-confirm::backdrop {
+            background-color: rgba(0, 0, 0, 0.5);
+            animation: newMember__details-backdrop-fade-in 0.2s ease-out;
+        }
+
+        @keyframes newMember__details-backdrop-fade-in {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .newMember__details-confirm-header {
+            padding: 1.5rem 0 0.5rem;
+            position: relative;
+            text-align: center;
+        }
+
+        .newMember__details-confirm-icon {
+            background-color: #e53e3e;
+            color: white;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+        }
+
+        .newMember__details-confirm-title {
+            font-size: 1.25rem;
+            margin: 0;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .newMember__details-confirm-body {
+            padding: 1rem 1.5rem;
+            line-height: 1.5;
+            border-bottom: 1px solid #eee;
+        }
+
+        .newMember__details-confirm-body p {
+            margin: 0.5rem 0;
+            color: #666;
+        }
+
+        .newMember__details-confirm-warning {
+            color: #666;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+
+        .newMember__details-confirm-actions {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 1rem;
+        }
+
+        .newMember__details-btn--danger {
+            background: #e53e3e;
+            color: white;
+            border: 1px solid #e53e3e;
+            transition: all 0.2s ease;
+        }
+
+        .newMember__details-btn--danger:hover {
+            background: #c53030;
+            color: white;
+            border-color: #c53030;
+            text-decoration: none;
+        }
+
+        .newMember__details-confirm .newMember__details-btn {
+            padding: 0.75rem 1.25rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            border-radius: 4px;
+            min-width: 140px;
+            text-align: center;
+            justify-content: center;
+            display: flex;
+            align-items: center;
+        }
+
+        .newMember__details-confirm .newMember__details-btn--secondary {
+            background: white;
+            color: #333;
+            border: 1px solid #ddd;
+        }
+
+        .newMember__details-confirm .newMember__details-btn--secondary:hover {
+            background: #f5f5f5;
+            color: #333;
+            text-decoration: none;
+        }
+
+        @media(max-width: 768px) {
+            .newMember__details-info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+    <div class="newMember__details-container">
+        <div class="newMember__details-header">
+            <h1 class="newMember__details-title">
+                <span class="newMember__details-initial">{{ newMember.firstname|first }}</span>
+                <span>{{ newMember }}</span>
+            </h1>
+        </div>
+
+        <div class="newMember__details-body">
+            <div class="newMember__details-section">
+                <h2 class="newMember__details-section-title">Informations personnelles</h2>
+                <div class="newMember__details-info-grid">
+                    <div class="newMember__details-info-item">
+                        <div class="newMember__details-label">Genre</div>
+                        <div class="newMember__details-value">{{ newMember.gender|trans }}</div>
+                    </div>
+
+                    <div class="newMember__details-info-item">
+                        <div class="newMember__details-label">Email</div>
+                        <div class="newMember__details-value">
+                            {% if newMember.email %}
+                                <a href="mailto:{{ newMember.email }}">{{ newMember.email }}</a>
+                            {% else %}
+                                <span class="newMember__details-value--empty">Non renseigné</span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="newMember__details-info-item">
+                        <div class="newMember__details-label">Téléphone</div>
+                        <div class="newMember__details-value">
+                            {% if newMember.phone %}
+                                <a href="tel:{{ newMember.phone }}">{{ newMember.phone }}</a>
+                            {% else %}
+                                <span class="newMember__details-value--empty">Non renseigné</span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="newMember__details-info-item">
+                        <div class="newMember__details-label">Date d'ajout</div>
+                        <div class="newMember__details-value">{{ newMember.createdAt ? newMember.createdAt|date('d/m/Y') : '' }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="newMember__details-section">
+                <h2 class="newMember__details-section-title">Adresse</h2>
+                <div class="newMember__details-info-grid">
+                    <div class="newMember__details-info-item">
+                        <div class="newMember__details-label">Adresse</div>
+                        <div class="newMember__details-value">
+                            {% if newMember.address %}
+                                {{ newMember.address }}
+                            {% else %}
+                                <span class="newMember__details-value--empty">Non renseignée</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="newMember__details-section">
+                <h2 class="newMember__details-section-title">Informations complémentaires</h2>
+                <div class="newMember__details-info-grid">
+                    {% if newMember.worship %}
+                        <div class="newMember__details-info-item">
+                            <div class="newMember__details-label">Culte</div>
+                            <div class="newMember__details-value">{{ newMember.worship.name }}</div>
+                        </div>
+                    {% endif %}
+
+                    {% if newMember.invitedBy %}
+                        <div class="newMember__details-info-item">
+                            <div class="newMember__details-label">Invité par</div>
+                            <div class="newMember__details-value">{{ newMember.invitedBy|trans }}</div>
+                        </div>
+                    {% endif %}
+
+                    {% if newMember.hasChurch is not null %}
+                        <div class="newMember__details-info-item">
+                            <div class="newMember__details-label">A déjà une église</div>
+                            <div class="newMember__details-value">
+                                {% if newMember.hasChurch %}
+                                    <span class="newMember__details-badge newMember__details-badge--success">Oui</span>
+                                {% else %}
+                                    <span class="newMember__details-badge newMember__details-badge--warning">Non</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    {% if newMember.receptionFeedback %}
+                        <div class="newMember__details-info-item">
+                            <div class="newMember__details-label">Retour sur l'accueil</div>
+                            <div class="newMember__details-value">{{ newMember.receptionFeedback|trans }}</div>
+                        </div>
+                    {% endif %}
+                </div>
+
+                {% if newMember.description %}
+                    <div class="newMember__details-info-item newMember__details-info-item--full" style="margin-top: 1rem;">
+                        <div class="newMember__details-label">Description</div>
+                        <div class="newMember__details-value">{{ newMember.description|nl2br }}</div>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="newMember__details-actions">
+                <a href="{{ path('app_middle_new-member_list', {id: newMember.worship.id}) }}" class="newMember__details-btn newMember__details-btn--secondary">
+                    <i class="fa fa-arrow-left"></i>
+                    Retour à la liste
+                </a>
+                <a href="{{ path('app_middle_new-member_edit', {id: newMember.id}) }}" class="newMember__details-btn newMember__details-btn--primary">
+                    <i class="fa fa-edit"></i>
+                    Modifier
+                </a>
+                <button popovertarget="delete-confirm-{{ newMember.id }}" popovertargetaction="show" class="newMember__details-btn newMember__details-btn--danger">
+                    <i class="fa fa-trash"></i>
+                    Supprimer
+                </button>
+            </div>
+
+            <div id="delete-confirm-{{ newMember.id }}" popover="manual" class="newMember__details-confirm">
+                <button class="newMember__details-confirm-close" popovertarget="delete-confirm-{{ newMember.id }}" popovertargetaction="hide">&times;</button>
+                <div class="newMember__details-confirm-header">
+                    <div class="newMember__details-confirm-icon">
+                        <i class="fa fa-exclamation"></i>
+                    </div>
+                    <h3 class="newMember__details-confirm-title">Confirmation de suppression</h3>
+                </div>
+                <div class="newMember__details-confirm-body">
+                    <p>Êtes-vous sûr de vouloir supprimer ce membre ?</p>
+                    <p class="newMember__details-confirm-warning">Cette action est irréversible et entraînera la perte de toutes les données associées.</p>
+                </div>
+                <div class="newMember__details-confirm-actions">
+                    <button popovertarget="delete-confirm-{{ newMember.id }}" popovertargetaction="hide" class="newMember__details-btn newMember__details-btn--secondary">Annuler</button>
+                    <a href="{{ path('app_middle_new-member_delete', {id: newMember.id}) }}" class="newMember__details-btn newMember__details-btn--danger">Supprimer définitivement</a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

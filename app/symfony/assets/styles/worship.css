@@ -1,0 +1,868 @@
+  /* INDEX HTML TWIG */
+  :root {
+      --worship-primary: var(--indigo);
+      --worship-secondary: var(--secondary);
+      --worship-success: var(--success);
+      --worship-warning: var(--warning);
+      --worship-shadow-hover: 0 8px 24px rgba(149, 100, 230, 0.15);
+      --worship-gradient-primary: linear-gradient(135deg, #9e6de0 0%, #6a4cac 100%);
+      --worship-gradient-secondary: linear-gradient(135deg, #6493fa 0%, #4a7bdd 100%);
+      --worship-transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+      --worship-card-height: 380px;
+      --worship-header-height: 120px;
+      --worship-body-height: 170px;
+      --worship-footer-height: 54px;
+  }
+
+  .worship {
+      margin-bottom: 2rem;
+  }
+
+  /* En-tête de la section */
+  .worship__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      position: relative;
+  }
+
+  .worship__header:after {
+      content: "";
+      position: absolute;
+      bottom: -0.75rem;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(to right, var(--worship-primary), transparent);
+  }
+
+  .worship__title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin: 0;
+      position: relative;
+      padding-left: 0.75rem;
+  }
+
+  .worship__title:before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 15%;
+      height: 70%;
+      width: 3px;
+      border-radius: 3px;
+      background: var(--worship-primary);
+  }
+
+  .worship__add-button {
+      padding: 0;
+      border-radius: 50%;
+      transition: var(--worship-transition);
+      background: var(--indigo);
+      height: 48px;
+      width: 48px;
+      border: none;
+      color: white;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 8px rgba(149, 100, 230, 0.2);
+  }
+
+  .worship__add-button:hover {
+      box-shadow: 0 5px 15px rgba(149, 100, 230, 0.3);
+      transform: translateY(-2px);
+      text-decoration: none;
+      color: white;
+  }
+
+  .worship__add-button i {
+      font-size: 24px;
+      color: white;
+      transform-origin: center;
+      transition: all 0.3s ease;
+      display: block;
+      text-align: center;
+      line-height: 1;
+  }
+
+  .worship__add-button:hover i {
+      transform: rotate(180deg) scale(1.2);
+  }
+
+  /* Filtres */
+  .worship__filters {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+  }
+
+  .worship__filter {
+      border: none;
+      background: transparent;
+      border-radius: 50px;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      transition: var(--worship-transition);
+      position: relative;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+  }
+
+  .worship__filter:before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      border-radius: 50px;
+      background: var(--gray-bg);
+      z-index: -1;
+      transition: var(--worship-transition);
+  }
+
+  .worship__filter:hover:before,
+  .worship__filter--active:before {
+      background: var(--worship-primary);
+  }
+
+  .worship__filter:hover,
+  .worship__filter--active {
+      color: white;
+      text-decoration: none;
+  }
+
+  /* Options de tri */
+  .worship__header-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+  }
+
+  .worship__sort-options {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+  }
+
+  .worship__sort-options span {
+      color: var(--text-muted);
+  }
+
+  .worship__sort-link {
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      color: var(--text-dark);
+      transition: var(--worship-transition);
+  }
+
+  .worship__sort-link:hover,
+  .worship__sort-link.active {
+      background-color: var(--gray-bg);
+      color: var(--worship-primary);
+      text-decoration: none;
+  }
+
+  /* Recherche - correction complète de l'alignement */
+  .worship__search {
+      margin-left: auto;
+      max-width: 250px;
+  }
+
+  .worship__search-form .input-group {
+      border-radius: 50px;
+      overflow: hidden;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  }
+
+  /* Réinitialisation des styles Bootstrap qui causent le problème */
+  .worship__search-form .form-control {
+      border-top-left-radius: 50px;
+      border-bottom-left-radius: 50px;
+      border: 1px solid #e5e7eb;
+      border-right: none;
+      padding-left: 1rem;
+      height: 38px !important;
+      /* Hauteur fixe */
+      line-height: 38px !important;
+      margin: 0 !important;
+      vertical-align: middle !important;
+  }
+
+  .worship__search-form .input-group-append {
+      display: inline-flex;
+      vertical-align: middle;
+  }
+
+  .worship__search-form .btn {
+      border-top-right-radius: 50px;
+      border-bottom-right-radius: 50px;
+      background: var(--worship-gradient-primary);
+      border: none;
+      padding: 0 1rem;
+      height: 38px !important;
+      /* Hauteur fixe identique à l'input */
+      line-height: 38px !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+  }
+
+  .worship__search-form .btn i {
+      font-size: 14px;
+      /* Taille adaptée */
+      line-height: 1;
+  }
+
+
+
+
+
+
+
+  /* Style pour la section vide - design professionnel et épuré */
+  .worship__empty {
+      text-align: center;
+      background: linear-gradient(135deg, rgba(248, 249, 254, 0.9), rgba(255, 255, 255, 0.95));
+      border-radius: 16px;
+      padding: 4rem 2rem;
+      margin: 3rem auto;
+      width: 100%;
+      grid-column: 1 / -1;
+      border: 1px solid rgba(229, 231, 235, 0.5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+      position: relative;
+      overflow: hidden;
+      animation: fadeInUp 0.8s ease-out forwards;
+  }
+
+  .worship__empty::before {
+      content: "";
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      top: -50%;
+      left: -50%;
+      background: radial-gradient(circle, rgba(158, 109, 224, 0.05) 0%, rgba(158, 109, 224, 0) 70%);
+      animation: rotate 25s linear infinite;
+      z-index: 0;
+  }
+
+  .worship__empty:hover {
+      box-shadow: 0 15px 35px rgba(149, 100, 230, 0.18);
+      transform: translateY(-7px);
+  }
+
+  .worship__empty-icon {
+      font-size: 6rem;
+      margin-bottom: 2rem;
+      background: linear-gradient(135deg, #9e6de0 10%, #6a4cac 90%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      position: relative;
+      z-index: 1;
+      animation: pulse 2s infinite alternate;
+  }
+
+  .worship__empty h3 {
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 1.25rem;
+      font-size: 2rem;
+      position: relative;
+      z-index: 1;
+  }
+
+  .worship__empty p {
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      position: relative;
+      z-index: 1;
+      font-size: 1rem;
+      line-height: 1.5;
+  }
+
+  .worship__empty p:last-child {
+      color: #444;
+      font-weight: 600;
+      background: linear-gradient(135deg, #6a4cac, #9e6de0);
+      padding: 12px 24px;
+      border-radius: 30px;
+      color: white;
+      margin-top: 1rem;
+      box-shadow: 0 5px 15px rgba(106, 76, 172, 0.3);
+      transition: all 0.3s ease;
+      animation: bounce 2s infinite;
+  }
+
+  .worship__empty p:last-child:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(106, 76, 172, 0.4);
+  }
+
+  @keyframes pulse {
+      0% {
+          opacity: 0.8;
+          transform: scale(0.98);
+      }
+
+      100% {
+          opacity: 1;
+          transform: scale(1);
+      }
+  }
+
+  @keyframes fadeInUp {
+      from {
+          opacity: 0;
+          transform: translateY(30px);
+      }
+
+      to {
+          opacity: 1;
+          transform: translateY(0);
+      }
+  }
+
+  @keyframes rotate {
+      from {
+          transform: rotate(0deg);
+      }
+
+      to {
+          transform: rotate(360deg);
+      }
+  }
+
+  @keyframes bounce {
+
+      0%,
+      100% {
+          transform: translateY(0);
+      }
+
+      50% {
+          transform: translateY(-8px);
+      }
+  }
+
+  @media (max-width: 768px) {
+      .worship__empty {
+          padding: 3rem 1.5rem;
+      }
+
+      .worship__empty-icon {
+          font-size: 5rem;
+          margin-bottom: 1.5rem;
+      }
+
+      .worship__empty h3 {
+          font-size: 1.5rem;
+      }
+
+      .worship__empty p {
+          max-width: 100%;
+          font-size: 0.9rem;
+      }
+
+      .worship__empty p:last-child {
+          padding: 10px 20px;
+      }
+  }
+
+  @media (max-width: 425px) {
+      .worship__empty {
+          padding: 2.5rem 1rem;
+          margin: 2rem auto;
+      }
+
+      .worship__empty-icon {
+          font-size: 4rem;
+          margin-bottom: 1.2rem;
+      }
+
+      .worship__empty h3 {
+          font-size: 1.3rem;
+          margin-bottom: 1rem;
+      }
+
+      .worship__empty p {
+          font-size: 0.85rem;
+      }
+
+      .worship__empty p:last-child {
+          padding: 8px 16px;
+          font-size: 0.85rem;
+      }
+  }
+
+
+
+  /* MODAL PARTICIPANTS*/
+  .form-error-message {
+      color: var(--danger);
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+      display: none;
+  }
+
+  .form-control.is-invalid {
+      border-color: var(--danger);
+  }
+
+  .form-control.is-invalid:focus {
+      box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+  }
+
+  @keyframes shake {
+
+      0%,
+      100% {
+          transform: translateX(0);
+      }
+
+      10%,
+      30%,
+      50%,
+      70%,
+      90% {
+          transform: translateX(-5px);
+      }
+
+      20%,
+      40%,
+      60%,
+      80% {
+          transform: translateX(5px);
+      }
+  }
+
+  .shake {
+      animation: shake 0.6s cubic-bezier(.36, .07, .19, .97) both;
+  }
+
+  #updateParticipantsModal .modal-content {
+      border: none;
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+  }
+
+  #updateParticipantsModal .modal-header {
+      background: linear-gradient(135deg, var(--indigo) 0%, var(--purple) 100%);
+      color: white;
+      border-bottom: none;
+      padding: 20px 25px;
+  }
+
+  #updateParticipantsModal .modal-title {
+      font-weight: 600;
+      font-size: 1.2rem;
+      color: white;
+  }
+
+  #updateParticipantsModal .close {
+      color: white;
+      opacity: 0.8;
+      text-shadow: none;
+      transition: all 0.2s;
+  }
+
+  #updateParticipantsModal .close:hover {
+      opacity: 1;
+      transform: rotate(90deg);
+  }
+
+  #updateParticipantsModal .modal-body {
+      padding: 25px;
+  }
+
+  #updateParticipantsModal .form-group label {
+      font-weight: 500;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+  }
+
+  #updateParticipantsModal .form-control {
+      border-radius: 8px;
+      padding: 12px 15px;
+      border: 2px solid #e5e7eb;
+      transition: all 0.3s;
+      font-size: 1rem;
+  }
+
+  #updateParticipantsModal .form-control:focus {
+      border-color: var(--indigo);
+      box-shadow: 0 0 0 3px rgba(102, 16, 242, 0.1);
+  }
+
+  #updateParticipantsModal .modal-footer {
+      border-top: none;
+      padding: 15px 25px 25px;
+  }
+
+  #updateParticipantsModal .btn {
+      border-radius: 50px;
+      padding: 10px 24px;
+      font-weight: 500;
+      transition: all 0.3s;
+  }
+
+  #updateParticipantsModal .btn-secondary {
+      background-color: #f1f2f6;
+      border: none;
+      color: #6c757d;
+  }
+
+  #updateParticipantsModal .btn-secondary:hover {
+      background-color: #e9ecef;
+      transform: translateY(-2px);
+  }
+
+  #updateParticipantsModal .btn-primary {
+      background: linear-gradient(135deg, var(--indigo) 0%, var(--purple) 100%);
+      border: none;
+  }
+
+  #updateParticipantsModal .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(102, 16, 242, 0.2);
+  }
+
+  #participantsCount {
+      font-size: 1.5rem;
+      text-align: center;
+      font-weight: 600;
+      color: var(--indigo);
+      height: 60px;
+  }
+
+  .participants-icon {
+      text-align: center;
+      font-size: 48px;
+      color: var(--indigo);
+      margin-bottom: 15px;
+  }
+
+
+
+
+
+/* NEW HTML TWIG */
+   /* Variables pour le design cohérent */
+   :root {
+       --worship-primary: var(--primary, #9e6de0);
+       --worship-secondary: var(--secondary, #fd5190);
+       --worship-success: var(--success, #0acb8e);
+       --worship-warning: var(--warning, #fec400);
+       --worship-gradient-primary: linear-gradient(135deg, #9e6de0 0%, #6a4cac 100%);
+       --worship-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+       --worship-shadow-hover: 0 8px 24px rgba(149, 100, 230, 0.15);
+       --worship-transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+   }
+
+   /* Design global du formulaire */
+   .worship-form-container {
+       background-color: #fff;
+       border-radius: 12px;
+       box-shadow: var(--worship-shadow);
+       padding: 0;
+       overflow: hidden;
+       margin-bottom: 2rem;
+   }
+
+   /* En-tête du formulaire */
+   .worship-form-header {
+       background: var(--worship-gradient-primary);
+       padding: 1.5rem;
+       color: white;
+       position: relative;
+   }
+
+   .worship-form-header h1 {
+       font-size: 1.5rem;
+       margin: 0;
+       font-weight: 600;
+   }
+
+   .worship-form-header p {
+       margin: 0.5rem 0 0;
+       opacity: 0.8;
+       font-size: 0.9rem;
+   }
+
+   .worship-form-header:before {
+       content: "";
+       position: absolute;
+       bottom: 0;
+       right: 0;
+       width: 100px;
+       height: 100px;
+       background: rgba(255, 255, 255, 0.1);
+       border-radius: 100% 0 0 0;
+   }
+
+   /* Corps du formulaire */
+   .worship-form-body {
+       padding: 1.5rem;
+   }
+
+   /* Sections du formulaire */
+   .worship-form-section {
+       margin-bottom: 1rem;
+       padding-bottom: 1rem;
+       border-bottom: 1px dashed rgba(0, 0, 0, 0.1);
+   }
+
+   .worship-form-section:last-child {
+       border-bottom: none;
+       margin-bottom: 0;
+       padding-bottom: 0;
+   }
+
+   .worship-form-section-title {
+       font-size: 1.1rem;
+       color: var(--worship-primary);
+       margin-bottom: 1.2rem;
+       font-weight: 600;
+       display: flex;
+       align-items: center;
+       gap: 0.5rem;
+   }
+
+   .worship-form-section-title i {
+       background: var(--worship-primary);
+       color: white;
+       width: 24px;
+       height: 24px;
+       border-radius: 50%;
+       display: inline-flex;
+       align-items: center;
+       justify-content: center;
+       font-size: 0.8rem;
+   }
+
+   /* Style des champs */
+   .worship-form .form-group {
+       margin-bottom: 1.2rem;
+   }
+
+   .worship-form .form-group label {
+       font-weight: 500;
+       font-size: 0.85rem;
+       margin-bottom: 0.3rem;
+       color: var(--text-dark, #31343d);
+       display: block;
+   }
+
+   .worship-form .form-control {
+       border-radius: 8px;
+       border-color: #e5e7eb;
+       padding: 0.6rem 1rem;
+       transition: all 0.2s ease;
+   }
+
+   .worship-form .form-control:focus {
+       box-shadow: 0 0 0 3px rgba(158, 109, 224, 0.15);
+       border-color: var(--worship-primary);
+   }
+
+   /* Mise en page à trois colonnes adaptative */
+   .worship-form-row {
+       display: flex;
+       flex-wrap: wrap;
+       margin: 0 -0.75rem;
+   }
+
+   .worship-form-col {
+       flex: 1 0 100%;
+       padding: 0 0.75rem;
+       margin-bottom: 1rem;
+   }
+
+   /* Mobile: 1 par ligne (par défaut) */
+
+   /* Tablette: 2 par ligne */
+   @media(min-width: 576px) {
+       .worship-form-col {
+           flex: 0 0 50%;
+       }
+   }
+
+   /* Desktop: 3 par ligne */
+   @media(min-width: 992px) {
+       .worship-form-col-3 {
+           flex: 0 0 33.333%;
+       }
+   }
+
+   /* Style pour les photos */
+   .worship-photo-input-group {
+       margin-top: 0.75rem;
+       padding-top: 0.75rem;
+       border-top: 1px dashed rgba(0, 0, 0, 0.1);
+   }
+
+   .worship-photo-preview {
+       width: 100px;
+       height: 100px;
+       border-radius: 50%;
+       background-color: #f3f4f6;
+       display: flex;
+       align-items: center;
+       justify-content: center;
+       margin-bottom: 1rem;
+       border: 2px dashed var(--worship-primary);
+       color: var(--text-muted, #8a909d);
+       font-size: 1.5rem;
+       overflow: hidden;
+   }
+
+   .worship-photo-preview img {
+       width: 100%;
+       height: 100%;
+       object-fit: cover;
+   }
+
+   .vich-file {
+       margin-top: 1rem;
+   }
+
+   .vich-file .form-check {
+       margin-top: 0.5rem;
+   }
+
+   .form-control-file {
+       display: block;
+       width: 100%;
+       padding: 0.5rem;
+       background: #f8f9fa;
+       border: 1px solid #e9ecef;
+       border-radius: 4px;
+   }
+
+   /* Texte d'aide */
+   .form-text {
+       color: var(--text-muted, #8a909d);
+       font-size: 0.75rem;
+       margin-top: 0.25rem;
+   }
+
+   /* Pied du formulaire */
+   .worship-form-footer {
+       background-color: #f9fafb;
+       padding: 1.2rem 1.5rem;
+       display: flex;
+       justify-content: space-between;
+       align-items: center;
+       border-top: 1px solid rgba(229, 231, 235, 0.5);
+   }
+
+   /* Boutons */
+   .btn-worship-primary {
+       background: var(--worship-gradient-primary);
+       border: none;
+       color: white;
+       padding: 0.8rem 1.8rem;
+       border-radius: 8px;
+       font-weight: 600;
+       font-size: 0.95rem;
+       transition: var(--worship-transition);
+       box-shadow: 0 4px 10px rgba(158, 109, 224, 0.2);
+       cursor: pointer;
+       display: inline-flex;
+       align-items: center;
+       gap: 0.5rem;
+   }
+
+   .btn-worship-primary:hover {
+       transform: translateY(-2px);
+       box-shadow: 0 6px 15px rgba(158, 109, 224, 0.3);
+       color: white;
+   }
+
+   .btn-worship-secondary {
+       background: #fff;
+       border: 1px solid #e5e7eb;
+       color: var(--text-dark, #31343d);
+       padding: 0.8rem 1.5rem;
+       border-radius: 8px;
+       font-weight: 500;
+       transition: var(--worship-transition);
+       cursor: pointer;
+       display: inline-flex;
+       align-items: center;
+       gap: 0.5rem;
+   }
+
+   .btn-worship-secondary:hover {
+       background-color: #f9fafb;
+       border-color: #d1d5db;
+   }
+
+   /* Textarea */
+   textarea.form-control {
+       min-height: 100px;
+       field-sizing: content;
+       resize: none;
+   }
+
+   /* Pour le mode mobile */
+   @media(max-width: 576px) {
+       .worship-form-footer {
+           flex-direction: column;
+           gap: 1rem;
+       }
+
+       .btn-worship-primary,
+       .btn-worship-secondary {
+           width: 100%;
+           justify-content: center;
+       }
+   }
+
+   /* Style pour les erreurs de formulaire */
+   .form-error-message {
+       color: #dc3545;
+       font-size: 0.8rem;
+       margin-top: 0.25rem;
+       font-weight: 500;
+       display: flex;
+       align-items: center;
+   }
+
+   .form-error-message i {
+       margin-right: 0.25rem;
+       font-size: 0.7rem;
+   }
+
+   .form-control.is-invalid {
+       border-color: #dc3545;
+       background-image: none;
+   }
+
+   .form-control.is-invalid:focus {
+       box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.15);
+   }
+
+
+
+   

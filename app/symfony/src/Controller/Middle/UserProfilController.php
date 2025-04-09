@@ -5,9 +5,11 @@ namespace App\Controller\Middle;
 use App\Entity\User;
 use App\Form\AddMemberType;
 use App\Form\ProfilePasswordType;
+use App\Manager\UserProfilManager;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
@@ -20,6 +22,7 @@ final class UserProfilController extends AbstractController
     public function __construct(
         private readonly UserPasswordHasherInterface $passwordHasher,
         private readonly EntityManagerInterface $entityManager,
+        private readonly UserProfilManager $userProfilManager,
     ) {
     }
 
@@ -36,7 +39,12 @@ final class UserProfilController extends AbstractController
         Request $request,
         #[MapEntity] ?User $user = null,
     ): Response {
-        $form = $this->createForm(ProfilePasswordType::class);
+        $form = $this->createForm(ProfilePasswordType::class, null, [
+            'csrf_protection' => true,
+            'csrf_field_name' => '_token',
+            'csrf_token_id' => 'change_user_password',
+        ]);
+
         $form->handleRequest($request);
 
         try {
@@ -48,14 +56,15 @@ final class UserProfilController extends AbstractController
                 $user = $user ?? $currentUser;
 
                 $newPassword = $form->get('newPassword')->getData();
-                // L'utilisateur est déjà vérifié comme étant une instance de User
                 $hashedPassword = $this->passwordHasher->hashPassword($user, $newPassword);
                 $user->setPassword($hashedPassword);
 
                 $this->entityManager->flush();
                 $this->addFlash('success', 'Mot de passe mis à jour avec succès');
-            } else {
+            } elseif ($form->isSubmitted()) {
+                $errors = [];
                 foreach ($form->getErrors(true) as $error) {
+                    $errors[] = $error->getMessage();
                     $this->addFlash('error', $error->getMessage());
                 }
             }
@@ -104,45 +113,94 @@ final class UserProfilController extends AbstractController
 
     #[Route('/account/{id}/edit', name: 'edit_account', methods: ['POST'])]
     public function editAccount(
-        #[MapEntity] ?User $user,
         Request $request,
+        #[MapEntity] ?User $user = null,
     ): Response {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
-            throw new AccessDeniedException('Vous devez être connecté pour modifier votre profil');
+            return $this->redirectToRoute('app_middle_user_profil_account');
         }
 
         if (!$user) {
-            throw $this->createNotFoundException('Utilisateur non trouvé');
+            return $this->redirectToRoute('app_middle_user_profil_account');
         }
 
         if ($currentUser->getId() !== $user->getId()) {
-            throw new AccessDeniedException('Vous ne pouvez pas modifier le profil d\'un autre utilisateur');
+            return $this->redirectToRoute('app_middle_user_profil_account');
         }
 
-        $form = $this->createForm(AddMemberType::class, $user);
+        $form = $this->createForm(AddMemberType::class, $user, [
+            'show_picture_field' => true,
+            'csrf_protection' => true,
+            'csrf_field_name' => '_token',
+            'csrf_token_id' => 'edit_user_profile',
+        ]);
+
         $form->handleRequest($request);
+        if ($form->isSubmitted()) {
+            if (!$form->isValid()) {
+                $errors = [];
+                foreach ($form->getErrors(true) as $error) {
+                    $errors[] = $error->getMessage();
+                    $this->addFlash('error', $error->getMessage());
+                }
+            } else {
+                try {
+                    $user->setPictureFile(null);
 
-        if ($form->isSubmitted() && $form->isValid()) {
-            try {
-                $this->entityManager->flush();
-
-                $this->entityManager->refresh($user);
-                $user->setPictureFile(null);
-
-                $this->addFlash('success', 'Votre profil a été mis à jour avec succès');
-            } catch (\Exception $e) {
-                $this->addFlash('error', 'Une erreur est survenue lors de la mise à jour du profil');
-            }
-        } else {
-            foreach ($form->getErrors(true) as $error) {
-                $this->addFlash('error', $error->getMessage());
+                    $this->entityManager->persist($user);
+                    $this->entityManager->flush();
+                    $this->addFlash('success', 'Votre profil a été mis à jour avec succès');
+                } catch (\Exception $e) {
+                    $this->addFlash('error', 'Une erreur est survenue lors de la mise à jour du profil: '.$e->getMessage());
+                }
             }
         }
 
         return $this->redirectToRoute('app_middle_user_profil_account', [
             'id' => $user->getId(),
         ]);
+    }
+
+    #[Route('/account/{id}/upload-picture', name: 'upload_picture', methods: ['POST'])]
+    public function uploadPicture(
+        Request $request,
+        #[MapEntity] ?User $user,
+    ): JsonResponse {
+        try {
+            if (!$user) {
+                throw new \Exception('Utilisateur non trouvé');
+            }
+
+            try {
+                $this->userProfilManager->checkUserAuthorizationForPictureUpload($user);
+            } catch (AccessDeniedException $e) {
+                $this->addFlash('error', $e->getMessage());
+                throw $e;
+            }
+
+            try {
+                $this->userProfilManager->uploadProfilePicture($user, $request->files->get('pictureFile'));
+            } catch (\Exception $e) {
+                $this->addFlash('error', $e->getMessage());
+                throw $e;
+            }
+
+            $this->addFlash('success', 'Photo de profil mise à jour avec succès');
+            $imageUrl = $this->userProfilManager->getProfilePictureUrl($request, $user);
+
+            return new JsonResponse([
+                'success' => true,
+                'imageUrl' => $imageUrl,
+            ]);
+        } catch (\Exception $e) {
+            $this->addFlash('error', 'Une erreur est survenue: '.$e->getMessage());
+
+            return new JsonResponse([
+                'success' => false,
+                'error' => $e->getMessage(),
+            ], 400);
+        }
     }
 
     #[Route('/api/account/activities', name: 'activities')]
@@ -157,13 +215,23 @@ final class UserProfilController extends AbstractController
     public function settings(): Response
     {
         $user = $this->getUser();
-        $passwordForm = $this->createForm(ProfilePasswordType::class);
-        $editForm = $this->createForm(AddMemberType::class, $user);
+        $passwordForm = $this->createForm(ProfilePasswordType::class, null, [
+            'csrf_protection' => true,
+            'csrf_field_name' => '_token',
+            'csrf_token_id' => 'change_user_password',
+        ]);
+
+        $editForm = $this->createForm(AddMemberType::class, $user, [
+            'show_picture_field' => true,
+            'csrf_protection' => true,
+            'csrf_field_name' => '_token',
+            'csrf_token_id' => 'edit_user_profile',
+        ]);
 
         return $this->render('middle/profil/account/_settings.html.twig', [
             'member' => $user,
-            'passwordForm' => $passwordForm->createView(),
-            'editForm' => $editForm->createView(),
+            'passwordForm' => $passwordForm,
+            'editForm' => $editForm,
         ]);
     }
 }

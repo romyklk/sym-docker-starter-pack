@@ -1,0 +1,158 @@
+{{ include('middle/worship/components/_variables.html.twig') }}
+
+<div class="worship-card__footer">
+    <div class="worship-card__btn-group">
+        <button type="button" class="worship-card__popover-btn" popovertarget="worship-popover-{{ worship.id }}">
+            <i class="fa fa-eye"></i>
+            <span>Voir plus</span>
+        </button>
+    </div>
+</div>
+
+<style>
+  .worship-card__footer {
+      padding: 1rem 1.2rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: transparent;
+      height: 100%;
+      width: 100%;
+  }
+
+  .worship-card__footer .worship-card__btn-group {
+      flex: 0 1 auto;
+      min-width: 140px;
+      max-width: 60%;
+  }
+
+  /* Style du bouton Voir plus */
+  .worship-card__popover-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: var(--worship-gradient-primary);
+      border: none;
+      color: white;
+      border-radius: 30px;
+      padding: 0.6rem 1.5rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      transition: var(--worship-transition);
+      width: auto;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(149, 100, 230, 0.2);
+      white-space: nowrap;
+  }
+
+  .worship-card__popover-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(149, 100, 230, 0.3);
+  }
+
+  .worship-card__btn {
+      width: 100%;
+      border-radius: 30px;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.8rem;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+      position: relative;
+      overflow: hidden;
+  }
+
+  .worship-card__btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.2);
+      transition: all 0.4s ease;
+      z-index: 0;
+  }
+
+  .worship-card__btn:hover::before {
+      left: 0;
+  }
+
+  .worship-card__btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+      text-decoration: none;
+  }
+
+  .worship-card__btn:active {
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+  }
+
+  .worship-card__btn i {
+      font-size: 0.9rem;
+      position: relative;
+      z-index: 1;
+  }
+
+  .worship-card__btn span {
+      position: relative;
+      z-index: 1;
+  }
+
+  .worship-card__btn--edit {
+      background: var(--budget-gradient-secondary);
+      color: white;
+      border: none;
+  }
+
+  .worship-card__btn--members {
+      background: var(--budget-gradient-success);
+      color: white;
+      border: none;
+  }
+
+  .worship-card__btn--donation {
+      background: var(--budget-gradient-expense);
+      color: white;
+      border: none;
+  }
+
+  /* Style des boutons ronds pour tablette et mobile */
+  @media (max-width: 1024px) {
+      .worship-card__footer .worship-card__btn {
+          width: 50px;
+          height: 50px;
+          padding: 0;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          overflow: hidden;
+          transition: all 0.4s cubic-bezier(0.68, -0.6, 0.32, 1.6);
+      }
+
+      .worship-card__footer .worship-card__btn span {
+          display: none;
+      }
+
+      .worship-card__footer .worship-card__btn i {
+          font-size: 1.2rem;
+          margin: 0;
+          transform: scale(1);
+          transition: transform 0.3s ease;
+      }
+
+      .worship-card__footer .worship-card__btn:hover i {
+          transform: scale(1.3);
+      }
+  }
+</style>

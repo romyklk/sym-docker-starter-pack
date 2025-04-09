@@ -61,8 +61,10 @@ class AddMemberType extends AbstractType
                         'maxMessage' => 'app.member.add.form.validation.lastName.max',
                     ]),
                 ],
-            ])
-            ->add('pictureFile', VichImageType::class, [
+            ]);
+
+        if ($options['show_picture_field']) {
+            $builder->add('pictureFile', VichImageType::class, [
                 'label' => 'app.member.add.form.profile_picture.label',
                 'required' => false,
                 'allow_delete' => true,
@@ -77,8 +79,10 @@ class AddMemberType extends AbstractType
                 'row_attr' => [
                     'class' => 'row',
                 ],
-            ])
+            ]);
+        }
 
+        $builder
             ->add('email', EmailType::class, [
                 'label' => 'app.member.add.form.email',
                 'attr' => [
@@ -183,6 +187,9 @@ class AddMemberType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => User::class,
+            'show_picture_field' => true,
         ]);
+
+        $resolver->setAllowedTypes('show_picture_field', 'bool');
     }
 }
