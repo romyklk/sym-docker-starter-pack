@@ -54,6 +54,7 @@ class WorshipType extends AbstractType
                 'html5' => true,
                 'constraints' => [
                     new NotBlank(['message' => 'La date de début est requise.']),
+                    new Callback([$this, 'validateStartDate']),
                 ],
             ])
             ->add('endDate', DateTimeType::class, [
@@ -179,20 +180,35 @@ class WorshipType extends AbstractType
         }
     }
 
-    public function validateEndDate(\DateTimeInterface $value, ExecutionContextInterface $context): void
+    public function validateStartDate(?\DateTimeInterface $value, ExecutionContextInterface $context): void
     {
-        $form = $context->getRoot();
-        $startDate = $form->get('startDate')->getData();
-
-        if (!$startDate) {
+        if (null === $value) {
             return;
         }
 
-        $startTimestamp = $startDate->getTimestamp();
-        $endTimestamp = $value->getTimestamp();
+        $now = new \DateTime('now');
+        $today = new \DateTime($now->format('Y-m-d'));
 
-        if ($endTimestamp <= $startTimestamp) {
-            $context->buildViolation('La date de fin doit être ultérieure ou égale à la date de début.')
+        if ($value < $today) {
+            $context->buildViolation('La date de début ne peut pas être antérieure à aujourd\'hui')
+                ->addViolation();
+        }
+    }
+
+    public function validateEndDate(?\DateTimeInterface $value, ExecutionContextInterface $context): void
+    {
+        if (null === $value) {
+            return;
+        }
+
+        $startDate = $context->getRoot()->get('startDate')->getData();
+
+        if (null === $startDate) {
+            return;
+        }
+
+        if ($value <= $startDate) {
+            $context->buildViolation('La date de fin doit être supérieure à la date de début')
                 ->addViolation();
         }
     }

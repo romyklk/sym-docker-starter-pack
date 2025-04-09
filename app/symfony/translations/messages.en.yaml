@@ -1,4 +1,97 @@
 app:
+    donation:
+        title: "Donation Management"
+        list: "Donation Management"
+        new: 
+            title: "New Donation"
+            subtitle: "Fill out the form to add a new donation"
+            subtitle_worship: "Fill out the form to add a new donation to the worship"
+            form_title: "Fill out the form to add a new donation"
+        edit: 
+            title: "Edit Donation"
+            subtitle: "Fill out the form to edit the donation details"
+        flashMessage:
+            create: "Donation created successfully"
+            edit: "Donation updated successfully"
+        delete: "Donation deleted successfully"
+
+        missing_user: "The DonationType requires a current user!"
+        missing_entity: "The DonationType requires a current user with an entity!"
+        
+        show:
+            title: "Donation Details"
+            subtitle: "Detailed information about the donation from"
+            general_info: "General Information"
+            donor: "Donor"
+            amount: "Amount"
+            donation_date: "Donation Date"
+            donation_type: "Donation Type"
+            additional_details: "Additional Details"
+            note: "Note"
+            no_note: "No note"
+            associated_worship: "Associated Worship"
+            no_worship: "No associated worship"
+            operation_type: "Operation Type"
+            not_specified: "Not specified"
+            delete_confirm:
+                title: "Confirm Deletion"
+                message: "You are about to delete the donation from"
+                warning: "This action is irreversible and cannot be undone."
+                cancel: "Cancel"
+                confirm: "Confirm"
+
+        table: 
+            header:
+                name: "Donor Name"
+                amount: "Amount"
+                dateDonation: "Donation Date"
+                typeOperation: "Operation Type"
+                typeDonation: "Donation Type"
+            no_donations: "No donations found"
+            no_donations_message: "You have no donations at the moment."    
+
+        list_donations:
+            title: "Donation list"
+            no_records_message: "You have no donations at the moment for this worship"
+            modal: 
+                title: "Donation Details"
+                subtitle: "Detailed information about the donation from"
+                name: "Donor Name"
+                amount: "Amount"
+                note: "Note"
+
+        form:
+            name: 
+                title: "Donor Name"
+                placeholder: "Enter donor name"
+            note:
+                label: "Note"
+                placeholder: "Note or comment (optional)"
+            amount:
+                label: "Amount"
+                placeholder: "Donation amount"
+            dateDonation:
+                label: "Donation Date"
+                placeholder: "Select a date"
+            typeOperation:
+                label: "Operation Type"
+                placeholder: "Select operation type"
+            typeDonation:
+                label: "Donation Type"
+                placeholder: "Select donation type"
+            worship:
+                label: "Service"
+                placeholder: "Select a service"
+            actions:
+                save: "Save Donation"
+                update: "update Donation"
+                delete: "Delete Donation"
+                show: "View Donation"
+                cancel: "Cancel"
+
+
+
+
     account: "Account"
     message: "Message"
     activity: "Activity"
@@ -300,8 +393,33 @@ app:
                 size: "Image must not exceed 2MB"
     menu:
         linkRegister: "Registration"
-        addUser: "New Member"
-        memberList: "Member Directory"
+        
+        members: 
+            title: "Members"
+            new: "New member"
+            list: "Members directory"
+            links: "Registration links"
+
+        group:
+            title: "Groups"
+
+        budget:
+            title: "Budgets"
+
+        worship:
+            title: "Worship"
+
+        donation:
+            title: "Donations"
+
+        invite:
+            title: "Invitations"
+
+        calendar:
+            title: "Calendar"
+         
+
+
     login:
         title: "Sign in"
         sign_in: "Sign in"
@@ -681,6 +799,17 @@ form:
         woman: "Female"
     MAN: "Male"
     WOMAN: "Female"
+    invite_form:
+        firstName: "First Name"
+        firstName_placeholder: "Guest's first name"
+        lastName: "Last Name"
+        lastName_placeholder: "Guest's last name"
+        email: "Email"
+        email_placeholder: "example@email.com"
+        phone: "Phone"
+        phone_placeholder: "+33 XXX XXX XXXX"
+        role: "Role"
+        type: "Invitation Type"
     client:
         name: "Client name"
         type: "Client type"
@@ -735,6 +864,15 @@ form:
         average: "Average"
         poor: "Poor"
         very_poor: "Very Poor"
+    invite:
+        role:
+            role_invite: "Invited"
+            role_speaker: "Speaker"
+            role_leader: "Leader"
+            role_member: "Member"
+        type:
+            type_invite: "Invitation"
+            type_speaker: "Speaker"
 worship:
     index:
         title: "Liste des cultes"

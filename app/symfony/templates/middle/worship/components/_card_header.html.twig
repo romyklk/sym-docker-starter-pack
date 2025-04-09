@@ -1,0 +1,103 @@
+{{ include('middle/worship/components/_variables.html.twig') }}
+
+<div class="worship-card__header">
+    <div>
+        {{ include('middle/worship/_worship_badge.html.twig', {worship: worship}) }}
+        <h2 class="worship-card__title text-white text-center">{{ worship.name|upper }}</h2>
+    </div>
+    <div class="worship-card__dates">
+        {% if worship.startDate %}
+            <div class="worship-card__date-item">
+                <i class="fa fa-calendar"></i>
+                <span class="date-bold">{{ worship.startDate|date('d/m/Y') }}</span>
+                <i class="fa fa-clock ml-1"></i>
+                <span class="date-bold">{{ worship.startDate|date('H:i') }}</span>
+            </div>
+        {% endif %}
+        {% if worship.endDate %}
+            <div class="worship-card__date-item">
+                <i class="fa fa-calendar"></i>
+                <span class="date-bold">{{ worship.endDate|date('d/m/Y') }}</span>
+                <i class="fa fa-clock ml-1"></i>
+                <span class="date-bold">{{ worship.endDate|date('H:i') }}</span>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+  /* En-tête de la carte */
+  .worship-card__header {
+      padding: 1.2rem;
+      background: var(--worship-gradient-primary);
+      color: white;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      width: 100%;
+  }
+
+  .worship-card__header:before {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 60px;
+      height: 60px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 100% 0 0 0;
+  }
+
+  .worship-card__title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin: 0;
+      line-height: 1.3;
+  }
+
+  .worship-card__subtitle {
+      font-size: 0.8rem;
+      opacity: 0.85;
+      margin-top: 0.25rem;
+      font-weight: 400;
+  }
+
+  /* Dates */
+  .worship-card__dates {
+      margin-top: 0.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      width: 100%;
+      font-size: 0.75rem;
+  }
+
+  /* Ajout d'un peu d'espace entre l'icône d'horloge et le contenu précédent */
+  .ml-1 {
+      margin-left: 0.5rem;
+  }
+
+  /* Style pour les dates en gras */
+  .date-bold {
+      font-weight: 700;
+      letter-spacing: 0.02em;
+  }
+
+  .worship-card__date-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 0.25rem 0.5rem;
+      border-radius: 50px;
+      white-space: nowrap;
+  }
+
+  .worship-card__date-item span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+  }
+</style>

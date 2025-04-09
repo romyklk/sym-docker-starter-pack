@@ -9,10 +9,12 @@ use App\Enum\TypeInviteEnum;
 use App\Repository\InviteRepository;
 use DH\Auditor\Provider\Doctrine\Auditing\Annotation\Auditable;
 use Doctrine\ORM\Mapping as ORM;
+use Gedmo\Mapping\Annotation as Gedmo;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[Auditable]
 #[ORM\Entity(repositoryClass: InviteRepository::class)]
+#[Gedmo\SoftDeleteable(fieldName: 'deletedAt', timeAware: false, hardDelete: false)]
 class Invite
 {
     use TimestampableTrait;
@@ -49,6 +51,9 @@ class Invite
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?TypeInviteEnum $type = null;
+
+    #[ORM\Column(type: 'datetime', nullable: true)]
+    private ?\DateTime $deletedAt = null;
 
     public function getId(): ?int
     {
@@ -169,6 +174,18 @@ class Invite
     public function setType(?TypeInviteEnum $type): static
     {
         $this->type = $type;
+
+        return $this;
+    }
+
+    public function getDeletedAt(): ?\DateTime
+    {
+        return $this->deletedAt;
+    }
+
+    public function setDeletedAt(?\DateTime $deletedAt): static
+    {
+        $this->deletedAt = $deletedAt;
 
         return $this;
     }

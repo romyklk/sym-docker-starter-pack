@@ -4,23 +4,23 @@
         <meta charset="utf-8"/>
         <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
         <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer"/>
         <title>
             {% block title %}
                 {{ 'app.dashboard'|trans }}
             {% endblock %}
         </title>
-        {% block stylesheets %}
-            <link href="{{ asset('styles/style.css') }}" rel="stylesheet"/>
-            <link href="{{ asset('styles/dashboard.css') }}" rel="stylesheet"/>
-            <link href="{{ asset('plugins/material/css/materialdesignicons.min.css') }}" rel="stylesheet"/>
-            <link href="{{ asset('plugins/simplebar/simplebar.css') }}" rel="stylesheet"/>
-            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-        {% endblock %}
-
         <!-- Page Specific Scripts -->
         {% block javascripts %}
             {{ importmap('app') }}
+        {% endblock %}
+
+        {% block stylesheets %}
+            {{ importmap('app') }}
+            <link href="{{ asset('styles/style.css') }}" rel="stylesheet"/>
+            <link href="{{ asset('plugins/material/css/materialdesignicons.min.css') }}" rel="stylesheet"/>
+            <link href="{{ asset('plugins/simplebar/simplebar.css') }}" rel="stylesheet"/>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
         {% endblock %}
 
     </head>
@@ -50,6 +50,5 @@
             <script src="{{ asset('js/mono.js') }}"></script>
             <script src="{{ asset('plugins/DataTables/DataTables-1.10.18/js/jquery.dataTables.min.js') }}"></script>
             <script src="{{ asset('plugins/DataTables/DataTables-1.10.18/js/dataTables.bootstrap4.min.js') }}"></script>
-
         </body>
     </html>

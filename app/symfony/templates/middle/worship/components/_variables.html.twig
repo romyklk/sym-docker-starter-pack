@@ -1,0 +1,219 @@
+<style>
+/* Variables CSS communes pour tous les composants worship */
+
+:root
+{
+    /* Couleurs et effets */
+    --worship-primary: var(--indigo);
+    --worship-secondary: var(--secondary);
+    --worship-success: var(--success);
+    --worship-warning: var(--warning);
+    --worship-shadow-hover: 0 8px 24px rgba(149, 100, 230, 0.15);
+    --worship-gradient-primary: linear-gradient(135deg, #9e6de0 0%, #6a4cac 100%);
+    --worship-gradient-secondary: linear-gradient(135deg, #6493fa 0%, #4a7bdd 100%);
+    --worship-transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+
+    /* Dimensions de base */
+    --worship-card-height: 450px;
+    --worship-header-height: 130px;
+    --worship-footer-height: 70px;
+
+    /* Breakpoints responsive */
+    --worship-breakpoint-mobile: 425px;
+    --worship-breakpoint-tablet: 768px;
+    --worship-breakpoint-laptop: 1024px;
+    --worship-breakpoint-desktop: 1440px;
+    }/* Variables de base pour les espacements, polices, etc. */:root
+    {
+        /* Espacements */
+        --worship-spacing-xs: 0.25rem;
+        --worship-spacing-sm: 0.5rem;
+        --worship-spacing-md: 1rem;
+        --worship-spacing-lg: 1.5rem;
+        --worship-spacing-xl: 2rem;
+
+        /* Tailles de police */
+        --worship-font-size-xs: 0.75rem;
+        --worship-font-size-sm: 0.875rem;
+        --worship-font-size-md: 1rem;
+        --worship-font-size-lg: 1.25rem;
+        --worship-font-size-xl: 1.5rem;
+
+        /* Rayons de bordure */
+        --worship-border-radius-sm: 4px;
+        --worship-border-radius-md: 8px;
+        --worship-border-radius-lg: 12px;
+        --worship-border-radius-xl: 16px;
+
+        /* Tailles des icônes */
+        --worship-icon-size-sm: 1rem;
+        --worship-icon-size-md: 1.25rem;
+        --worship-icon-size-lg: 1.5rem;
+    }
+
+    /* Styles des badges */
+    .worship-card__badge {
+        display: inline-block;
+        padding: 0.25rem 0.5rem;
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        border-radius: 4px;
+        margin-bottom: 0.5rem;
+    }
+
+    .worship-card__badge--completed {
+        background-color: rgba(220, 53, 69, 0.85);
+        color: white;
+    }
+
+    .worship-card__badge--planned {
+        background-color: rgba(0, 123, 255, 0.85);
+        color: white;
+    }
+
+    .worship-card__badge--soon {
+        background-color: rgba(255, 193, 7, 0.85);
+        color: white;
+    }
+
+    .worship-card__badge--ongoing {
+        background-color: rgba(40, 167, 69, 0.85);
+        color: white;
+    }
+
+    /* Configuration par défaut - Desktop */
+    .worship-popover__actions-section-mobile {
+        display: none;
+    }
+
+    .worship-popover__actions-section-desktop {
+        display: block;
+    }
+
+    /* Mixins pour les media queries */
+    /* Mobile - max-width: 425px */
+    @media (max-width: 425px) {
+        :root {
+            /* Dimensions principales */
+            --worship-card-height: 400px;
+            --worship-header-height: 110px;
+            --worship-footer-height: 60px;
+
+            /* Espacements adaptés */
+            --worship-spacing-xs: 0.2rem;
+            --worship-spacing-sm: 0.4rem;
+            --worship-spacing-md: 0.8rem;
+            --worship-spacing-lg: 1.2rem;
+            --worship-spacing-xl: 1.6rem;
+
+            /* Tailles de police réduites */
+            --worship-font-size-xs: 0.7rem;
+            --worship-font-size-sm: 0.8rem;
+            --worship-font-size-md: 0.9rem;
+            --worship-font-size-lg: 1.1rem;
+            --worship-font-size-xl: 1.3rem;
+
+            /* Tailles des icônes réduites */
+            --worship-icon-size-sm: 0.9rem;
+            --worship-icon-size-md: 1.1rem;
+            --worship-icon-size-lg: 1.3rem;
+        }
+
+        .worship-popover__actions-section-desktop {
+            display: none;
+        }
+
+        .worship-popover__actions-section-mobile {
+            display: block;
+        }
+    }
+
+    /* Tablet - max-width: 768px */
+    @media (min-width: 426px) and (max-width: 768px) {
+        :root {
+            /* Dimensions principales */
+            --worship-card-height: 420px;
+            --worship-header-height: 120px;
+            --worship-footer-height: 65px;
+
+            /* Espacements adaptés */
+            --worship-spacing-xs: 0.225rem;
+            --worship-spacing-sm: 0.45rem;
+            --worship-spacing-md: 0.9rem;
+            --worship-spacing-lg: 1.35rem;
+            --worship-spacing-xl: 1.8rem;
+
+            /* Tailles de police légèrement réduites */
+            --worship-font-size-xs: 0.725rem;
+            --worship-font-size-sm: 0.85rem;
+            --worship-font-size-md: 0.95rem;
+            --worship-font-size-lg: 1.175rem;
+            --worship-font-size-xl: 1.4rem;
+
+            /* Tailles des icônes légèrement réduites */
+            --worship-icon-size-sm: 0.95rem;
+            --worship-icon-size-md: 1.175rem;
+            --worship-icon-size-lg: 1.4rem;
+        }
+
+        .worship-popover__actions-section-desktop {
+            display: none;
+        }
+
+        .worship-popover__actions-section-mobile {
+            display: block;
+        }
+    }
+
+    /* Laptop - max-width: 1024px */
+    @media (min-width: 769px) and (max-width: 1024px) {
+        :root {
+            /* Dimensions principales */
+            --worship-card-height: 435px;
+            --worship-header-height: 125px;
+            --worship-footer-height: 68px;
+
+            /* Espacements légèrement adaptés */
+            --worship-spacing-xs: 0.24rem;
+            --worship-spacing-sm: 0.48rem;
+            --worship-spacing-md: 0.95rem;
+            --worship-spacing-lg: 1.425rem;
+            --worship-spacing-xl: 1.9rem;
+        }
+
+        /* Afficher 2 cards par ligne sur les écrans moyens */
+
+    }
+
+/* Desktop - min-width: 1440px */
+    @media (min-width: 1025px) {
+        :root {
+            /* Dimensions principales */
+            --worship-card-height: 480px;
+            --worship-header-height: 140px;
+            --worship-footer-height: 75px;
+
+            /* Espacements légèrement augmentés */
+            --worship-spacing-xs: 0.275rem;
+            --worship-spacing-sm: 0.55rem;
+            --worship-spacing-md: 1.1rem;
+            --worship-spacing-lg: 1.65rem;
+            --worship-spacing-xl: 2.2rem;
+
+            /* Tailles de police légèrement augmentées */
+            --worship-font-size-xs: 0.8rem;
+            --worship-font-size-sm: 0.925rem;
+            --worship-font-size-md: 1.05rem;
+            --worship-font-size-lg: 1.3rem;
+            --worship-font-size-xl: 1.6rem;
+
+            /* Tailles des icônes légèrement augmentées */
+            --worship-icon-size-sm: 1.05rem;
+            --worship-icon-size-md: 1.3rem;
+            --worship-icon-size-lg: 1.6rem;
+        }
+    }
+
+</style>

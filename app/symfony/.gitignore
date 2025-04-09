@@ -6,6 +6,8 @@
 /public/bundles/
 /var/
 /vendor/
+app/symfony/.php-cs-fixer.cache
+
 
 public/uploads/
 .php-cs-fixer.php
@@ -32,6 +34,8 @@ public/uploads/
 ###> friendsofphp/php-cs-fixer ###
 /.php-cs-fixer.php
 /.php-cs-fixer.cache
+**/.php-cs-fixer.cache
+
 ###< friendsofphp/php-cs-fixer ###
 
 ###> vincentlanglet/twig-cs-fixer ###

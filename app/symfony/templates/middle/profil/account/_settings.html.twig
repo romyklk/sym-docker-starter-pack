@@ -1,55 +1,218 @@
-<div class="row">
+<style>
+    .dashboard__settings {
+        position: relative;
+        background-color: #ffffff;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+    }
+
+    /* Inputs radio pour contrôle des tabs */
+    .dashboard__settings-tab-input {
+        position: absolute;
+        opacity: 0;
+        z-index: -1;
+    }
+
+    /* Layout principal avec Flexbox */
+    .dashboard__settings-container {
+        display: flex;
+        min-height: 600px;
+    }
+
+    /* Sidebar de navigation */
+    .dashboard__settings-sidebar {
+        width: 230px;
+        background: linear-gradient(180deg, var(--indigo) 0%, var(--purple) 100%);
+        padding: 30px 0;
+        color: white;
+        flex-shrink: 0;
+    }
+
+    .dashboard__settings-header {
+        display: flex;
+        align-items: center;
+        padding: 0 30px 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        margin-bottom: 20px;
+    }
+
+    .dashboard__settings-header i {
+        font-size: 24px;
+        margin-right: 15px;
+    }
+
+    .dashboard__settings-header h3 {
+        font-size: 20px;
+        font-weight: 600;
+        margin: 0;
+        color: white;
+    }
+
+    .dashboard__settings-menu {
+        padding: 0 15px;
+    }
+
+    .dashboard__settings-link {
+        display: flex;
+        align-items: center;
+        padding: 15px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+        color: rgba(255, 255, 255, 0.8);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+        font-weight: 500;
+    }
+
+    .dashboard__settings-link i {
+        margin-right: 15px;
+        width: 20px;
+        text-align: center;
+        font-size: 16px;
+        transition: all 0.3s ease;
+    }
+
+    .dashboard__settings-link:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        color: white;
+    }
+
+    .dashboard__settings-link:hover i {
+        transform: translateX(3px);
+    }
+
+    /* Style pour tab active */
+    #tab-info:checked ~ .dashboard__settings-container .dashboard__settings-menu label[for="tab-info"],
+    #tab-account:checked ~ .dashboard__settings-container .dashboard__settings-menu label[for="tab-account"],
+    #tab-edit:checked ~ .dashboard__settings-container .dashboard__settings-menu label[for="tab-edit"] {
+        background-color: rgba(255, 255, 255, 0.2);
+        border-left: 4px solid white;
+        color: white;
+    }
+
+    #tab-info:checked ~ .dashboard__settings-container .dashboard__settings-menu label[for="tab-info"] i,
+    #tab-account:checked ~ .dashboard__settings-container .dashboard__settings-menu label[for="tab-account"] i,
+    #tab-edit:checked ~ .dashboard__settings-container .dashboard__settings-menu label[for="tab-edit"] i {
+        color: white;
+    }
+
+    /* Zone de contenu */
+    .dashboard__settings-content-wrapper {
+        flex: 1;
+        background-color: #f8f9fa;
+    }
+
+    .dashboard__settings-content {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+        min-height: 550px;
+    }
+
+    /* Panneaux de contenu */
+    .dashboard__settings-pane {
+        display: none;
+        animation: fadeInContent 0.4s ease forwards;
+    }
+
+    @keyframes fadeInContent {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Affichage des panels selon le tab actif */
+    #tab-info:checked ~ .dashboard__settings-container .dashboard__settings-content #info,
+    #tab-account:checked ~ .dashboard__settings-container .dashboard__settings-content #account,
+    #tab-edit:checked ~ .dashboard__settings-container .dashboard__settings-content #edit {
+        display: block;
+    }
+
+    /* Responsive design */
+    @media(max-width: 992px) {
+        .dashboard__settings-container {
+            flex-direction: column;
+        }
+
+        .dashboard__settings-sidebar {
+            width: 100%;
+            padding: 20px 0;
+        }
+
+        .dashboard__settings-content-wrapper {
+            padding: 20px;
+        }
+    }
+
+    @media(max-width: 576px) {
+        .dashboard__settings-content-wrapper {
+            padding: 15px;
+        }
+
+        .dashboard__settings-pane {
+            padding: 20px 15px;
+        }
+    }
+</style>
+
+<div
+    class="dashboard__settings">
+    <!-- Inputs radio de contrôle -->
+    <input type="radio" class="dashboard__settings-tab-input" name="settings-tabs" id="tab-info" checked>
+    <input type="radio" class="dashboard__settings-tab-input" name="settings-tabs" id="tab-account">
+    <input
+    type="radio" class="dashboard__settings-tab-input" name="settings-tabs" id="tab-edit">
+
+    <!-- Layout principal -->
     <div
-        class="col-xl-3">
-        <!--  -->
-        <div class="card card-default">
-            <div class="card-header">
-                <h2>{{ 'app.user.settings.title'|trans }}</h2>
+        class="dashboard__settings-container">
+        <!-- Sidebar de navigation -->
+        <div class="dashboard__settings-sidebar">
+            <div class="dashboard__settings-header">
+                <i class="fa-solid fa-gear"></i>
+                <h3>{{ 'app.user.settings.title'|trans }}</h3>
             </div>
 
-            <div class="card-body pt-0">
-                <ul class="nav nav-settings" id="settingsTab">
-                    <li class="nav-item">
-                        <a class="nav-link active" data-toggle="tab" href="#information">
-                            <i class="fa-regular fa-user-gear mr-1"></i>
-                            {{ 'app.user.settings.tabs.info'|trans }}
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" data-toggle="tab" href="#account">
-                            <i class="fa-regular fa-lock mr-1"></i>
-                            {{ 'app.user.settings.tabs.account'|trans }}
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" data-toggle="tab" href="#edit-information">
-                            <i class="fa-light fa-pencil mr-1"></i>
-                            {{ 'app.user.settings.tabs.edit_info'|trans }}
-                        </a>
-                    </li>
+            <div class="dashboard__settings-menu">
+                <label for="tab-info" class="dashboard__settings-link">
+                    <i class="fa-regular fa-user"></i>
+                    <span>{{ 'app.user.settings.tabs.info'|trans }}</span>
+                </label>
 
-                </ul>
+                <label for="tab-account" class="dashboard__settings-link">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>{{ 'app.user.settings.tabs.account'|trans }}</span>
+                </label>
+
+                <label for="tab-edit" class="dashboard__settings-link">
+                    <i class="fa-solid fa-pen"></i>
+                    <span>{{ 'app.user.settings.tabs.edit_info'|trans }}</span>
+                </label>
             </div>
-
         </div>
-    </div>
-    <div
-        class="col-xl-9">
-        <!-- SUB INFORMATION  -->
-        <div class="card card-default">
-            <div class="tab-content">
-                <div class="tab-pane fade show active" id="information">
+
+        <!-- Zone de contenu -->
+        <div class="dashboard__settings-content-wrapper">
+            <div class="dashboard__settings-content">
+                <div id="info" class="dashboard__settings-pane">
                     {{ include('middle/profil/account/_information.html.twig') }}
                 </div>
-                <div class="tab-pane fade" id="account">
+                <div id="account" class="dashboard__settings-pane">
                     {{ include('middle/profil/account/_account.html.twig') }}
                 </div>
-                <div class="tab-pane fade" id="edit-information">
+                <div id="edit" class="dashboard__settings-pane">
                     {{ include('middle/profil/account/_edit_information.html.twig') }}
                 </div>
             </div>
         </div>
-
     </div>
-
 </div>

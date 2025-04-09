@@ -21,11 +21,14 @@ use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInt
 use Symfony\Component\Validator\Constraints\Length;
 use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\Validator\Constraints\Positive;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 class DonationType extends AbstractType
 {
-    public function __construct(private TokenStorageInterface $token)
-    {
+    public function __construct(
+        private TokenStorageInterface $token,
+        private TranslatorInterface $translator,
+    ) {
     }
 
     public function configureOptions(OptionsResolver $resolver): void
@@ -41,69 +44,69 @@ class DonationType extends AbstractType
         $token = $this->token->getToken();
 
         if (null === $token || !$token->getUser() instanceof User) {
-            throw new \LogicException('The DonationType requires a current user!');
+            throw new \LogicException($this->translator->trans('app.donation.missing_user'));
         }
 
         $currentUser = $token->getUser();
 
         if (null === $currentUser->getEntite()) {
-            throw new \LogicException('The DonationType requires a current user with an entity!');
+            throw new \LogicException($this->translator->trans('app.donation.missing_entity'));
         }
 
         $entite = $currentUser->getEntite();
 
         $builder
             ->add('name', TextType::class, [
-                'label' => 'Nom',
+                'label' => 'app.donation.form.name.title',
                 'attr' => [
                     'class' => 'form-control',
-                    'placeholder' => 'Nom du donateur',
+                    'placeholder' => 'app.donation.form.name.placeholder',
                 ],
                 'constraints' => [
                     new NotBlank([
-                        'message' => 'Le nom du donateur est obligatoire',
+                        'message' => 'app.donation.form.name.required',
                     ]),
                     new Length([
                         'min' => 2,
                         'max' => 100,
-                        'minMessage' => 'Le nom doit contenir au moins {{ limit }} caractères',
-                        'maxMessage' => 'Le nom ne peut pas dépasser {{ limit }} caractères',
+                        'minMessage' => 'app.donation.form.name.min_length',
+                        'maxMessage' => 'app.donation.form.name.max_length',
                     ]),
                 ],
             ])
             ->add('note', TextareaType::class, [
-                'label' => 'Note',
+                'label' => 'app.donation.form.note.label',
                 'attr' => [
                     'class' => 'form-control',
-                    'placeholder' => 'Description ou informations supplémentaires',
+                    'placeholder' => 'app.donation.form.note.placeholder',
                     'rows' => 3,
                 ],
                 'required' => false,
                 'constraints' => [
                     new Length([
                         'max' => 255,
-                        'maxMessage' => 'La note ne peut pas dépasser {{ limit }} caractères',
+                        'maxMessage' => 'app.donation.form.note.max',
                     ]),
                 ],
             ])
             ->add('amount', MoneyType::class, [
-                'label' => 'Montant du don',
+                'label' => 'app.donation.form.amount.label',
                 'attr' => [
                     'class' => 'form-control',
-                    'placeholder' => 'Montant du don',
+                    'placeholder' => 'app.donation.form.amount.placeholder',
                 ],
                 'html5' => true,
                 'constraints' => [
                     new NotBlank([
-                        'message' => 'Le montant est obligatoire',
+                        'message' => 'app.donation.form.amount.required',
                     ]),
                     new Positive([
-                        'message' => 'Le montant doit être supérieur à zéro',
+                        'message' => 'app.donation.form.amount.positive',
                     ]),
                 ],
             ])
             ->add('dateDonation', DateType::class, [
-                'label' => 'Date du don',
+                'label' => 'app.donation.form.dateDonation.label',
                 'widget' => 'single_text',
                 'attr' => [
                     'class' => 'form-control',
@@ -116,6 +119,7 @@ class DonationType extends AbstractType
                 'attr' => [
                     'class' => 'form-control',
                 ],
+                'label' => 'app.donation.form.typeOperation.label',
             ])
             ->add('typeDonation', EntityType::class, [
                 'class' => TypeDonation::class,
@@ -126,6 +130,7 @@ class DonationType extends AbstractType
                 'attr' => [
                     'class' => 'form-control',
                 ],
+                'label' => 'app.donation.form.typeDonation.label',
             ])
         ;
 
