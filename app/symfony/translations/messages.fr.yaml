@@ -1,4 +1,105 @@
 app:
+    donation:
+        title: "Gestion des dons"
+        list: "Gestion des dons"
+        new: 
+            title: "Nouveau don"
+            subtitle: "Complétez le formulaire pour ajouter un nouveau don"
+            subtitle_worship: "Complétez le formulaire pour ajouter un nouveau don au culte"
+            form_title: "Informations sur le don"
+        edit: 
+            title: "Modifier le don"
+            subtitle: "Mettez à jour les informations du don de"
+        flashMessage:
+            create: "Le don a été créé avec succès"
+            edit: "Le don a été modifié avec succès"
+            delete: "Le don a été supprimé avec succès"
+
+        missing_user: "Le type de don requiert un utilisateur courant !"
+        missing_entity: "Le type de don requiert un utilisateur courant avec une entité !"
+        
+        show:
+            title: "Détails du don"
+            subtitle: "Informations détaillées sur le don de"
+            general_info: "Informations générales"
+            donor: "Donateur"
+            amount: "Montant"
+            donation_date: "Date du don"
+            donation_type: "Type de don"
+            additional_details: "Détails complémentaires"
+            note: "Note"
+            no_note: "Aucune note"
+            associated_worship: "Culte associé"
+            no_worship: "Aucun culte associé"
+            operation_type: "Type d'opération"
+            not_specified: "Non spécifié"
+            delete_confirm:
+                title: "Confirmer la suppression"
+                message: "Vous êtes sur le point de supprimer le don de"
+                warning: "Cette action est irréversible et ne pourra pas être annulée ultérieurement."
+                cancel: "Annuler"
+                confirm: "Confirmer"
+
+        list_donations:
+            title: "Liste des dons"
+            no_records_message: "Vous n'avez aucun don pour le moment pour ce culte"
+            modal:
+                title: "Détails du don"
+                subtitle: "Informations complètes"
+                name: "Nom du donateur"
+                amount: "Montant"
+                note: "Note"
+
+
+
+        table: 
+            header:
+                name: "Nom du donateur"
+                amount: "Montant"
+                dateDonation: "Date du don"
+                typeOperation: "Type d'opération"
+                typeDonation: "Type de don"
+            no_donations: "Aucun don trouvé"
+            no_donations_message: "Vous n’avez aucun don pour le moment."
+
+        form:
+            labels:
+                name:
+                    title: "Nom du donateur"
+                    placeholder: "Entrez le nom du donateur"
+                note:
+                    label: "Note"
+                    placeholder: "Note ou commentaire (optionnel)"
+                amount:
+                    label: "Montant"
+                    placeholder: "Montant du don"
+                dateDonation:
+                    label: "Date du don"
+                    placeholder: "Sélectionnez une date"
+                typeOperation:
+                    label: "Type d'opération"
+                    placeholder: "Sélectionnez le type d'opération"
+                typeDonation:
+                    label: "Type de don"
+                    placeholder: "Sélectionnez le type de don"
+                worship:
+                    label: "Service"
+                    placeholder: "Sélectionnez un service"
+            placeholders:
+                name: "Entrez le nom du donateur"
+                note: "Note ou commentaire (optionnel)"
+                amount: "Montant du don"
+                dateDonation: "Sélectionnez une date"
+                typeOperation: "Sélectionnez le type d'opération"
+                typeDonation: "Sélectionnez le type de don"
+                worship: "Sélectionnez un service"
+            actions:
+                save: "Enregistrer le don"
+                update: "Modifier le don"
+                delete: "Supprimer le don"
+                show: "Voir le don"
+                cancel: "Annuler"
+
     account: "Mon compte"
     message: "Message"
     activity: "Activité"
@@ -532,10 +633,10 @@ app:
         image:
             dropzone: "Déposez votre photo de profil ici ou cliquez pour parcourir"
             preview: "Aperçu de la photo de profil"
-    action:
-        save_member: "Enregistrer le membre"
-        update_member: "Mettre à jour le membre"
-        reset: "Réinitialiser le formulaire"
+        action:
+            save_member: "Enregistrer le membre"
+            update_member: "Mettre à jour le membre"
+            reset: "Réinitialiser le formulaire"
         delete: "Retirer"
     form:
         optional: "optionnel"
