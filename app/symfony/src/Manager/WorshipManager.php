@@ -69,7 +69,7 @@ class WorshipManager extends BaseManager
         if ($worship->getEntity() !== $user->getEntite()) {
             $this->flashMessageService->addFlashMessage(
                 FlashMessageService::TYPE_ERROR,
-                'Vous n\'avez pas les droits pour modifier ce culte'
+                'app.worship.error.unauthorized'
             );
 
             return false;
@@ -78,7 +78,7 @@ class WorshipManager extends BaseManager
         if (null === $participants || $participants < 1) {
             $this->flashMessageService->addFlashMessage(
                 FlashMessageService::TYPE_ERROR,
-                'Le nombre de participants doit être au moins de 1'
+                'app.worship.error.participants_invalid'
             );
 
             return false;
@@ -97,7 +97,7 @@ class WorshipManager extends BaseManager
         } catch (\Exception $e) {
             $this->flashMessageService->addFlashMessage(
                 FlashMessageService::TYPE_ERROR,
-                'Une erreur est survenue lors de la mise à jour: '.$e->getMessage()
+                $this->translator->trans('app.worship.error.update_failed', ['%message%' => $e->getMessage()])
             );
 
             return false;
@@ -207,7 +207,7 @@ class WorshipManager extends BaseManager
     {
         $this->flashMessageService->addFlashMessage(
             FlashMessageService::TYPE_ERROR,
-            'Une erreur est survenue lors de la récupération des données: '.$exception->getMessage()
+            $this->translator->trans('app.worship.error.data_retrieval', ['%message%' => $exception->getMessage()])
         );
 
         list($currentUser, $userEntity) = $this->getUserAndEntity();

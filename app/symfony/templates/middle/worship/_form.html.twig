@@ -5,7 +5,7 @@
     <div class="worship-form-section">
         <h2 class="worship-form-section-title">
             <i class="fa fa-info-circle"></i>
-            Informations générales
+            {{ 'app.worship.sections.general'|trans }}
         </h2>
         <div class="worship-form-row">
             <div class="worship-form-col">
@@ -50,7 +50,7 @@
                             {{ form_errors(form.startDate) }}
                         </div>
                     {% else %}
-                        <small class="form-text">Date et heure de début du culte</small>
+                        <small class="form-text">{{ 'app.worship.form.startDate.help'|trans }}</small>
                     {% endif %}
                 </div>
             </div>
@@ -67,7 +67,7 @@
                             {{ form_errors(form.endDate) }}
                         </div>
                     {% else %}
-                        <small class="form-text">Date et heure de fin du culte</small>
+                        <small class="form-text">{{ 'app.worship.form.endDate.help'|trans }}</small>
                     {% endif %}
                 </div>
             </div>
@@ -84,7 +84,7 @@
                             {{ form_errors(form.estimatedMembers) }}
                         </div>
                     {% else %}
-                        <small class="form-text">Nombre estimé de participants attendus(min:1)</small>
+                        <small class="form-text">{{ 'app.worship.form.estimatedMembers.help'|trans }}</small>
                     {% endif %}
                 </div>
             </div>
@@ -95,7 +95,7 @@
     <div class="worship-form-section">
         <h2 class="worship-form-section-title">
             <i class="fa fa-bookmark"></i>
-            Thématique
+            {{ 'app.worship.sections.theme'|trans }}
         </h2>
         <div class="worship-form-row">
             <div class="worship-form-col">
@@ -140,7 +140,7 @@
     <div class="worship-form-section">
         <h2 class="worship-form-section-title">
             <i class="fa fa-users"></i>
-            Intervenants
+            {{ 'app.worship.sections.participants'|trans }}
         </h2>
         <div class="worship-form-row">
             <div class="worship-form-col">
@@ -167,8 +167,8 @@
                         {% endif %}
                         {% if worship.speakerPhoto %}
                             <div class="mt-2">
-                                <div class="mb-2">Photo actuelle:</div>
-                                <img src="{{ asset('uploads/worship/' ~ worship.speakerPhoto) }}" alt="Photo du prédicateur" class="img-thumbnail" style="max-width: 150px;">
+                                <div class="mb-2">{{ 'app.worship.form.leaderPhoto.current'|trans }}</div>
+                                <img src="{{ asset('uploads/worship/' ~ worship.speakerPhoto) }}" alt="{{ 'app.worship.form.speakerPhoto.label'|trans }}" class="img-thumbnail" style="max-width: 150px;">
                             </div>
                         {% endif %}
                     </div>
@@ -198,8 +198,8 @@
                         {% endif %}
                         {% if worship.leaderPhoto %}
                             <div class="mt-2">
-                                <div class="mb-2">Photo actuelle:</div>
-                                <img src="{{ asset('uploads/worship/' ~ worship.leaderPhoto) }}" alt="Photo du leader" class="img-thumbnail" style="max-width: 150px;">
+                                <div class="mb-2">{{ 'app.worship.form.leaderPhoto.current'|trans }}</div>
+                                <img src="{{ asset('uploads/worship/' ~ worship.leaderPhoto) }}" alt="{{ 'app.worship.form.leaderPhoto.label'|trans }}" class="img-thumbnail" style="max-width: 150px;">
                             </div>
                         {% endif %}
                     </div>
@@ -212,11 +212,11 @@
 <div class="worship-form-footer">
     <button type="reset" class="btn-worship-secondary">
         <i class="fa fa-undo"></i>
-        Réinitialiser
+        {{ 'app.worship.form.reset'|trans }}
     </button>
     <button type="submit" class="btn-worship-primary">
         <i class="fa fa-save"></i>
-        {{ button_label|default('Enregistrer') }}
+        {{ button_label|default('app.worship.form.submit'|trans) }}
     </button>
 </div>
 {{ form_end(form) }}

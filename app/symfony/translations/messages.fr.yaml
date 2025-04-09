@@ -1,4 +1,129 @@
 app:
+    worship:
+        flash:
+            create:
+                success: "Le culte a été créé avec succès"
+            update:
+                success: "Le culte a été mis à jour avec succès"
+            delete:
+                success: "Le culte a été supprimé avec succès"
+        error:
+            unauthorized: "Vous n'avez pas les droits pour modifier ce culte"
+            participants_invalid: "Le nombre de participants doit être au moins de 1"
+            update_failed: "Une erreur est survenue lors de la mise à jour: %message%"
+            data_retrieval: "Une erreur est survenue lors de la récupération des données: %message%"
+        form:
+            name:
+                label: "Nom du culte"
+                placeholder: "Ex: Culte dominical"
+            subtitle:
+                label: "Sous-titre"
+                placeholder: "Ex: Célébration spéciale"
+            startDate:
+                label: "Date et heure de début"
+                help: "Date et heure de début du culte"
+            endDate:
+                label: "Date et heure de fin"
+                help: "Date et heure de fin du culte"
+            theme:
+                label: "Thème"
+                placeholder: "Ex: La foi et la persévérance"
+            subtheme:
+                label: "Sous-thème"
+                placeholder: "Ex: Construire sur le roc"
+            speaker:
+                label: "Prédicateur"
+                placeholder: "Ex: Pasteur André Martin"
+            speakerPhoto:
+                label: "Photo du prédicateur"
+                delete_label: "Supprimer la photo"
+                help: "Formats acceptés: JPG, PNG. Taille max: 2Mo"
+                current: "Photo actuelle:"
+            leader:
+                label: "Modérateur"
+                placeholder: "Ex: Diacre Robert Leroy"
+            leaderPhoto:
+                label: "Photo du modérateur"
+                delete_label: "Supprimer la photo"
+                help: "Formats acceptés: JPG, PNG. Taille max: 2Mo"
+                current: "Photo actuelle:"
+            description:
+                label: "Description"
+                placeholder: "Décrivez le contenu et les objectifs du culte..."
+            estimatedMembers:
+                label: "Nombre estimé de participants"
+                placeholder: "Ex: 100"
+                help: "Nombre estimé de participants attendus (min:1)"
+            submit: "Enregistrer"
+            reset: "Réinitialiser"
+        index:
+            title: "Gestion des cultes"
+            sort_by: "Trier par:"
+            date_asc: "Date ↑"
+            date_desc: "Date ↓"
+            recent: "Ajout récent"
+            all: "Tous les cultes"
+            ongoing: "En cours"
+            upcoming: "À venir"
+            past: "Passés"
+            this_month: "Ce mois"
+            my_worships: "Mes cultes"
+            search: "Rechercher..."
+            empty: "Aucun culte trouvé"
+            start_creating: "Commencez par créer un nouveau culte en cliquant sur le bouton \"Nouveau\""
+        add:
+            title: "Nouveau culte"
+            instructions: "Veuillez remplir les informations pour créer un nouveau culte"
+        edit:
+            title: "Modifier le culte"
+        sections:
+            general: "Informations générales"
+            theme: "Thématique"
+            participants: "Intervenants"
+        badge:
+            ongoing: "En cours"
+            completed: "Terminé"
+            soon: "Bientôt"
+            planned: "Planifié"
+        invite:
+            title: "Invitations au culte"
+            form:
+                firstName:
+                    label: "Prénom"
+                    placeholder: "Prénom"
+                lastName:
+                    label: "Nom"
+                    placeholder: "Nom de famille"
+                email:
+                    label: "Email"
+                    placeholder: "email@exemple.com"
+                gender:
+                    label: "Genre"
+                phone:
+                    label: "Téléphone"
+                    placeholder: "Téléphone"
+                role:
+                    label: "Rôle"
+                type:
+                    label: "Type d'invitation"
+                submit: "Inviter"
+        card:
+            regular_worship: "Culte régulier"
+            speaker: "Prédicateur"
+            leader: "Leader"
+            not_specified: "N/C"
+            see_more: "Voir plus"
+        popover:
+            details: "Détails"
+            theme: "Thème"
+            subtheme: "Sous-thème"
+            description: "Description"
+            participants: "Participants"
+            add_participants: "Ajouter Participants"
+            number_placeholder: "Nombre"
+            edit: "Modifier"
+            invite: "Inviter"
+        
     donation:
         title: "Gestion des dons"
         list: "Gestion des dons"

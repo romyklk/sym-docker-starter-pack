@@ -17,163 +17,183 @@ use Symfony\Component\Validator\Constraints\Length;
 use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\Validator\Constraints\Type;
 use Symfony\Component\Validator\Context\ExecutionContextInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
 use Vich\UploaderBundle\Form\Type\VichFileType;
 
 class WorshipType extends AbstractType
 {
+    public function __construct(
+        private TranslatorInterface $translator,
+    ) {
+    }
+
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
             ->add('name', TextType::class, [
-                'label' => 'Nom du culte',
-                'attr' => ['placeholder' => 'Ex: Culte dominical'],
+                'label' => $this->translator->trans('app.worship.form.name.label', [], 'messages'),
+                'attr' => ['placeholder' => 'app.worship.form.name.placeholder'],
                 'constraints' => [
-                    new NotBlank(['message' => 'Le nom du culte ne peut pas être vide.']),
+                    new NotBlank([
+                        'message' => 'app.worship.validation.name.not_blank',
+                    ]),
                     new Length([
                         'min' => 2,
                         'max' => 255,
-                        'minMessage' => 'Le nom du culte doit contenir au moins {{ limit }} caractères.',
-                        'maxMessage' => 'Le nom du culte ne peut pas dépasser {{ limit }} caractères.',
+                        'minMessage' => 'app.worship.validation.name.min_length',
+                        'maxMessage' => 'app.worship.validation.name.max_length',
                     ]),
                 ],
             ])
             ->add('subtitle', TextType::class, [
-                'label' => 'Sous-titre',
+                'label' => 'app.worship.form.subtitle.label',
                 'required' => false,
-                'attr' => ['placeholder' => 'Ex: Célébration spéciale'],
+                'attr' => ['placeholder' => 'app.worship.form.subtitle.placeholder'],
                 'constraints' => [
                     new Length([
                         'max' => 255,
-                        'maxMessage' => 'Le sous-titre ne peut pas dépasser {{ limit }} caractères.',
+                        'maxMessage' => 'app.worship.validation.subtitle.max_length',
                     ]),
                 ],
             ])
             ->add('startDate', DateTimeType::class, [
-                'label' => 'Date et heure de début',
+                'label' => $this->translator->trans('app.worship.form.startDate.label', [], 'messages'),
                 'widget' => 'single_text',
                 'html5' => true,
+                'attr' => [
+                    'min' => (new \DateTime())->format('Y-m-d\TH:i'),
+                ],
                 'constraints' => [
-                    new NotBlank(['message' => 'La date de début est requise.']),
+                    new NotBlank([
+                        'message' => 'app.worship.validation.startDate.not_blank',
+                    ]),
                     new Callback([$this, 'validateStartDate']),
                 ],
             ])
             ->add('endDate', DateTimeType::class, [
-                'label' => 'Date et heure de fin',
+                'label' => $this->translator->trans('app.worship.form.endDate.label', [], 'messages'),
                 'widget' => 'single_text',
                 'html5' => true,
+                'attr' => [
+                    'min' => (new \DateTime())->format('Y-m-d\TH:i'),
+                ],
                 'constraints' => [
-                    new NotBlank(['message' => 'La date de fin est requise.']),
+                    new NotBlank([
+                        'message' => 'app.worship.validation.endDate.not_blank',
+                    ]),
                     new Callback([$this, 'validateEndDate']),
                 ],
             ])
             ->add('theme', TextType::class, [
-                'label' => 'Thème',
+                'label' => 'app.worship.form.theme.label',
                 'required' => false,
-                'attr' => ['placeholder' => 'Ex: La foi et la persévérance'],
+                'attr' => ['placeholder' => 'app.worship.form.theme.placeholder'],
                 'constraints' => [
                     new Length([
                         'max' => 255,
-                        'maxMessage' => 'Le thème ne peut pas dépasser {{ limit }} caractères.',
+                        'maxMessage' => 'app.worship.validation.theme.max_length',
                     ]),
                 ],
             ])
             ->add('subtheme', TextType::class, [
-                'label' => 'Sous-thème',
+                'label' => 'app.worship.form.subtheme.label',
                 'required' => false,
-                'attr' => ['placeholder' => 'Ex: Construire sur le roc'],
+                'attr' => ['placeholder' => 'app.worship.form.subtheme.placeholder'],
                 'constraints' => [
                     new Length([
                         'max' => 255,
-                        'maxMessage' => 'Le sous-thème ne peut pas dépasser {{ limit }} caractères.',
+                        'maxMessage' => 'app.worship.validation.subtheme.max_length',
                     ]),
                 ],
             ])
             ->add('speaker', TextType::class, [
-                'label' => 'Prédicateur',
+                'label' => 'app.worship.form.speaker.label',
                 'required' => false,
-                'attr' => ['placeholder' => 'Ex: Pasteur André Martin'],
+                'attr' => ['placeholder' => 'app.worship.form.speaker.placeholder'],
                 'constraints' => [
                     new Length([
                         'max' => 255,
-                        'maxMessage' => 'Le nom du prédicateur ne peut pas dépasser {{ limit }} caractères.',
+                        'maxMessage' => 'app.worship.validation.speaker.max_length',
                     ]),
                 ],
             ])
             ->add('speakerPhotoFile', VichFileType::class, [
-                'label' => 'Photo du prédicateur',
+                'label' => 'app.worship.form.speakerPhoto.label',
                 'required' => false,
                 'allow_delete' => true,
-                'delete_label' => 'Supprimer la photo',
+                'delete_label' => 'app.worship.form.speakerPhoto.delete_label',
                 'download_uri' => false,
                 'attr' => [
                     'class' => 'form-control-file',
                     'accept' => 'image/*',
                 ],
-                'help' => 'Formats acceptés: JPG, PNG. Taille max: 2Mo',
+                'help' => 'app.worship.form.speakerPhoto.help',
                 'constraints' => [
                     new Image([
                         'maxSize' => '2M',
                         'mimeTypes' => ['image/jpeg', 'image/jpg', 'image/png'],
-                        'mimeTypesMessage' => 'Veuillez télécharger une image valide (JPEG, JPG ou PNG)',
+                        'mimeTypesMessage' => 'app.worship.validation.speakerPhoto.invalid_image',
+                        'maxSizeMessage' => 'app.worship.validation.speakerPhoto.max_size',
                     ]),
                 ],
             ])
             ->add('leader', TextType::class, [
-                'label' => 'Modérateur',
+                'label' => 'app.worship.form.leader.label',
                 'required' => false,
-                'attr' => ['placeholder' => 'Ex: Diacre Robert Leroy'],
+                'attr' => ['placeholder' => 'app.worship.form.leader.placeholder'],
                 'constraints' => [
                     new Length([
                         'max' => 255,
-                        'maxMessage' => 'Le nom du leader ne peut pas dépasser {{ limit }} caractères.',
+                        'maxMessage' => 'app.worship.validation.leader.max_length',
                     ]),
                 ],
             ])
             ->add('leaderPhotoFile', VichFileType::class, [
-                'label' => 'Photo du modérateur',
+                'label' => 'app.worship.form.leaderPhoto.label',
                 'required' => false,
                 'allow_delete' => true,
-                'delete_label' => 'Supprimer la photo',
+                'delete_label' => 'app.worship.form.leaderPhoto.delete_label',
                 'download_uri' => false,
                 'attr' => [
                     'class' => 'form-control-file',
                     'accept' => 'image/*',
                 ],
-                'help' => 'Formats acceptés: JPG, PNG. Taille max: 2Mo',
+                'help' => 'app.worship.form.leaderPhoto.help',
                 'constraints' => [
                     new Image([
                         'maxSize' => '2M',
                         'mimeTypes' => ['image/jpeg', 'image/jpg', 'image/png'],
-                        'mimeTypesMessage' => 'Veuillez télécharger une image valide (JPEG, JPG ou PNG)',
+                        'mimeTypesMessage' => 'app.worship.validation.speakerPhoto.invalid_image',
+                        'maxSizeMessage' => 'app.worship.validation.speakerPhoto.max_size',
                     ]),
                 ],
             ])
             ->add('description', TextareaType::class, [
-                'label' => 'Description',
+                'label' => 'app.worship.form.description.label',
                 'required' => false,
-                'attr' => ['rows' => 4, 'placeholder' => 'Décrivez le contenu et les objectifs du culte...'],
+                'attr' => ['rows' => 4, 'placeholder' => 'app.worship.form.description.placeholder'],
             ])
         ;
 
         if (!$options['creation_mode']) {
             $builder->add('estimatedMembers', IntegerType::class, [
-                'label' => 'Nombre estimé de participants',
+                'label' => 'app.worship.form.estimatedMembers.label',
                 'required' => true,
                 'attr' => [
                     'min' => 1,
-                    'placeholder' => 'Ex: 100',
+                    'placeholder' => 'app.worship.form.estimatedMembers.placeholder',
                 ],
                 'constraints' => [
                     new NotBlank([
-                        'message' => 'Veuillez saisir le nombre estimé de participants.',
+                        'message' => 'app.worship.validation.estimatedMembers.not_blank',
                     ]),
                     new Type([
                         'type' => 'integer',
-                        'message' => 'Veuillez saisir un nombre entier.',
+                        'message' => 'app.worship.validation.estimatedMembers.type_integer',
                     ]),
                     new GreaterThanOrEqual([
                         'value' => 1,
-                        'message' => 'Le nombre doit être au moins égal à 1.',
+                        'message' => 'app.worship.validation.estimatedMembers.min_value',
                     ]),
                 ],
             ]);
@@ -190,7 +210,7 @@ class WorshipType extends AbstractType
         $today = new \DateTime($now->format('Y-m-d'));
 
         if ($value < $today) {
-            $context->buildViolation('La date de début ne peut pas être antérieure à aujourd\'hui')
+            $context->buildViolation('app.worship.validation.startDate.past_date')
                 ->addViolation();
         }
     }
@@ -208,7 +228,7 @@ class WorshipType extends AbstractType
         }
 
         if ($value <= $startDate) {
-            $context->buildViolation('La date de fin doit être supérieure à la date de début')
+            $context->buildViolation('app.worship.validation.endDate.invalid_end_date')
                 ->addViolation();
         }
     }
@@ -218,6 +238,7 @@ class WorshipType extends AbstractType
         $resolver->setDefaults([
             'data_class' => Worship::class,
             'creation_mode' => false,
+            'translation_domain' => 'messages',
         ]);
     }
 }

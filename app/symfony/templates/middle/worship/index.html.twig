@@ -5,102 +5,99 @@
 {% endblock %}
 
 {% block content %}
-<div class="worship">
+    <div class="worship">
 
         <div class="row">
             {{ include('layouts/_flash_messages.html.twig') }}
         </div>
 
-    <div class="worship__header">
-        <h1 class="worship__title">{{ 'worship.index.title'|trans }}</h1>
-        <div class="worship__header-actions">
-            <div class="worship__sort-options">
-                <span>Trier par:
-                </span>
-                <a href="{{ path('app_middle_worship_index', app.request.query.all|merge({sort: 'w.startDate', direction: 'asc'})) }}" class="worship__sort-link {{ app.request.query.get('sort') == 'w.startDate' and app.request.query.get('direction') == 'asc' ? 'active' : '' }}">
-                    <i class="fa fa-calendar"></i>
-                    Date
-                    <i class="fa fa-arrow-up"></i>
-                </a>
-                <a href="{{ path('app_middle_worship_index', app.request.query.all|merge({sort: 'w.startDate', direction: 'desc'})) }}" class="worship__sort-link {{ app.request.query.get('sort') == 'w.startDate' and app.request.query.get('direction') == 'desc' ? 'active' : '' }}">
-                    <i class="fa fa-calendar"></i>
-                    Date
-                    <i class="fa fa-arrow-down"></i>
-                </a>
-                <a href="{{ path('app_middle_worship_index', app.request.query.all|merge({sort: 'w.createdAt', direction: 'desc'})) }}" class="worship__sort-link {{ (app.request.query.get('sort') == 'w.createdAt' or app.request.query.get('sort') == null) and app.request.query.get('direction') == 'desc' ? 'active' : '' }}">
-                    <i class="fa fa-clock"></i>
-                    Ajout récent
-                </a>
-            </div>
-            <a class="worship__add-button" href="{{ path('app_middle_worship_new') }}">
-                <i class="fa fa-plus-circle"></i>
-
-            </a>
-        </div>
-    </div>
-
-    <div class="worship__filters">
-        <a href="{{ path('app_middle_worship_index') }}" class="worship__filter {{ not (app.request.query.has('upcoming') or app.request.query.has('ongoing') or app.request.query.has('past') or app.request.query.has('thisMonth') or app.request.query.has('myWorships')) ? 'worship__filter--active' : '' }}">
-            <i class="fa fa-list"></i>
-            Tous les cultes
-        </a>
-        <a href="{{ path('app_middle_worship_index', {ongoing: '1'}) }}" class="worship__filter {{ app.request.query.has('ongoing') ? 'worship__filter--active' : '' }}">
-            <i class="fa fa-play-circle"></i>
-            En cours
-        </a>
-        <a href="{{ path('app_middle_worship_index', {upcoming: '1'}) }}" class="worship__filter {{ app.request.query.has('upcoming') ? 'worship__filter--active' : '' }}">
-            <i class="fa fa-calendar-alt"></i>
-            À venir
-        </a>
-        <a href="{{ path('app_middle_worship_index', {past: '1'}) }}" class="worship__filter {{ app.request.query.has('past') ? 'worship__filter--active' : '' }}">
-            <i class="fa fa-history"></i>
-            Passés
-        </a>
-        <a href="{{ path('app_middle_worship_index', {thisMonth: '1'}) }}" class="worship__filter {{ app.request.query.has('thisMonth') ? 'worship__filter--active' : '' }}">
-            <i class="fa fa-calendar-check"></i>
-            Ce mois
-        </a>
-        <a href="{{ path('app_middle_worship_index', {myWorships: '1'}) }}" class="worship__filter {{ app.request.query.has('myWorships') ? 'worship__filter--active' : '' }}">
-            <i class="fa fa-user-check"></i>
-            Mes cultes
-        </a>
-        <div class="worship__search ml-auto">
-            <form method="get" action="{{ path('app_middle_worship_index') }}" class="worship__search-form">
-                <div class="input-group">
-                    <input type="text" name="search" class="form-control form-control-sm" placeholder="Rechercher..." value="{{ app.request.query.get('search') }}">
-                    <div class="input-group-append">
-                        <button type="submit" class="btn btn-sm btn-primary">
-                            <i class="fa fa-search"></i>
-                        </button>
-                    </div>
+        <div class="worship__header">
+            <h1 class="worship__title">{{ 'app.worship.index.title'|trans }}</h1>
+            <div class="worship__header-actions">
+                <div class="worship__sort-options">
+                    <span>{{ 'app.worship.index.sort_by'|trans }}
+                    </span>
+                    <a href="{{ path('app_middle_worship_index', app.request.query.all|merge({sort: 'w.startDate', direction: 'asc'})) }}" class="worship__sort-link {{ app.request.query.get('sort') == 'w.startDate' and app.request.query.get('direction') == 'asc' ? 'active' : '' }}">
+                        <i class="fa fa-calendar"></i>
+                        {{ 'app.worship.index.date_asc'|trans }}
+                    </a>
+                    <a href="{{ path('app_middle_worship_index', app.request.query.all|merge({sort: 'w.startDate', direction: 'desc'})) }}" class="worship__sort-link {{ app.request.query.get('sort') == 'w.startDate' and app.request.query.get('direction') == 'desc' ? 'active' : '' }}">
+                        <i class="fa fa-calendar"></i>
+                        {{ 'app.worship.index.date_desc'|trans }}
+                    </a>
+                    <a href="{{ path('app_middle_worship_index', app.request.query.all|merge({sort: 'w.createdAt', direction: 'desc'})) }}" class="worship__sort-link {{ (app.request.query.get('sort') == 'w.createdAt' or app.request.query.get('sort') == null) and app.request.query.get('direction') == 'desc' ? 'active' : '' }}">
+                        <i class="fa fa-clock"></i>
+                        {{ 'app.worship.index.recent'|trans }}
+                    </a>
                 </div>
-            </form>
-        </div>
-    </div>
+                <a class="worship__add-button" href="{{ path('app_middle_worship_new') }}">
+                    <i class="fa fa-plus-circle"></i>
 
-    <div class="worship__grid">
-        {% for worship in worships %}
-            {{ include('middle/worship/_worship_card.html.twig', {worship: worship}) }}
-        {% else %}
-            <div class="worship__empty">
-                <i class="fa fa-church worship__empty-icon"></i>
-                <h3>Aucun culte trouvé</h3>
-                <p>{{ 'app.records.empty'|trans }}</p>
-                <p>Commencez par créer un nouveau culte en cliquant sur le bouton "Nouveau"</p>
+                </a>
             </div>
-        {% endfor %}
-    </div>
+        </div>
 
-    <!-- Pagination -->
-    <div class="text-center mt-4">
-        <div class="pagination-custom d-inline-block">
-            {{ knp_pagination_render(worships, 'pagination/custom_pagination.html.twig') }}
+        <div class="worship__filters">
+            <a href="{{ path('app_middle_worship_index') }}" class="worship__filter {{ not (app.request.query.has('upcoming') or app.request.query.has('ongoing') or app.request.query.has('past') or app.request.query.has('thisMonth') or app.request.query.has('myWorships')) ? 'worship__filter--active' : '' }}">
+                <i class="fa fa-list"></i>
+                {{ 'app.worship.index.all'|trans }}
+            </a>
+            <a href="{{ path('app_middle_worship_index', {ongoing: '1'}) }}" class="worship__filter {{ app.request.query.has('ongoing') ? 'worship__filter--active' : '' }}">
+                <i class="fa fa-play-circle"></i>
+                {{ 'app.worship.index.ongoing'|trans }}
+            </a>
+            <a href="{{ path('app_middle_worship_index', {upcoming: '1'}) }}" class="worship__filter {{ app.request.query.has('upcoming') ? 'worship__filter--active' : '' }}">
+                <i class="fa fa-calendar-alt"></i>
+                {{ 'app.worship.index.upcoming'|trans }}
+            </a>
+            <a href="{{ path('app_middle_worship_index', {past: '1'}) }}" class="worship__filter {{ app.request.query.has('past') ? 'worship__filter--active' : '' }}">
+                <i class="fa fa-history"></i>
+                {{ 'app.worship.index.past'|trans }}
+            </a>
+            <a href="{{ path('app_middle_worship_index', {thisMonth: '1'}) }}" class="worship__filter {{ app.request.query.has('thisMonth') ? 'worship__filter--active' : '' }}">
+                <i class="fa fa-calendar-check"></i>
+                {{ 'app.worship.index.this_month'|trans }}
+            </a>
+            <a href="{{ path('app_middle_worship_index', {myWorships: '1'}) }}" class="worship__filter {{ app.request.query.has('myWorships') ? 'worship__filter--active' : '' }}">
+                <i class="fa fa-user-check"></i>
+                {{ 'app.worship.index.my_worships'|trans }}
+            </a>
+            <div class="worship__search ml-auto">
+                <form method="get" action="{{ path('app_middle_worship_index') }}" class="worship__search-form">
+                    <div class="input-group">
+                        <input type="text" name="search" class="form-control form-control-sm" placeholder="{{ 'app.worship.index.search'|trans }}" value="{{ app.request.query.get('search') }}">
+                        <div class="input-group-append">
+                            <button type="submit" class="btn btn-sm btn-primary">
+                                <i class="fa fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="worship__grid">
+            {% for worship in worships %}
+                {{ include('middle/worship/_worship_card.html.twig', {worship: worship}) }}
+            {% else %}
+                <div class="worship__empty">
+                    <i class="fa fa-church worship__empty-icon"></i>
+                    <h3>{{ 'app.worship.index.empty'|trans }}</h3>
+                    <p>{{ 'app.worship.index.start_creating'|trans }}</p>
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- Pagination -->
+        <div class="text-center mt-4">
+            <div class="pagination-custom d-inline-block">
+                {{ knp_pagination_render(worships, 'pagination/custom_pagination.html.twig') }}
+            </div>
         </div>
     </div>
-</div>
 
 {% endblock %}
 
 {% block javascripts %}
-<script src="{{ asset('js/worship.js') }}"></script>
+    <script src="{{ asset('js/worship.js') }}"></script>
 {% endblock %}

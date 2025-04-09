@@ -3,7 +3,7 @@
     <div class="col-md-3">
         <div class="form-group">
             {{ form_label(formInvite.firstName) }}
-            {{ form_widget(formInvite.firstName, {attr: {class: formInvite.firstName.vars.valid ? 'form-control' : 'form-control is-invalid', placeholder: 'Prénom'}}) }}
+            {{ form_widget(formInvite.firstName, {attr: {class: formInvite.firstName.vars.valid ? 'form-control' : 'form-control is-invalid', placeholder: 'app.worship.invite.form.firstName.placeholder'|trans}}) }}
             {% if not formInvite.firstName.vars.valid %}
                 <div class="form-error-message">
                     <i class="fa fa-exclamation-circle"></i>
@@ -15,7 +15,7 @@
     <div class="col-md-3">
         <div class="form-group">
             {{ form_label(formInvite.lastName) }}
-            {{ form_widget(formInvite.lastName, {attr: {class: formInvite.lastName.vars.valid ? 'form-control' : 'form-control is-invalid', placeholder: 'Nom de famille'}}) }}
+            {{ form_widget(formInvite.lastName, {attr: {class: formInvite.lastName.vars.valid ? 'form-control' : 'form-control is-invalid', placeholder: 'app.worship.invite.form.lastName.placeholder'|trans}}) }}
             {% if not formInvite.lastName.vars.valid %}
                 <div class="form-error-message">
                     <i class="fa fa-exclamation-circle"></i>
@@ -27,7 +27,7 @@
     <div class="col-md-4">
         <div class="form-group">
             {{ form_label(formInvite.email) }}
-            {{ form_widget(formInvite.email, {attr: {class: formInvite.email.vars.valid ? 'form-control' : 'form-control is-invalid', placeholder: 'email@exemple.com'}}) }}
+            {{ form_widget(formInvite.email, {attr: {class: formInvite.email.vars.valid ? 'form-control' : 'form-control is-invalid', placeholder: 'app.worship.invite.form.email.placeholder'|trans}}) }}
             {% if not formInvite.email.vars.valid %}
                 <div class="form-error-message">
                     <i class="fa fa-exclamation-circle"></i>
@@ -39,7 +39,7 @@
     <div class="col-md-2 d-flex align-items-end">
         <button type="submit" class="btn btn-worship-primary w-100">
             <i class="fa fa-paper-plane"></i>
-            {{ button_label|default('Inviter') }}
+            {{ button_label|default('app.worship.invite.form.submit'|trans) }}
         </button>
     </div>
 </div>
@@ -60,7 +60,7 @@
     <div class="col-md-3">
         <div class="form-group">
             {{ form_label(formInvite.phone) }}
-            {{ form_widget(formInvite.phone, {attr: {class: formInvite.phone.vars.valid ? 'form-control' : 'form-control is-invalid', placeholder: 'Téléphone'}}) }}
+            {{ form_widget(formInvite.phone, {attr: {class: formInvite.phone.vars.valid ? 'form-control' : 'form-control is-invalid', placeholder: 'app.worship.invite.form.phone.placeholder'|trans}}) }}
             {% if not formInvite.phone.vars.valid %}
                 <div class="form-error-message">
                     <i class="fa fa-exclamation-circle"></i>

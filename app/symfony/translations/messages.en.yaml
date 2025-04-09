@@ -1,4 +1,130 @@
 app:
+    worship:
+        flash:
+            create:
+                success: "Worship has been created successfully"
+            update:
+                success: "Worship has been updated successfully"
+            delete:
+                success: "Worship has been deleted successfully"
+        error:
+            unauthorized: "You don't have permission to modify this worship"
+            participants_invalid: "The number of participants must be at least 1"
+            update_failed: "An error occurred during the update: %message%"
+            data_retrieval: "An error occurred while retrieving data: %message%"
+        form:
+            name:
+                label: "Worship Name"
+                placeholder: "Ex: Sunday Service"
+            subtitle:
+                label: "Subtitle"
+                placeholder: "Ex: Special Celebration"
+            startDate:
+                label: "Start Date and Time"
+                help: "Start date and time of the worship"
+            endDate:
+                label: "End Date and Time"
+                help: "End date and time of the worship"
+            theme:
+                label: "Theme"
+                placeholder: "Ex: Faith and Perseverance"
+            subtheme:
+                label: "Subtheme"
+                placeholder: "Ex: Building on the Rock"
+            speaker:
+                label: "Speaker"
+                placeholder: "Ex: Pastor Andrew Martin"
+            speakerPhoto:
+                label: "Speaker Photo"
+                delete_label: "Remove Photo"
+                help: "Accepted formats: JPG, PNG. Max size: 2MB"
+                current: "Current photo:"
+            leader:
+                label: "Moderator"
+                placeholder: "Ex: Deacon Robert Leroy"
+            leaderPhoto:
+                label: "Moderator Photo"
+                delete_label: "Remove Photo"
+                help: "Accepted formats: JPG, PNG. Max size: 2MB"
+                current: "Current photo:"
+            description:
+                label: "Description"
+                placeholder: "Describe the content and objectives of the worship service..."
+            estimatedMembers:
+                label: "Estimated Number of Participants"
+                placeholder: "Ex: 100"
+                help: "Estimated number of expected participants (min:1)"
+            submit: "Save"
+            reset: "Reset"
+        index:
+            title: "Worship Management"
+            sort_by: "Sort by:"
+            date_asc: "Date ↑"
+            date_desc: "Date ↓"
+            recent: "Recently Added"
+            all: "All Worships"
+            ongoing: "Ongoing"
+            upcoming: "Upcoming"
+            past: "Past"
+            this_month: "This Month"
+            my_worships: "My Worships"
+            search: "Search..."
+            empty: "No worship found"
+            
+            start_creating: "Start by creating a new worship by clicking the \"New\" button"
+        add:
+            title: "New Worship"
+            instructions: "Please fill in the information to create a new worship"
+        edit:
+            title: "Edit Worship"
+        sections:
+            general: "General Information"
+            theme: "Theme"
+            participants: "Participants"
+        badge:
+            ongoing: "Ongoing"
+            completed: "Completed"
+            soon: "Soon"
+            planned: "Planned"
+        invite:
+            title: "Worship Invitations"
+            form:
+                firstName:
+                    label: "First Name"
+                    placeholder: "First Name"
+                lastName:
+                    label: "Last Name"
+                    placeholder: "Last Name"
+                email:
+                    label: "Email"
+                    placeholder: "email@example.com"
+                gender:
+                    label: "Gender"
+                phone:
+                    label: "Phone"
+                    placeholder: "Phone number"
+                role:
+                    label: "Role"
+                type:
+                    label: "Invitation Type"
+                submit: "Invite"
+        card:
+            regular_worship: "Regular Worship"
+            speaker: "Speaker"
+            leader: "Leader"
+            not_specified: "N/A"
+            see_more: "See more"
+        popover:
+            details: "Details"
+            theme: "Theme"
+            subtheme: "Subtheme"
+            description: "Description"
+            participants: "Participants"
+            add_participants: "Add Participants"
+            number_placeholder: "Number"
+            edit: "Edit"
+            invite: "Invite"
+
     donation:
         title: "Donation Management"
         list: "Donation Management"
