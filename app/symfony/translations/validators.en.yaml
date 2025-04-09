@@ -53,3 +53,36 @@ app:
                 required: "Role is required"
             type:
                 required: "Invitation type is required"
+                
+    worship:
+        validation:
+            name:
+                not_blank: "Worship name cannot be empty"
+                min_length: "Worship name must be at least {{ limit }} characters long"
+                max_length: "Worship name cannot exceed {{ limit }} characters"
+            subtitle:
+                max_length: "Subtitle cannot exceed {{ limit }} characters"
+            startDate:
+                not_blank: "Start date is required"
+                past_date: "Start date cannot be earlier than today"
+            endDate:
+                not_blank: "End date is required"
+                invalid_end_date: "End date must be greater than start date"
+            theme:
+                max_length: "Theme cannot exceed {{ limit }} characters"
+            subtheme:
+                max_length: "Subtheme cannot exceed {{ limit }} characters"
+            speaker:
+                max_length: "Speaker name cannot exceed {{ limit }} characters"
+            speakerPhoto:
+                invalid_image: "Please upload a valid image (JPEG, JPG or PNG)"
+                max_size: "Image size should not exceed {{ limit }}MB"
+            leader:
+                max_length: "Leader name cannot exceed {{ limit }} characters"
+            leaderPhoto:
+                invalid_image: "Please upload a valid image (JPEG, JPG or PNG)"
+                max_size: "Image size should not exceed {{ limit }}MB"
+            estimatedMembers:
+                not_blank: "Please enter the estimated number of participants"
+                type_integer: "Please enter an integer"
+                min_value: "The number must be at least {{ limit }}"

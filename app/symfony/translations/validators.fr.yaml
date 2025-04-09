@@ -53,4 +53,37 @@ app:
                 required: "Le rôle est obligatoire"
             type:
                 required: "Le type d'invitation est obligatoire"
+                
+    worship:
+        validation:
+            name:
+                not_blank: "Le nom du culte ne peut pas être vide"
+                min_length: "Le nom du culte doit contenir au moins {{ limit }} caractères"
+                max_length: "Le nom du culte ne peut pas dépasser {{ limit }} caractères"
+            subtitle:
+                max_length: "Le sous-titre ne peut pas dépasser {{ limit }} caractères"
+            startDate:
+                not_blank: "La date de début est requise"
+                past_date: "La date de début ne peut pas être antérieure à aujourd'hui"
+            endDate:
+                not_blank: "La date de fin est requise"
+                invalid_end_date: "La date de fin doit être supérieure à la date de début"
+            theme:
+                max_length: "Le thème ne peut pas dépasser {{ limit }} caractères"
+            subtheme:
+                max_length: "Le sous-thème ne peut pas dépasser {{ limit }} caractères"
+            speaker:
+                max_length: "Le nom du prédicateur ne peut pas dépasser {{ limit }} caractères"
+            speakerPhoto:
+                invalid_image: "Veuillez télécharger une image valide (JPEG, JPG ou PNG)"
+                max_size: "L'image ne doit pas dépasser {{ limit }}Mo"
+            leader:
+                max_length: "Le nom du modérateur ne peut pas dépasser {{ limit }} caractères"
+            leaderPhoto:
+                invalid_image: "Veuillez télécharger une image valide (JPEG, JPG ou PNG)"
+                max_size: "L'image ne doit pas dépasser {{ limit }}Mo"
+            estimatedMembers:
+                not_blank: "Veuillez saisir le nombre estimé de participants"
+                type_integer: "Veuillez saisir un nombre entier"
+                min_value: "Le nombre doit être au moins égal à {{ limit }}"
         
