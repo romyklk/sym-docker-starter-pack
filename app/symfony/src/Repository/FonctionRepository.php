@@ -24,10 +24,15 @@ class FonctionRepository extends ServiceEntityRepository
      */
     public function findByCategory(?CategoryFonction $categoryFonction = null): array
     {
-        if (null === $categoryFonction) {
-            return $this->findBy([], ['name' => 'ASC']);
+        $queryBuilder = $this->createQueryBuilder(self::ALIAS)
+            ->orderBy(self::ALIAS.'.name', 'ASC');
+
+        if (null !== $categoryFonction) {
+            $queryBuilder
+                ->andWhere(self::ALIAS.'.category = :category')
+                ->setParameter('category', $categoryFonction);
         }
 
-        return $this->findBy(['category' => $categoryFonction], ['name' => 'ASC']);
+        return $queryBuilder->getQuery()->getResult();
     }
 }
