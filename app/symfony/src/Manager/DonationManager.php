@@ -66,7 +66,7 @@ class DonationManager extends BaseManager
         $this->entityManager->persist($donation);
         $this->entityManager->flush();
 
-        $this->flashMessageService->addFlashMessage('success', 'donation.flashMessage.create');
+        $this->flashMessageService->addFlashMessage('success', 'app.donation.flashMessage.create');
     }
 
     public function edit(Donation $donation): void
@@ -74,7 +74,7 @@ class DonationManager extends BaseManager
         $this->entityManager->persist($donation);
         $this->entityManager->flush();
 
-        $this->flashMessageService->addFlashMessage('success', 'donation.flashMessage.edit');
+        $this->flashMessageService->addFlashMessage('success', 'app.donation.flashMessage.edit');
     }
 
     public function delete(Donation $donation): void
@@ -82,6 +82,6 @@ class DonationManager extends BaseManager
         $this->entityManager->remove($donation);
         $this->entityManager->flush();
 
-        $this->flashMessageService->addFlashMessage('success', 'donation.flashMessage.delete');
+        $this->flashMessageService->addFlashMessage('success', 'app.donation.flashMessage.delete');
     }
 }

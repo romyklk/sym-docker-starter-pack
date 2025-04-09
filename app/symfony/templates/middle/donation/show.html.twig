@@ -1,560 +1,7 @@
 {% extends 'base_app.html.twig' %}
 
-{% block title %}Détails du don
-{% endblock %}
-
-{% block stylesheets %}
-    {{ parent() }}
-    <style>
-        /* Styles spécifiques à la page de détails de donation */
-        .donation__form-page {
-            background-color: var(--gray-bg);
-            padding: 2rem 1rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .donation__form-page::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 5px;
-            background: var(--primary-gradient);
-        }
-
-        .donation__form-header {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: flex-end;
-            position: relative;
-        }
-
-        .donation__form-page-title {
-            color: var(--primary);
-            font-size: 1.8rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-            display: flex;
-            align-items: center;
-        }
-
-        .donation__form-page-title i {
-            margin-right: 12px;
-            background: var(--primary-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            font-size: 1.5rem;
-        }
-
-        .donation__form-page-title-underline {
-            width: 80px;
-            height: 3px;
-            background: var(--primary-gradient);
-            margin-bottom: 1rem;
-            border-radius: 3px;
-        }
-
-        .donation__form-page-subtitle {
-            font-size: 1rem;
-            margin-bottom: 0;
-            display: flex;
-            align-items: center;
-        }
-
-        .donation__form-page-subtitle i {
-            color: var(--secondary);
-            margin-right: 8px;
-        }
-
-        .donation__form-page-card {
-            border: none;
-            box-shadow: var(--shadow-sm);
-            transition: var(--transition);
-            overflow: hidden;
-        }
-
-        .donation__form-detail {
-            padding: 0.5rem;
-        }
-
-        .donation__form-detail-group {
-            margin-bottom: 2rem;
-            padding: 1.25rem;
-            background-color: #ffffff;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
-            transition: var(--transition);
-            border-radius: var(--radius-md);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .donation__form-detail-group::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            height: 100%;
-            width: 4px;
-            background: var(--budget-gradient-primary);
-            opacity: 0;
-            transition: var(--transition);
-        }
-
-        .donation__form-detail-group:hover {
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-        }
-
-        .donation__form-detail-group:hover::after {
-            opacity: 1;
-        }
-
-        .donation__form-detail-title {
-            font-size: 1.25rem;
-            font-weight: 600;
-            color: var(--primary);
-            margin-bottom: 1.25rem;
-            padding-bottom: 0.75rem;
-            border-bottom: 1px solid var(--border-light);
-            display: flex;
-            align-items: center;
-        }
-
-        .donation__form-detail-title i {
-            margin-right: 10px;
-            opacity: 0.8;
-        }
-
-        .donation__form-detail-item {
-            display: flex;
-            flex-direction: column;
-            margin-bottom: 1rem;
-            padding: 0.95rem;
-            background-color: rgba(240, 241, 245, 0.4);
-            border-radius: var(--radius-sm);
-            transition: var(--transition);
-            border-left: 3px solid transparent;
-        }
-
-        .donation__form-detail-item:hover {
-            background-color: rgba(240, 241, 245, 0.8);
-            border-left: 3px solid var(--primary);
-        }
-
-        .donation__form-detail-label {
-            color: var(--text-muted);
-            font-weight: 600;
-            font-size: 0.85rem;
-            margin-bottom: 0.35rem;
-            display: flex;
-            align-items: center;
-        }
-
-        .donation__form-detail-label i {
-            margin-right: 8px;
-            font-size: 0.9rem;
-            color: var(--primary);
-        }
-
-        .donation__form-detail-value {
-            font-size: 1.05rem;
-            color: var(--text-dark);
-        }
-
-        .donation__form-detail-value--amount {
-            color: var(--success);
-            font-weight: 700;
-            font-size: 1.25rem;
-            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
-        }
-
-        .donation__form-detail-value--note {
-            font-style: italic;
-            color: var(--text-muted);
-            padding: 0.75rem;
-            border-left: 3px solid var(--light);
-            background: rgba(240, 241, 245, 0.5);
-            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-            position: relative;
-        }
-
-        .donation__form-detail-value--note:before {
-            content: '\f10d';
-            font-family: 'Font Awesome 5 Free';
-            font-weight: 900;
-            position: absolute;
-            top: 0;
-            left: 5px;
-            color: rgba(0, 0, 0, 0.05);
-            font-size: 1.5rem;
-        }
-
-        .donation__form-detail-badge {
-            display: inline-block;
-            padding: 0.45em 0.85em;
-            font-size: 0.85em;
-            font-weight: 600;
-            line-height: 1;
-            text-align: center;
-            white-space: nowrap;
-            vertical-align: baseline;
-            border-radius: 30px;
-            background: var(--budget-gradient-primary);
-            color: white;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-            transition: var(--transition);
-        }
-
-        .donation__form-detail-badge:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-        }
-
-        .donation__form-detail-badge--primary {
-            background: var(--budget-gradient-primary);
-        }
-
-        .donation__form-detail-badge--accent {
-            background: var(--budget-gradient-secondary);
-        }
-
-        .donation__form-detail-badge--neutral {
-            background: var(--gray);
-            color: white;
-        }
-
-        .donation__form-actions {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            padding-top: 1rem;
-        }
-
-        .donation__form-actions-group {
-            display: flex;
-            align-items: center;
-            margin-bottom: 1rem;
-        }
-
-        .donation__form-back-btn {
-            color: var(--gray);
-            border: 1px solid var(--gray-light);
-            background-color: white;
-            border-radius: var(--radius);
-            transition: var(--transition);
-            padding: 0.65rem 1.25rem;
-            font-weight: 500;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
-        }
-
-        .donation__form-back-btn:hover {
-            background-color: var(--gray);
-            color: white;
-            text-decoration: none;
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-        }
-
-        .donation__form-edit-btn {
-            color: white;
-            border: none;
-            background: var(--primary-gradient);
-            border-radius: var(--radius);
-            transition: var(--transition);
-            padding: 0.65rem 1.25rem;
-            font-weight: 500;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-        }
-
-        .donation__form-edit-btn:hover {
-            opacity: 0.95;
-            transform: translateY(-2px);
-            color: white;
-            text-decoration: none;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
-        }
-
-        .donation__form-delete-btn {
-            color: white;
-            border: none;
-            background-color: var(--danger);
-            border-radius: var(--radius);
-            transition: var(--transition);
-            padding: 0.65rem 1.5rem;
-            font-weight: 500;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-        }
-
-        .donation__form-delete-btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: rgba(255, 255, 255, 0.1);
-            transition: all 0.6s ease;
-        }
-
-        .donation__form-delete-btn:hover {
-            opacity: 0.95;
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
-            color: white;
-        }
-
-        .donation__form-delete-btn:hover::before {
-            left: 100%;
-        }
-
-        @media(min-width: 768px) {
-            .donation__form-page {
-                padding: 2.5rem;
-            }
-
-            .donation__form-detail-item {
-                flex-direction: row;
-                align-items: center;
-            }
-
-            .donation__form-detail-label {
-                min-width: 150px;
-                margin-bottom: 0;
-            }
-
-            .donation__form-header {
-                align-items: center;
-            }
-
-            .donation__form-page-title {
-                font-size: 2.25rem;
-            }
-
-            .donation__form-actions-group {
-                margin-bottom: 0;
-            }
-        }
-
-        @media(min-width: 992px) {
-            .donation__form-detail-group {
-                height: 100%;
-            }
-
-            .donation__form-page-title-underline {
-                width: 100px;
-            }
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .donation__form-header,
-        .donation__form-page-card {
-            animation: fadeInUp 0.6s ease-out;
-        }
-
-        .donation__form-detail-group {
-            animation: fadeInUp 0.8s ease-out;
-        }
-
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-color: rgba(23, 25, 35, 0.75);
-            backdrop-filter: blur(4px);
-            z-index: 1050;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .modal-overlay.show {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .modal-container {
-            background-color: #fff;
-            width: 80%;
-            max-width: 480px;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-            transform: translateY(24px) scale(0.98);
-            opacity: 0;
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .modal-overlay.show .modal-container {
-            transform: translateY(0) scale(1);
-            opacity: 1;
-        }
-
-        .modal-icon {
-            display: flex;
-            justify-content: center;
-            margin-bottom: -2rem;
-            position: relative;
-            z-index: 2;
-        }
-
-        .modal-icon-circle {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: linear-gradient(45deg, #ff6b6b, #cc0000);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            box-shadow: 0 10px 20px rgba(204, 0, 0, 0.3);
-            border: 4px solid #fff;
-        }
-
-        .modal-icon-circle i {
-            font-size: 1.5rem;
-            color: white;
-        }
-
-        .modal-content {
-            padding: 2rem 1rem 1rem;
-        }
-
-        .modal-title {
-            font-size: 1rem;
-            font-weight: 700;
-            text-align: center;
-            margin-bottom: .5rem;
-            color: #2d3748;
-        }
-
-        .modal-message {
-            text-align: center;
-            font-size: 1rem;
-            line-height: 1.6;
-            color: #4a5568;
-            margin-bottom: 1rem;
-        }
-
-        .modal-amount {
-            font-size: 1rem;
-            font-weight: 700;
-            color: #cc0000;
-            text-align: center;
-            margin: .5rem 0;
-        }
-
-        .modal-warning {
-            background-color: #fff5f5;
-            border-left: 4px solid #cc0000;
-            padding: 0.75rem 1rem;
-            font-size: 0.95rem;
-            color: #63171b;
-            margin: .5rem 0;
-            border-radius: 0 4px 4px 0;
-        }
-
-        .modal-warning i {
-            margin-right: 0.5rem;
-        }
-
-        .modal-actions {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            margin-top: .1rem;
-            padding-top: .5rem;
-        }
-
-        .modal-btn-cancel {
-            background-color: transparent;
-            color: #4a5568;
-            border: 1px solid #e2e8f0;
-            padding: 0.75rem 1.5rem;
-            border-radius: 6px;
-            font-weight: 600;
-            font-size: 0.95rem;
-            transition: all 0.2s;
-            cursor: pointer;
-        }
-
-        .modal-btn-cancel:hover {
-            background-color: #f7fafc;
-            color: #2d3748;
-            border-color: #cbd5e0;
-        }
-
-        .modal-btn-confirm {
-            background: linear-gradient(45deg, #ff6b6b, #cc0000);
-            color: white;
-            border: none;
-            padding: 0.75rem 1.5rem;
-            border-radius: 6px;
-            font-weight: 600;
-            font-size: 0.95rem;
-            transition: all 0.2s;
-            cursor: pointer;
-            box-shadow: 0 4px 6px rgba(204, 0, 0, 0.25);
-        }
-
-        .modal-btn-confirm:hover {
-            box-shadow: 0 6px 12px rgba(204, 0, 0, 0.3);
-            transform: translateY(-2px);
-        }
-
-        .modal-btn-confirm i {
-            margin-right: 0.5rem;
-        }
-
-        .modal-pulse {
-            animation: modalPulse 2s infinite;
-        }
-
-        @keyframes modalPulse {
-            0% {
-                box-shadow: 0 0 0 0 rgba(204, 0, 0, 0.4);
-            }
-            70% {
-                box-shadow: 0 0 0 10px rgba(204, 0, 0, 0);
-            }
-            100% {
-                box-shadow: 0 0 0 0 rgba(204, 0, 0, 0);
-            }
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .animate-fadeIn {
-            animation: fadeIn 0.3s ease-out;
-        }
-    </style>
+{% block title %}
+    {{ 'app.donation.show.title'|trans }}
 {% endblock %}
 
 {% block content %}
@@ -567,24 +14,24 @@
             <div class="col-md-8">
                 <h1 class="donation__form-page-title">
                     <i class="fas fa-hand-holding-heart"></i>
-                    Détails du don
+                    {{ 'app.donation.show.title'|trans }}
                 </h1>
                 <div class="donation__form-page-title-underline"></div>
                 <p class="donation__form-page-subtitle text-muted">
                     <i class="fas fa-info-circle"></i>
-                    Informations détaillées sur le don de
+                    {{ 'app.donation.show.subtitle'|trans }}
                     {{ donation.name }}
                 </p>
             </div>
             <div class="col-md-4 text-right">
                 <div class="donation__form-actions-group">
-                    <a class="btn donation__form-back-btn mr-2" href="{{ path('app_middle_donation_index') }}">
+                    <a class="donation__form-back-btn mr-2" href="{{ path('app_middle_donation_index') }}">
                         <i class="fas fa-arrow-left mr-2"></i>
-                        {{ 'app.btn.back'|trans }}
+                        {{ 'app.donation.form.actions.cancel'|trans }}
                     </a>
-                    <a class="btn donation__form-edit-btn" href="{{ path('app_middle_donation_edit', {id: donation.id}) }}">
+                    <a class="donation__form-edit-btn" href="{{ path('app_middle_donation_edit', {id: donation.id}) }}">
                         <i class="fas fa-edit mr-2"></i>
-                        {{ 'app.btn.edit'|trans }}
+                        {{ 'app.donation.form.actions.update'|trans }}
                     </a>
                 </div>
             </div>
@@ -598,13 +45,13 @@
                             <div class="donation__form-detail-group">
                                 <h3 class="donation__form-detail-title">
                                     <i class="fas fa-info-circle"></i>
-                                    Informations générales
+                                    {{ 'app.donation.show.general_info'|trans }}
                                 </h3>
 
                                 <div class="donation__form-detail-item">
                                     <div class="donation__form-detail-label">
                                         <i class="fas fa-user"></i>
-                                        Donateur
+                                        {{ 'app.donation.show.donor'|trans }}
                                     </div>
                                     <div class="donation__form-detail-value">{{ donation.name }}</div>
                                 </div>
@@ -612,7 +59,7 @@
                                 <div class="donation__form-detail-item">
                                     <div class="donation__form-detail-label">
                                         <i class="fas fa-euro-sign"></i>
-                                        Montant
+                                        {{ 'app.donation.show.amount'|trans }}
                                     </div>
                                     <div class="donation__form-detail-value donation__form-detail-value--amount">
                                         {{ donation.amount|format_currency('EUR') }}
@@ -622,17 +69,17 @@
                                 <div class="donation__form-detail-item">
                                     <div class="donation__form-detail-label">
                                         <i class="fas fa-calendar-alt"></i>
-                                        Date du don
+                                        {{ 'app.donation.show.donation_date'|trans }}
                                     </div>
                                     <div class="donation__form-detail-value">
-                                        {{ donation.dateDonation ? donation.dateDonation|format_datetime('medium', 'none') : 'Non spécifiée' }}
+                                        {{ donation.dateDonation ? donation.dateDonation|format_datetime('medium', 'none') : 'app.donation.show.not_specified'|trans }}
                                     </div>
                                 </div>
 
                                 <div class="donation__form-detail-item">
                                     <div class="donation__form-detail-label">
                                         <i class="fas fa-tag"></i>
-                                        Type de don
+                                        {{ 'app.donation.show.donation_type'|trans }}
                                     </div>
                                     <div class="donation__form-detail-value">
                                         {% if donation.typeDonation %}
@@ -643,7 +90,7 @@
                                         {% else %}
                                             <span class="donation__form-detail-badge donation__form-detail-badge--neutral">
                                                 <i class="fas fa-minus-circle mr-1"></i>
-                                                Non spécifié
+                                                {{ 'app.donation.show.not_specified'|trans }}
                                             </span>
                                         {% endif %}
                                     </div>
@@ -655,23 +102,23 @@
                             <div class="donation__form-detail-group">
                                 <h3 class="donation__form-detail-title">
                                     <i class="fas fa-list-alt"></i>
-                                    Détails complémentaires
+                                    {{ 'app.donation.show.additional_details'|trans }}
                                 </h3>
 
                                 <div class="donation__form-detail-item">
                                     <div class="donation__form-detail-label">
                                         <i class="fas fa-sticky-note"></i>
-                                        Note
+                                        {{ 'app.donation.show.note'|trans }}
                                     </div>
                                     <div class="donation__form-detail-value donation__form-detail-value--note">
-                                        {{ donation.note ? donation.note : 'Aucune note' }}
+                                        {{ donation.note ? donation.note : 'app.donation.show.no_note'|trans }}
                                     </div>
                                 </div>
 
                                 <div class="donation__form-detail-item">
                                     <div class="donation__form-detail-label">
                                         <i class="fas fa-church"></i>
-                                        Culte associé
+                                        {{ 'app.donation.show.associated_worship'|trans }}
                                     </div>
                                     <div class="donation__form-detail-value">
                                         {% if donation.worship %}
@@ -682,7 +129,7 @@
                                         {% else %}
                                             <span class="donation__form-detail-badge donation__form-detail-badge--neutral">
                                                 <i class="fas fa-minus-circle mr-1"></i>
-                                                Aucun culte associé
+                                                {{ 'app.donation.show.no_worship'|trans }}
                                             </span>
                                         {% endif %}
                                     </div>
@@ -690,7 +137,7 @@
                                 <div class="donation__form-detail-item">
                                     <div class="donation__form-detail-label">
                                         <i class="fas fa-random"></i>
-                                        Type d'opération
+                                        {{ 'app.donation.show.operation_type'|trans }}
                                     </div>
 
                                     <div class="donation__form-detail-value">
@@ -702,57 +149,57 @@
                                         {% else %}
                                             <span class="donation__form-detail-badge donation__form-detail-badge--neutral">
                                                 <i class="fas fa-minus-circle mr-1"></i>
-                                                Non spécifié
+                                                {{ 'app.donation.show.not_specified'|trans }}
                                             </span>
                                         {% endif %}
                                     </div>
                                 </div>
-
                             </div>
-
                         </div>
                     </div>
                 </div>
 
                 <div class="donation__form-actions mt-4 pt-3 border-top">
-                    <button type="button" id="delete-btn-{{ donation.id }}" class="btn donation__form-delete-btn">
+                    <button type="button" id="delete-btn-{{ donation.id }}" class="donation__form-delete-btn" popovertarget="delete-popover-{{ donation.id }}">
                         <i class="fas fa-trash-alt mr-2"></i>
-                        {{ 'app.btn.delete'|trans }}
+                        {{ 'app.donation.form.actions.delete'|trans }}
                     </button>
 
-                    <div id="delete-modal-{{ donation.id }}" class="modal-overlay">
-                        <div class="modal-container">
-                            <div class="modal-icon">
-                                <div class="modal-icon-circle modal-pulse">
-                                    <i class="fas fa-exclamation-triangle"></i>
-                                </div>
+                    <div id="delete-popover-{{ donation.id }}" popover="auto" class="donation__show-modal-popover">
+                        <div class="donation__show-modal-popover-icon">
+                            <div class="donation__show-modal-popover-icon-circle">
+                                <i class="fas fa-exclamation-triangle"></i>
                             </div>
-                            <div class="modal-content">
-                                <h3 class="modal-title">Confirmer la suppression</h3>
+                        </div>
+                        <div class="donation__show-modal-popover-content">
+                            <h3 class="donation__show-modal-popover-title">{{ 'app.donation.show.delete_confirm.title'|trans }}</h3>
 
-                                <p class="modal-message">
-                                    Vous êtes sur le point de supprimer le don de <strong>{{ donation.name }}</strong>
-                                </p>
+                            <p class="donation__show-modal-popover-message">
+                                {{ 'app.donation.show.delete_confirm.message'|trans }}
+                                <strong>{{ donation.name }}</strong>
+                            </p>
 
-                                <div class="modal-amount">
-                                    {{ donation.amount|format_currency('EUR') }}
-                                </div>
+                            <div class="donation__show-modal-popover-amount">
+                                {{ donation.amount|format_currency('EUR') }}
+                            </div>
 
-                                <div class="modal-warning">
-                                    <i class="fas fa-exclamation-circle"></i>
-                                    Cette action est irréversible et ne pourra pas être annulée ultérieurement.
-                                </div>
+                            <div class="donation__show-modal-popover-warning">
+                                <i class="fas fa-exclamation-circle"></i>
+                                {{ 'app.donation.show.delete_confirm.warning'|trans }}
+                            </div>
 
-                                <div class="modal-actions">
-                                    <button type="button" class="modal-btn-cancel">Annuler</button>
-                                    <form method="post" action="{{ path('app_middle_donation_delete', {id: donation.id}) }}" id="delete-form-{{ donation.id }}">
-                                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ donation.id) }}">
-                                        <button type="submit" class="modal-btn-confirm">
-                                            <i class="fas fa-trash-alt"></i>
-                                            Confirmer
-                                        </button>
-                                    </form>
-                                </div>
+                            <div class="donation__show-modal-popover-actions">
+                                <button type="button" class="donation__show-modal-popover-btn-cancel" popovertarget="delete-popover-{{ donation.id }}" popovertargetaction="hide">
+                                    {{ 'app.donation.show.delete_confirm.cancel'|trans }}
+                                </button>
+
+                                <form method="post" action="{{ path('app_middle_donation_delete', {id: donation.id}) }}" id="delete-form-{{ donation.id }}">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ donation.id) }}">
+                                    <button type="submit" class="donation__show-modal-popover-btn-confirm">
+                                        <i class="fas fa-trash-alt mr-2"></i>
+                                        {{ 'app.donation.show.delete_confirm.confirm'|trans }}
+                                    </button>
+                                </form>
                             </div>
                         </div>
                     </div>
@@ -764,46 +211,5 @@
 
 {% block javascripts %}
     {{ parent() }}
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const modal = document.getElementById('delete-modal-{{ donation.id }}');
-            const openBtn = document.getElementById('delete-btn-{{ donation.id }}');
-            const cancelBtn = modal.querySelector('.modal-btn-cancel');
-            const modalContainer = modal.querySelector('.modal-container');
-                        openBtn.addEventListener('click', function() {
-                modal.classList.add('show');
-                modalContainer.classList.add('animate-fadeIn');
-                document.body.style.overflow = 'hidden';
-            });
-
-            cancelBtn.addEventListener('click', function() {
-                closeModal();
-            });
-
-            modal.addEventListener('click', function(e) {
-                if (e.target === modal) {
-                    closeModal();
-                }
-            });
-
-            modalContainer.addEventListener('click', function(e) {
-                e.stopPropagation();
-            });
-
-            function closeModal() {
-                modal.classList.remove('show');
-                document.body.style.overflow = '';
-
-                setTimeout(() => {
-                    modalContainer.classList.remove('animate-fadeIn');
-                }, 300);
-            }
-
-            document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape' && modal.classList.contains('show')) {
-                    closeModal();
-                }
-            });
-        });
-    </script>
+    <script src="{{ asset('js/donation.js') }}"></script>
 {% endblock %}

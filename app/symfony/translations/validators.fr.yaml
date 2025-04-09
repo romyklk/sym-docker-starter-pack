@@ -23,6 +23,18 @@ app:
                 min_name_length: "Le nom du budget doit contenir au moins 2 caractères"
                 max_name_length: "Le nom du budget ne peut pas dépasser 100 caractères"
 
+    donation:
+        form:
+            name:
+                required: "Le nom du donateur est obligatoire"
+                min_length: "Le nom doit contenir au moins {{ limit }} caractères"
+                max_length: "Le nom ne peut pas dépasser {{ limit }} caractères"
+            amount:
+                required: "Le montant est obligatoire"
+                positive: "Le montant doit être supérieur à zéro"
+            note:
+                max: "La note ne peut pas dépasser {{ limit }} caractères"
+
     link-register:
         form:
             expire_date:
@@ -53,4 +65,3 @@ app:
                 required: "Le rôle est obligatoire"
             type:
                 required: "Le type d'invitation est obligatoire"
-        
