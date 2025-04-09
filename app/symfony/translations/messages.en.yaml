@@ -393,8 +393,33 @@ app:
                 size: "Image must not exceed 2MB"
     menu:
         linkRegister: "Registration"
-        addUser: "New Member"
-        memberList: "Member Directory"
+        
+        members: 
+            title: "Members"
+            new: "New member"
+            list: "Members directory"
+            links: "Registration links"
+
+        group:
+            title: "Groups"
+
+        budget:
+            title: "Budgets"
+
+        worship:
+            title: "Worship"
+
+        donation:
+            title: "Donations"
+
+        invite:
+            title: "Invitations"
+
+        calendar:
+            title: "Calendar"
+         
+
+
     login:
         title: "Sign in"
         sign_in: "Sign in"

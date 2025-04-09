@@ -387,8 +387,31 @@ app:
 
     menu:
         linkRegister: "Inscription"
-        addUser: "Nouveau membre"
-        memberList: "Annuaire des membres"
+   
+        members: 
+            title: "Membres"
+            new: "Nouveau membre"
+            list: "Annuaire des membres"
+            links: "Liens d'inscription"
+
+        group:
+            title: "Groupes"
+
+        budget:
+            title: "Budget"
+
+        worship:
+            title: "Cultes"
+
+        donation:
+            title: "Donations"
+
+        invite:
+            title: "Invitations"
+
+        calendar:
+            title: "Calendrier"
+
     login:
         title: "Connexion"
         sign_in: "Se connecter"
