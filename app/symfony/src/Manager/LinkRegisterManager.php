@@ -30,6 +30,16 @@ class LinkRegisterManager extends BaseManager
         return $this->linkRegisterRepository->listByOrganization($user);
     }
 
+    /**
+     * @param array<string, string> $filters
+     *
+     * @return LinkRegister[]
+     */
+    public function getFilteredLinks(User $user, array $filters = []): array
+    {
+        return $this->linkRegisterRepository->findFiltered($user, $filters);
+    }
+
     public function create(LinkRegister $linkRegister): void
     {
         $linkRegister->setToken($this->generateToken());
