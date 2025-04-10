@@ -58,6 +58,14 @@ jobs:
       - name: Run PHP_CodeSniffer with PHP-CS-Fixer
         run: php app/symfony/vendor/bin/php-cs-fixer fix --config=app/symfony/.php-cs-fixer.dist.php -v --dry-run
 
+      - name: Wait for MySQL to be ready
+        run: |
+          for i in {1..30}; do
+            nc -z mysql 3306 && echo "MySQL is up!" && break
+            echo "Waiting for MySQL..."
+            sleep 5
+          done
+
       - name: Run PHPStan
         run: php app/symfony/vendor/bin/phpstan analyse --configuration=app/symfony/phpstan.neon
 
