@@ -4,12 +4,13 @@ namespace App\Form;
 
 use App\Entity\Donation;
 use App\Entity\TypeDonation;
-use App\Entity\TypeOperation;
 use App\Entity\User;
 use App\Entity\Worship;
+use App\Enum\OperationTypeEnum;
 use App\Repository\WorshipRepository;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\DateType;
 use Symfony\Component\Form\Extension\Core\Type\MoneyType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
@@ -111,12 +112,10 @@ class DonationType extends AbstractType
                     'class' => 'form-control',
                 ],
             ])
-            ->add('typeOperation', EntityType::class, [
-                'class' => TypeOperation::class,
-                'choice_label' => function (TypeOperation $typeOperation) {
-                    return $typeOperation->getName();
-                },
-                'choice_value' => 'name',
+            ->add('typeOperation', ChoiceType::class, [
+                'choices' => OperationTypeEnum::cases(),
+                'choice_label' => fn (OperationTypeEnum $typeOperation) => 'operation.type.'.strtolower($typeOperation->name),
+                'choice_value' => fn (?OperationTypeEnum $typeOperation) => $typeOperation?->value,
                 'attr' => [
                     'class' => 'form-control',
                 ],

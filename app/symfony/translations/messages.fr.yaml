@@ -1067,3 +1067,9 @@ worship:
         title: "Modifier le culte"
     add:
         title: "Ajouter un culte"
+operation:
+    type:
+        check: 'Chèque'
+        cash: 'Espèces'
+        online: 'Paiement en ligne'
+        bank_transfert: 'Virement bancaire'
