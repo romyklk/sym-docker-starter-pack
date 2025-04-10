@@ -91,7 +91,7 @@
                         <h4 class="mb-4">Exemples de base</h4>
 
                         <div class="row">
-                            <div class="col-md-6">
+                            <div class="col-md-4">
                                 <div class="example-box">
                                     <div class="demo-title">Alerte de confirmation</div>
                                     <div class="demo-description">Utilisez cette modale pour confirmer des actions
@@ -105,12 +105,12 @@
                                     confirmButtonText: 'Supprimer',
                                     cancelButtonText: 'Annuler',
                                     confirmUrl: '#',
-                                    buttonText: '<i class="fas fa-trash-alt mr-2"></i> Supprimer l\'élément'
+                                    buttonText: '<i class="fas fa-trash-alt mr-2"></i> Supprimer l\'élément',
                                     }) }}
                                 </div>
                             </div>
 
-                            <div class="col-md-6">
+                            <div class="col-md-4">
                                 <div class="example-box">
                                     <div class="demo-title">Alerte de succès</div>
                                     <div class="demo-description">Utilisez cette modale pour confirmer des actions
@@ -124,6 +124,26 @@
                                     cancelButtonText: 'Annuler',
                                     confirmUrl: '#',
                                     buttonText: '<i class="fas fa-paper-plane mr-2"></i> Publier l\'article',
+                                    }) }}
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="example-box">
+                                    <div class="demo-title">Information simple</div>
+                                    <div class="demo-description">Utilisez cette modale pour des informations ou
+                                        notifications sans icône centrale.</div>
+
+                                    {{ component('SuccessInfoModal', {
+                                    title: 'Information',
+                                    message: 'Voici une information importante à connaître.',
+                                    detailMessage: 'Cette information est pertinente pour la suite de vos actions dans
+                                    l\'application.',
+                                    confirmButtonText: 'Compris',
+                                    cancelButtonText: 'Fermer',
+                                    confirmUrl: '#',
+                                    buttonText: '<i class="fas fa-info-circle mr-2"></i> Voir l\'information',
+                                    buttonClass: 'btn-info btn-pill shadow-sm',
                                     }) }}
                                 </div>
                             </div>
@@ -152,7 +172,7 @@
                                         cancelButtonText: 'Annuler',
                                         confirmUrl: '#',
                                         buttonText: 'Bouton primaire',
-                                        buttonClass: 'btn-primary mr-2 mb-2'
+                                        buttonClass: 'btn-primary mr-2 mb-2',
                                         }) }}
 
                                         {{ component('WarningAlertModal', {
@@ -215,7 +235,7 @@
                                         cancelButtonText: 'Annuler',
                                         confirmUrl: '#',
                                         buttonText: '<i class="fas fa-trash-alt"></i>',
-                                        buttonClass: 'btn-outline-danger btn-icon mr-2'
+                                        buttonClass: 'btn-outline-danger btn-icon mr-2',
                                         }) }}
 
                                         {{ component('SuccessAlertModal', {
@@ -318,6 +338,51 @@
                                     cancelButtonText: 'Annuler',
                                     confirmUrl: '#',
                                     buttonText: 'Version détaillée',
+                                    }) }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nouveaux exemples de SuccessInfoModal -->
+                    <div class="demo-section">
+                        <h4 class="mb-4">Exemples de modales d'information</h4>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="example-box">
+                                    <div class="demo-title">Information de service</div>
+                                    <div class="demo-description">Utilisez cette modale pour des notifications
+                                        importantes sans surcharge visuelle.</div>
+
+                                    {{ component('SuccessInfoModal', {
+                                    title: 'Maintenance prévue',
+                                    message: 'Une maintenance technique est prévue ce soir à partir de 23h00.',
+                                    detailMessage: 'Le site sera indisponible pendant environ 30 minutes. Veuillez
+                                    sauvegarder vos travaux en cours avant cette heure.',
+                                    confirmButtonText: 'J\'ai compris',
+                                    cancelButtonText: 'Rappeler plus tard',
+                                    confirmUrl: '#',
+                                    buttonText: 'Informations de maintenance',
+                                    }) }}
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="example-box">
+                                    <div class="demo-title">Rappel d'action</div>
+                                    <div class="demo-description">Utilisez cette modale pour rappeler une action à
+                                        l'utilisateur.</div>
+
+                                    {{ component('SuccessInfoModal', {
+                                    title: 'Rappel important',
+                                    message: 'N\'oubliez pas de compléter votre profil.',
+                                    detailMessage: 'Un profil complet vous permettra d\'accéder à toutes les
+                                    fonctionnalités de la plateforme.',
+                                    confirmButtonText: 'Compléter maintenant',
+                                    cancelButtonText: 'Plus tard',
+                                    confirmUrl: '#',
+                                    buttonText: '<i class="fas fa-bell mr-2"></i> Voir le rappel',
                                     }) }}
                                 </div>
                             </div>
