@@ -32,7 +32,7 @@ docker-down: ## docker down
 ## ----- Project code Quality -----
 
 php-cs-fixer: ## php-cs-fixer
-	$(DOCKER_DEV) exec apache vendor/bin/php-cs-fixer fix src
+	$(DOCKER_DEV) exec apache vendor/bin/php-cs-fixer fix src tests
 
 twig-cs-fixer: ## twig-cs-fixer
 	$(DOCKER_DEV) exec apache vendor/bin/twig-cs-fixer lint --fix templates
