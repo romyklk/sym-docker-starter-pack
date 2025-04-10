@@ -1,0 +1,543 @@
+/* Styles pour les modales d'alerte */
+
+/* Container de la modale */
+.component__alert-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+    background-color: white;
+    border-radius: var(--radius-lg, 16px);
+    box-shadow: var(--shadow-lg, 0 20px 40px rgba(0, 0, 0, 0.2));
+    max-width: 450px;
+    width: 90%;
+    overflow: hidden;
+    animation: modal-fade-in 0.3s ease-out forwards;
+    border: none;
+}
+
+/* Animation d'entrée pour la modale */
+@keyframes modal-fade-in {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -48%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+/* Container du contenu de la modale */
+.component__alert-modal-content {
+    display: flex;
+    flex-direction: column;
+}
+
+/* En-tête de la modale */
+.component__alert-modal-header {
+    position: relative;
+    padding: 1.75rem 1.75rem 0.75rem;
+    text-align: center;
+    border-bottom: none;
+}
+
+/* Bouton de fermeture */
+.component__alert-modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--text-muted);
+    padding: 0.25rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    width: 28px;
+    height: 28px;
+}
+
+.component__alert-modal-close:hover {
+    background-color: var(--light);
+    color: var(--dark);
+}
+
+/* Titre de la modale */
+.component__alert-modal-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin: 0;
+    line-height: 1.3;
+    text-align: center;
+}
+
+/* Icône dans le titre */
+.component__alert-modal-title i {
+    margin-right: 0.5rem;
+    font-size: 1.1em;
+}
+
+/* Types spécifiques de modales */
+.component__alert-modal--warning .component__alert-modal-header {
+    color: var(--danger);
+}
+
+.component__alert-modal--warning .component__alert-modal-title i {
+    color: var(--danger);
+}
+
+.component__alert-modal--success .component__alert-modal-header {
+    color: var(--success);
+}
+
+.component__alert-modal--success .component__alert-modal-title i {
+    color: var(--success);
+}
+
+/* Corps de la modale */
+.component__alert-modal-body {
+    padding: 0.5rem 1.75rem 1.25rem;
+    color: var(--text-muted);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Icône principale de la modale */
+.component__alert-modal-icon {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    margin: 0 auto 1rem;
+    flex-shrink: 0;
+}
+
+.component__alert-modal-icon--warning {
+    color: var(--danger);
+}
+
+.component__alert-modal-icon--success {
+    color: var(--success);
+}
+
+/* Message principal */
+.component__alert-modal-message {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    color: var(--text-dark, #31343d);
+    line-height: 1.5;
+    max-width: 100%;
+}
+
+/* Message détaillé */
+.component__alert-modal-detail {
+    font-size: 0.85rem;
+    color: var(--text-muted, #8a909d);
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border-light, #e5e7eb);
+    line-height: 1.4;
+    max-width: 100%;
+    display: block;
+}
+
+/* Pied de la modale */
+.component__alert-modal-footer {
+    padding: 1.25rem 1.75rem;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    border-top: 1px solid var(--border-light, #e5e7eb);
+    background-color: var(--gray-bg, #f9fafb);
+}
+
+/* Boutons */
+.component__alert-modal-button {
+    padding: 0.6rem 1.25rem;
+    border-radius: var(--radius, 10px);
+    font-weight: 500;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    outline: none;
+    min-width: 120px;
+    text-decoration: none;
+}
+
+.component__alert-modal-button i {
+    margin-right: 8px;
+    font-size: 1rem;
+}
+
+.component__alert-modal-button--cancel {
+    background-color: var(--light);
+    color: var(--dark);
+    border: 1px solid var(--gray-light);
+}
+
+.component__alert-modal-button--cancel:hover {
+    background-color: var(--gray-light);
+    transform: translateY(-2px);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+}
+
+.component__alert-modal-button--warning {
+    background: var(--danger-gradient, linear-gradient(135deg, var(--danger) 0%, var(--red-dark) 100%));
+    color: white;
+    border: none;
+}
+
+.component__alert-modal-button--warning:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(var(--danger-rgb, 254, 84, 97), 0.3);
+}
+
+.component__alert-modal-button--success {
+    background: var(--success-gradient, linear-gradient(135deg, var(--success) 0%, var(--green-dark) 100%));
+    color: white;
+    border: none;
+}
+
+.component__alert-modal-button--success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(var(--success-rgb, 10, 203, 142), 0.3);
+}
+
+/* Support pour les petits écrans */
+@media (max-width: 576px) {
+    .component__alert-modal {
+        width: 95%;
+        max-width: 350px;
+    }
+
+    .component__alert-modal-footer {
+        flex-direction: column-reverse;
+        padding: 1rem;
+    }
+
+    .component__alert-modal-button {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .component__alert-modal-header,
+    .component__alert-modal-body {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+    }
+}
+
+/* Overlay pour modales non-natives */
+.component__alert-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 9998;
+    animation: overlay-fade-in 0.3s ease-out forwards;
+}
+
+@keyframes overlay-fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Important: les éléments popovers doivent être display:none par défaut */
+[popover] {
+    display: none;
+}
+
+/* Ajout du style spécifique pour l'état ouvert des popovers */
+:popover-open {
+    display: block !important;
+}
+
+/* Style pour ::backdrop pseudo-element */
+[popover]::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(3px);
+}
+
+.component__alert-modal-content {
+    background-color: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Header avec dégradé indigo/primary à purple */
+.component__alert-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+    border-bottom: 1px solid #eee;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--indigo) 0%, var(--purple) 100%);
+    color: white;
+}
+
+.component__alert-modal-header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, var(--indigo) 0%, var(--purple) 100%);
+    z-index: -1;
+}
+
+/* Variante header warning */
+.component__alert-modal-header--warning {
+    color: white;
+}
+
+.component__alert-modal-header--warning::before {
+    background: linear-gradient(135deg, var(--danger) 0%, var(--warning) 100%);
+}
+
+/* Variante header success */
+.component__alert-modal-header--success {
+    color: white;
+}
+
+.component__alert-modal-header--success::before {
+    background: linear-gradient(135deg, var(--success) 0%, var(--info) 100%);
+}
+
+.component__alert-modal-title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    color: white;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Icône dans le titre */
+.component__alert-modal-title i {
+    margin-right: 10px;
+    font-size: 1.3rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    transition: transform 0.3s ease;
+}
+
+.component__alert-modal-title:hover i {
+    transform: scale(1.1);
+}
+
+.component__alert-modal-close {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    font-size: 1.2rem;
+    line-height: 1;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    opacity: 0.8;
+}
+
+.component__alert-modal-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+    opacity: 1;
+    transform: rotate(90deg);
+}
+
+.component__alert-modal-body {
+    padding: 2.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background-color: white;
+}
+
+.component__alert-modal-details {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--dark);
+}
+
+.component__alert-modal-icon {
+    margin-bottom: 1.5rem;
+    transition: transform 0.3s ease;
+}
+
+.component__alert-modal-icon:hover {
+    transform: scale(1.1);
+}
+
+.component__alert-modal-icon--warning {
+    color: var(--danger);
+}
+
+.component__alert-modal-icon--success {
+    color: var(--success);
+}
+
+.component__alert-modal-body p {
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--dark);
+    max-width: 90%;
+}
+
+.component__alert-modal-footer {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1.5rem 2rem 2rem;
+    border-top: none;
+    background-color: white;
+}
+
+.component__alert-modal-button {
+    padding: 0.75rem 1.5rem;
+    border-radius: 50px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 130px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    letter-spacing: 0.02em;
+}
+
+.component__alert-modal-button i {
+    margin-right: 8px;
+    font-size: 1rem;
+}
+
+.component__alert-modal-button--cancel {
+    background-color: var(--light);
+    color: var(--dark);
+    border: 1px solid var(--gray);
+}
+
+.component__alert-modal-button--cancel:hover {
+    background-color: var(--light);
+    transform: translateY(-3px);
+}
+
+.component__alert-modal-button--warning {
+    background: linear-gradient(135deg, var(--danger) 0%, var(--danger-dark, #c82333) 100%);
+    color: white;
+    border: none;
+}
+
+.component__alert-modal-button--warning:hover {
+    background: var(--light);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(220, 53, 69, 0.3);
+    color: white;
+}
+
+.component__alert-modal-button--success {
+    background: linear-gradient(135deg, var(--success) 0%, var(--success-dark, #218838) 100%);
+    color: white;
+    border: none;
+}
+
+.component__alert-modal-button--success:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(40, 167, 69, 0.3);
+}
+
+/* Styles pour le message détaillé */
+.component__alert-modal-detail {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+    line-height: 1.4;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border-light);
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -60%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+/* Support du polyfill */
+.popover-opened {
+    display: block !important;
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    z-index: 1050 !important;
+}
+
+/* Styles responsifs */
+@media (max-width: 768px) {
+    .component__alert-modal {
+        width: 95%;
+    }
+
+    .component__alert-modal-footer {
+        flex-direction: column-reverse;
+        padding: 1.25rem 1.5rem 1.75rem;
+    }
+
+    .component__alert-modal-button {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+
+    .component__alert-modal-body {
+        padding: 2rem 1.5rem;
+    }
+
+    .component__alert-modal-body p {
+        font-size: 1rem;
+    }
+}
