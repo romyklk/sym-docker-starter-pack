@@ -1,6 +1,10 @@
 app:
     invite:
         title: "Invitation Management"
+        flashMessage: 
+            error: "An error occurred. Please try again."
+            success: "Invitation has been created successfully"
+            update: "Invitation has been updated successfully"
     
         buttons:
             back_to_worship: "Back to worship"

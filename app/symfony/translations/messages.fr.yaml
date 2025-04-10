@@ -1,6 +1,10 @@
 app:
     invite:
         title: "Gestion des invitations"
+        flashMessage: 
+            error: "Une erreur s'est produite. Veuillez réessayer."
+            success: "L'invitation a été envoyée avec succès"
+            update: "L'invitation a été mise à jour avec succès"
     
         buttons:
             back_to_worship: "Retour aux cultes"
