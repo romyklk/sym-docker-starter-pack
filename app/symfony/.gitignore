@@ -35,6 +35,8 @@ public/uploads/
 /.php-cs-fixer.php
 /.php-cs-fixer.cache
 ###< friendsofphp/php-cs-fixer ###
+**/.php-cs-fixer.cache
+
 
 ###> vincentlanglet/twig-cs-fixer ###
 /.twig-cs-fixer.cache

@@ -2,10 +2,13 @@
 
 namespace App\Manager;
 
+use App\Entity\CategoryFonction;
+use App\Entity\Fonction;
 use App\Entity\LinkRegister;
 use App\Entity\LinkRegisterGroup;
 use App\Entity\User;
 use App\Enum\RoleEnum;
+use App\Repository\FonctionRepository;
 use App\Service\FlashMessageService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Messenger\MessageBusInterface;
@@ -20,6 +23,7 @@ class UserRegisterManager extends BaseManager
         FlashMessageService $flashMessageService,
         MessageBusInterface $messageBus,
         private readonly UserPasswordHasherInterface $userPasswordHasher,
+        private readonly FonctionRepository $fonctionRepository,
     ) {
         parent::__construct($entityManager, $flashMessageService, $messageBus, $translator);
     }
@@ -67,5 +71,13 @@ class UserRegisterManager extends BaseManager
 
         $this->entityManager->persist($linkRegisterGroup);
         $this->entityManager->flush();
+    }
+
+    /**
+     * @return Fonction[]
+     */
+    public function getFunctionsByCategory(?CategoryFonction $categoryFonction = null): array
+    {
+        return $this->fonctionRepository->findByCategory($categoryFonction);
     }
 }
