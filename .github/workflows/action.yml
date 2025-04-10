@@ -69,6 +69,9 @@ jobs:
       - name: Run PHPStan
         run: php app/symfony/vendor/bin/phpstan analyse --configuration=app/symfony/phpstan.neon
 
+      - name: Change directory to Symfony project
+        run: cd app/symfony
+
       - name: schema validate
         run: php app/symfony/bin/console doctrine:schema:validate
 
