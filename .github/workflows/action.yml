@@ -47,5 +47,11 @@ jobs:
       - name: Run PHPStan
         run: php app/symfony/vendor/bin/phpstan analyse --configuration=app/symfony/phpstan.neon
 
+      - name: schema validate
+        run: php app/symfony/bin/console doctrine:schema:validate
+
       - name: Run Twig Cs Fixer
         run: php app/symfony/vendor/bin/twig-cs-fixer lint --fix app/symfony/templates
+
+      - name: Run PHPUnit
+        run: php app/symfony/vendor/bin/phpunit --colors=always --coverage-html reports/
