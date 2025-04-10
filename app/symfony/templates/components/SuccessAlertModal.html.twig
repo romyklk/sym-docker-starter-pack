@@ -1,10 +1,9 @@
 {#
-  This template creates a success alert modal with a button to trigger it.
-  The modal contains a message, a confirmation button, and a cancel button.
+This template creates a success alert modal with a button to trigger it.
+The modal contains a message, a confirmation button, and a cancel button.
 #}
 
-<div
-    {{ attributes }}>
+<div {{ attributes }}>
     {# Générer un identifiant unique pour ce popover #}
     {% set modalId = 'success-modal-' ~ random() %}
 
@@ -31,12 +30,12 @@
                 <p class="component__alert-modal-message">{{ message }}</p>
 
                 {% if detailMessage is defined and detailMessage is not empty %}
-                    <small class="component__alert-modal-detail">{{ detailMessage|raw }}</small>
+                <small class="component__alert-modal-detail">{{ detailMessage|raw }}</small>
                 {% endif %}
             </div>
             <div class="component__alert-modal-footer">
                 <button class="component__alert-modal-button component__alert-modal-button--cancel"
-                        popovertarget="{{ modalId }}" popovertargetaction="hide">
+                    popovertarget="{{ modalId }}" popovertargetaction="hide">
                     <i class="fas fa-times"></i> {{ cancelButtonText }}
                 </button>
                 <a href="{{ confirmUrl }}" class="component__alert-modal-button component__alert-modal-button--success">

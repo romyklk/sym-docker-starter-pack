@@ -1,75 +1,75 @@
 {% extends 'base_app.html.twig' %}
 
 {% block stylesheets %}
-    {{ parent() }}
-    <style>
-        /* Styles pour la page de démo des modales */
-        .demo-section {
-            margin-bottom: 2rem;
-            padding-bottom: 2rem;
-            border-bottom: 1px solid var(--border-light);
-        }
+{{ parent() }}
+<style>
+    /* Styles pour la page de démo des modales */
+    .demo-section {
+        margin-bottom: 2rem;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid var(--border-light);
+    }
 
-        .demo-title {
-            font-size: 1.25rem;
-            font-weight: 600;
-            margin-bottom: 1rem;
-            color: var(--text-dark);
-        }
+    .demo-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        color: var(--text-dark);
+    }
 
-        .demo-description {
-            color: var(--text-muted);
-            margin-bottom: 1.5rem;
-        }
+    .demo-description {
+        color: var(--text-muted);
+        margin-bottom: 1.5rem;
+    }
 
-        .example-box {
-            background-color: white;
-            border-radius: var(--radius);
-            padding: 1.5rem;
-            margin-bottom: 1.5rem;
-            box-shadow: var(--shadow-sm);
-            border: 1px solid var(--border-light);
-            transition: all 0.3s ease;
-        }
+    .example-box {
+        background-color: white;
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+        box-shadow: var(--shadow-sm);
+        border: 1px solid var(--border-light);
+        transition: all 0.3s ease;
+    }
 
-        .example-box:hover {
-            box-shadow: var(--shadow-md);
-            transform: translateY(-2px);
-        }
+    .example-box:hover {
+        box-shadow: var(--shadow-md);
+        transform: translateY(-2px);
+    }
 
-        .divider {
-            margin: 1.5rem 0;
-            border-top: 1px dashed var(--border-light);
-        }
-    </style>
+    .divider {
+        margin: 1.5rem 0;
+        border-top: 1px dashed var(--border-light);
+    }
+</style>
 {% endblock %}
 
 {% block javascripts %}
-    {{ parent() }}
-    <script>
-        /*
-         * CODE DE DÉMONSTRATION - À SUPPRIMER EN PRODUCTION
-         * Ce script ne sert qu'à la démonstration de l'API Popover
-         * En production, cette vérification devrait être gérée par le contrôleur Stimulus
-         */
-document.addEventListener('DOMContentLoaded', function () { // Vérifier le support de l'API Popover
-const popoverSupported = HTMLElement.prototype.hasOwnProperty('popover');
-const supportElement = document.getElementById('popover-support');
+{{ parent() }}
+<script>
+    /*
+     * CODE DE DÉMONSTRATION - À SUPPRIMER EN PRODUCTION
+     * Ce script ne sert qu'à la démonstration de l'API Popover
+     * En production, cette vérification devrait être gérée par le contrôleur Stimulus
+     */
+    document.addEventListener('DOMContentLoaded', function () { // Vérifier le support de l'API Popover
+        const popoverSupported = HTMLElement.prototype.hasOwnProperty('popover');
+        const supportElement = document.getElementById('popover-support');
 
-if (supportElement) {
-if (popoverSupported) {
-supportElement.className = 'ml-3 badge badge-pill badge-success';
-supportElement.textContent = 'Supporté';
-} else {
-supportElement.className = 'ml-3 badge badge-pill badge-warning';
-supportElement.textContent = 'Polyfill activé';
-}
-console.log('Support Popover API: ' + popoverSupported);
-} else {
-console.error('Élément badge #popover-support non trouvé');
-}
-});
-    </script>
+        if (supportElement) {
+            if (popoverSupported) {
+                supportElement.className = 'ml-3 badge badge-pill badge-success';
+                supportElement.textContent = 'Supporté';
+            } else {
+                supportElement.className = 'ml-3 badge badge-pill badge-warning';
+                supportElement.textContent = 'Polyfill activé';
+            }
+            console.log('Support Popover API: ' + popoverSupported);
+        } else {
+            console.error('Élément badge #popover-support non trouvé');
+        }
+    });
+</script>
 {% endblock %}
 
 {% block content %}
@@ -85,8 +85,7 @@ console.error('Élément badge #popover-support non trouvé');
                     <span class="ml-3 badge badge-pill" id="popover-support">Vérification...</span>
                 </div>
 
-                <div
-                    class="card-body">
+                <div class="card-body">
                     <!-- Exemples de base -->
                     <div class="demo-section">
                         <h4 class="mb-4">Exemples de base</h4>
@@ -95,34 +94,37 @@ console.error('Élément badge #popover-support non trouvé');
                             <div class="col-md-6">
                                 <div class="example-box">
                                     <div class="demo-title">Alerte de confirmation</div>
-                                    <div class="demo-description">Utilisez cette modale pour confirmer des actions importantes comme la suppression.</div>
+                                    <div class="demo-description">Utilisez cette modale pour confirmer des actions
+                                        importantes comme la suppression.</div>
 
                                     {{ component('WarningAlertModal', {
-                                            title: 'Confirmation de suppression',
-                                            message: 'Êtes-vous sûr de vouloir supprimer cet élément?',
-                                            detailMessage: 'Cette action est irréversible et supprimera définitivement toutes les données associées. Les données supprimées ne pourront pas être récupérées.',
-                                            confirmButtonText: 'Supprimer',
-                                            cancelButtonText: 'Annuler',
-                                            confirmUrl: '#',
-                                            buttonText: '<i class="fas fa-trash-alt mr-2"></i> Supprimer l\'élément',
-                                        }) }}
-                                    </div>
+                                    title: 'Confirmation de suppression',
+                                    message: 'Êtes-vous sûr de vouloir supprimer cet élément?',
+                                    detailMessage: 'Cette action est irréversible et supprimera définitivement toutes
+                                    les données associées. Les données supprimées ne pourront pas être récupérées.',
+                                    confirmButtonText: 'Supprimer',
+                                    cancelButtonText: 'Annuler',
+                                    confirmUrl: '#',
+                                    buttonText: '<i class="fas fa-trash-alt mr-2"></i> Supprimer l\'élément'
+                                    }) }}
                                 </div>
+                            </div>
 
-                                <div class="col-md-6">
-                                    <div class="example-box">
-                                        <div class="demo-title">Alerte de succès</div>
-                                        <div class="demo-description">Utilisez cette modale pour confirmer des actions positives comme la publication.</div>
+                            <div class="col-md-6">
+                                <div class="example-box">
+                                    <div class="demo-title">Alerte de succès</div>
+                                    <div class="demo-description">Utilisez cette modale pour confirmer des actions
+                                        positives comme la publication.</div>
 
-                                        {{ component('SuccessAlertModal', {
-                                            title: 'Confirmation de publication',
-                                            message: 'Voulez-vous publier cet article?',
-                                            detailMessage: 'L\'article sera immédiatement visible pour tous les utilisateurs.',
-                                            confirmButtonText: 'Publier',
-                                            cancelButtonText: 'Annuler',
-                                            confirmUrl: '#',
-                                            buttonText: '<i class="fas fa-paper-plane mr-2"></i> Publier l\'article',
-                                        }) }}
+                                    {{ component('SuccessAlertModal', {
+                                    title: 'Confirmation de publication',
+                                    message: 'Voulez-vous publier cet article?',
+                                    detailMessage: 'L\'article sera immédiatement visible pour tous les utilisateurs.',
+                                    confirmButtonText: 'Publier',
+                                    cancelButtonText: 'Annuler',
+                                    confirmUrl: '#',
+                                    buttonText: '<i class="fas fa-paper-plane mr-2"></i> Publier l\'article',
+                                    }) }}
                                 </div>
                             </div>
                         </div>
@@ -132,45 +134,46 @@ console.error('Élément badge #popover-support non trouvé');
                     <div class="demo-section">
                         <h4 class="mb-4">Différentes façons d'utiliser les modales</h4>
 
-                        <div
-                            class="row">
+                        <div class="row">
                             <!-- Dans un bouton -->
                             <div class="col-md-6">
                                 <div class="example-box">
                                     <div class="demo-title">Dans un bouton</div>
-                                    <div class="demo-description">Les modales peuvent être intégrées dans différents styles de boutons.</div>
+                                    <div class="demo-description">Les modales peuvent être intégrées dans différents
+                                        styles de boutons.</div>
 
                                     <div class="d-flex flex-wrap gap-2 mb-3">
                                         {{ component('WarningAlertModal', {
-                                                title: 'Confirmation',
-                                                message: 'Êtes-vous sûr de vouloir continuer?',
-                                                detailMessage: 'Veuillez vérifier que vous avez sauvegardé toutes vos modifications avant de continuer.',
-                                                confirmButtonText: 'Confirmer',
-                                                cancelButtonText: 'Annuler',
-                                                confirmUrl: '#',
-                                                buttonText: 'Bouton primaire',
-                                                buttonClass: 'btn-primary mr-2 mb-2',
-                                            }) }}
+                                        title: 'Confirmation',
+                                        message: 'Êtes-vous sûr de vouloir continuer?',
+                                        detailMessage: 'Veuillez vérifier que vous avez sauvegardé toutes vos
+                                        modifications avant de continuer.',
+                                        confirmButtonText: 'Confirmer',
+                                        cancelButtonText: 'Annuler',
+                                        confirmUrl: '#',
+                                        buttonText: 'Bouton primaire',
+                                        buttonClass: 'btn-primary mr-2 mb-2'
+                                        }) }}
 
                                         {{ component('WarningAlertModal', {
-                                                title: 'Confirmation',
-                                                message: 'Êtes-vous sûr de vouloir continuer?',
-                                                confirmButtonText: 'Confirmer',
-                                                cancelButtonText: 'Annuler',
-                                                confirmUrl: '#',
-                                                buttonText: 'Outline',
-                                                buttonClass: 'btn-outline-danger mr-2 mb-2',
-                                            }) }}
+                                        title: 'Confirmation',
+                                        message: 'Êtes-vous sûr de vouloir continuer?',
+                                        confirmButtonText: 'Confirmer',
+                                        cancelButtonText: 'Annuler',
+                                        confirmUrl: '#',
+                                        buttonText: 'Outline',
+                                        buttonClass: 'btn-outline-danger mr-2 mb-2',
+                                        }) }}
 
                                         {{ component('WarningAlertModal', {
-                                                title: 'Confirmation',
-                                                message: 'Êtes-vous sûr de vouloir continuer?',
-                                                confirmButtonText: 'Confirmer',
-                                                cancelButtonText: 'Annuler',
-                                                confirmUrl: '#',
-                                                buttonText: 'Small',
-                                                buttonClass: 'btn-warning btn-sm mr-2 mb-2',
-                                            }) }}
+                                        title: 'Confirmation',
+                                        message: 'Êtes-vous sûr de vouloir continuer?',
+                                        confirmButtonText: 'Confirmer',
+                                        cancelButtonText: 'Annuler',
+                                        confirmUrl: '#',
+                                        buttonText: 'Small',
+                                        buttonClass: 'btn-warning btn-sm mr-2 mb-2',
+                                        }) }}
                                     </div>
 
                                     <div class="divider"></div>
@@ -181,15 +184,16 @@ console.error('Élément badge #popover-support non trouvé');
                                     <p>
                                         Si vous souhaitez supprimer votre compte, cliquez
                                         {{ component('WarningAlertModal', {
-                                                title: 'Supprimer le compte',
-                                                message: 'Êtes-vous sûr de vouloir supprimer votre compte?',
-                                                detailMessage: 'Cette action est <strong>définitive</strong> et toutes vos données personnelles seront effacées de notre système.',
-                                                confirmButtonText: 'Supprimer définitivement',
-                                                cancelButtonText: 'Annuler',
-                                                confirmUrl: '#',
-                                                buttonText: 'ici',
-                                                buttonClass: 'btn-link p-0 text-danger border-0',
-                                            }) }}.
+                                        title: 'Supprimer le compte',
+                                        message: 'Êtes-vous sûr de vouloir supprimer votre compte?',
+                                        detailMessage: 'Cette action est <strong>définitive</strong> et toutes vos
+                                        données personnelles seront effacées de notre système.',
+                                        confirmButtonText: 'Supprimer définitivement',
+                                        cancelButtonText: 'Annuler',
+                                        confirmUrl: '#',
+                                        buttonText: 'ici',
+                                        buttonClass: 'btn-link p-0 text-danger border-0',
+                                        }) }}.
                                     </p>
                                 </div>
                             </div>
@@ -198,132 +202,142 @@ console.error('Élément badge #popover-support non trouvé');
                             <div class="col-md-6">
                                 <div class="example-box">
                                     <div class="demo-title">Dans une icône</div>
-                                    <div class="demo-description">Utilisez des icônes comme déclencheurs de modales.</div>
+                                    <div class="demo-description">Utilisez des icônes comme déclencheurs de modales.
+                                    </div>
 
                                     <div class="d-flex mb-3">
                                         {{ component('WarningAlertModal', {
-                                                title: 'Supprimer le document',
-                                                message: 'Voulez-vous supprimer ce document?',
-                                                detailMessage: 'Le document sera placé dans la corbeille pendant 30 jours avant d\'être définitivement supprimé.',
-                                                confirmButtonText: 'Supprimer',
-                                                cancelButtonText: 'Annuler',
-                                                confirmUrl: '#',
-                                                buttonText: '<i class="fas fa-trash-alt"></i>',
-                                                buttonClass: 'btn-outline-danger btn-icon mr-2',
-                                            }) }}
+                                        title: 'Supprimer le document',
+                                        message: 'Voulez-vous supprimer ce document?',
+                                        detailMessage: 'Le document sera placé dans la corbeille pendant 30 jours avant
+                                        d\'être définitivement supprimé.',
+                                        confirmButtonText: 'Supprimer',
+                                        cancelButtonText: 'Annuler',
+                                        confirmUrl: '#',
+                                        buttonText: '<i class="fas fa-trash-alt"></i>',
+                                        buttonClass: 'btn-outline-danger btn-icon mr-2'
+                                        }) }}
 
-                                            {{ component('SuccessAlertModal', {
-                                                title: 'Envoyer le message',
-                                                message: 'Envoyer ce message?',
-                                                detailMessage: 'Le message sera envoyé immédiatement à tous les destinataires sélectionnés.',
-                                                confirmButtonText: 'Envoyer',
-                                                cancelButtonText: 'Annuler',
-                                                confirmUrl: '#',
-                                                buttonText: '<i class="fas fa-paper-plane"></i>',
-                                                buttonClass: 'btn-outline-primary btn-icon mr-2',
-                                            }) }}
+                                        {{ component('SuccessAlertModal', {
+                                        title: 'Envoyer le message',
+                                        message: 'Envoyer ce message?',
+                                        detailMessage: 'Le message sera envoyé immédiatement à tous les destinataires
+                                        sélectionnés.',
+                                        confirmButtonText: 'Envoyer',
+                                        cancelButtonText: 'Annuler',
+                                        confirmUrl: '#',
+                                        buttonText: '<i class="fas fa-paper-plane"></i>',
+                                        buttonClass: 'btn-outline-primary btn-icon mr-2',
+                                        }) }}
 
-                                            {{ component('WarningAlertModal', {
-                                                title: 'Télécharger les données',
-                                                message: 'Télécharger toutes les données?',
-                                                detailMessage: 'Le téléchargement peut prendre plusieurs minutes en fonction de la quantité de données.',
-                                                confirmButtonText: 'Télécharger',
-                                                cancelButtonText: 'Annuler',
-                                                confirmUrl: '#',
-                                                buttonText: '<i class="fas fa-download"></i>',
-                                                buttonClass: 'btn-outline-info btn-icon',
-                                            }) }}
-                                        </div>
+                                        {{ component('WarningAlertModal', {
+                                        title: 'Télécharger les données',
+                                        message: 'Télécharger toutes les données?',
+                                        detailMessage: 'Le téléchargement peut prendre plusieurs minutes en fonction de
+                                        la quantité de données.',
+                                        confirmButtonText: 'Télécharger',
+                                        cancelButtonText: 'Annuler',
+                                        confirmUrl: '#',
+                                        buttonText: '<i class="fas fa-download"></i>',
+                                        buttonClass: 'btn-outline-info btn-icon',
+                                        }) }}
+                                    </div>
 
-                                        <div class="divider"></div>
+                                    <div class="divider"></div>
 
-                                        <div class="demo-title">Dans un tableau</div>
-                                        <div class="table-responsive">
-                                            <table class="table table-bordered">
-                                                <thead>
-                                                    <tr>
-                                                        <th>Nom</th>
-                                                        <th>Date</th>
-                                                        <th>Actions</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    <tr>
-                                                        <td>Document 1</td>
-                                                        <td>01/01/2023</td>
-                                                        <td>
-                                                            {{ component('WarningAlertModal', {
-                                                                title: 'Supprimer le document',
-                                                                message: 'Êtes-vous sûr de vouloir supprimer "Document 1"?',
-                                                                detailMessage: 'Cette action est irréversible.',
-                                                                confirmButtonText: 'Supprimer',
-                                                                cancelButtonText: 'Annuler',
-                                                                confirmUrl: '#',
-                                                                buttonText: '<i class="fas fa-trash-alt"></i>',
-                                                                buttonClass: 'btn btn-sm btn-outline-danger',
-                                                            }) }}
-                                                        </td>
-                                                    </tr>
-                                                </tbody>
-                                            </table>
-                                        </div>
+                                    <div class="demo-title">Dans un tableau</div>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered">
+                                            <thead>
+                                                <tr>
+                                                    <th>Nom</th>
+                                                    <th>Date</th>
+                                                    <th>Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>Document 1</td>
+                                                    <td>01/01/2023</td>
+                                                    <td>
+                                                        {{ component('WarningAlertModal', {
+                                                        title: 'Supprimer le document',
+                                                        message: 'Êtes-vous sûr de vouloir supprimer "Document 1"?',
+                                                        detailMessage: 'Cette action est irréversible.',
+                                                        confirmButtonText: 'Supprimer',
+                                                        cancelButtonText: 'Annuler',
+                                                        confirmUrl: '#',
+                                                        buttonText: '<i class="fas fa-trash-alt"></i>',
+                                                        buttonClass: 'btn btn-sm btn-outline-danger',
+                                                        }) }}
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
                                     </div>
                                 </div>
                             </div>
                         </div>
+                    </div>
 
-                        <!-- Comparaison avec et sans message détaillé -->
-                        <div class="demo-section">
-                            <h4 class="mb-4">Avec ou sans message détaillé</h4>
+                    <!-- Comparaison avec et sans message détaillé -->
+                    <div class="demo-section">
+                        <h4 class="mb-4">Avec ou sans message détaillé</h4>
 
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="example-box">
-                                        <div class="demo-title">Sans message détaillé</div>
-                                        <div class="demo-description">Version simple de la modale avec uniquement le message principal.</div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="example-box">
+                                    <div class="demo-title">Sans message détaillé</div>
+                                    <div class="demo-description">Version simple de la modale avec uniquement le message
+                                        principal.</div>
 
-                                        {{ component('WarningAlertModal', {
-                                            title: 'Confirmation',
-                                            message: 'Êtes-vous sûr de vouloir continuer?',
-                                            confirmButtonText: 'Confirmer',
-                                            cancelButtonText: 'Annuler',
-                                            confirmUrl: '#',
-                                            buttonText: 'Version simple',
-                                        }) }}
-                                    </div>
+                                    {{ component('WarningAlertModal', {
+                                    title: 'Confirmation',
+                                    message: 'Êtes-vous sûr de vouloir continuer?',
+                                    confirmButtonText: 'Confirmer',
+                                    cancelButtonText: 'Annuler',
+                                    confirmUrl: '#',
+                                    buttonText: 'Version simple',
+                                    }) }}
                                 </div>
+                            </div>
 
-                                <div class="col-md-6">
-                                    <div class="example-box">
-                                        <div class="demo-title">Avec message détaillé</div>
-                                        <div class="demo-description">Version avancée avec un message détaillé pour plus d'informations.</div>
+                            <div class="col-md-6">
+                                <div class="example-box">
+                                    <div class="demo-title">Avec message détaillé</div>
+                                    <div class="demo-description">Version avancée avec un message détaillé pour plus
+                                        d'informations.</div>
 
-                                        {{ component('WarningAlertModal', {
-                                            title: 'Confirmation',
-                                            message: 'Êtes-vous sûr de vouloir continuer?',
-                                            detailMessage: '<b>Informations supplémentaires :</b> Le message détaillé peut contenir du HTML et servir à expliquer les conséquences de l\'action ou à fournir des instructions complémentaires.',
-                                            confirmButtonText: 'Confirmer',
-                                            cancelButtonText: 'Annuler',
-                                            confirmUrl: '#',
-                                            buttonText: 'Version détaillée',
-                                        }) }}
-                                    </div>
+                                    {{ component('WarningAlertModal', {
+                                    title: 'Confirmation',
+                                    message: 'Êtes-vous sûr de vouloir continuer?',
+                                    detailMessage: '<b>Informations supplémentaires :</b> Le message détaillé peut
+                                    contenir du HTML et servir à expliquer les conséquences de l\'action ou à fournir
+                                    des instructions complémentaires.',
+                                    confirmButtonText: 'Confirmer',
+                                    cancelButtonText: 'Annuler',
+                                    confirmUrl: '#',
+                                    buttonText: 'Version détaillée',
+                                    }) }}
                                 </div>
                             </div>
                         </div>
+                    </div>
 
-                        <div class="alert alert-info">
-                            <i class="fas fa-info-circle mr-2"></i>
-                            L'API Popover HTML est une fonctionnalité native des navigateurs qui permet d'afficher des éléments superposés sans JavaScript.
-                            <br>
-                            <small class="text-muted mt-2 d-block">
-                                <i class="fas fa-exclamation-triangle mr-1"></i>
-                                Note: Si votre navigateur ne supporte pas l'API Popover, un polyfill est automatiquement activé pour assurer la compatibilité.
-                            </small>
-                        </div>
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle mr-2"></i>
+                        L'API Popover HTML est une fonctionnalité native des navigateurs qui permet d'afficher des
+                        éléments superposés sans JavaScript.
+                        <br>
+                        <small class="text-muted mt-2 d-block">
+                            <i class="fas fa-exclamation-triangle mr-1"></i>
+                            Note: Si votre navigateur ne supporte pas l'API Popover, un polyfill est automatiquement
+                            activé pour assurer la compatibilité.
+                        </small>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+</div>
 {% endblock %}

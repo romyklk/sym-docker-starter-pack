@@ -18,10 +18,25 @@ class WarningAlertModal
     public string $title;
 
     #[LiveProp]
+    public string $message = '';
+
+    #[LiveProp]
+    public string $detailMessage = '';
+
+    #[LiveProp]
     public string $confirmButtonText;
 
     #[LiveProp]
     public string $cancelButtonText;
+
+    #[LiveProp]
+    public string $confirmUrl = '#';
+
+    #[LiveProp]
+    public string $buttonText = 'Supprimer l\'élément';
+
+    #[LiveProp]
+    public string $buttonClass = 'btn-danger btn-pill shadow-sm';
 
     public function __construct()
     {
