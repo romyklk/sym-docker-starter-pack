@@ -1006,3 +1006,10 @@ worship:
         title: "Modifier le culte"
     add:
         title: "Ajouter un culte"
+
+operation:
+    type:
+        check: "Check"
+        cash: "Cash"
+        online: "Online payment"
+        bank_transfert: "Bank transfer"
