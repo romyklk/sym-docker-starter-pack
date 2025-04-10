@@ -33,7 +33,7 @@ class Donation
     #[ORM\Column(nullable: true)]
     private ?\DateTimeImmutable $dateDonation = null;
 
-    #[ORM\Column(type: 'string', length: 50, nullable: true, enumType: OperationTypeEnum::class, options: ['default' => 'CASH'])]
+    #[ORM\Column(name: 'type_operation', type: 'string', length: 50, nullable: true, enumType: OperationTypeEnum::class, options: ['default' => 'CASH'])]
     private ?OperationTypeEnum $typeOperation = OperationTypeEnum::CASH;
 
     /**
