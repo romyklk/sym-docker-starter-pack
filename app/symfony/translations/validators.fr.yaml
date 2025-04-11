@@ -109,4 +109,14 @@ app:
                 required: "Le nom est obligatoire"
                 min_length: "Le nom doit contenir au moins {{ limit }} caractères"
                 max_length: "Le nom ne peut pas dépasser {{ limit }} caractères"
+                
+    login:
+        validation:
+            email:
+                required: "L'email est obligatoire"
+                invalid: "Veuillez entrer une adresse email valide"
+            password:
+                required: "Le mot de passe est obligatoire"
+                min_length: "Votre mot de passe doit contenir au moins {{ limit }} caractères"
+                max_length: "Votre mot de passe ne peut pas dépasser {{ limit }} caractères"
 
