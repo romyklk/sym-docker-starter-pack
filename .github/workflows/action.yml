@@ -12,6 +12,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
+    defaults:
+      run:
+        working-directory: app/symfony
+
     services:
       mysql:
         image: mysql:8.0
@@ -49,38 +53,30 @@ jobs:
           restore-keys: |
             composer-${{ runner.os }}-
 
-      - name: Change directory to Symfony project
-        run: cd app/symfony
-
       ## —— Composer 🧙‍️ —————————————————————————————————————————————————————————
       - name: Install Composer dependencies
         run: composer install --no-progress --no-scripts --prefer-dist --working-dir=app/symfony
 
-      - name: Check installed dependencies
-        run: ls -la app/symfony/vendor/bin/
-
       ## —— Static analysis ✨ —————————————————————————————————————————————————
       - name: Run PHP-CS-Fixer
-        run: php app/symfony/vendor/bin/php-cs-fixer fix --config=app/symfony/.php-cs-fixer.dist.php -v --dry-run
+        run: php vendor/bin/php-cs-fixer fix --config=.php-cs-fixer.dist.php -v --dry-run
 
       - name: Run Twig-CS-Fixer
-        run: php app/symfony/vendor/bin/twig-cs-fixer lint --fix app/symfony/templates
+        run: php vendor/bin/twig-cs-fixer lint --fix templates
 
       - name: Run PHPStan
-        run: php app/symfony/vendor/bin/phpstan analyse --configuration=app/symfony/phpstan.neon
+        run: php vendor/bin/phpstan analyse --configuration=phpstan.neon
 
       # —— Migrations 🧙‍️ —————————————————————————————————————————————————————————
       - name: Run Doctrine Migrations
-        run: php app/symfony/bin/console doctrine:migrations:migrate --no-interaction
-        working-directory: app/symfony
+        run: php bin/console doctrine:migrations:migrate --no-interaction
         env:
           APP_ENV: test
           DATABASE_URL: "mysql://root:root@mysql:3306/church_manager_test"
 
       ## —— Tests ✅ ———————————————————————————————————————————————————————————
       - name: Run PHPUnit
-        run: php app/symfony/vendor/bin/phpunit --colors=always --coverage-html reports/
-        working-directory: app/symfony
+        run: php vendor/bin/phpunit --colors=always --coverage-html reports/
         env:
           APP_ENV: test
           DATABASE_URL: "mysql://root:root@mysql:3306/church_manager_test"
