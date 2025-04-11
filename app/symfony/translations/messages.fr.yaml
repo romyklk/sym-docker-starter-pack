@@ -1,4 +1,58 @@
 app:
+    
+    new_members:
+        gender: "Genre"
+        last_name: "Nom"
+        last_name_placeholder: "Nom de famille"
+        first_name: "Prénom"
+        first_name_placeholder: "Prénom"
+        email: "Email"
+        email_placeholder: "exemple@email.com"
+        phone: "Téléphone"
+        phone_placeholder: "Numéro de téléphone"
+        address: "Adresse"
+        address_placeholder: "Adresse complète"
+        invited_by: "Invité par"
+        invited_by_placeholder: "Qui vous a invité ?"
+        has_church: "Appartenance à une église"
+        has_church_placeholder: "Avez-vous une église ?"
+        reception_feedback: "Feedback sur l'accueil"
+        reception_feedback_placeholder: "Comment avez-vous trouvé l'accueil ?"
+        description: "Description"
+        description_placeholder: "Description ou commentaires additionnels..."
+        save: "Enregistrer"
+        list:
+            title: "Nouveaux membres"
+            add_button: "Nouveau"
+            form_title: "Ajouter un nouveau membre"
+            form_subtitle: "Remplissez le formulaire pour ajouter un nouveau membre"
+            table_title: "Liste des nouveaux membres"
+            name: "Nom"
+            empty_title: "Aucun membre trouvé"
+            empty_message: "Votre liste de nouveaux membres est actuellement vide."
+            empty_action: "Commencez par ajouter un nouveau membre en cliquant sur le bouton \"Nouveau\"."
+        edit:
+            title: "Modifier un membre"
+            header: "Modification d'un membre"
+            update: "Mettre à jour"
+        details:
+            title: "Détails du membre %name%"
+            personal_info: "Informations personnelles"
+            not_provided: "Non renseigné"
+            created_at: "Date d'ajout"
+            additional_info: "Informations complémentaires"
+            worship: "Culte"
+            yes: "Oui"
+            no: "Non"
+            back_to_list: "Retour à la liste"
+            edit: "Modifier"
+            delete: "Supprimer"
+            delete_confirmation: "Confirmation de suppression"
+            delete_confirm_message: "Êtes-vous sûr de vouloir supprimer ce membre ?"
+            delete_warning: "Cette action est irréversible et entraînera la perte de toutes les données associées."
+            cancel: "Annuler"
+            delete_permanently: "Supprimer définitivement"
+    
     invite:
         title: "Gestion des invitations"
         flashMessage: 
@@ -219,6 +273,7 @@ app:
             number_placeholder: "Nombre"
             edit: "Modifier"
             invite: "Inviter"
+            donation: "Offrande"
         
     donation:
         title: "Gestion des dons"
