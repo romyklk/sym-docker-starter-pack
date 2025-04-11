@@ -1,4 +1,100 @@
 app:
+    invite:
+        title: "Gestion des invitations"
+        flashMessage: 
+            error: "Une erreur s'est produite. Veuillez réessayer."
+            success: "L'invitation a été envoyée avec succès"
+            update: "L'invitation a été mise à jour avec succès"
+    
+        buttons:
+            back_to_worship: "Retour aux cultes"
+            export: "Exporter"
+            search: "Rechercher"
+            clear_search: "Effacer la recherche"
+            select_worship: "Sélectionner un culte"
+            view: "Voir"
+    
+        search:
+            placeholder: "Rechercher par nom, prénom ou culte"
+    
+        table:
+            name: "Nom"
+            first_name: "Prénom"
+            type: "Type"
+            worship: "Culte"
+            undefined: "Non défini"
+            unspecified: "Non spécifié"
+    
+        empty:
+            title: "Aucune invitation trouvée"
+            text: "Commencez par créer une nouvelle invitation pour un culte."
+    
+        details:
+            title: "Détails de l'invitation"
+            personal_info: "Informations personnelles"
+            participation_details: "Détails de la participation"
+            gender: "Genre"
+            lastname: "Nom"
+            firstname: "Prénom"
+            email: "Email"
+            phone: "Téléphone"
+            role: "Rôle"
+            type: "Type"
+            worship: "Culte"
+            worship_date: "Date du culte"
+      
+        actions:
+            back: "Retour"
+            edit: "Modifier"
+            delete: "Supprimer"
+      
+        delete_confirmation:
+            title: "Confirmation de suppression"
+            message: "Êtes-vous sûr de vouloir supprimer cette invitation ?"
+            warning: "Cette action est irréversible et entraînera la perte de toutes vos données."
+            cancel: "Annuler"
+            confirm: "Supprimer définitivement"
+    
+        new:
+            title: "Inviter"
+            header: "Invitation"
+            subtitle: "Partagez ce moment spirituel avec vos proches"
+            worship_default: "Culte"
+            guest_info_title: "Informations de l'invité"
+            guest_info_subtitle: "Tous les champs marqués d'un * sont obligatoires"
+            send_button: "Envoyer l'invitation"
+      
+        worship:
+            start_date: "Date et heure"
+            theme: "Thème"
+            speaker: "Prédicateur"
+            leader: "Leader de louange"
+    
+        edit:
+            title: "Modifier l'invitation"
+            subtitle: "Personnalisez les détails de votre invitation"
+            form_title: "Modifier les informations"
+            form_subtitle: "Tous les champs marqués d'un * sont obligatoires"
+            update_button: "Mettre à jour"
+      
+        form:
+            identity: "Identité"
+            contact: "Contact"
+            participation: "Participation"
+            gender: "Genre"
+            firstname: "Prénom"
+            firstname_placeholder: "Prénom"
+            lastname: "Nom"
+            lastname_placeholder: "Nom"
+            email: "Email"
+            email_placeholder: "exemple@email.com"
+            phone: "Téléphone"
+            phone_placeholder: "+33 6 XX XX XX XX"
+            role: "Rôle"
+            type: "Type"
+            save: "Enregistrer"
+
+
     worship:
         flash:
             create:
