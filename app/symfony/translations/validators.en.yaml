@@ -98,3 +98,24 @@ app:
                 not_blank: "Please enter the estimated number of participants"
                 type_integer: "Please enter an integer"
                 min_value: "The number must be at least {{ limit }}"
+                
+    new_members:
+        validation:
+            firstName:
+                required: "First name is required"
+                min_length: "First name must be at least {{ limit }} characters long"
+                max_length: "First name cannot exceed {{ limit }} characters"
+            lastName:
+                required: "Last name is required"
+                min_length: "Last name must be at least {{ limit }} characters long"
+                max_length: "Last name cannot exceed {{ limit }} characters"
+                
+    login:
+        validation:
+            email:
+                required: "Email is required"
+                invalid: "Please enter a valid email address"
+            password:
+                required: "Password is required"
+                min_length: "Your password must be at least {{ limit }} characters long"
+                max_length: "Your password cannot exceed {{ limit }} characters"

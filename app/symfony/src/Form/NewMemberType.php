@@ -55,13 +55,13 @@ class NewMemberType extends AbstractType
                 ],
                 'constraints' => [
                     new NotBlank([
-                        'message' => 'app.register.validation.lastName.required',
+                        'message' => 'app.new_members.validation.lastName.required',
                     ]),
                     new Length([
                         'min' => 2,
                         'max' => 255,
-                        'minMessage' => 'app.register.validation.lastName.min',
-                        'maxMessage' => 'app.register.validation.lastName.max',
+                        'minMessage' => 'app.new_members.validation.lastName.min',
+                        'maxMessage' => 'app.new_members.validation.lastName.max',
                     ]),
                 ],
             ])
@@ -72,13 +72,13 @@ class NewMemberType extends AbstractType
                 ],
                 'constraints' => [
                     new NotBlank([
-                        'message' => 'app.register.validation.firstName.required',
+                        'message' => 'app.new_members.validation.firstName.required',
                     ]),
                     new Length([
                         'min' => 2,
                         'max' => 255,
-                        'minMessage' => 'app.register.validation.firstName.min',
-                        'maxMessage' => 'app.register.validation.firstName.max',
+                        'minMessage' => 'app.new_members.validation.firstName.min',
+                        'maxMessage' => 'app.new_members.validation.firstName.max',
                     ]),
                 ],
             ])

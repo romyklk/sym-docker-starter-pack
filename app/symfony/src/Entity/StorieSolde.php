@@ -3,6 +3,7 @@
 namespace App\Entity;
 
 use App\Entity\Traits\TimestampableTrait;
+use App\Enum\OperationTypeEnum;
 use App\Repository\StorieSoldeRepository;
 use DH\Auditor\Provider\Doctrine\Auditing\Annotation\Auditable;
 use Doctrine\ORM\Mapping as ORM;
@@ -24,8 +25,8 @@ class StorieSolde
     #[ORM\ManyToOne(inversedBy: 'storieSoldes')]
     private ?Donation $donation = null;
 
-    #[ORM\ManyToOne(inversedBy: 'storieSoldes')]
-    private ?TypeOperation $typeOperation = null;
+    #[ORM\Column(type: 'string', length: 50, nullable: true, enumType: OperationTypeEnum::class)]
+    private ?OperationTypeEnum $typeOperation = null;
 
     public function getId(): ?int
     {
@@ -56,12 +57,12 @@ class StorieSolde
         return $this;
     }
 
-    public function getTypeOperation(): ?TypeOperation
+    public function getTypeOperation(): ?OperationTypeEnum
     {
         return $this->typeOperation;
     }
 
-    public function setTypeOperation(?TypeOperation $typeOperation): static
+    public function setTypeOperation(?OperationTypeEnum $typeOperation): static
     {
         $this->typeOperation = $typeOperation;
 

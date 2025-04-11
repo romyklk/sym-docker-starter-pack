@@ -1,4 +1,154 @@
 app:
+    
+    new_members:
+        gender: "Genre"
+        last_name: "Nom"
+        last_name_placeholder: "Nom de famille"
+        first_name: "Prénom"
+        first_name_placeholder: "Prénom"
+        email: "Email"
+        email_placeholder: "exemple@email.com"
+        phone: "Téléphone"
+        phone_placeholder: "Numéro de téléphone"
+        address: "Adresse"
+        address_placeholder: "Adresse complète"
+        invited_by: "Invité par"
+        invited_by_placeholder: "Qui vous a invité ?"
+        has_church: "Appartenance à une église"
+        has_church_placeholder: "Avez-vous une église ?"
+        reception_feedback: "Feedback sur l'accueil"
+        reception_feedback_placeholder: "Comment avez-vous trouvé l'accueil ?"
+        description: "Description"
+        description_placeholder: "Description ou commentaires additionnels..."
+        save: "Enregistrer"
+        list:
+            title: "Nouveaux membres"
+            add_button: "Nouveau"
+            form_title: "Ajouter un nouveau membre"
+            form_subtitle: "Remplissez le formulaire pour ajouter un nouveau membre"
+            table_title: "Liste des nouveaux membres"
+            name: "Nom"
+            empty_title: "Aucun membre trouvé"
+            empty_message: "Votre liste de nouveaux membres est actuellement vide."
+            empty_action: "Commencez par ajouter un nouveau membre en cliquant sur le bouton \"Nouveau\"."
+        edit:
+            title: "Modifier un membre"
+            header: "Modification d'un membre"
+            update: "Mettre à jour"
+        details:
+            title: "Détails du membre %name%"
+            personal_info: "Informations personnelles"
+            not_provided: "Non renseigné"
+            created_at: "Date d'ajout"
+            additional_info: "Informations complémentaires"
+            worship: "Culte"
+            yes: "Oui"
+            no: "Non"
+            back_to_list: "Retour à la liste"
+            edit: "Modifier"
+            delete: "Supprimer"
+            delete_confirmation: "Confirmation de suppression"
+            delete_confirm_message: "Êtes-vous sûr de vouloir supprimer ce membre ?"
+            delete_warning: "Cette action est irréversible et entraînera la perte de toutes les données associées."
+            cancel: "Annuler"
+            delete_permanently: "Supprimer définitivement"
+    
+    invite:
+        title: "Gestion des invitations"
+        flashMessage: 
+            error: "Une erreur s'est produite. Veuillez réessayer."
+            success: "L'invitation a été envoyée avec succès"
+            update: "L'invitation a été mise à jour avec succès"
+    
+        buttons:
+            back_to_worship: "Retour aux cultes"
+            export: "Exporter"
+            search: "Rechercher"
+            clear_search: "Effacer la recherche"
+            select_worship: "Sélectionner un culte"
+            view: "Voir"
+    
+        search:
+            placeholder: "Rechercher par nom, prénom ou culte"
+    
+        table:
+            name: "Nom"
+            first_name: "Prénom"
+            type: "Type"
+            worship: "Culte"
+            undefined: "Non défini"
+            unspecified: "Non spécifié"
+    
+        empty:
+            title: "Aucune invitation trouvée"
+            text: "Commencez par créer une nouvelle invitation pour un culte."
+    
+        details:
+            title: "Détails de l'invitation"
+            personal_info: "Informations personnelles"
+            participation_details: "Détails de la participation"
+            gender: "Genre"
+            lastname: "Nom"
+            firstname: "Prénom"
+            email: "Email"
+            phone: "Téléphone"
+            role: "Rôle"
+            type: "Type"
+            worship: "Culte"
+            worship_date: "Date du culte"
+      
+        actions:
+            back: "Retour"
+            edit: "Modifier"
+            delete: "Supprimer"
+      
+        delete_confirmation:
+            title: "Confirmation de suppression"
+            message: "Êtes-vous sûr de vouloir supprimer cette invitation ?"
+            warning: "Cette action est irréversible et entraînera la perte de toutes vos données."
+            cancel: "Annuler"
+            confirm: "Supprimer définitivement"
+    
+        new:
+            title: "Inviter"
+            header: "Invitation"
+            subtitle: "Partagez ce moment spirituel avec vos proches"
+            worship_default: "Culte"
+            guest_info_title: "Informations de l'invité"
+            guest_info_subtitle: "Tous les champs marqués d'un * sont obligatoires"
+            send_button: "Envoyer l'invitation"
+      
+        worship:
+            start_date: "Date et heure"
+            theme: "Thème"
+            speaker: "Prédicateur"
+            leader: "Leader de louange"
+    
+        edit:
+            title: "Modifier l'invitation"
+            subtitle: "Personnalisez les détails de votre invitation"
+            form_title: "Modifier les informations"
+            form_subtitle: "Tous les champs marqués d'un * sont obligatoires"
+            update_button: "Mettre à jour"
+      
+        form:
+            identity: "Identité"
+            contact: "Contact"
+            participation: "Participation"
+            gender: "Genre"
+            firstname: "Prénom"
+            firstname_placeholder: "Prénom"
+            lastname: "Nom"
+            lastname_placeholder: "Nom"
+            email: "Email"
+            email_placeholder: "exemple@email.com"
+            phone: "Téléphone"
+            phone_placeholder: "+33 6 XX XX XX XX"
+            role: "Rôle"
+            type: "Type"
+            save: "Enregistrer"
+
+
     worship:
         flash:
             create:
@@ -123,6 +273,7 @@ app:
             number_placeholder: "Nombre"
             edit: "Modifier"
             invite: "Inviter"
+            donation: "Offrande"
         
     donation:
         title: "Gestion des dons"
@@ -541,7 +692,11 @@ app:
         title: "Connexion"
         sign_in: "Se connecter"
         sign_in_btn: "Se connecter"
-        email: "Adresse email"
+        sign_in_subtitle: "pour accéder à l'application"
+        email: "Email"
+        email_placeholder: "exemple@mail.com"
+        password: "Mot de passe"
+        password_placeholder: "Votre mot de passe"
         sign_out: "Se déconnecter"
         password_forgotten: "Mot de passe oublié ?"
         remember_me: "Se souvenir de moi"
@@ -975,3 +1130,9 @@ worship:
         title: "Modifier le culte"
     add:
         title: "Ajouter un culte"
+operation:
+    type:
+        check: 'Chèque'
+        cash: 'Espèces'
+        online: 'Paiement en ligne'
+        bank_transfert: 'Virement bancaire'

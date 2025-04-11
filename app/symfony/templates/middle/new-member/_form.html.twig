@@ -5,22 +5,22 @@
     <div class="row mb-3">
         <div class="col-md-2">
             <div class="form-group newMember__form-group">
-                {{ form_label(form.gender, null, {label_attr: {class: 'newMember__form-label'}}) }}
+                {{ form_label(form.gender, 'app.new_members.gender'|trans, {label_attr: {class: 'newMember__form-label'}}) }}
                 {{ form_widget(form.gender, {attr: {class: 'form-control newMember__form-select'}}) }}
                 {{ form_errors(form.gender, {attr: {class: 'newMember__form-error'}}) }}
             </div>
         </div>
         <div class="col-md-5">
             <div class="form-group newMember__form-group">
-                {{ form_label(form.lastName, null, {label_attr: {class: 'newMember__form-label'}}) }}
-                {{ form_widget(form.lastName, {attr: {class: 'form-control newMember__form-input', placeholder: 'Nom de famille'}}) }}
+                {{ form_label(form.lastName, 'app.new_members.last_name'|trans, {label_attr: {class: 'newMember__form-label'}}) }}
+                {{ form_widget(form.lastName, {attr: {class: 'form-control newMember__form-input', placeholder: 'app.new_members.last_name_placeholder'|trans}}) }}
                 {{ form_errors(form.lastName, {attr: {class: 'newMember__form-error'}}) }}
             </div>
         </div>
         <div class="col-md-5">
             <div class="form-group newMember__form-group">
-                {{ form_label(form.firstName, null, {label_attr: {class: 'newMember__form-label'}}) }}
-                {{ form_widget(form.firstName, {attr: {class: 'form-control newMember__form-input', placeholder: 'Prénom'}}) }}
+                {{ form_label(form.firstName, 'app.new_members.first_name'|trans, {label_attr: {class: 'newMember__form-label'}}) }}
+                {{ form_widget(form.firstName, {attr: {class: 'form-control newMember__form-input', placeholder: 'app.new_members.first_name_placeholder'|trans}}) }}
                 {{ form_errors(form.firstName, {attr: {class: 'newMember__form-error'}}) }}
             </div>
         </div>
@@ -30,15 +30,15 @@
     <div class="row mb-3">
         <div class="col-md-6">
             <div class="form-group newMember__form-group">
-                {{ form_label(form.email, null, {label_attr: {class: 'newMember__form-label'}}) }}
-                {{ form_widget(form.email, {attr: {class: 'form-control newMember__form-input', placeholder: 'exemple@email.com'}}) }}
+                {{ form_label(form.email, 'app.new_members.email'|trans, {label_attr: {class: 'newMember__form-label'}}) }}
+                {{ form_widget(form.email, {attr: {class: 'form-control newMember__form-input', placeholder: 'app.new_members.email_placeholder'|trans}}) }}
                 {{ form_errors(form.email, {attr: {class: 'newMember__form-error'}}) }}
             </div>
         </div>
         <div class="col-md-6">
             <div class="form-group newMember__form-group">
-                {{ form_label(form.phone, null, {label_attr: {class: 'newMember__form-label'}}) }}
-                {{ form_widget(form.phone, {attr: {class: 'form-control newMember__form-input', placeholder: 'Numéro de téléphone'}}) }}
+                {{ form_label(form.phone, 'app.new_members.phone'|trans, {label_attr: {class: 'newMember__form-label'}}) }}
+                {{ form_widget(form.phone, {attr: {class: 'form-control newMember__form-input', placeholder: 'app.new_members.phone_placeholder'|trans}}) }}
                 {{ form_errors(form.phone, {attr: {class: 'newMember__form-error'}}) }}
             </div>
         </div>
@@ -47,9 +47,14 @@
     {# Troisième ligne: Adresse #}
     <div class="row mb-3">
         <div class="col-md-12">
-            <div class="form-group newMember__form-group">
-                {{ form_label(form.address, null, {label_attr: {class: 'newMember__form-label'}}) }}
-                {{ form_widget(form.address, {attr: {class: 'form-control newMember__form-input', placeholder: 'Adresse complète'}}) }}
+            <div class="form-group newMember__form-group" data-controller="address-autocomplete"
+                 data-action="address-autocomplete:addressSelected->address-autocomplete#updateFullAddress">
+                {{ form_label(form.address, 'app.new_members.address'|trans, {label_attr: {class: 'newMember__form-label'}}) }}
+                {{ form_widget(form.address, {attr: {
+                    class: 'form-control newMember__form-input',
+                    placeholder: 'app.new_members.address_placeholder'|trans,
+                    'data-address-autocomplete-target': 'address',
+                }}) }}
                 {{ form_errors(form.address, {attr: {class: 'newMember__form-error'}}) }}
             </div>
         </div>
@@ -59,22 +64,22 @@
     <div class="row mb-4">
         <div class="col-md-4">
             <div class="form-group newMember__form-group">
-                {{ form_label(form.invitedBy, null, {label_attr: {class: 'newMember__form-label'}}) }}
-                {{ form_widget(form.invitedBy, {attr: {class: 'form-control newMember__form-input', placeholder: 'Qui vous a invité ?'}}) }}
+                {{ form_label(form.invitedBy, 'app.new_members.invited_by'|trans, {label_attr: {class: 'newMember__form-label'}}) }}
+                {{ form_widget(form.invitedBy, {attr: {class: 'form-control newMember__form-input', placeholder: 'app.new_members.invited_by_placeholder'|trans}}) }}
                 {{ form_errors(form.invitedBy, {attr: {class: 'newMember__form-error'}}) }}
             </div>
         </div>
         <div class="col-md-4">
             <div class="form-group newMember__form-group">
-                {{ form_label(form.hasChurch, null, {label_attr: {class: 'newMember__form-label'}}) }}
-                {{ form_widget(form.hasChurch, {attr: {class: 'form-control newMember__form-input', placeholder: 'Avez-vous une église ?'}}) }}
+                {{ form_label(form.hasChurch, 'app.new_members.has_church'|trans, {label_attr: {class: 'newMember__form-label'}}) }}
+                {{ form_widget(form.hasChurch, {attr: {class: 'form-control newMember__form-input', placeholder: 'app.new_members.has_church_placeholder'|trans}}) }}
                 {{ form_errors(form.hasChurch, {attr: {class: 'newMember__form-error'}}) }}
             </div>
         </div>
         <div class="col-md-4">
             <div class="form-group newMember__form-group">
-                {{ form_label(form.receptionFeedback, null, {label_attr: {class: 'newMember__form-label'}}) }}
-                {{ form_widget(form.receptionFeedback, {attr: {class: 'form-control newMember__form-input', placeholder: 'Comment avez-vous trouvé l’accueil ?'}}) }}
+                {{ form_label(form.receptionFeedback, 'app.new_members.reception_feedback'|trans, {label_attr: {class: 'newMember__form-label'}}) }}
+                {{ form_widget(form.receptionFeedback, {attr: {class: 'form-control newMember__form-input', placeholder: 'app.new_members.reception_feedback_placeholder'|trans}}) }}
                 {{ form_errors(form.receptionFeedback, {attr: {class: 'newMember__form-error'}}) }}
             </div>
         </div>
@@ -84,8 +89,8 @@
     <div class="row mb-4">
         <div class="col-md-12">
             <div class="form-group newMember__form-group">
-                {{ form_label(form.description, null, {label_attr: {class: 'newMember__form-label'}}) }}
-                {{ form_widget(form.description, {attr: {class: 'form-control newMember__form-textarea', rows: '4', placeholder: 'Description ou commentaires additionnels...'}}) }}
+                {{ form_label(form.description, 'app.new_members.description'|trans, {label_attr: {class: 'newMember__form-label'}}) }}
+                {{ form_widget(form.description, {attr: {class: 'form-control newMember__form-textarea', rows: '4', placeholder: 'app.new_members.description_placeholder'|trans}}) }}
                 {{ form_errors(form.description, {attr: {class: 'newMember__form-error'}}) }}
             </div>
         </div>
@@ -97,7 +102,7 @@
             <button type="submit" class="newMember__btn newMember__btn--submit">
                 <span class="newMember__btn-content">
                     <i class="fa fa-save mr-2"></i>
-                    {{ button_label|default('Enregistrer') }}
+                    {{ button_label|default('app.new_members.save'|trans) }}
                 </span>
             </button>
         </div>
@@ -105,184 +110,3 @@
 
     {{ form_end(form) }}
 </div>
-
-<style>
-    /* Styles du formulaire */
-    .newMember__form-add {
-        width: 100%;
-        background-color: white;
-        border-radius: 8px;
-        padding: 1.5rem;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-        position: relative;
-        overflow: hidden;
-    }
-
-    .newMember__form-add::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 5px;
-        height: 100%;
-        background: var(--newMember-gradient-primary);
-        border-radius: 4px 0 0 4px;
-    }
-
-    /* Style des groupes de champs */
-    .newMember__form-group {
-        margin-bottom: 1.25rem;
-        position: relative;
-    }
-
-    /* Style des labels */
-    .newMember__form-label {
-        display: block;
-        margin-bottom: 0.5rem;
-        color: #333;
-        font-weight: 500;
-        font-size: 0.9rem;
-    }
-
-    /* Style général des inputs */
-    .newMember__form-input,
-    .newMember__form-select,
-    .newMember__form-textarea {
-        width: 100%;
-        padding: 0.65rem 1rem;
-        border-radius: 0.5rem;
-        border: 1.5px solid #e2e8f0;
-        font-size: 0.95rem;
-        transition: all 0.25s ease-in-out;
-    }
-
-    .newMember__form-input:focus,
-    .newMember__form-select:focus,
-    .newMember__form-textarea:focus {
-        border-color: var(--newMember-primary);
-        box-shadow: 0 0 0 3px rgba(149, 100, 230, 0.15);
-        outline: none;
-    }
-
-    /* Style du textarea avec hauteur adaptée */
-    .newMember__form-textarea {
-        min-height: 100px;
-        resize: vertical;
-    }
-
-    /* Style pour les messages d'erreur */
-    .newMember__form-error {
-        color: #e53e3e;
-        font-size: 0.75rem;
-        margin-top: 0.25rem;
-        margin-left: 0.25rem;
-    }
-
-    /* Style du bouton submit */
-    .newMember__btn--submit {
-        display: inline-block;
-        position: relative;
-        padding: 0.75rem 2rem;
-        background: var(--newMember-gradient-primary);
-        border: none;
-        border-radius: 50px;
-        color: white;
-        font-size: 1rem;
-        font-weight: 600;
-        cursor: pointer;
-        overflow: hidden;
-        transition: all 0.3s cubic-bezier(0.2, 0.85, 0.4, 1.5);
-        box-shadow: 0 4px 12px rgba(149, 100, 230, 0.25);
-    }
-
-    .newMember__btn--submit:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 16px rgba(149, 100, 230, 0.35);
-    }
-
-    .newMember__btn--submit:active {
-        transform: translateY(1px);
-        box-shadow: 0 2px 8px rgba(149, 100, 230, 0.2);
-    }
-
-    .newMember__btn--submit::after {
-        content: '';
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        width: 5px;
-        height: 5px;
-        background: rgba(255, 255, 255, 0.5);
-        opacity: 0;
-        border-radius: 100%;
-        transform: scale(1, 1) translate(-50%);
-        transform-origin: 50% 50%;
-    }
-
-    .newMember__btn--submit:focus:not(:active)::after {
-        animation: ripple 1s ease-out;
-    }
-
-    .newMember__btn-content {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.5rem;
-        transition: all 0.2s ease;
-    }
-
-    .newMember__btn--submit:hover .newMember__btn-content {
-        transform: scale(1.05);
-    }
-
-    /* Animation effet ripple */
-    @keyframes ripple {
-        0% {
-            transform: scale(0, 0);
-            opacity: 0.5;
-        }
-        20% {
-            transform: scale(25, 25);
-            opacity: 0.5;
-        }
-        100% {
-            opacity: 0;
-            transform: scale(40, 40);
-        }
-    }
-
-    /* Responsive design */
-    @media(max-width: 768px) {
-        .newMember__form-add {
-            padding: 1.25rem;
-        }
-
-        .row {
-            margin-right: -10px;
-            margin-left: -10px;
-        }
-
-        [class*="col-"] {
-            padding-right: 10px;
-            padding-left: 10px;
-        }
-
-        .newMember__btn--submit {
-            width: 100%;
-            padding: 0.85rem;
-        }
-    }
-
-    @media(max-width: 576px) {
-        .newMember__form-label {
-            font-size: 0.85rem;
-        }
-
-        .newMember__form-input,
-        .newMember__form-select,
-        .newMember__form-textarea {
-            font-size: 0.9rem;
-            padding: 0.6rem 0.75rem;
-        }
-    }
-</style>

@@ -7,6 +7,7 @@ use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\PasswordType;
 use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\Validator\Constraints\Email;
 use Symfony\Component\Validator\Constraints\Length;
 use Symfony\Component\Validator\Constraints\NotBlank;
 
@@ -22,6 +23,14 @@ class LoginFormType extends AbstractType
         $builder
             ->add('email', EmailType::class, [
                 'attr' => ['class' => 'form-control'],
+                'constraints' => [
+                    new NotBlank([
+                        'message' => 'app.login.validation.email.required',
+                    ]),
+                    new Email([
+                        'message' => 'app.login.validation.email.invalid',
+                    ]),
+                ],
             ])
             ->add('password', PasswordType::class, [
                 'mapped' => false,
@@ -31,18 +40,19 @@ class LoginFormType extends AbstractType
                 ],
                 'constraints' => [
                     new NotBlank([
-                        'message' => 'Veuillez entrer un mot de passe',
+                        'message' => 'app.login.validation.password.required',
                     ]),
                     new Length([
                         'min' => 6,
-                        'minMessage' => 'Votre mot de passe doit contenir au moins {{ limit }} caractères',
+                        'minMessage' => 'app.login.validation.password.min_length',
                         // max length allowed by Symfony for security reasons
                         'max' => 4096,
+                        'maxMessage' => 'app.login.validation.password.max_length',
                     ]),
                 ],
             ])
             ->add('_remember_me', CheckboxType::class, [
-                'label' => 'Se souvenir de moi',
+                'label' => 'app.login.remember_me',
                 'required' => false,
                 'mapped' => false,
             ])
