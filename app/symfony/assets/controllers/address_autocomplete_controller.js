@@ -161,4 +161,10 @@ export default class extends Controller {
             }
         });
     }
+
+    updateFullAddress(event) {
+        const { address, postalCode, city } = event.detail;
+        const fullAddress = `${address}, ${postalCode} ${city}`;
+        this.addressTarget.value = fullAddress;
+    }
 }

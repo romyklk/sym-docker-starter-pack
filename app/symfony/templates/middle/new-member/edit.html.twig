@@ -1,13 +1,13 @@
 {% extends 'base_app.html.twig' %}
 
-{% block title %}Edit nouveau membre{% endblock %}
+{% block title %}{{ 'app.new_members.edit.title'|trans }}{% endblock %}
 
 {% block content %}
-    <div class="row">
-        {{ include('layouts/_flash_messages.html.twig') }}
-    </div>
+<div class="row">
+    {{ include('layouts/_flash_messages.html.twig') }}
+</div>
 
-    <h1>Edit nouveau membre</h1>
+<h1>{{ 'app.new_members.edit.header'|trans }}</h1>
 
-    {{ include('middle/new-member/_form.html.twig', {button_label: 'Update'}) }}
+{{ include('middle/new-member/_form.html.twig', {button_label: 'app.new_members.edit.update'|trans}) }}
 {% endblock %}
