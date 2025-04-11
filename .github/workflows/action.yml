@@ -75,12 +75,10 @@ jobs:
         run: sleep 15
 
       - name: Run Doctrine Migrations
-        run: |
-          sudo service mysql start
-          php bin/console doctrine:migrations:migrate --no-interaction
+        run: php bin/console doctrine:migrations:migrate --no-interaction
         env:
           APP_ENV: test
-          DATABASE_URL: "mysql://root:root@mysql:3306/church_manager_test"
+          DATABASE_URL: "mysql://root:root@127.0.0.1:3306/church_manager_test"
 
       ## —— Tests ✅ ———————————————————————————————————————————————————————————
       - name: Run PHPUnit
