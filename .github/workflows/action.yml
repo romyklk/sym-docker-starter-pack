@@ -71,6 +71,9 @@ jobs:
         run: php vendor/bin/phpstan analyse --configuration=phpstan.neon
 
       # —— Migrations 🧙‍️ —————————————————————————————————————————————————————————
+      - name: Wait for MySQL to initialize
+        run: sleep 15
+
       - name: Run Doctrine Migrations
         run: php bin/console doctrine:migrations:migrate --no-interaction
         env:
