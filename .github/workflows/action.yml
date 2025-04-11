@@ -12,6 +12,24 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
+    defaults:
+      run:
+        working-directory: app/symfony
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: church_manager_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping --silent"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=3
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v2
@@ -35,17 +53,42 @@ jobs:
           restore-keys: |
             composer-${{ runner.os }}-
 
+      ## —— Composer 🧙‍️ —————————————————————————————————————————————————————————
       - name: Install Composer dependencies
-        run: composer install --no-progress --no-scripts --prefer-dist --working-dir=app/symfony
+        run: ls -la
 
-      - name: Check installed dependencies
-        run: ls -la app/symfony/vendor/bin/
+      - name: Install Composer dependencies
+        run: composer install --no-progress --no-scripts --prefer-dist
 
-      - name: Run PHP_CodeSniffer with PHP-CS-Fixer
-        run: php app/symfony/vendor/bin/php-cs-fixer fix --config=app/symfony/.php-cs-fixer.dist.php -v --dry-run
+      ## —— Static analysis ✨ —————————————————————————————————————————————————
+      - name: Run PHP-CS-Fixer
+        run: php vendor/bin/php-cs-fixer fix --config=.php-cs-fixer.dist.php -v --dry-run
+
+      - name: Run Twig-CS-Fixer
+        run: php vendor/bin/twig-cs-fixer lint --fix templates
 
       - name: Run PHPStan
-        run: php app/symfony/vendor/bin/phpstan analyse --configuration=app/symfony/phpstan.neon
+        run: php vendor/bin/phpstan analyse --configuration=phpstan.neon
 
-      - name: Run Twig Cs Fixer
-        run: php app/symfony/vendor/bin/twig-cs-fixer lint --fix app/symfony/templates
+      # —— Migrations 🧙‍️ —————————————————————————————————————————————————————————
+      - name: Wait for MySQL to initialize
+        run: sleep 15
+
+      - name: Run Doctrine Migrations
+        run: php bin/console doctrine:migrations:migrate --no-interaction
+        env:
+          APP_ENV: test
+          DATABASE_URL: "mysql://root:root@127.0.0.1:3306/church_manager"
+
+      ## —— Tests ✅ ———————————————————————————————————————————————————————————
+      - name: Run PHPUnit
+        run: php vendor/bin/phpunit --colors=always --coverage-html reports/
+        env:
+          APP_ENV: test
+          DATABASE_URL: "mysql://root:root@mysql:3306/church_manager"
+
+      - name: Upload HTML coverage
+        uses: actions/upload-artifact@v4
+        with:
+          name: code-coverage
+          path: app/symfony/var/coverage
