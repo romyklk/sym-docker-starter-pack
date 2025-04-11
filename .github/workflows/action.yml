@@ -55,7 +55,10 @@ jobs:
 
       ## —— Composer 🧙‍️ —————————————————————————————————————————————————————————
       - name: Install Composer dependencies
-        run: composer install --no-progress --no-scripts --prefer-dist --working-dir=app/symfony
+        run: ls -la
+
+      - name: Install Composer dependencies
+        run: composer install --no-progress --no-scripts --prefer-dist
 
       ## —— Static analysis ✨ —————————————————————————————————————————————————
       - name: Run PHP-CS-Fixer
