@@ -2,6 +2,7 @@
 
 namespace App\Twig\Components;
 
+use Symfony\Contracts\Translation\TranslatorInterface;
 use Symfony\UX\LiveComponent\Attribute\AsLiveComponent;
 use Symfony\UX\LiveComponent\Attribute\LiveProp;
 use Symfony\UX\LiveComponent\DefaultActionTrait;
@@ -14,10 +15,11 @@ class SuccessAlertModal extends AlertModal
     #[LiveProp]
     public string $type = 'success';
 
-    public function __construct()
+    public function __construct(TranslatorInterface $translator)
     {
-        $this->title = 'Confirmation';
-        $this->confirmButtonText = 'Confirmer';
-        $this->cancelButtonText = 'Annuler';
+        parent::__construct($translator);
+        $this->title = $translator->trans('app.alert_modal.success.title');
+        $this->confirmButtonText = $translator->trans('app.alert_modal.confirm_button');
+        $this->cancelButtonText = $translator->trans('app.alert_modal.cancel_button');
     }
 }

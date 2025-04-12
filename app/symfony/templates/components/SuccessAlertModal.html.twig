@@ -1,14 +1,10 @@
-
 <div {{ attributes }}>
-    {# Générer un identifiant unique pour ce popover #}
-    {% set modalId = 'success-modal-' ~ random() %}
+    {% set modalId = this.getModalId() %}
 
-    {# Bouton qui ouvre le popover #}
     <button popovertarget="{{ modalId }}" class="btn btn-success btn-pill shadow-sm">
-        {{ buttonText|default('Confirmer l\'action')|raw }}
+        {{ buttonText|default('app.alert_modal.success.default_button_text'|trans)|raw }}
     </button>
 
-    {# Popover modal #}
     <div id="{{ modalId }}" popover="auto" class="component__alert-modal component__alert-modal--success">
         <div class="component__alert-modal-content">
             <div class="component__alert-modal-header component__alert-modal-header--success">

@@ -1,19 +1,8 @@
-{#
-This template creates a success info modal with a button to trigger it.
-The modal contains a message, a confirmation button, and a cancel button.
-Similar to SuccessAlertModal but without the icon in the body.
-#}
-
 <div {{ attributes }}>
-    {# Générer un identifiant unique pour ce popover #}
-    {% set modalId = 'success-info-modal-' ~ random() %}
-
-    {# Bouton qui ouvre le popover #}
+    {% set modalId = this.getModalId() %}
     <button popovertarget="{{ modalId }}" class="btn {{ buttonClass|default('btn-success btn-pill shadow-sm') }}">
-        {{ buttonText|default('Confirmer l\'action')|raw }}
+        {{ buttonText|default('app.alert_modal.success_info.default_button_text'|trans)|raw }}
     </button>
-
-    {# Popover modal #}
     <div id="{{ modalId }}" popover="auto" class="component__alert-modal component__alert-modal--success">
         <div class="component__alert-modal-content">
             <div class="component__alert-modal-header component__alert-modal-header--success">

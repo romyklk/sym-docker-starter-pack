@@ -2,12 +2,13 @@
 
 namespace App\Twig\Components;
 
+use Symfony\Contracts\Translation\TranslatorInterface;
 use Symfony\UX\LiveComponent\Attribute\AsLiveComponent;
 use Symfony\UX\LiveComponent\Attribute\LiveProp;
 use Symfony\UX\LiveComponent\DefaultActionTrait;
 
 #[AsLiveComponent]
-class WarningAlertModal
+class WarningAlertModal extends AlertModal
 {
     use DefaultActionTrait;
 
@@ -38,10 +39,12 @@ class WarningAlertModal
     #[LiveProp]
     public string $buttonClass = 'btn-danger btn-pill shadow-sm';
 
-    public function __construct()
+    public function __construct(TranslatorInterface $translator)
     {
-        $this->title = 'Attention';
-        $this->confirmButtonText = 'Supprimer';
-        $this->cancelButtonText = 'Annuler';
+        parent::__construct($translator);
+        $this->title = $translator->trans('app.alert_modal.warning.title');
+        $this->confirmButtonText = $translator->trans('app.alert_modal.warning.confirm_button');
+        $this->cancelButtonText = $translator->trans('app.alert_modal.cancel_button');
+        $this->buttonText = $translator->trans('app.alert_modal.warning.button_text');
     }
 }

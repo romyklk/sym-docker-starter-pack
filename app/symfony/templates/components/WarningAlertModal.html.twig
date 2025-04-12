@@ -1,18 +1,10 @@
-{#
-This template creates a warning alert modal with a button to trigger it.
-The modal contains a message, a confirmation button, and a cancel button.
-#}
-
 <div {{ attributes }}>
-    {# Générer un identifiant unique pour ce popover #}
-    {% set modalId = 'warning-modal-' ~ random() %}
+    {% set modalId = this.getModalId() %}
 
-    {# Bouton qui ouvre le popover #}
     <button popovertarget="{{ modalId }}" class="btn {{ buttonClass }}">
-        {{ buttonText|default('Supprimer l\'élément')|raw }}
+        {{ buttonText|default('app.alert_modal.warning.default_button_text'|trans)|raw }}
     </button>
 
-    {# Popover modal #}
     <div id="{{ modalId }}" popover="auto" class="component__alert-modal component__alert-modal--warning">
         <div class="component__alert-modal-content">
             <div class="component__alert-modal-header component__alert-modal-header--warning">
