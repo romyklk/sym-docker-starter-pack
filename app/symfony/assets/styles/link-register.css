@@ -183,9 +183,11 @@
     box-shadow: 0 4px 10px rgba(75, 0, 130, 0.1);
     background: rgba(255, 255, 255, 0.9);
 }
-.register__form-group input{
-    border-radius: 0 ;
+
+.register__form-group input {
+    border-radius: 0;
 }
+
 .register__form-group select {
     border-radius: 0;
     height: 3rem;
@@ -480,7 +482,8 @@
     transform: translate(-50%, -50%);
     font-size: 0.8rem;
 }
-.register__terms-checkbox .form-check{
+
+.register__terms-checkbox .form-check {
     gap: 0;
 }
 
@@ -556,12 +559,28 @@
 .register__login-link {
     color: var(--purple);
     text-decoration: none;
-    font-weight: 500;
+    font-weight: 900;
+    position: relative;
     transition: color var(--transition);
+}
+
+.register__login-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -2px;
+    left: 0;
+    background-color: #4B0082;
+    transition: width var(--transition);
 }
 
 .register__login-link:hover {
     color: var(--primary);
+}
+
+.register__login-link:hover::after {
+    width: 100%;
 }
 
 .register__form-group-file {
@@ -662,24 +681,4 @@
 .register__form-select option {
     background: white;
     color: var(--dark);
-}
-
-@media (max-width: 768px) {
-    .register__card {
-        margin: 1rem;
-    }
-
-    .register__card-header {
-        padding: 2rem 1.5rem !important;
-    }
-
-    .card-body {
-        padding: 2rem 1.5rem;
-    }
-}
-
-.register__terms-link {
-    color: var(--purple);
-    text-decoration: none;
-    font-weight: 500;
 }

@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', function() {
+ document.addEventListener('DOMContentLoaded', function() {
     const fileInputs = document.querySelectorAll('.file-input-hidden');
     
     fileInputs.forEach(fileInput => {
