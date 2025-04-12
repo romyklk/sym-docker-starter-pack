@@ -1,0 +1,32 @@
+<div {{ attributes }} class="component__alert-modal {% if isOpen %}component__alert-modal--open{% endif %}">
+    {% if isOpen %}
+    <div class="component__alert-modal-backdrop" data-action="click->live#action" data-live-action-param="close"></div>
+    <div class="component__alert-modal-container">
+        <div class="component__alert-modal-content">
+            <div class="component__alert-modal-header">
+                <h2 class="component__alert-modal-title">{{ title }}</h2>
+                <button class="component__alert-modal-close" data-action="click->live#action"
+                    data-live-action-param="close">
+                    <span>&times;</span>
+                </button>
+            </div>
+            <div class="component__alert-modal-body">
+                <p class="component__alert-modal-message">{{ message }}</p>
+
+                {% if detailMessage is defined and detailMessage is not empty %}
+                <small class="component__alert-modal-detail">{{ detailMessage|raw }}</small>
+                {% endif %}
+            </div>
+            <div class="component__alert-modal-footer">
+                <button class="component__alert-modal-button component__alert-modal-button--cancel"
+                    data-action="click->live#action" data-live-action-param="close">
+                    {{ cancelButtonText }}
+                </button>
+                <a href="{{ confirmUrl }}" class="component__alert-modal-button component__alert-modal-button--confirm">
+                    {{ confirmButtonText }}
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>

@@ -1,4 +1,29 @@
 app:
+    alert_modal:
+        title: ""
+        message: ""
+        detail_message: ""
+        confirm_button: "Confirm"
+        cancel_button: "Cancel"
+        button_text: "Action"
+        close: "Close"
+        type:
+            default: "Default"
+            info: "Information"
+            warning: "Warning"
+            danger: "Danger"
+            success: "Success"
+        warning:
+            title: "Warning"
+            button_text: "Delete item"
+            confirm_button: "Delete"
+            default_button_text: "Delete item"
+        success_info:
+            title: "Information"
+            default_button_text: "Confirm action"
+        success:
+            title: "Confirmation"
+            default_button_text: "Confirm action"
     new_members:
         gender: "Gender"
         last_name: "Last Name"

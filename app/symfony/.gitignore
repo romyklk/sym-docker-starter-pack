@@ -43,3 +43,20 @@ public/uploads/
 ###> vincentlanglet/twig-cs-fixer ###
 /.twig-cs-fixer.cache
 ###< vincentlanglet/twig-cs-fixer ###
+
+
+# Ignorer le dossier de composants de test
+/templates/test_component/
+
+# Ignorer le dossier test_component dans les templates
+/templates/test_component/
+
+# Ignorer le contrôleur spécifique
+/src/Controller/TestComponentController.php
+
+
+# Ignorer le fichier JavaScript de la documentation
+/assets/js/documentation.js
+
+# Ignorer le fichier CSS de la documentation
+/assets/styles/documentation.css

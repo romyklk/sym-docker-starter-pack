@@ -61,7 +61,6 @@ docker-compose.override.yml
 # Build data
 /build/
 
-# Composer PHAR
 /composer.phar
 
 # Backup entities generated with doctrine:generate:entities command
@@ -70,3 +69,19 @@ docker-compose.override.yml
 # Embedded web-server pid file
 /.web-server-pid
 app/symfony/.php-cs-fixer.cache
+
+# Ignorer le dossier de composants de test
+app/symfony/templates/test_component/
+
+# Ignorer le dossier test_component dans les templates
+app/symfony/templates/test_component/
+
+# Ignorer le contrôleur spécifique
+app/symfony/src/Controller/TestComponentController.php
+
+
+# Ignorer le fichier JavaScript de la documentation
+app/symfony/assets/js/documentation.js
+
+# Ignorer le fichier CSS de la documentation
+app/symfony/assets/styles/documentation.css

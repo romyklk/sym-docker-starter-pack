@@ -1,0 +1,39 @@
+<div {{ attributes }}>
+    {% set modalId = this.getModalId() %}
+
+    <button popovertarget="{{ modalId }}" class="btn btn-success btn-pill shadow-sm">
+        {{ buttonText|default('app.alert_modal.success.default_button_text'|trans)|raw }}
+    </button>
+
+    <div id="{{ modalId }}" popover="auto" class="component__alert-modal component__alert-modal--success">
+        <div class="component__alert-modal-content">
+            <div class="component__alert-modal-header component__alert-modal-header--success">
+                <h2 class="component__alert-modal-title">
+                    <i class="fas fa-check-circle"></i> {{ title }}
+                </h2>
+                <button class="component__alert-modal-close" popovertarget="{{ modalId }}" popovertargetaction="hide">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="component__alert-modal-body">
+                <div class="component__alert-modal-icon component__alert-modal-icon--success">
+                    <i class="fas fa-check-circle fa-4x"></i>
+                </div>
+                <p class="component__alert-modal-message">{{ message }}</p>
+
+                {% if detailMessage is defined and detailMessage is not empty %}
+                <small class="component__alert-modal-detail">{{ detailMessage|raw }}</small>
+                {% endif %}
+            </div>
+            <div class="component__alert-modal-footer">
+                <button class="component__alert-modal-button component__alert-modal-button--cancel"
+                    popovertarget="{{ modalId }}" popovertargetaction="hide">
+                    <i class="fas fa-times"></i> {{ cancelButtonText }}
+                </button>
+                <a href="{{ confirmUrl }}" class="component__alert-modal-button component__alert-modal-button--success">
+                    <i class="fas fa-check"></i> {{ confirmButtonText }}
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
