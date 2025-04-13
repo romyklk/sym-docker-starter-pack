@@ -7,7 +7,8 @@
         <div class="group__management">
             <div class="group__management-content">
                 <div class="group__management-left">
-                    <div class="group__management-image-container">
+                    <div class="group__management-image-container" data-controller="group-management"
+                        data-upload-url="{{ path('app_middle_group-member-list_upload_picture', {id: groupMember.id}) }}">
                         {% if groupMember.picture %}
                         <img src="{{ vich_uploader_asset(groupMember, 'pictureFile') }}" alt="{{ groupMember.name }}"
                             class="group__management-image">
@@ -17,10 +18,12 @@
                                 class="group__management-image">
                         </div>
                         {% endif %}
-                        <a href="{{ path('app_middle_group-member-list_upload_picture', {id: groupMember.id}) }}"
-                            class="group__management-upload">
+                        <a href="javascript:void(0);" class="group__management-upload"
+                            data-action="group-management#triggerFileUpload">
                             <i class="fa-solid fa-camera"></i>
                         </a>
+                        <input type="file" data-group-management-target="fileInput"
+                            data-action="change->group-management#handleFileUpload" class="d-none" accept="image/*">
                     </div>
                 </div>
 
