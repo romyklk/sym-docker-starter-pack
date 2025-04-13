@@ -90,6 +90,7 @@ final class BudgetController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             $this->budgetManager->create($budget);
+
             return $this->redirectToRoute('app_middle_budget_list');
         }
 
