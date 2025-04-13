@@ -2,11 +2,8 @@
 <footer class="footer mt-auto">
     <div class="copyright bg-white text-center">
         <p>
-            &copy;
-            <span id="copy-year">{{ 'now'|date('Y') }}</span>
-            Church Manager
-            <a class="text-primary" href="http://www.churchmamanger.com/" target="_blank">Church Manager</a>.
-
+            © {{ 'now'|date('Y') }} <a class="text-primary" href="http://www.churchmanager.com/" target="_blank">Church Manager</a>
+            {{ 'legal.footer_text'|trans }}
         </p>
     </div>
 </footer>

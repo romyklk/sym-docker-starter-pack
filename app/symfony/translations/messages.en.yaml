@@ -1191,3 +1191,6 @@ operation:
         cash: "Cash"
         online: "Online payment"
         bank_transfert: "Bank transfer"
+
+legal:
+    footer_text: "All rights reserved."

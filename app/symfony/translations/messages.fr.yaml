@@ -1161,3 +1161,6 @@ operation:
         cash: 'Espèces'
         online: 'Paiement en ligne'
         bank_transfert: 'Virement bancaire'
+
+legal:
+    footer_text: "Tous droits réservés"
