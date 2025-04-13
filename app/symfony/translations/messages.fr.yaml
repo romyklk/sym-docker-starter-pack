@@ -1,4 +1,7 @@
 app:
+    common: 
+        back: "Retour"
+        
     alert_modal:
         title: ""
         message: ""

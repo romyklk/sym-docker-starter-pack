@@ -1,4 +1,6 @@
 app:
+    common: 
+        back: "Back"
     alert_modal:
         title: ""
         message: ""

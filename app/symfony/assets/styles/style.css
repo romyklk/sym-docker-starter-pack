@@ -85,7 +85,7 @@
   --primary-gradient: linear-gradient(135deg, var(--primary) 0%, var(--indigo) 100%);
 
 
-
+  --border-radius: clamp(0.5rem, 1.2vw, 1rem);
 
   /* Couleurs de statut */
   --green-light: rgba(16, 185, 129, 0.08);
