@@ -79,9 +79,11 @@ app/symfony/templates/test_component/
 # Ignorer le contrôleur spécifique
 app/symfony/src/Controller/TestComponentController.php
 
-
 # Ignorer le fichier JavaScript de la documentation
 app/symfony/assets/js/documentation.js
 
 # Ignorer le fichier CSS de la documentation
 app/symfony/assets/styles/documentation.css
+
+# Ignorer le contrôleur de test
+app/symfony/src/Controller/TestComponentController.php
