@@ -656,41 +656,13 @@ app:
             firstname: "John"
             lastname: "DOE"
             email: "example@email.com"
-            phone: "0988777777"
+            phone: "01 23 45 67 89"
             password: "Choose your password"
             password_confirmation: "Confirm your password"
         password:
             label: "Password"
             confirmation_label: "Confirm your password"
 
-        validation:
-            required: "This value should not be blank"
-            firstName:
-                required: "This value should not be blank"
-                min: "First name must contain at least { min } characters"
-                max: "First name cannot exceed { max } characters"
-            lastName:
-                required: "This value should not be blank"
-                min: "Last name must contain at least { min } characters"
-                max: "Last name cannot exceed { max } characters"
-            email:
-                required: "This value should not be blank"
-                format: "Please enter a valid email address"
-                exists: "This email address is already associated with an account"
-            password:
-                required: "This value should not be blank"
-                min: "Password must contain at least { min } characters"
-                max: "Password cannot exceed { max } characters"
-                match: "The passwords must match"
-            gender:
-                required: "This value should not be blank"
-            function:
-                required: "This value should not be blank"
-            phone:
-                format: "Phone number must contain 10 digits (spaces and hyphens allowed)"
-            profile_picture:
-                format: "File must be a valid image (JPG, PNG)"
-                size: "Image must not exceed 2MB"
     menu:
         linkRegister: "Registration"
         
@@ -1014,6 +986,7 @@ app:
         create:
             success: "The group has been created successfully"
             error: "Error creating the group"
+
         delete:
             success: "The group has been deleted successfully"
             error: "Error deleting the group"

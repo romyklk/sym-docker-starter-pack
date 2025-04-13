@@ -643,34 +643,9 @@ app:
             firstname: "Jean"
             lastname: "DUPONT"
             email: "example@email.com"
-            phone: "0988777777"
+            phone: "01 23 45 67 89"
             password: "Choisissez un mot de passe"
             password_confirmation: "Confirmez votre mot de passe"
-        validation:
-            required: "Ce champ est obligatoire"
-            firstName:
-                required: "Ce champ est obligatoire"
-                min: "Le prénom doit contenir au moins { min } caractères"
-                max: "Le prénom ne peut pas excéder { max } caractères"
-            lastName:
-                required: "Ce champ est obligatoire"
-                min: "Le nom doit contenir au moins { min } caractères"
-                max: "Le nom ne peut pas excéder { max } caractères"
-            email:
-                required: "Ce champ est obligatoire"
-                format: "Veuillez entrer une adresse email valide"
-                exists: "Cette adresse email est déjà associée à un compte"
-            password:
-                required: "Ce champ est obligatoire"
-                min: "Le mot de passe doit contenir au moins { min } caractères"
-                max: "Le mot de passe ne peut pas excéder { max } caractères"
-                match: "Les mots de passe doivent correspondre"
-            gender:
-                required: "Ce champ est obligatoire"
-            function:
-                required: "Ce champ est obligatoire"
-            phone:
-                format: "Le numéro de téléphone doit contenir 10 chiffres (espace et tiret autorisés)"
         password:
             label: "Mot de passe"
             confirmation_label: "Confirmez votre mot de passe"
