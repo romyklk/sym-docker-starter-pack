@@ -10,7 +10,6 @@ use App\Security\Voter\UserBudgetVoter;
 use App\Service\PdfGeneratorService;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -69,46 +68,35 @@ final class BudgetController extends AbstractController
         ]);
     }
 
-    #[Route('/add', name: 'add', methods: ['POST'])]
-    public function add(Request $request): JsonResponse
+    #[Route('/add', name: 'add', methods: ['GET', 'POST'])]
+    public function add(Request $request): Response
     {
-        try {
-            $currentUser = $this->getUser();
-            if (!$currentUser instanceof User) {
-                throw $this->createAccessDeniedException('app_middle_member_list');
-            }
-
-            $budget = new Budget();
-            $budget->setEntity($currentUser->getEntite());
-            $budget->setCreatedBy($currentUser);
-
-            $form = $this->createForm(BudgetType::class, $budget);
-            $form->handleRequest($request);
-
-            if ($form->isSubmitted() && $form->isValid()) {
-                $this->budgetManager->create($budget);
-
-                return $this->json([
-                    'status' => 'success',
-                    'message' => 'app.budget.flashMessage.create',
-                ], Response::HTTP_OK);
-            }
-
-            $errors = [];
-            foreach ($form->getErrors(true) as $error) {
-                $errors[$error->getOrigin()->getName()] = $error->getMessage();
-            }
-
-            return $this->json([
-                'status' => 'validation_error',
-                'errors' => $errors,
-            ], Response::HTTP_OK);
-        } catch (\Exception $e) {
-            return $this->json([
-                'status' => 'error',
-                'message' => 'app.budget.flashMessage.error.create',
-            ], Response::HTTP_OK);
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            throw $this->createAccessDeniedException('app_middle_member_list');
         }
+
+        $budget = new Budget();
+        $budget->setEntity($currentUser->getEntite());
+        $budget->setCreatedBy($currentUser);
+
+        $form = $this->createForm(BudgetType::class, $budget, [
+            'csrf_protection' => true,
+            'csrf_field_name' => '_token',
+            'csrf_token_id' => 'budget_form',
+        ]);
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $this->budgetManager->create($budget);
+
+            return $this->redirectToRoute('app_middle_budget_list');
+        }
+
+        return $this->render('middle/budget/create.html.twig', [
+            'form' => $form,
+        ]);
     }
 
     #[Route('/edit/{id}', name: 'edit')]
