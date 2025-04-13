@@ -1,0 +1,73 @@
+<div class="group__member-form-container">
+    {{ form_start(form, {
+    attr: {
+    class: 'group__member-form',
+    novalidate: 'novalidate',
+    },
+    }) }}
+
+    {{ form_row(form._token) }}
+
+    <div class="group__member-form-group">
+        <label for="{{ form.name.vars.id }}">{{ 'app.group_member.form.name'|trans }}</label>
+        {{ form_widget(form.name, {
+        attr: {
+        class: 'form-control' ~ (form.name.vars.valid ? '' : ' is-invalid'),
+        placeholder: 'app.group_member.form.placeholder_name'|trans,
+        autocomplete: 'off',
+        },
+        }) }}
+        {% if not form.name.vars.valid %}
+        <div class="error-message">
+            {{ form_errors(form.name) }}
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="group__member-form-group">
+        <label for="{{ form.description.vars.id }}">{{ 'app.group_member.form.description'|trans }}</label>
+        {{ form_widget(form.description, {
+        attr: {
+        class: 'form-control' ~ (form.description.vars.valid ? '' : ' is-invalid'),
+        placeholder: 'app.group_member.form.placeholder_description'|trans,
+        autocomplete: 'off',
+        },
+        }) }}
+        {% if not form.description.vars.valid %}
+        <div class="error-message">
+            {{ form_errors(form.description) }}
+        </div>
+        {% endif %}
+    </div>
+
+    {% if form.pictureFile is defined %}
+    <div class="group__member-form-group">
+        <label>{{ 'app.group_member.profile_picture.label'|trans }}</label>
+        <div class="file-input-container">
+            {{ form_widget(form.pictureFile, {
+            attr: {
+            class: 'form-control-file' ~ (form.pictureFile.vars.valid ? '' : ' is-invalid'),
+            accept: 'image/*',
+            },
+            }) }}
+        </div>
+        {% if not form.pictureFile.vars.valid %}
+        <div class="error-message">
+            {{ form_errors(form.pictureFile) }}
+        </div>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <div class="group__member-form-actions">
+        <a href="{{ path('app_middle_group-member_list') }}" class="group__member-form-cancel">
+            {{ 'app.group_member.form.cancel'|trans }}
+        </a>
+        <button type="submit" class="group__member-form-submit">
+            <i class="fas fa-check-circle"></i>
+            {{ submitButtonText|default('app.group_member.form.submit'|trans) }}
+        </button>
+    </div>
+
+    {{ form_end(form, {render_rest: true}) }}
+</div>

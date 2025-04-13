@@ -8,41 +8,6 @@
             </button>
         </div>
 
-        <!-- Modal pour l'ajout de membre -->
-        <div class="group__members-modal" data-member-selector-target="modal">
-            <div class="group__members-modal-content">
-                <div class="group__members-modal-header">
-                    <h4 class="group__members-modal-title">{{ 'app.group_member_list.form.btn'|trans }}</h4>
-                    <button type="button" class="group__members-modal-close" data-action="member-selector#closeModal">
-                        <i class="mdi mdi-close"></i>
-                    </button>
-                </div>
-
-                <div class="group__members-modal-body">
-                    {{ form_start(form, {attr: {class: 'group__members-form', 'data-action': 'submit->member-selector#submitForm'}}) }}
-                    <div class="group__members-select-wrapper">
-                        {{ form_widget(form.member, {
-                                            attr: {
-                                                class: 'group__members-select',
-                                                size: '8',
-                                            },
-                                        }) }}
-                    </div>
-                    <div class="group__members-modal-footer">
-                        <button type="button" class="group__members-btn group__members-btn--cancel" data-action="member-selector#closeModal">
-                            {{ 'app.group_member_list.form.cancel'|trans }}
-                        </button>
-                        <button type="submit" class="group__members-btn group__members-btn--submit">
-                            <i class="mdi mdi-check"></i>
-                            {{ 'app.group_member_list.form.submit'|trans }}
-                        </button>
-                    </div>
-                    {{ form_end(form) }}
-                </div>
-            </div>
-        </div>
-
-        <!-- Liste des membres -->
         <div class="group__members-grid">
             {% for groupMemberList in groupMemberLists %}
                 <div class="group__member-card">

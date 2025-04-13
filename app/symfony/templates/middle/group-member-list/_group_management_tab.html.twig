@@ -4,93 +4,43 @@
 
     <section class="mt-5">
         <h3 class="group__management-title">{{ 'app.group_member_list.tab.gestion'|trans }}</h3>
-        <div class="group__management" data-controller="group-management" data-upload-url="{{ path('app_middle_group-member-list_upload_picture', {id: groupMember.id}) }}" data-group-id="{{ groupMember.id }}">
+        <div class="group__management">
             <div class="group__management-content">
                 <div class="group__management-left">
                     <div class="group__management-image-container">
                         {% if groupMember.picture %}
-                            <img src="{{ vich_uploader_asset(groupMember, 'pictureFile') }}" alt="{{ groupMember.name }}" class="group__management-image">
+                        <img src="{{ vich_uploader_asset(groupMember, 'pictureFile') }}" alt="{{ groupMember.name }}"
+                            class="group__management-image">
                         {% else %}
-                            <div class="group__management-image-placeholder">
-                                <img src="{{ show_logo(groupMember) }}" alt="groupe-{{ groupMember.name }}" class="group__management-image">
-                            </div>
+                        <div class="group__management-image-placeholder">
+                            <img src="{{ show_logo(groupMember) }}" alt="groupe-{{ groupMember.name }}"
+                                class="group__management-image">
+                        </div>
                         {% endif %}
-                        <button class="group__management-upload" data-action="group-management#triggerFileUpload">
+                        <a href="{{ path('app_middle_group-member-list_upload_picture', {id: groupMember.id}) }}"
+                            class="group__management-upload">
                             <i class="fa-solid fa-camera"></i>
-                            <input type="file" class="hidden-file-input" data-group-management-target="fileInput" data-action="change->group-management#handleFileUpload" accept="image/*">
-                        </button>
+                        </a>
                     </div>
                 </div>
 
                 <div class="group__management-right">
-                    <div class="group__management-actions" data-controller="group-edit" data-group-edit-url-value="{{ path('app_middle_group-member_edit_group', {id: groupMember.id}) }}">
-                        <button class="group__management-action-btn" data-action="group-edit#editGroupe">
+                    <div class="group__management-actions">
+                        <a href="{{ path('app_middle_group-member_edit', {id: groupMember.id}) }}"
+                            class="group__management-action-btn">
                             <i class="fa-solid fa-pencil"></i>
-                        </button>
+                        </a>
 
-                        <!-- Modal d'édition du groupe -->
-                        <div class="group__members_edit-modal fade" tabindex="-1" data-group-edit-target="modal">
-                            <div class="group__members_edit-overlay"></div>
-                            <div class="group__members_edit-dialog">
-                                <div class="group__members_edit-content">
-                                    <div class="group__members_edit-header">
-                                        <h3 class="group__members_edit-title">{{ 'app.group_member_list.edit.title'|trans }} {{ groupMember.name }}</h3>
-                                        <button type="button" class="group__members_edit-close" data-action="group-edit#closeModal">
-                                            <i class="mdi mdi-close"></i>
-                                        </button>
-                                    </div>
-                                    <form data-group-edit-target="form" data-action="submit->group-edit#submitForm">
-                                        <div class="group__members_edit-body">
-                                            <div class="form-group">
-                                                <label for="name" class="form-label">{{ 'app.group_member_list.edit.group_name'|trans }}</label>
-                                                <input type="text" id="name" name="name" class="form-control" value="{{ groupMember.name }}" required>
-                                            </div>
-                                            <div class="form-group">
-                                                <label for="description" class="form-label">{{ 'app.group_member_list.edit.description'|trans }}</label>
-                                                <textarea id="description" name="description" class="form-control" rows="4" style="resize:none;">{{ groupMember.description }}</textarea>
-                                            </div>
-                                        </div>
-                                        <div class="group__members_edit-footer">
-                                            <button type="button" class="group__members_edit-btn group__members_edit-btn--cancel" data-action="group-edit#closeModal">{{ 'app.group_member_list.edit.cancel'|trans }}</button>
-                                            <button type="submit" class="group__members_edit-btn group__members_edit-btn--confirm">
-                                                <i class="fa-solid fa-floppy-disk"></i>
-                                                {{ 'app.group_member_list.edit.save'|trans }}
-                                            </button>
-                                        </div>
-                                    </form>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div data-controller="group-delete" data-group-delete-delete-url-value="{{ path('app_middle_group-member_delete', {id: groupMember.id}) }}">
-                            <button type="button" class="group__management-action-btn group__management-action-btn--danger" data-action="group-delete#openModal">
-                                <i class="fa-solid fa-trash"></i>
-                            </button>
-
-                            <!-- Modal de suppression du groupe -->
-                            <div class="delete-modal fade" tabindex="-1" data-group-delete-target="modal">
-                                <div class="delete-modal__dialog">
-                                    <div class="delete-modal__content">
-                                        <div class="delete-modal__icon">
-                                            <i class="fa-solid fa-triangle-exclamation"></i>
-                                        </div>
-                                        <div class="delete-modal__body">
-                                            <h3 class="delete-modal__title">{{ 'app.group_member_list.delete.title'|trans }} "<span class="text-warning">{{ groupMember.name }}</span>" ?</h3>
-                                            <p class="delete-modal__text">{{ 'app.group_member_list.delete.text'|trans }}</p>
-                                        </div>
-                                        <div class="delete-modal__footer">
-                                            <button type="button" class="delete-modal__btn delete-modal__btn--cancel" data-action="group-delete#closeModal">
-                                                {{ 'app.group_member_list.delete.cancel'|trans }}
-                                            </button>
-                                            <button type="button" class="delete-modal__btn delete-modal__btn--confirm" data-action="group-delete#deleteGroup">
-                                                <i class="fa-solid fa-trash"></i>
-                                                {{ 'app.group_member_list.delete.confirm'|trans }}
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        {{ component('WarningAlertModal', {
+                        title: 'app.group_member.delete.title'|trans,
+                        message: 'app.group_member.delete.confirmation_message'|trans ~ ' ' ~ groupMember.name,
+                        detailMessage: 'app.group_member.delete.detail_message'|trans,
+                        confirmUrl: path('app_middle_group-member_delete', {id: groupMember.id}),
+                        confirmButtonText: 'app.group_member.delete.confirm'|trans,
+                        cancelButtonText: 'app.common.cancel'|trans,
+                        buttonClass: 'group__management-action-btn group__management-action-btn--danger',
+                        buttonText: '<i class="fa-solid fa-trash"></i>',
+                        }) }}
                     </div>
 
                     <div class="group__management-details">
@@ -99,12 +49,14 @@
                             <h3 class="group__management-value">{{ groupMember.name }}</h3>
                         </div>
                         <div class="group__management-field">
-                            <span class="group__management-label">{{ 'app.group_member_list.edit.description'|trans }}</span>
+                            <span class="group__management-label">{{ 'app.group_member_list.edit.description'|trans
+                                }}</span>
                             <p class="group__management-value">{{ groupMember.description ?: 'Aucune description' }}</p>
                         </div>
 
                         <div class="group__management-field">
-                            <span class="group__management-label">{{ 'app.group_member_list.edit.created_at'|trans }}</span>
+                            <span class="group__management-label">{{ 'app.group_member_list.edit.created_at'|trans
+                                }}</span>
                             <p class="group__management-value">{{ groupMember.createdAt|date('d/m/Y') }}</p>
                         </div>
 

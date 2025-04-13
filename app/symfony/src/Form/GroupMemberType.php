@@ -39,8 +39,10 @@ class GroupMemberType extends AbstractType
                 'attr' => [
                     'class' => 'form-control',
                 ],
-            ])
-            ->add('pictureFile', VichImageType::class, [
+            ]);
+
+        if (!$options['is_edit']) {
+            $builder->add('pictureFile', VichImageType::class, [
                 'label' => 'app.group-member.profile_picture.label',
                 'required' => false,
                 'allow_delete' => true,
@@ -49,20 +51,21 @@ class GroupMemberType extends AbstractType
                 'image_uri' => true,
                 'asset_helper' => true,
                 'attr' => [
-                    'class' => 'dropzone',
+                    'class' => 'form-control-file',
                     'accept' => 'image/*',
                 ],
-                'row_attr' => [
-                    'class' => 'row',
-                ],
-            ])
-        ;
+            ]);
+        }
     }
 
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
             'data_class' => GroupMember::class,
+            'csrf_protection' => true,
+            'csrf_field_name' => '_token',
+            'csrf_token_id' => 'group_member_form',
+            'is_edit' => false,
         ]);
     }
 }
