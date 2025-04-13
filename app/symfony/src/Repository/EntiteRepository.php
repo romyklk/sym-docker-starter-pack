@@ -2,7 +2,11 @@
 
 namespace App\Repository;
 
+use App\Entity\Budget;
+use App\Entity\Donation;
 use App\Entity\Entite;
+use App\Entity\NewMember;
+use App\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -16,5 +20,156 @@ class EntiteRepository extends ServiceEntityRepository
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, Entite::class);
+    }
+
+    /**
+     * Calculates the total budget for a given entity and year.
+     */
+    public function calculateTotalBudgetForYear(Entite $entite, int $year): float
+    {
+        $startDate = new \DateTime("{$year}-01-01");
+        $endDate = new \DateTime("{$year}-12-31 23:59:59");
+
+        $qb = $this->getEntityManager()->createQueryBuilder();
+
+        $result = $qb->select('SUM(b.amount) as totalBudget')
+            ->from(Budget::class, 'b')
+            ->join('b.entity', self::ALIAS)
+            ->where(self::ALIAS.' = :entite')
+            ->andWhere('b.createdAt >= :startDate')
+            ->andWhere('b.createdAt <= :endDate')
+            ->setParameter('entite', $entite)
+            ->setParameter('startDate', $startDate)
+            ->setParameter('endDate', $endDate)
+            ->getQuery()
+            ->getOneOrNullResult();
+
+        return (float) ($result['totalBudget'] ?? 0);
+    }
+
+    /**
+     * Calculates the total donations for a given entity and year.
+     */
+    public function calculateTotalDonationsForYear(Entite $entite, int $year): float
+    {
+        $startDate = new \DateTime("{$year}-01-01");
+        $endDate = new \DateTime("{$year}-12-31 23:59:59");
+
+        $qb = $this->getEntityManager()->createQueryBuilder();
+
+        $result = $qb->select('SUM(d.amount) as totalDonations')
+            ->from(Donation::class, 'd')
+            ->join('d.worship', 'w')
+            ->join('w.entity', self::ALIAS)
+            ->where(self::ALIAS.' = :entite')
+            ->andWhere('d.dateDonation >= :startDate')
+            ->andWhere('d.dateDonation <= :endDate')
+            ->setParameter('entite', $entite)
+            ->setParameter('startDate', $startDate)
+            ->setParameter('endDate', $endDate)
+            ->getQuery()
+            ->getOneOrNullResult();
+
+        return (float) ($result['totalDonations'] ?? 0);
+    }
+
+    /**
+     * Compte le nombre d'utilisateurs actifs pour une entité donnée.
+     */
+    public function countActiveUsersByEntity(Entite $entite): int
+    {
+        $qb = $this->getEntityManager()->createQueryBuilder();
+
+        $result = $qb->select('COUNT(u.id) as activeUsers')
+            ->from(User::class, 'u')
+            ->where('u.entite = :entite')
+            ->andWhere('u.enabled = :enabled')
+            ->andWhere('u.deletedAt IS NULL')
+            ->setParameter('entite', $entite)
+            ->setParameter('enabled', true)
+            ->getQuery()
+            ->getSingleScalarResult();
+
+        return (int) $result;
+    }
+
+    /**
+     * Compte le nombre d'utilisateurs inactifs pour une entité donnée.
+     */
+    public function countInactiveUsersByEntity(Entite $entite): int
+    {
+        $qb = $this->getEntityManager()->createQueryBuilder();
+
+        $result = $qb->select('COUNT(u.id) as inactiveUsers')
+            ->from(User::class, 'u')
+            ->where('u.entite = :entite')
+            ->andWhere('u.enabled = :enabled')
+            ->andWhere('u.deletedAt IS NULL')
+            ->setParameter('entite', $entite)
+            ->setParameter('enabled', false)
+            ->getQuery()
+            ->getSingleScalarResult();
+
+        return (int) $result;
+    }
+
+    /**
+     * Compte le nombre total d'utilisateurs pour une entité donnée.
+     */
+    public function countTotalUsersByEntity(Entite $entite): int
+    {
+        $qb = $this->getEntityManager()->createQueryBuilder();
+
+        $result = $qb->select('COUNT(u.id) as totalUsers')
+            ->from(User::class, 'u')
+            ->where('u.entite = :entite')
+            ->andWhere('u.deletedAt IS NULL')
+            ->setParameter('entite', $entite)
+            ->getQuery()
+            ->getSingleScalarResult();
+
+        return (int) $result;
+    }
+
+    /**
+     * Compte le nombre de nouveaux membres pour une entité donnée pour une année spécifique.
+     */
+    public function countNewMembersByEntityAndYear(Entite $entite, int $year): int
+    {
+        $startDate = new \DateTime("{$year}-01-01");
+        $endDate = new \DateTime("{$year}-12-31 23:59:59");
+
+        $qb = $this->getEntityManager()->createQueryBuilder();
+
+        $result = $qb->select('COUNT(nm.id) as totalNewMembers')
+            ->from(NewMember::class, 'nm')
+            ->join('nm.worship', 'w')
+            ->join('w.entity', 'e')
+            ->where('e.id = :entiteId')
+            ->andWhere('nm.deletedAt IS NULL')
+            ->andWhere('nm.createdAt >= :startDate')
+            ->andWhere('nm.createdAt <= :endDate')
+            ->setParameter('entiteId', $entite->getId())
+            ->setParameter('startDate', $startDate)
+            ->setParameter('endDate', $endDate)
+            ->getQuery()
+            ->getSingleScalarResult();
+
+        return (int) $result;
+    }
+
+    /**
+     * Calcule le pourcentage de nouveaux membres par rapport au total des utilisateurs par année.
+     */
+    public function calculateNewMembersPercentageByYear(Entite $entite, int $year): float
+    {
+        $totalUsers = $this->countTotalUsersByEntity($entite);
+        $newMembersCount = $this->countNewMembersByEntityAndYear($entite, $year);
+
+        if ($totalUsers > 0) {
+            return ($newMembersCount / $totalUsers) * 100;
+        }
+
+        return 0.0;
     }
 }

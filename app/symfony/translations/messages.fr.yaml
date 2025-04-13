@@ -1161,3 +1161,42 @@ operation:
         cash: 'Espèces'
         online: 'Paiement en ligne'
         bank_transfert: 'Virement bancaire'
+
+# Months
+month:
+  january:
+    full: Janvier
+    short: Jan
+  february:
+    full: Février
+    short: Fév
+  march:
+    full: Mars
+    short: Mar
+  april:
+    full: Avril
+    short: Avr
+  may:
+    full: Mai
+    short: Mai
+  june:
+    full: Juin
+    short: Juin
+  july:
+    full: Juillet
+    short: Juil
+  august:
+    full: Août
+    short: Août
+  september:
+    full: Septembre
+    short: Sep
+  october:
+    full: Octobre
+    short: Oct
+  november:
+    full: Novembre
+    short: Nov
+  december:
+    full: Décembre
+    short: Déc

@@ -1,0 +1,70 @@
+<section class="entity__dashboard-charts" id="statistics">
+    <div class="row">
+
+        <!-- Growth Chart -->
+        <div class="col-md-8">
+            <div class="entity__dashboard-chart-card">
+                <div class="entity__dashboard-chart-header">
+                    <h3 class="entity__dashboard-chart-title">Growth</h3>
+                    <div class="entity__dashboard-date-picker">
+                        <button class="entity__dashboard-date-button">
+                            <i class="far fa-calendar-alt"></i>
+                            1 Jan 2032
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="entity__dashboard-chart-body">
+                    <div class="entity__dashboard-growth-chart-container">
+                        <canvas id="growthChart"></canvas>
+                    </div>
+                    <div class="entity__dashboard-chart-days">
+                        <span>Sat</span>
+                        <span>Sun</span>
+                        <span class="active">Mon</span>
+                        <span>Tue</span>
+                        <span>Wed</span>
+                        <span>Thu</span>
+                        <span>Fri</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analytics Chart -->
+        <div class="col-md-4">
+            <div class="entity__dashboard-chart-card">
+                <div class="entity__dashboard-chart-header">
+                    <h3 class="entity__dashboard-chart-title">Analytics</h3>
+                    <button class="entity__dashboard-chart-options">
+                        <i class="fas fa-ellipsis-v fa-lg"></i>
+                    </button>
+                </div>
+                <div class="entity__dashboard-chart-body">
+                    <div class="entity__dashboard-donut-container">
+                        <canvas id="analyticsChart"></canvas>
+                        <div class="entity__dashboard-donut-center">
+                            <p class="entity__dashboard-donut-label">Total</p>
+                            <h3 class="entity__dashboard-donut-value">$82,548</h3>
+                        </div>
+                    </div>
+                    <div class="entity__dashboard-chart-legend">
+                        <div class="entity__dashboard-legend-item">
+                            <span class="entity__dashboard-legend-color entity__dashboard-legend-color--purple"></span>
+                            <span class="entity__dashboard-legend-text">Sales</span>
+                        </div>
+                        <div class="entity__dashboard-legend-item">
+                            <span class="entity__dashboard-legend-color entity__dashboard-legend-color--yellow"></span>
+                            <span class="entity__dashboard-legend-text">Distribute</span>
+                        </div>
+                        <div class="entity__dashboard-legend-item">
+                            <span class="entity__dashboard-legend-color entity__dashboard-legend-color--green"></span>
+                            <span class="entity__dashboard-legend-text">Returns</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>

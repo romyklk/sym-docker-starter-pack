@@ -1,6 +1,5 @@
-
 document.addEventListener('DOMContentLoaded', function () {
-    
+
     const navItems = document.querySelectorAll('.entity__dashboard-nav-item a');
 
     navItems.forEach(item => {
@@ -19,6 +18,96 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
+    // Back to Top Button - Fonctionnalité améliorée
+    const backToTopButton = document.getElementById('backToTop');
+    let scrolling = false;
+    let lastScrollTop = 0;
+
+    // Montrer/cacher le bouton avec animations améliorées
+    function toggleBackToTopButton() {
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+        // Détection de direction du scroll
+        if (scrollTop > lastScrollTop && scrollTop > 300) {
+            // Descente rapide - ajouter l'effet de pulse
+            if (!backToTopButton.classList.contains('pulse') && scrollTop > 1000) {
+                backToTopButton.classList.add('pulse');
+            }
+        } else {
+            // Remontée - enlever le pulse
+            backToTopButton.classList.remove('pulse');
+        }
+
+        // Affichage/masquage avec seuil
+        if (scrollTop > 400) {
+            if (!backToTopButton.classList.contains('visible')) {
+                backToTopButton.classList.add('visible');
+
+                // Animation d'entrée
+                setTimeout(() => {
+                    backToTopButton.style.transform = 'scale(1.2)';
+                    setTimeout(() => {
+                        backToTopButton.style.transform = '';
+                    }, 200);
+                }, 50);
+            }
+        } else {
+            backToTopButton.classList.remove('visible', 'pulse');
+        }
+
+        lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+    }
+
+    // Scroll fluide avec animation avancée
+    backToTopButton.addEventListener('click', function () {
+        if (scrolling) return;
+
+        // Effet visuel au clic
+        this.style.transform = 'scale(0.9)';
+        setTimeout(() => {
+            this.style.transform = '';
+        }, 150);
+
+        // Animation complète du scroll
+        scrolling = true;
+
+        // Obtenir la position de défilement actuelle
+        const startPosition = window.pageYOffset;
+        const startTime = performance.now();
+
+        function scrollAnimation(currentTime) {
+            const timeElapsed = currentTime - startTime;
+            const progress = Math.min(timeElapsed / 800, 1); // 800ms de durée
+
+            // Fonction d'easing pour un scroll naturel
+            const easeOutQuint = 1 - Math.pow(1 - progress, 5);
+
+            // Calculer la nouvelle position
+            const position = startPosition * (1 - easeOutQuint);
+
+            window.scrollTo(0, position);
+
+            if (progress < 1) {
+                requestAnimationFrame(scrollAnimation);
+            } else {
+                scrolling = false;
+                // Animation finale en haut
+                backToTopButton.style.transform = 'scale(1.1)';
+                setTimeout(() => {
+                    backToTopButton.style.transform = '';
+                }, 200);
+            }
+        }
+
+        requestAnimationFrame(scrollAnimation);
+    });
+
+    // Détecter les événements de scroll pour le bouton
+    window.addEventListener('scroll', toggleBackToTopButton, { passive: true });
+
+    // Initialisation de l'état du bouton
+    toggleBackToTopButton();
+
     if (window.location.hash) {
         const activeSection = window.location.hash.substring(1);
         const activeLink = document.querySelector(`.entity__dashboard-nav-item a[data-section="${activeSection}"]`);
@@ -29,10 +118,10 @@ document.addEventListener('DOMContentLoaded', function () {
             activeLink.classList.add('active');
         }
     }
-    
-    
-    
-    
+
+
+
+
     // Common chart options for exemple
     Chart.defaults.font.family = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif';
     Chart.defaults.color = '#555';
