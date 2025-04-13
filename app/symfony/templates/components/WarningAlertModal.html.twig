@@ -30,9 +30,11 @@
                     popovertarget="{{ modalId }}" popovertargetaction="hide">
                     <i class="fas fa-times"></i> {{ cancelButtonText }}
                 </button>
-                <a href="{{ confirmUrl }}" class="component__alert-modal-button component__alert-modal-button--warning">
-                    <i class="fas fa-check"></i> {{ confirmButtonText }}
-                </a>
+                <form method="post" action="{{ confirmUrl }}">
+                    <button type="submit" class="component__alert-modal-button component__alert-modal-button--warning">
+                        <i class="fas fa-check"></i> {{ confirmButtonText }}
+                    </button>
+                </form>
             </div>
         </div>
     </div>

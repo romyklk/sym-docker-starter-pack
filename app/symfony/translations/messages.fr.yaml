@@ -964,11 +964,17 @@ app:
         title: "Gestion des groupes"
         title_edit: "Gestion des groupes"
         create:
+            title: "Créer un groupe"
+            subtitle: "Complétez le formulaire pour créer un groupe"
             success: "Le groupe a été créé avec succès"
             error: "Erreur lors de la création du groupe"
         delete:
             success: "Le groupe a été supprimé avec succès"
             error: "Erreur lors de la suppression du groupe"
+            title: "Vous confirmez la suppression du groupe"
+            confirmation_message: "Êtes-vous sûr de vouloir supprimer ce groupe ?"
+            detail_message: "Cette action est irréversible."
+            confirm: "Supprimer"
         btn:
             show_form: "Ajouter un groupe"
             add: "Ajouter"
@@ -980,6 +986,13 @@ app:
             placeholder: "Communauté de foi"
             description: "Description du groupe"
             placeholder_description: "Description du groupe"
+            submit: "Créer le groupe"
+            cancel: "Annuler"
+            save: "Enregistrer"
+        edit:
+            title: "Modifier le groupe"
+        
+
 
         group:
             list: "Membres"
@@ -992,6 +1005,7 @@ app:
             label: "Photo de profil du groupe"
             help: "Cliquez ou déposez votre photo ici"
             delete: "Supprimer la photo du groupe"
+            hint: "Formats acceptés: JPG, PNG (max. 5MB)"
     group_member_list:
             title: "Groupes"
             table_header:
