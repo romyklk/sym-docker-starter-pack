@@ -3,6 +3,8 @@
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
+	position: relative;
+	/* Ajout de position relative pour contextualiser le positionnement absolu */
 }
 
 .group__title {
@@ -10,6 +12,14 @@
 	font-weight: 600;
 	color: #2D3748;
 	margin: 0;
+}
+
+
+.group__header .component__actions {
+	position: relative;
+	right: 0;
+	top: 0;
+	transform: none;
 }
 
 .group__grid {

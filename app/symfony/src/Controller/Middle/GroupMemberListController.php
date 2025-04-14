@@ -52,13 +52,6 @@ final class GroupMemberListController extends AbstractController
             $groupMemberList->setGroupe($groupMember);
             $this->groupMemberListManager->addUserToGroup($groupMemberList);
 
-            if ($request->isXmlHttpRequest()) {
-                return $this->json([
-                    'success' => true,
-                    'message' => $this->translator->trans('app.group_member_list.action.create.success'),
-                ]);
-            }
-
             return $this->redirectToRoute('app_middle_group-member-list_list', ['id' => $groupMember->getId()]);
         }
 

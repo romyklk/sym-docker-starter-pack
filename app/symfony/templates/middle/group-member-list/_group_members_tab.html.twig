@@ -2,10 +2,15 @@
     <div class="group__members-section" data-controller="member-selector">
         <div class="group__members-header">
             <h3 class="group__members-title">{{ groupMember.name }}</h3>
-            <button type="button" class="group__members-action-btn" data-action="member-selector#openModal">
-                <i class="mdi mdi-plus"></i>
-                <span>{{ 'app.group_member_list.form.btn'|trans }}</span>
-            </button>
+            {{form_start(form, {
+                attr: {
+                    class: 'group__member-form',
+                    novalidate: 'novalidate',
+                },
+            }) }}
+            {{ form_row(form) }}
+            {{ form_end(form) }}
+
         </div>
 
         <div class="group__members-grid">
