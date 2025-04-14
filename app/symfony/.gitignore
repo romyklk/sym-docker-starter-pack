@@ -11,6 +11,7 @@
 app/symfony/.php-cs-fixer.cache
 
 app/symfony/public/.htaccess
+app/symfony/public/.htpasswd
 
 public/uploads/
 .php-cs-fixer.php
