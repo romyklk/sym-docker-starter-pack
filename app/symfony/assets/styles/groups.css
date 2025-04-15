@@ -578,7 +578,7 @@
 .group__members-header {
 	padding: 1.5rem 2rem;
 	border-bottom: 1px solid #f1f5f9;
-	display: flex;
+	display: block;
 	justify-content: space-between;
 	align-items: center;
 	flex-wrap: wrap;
@@ -587,9 +587,11 @@
 
 .group__members-title {
 	font-size: 1.25rem;
-	color: #1e293b;
+	color: var(--indigo);
 	font-weight: 600;
-	margin: 0;
+	margin-bottom: 2rem;
+	text-align: center;
+	text-transform: capitalize;
 }
 
 .group__members-form {

@@ -1047,6 +1047,7 @@ app:
                 btn: "Ajouter un membre"
                 cancel: "Annuler"
                 submit: "Ajouter"
+                placeholder: "Sélectionnez un ou plusieurs membres..."
             edit:
                 title: "Modifier le groupe"
                 group_name: "Nom du groupe"

@@ -1073,6 +1073,7 @@ app:
                 btn: "Add a member"
                 cancel: "Cancel"
                 submit: "Add"
+                placeholder: "Select a member"
             edit:
                 title: "Edit Group"
                 group_name: "Group name"

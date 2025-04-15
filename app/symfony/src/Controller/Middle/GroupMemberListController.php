@@ -28,7 +28,8 @@ final class GroupMemberListController extends AbstractController
         private TranslatorInterface $translator,
         private ChartBuilderInterface $chartBuilder,
         private EntityManagerInterface $entityManager,
-    ) {}
+    ) {
+    }
 
     #[Route('/list/{id}/group', name: 'list')]
     public function list(
@@ -40,17 +41,23 @@ final class GroupMemberListController extends AbstractController
             throw $this->createAccessDeniedException();
         }
 
-        $groupMemberList = new GroupMemberList();
-        $form = $this->createForm(GroupMemberListType::class, $groupMemberList, [
-            'entite' => $groupMember->getEntite(),
+        $form = $this->createForm(GroupMemberListType::class, null, [
+            'entite' => $groupMember->getEntite()->getId(),
             'group_id' => $groupMember->getId(),
         ]);
 
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $groupMemberList->setGroupe($groupMember);
-            $this->groupMemberListManager->addUserToGroup($groupMemberList);
+            $selectedMembers = $form->get('member')->getData();
+
+            foreach ($selectedMembers as $member) {
+                $groupMemberList = new GroupMemberList();
+                $groupMemberList->setGroupe($groupMember);
+                $groupMemberList->setMember($member);
+
+                $this->groupMemberListManager->addUserToGroup($groupMemberList);
+            }
 
             return $this->redirectToRoute('app_middle_group-member-list_list', ['id' => $groupMember->getId()]);
         }
@@ -98,7 +105,7 @@ final class GroupMemberListController extends AbstractController
 
             return $this->json([
                 'success' => true,
-                'imageUrl' => $request->getUriForPath('/uploads/members/' . $groupMember->getPicture()),
+                'imageUrl' => $request->getUriForPath('/uploads/members/'.$groupMember->getPicture()),
             ]);
         } catch (\Exception $e) {
             $this->addFlash('error', $e->getMessage());
