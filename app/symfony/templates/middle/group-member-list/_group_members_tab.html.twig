@@ -37,12 +37,12 @@
 
                         <ul class="group__member-details">
                             <li class="group__member-detail">
-                                <i class="mdi mdi-email"></i>
+                                <i class="fa-solid fa-envelope"></i>
                                 <span>{{ groupMemberList.member.email }}</span>
                             </li>
                             {% if groupMemberList.member.phone %}
                             <li class="group__member-detail">
-                                <i class="mdi mdi-phone"></i>
+                                <i class="fa-solid fa-phone"></i>
                                 <span>{{ groupMemberList.member.phone }}</span>
                             </li>
                             {% endif %}
@@ -50,12 +50,16 @@
                     </div>
 
                     <div class="group__member-actions">
-                        <button class="group__member-btn group__member-btn--delete" data-controller="delete-confirm"
-                            data-action="delete-confirm#open"
-                            data-delete-confirm-url-template-value="{{ path('app_middle_group-member-list_delete', {id: 'MEMBER_ID'}) }}"
-                            data-member-id="{{ groupMemberList.id }}">
-                            <i class="fa-solid fa-trash"></i>
-                        </button>
+                        {{ component('WarningAlertModal', {
+                            'message': 'Êtes-vous sûr de vouloir retirer "' ~ groupMemberList.member.userIdentifier ~ '" du groupe?',
+                            'detailMessage': 'Cette action supprimera le membre de ce groupe mais ne supprimera pas son compte.',
+                            'confirmUrl': path('app_middle_group-member-list_delete', {'id': groupMemberList.id}),
+                            'buttonText': '<i class="fa-solid fa-trash" style="color: #dc3545;"></i>',
+                            'buttonClass': '',
+                            'attributes': {
+                                'style': 'background: none; border: none; cursor: pointer; padding: 0;'
+                            }
+                        }) }}
                     </div>
                 </div>
             </div>

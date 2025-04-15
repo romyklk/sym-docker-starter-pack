@@ -1,8 +1,14 @@
 <div {{ attributes }}>
     {% set modalId = this.getModalId() %}
 
-    <button popovertarget="{{ modalId }}" class="btn {{ buttonClass }}">
-        {{ buttonText|default('app.alert_modal.warning.default_button_text'|trans)|raw }}
+    <button popovertarget="{{ modalId }}" 
+           class="btn {{ buttonClass }}"
+           style="display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background-color: transparent; border: none; padding: 0; transition: all 0.3s ease;"
+           onmouseover="this.style.backgroundColor='#dc3545'; this.querySelector('i').style.color='white';" 
+           onmouseout="this.style.backgroundColor='transparent'; this.querySelector('i').style.color='#6c757d';">
+        <span style="display: flex; align-items: center; justify-content: center; width: 100%; height: 100%;">
+            {{ buttonText|default('app.alert_modal.warning.default_button_text'|trans)|raw }}
+        </span>
     </button>
 
     <div id="{{ modalId }}" popover="auto" class="component__alert-modal component__alert-modal--warning">
