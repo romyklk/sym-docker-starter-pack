@@ -625,6 +625,16 @@ app:
                 label: "Expiration Date"
             category_fonction:
                 label: "Category"
+        filter: 
+            status_label: "Status"
+            all: "All"
+            active: "Active"
+            expired: "Expired"
+            sort_by: "Sort by"
+            date: "Date"
+            users: "Users"
+            category: "Category"
+            loading: "Loading..."
 
     terms:
         accept: "I agree to the"

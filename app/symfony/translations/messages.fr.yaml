@@ -625,6 +625,17 @@ app:
                 label: "Date d'expiration"
             category_fonction:
                 label: "Catégorie"
+        filter: 
+            status_label: "Statut"
+            all: "Tous"
+            active: "Actifs"
+            expired: "Expirés"
+            sort_by: "Trier par"
+            date: "Date"
+            users: "Utilisateurs"
+            category: "Catégorie"
+            loading: "Chargement..."
+
     terms:
         accept: "J'accepte les termes"
         link: "Conditions d'utilisation"
