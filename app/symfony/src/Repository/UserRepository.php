@@ -29,7 +29,7 @@ class UserRepository extends ServiceEntityRepository
      */
     public function findByEntiteNotInGroupQueryBuilder($entite, $groupId)
     {
-        // Utilisez la classe GroupMemberList importée
+
         return $this->createQueryBuilder('u')
             ->leftJoin(GroupMemberList::class, 'gml', 'WITH', 'gml.member = u.id AND gml.groupe = :groupId')
             ->where('u.entite = :entite')

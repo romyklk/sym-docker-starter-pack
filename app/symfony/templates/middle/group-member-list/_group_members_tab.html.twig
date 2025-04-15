@@ -11,7 +11,6 @@
             <div class="group__member-form-addToGroup-container">
                 {{ form_row(form.member, {'attr': {'class': 'group__member-form-addToGroup-select'}}) }}
             </div>
-            <!-- Assurez-vous que le jeton CSRF est rendu explicitement -->
             {{ form_row(form._token) }}
             <button type="submit" class="group__member-form-addToGroup-btn">
                 <i class="mdi mdi-account-plus"></i>
