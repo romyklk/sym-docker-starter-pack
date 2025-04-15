@@ -51,14 +51,18 @@
 
                     <div class="group__member-actions">
                         {{ component('WarningAlertModal', {
-                            'message': 'Êtes-vous sûr de vouloir retirer "' ~ groupMemberList.member.userIdentifier ~ '" du groupe?',
-                            'detailMessage': 'Cette action supprimera le membre de ce groupe mais ne supprimera pas son compte.',
-                            'confirmUrl': path('app_middle_group-member-list_delete', {'id': groupMemberList.id}),
-                            'buttonText': '<i class="fa-solid fa-trash" style="color: #dc3545;"></i>',
-                            'buttonClass': '',
-                            'attributes': {
-                                'style': 'background: none; border: none; cursor: pointer; padding: 0;'
-                            }
+                        title: 'app.group_member_list.delete_member.title'|trans,
+                        message: 'app.group_member_list.delete_member.message'|trans({'%name%':
+                        groupMemberList.member.userIdentifier}),
+                        detailMessage: 'app.group_member_list.delete_member.detail_message'|trans,
+                        confirmUrl: path('app_middle_group-member-list_delete', {id: groupMemberList.id}),
+                        confirmButtonText: 'app.group_member_list.delete_member.confirm'|trans,
+                        cancelButtonText: 'app.group_member_list.delete_member.cancel'|trans,
+                        buttonText: '<i class="fa-solid fa-trash" style="color: #6c757d;"></i>',
+                        buttonClass: '',
+                        attributes: {
+                        style: 'background: none; border: none; cursor: pointer; padding: 0;',
+                        },
                         }) }}
                     </div>
                 </div>

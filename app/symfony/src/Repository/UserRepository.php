@@ -23,7 +23,7 @@ class UserRepository extends ServiceEntityRepository
     /**
      * Find users by entity that are not already in a specific group.
      *
-     * @param mixed $entiteId ID 
+     * @param mixed $entiteId ID
      * @param mixed $groupId  The group ID to exclude existing members from
      *
      * @return QueryBuilder

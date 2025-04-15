@@ -1087,6 +1087,12 @@ app:
                 text: "This action is irreversible."
                 cancel: "Cancel"
                 confirm: "Delete"
+            delete_member:
+                title: "Remove Member From Group"
+                message: "Are you sure you want to remove \"%name%\" from the group?"
+                detail_message: "This action will remove the member from this group but will not delete their account."
+                confirm: "Remove"
+                cancel: "Cancel"
 
 form:
     gender:

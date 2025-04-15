@@ -33,7 +33,6 @@ class GroupMemberListType extends AbstractType
                 ],
                 'tom_select_options' => [
                     'allowEmptyOption' => true,
-                    'hidePlaceholder' => false,
                     'hidePlaceholder' => true,
                 ],
             ]);
