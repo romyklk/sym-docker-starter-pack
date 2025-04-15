@@ -3,47 +3,58 @@
         <div class="group__members-header">
             <h3 class="group__members-title">{{ groupMember.name }}</h3>
             {{form_start(form, {
-                attr: {
-                    class: 'group__member-form',
-                    novalidate: 'novalidate',
-                },
+            attr: {
+            class: 'group__member-form-addToGroup',
+            novalidate: 'novalidate',
+            },
             }) }}
-            {{ form_row(form) }}
-            {{ form_end(form) }}
-
+            <div class="group__member-form-addToGroup-container">
+                {{ form_row(form.member, {'attr': {'class': 'group__member-form-addToGroup-select'}}) }}
+            </div>
+            <!-- Assurez-vous que le jeton CSRF est rendu explicitement -->
+            {{ form_row(form._token) }}
+            <button type="submit" class="group__member-form-addToGroup-btn">
+                <i class="mdi mdi-account-plus"></i>
+                Ajouter
+            </button>
+            {{ form_end(form, {'render_rest': false}) }}
         </div>
 
         <div class="group__members-grid">
             {% for groupMemberList in groupMemberLists %}
-                <div class="group__member-card">
-                    <div class="group__member-content">
-                        <img src="{{ groupMemberList.member.picture ? vich_uploader_asset(groupMemberList.member, 'pictureFile') : show_avatar(groupMemberList.member) }}" class="group__member-avatar" alt="{{ groupMemberList.member.picture }}">
+            <div class="group__member-card">
+                <div class="group__member-content">
+                    <img src="{{ groupMemberList.member.picture ? vich_uploader_asset(groupMemberList.member, 'pictureFile') : show_avatar(groupMemberList.member) }}"
+                        class="group__member-avatar" alt="{{ groupMemberList.member.picture }}">
 
-                        <div class="group__member-info">
-                            <h4 class="group__member-name">{{ groupMemberList.member.userIdentifier }}</h4>
-                            {% set memberForDelete = groupMemberList.member.userIdentifier %}
+                    <div class="group__member-info">
+                        <h4 class="group__member-name">{{ groupMemberList.member.userIdentifier }}</h4>
+                        {% set memberForDelete = groupMemberList.member.userIdentifier %}
 
-                            <ul class="group__member-details">
-                                <li class="group__member-detail">
-                                    <i class="mdi mdi-email"></i>
-                                    <span>{{ groupMemberList.member.email }}</span>
-                                </li>
-                                {% if groupMemberList.member.phone %}
-                                    <li class="group__member-detail">
-                                        <i class="mdi mdi-phone"></i>
-                                        <span>{{ groupMemberList.member.phone }}</span>
-                                    </li>
-                                {% endif %}
-                            </ul>
-                        </div>
+                        <ul class="group__member-details">
+                            <li class="group__member-detail">
+                                <i class="mdi mdi-email"></i>
+                                <span>{{ groupMemberList.member.email }}</span>
+                            </li>
+                            {% if groupMemberList.member.phone %}
+                            <li class="group__member-detail">
+                                <i class="mdi mdi-phone"></i>
+                                <span>{{ groupMemberList.member.phone }}</span>
+                            </li>
+                            {% endif %}
+                        </ul>
+                    </div>
 
-                        <div class="group__member-actions">
-                            <button class="group__member-btn group__member-btn--delete" data-controller="delete-confirm" data-action="delete-confirm#open" data-delete-confirm-url-template-value="{{ path('app_middle_group-member-list_delete', {id: 'MEMBER_ID'}) }}" data-member-id="{{ groupMemberList.id }}">
-                                <i class="fa-solid fa-trash"></i>
-                            </button>
-                        </div>
+                    <div class="group__member-actions">
+                        <button class="group__member-btn group__member-btn--delete" data-controller="delete-confirm"
+                            data-action="delete-confirm#open"
+                            data-delete-confirm-url-template-value="{{ path('app_middle_group-member-list_delete', {id: 'MEMBER_ID'}) }}"
+                            data-member-id="{{ groupMemberList.id }}">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
                     </div>
                 </div>
+            </div>
             {% endfor %}
         </div>
         <!-- Pagination -->

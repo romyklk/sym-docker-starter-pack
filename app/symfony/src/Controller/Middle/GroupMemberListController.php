@@ -28,8 +28,7 @@ final class GroupMemberListController extends AbstractController
         private TranslatorInterface $translator,
         private ChartBuilderInterface $chartBuilder,
         private EntityManagerInterface $entityManager,
-    ) {
-    }
+    ) {}
 
     #[Route('/list/{id}/group', name: 'list')]
     public function list(
@@ -44,6 +43,7 @@ final class GroupMemberListController extends AbstractController
         $groupMemberList = new GroupMemberList();
         $form = $this->createForm(GroupMemberListType::class, $groupMemberList, [
             'entite' => $groupMember->getEntite(),
+            'group_id' => $groupMember->getId(),
         ]);
 
         $form->handleRequest($request);
@@ -98,7 +98,7 @@ final class GroupMemberListController extends AbstractController
 
             return $this->json([
                 'success' => true,
-                'imageUrl' => $request->getUriForPath('/uploads/members/'.$groupMember->getPicture()),
+                'imageUrl' => $request->getUriForPath('/uploads/members/' . $groupMember->getPicture()),
             ]);
         } catch (\Exception $e) {
             $this->addFlash('error', $e->getMessage());

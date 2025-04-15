@@ -2135,3 +2135,75 @@
 	background-position: right calc(0.375em + 0.1875rem) center;
 	background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem);
 }
+
+
+
+
+  .group__member-form-addToGroup {
+  	display: flex;
+  	align-items: center;
+  	gap: 10px;
+  	margin-bottom: 15px;
+  }
+
+  .group__member-form-addToGroup-container {
+  	flex: 1;
+  	margin: 0;
+  	display: inline-flex;
+  }
+
+  .group__member-form-addToGroup select {
+  	width: 100%;
+  	padding: 8px 12px;
+  	border-radius: 4px;
+  	border: 1px solid var(--purple);
+  	height: 38px;
+  	box-sizing: border-box;
+  }
+
+  .group__member-form-addToGroup div.mb-3 {
+  	margin: 0 !important;
+  	padding: 0 !important;
+  	width: 100%;
+  }
+
+  .group__member-form-addToGroup fieldset {
+  	margin: 0 !important;
+  	padding: 0 !important;
+  	border: none;
+  }
+
+  .group__member-form-addToGroup-btn {
+  	background-color: var(--indigo);
+  	color: white;
+  	border: none;
+  	border-radius: 4px;
+  	padding: 8px 15px;
+  	cursor: pointer;
+  	white-space: nowrap;
+  	height: 38px;
+  	font-size: 14px;
+  	font-weight: 500;
+  	display: flex;
+  	align-items: center;
+  	justify-content: center;
+  	gap: 5px;
+  	transition: background-color 0.2s ease;
+  }
+
+  .group__member-form-addToGroup-btn:hover {
+  	background-color: var(--indigo);
+  }
+
+  .group__member-form-addToGroup-btn i {
+  	font-size: 16px;
+  }
+
+  .group__member-form-addToGroup label,
+  .group__member-form-addToGroup legend {
+  	display: none;
+  }
+
+  .group__member-form-addToGroup input[type="hidden"] {
+  	display: none;
+  }
