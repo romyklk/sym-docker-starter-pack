@@ -111,13 +111,14 @@ final class MemberController extends AbstractController
         $membersQuery = $this->memberManager->listByEntite($user);
 
         $pagination = $this->paginator->paginate(
-            $membersQuery,
+                $membersQuery,
             $request->query->getInt('page', 1),
             15 // Items per page
         );
 
         return $this->render('middle/member/list.html.twig', [
-            'members' => $pagination,
+            //'members' => $pagination,
+          
         ]);
     }
 
