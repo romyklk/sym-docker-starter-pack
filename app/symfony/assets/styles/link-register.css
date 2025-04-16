@@ -165,9 +165,7 @@
 .register__form-group {
     display: flex;
     align-items: center;
-    /* gap: 0.75rem; */
     background: rgba(255, 255, 255, 0.9);
-    /* border-radius: 12px; */
     padding: 0.5rem;
     transition: all var(--transition);
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
@@ -682,3 +680,404 @@
     background: white;
     color: var(--dark);
 }
+
+.link__register-filter-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+
+.link__register-filter-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.link__register-filter-group--sort {
+    margin-left: 0;
+    display: flex;
+    align-items: center;
+}
+
+.link__register-filter-label {
+    font-weight: 600;
+    color: var(--dark);
+    font-size: 0.9rem;
+    min-width: 75px;
+    display: inline-block;
+}
+
+.link__register-filter-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    color: var(--dark);
+    background-color: var(--light);
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.link__register-filter-option:hover {
+    background-color: var(--gray-200);
+    color: var(--purple);
+}
+
+.link__register-filter-option--active {
+    background-color: var(--purple);
+    color: white;
+}
+
+.link__register-filter-option--active:hover {
+    background-color: var(--indigo);
+    color: white;
+}
+
+.link__register-filter-icon {
+    font-size: 0.8rem;
+}
+
+.link__register-filter-separator {
+    width: 1px;
+    height: 20px;
+    background-color: var(--gray-300);
+    margin: 0 0.5rem;
+}
+
+.link__register-header-cell {
+    font-weight: 600;
+    color: var(--dark);
+    padding: 1rem;
+    white-space: nowrap;
+}
+
+.link__register-header-cell--index {
+    width: 40px;
+}
+
+.link__register-header-cell--date {
+    width: 120px;
+}
+
+.link__register-header-cell--center {
+    text-align: center;
+}
+
+.link__register-body-row {
+    transition: background-color 0.2s;
+}
+
+.link__register-body-row:hover {
+    background-color: rgba(75, 0, 130, 0.03);
+}
+
+.link__register-body-cell {
+    padding: 1rem;
+    vertical-align: middle;
+}
+
+.link__register-body-cell--center {
+    text-align: center;
+}
+
+.link__register-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: 100%;
+}
+
+.link__register-text {
+    font-family: monospace;
+    color: var(--indigo);
+    font-size: 0.85rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 300px;
+}
+
+.link__register-copy {
+    color: var(--purple);
+    cursor: pointer;
+    transition: all 0.2s;
+    padding: 0.2rem;
+}
+
+.link__register-copy:hover {
+    color: var(--indigo);
+    transform: scale(1.1);
+}
+
+.link__register-status {
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.link__register-status--valid {
+    background-color: rgba(0, 200, 81, 0.1);
+    color: rgb(0, 150, 60);
+}
+
+.link__register-status--expired {
+    background-color: rgba(255, 0, 0, 0.1);
+    color: rgb(200, 30, 30);
+}
+
+.link__register-action {
+    color: var(--purple);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    padding: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.link__register-action:hover {
+    color: var(--indigo);
+    transform: scale(1.1);
+}
+
+.list__pagination-wrapper {
+    display: flex;
+    justify-content: flex-end;
+}
+
+
+.card-subheader {
+    background-color: rgba(248, 249, 250, 0.7);
+    transition: background-color 0.2s ease;
+}
+
+.card-subheader:hover {
+    background-color: rgba(248, 249, 250, 1);
+}
+
+.link__register-quick-filter {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.link__register-sort-label {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.link__register-sort-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.table thead.table-light th {
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+
+.sortable-th {
+    position: relative;
+    padding-right: 50px !important;
+
+    overflow: visible;
+}
+
+.sort-icons {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    z-index: 2;
+}
+
+.sort-link {
+    display: block;
+    width: 30px;
+    height: 30px;
+    color: #adb5bd;
+    transition: all 0.2s;
+    border-radius: 4px;
+    text-align: center;
+    line-height: 30px;
+    background: rgba(248, 249, 250, 0.8);
+}
+
+.sort-link:hover,
+.sort-link.active {
+    color: var(--purple);
+    background-color: rgba(248, 249, 250, 1);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    text-decoration: none;
+}
+
+.sort-link.active {
+    color: white;
+    background-color: var(--purple);
+}
+
+.sort-link i {
+    font-size: 0.9rem;
+    pointer-events: none;
+}
+
+
+.sort-icon {
+    display: none;
+}
+
+@media (max-width: 992px) {
+    .sortable-th {
+        padding-right: 15px !important;
+    }
+
+    .sort-icons {
+        position: static;
+        transform: none;
+        flex-direction: row;
+        justify-content: center;
+        margin-top: 8px;
+        gap: 10px;
+    }
+}
+
+.table thead.table-light th {
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: relative;
+    white-space: nowrap;
+}
+
+
+.card-subheader {
+    display: none;
+}
+
+@media (max-width: 992px) {
+    .sort-icons {
+        position: relative;
+        right: auto;
+        top: auto;
+        transform: none;
+        display: inline-flex;
+        flex-direction: row;
+        gap: 8px;
+        margin-left: 8px;
+    }
+
+    .sortable-th {
+        white-space: normal;
+        padding-right: 15px !important;
+    }
+
+    .sort-icons {
+        position: static;
+        transform: none;
+        flex-direction: row;
+        justify-content: center;
+        margin-top: 5px;
+        gap: 10px;
+    }
+
+    .sort-link {
+        padding: 5px 8px;
+    }
+}
+
+@media (max-width: 768px) {
+    .card-subheader .d-flex {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .link__register-sort-options {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .btn-group-sm {
+        margin-bottom: 0.5rem;
+    }
+}
+
+        .table-container {
+            position: relative;
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid var(--gray-200);
+            border-radius: 0.5rem;
+        }
+    
+        .table-container::-webkit-scrollbar {
+            width: 8px;
+        }
+    
+        .table-container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+    
+        .table-container::-webkit-scrollbar-thumb {
+            background: var(--indigo);
+            border-radius: 4px;
+        }
+    
+        .table-container table {
+            width: 100%;
+            margin: 0;
+        }
+    
+        .table-container thead {
+            top: 0;
+            z-index: 2;
+            background: white;
+        }
+    
+        .table-container th {
+            background: white;
+            border-bottom: 2px solid var(--gray-200);
+        }
+    
+        .modal-body {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+    
+        .modal-body::-webkit-scrollbar {
+            width: 8px;
+        }
+    
+        .modal-body::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+    
+        .modal-body::-webkit-scrollbar-thumb {
+            background: var(--purple);
+            border-radius: 4px;
+        }
+    
+        .modal-body table thead {
+            top: 0;
+            background: white;
+            z-index: 1;
+        }
