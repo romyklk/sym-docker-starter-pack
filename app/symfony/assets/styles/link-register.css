@@ -1018,3 +1018,66 @@
         margin-bottom: 0.5rem;
     }
 }
+
+        .table-container {
+            position: relative;
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid var(--gray-200);
+            border-radius: 0.5rem;
+        }
+    
+        .table-container::-webkit-scrollbar {
+            width: 8px;
+        }
+    
+        .table-container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+    
+        .table-container::-webkit-scrollbar-thumb {
+            background: var(--indigo);
+            border-radius: 4px;
+        }
+    
+        .table-container table {
+            width: 100%;
+            margin: 0;
+        }
+    
+        .table-container thead {
+            top: 0;
+            z-index: 2;
+            background: white;
+        }
+    
+        .table-container th {
+            background: white;
+            border-bottom: 2px solid var(--gray-200);
+        }
+    
+        .modal-body {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+    
+        .modal-body::-webkit-scrollbar {
+            width: 8px;
+        }
+    
+        .modal-body::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+    
+        .modal-body::-webkit-scrollbar-thumb {
+            background: var(--purple);
+            border-radius: 4px;
+        }
+    
+        .modal-body table thead {
+            top: 0;
+            background: white;
+            z-index: 1;
+        }
