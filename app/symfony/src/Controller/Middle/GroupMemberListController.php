@@ -41,22 +41,22 @@ final class GroupMemberListController extends AbstractController
             throw $this->createAccessDeniedException();
         }
 
-        $groupMemberList = new GroupMemberList();
-        $form = $this->createForm(GroupMemberListType::class, $groupMemberList, [
-            'entite' => $groupMember->getEntite(),
+        $form = $this->createForm(GroupMemberListType::class, null, [
+            'entite' => $groupMember->getEntite()->getId(),
+            'group_id' => $groupMember->getId(),
         ]);
 
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $groupMemberList->setGroupe($groupMember);
-            $this->groupMemberListManager->addUserToGroup($groupMemberList);
+            $selectedMembers = $form->get('member')->getData();
 
-            if ($request->isXmlHttpRequest()) {
-                return $this->json([
-                    'success' => true,
-                    'message' => $this->translator->trans('app.group_member_list.action.create.success'),
-                ]);
+            foreach ($selectedMembers as $member) {
+                $groupMemberList = new GroupMemberList();
+                $groupMemberList->setGroupe($groupMember);
+                $groupMemberList->setMember($member);
+
+                $this->groupMemberListManager->addUserToGroup($groupMemberList);
             }
 
             return $this->redirectToRoute('app_middle_group-member-list_list', ['id' => $groupMember->getId()]);

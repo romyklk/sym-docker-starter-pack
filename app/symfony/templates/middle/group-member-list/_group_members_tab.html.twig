@@ -2,43 +2,71 @@
     <div class="group__members-section" data-controller="member-selector">
         <div class="group__members-header">
             <h3 class="group__members-title">{{ groupMember.name }}</h3>
-            <button type="button" class="group__members-action-btn" data-action="member-selector#openModal">
-                <i class="mdi mdi-plus"></i>
-                <span>{{ 'app.group_member_list.form.btn'|trans }}</span>
+            {{ form_start(form, {
+            attr: {
+            class: 'group__member-form-addToGroup',
+            novalidate: 'novalidate',
+            },
+            }) }}
+            <div class="group__member-form-addToGroup-container">
+                {{ form_row(form.member, {
+                attr: {
+                class: 'group__member-form-addToGroup-select',
+                placeholder: 'app.group_member_list.form.placeholder'|trans,
+                },
+                }) }}
+            </div>
+            {{ form_row(form._token) }}
+            <button type="submit" class="group__member-form-addToGroup-btn">
+                <i class="fas fa-user-plus"></i>
+                {{ 'app.group_member_list.form.btn'|trans }}
             </button>
+            {{ form_end(form, {render_rest: false}) }}
         </div>
 
         <div class="group__members-grid">
             {% for groupMemberList in groupMemberLists %}
-                <div class="group__member-card">
-                    <div class="group__member-content">
-                        <img src="{{ groupMemberList.member.picture ? vich_uploader_asset(groupMemberList.member, 'pictureFile') : show_avatar(groupMemberList.member) }}" class="group__member-avatar" alt="{{ groupMemberList.member.picture }}">
+            <div class="group__member-card">
+                <div class="group__member-content">
+                    <img src="{{ groupMemberList.member.picture ? vich_uploader_asset(groupMemberList.member, 'pictureFile') : show_avatar(groupMemberList.member) }}"
+                        class="group__member-avatar" alt="{{ groupMemberList.member.picture }}">
 
-                        <div class="group__member-info">
-                            <h4 class="group__member-name">{{ groupMemberList.member.userIdentifier }}</h4>
-                            {% set memberForDelete = groupMemberList.member.userIdentifier %}
+                    <div class="group__member-info">
+                        <h4 class="group__member-name">{{ groupMemberList.member.userIdentifier }}</h4>
+                        {% set memberForDelete = groupMemberList.member.userIdentifier %}
 
-                            <ul class="group__member-details">
-                                <li class="group__member-detail">
-                                    <i class="mdi mdi-email"></i>
-                                    <span>{{ groupMemberList.member.email }}</span>
-                                </li>
-                                {% if groupMemberList.member.phone %}
-                                    <li class="group__member-detail">
-                                        <i class="mdi mdi-phone"></i>
-                                        <span>{{ groupMemberList.member.phone }}</span>
-                                    </li>
-                                {% endif %}
-                            </ul>
-                        </div>
+                        <ul class="group__member-details">
+                            <li class="group__member-detail">
+                                <i class="fa-solid fa-envelope"></i>
+                                <span>{{ groupMemberList.member.email }}</span>
+                            </li>
+                            {% if groupMemberList.member.phone %}
+                            <li class="group__member-detail">
+                                <i class="fa-solid fa-phone"></i>
+                                <span>{{ groupMemberList.member.phone }}</span>
+                            </li>
+                            {% endif %}
+                        </ul>
+                    </div>
 
-                        <div class="group__member-actions">
-                            <button class="group__member-btn group__member-btn--delete" data-controller="delete-confirm" data-action="delete-confirm#open" data-delete-confirm-url-template-value="{{ path('app_middle_group-member-list_delete', {id: 'MEMBER_ID'}) }}" data-member-id="{{ groupMemberList.id }}">
-                                <i class="fa-solid fa-trash"></i>
-                            </button>
-                        </div>
+                    <div class="group__member-actions">
+                        {{ component('WarningAlertModal', {
+                        title: 'app.group_member_list.delete_member.title'|trans,
+                        message: 'app.group_member_list.delete_member.message'|trans({'%name%':
+                        groupMemberList.member.userIdentifier}),
+                        detailMessage: 'app.group_member_list.delete_member.detail_message'|trans,
+                        confirmUrl: path('app_middle_group-member-list_delete', {id: groupMemberList.id}),
+                        confirmButtonText: 'app.group_member_list.delete_member.confirm'|trans,
+                        cancelButtonText: 'app.group_member_list.delete_member.cancel'|trans,
+                        buttonText: '<i class="fa-solid fa-trash" style="color: #6c757d;"></i>',
+                        buttonClass: '',
+                        attributes: {
+                        style: 'background: none; border: none; cursor: pointer; padding: 0;',
+                        },
+                        }) }}
                     </div>
                 </div>
+            </div>
             {% endfor %}
         </div>
         <!-- Pagination -->

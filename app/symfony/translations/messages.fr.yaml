@@ -1047,6 +1047,7 @@ app:
                 btn: "Ajouter un membre"
                 cancel: "Annuler"
                 submit: "Ajouter"
+                placeholder: "Sélectionnez un ou plusieurs membres..."
             edit:
                 title: "Modifier le groupe"
                 group_name: "Nom du groupe"
@@ -1060,6 +1061,13 @@ app:
                 text: "Cette action est irréversible."
                 cancel: "Annuler"
                 confirm: "Supprimer"
+            delete_member:
+                title: "Supprimer un membre du groupe"
+                message: "Êtes-vous sûr de vouloir retirer \"%name%\" du groupe ?"
+                detail_message: "Cette action supprimera le membre de ce groupe mais ne supprimera pas son compte."
+                confirm: "Retirer"
+                cancel: "Annuler"
+
 form:
     gender:
         man: "Homme"
@@ -1140,6 +1148,7 @@ form:
         type:
             type_invite: "Invitation"
             type_speaker: "Intervenant"
+            type_leader: "Leader"
 worship:
     index:
         title: "Culte"

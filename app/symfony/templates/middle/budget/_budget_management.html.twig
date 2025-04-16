@@ -3,12 +3,10 @@
 <div data-controller="budget-detail" class="budget-management">
 
     <div class="budget-management__header">
-        <div class="budget-management__actions">
-            <a href="{{ path('app_middle_budget_add') }}" class="budget__management-tab-add-button"
-                title="Ajouter un budget">
-                <i class="fas fa-plus-circle budget__management-tab-add-icon"></i>
-            </a>
-        </div>
+        {{ component('add_button', {
+            url: path('app_middle_budget_add'),
+            title: 'Ajouter un budget',
+        }) }}
     </div>
 
     <div class="budget-list-section mt-4">
