@@ -153,17 +153,42 @@ class MemberManager extends BaseManager
 
     public function listByEntite(User $user): Query
     {
-        $filter = $this->entityManager->getFilters()->enable('soft_deleteable');
+        return $this->userRepository->findByEntite($user->getEntite());
+    }
 
-        return $this->userRepository->createQueryBuilder('u')
-            ->where('u.entite = :entite')
-            ->setParameter('entite', $user->getEntite())
-            ->orderBy('u.createdAt', 'DESC')
-            ->getQuery();
+    public function listByEntiteSorted(User $user, string $sortBy = 'createdAt', string $direction = 'DESC'): Query
+    {
+        return $this->userRepository->findByEntiteSorted($user->getEntite(), $sortBy, $direction);
     }
 
     public function canViewMember(User $user, User $member): bool
     {
         return $user->getEntite() === $member->getEntite();
+    }
+
+    /**
+     * @return array{success: bool, isEnabled: bool|null, message: string}
+     */
+    public function toggleMemberStatus(User $member): array
+    {
+        try {
+            $member->setEnabled(!$member->isEnabled());
+            $this->entityManager->flush();
+            $messageKey = $member->isEnabled()
+                ? 'app.user.api.success.status_updated.enabled'
+                : 'app.user.api.success.status_updated.disabled';
+
+            return [
+                'success' => true,
+                'isEnabled' => $member->isEnabled(),
+                'message' => $this->translator->trans($messageKey),
+            ];
+        } catch (\Exception $e) {
+            return [
+                'success' => false,
+                'isEnabled' => null,
+                'message' => $this->translator->trans('app.user.api.error.status_update'),
+            ];
+        }
     }
 }

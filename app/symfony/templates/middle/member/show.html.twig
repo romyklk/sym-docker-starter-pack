@@ -5,6 +5,11 @@
 {{ parent() }}
 {% endblock %}
 
+{% block stylesheets %}
+{{ parent() }}
+<link rel="stylesheet" href="{{ asset('styles/member-list.css') }}">
+{% endblock %}
+
 {% block content %}
 <div class="row">
     {{ include('layouts/_flash_messages.html.twig') }}
@@ -105,14 +110,14 @@
             confirmUrl: path('app_middle_member_delete', {id: member.id}),
             confirmButtonText: 'app.member.modal.confirm_delete'|trans,
             cancelButtonText: 'app.member.modal.cancel'|trans,
-            buttonClass: 'member-card__delete-btn',
-            buttonText: '<i class="fas fa-trash-alt" style="color: #6c757d;"></i> ' ~ 'app.member.show.actions.delete'|trans,
-            buttonClass: '',
+            buttonText: '<i class="fas fa-trash-alt" style="color:white !important;"></i> ' ~ 'app.member.show.actions.delete'|trans,
+            buttonClass: 'delete-member-btn',
             attributes: {
-            style: 'background: none; border: none; cursor: pointer; padding: 0;',
+            class: 'delete-member-btn',
             },
             }) }}
         </div>
     </div>
 </div>
+
 {% endblock %}
