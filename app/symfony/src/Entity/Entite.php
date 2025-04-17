@@ -62,6 +62,12 @@ class Entite
     #[ORM\OneToMany(targetEntity: Meeting::class, mappedBy: 'entite')]
     private Collection $meetings;
 
+    /**
+     * @var Collection<int, Availability>
+     */
+    #[ORM\OneToMany(targetEntity: Availability::class, mappedBy: 'entite')]
+    private Collection $availabilities;
+
     public function __construct()
     {
         $this->users = new ArrayCollection();
@@ -69,6 +75,7 @@ class Entite
         $this->groupMembers = new ArrayCollection();
         $this->worships = new ArrayCollection();
         $this->meetings = new ArrayCollection();
+        $this->availabilities = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -268,6 +275,36 @@ class Entite
             // set the owning side to null (unless already changed)
             if ($meeting->getEntite() === $this) {
                 $meeting->setEntite(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Availability>
+     */
+    public function getAvailabilities(): Collection
+    {
+        return $this->availabilities;
+    }
+
+    public function addAvailability(Availability $availability): static
+    {
+        if (!$this->availabilities->contains($availability)) {
+            $this->availabilities->add($availability);
+            $availability->setEntite($this);
+        }
+
+        return $this;
+    }
+
+    public function removeAvailability(Availability $availability): static
+    {
+        if ($this->availabilities->removeElement($availability)) {
+            // set the owning side to null (unless already changed)
+            if ($availability->getEntite() === $this) {
+                $availability->setEntite(null);
             }
         }
 

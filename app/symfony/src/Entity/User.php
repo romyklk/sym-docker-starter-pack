@@ -152,6 +152,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(targetEntity: Meeting::class, mappedBy: 'member')]
     private Collection $meetings;
 
+    /**
+     * @var Collection<int, Availability>
+     */
+    #[ORM\OneToMany(targetEntity: Availability::class, mappedBy: 'createdBy')]
+    private Collection $availabilities;
+
     public function __construct()
     {
         $this->linkRegisters = new ArrayCollection();
@@ -163,6 +169,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->worships = new ArrayCollection();
         $this->invites = new ArrayCollection();
         $this->meetings = new ArrayCollection();
+        $this->availabilities = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -696,6 +703,36 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
             // set the owning side to null (unless already changed)
             if ($meeting->getMember() === $this) {
                 $meeting->setMember(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Availability>
+     */
+    public function getAvailabilities(): Collection
+    {
+        return $this->availabilities;
+    }
+
+    public function addAvailability(Availability $availability): static
+    {
+        if (!$this->availabilities->contains($availability)) {
+            $this->availabilities->add($availability);
+            $availability->setCreatedBy($this);
+        }
+
+        return $this;
+    }
+
+    public function removeAvailability(Availability $availability): static
+    {
+        if ($this->availabilities->removeElement($availability)) {
+            // set the owning side to null (unless already changed)
+            if ($availability->getCreatedBy() === $this) {
+                $availability->setCreatedBy(null);
             }
         }
 
