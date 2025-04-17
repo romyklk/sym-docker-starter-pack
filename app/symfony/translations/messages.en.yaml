@@ -584,9 +584,11 @@ app:
         confirm: "Confirm"
         new-members: "New Member"
         donation: "Donation"
-    amin:
+    admin:
         menu:
             user: "User"
+            dashboard: "Dashboard"
+            audit: "Audit data"
             admin: "Administrator"
             packaging: "Packaging"
             category_fonction: "Category of function"

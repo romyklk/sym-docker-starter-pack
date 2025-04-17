@@ -489,12 +489,6 @@ app:
             create: "Le budget a été créé avec succès"
             error: 
                 create: "Une erreur est survenue"
-
-
-
-
-
-
         tabs:
             dashboard: "Tableau de bord"
             transactions: "Cotisations"
@@ -584,10 +578,12 @@ app:
         confirm: "Confirmer"
         new-members: "Nouveau membre"
         donation: "Donation"
-    amin:
+    admin:
         menu:
             user: "Utilisateurs"
             admin: "Administrateurs"
+            dashboard: "Tableau de bord"
+            audit: "Audit des données"
             packaging: "Emballages"
             category_fonction: "Catégorie de fonction"
             fonction: "Fonctions"
