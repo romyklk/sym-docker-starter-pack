@@ -82,4 +82,52 @@ class UserRepository extends ServiceEntityRepository
             ->orderBy('u.createdAt', 'DESC')
             ->getQuery();
     }
+
+    /**
+     * Recherche des membres par mot-clé.
+     *
+     * @param mixed  $entite    The entity
+     * @param string $keyword   Le terme de recherche
+     * @param string $sortBy    Sort field
+     * @param string $direction Sort direction
+     */
+    public function searchByKeyword($entite, string $keyword, string $sortBy = 'createdAt', string $direction = 'DESC'): Query
+    {
+        $allowedSortFields = [
+            'createdAt' => 'u.createdAt',
+            'lastName' => 'u.lastName',
+            'firstName' => 'u.firstName',
+            'fonction' => 'u.fonction',
+            'city' => 'u.city',
+            'enabled' => 'u.enabled',
+        ];
+
+        $allowedDirections = ['ASC', 'DESC'];
+
+        if (!isset($allowedSortFields[$sortBy])) {
+            $sortBy = 'createdAt';
+        }
+
+        if (!in_array(strtoupper($direction), $allowedDirections)) {
+            $direction = 'DESC';
+        }
+
+        $queryBuilder = $this->createQueryBuilder('u')
+            ->leftJoin('u.fonction', 'f')
+            ->where('u.entite = :entite')
+            ->andWhere('(
+                u.lastName LIKE :keyword OR 
+                u.firstName LIKE :keyword OR 
+                u.email LIKE :keyword OR 
+                f.name LIKE :keyword OR 
+                u.city LIKE :keyword OR
+                u.address LIKE :keyword OR
+                u.phone LIKE :keyword
+            )')
+            ->setParameter('entite', $entite)
+            ->setParameter('keyword', '%'.$keyword.'%')
+            ->orderBy($allowedSortFields[$sortBy], $direction);
+
+        return $queryBuilder->getQuery();
+    }
 }

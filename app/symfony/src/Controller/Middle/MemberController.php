@@ -106,14 +106,22 @@ final class MemberController extends AbstractController
         Request $request,
         #[MapQueryParameter] string $sort_by = 'createdAt',
         #[MapQueryParameter] string $direction = 'DESC',
+        #[MapQueryParameter(name: 'search')] ?string $keyword = null,
     ): Response {
         $user = $this->getUser();
         if (!$user instanceof User) {
             return $this->redirectToRoute('app_middle_member_list');
         }
 
+        $query = null;
+        if ($keyword) {
+            $query = $this->memberManager->searchMembers($user, $keyword, $sort_by, $direction);
+        } else {
+            $query = $this->memberManager->listByEntiteSorted($user, $sort_by, $direction);
+        }
+
         $pagination = $this->paginator->paginate(
-            $this->memberManager->listByEntiteSorted($user, $sort_by, $direction),
+            $query,
             $request->query->getInt('page', 1),
             10
         );
@@ -122,6 +130,7 @@ final class MemberController extends AbstractController
             'members' => $pagination,
             'sortBy' => $sort_by,
             'direction' => $direction,
+            'keyword' => $keyword,
         ]);
     }
 

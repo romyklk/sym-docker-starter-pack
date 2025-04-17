@@ -9,193 +9,202 @@
 {% block content %}
 <!-- Flash Messages -->
 <div class="row">
-	{{ include('layouts/_flash_messages.html.twig') }}
+    {{ include('layouts/_flash_messages.html.twig') }}
 </div>
 
 <!-- Member Directory Section -->
 <div class="member-list">
-	<div class="member-list__container">
-		<div class="member-list__header">
-			<h2 class="member-list__title">{{ 'app.member.list.title'|trans }}</h2>
-			<div class="member-list__search">
-				<input type="text" class="member-list__search-input"
-					placeholder="{{ 'app.member.list.search_placeholder'|trans }}">
-				<button class="member-list__search-btn" type="button">
-					<i class="fas fa-search"></i>
-				</button>
-			</div>
-		</div>
+    <div class="member-list__container">
+        <div class="member-list__header">
+            <h2 class="member-list__title">{{ 'app.member.list.title'|trans }}</h2>
+            <div class="member-list__search">
+                <form action="{{ path('app_middle_member_list') }}" method="GET" class="member-search-form">
+                    <input type="text" name="search" class="member-list__search-input"
+                        placeholder="{{ 'app.member.list.search_placeholder'|trans }}"
+                        value="{{ keyword|default('') }}">
+                    {% if sortBy is defined and sortBy %}
+                    <input type="hidden" name="sort_by" value="{{ sortBy }}">
+                    {% endif %}
+                    {% if direction is defined and direction %}
+                    <input type="hidden" name="direction" value="{{ direction }}">
+                    {% endif %}
+                    <button class="member-list__search-btn" type="submit">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
 
-		<!-- Sorting Options -->
-		<div class="member-list__sorting">
-			<div class="member-list__sorting-title">{{ 'app.member.list.sort_by'|trans }}</div>
+        <!-- Sorting Options -->
+        <div class="member-list__sorting">
+            <div class="member-list__sorting-title">{{ 'app.member.list.sort_by'|trans }}</div>
 
-			<div class="member-list__sorting-buttons">
-				<a href="{{ path('app_middle_member_list', {sort_by: 'lastName', direction: sortBy == 'lastName' and direction == 'ASC' ? 'DESC' : 'ASC'}) }}"
-					class="member-list__sort-btn {{ sortBy == 'lastName' ? 'active' : '' }}">
-					<span>{{ 'app.member.list.columns.lastname'|trans }}</span>
-					{% if sortBy == 'lastName' %}
-					<i class="fa-solid fa-sort-{{ direction == 'ASC' ? 'up' : 'down' }}"></i>
-					{% else %}
-					<i class="fa-solid fa-sort"></i>
-					{% endif %}
-				</a>
+            <div class="member-list__sorting-buttons">
+                <a href="{{ path('app_middle_member_list', {sort_by: 'lastName', direction: sortBy == 'lastName' and direction == 'ASC' ? 'DESC' : 'ASC'}) }}"
+                    class="member-list__sort-btn {{ sortBy == 'lastName' ? 'active' : '' }}">
+                    <span>{{ 'app.member.list.columns.lastname'|trans }}</span>
+                    {% if sortBy == 'lastName' %}
+                    <i class="fa-solid fa-sort-{{ direction == 'ASC' ? 'up' : 'down' }}"></i>
+                    {% else %}
+                    <i class="fa-solid fa-sort"></i>
+                    {% endif %}
+                </a>
 
-				<a href="{{ path('app_middle_member_list', {sort_by: 'firstName', direction: sortBy == 'firstName' and direction == 'ASC' ? 'DESC' : 'ASC'}) }}"
-					class="member-list__sort-btn {{ sortBy == 'firstName' ? 'active' : '' }}">
-					<span>{{ 'app.member.list.columns.firstname'|trans }}</span>
-					{% if sortBy == 'firstName' %}
-					<i class="fa-solid fa-sort-{{ direction == 'ASC' ? 'up' : 'down' }}"></i>
-					{% else %}
-					<i class="fa-solid fa-sort"></i>
-					{% endif %}
-				</a>
+                <a href="{{ path('app_middle_member_list', {sort_by: 'firstName', direction: sortBy == 'firstName' and direction == 'ASC' ? 'DESC' : 'ASC'}) }}"
+                    class="member-list__sort-btn {{ sortBy == 'firstName' ? 'active' : '' }}">
+                    <span>{{ 'app.member.list.columns.firstname'|trans }}</span>
+                    {% if sortBy == 'firstName' %}
+                    <i class="fa-solid fa-sort-{{ direction == 'ASC' ? 'up' : 'down' }}"></i>
+                    {% else %}
+                    <i class="fa-solid fa-sort"></i>
+                    {% endif %}
+                </a>
 
-				<a href="{{ path('app_middle_member_list', {sort_by: 'fonction', direction: sortBy == 'fonction' and direction == 'ASC' ? 'DESC' : 'ASC'}) }}"
-					class="member-list__sort-btn {{ sortBy == 'fonction' ? 'active' : '' }}">
-					<span>{{ 'app.member.list.columns.fonction'|trans }}</span>
-					{% if sortBy == 'fonction' %}
-					<i class="fa-solid fa-sort-{{ direction == 'ASC' ? 'up' : 'down' }}"></i>
-					{% else %}
-					<i class="fa-solid fa-sort"></i>
-					{% endif %}
-				</a>
+                <a href="{{ path('app_middle_member_list', {sort_by: 'fonction', direction: sortBy == 'fonction' and direction == 'ASC' ? 'DESC' : 'ASC'}) }}"
+                    class="member-list__sort-btn {{ sortBy == 'fonction' ? 'active' : '' }}">
+                    <span>{{ 'app.member.list.columns.fonction'|trans }}</span>
+                    {% if sortBy == 'fonction' %}
+                    <i class="fa-solid fa-sort-{{ direction == 'ASC' ? 'up' : 'down' }}"></i>
+                    {% else %}
+                    <i class="fa-solid fa-sort"></i>
+                    {% endif %}
+                </a>
 
-				<a href="{{ path('app_middle_member_list', {sort_by: 'city', direction: sortBy == 'city' and direction == 'ASC' ? 'DESC' : 'ASC'}) }}"
-					class="member-list__sort-btn {{ sortBy == 'city' ? 'active' : '' }}">
-					<span>{{ 'app.member.list.columns.city'|trans }}</span>
-					{% if sortBy == 'city' %}
-					<i class="fa-solid fa-sort-{{ direction == 'ASC' ? 'up' : 'down' }}"></i>
-					{% else %}
-					<i class="fa-solid fa-sort"></i>
-					{% endif %}
-				</a>
+                <a href="{{ path('app_middle_member_list', {sort_by: 'city', direction: sortBy == 'city' and direction == 'ASC' ? 'DESC' : 'ASC'}) }}"
+                    class="member-list__sort-btn {{ sortBy == 'city' ? 'active' : '' }}">
+                    <span>{{ 'app.member.list.columns.city'|trans }}</span>
+                    {% if sortBy == 'city' %}
+                    <i class="fa-solid fa-sort-{{ direction == 'ASC' ? 'up' : 'down' }}"></i>
+                    {% else %}
+                    <i class="fa-solid fa-sort"></i>
+                    {% endif %}
+                </a>
 
-				<a href="{{ path('app_middle_member_list', {sort_by: 'createdAt', direction: sortBy == 'createdAt' and direction == 'ASC' ? 'DESC' : 'ASC'}) }}"
-					class="member-list__sort-btn {{ sortBy == 'createdAt' ? 'active' : '' }}">
-					<span>{{ 'app.member.list.columns.member_since'|trans }}</span>
-					{% if sortBy == 'createdAt' %}
-					<i class="fa-solid fa-sort-{{ direction == 'ASC' ? 'up' : 'down' }}"></i>
-					{% else %}
-					<i class="fa-solid fa-sort"></i>
-					{% endif %}
-				</a>
+                <a href="{{ path('app_middle_member_list', {sort_by: 'createdAt', direction: sortBy == 'createdAt' and direction == 'ASC' ? 'DESC' : 'ASC'}) }}"
+                    class="member-list__sort-btn {{ sortBy == 'createdAt' ? 'active' : '' }}">
+                    <span>{{ 'app.member.list.columns.member_since'|trans }}</span>
+                    {% if sortBy == 'createdAt' %}
+                    <i class="fa-solid fa-sort-{{ direction == 'ASC' ? 'up' : 'down' }}"></i>
+                    {% else %}
+                    <i class="fa-solid fa-sort"></i>
+                    {% endif %}
+                </a>
 
-				<a href="{{ path('app_middle_member_list', {sort_by: 'enabled', direction: sortBy == 'enabled' and direction == 'ASC' ? 'DESC' : 'ASC'}) }}"
-					class="member-list__sort-btn {{ sortBy == 'enabled' ? 'active' : '' }}">
-					<span>{{ 'app.member.list.columns.status'|trans }}</span>
-					{% if sortBy == 'enabled' %}
-					<i class="fa-solid fa-sort-{{ direction == 'ASC' ? 'up' : 'down' }}"></i>
-					{% else %}
-					<i class="fa-solid fa-sort"></i>
-					{% endif %}
-				</a>
-			</div>
+                <a href="{{ path('app_middle_member_list', {sort_by: 'enabled', direction: sortBy == 'enabled' and direction == 'ASC' ? 'DESC' : 'ASC'}) }}"
+                    class="member-list__sort-btn {{ sortBy == 'enabled' ? 'active' : '' }}">
+                    <span>{{ 'app.member.list.columns.status'|trans }}</span>
+                    {% if sortBy == 'enabled' %}
+                    <i class="fa-solid fa-sort-{{ direction == 'ASC' ? 'up' : 'down' }}"></i>
+                    {% else %}
+                    <i class="fa-solid fa-sort"></i>
+                    {% endif %}
+                </a>
+            </div>
 
-		</div>
+        </div>
 
-		<div class="member-list__body">
-			<table class="member-list__table">
+        <div class="member-list__body">
+            <table class="member-list__table">
 
-				<thead class="member-list__thead">
-					<tr>
-						<th class="member-list__th member-list__th--photo">{{ 'app.member.list.columns.photo'|trans }}
-						</th>
-						<th class="member-list__th">{{ 'app.member.list.columns.lastname'|trans }}</th>
-						<th class="member-list__th">{{ 'app.member.list.columns.firstname'|trans }}</th>
-						<th class="member-list__th member-list__th--fonction">{{
-							'app.member.list.columns.fonction'|trans }}</th>
-						<th class="member-list__th member-list__th--city">{{ 'app.member.list.columns.city'|trans }}
-						</th>
-						<th class="member-list__th member-list__th--date">{{
-							'app.member.list.columns.member_since'|trans }}</th>
-						<th class="member-list__th member-list__th--status">{{ 'app.member.list.columns.status'|trans }}
-						</th>
-					</tr>
-				</thead>
+                <thead class="member-list__thead">
+                    <tr>
+                        <th class="member-list__th member-list__th--photo">{{ 'app.member.list.columns.photo'|trans }}
+                        </th>
+                        <th class="member-list__th">{{ 'app.member.list.columns.lastname'|trans }}</th>
+                        <th class="member-list__th">{{ 'app.member.list.columns.firstname'|trans }}</th>
+                        <th class="member-list__th member-list__th--fonction">{{
+                            'app.member.list.columns.fonction'|trans }}</th>
+                        <th class="member-list__th member-list__th--city">{{ 'app.member.list.columns.city'|trans }}
+                        </th>
+                        <th class="member-list__th member-list__th--date">{{
+                            'app.member.list.columns.member_since'|trans }}</th>
+                        <th class="member-list__th member-list__th--status">{{ 'app.member.list.columns.status'|trans }}
+                        </th>
+                    </tr>
+                </thead>
 
-				<tbody class="member-list__tbody">
-					{% if members|length > 0 %}
-					{% for member in members %}
-					<tr class="member-list__row"
-						onclick="window.location.href='{{ path('app_middle_member_show', {id: member.id}) }}'">
-						<td class="member-list__cell member-list__cell--photo">
-							{% if member.picture %}
-							<img src="{{ vich_uploader_asset(member, 'pictureFile') }}" class="member-list__avatar"
-								alt="{{ member.firstName }} {{ member.lastName }}">
-							{% else %}
-							<img src="{{ show_avatar(member) }}" class="member-list__avatar"
-								alt="{{ member.firstName }} {{ member.lastName }}">
-							{% endif %}
-						</td>
-						<td class="member-list__cell member-list__cell--name">{{ member.lastName }}</td>
-						<td class="member-list__cell">{{ member.firstName }}</td>
-						<td class="member-list__cell member-list__cell--fonction">
-							{% if member.fonction %}
-							<span class="member-list__tag">{{ member.fonction }}</span>
-							{% else %}
-							<span class="member-list__empty">{{ 'app.member.list.not_defined'|trans }}</span>
-							{% endif %}
-						</td>
-						<td class="member-list__cell member-list__cell--city">
-							{% if member.city %}
-							<span class="member-list__location">
-								<i class="fas fa-map-marker-alt member-list__location-icon"></i>
-								{{ member.city }}
-							</span>
-							{% else %}
-							<span class="member-list__empty">{{ 'app.member.list.not_defined'|trans }}</span>
-							{% endif %}
-						</td>
-						<td class="member-list__cell member-list__cell--date">
-							{{ member.createdAt ? member.createdAt|date('d/m/Y') }}
-						</td>
-						<td class="member-list__cell member-list__cell--status" onclick="event.stopPropagation()">
-							<div class="member-list__status-toggle">
-								{% set statusMessage = member.enabled
-								? 'app.member.list.confirm_deactivate'|trans({'%name%': member.firstName ~ ' ' ~
-								member.lastName})
-								: 'app.member.list.confirm_activate'|trans({'%name%': member.firstName ~ ' ' ~
-								member.lastName}) %}
+                <tbody class="member-list__tbody">
+                    {% if members|length > 0 %}
+                    {% for member in members %}
+                    <tr class="member-list__row"
+                        onclick="window.location.href='{{ path('app_middle_member_show', {id: member.id}) }}'">
+                        <td class="member-list__cell member-list__cell--photo">
+                            {% if member.picture %}
+                            <img src="{{ vich_uploader_asset(member, 'pictureFile') }}" class="member-list__avatar"
+                                alt="{{ member.firstName }} {{ member.lastName }}">
+                            {% else %}
+                            <img src="{{ show_avatar(member) }}" class="member-list__avatar"
+                                alt="{{ member.firstName }} {{ member.lastName }}">
+                            {% endif %}
+                        </td>
+                        <td class="member-list__cell member-list__cell--name">{{ member.lastName }}</td>
+                        <td class="member-list__cell">{{ member.firstName }}</td>
+                        <td class="member-list__cell member-list__cell--fonction">
+                            {% if member.fonction %}
+                            <span class="member-list__tag">{{ member.fonction }}</span>
+                            {% else %}
+                            <span class="member-list__empty">{{ 'app.member.list.not_defined'|trans }}</span>
+                            {% endif %}
+                        </td>
+                        <td class="member-list__cell member-list__cell--city">
+                            {% if member.city %}
+                            <span class="member-list__location">
+                                <i class="fas fa-map-marker-alt member-list__location-icon"></i>
+                                {{ member.city }}
+                            </span>
+                            {% else %}
+                            <span class="member-list__empty">{{ 'app.member.list.not_defined'|trans }}</span>
+                            {% endif %}
+                        </td>
+                        <td class="member-list__cell member-list__cell--date">
+                            {{ member.createdAt ? member.createdAt|date('d/m/Y') }}
+                        </td>
+                        <td class="member-list__cell member-list__cell--status" onclick="event.stopPropagation()">
+                            <div class="member-list__status-toggle">
+                                {% set statusMessage = member.enabled
+                                ? 'app.member.list.confirm_deactivate'|trans({'%name%': member.firstName ~ ' ' ~
+                                member.lastName})
+                                : 'app.member.list.confirm_activate'|trans({'%name%': member.firstName ~ ' ' ~
+                                member.lastName}) %}
 
-								{% set confirmButtonText = member.enabled
-								? 'app.member.list.deactivate'|trans
-								: 'app.member.list.activate'|trans %}
+                                {% set confirmButtonText = member.enabled
+                                ? 'app.member.list.deactivate'|trans
+                                : 'app.member.list.activate'|trans %}
 
-								{% set buttonStatus = member.enabled ? 'checked' : '' %}
+                                {% set buttonStatus = member.enabled ? 'checked' : '' %}
 
-								{{ component('SuccessInfoModal', {
-								title: 'app.member.list.change_status'|trans({'%name%': member.firstName ~ ' ' ~
-								member.lastName}),
-								message: statusMessage,
-								confirmButtonText: confirmButtonText,
-								confirmUrl: path('app_middle_member_toggle_status', {id: member.id}),
-								type: 'status-toggle-' ~ member.id,
-								buttonText: '<div class="member-list__status-slider ' ~ buttonStatus ~ '"></div>',
-								buttonClass: 'member-list__toggle-button',
-								}) }}
-							</div>
-						</td>
-					</tr>
-					{% endfor %}
-					{% else %}
-					<tr class="member-list__empty-row">
-						<td colspan="7" class="member-list__empty-message">
-							<div class="member-list__empty-content">
-								<i class="fas fa-users member-list__empty-icon"></i>
-								<p>{{ 'app.member.list.no_members'|trans }}</p>
-							</div>
-						</td>
-					</tr>
-					{% endif %}
-				</tbody>
-			</table>
-		</div>
+                                {{ component('SuccessInfoModal', {
+                                title: 'app.member.list.change_status'|trans({'%name%': member.firstName ~ ' ' ~
+                                member.lastName}),
+                                message: statusMessage,
+                                confirmButtonText: confirmButtonText,
+                                confirmUrl: path('app_middle_member_toggle_status', {id: member.id}),
+                                type: 'status-toggle-' ~ member.id,
+                                buttonText: '<div class="member-list__status-slider ' ~ buttonStatus ~ '"></div>',
+                                buttonClass: 'member-list__toggle-button',
+                                }) }}
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    {% else %}
+                    <tr class="member-list__empty-row">
+                        <td colspan="7" class="member-list__empty-message">
+                            <div class="member-list__empty-content">
+                                <i class="fas fa-users member-list__empty-icon"></i>
+                                <p>{{ 'app.member.list.no_members'|trans }}</p>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
 
-		<div class="member-list__footer">
-			{{ knp_pagination_render(members, 'pagination/custom_pagination.html.twig') }}
-		</div>
-	</div>
+        <div class="member-list__footer">
+            {{ knp_pagination_render(members, 'pagination/custom_pagination.html.twig') }}
+        </div>
+    </div>
 </div>
 
 {% endblock %}

@@ -161,6 +161,14 @@ class MemberManager extends BaseManager
         return $this->userRepository->findByEntiteSorted($user->getEntite(), $sortBy, $direction);
     }
 
+    /**
+     * Recherche des membres par mot-clé.
+     */
+    public function searchMembers(User $user, string $keyword, string $sortBy = 'createdAt', string $direction = 'DESC'): Query
+    {
+        return $this->userRepository->searchByKeyword($user->getEntite(), $keyword, $sortBy, $direction);
+    }
+
     public function canViewMember(User $user, User $member): bool
     {
         return $user->getEntite() === $member->getEntite();
