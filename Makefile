@@ -76,6 +76,10 @@ translations-lint: ## Vérifie les traductions manquantes
 		fi; \
 		exit 0'
 
+translations: ## Affiche les traductions manquantes sans échouer
+	-$(DOCKER_DEV) exec apache php bin/console debug:translation en --only-missing || true
+	-$(DOCKER_DEV) exec apache php bin/console debug:translation fr --only-missing || true
+
 phpunit: ## phpunit
     $(DOCKER_DEV) exec apache vendor/bin/phpunit --colors=always --coverage-html reports/
 

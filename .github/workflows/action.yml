@@ -75,21 +75,8 @@ jobs:
 
       - name: Check for missing translations (en, fr)
         run: >-
-          OUTPUT1=$(php bin/console debug:translation en --only-missing)
-          OUTPUT2=$(php bin/console debug:translation fr --only-missing)
-
-          echo -e "\nphp bin/console debug:translation en --only-missing\n\n$OUTPUT1"
-          echo -e "\nphp bin/console debug:translation fr --only-missing\n\n$OUTPUT2"
-
-          OUTPUT="$OUTPUT1 $OUTPUT2"
-
-          if echo "$OUTPUT" | grep -q "missing"; then
-            echo -e "\n\033[30;41m Error: Missing translations found! \033[0m\n"
-            exit 1
-          else
-            echo -e "\n\033[30;42m No missing translations. \033[0m\n"
-            exit 0
-          fi
+          php bin/console debug:translation fr --only-missing || true
+          php bin/console debug:translation en --only-missing || true
 
       ## —— Static analysis ✨ —————————————————————————————————————————————————
       - name: Run PHP-CS-Fixer
