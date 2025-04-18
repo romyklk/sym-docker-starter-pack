@@ -74,7 +74,7 @@ jobs:
         run: php bin/console lint:container
 
       - name: Check for missing translations (en, fr)
-        run: |
+        run: >-
           OUTPUT1=$(php bin/console debug:translation en --only-missing)
           OUTPUT2=$(php bin/console debug:translation fr --only-missing)
 
