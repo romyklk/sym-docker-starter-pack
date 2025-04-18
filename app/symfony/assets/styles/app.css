@@ -15,6 +15,7 @@
 @import url('./login.css');
 @import url('./group-member-form.css');
 @import url('./components/_add_button.css');
+@import url('./admin-form.css');
 
 /* .ux-icon {
     display: inline-block;

@@ -812,8 +812,11 @@ app:
             actions:
                 edit: "Edit"
                 back_to_list: "Back to List"
+                delete: "Delete"
+                
         add:
             title: "Add New Member"
+            subtitle: "Fill in the form to add a new member"
             success: "Member added successfully"
             error: "Error adding member"
             form:
@@ -831,35 +834,13 @@ app:
                     label: "Profile Picture"
                     help: "Click or drop your picture here"
                     delete: "Delete Picture"
-                validation:
-                    required: "This field is required"
-                    firstName:
-                        required: "First name is required"
-                        min: "First name must contain at least { min } characters"
-                        max: "First name cannot exceed { max } characters"
-                    lastName:
-                        required: "Last name is required"
-                        min: "Last name must contain at least { min } characters"
-                        max: "Last name cannot exceed { max } characters"
-                    email:
-                        required: "Email address is required"
-                        format: "Please enter a valid email address"
-                        exists: "This email address is already associated with an account"
-                    gender:
-                        required: "Please select a gender"
-                    phone:
-                        format: "Phone number must contain 10 digits (spaces and hyphens allowed)"
-                    postal_code:
-                        required: "Postal code is required"
-                        format: "Postal code must contain exactly 5 digits"
-                    address:
-                        required: "Address is required"
-                    city:
-                        required: "City is required"
+                    hint: "Accepted formats: JPG, PNG. Max size: 2MB"
+                    choose: "Choose a profile picture"
+                
                 placeholder:
                     firstName: "John"
                     lastName: "DOE"
-                    email: "john.doe@email.com"
+                    email: "exemple@email.com"
                     phone: "01 23 45 67 89"
                     address: "123 Peace Street"
                     postal_code: "12345"
@@ -868,6 +849,7 @@ app:
                     gender: "Select a gender"
         edit:
             title: "Edit Member"
+            subtitle: "Fill in the form to edit the member's information"
             error:
                 required: "This field is required"
                 invalid_email: "Please enter a valid email address"
@@ -951,6 +933,13 @@ app:
                 member_name: "John Doe"
                 joined_ministry: "Joined the Youth Ministry"
                 today: "Today"
+        modal: 
+            delete_confirmation: "Delete Confirmation"
+            delete_confirmation_message: "Are you sure you want to delete '%name%' from the member list? "
+            delete_confirmation_warning: "This action is irreversible and will result in the loss of all associated data."
+            cancel: "Cancel"
+            confirm_delete: "Delete Permanently"
+            
     group:
         list:
             title: "Church Groups"

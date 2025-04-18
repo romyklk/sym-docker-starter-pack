@@ -39,14 +39,19 @@ final class MemberController extends AbstractController
         }
 
         $member = new User();
-        $form = $this->createForm(AddMemberType::class, $member);
+        $form = $this->createForm(AddMemberType::class, $member, [
+            'csrf_protection' => true,
+            'csrf_field_name' => '_token',
+            'csrf_token_id' => 'add_member_from_admin_form',
+            'show_picture_field' => true,
+        ]);
 
         $form->handleRequest($request);
 
         if ($form->isSubmitted()) {
             if (!$form->isValid()) {
                 return $this->render('middle/member/add.html.twig', [
-                    'form' => $form->createView(),
+                    'form' => $form,
                 ]);
             }
 
@@ -60,7 +65,7 @@ final class MemberController extends AbstractController
                 $this->addFlash('error', $result['message']);
 
                 return $this->render('middle/member/add.html.twig', [
-                    'form' => $form->createView(),
+                    'form' => $form,
                 ]);
             }
 
@@ -91,7 +96,7 @@ final class MemberController extends AbstractController
         }
 
         return $this->render('middle/member/add.html.twig', [
-            'form' => $form->createView(),
+            'form' => $form,
         ]);
     }
 
@@ -108,7 +113,7 @@ final class MemberController extends AbstractController
         $pagination = $this->paginator->paginate(
             $membersQuery,
             $request->query->getInt('page', 1),
-            5 // Items per page
+            15 // Items per page
         );
 
         return $this->render('middle/member/list.html.twig', [
@@ -158,13 +163,18 @@ final class MemberController extends AbstractController
         }
         $isCurrentUser = $member->getId() === $currentUser->getId();
 
-        $form = $this->createForm(AddMemberType::class, $member);
+        $form = $this->createForm(AddMemberType::class, $member, [
+            'csrf_protection' => true,
+            'csrf_field_name' => '_token',
+            'csrf_token_id' => 'add_member_from_admin_form',
+            'show_picture_field' => false,
+        ]);
         $form->handleRequest($request);
 
         if ($form->isSubmitted()) {
             if (!$form->isValid()) {
                 return $this->render('middle/member/edit.html.twig', [
-                    'form' => $form->createView(),
+                    'form' => $form,
                     'member' => $result['member'],
                 ]);
             }
@@ -187,12 +197,12 @@ final class MemberController extends AbstractController
         }
 
         return $this->render('middle/member/edit.html.twig', [
-            'form' => $form->createView(),
+            'form' => $form,
             'member' => $result['member'],
         ]);
     }
 
-    #[Route('/delete/{id}', name: 'delete', methods: ['GET'])]
+    #[Route('/delete/{id}', name: 'delete', methods: ['POST'])]
     public function delete(#[MapEntity] User $member): Response
     {
         $currentUser = $this->getUser();
@@ -258,6 +268,72 @@ final class MemberController extends AbstractController
             return new JsonResponse([
                 'success' => false,
                 'message' => $message,
+            ], Response::HTTP_INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    #[Route('/upload-profile-picture/{id}', name: 'upload_profile_picture', methods: ['POST'])]
+    public function uploadProfilePicture(#[MapEntity] User $member, Request $request): JsonResponse
+    {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            return new JsonResponse([
+                'success' => false,
+                'message' => $this->translator->trans('app.member.api.error.not_authenticated'),
+            ], Response::HTTP_FORBIDDEN);
+        }
+
+        $result = $this->memberManager->getMember($member, $currentUser);
+
+        if (!$result['success']) {
+            return new JsonResponse([
+                'success' => false,
+                'message' => $this->translator->trans('app.member.api.error.no_member_access'),
+            ], Response::HTTP_FORBIDDEN);
+        }
+
+        $member = $result['member'];
+
+        try {
+            $file = $request->files->get('pictureFile');
+
+            if (!$file) {
+                return new JsonResponse([
+                    'success' => false,
+                    'message' => $this->translator->trans('app.member.upload_picture.error.no_file'),
+                ], Response::HTTP_BAD_REQUEST);
+            }
+
+            // Associe le fichier à l'utilisateur
+            $member->setPictureFile($file);
+
+            // Sauvegarde les modifications
+            $this->entityManager->flush();
+
+            // Récupération de l'URL de l'image
+            $imageUrl = '';
+            if ($member->getPicture()) {
+                // Utilisation du service VichUploader pour obtenir l'URL correcte
+                $imageUrl = $request->getSchemeAndHttpHost().'/uploads/members/'.$member->getPicture();
+            }
+
+            $this->addFlash('success', $this->translator->trans('app.member.upload_picture.success'));
+
+            return new JsonResponse([
+                'success' => true,
+                'imageUrl' => $imageUrl,
+                'message' => $this->translator->trans('app.member.upload_picture.success'),
+            ]);
+        } catch (\Exception $e) {
+            // Log de l'exception pour le débogage
+            error_log($e->getMessage().' - '.$e->getTraceAsString());
+
+            $this->addFlash('error', $this->translator->trans('app.member.upload_picture.error.general'));
+
+            return new JsonResponse([
+                'success' => false,
+                'message' => $this->translator->trans('app.member.upload_picture.error.general'),
+                'debug' => $e->getMessage(),  // Debug info, à retirer en production
             ], Response::HTTP_INTERNAL_SERVER_ERROR);
         }
     }

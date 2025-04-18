@@ -806,8 +806,10 @@ app:
             actions:
                 edit: "Modifier"
                 back_to_list: "Retour à la liste"
+                delete: "Supprimer"
         add:
             title: "Ajouter un nouveau membre"
+            subtitle: "Complétez le formulaire pour ajouter un nouveau membre"
             success: "Membre ajouté avec succès"
             error: "Erreur lors de l'ajout du membre"
             form:
@@ -825,44 +827,23 @@ app:
                     label: "Photo de profil"
                     help: "Déposez votre photo ici ou cliquez pour sélectionner"
                     delete: "Supprimer la photo"
+                    hint: "Formats acceptés: JPG, PNG. Taille max: 2Mo"
+                    choose: "Choisir une photo"
                 placeholder:
                     firstName: "Marie"
                     lastName: "DUPONT"
-                    email: "marie.dupont@email.com"
+                    email: "exemple@email.com"
                     phone: "06 12 34 56 78"
                     address: "123 Rue de la Paix"
                     postal_code: "75001"
                     city: "Paris"
                     function: "Sélectionner une fonction"
                     gender: "Sélectionner un genre"
-                validation:
-                    required: "Ce champ est obligatoire"
-                    firstName:
-                        required: "Prénom est requis"
-                        min: "Prénom doit contenir au moins { min } caractères"
-                        max: "Prénom ne peut pas excéder { max } caractères"
-                    lastName:
-                        required: "Nom est requis"
-                        min: "Nom doit contenir au moins { min } caractères"
-                        max: "Nom ne peut pas excéder { max } caractères"
-                    email:
-                        required: "Email est requis"
-                        format: "Veuillez entrer une adresse email valide"
-                        exists: "Cette adresse email est déjà associée à un compte"
-                    gender:
-                        required: "Veuillez sélectionner un genre"
-                    phone:
-                        format: "Numéro de téléphone doit contenir 10 chiffres (espaces et tirets autorisés)"
-                    postal_code:
-                        required: "Code postal est requis"
-                        format: "Code postal doit contenir exactement 5 chiffres"
-                    address:
-                        required: "Adresse est requise"
-                    city:
-                        required: "Ville est requise"
+                
 
         edit:
             title: "Modifier le membre"
+            subtitle: "Mettez à jour les informations du membre"
             image:
                 title: "Photo de profil"
                 current: "Photo de profil actuelle"
@@ -937,6 +918,14 @@ app:
                 member_name: "Jean Dupont"
                 joined_ministry: "A rejoint le Ministère de la Jeunesse"
                 today: "Aujourd'hui"
+
+        modal: 
+            delete_confirmation: "Confirmation de suppression"
+            delete_confirmation_message: "Êtes-vous sûr de vouloir supprimer '%name%' de la liste des membres ?"
+            delete_confirmation_warning: "Cette action est irréversible et entraînera la perte de toutes les données associées."
+            cancel: "Annuler"
+            confirm_delete: "Supprimer définitivement"
+
     group:
         
         image:

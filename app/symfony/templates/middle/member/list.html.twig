@@ -8,35 +8,6 @@
 
 {% set page_title = 'app.member.list.title'|trans %}
 
-{% block stylesheets %}
-    {{ parent() }}
-    <link rel="stylesheet" type="text/css" href="{{ asset('plugins/DataTables/DataTables-1.10.18/css/dataTables.bootstrap4.min.css') }}">
-{% endblock %}
-
-{% block javascripts %}
-    {{ parent() }}
-
-    <script src="{{ asset('js/dashboard.js') }}"></script>
-
-    <script>
-        // Définition des variables globales pour les traductions et l'URL
-        window.memberListConfig = {
-            toggleStatusUrl: '{{ path('app_middle_member_toggle_status', {id: 'MEMBER_ID'}) }}',
-            translations: {
-                search: "{{ 'app.member.list.search'|trans }}",
-                zeroRecords: "{{ 'app.member.list.datatable.no_records'|trans }}",
-                infoEmpty: "{{ 'app.member.list.datatable.info_empty'|trans }}",
-                infoFiltered: "{{ 'app.member.list.datatable.info_filtered'|trans }}",
-                statusActive: "{{ 'app.user.api.status.active'|trans }}",
-                statusInactive: "{{ 'app.user.api.status.inactive'|trans }}",
-                statusLoading: "{{ 'app.user.api.status.loading'|trans }}",
-                statusUpdateError: "{{ 'app.user.api.error.status_update'|trans }}"
-            }
-        };
-    </script>
-    <script src="{{ asset('js/member-list.js') }}"></script>
-{% endblock %}
-
 {% block content %}
     <!-- Flash Messages -->
     <div class="row">
@@ -136,7 +107,6 @@
             </div>
         </div>
     </div>
-
     <!-- Member Activity Section -->
     <div class="row">
         <div class="col-12 col-xl-6">
