@@ -37,8 +37,8 @@
         <!-- Aplication Brand -->
         <div class="app-brand">
             <a href="">
-                <img src="https://api.dicebear.com/9.x/shapes/svg?seed=Andrea" alt="eglise ES" class="church-image">
-                <span class="brand-name">ES Church</span>
+                <img src="https://api.dicebear.com/9.x/shapes/svg?seed=Andrea" alt="{{ app.user.entite.name }}" class="church-image">
+                <span class="brand-name">{{ app.user.entite.name }}</span>
             </a>
         </div>
         <!-- begin sidebar scrollbar -->
@@ -76,7 +76,6 @@
                                 <a class="sidenav-item-link" href="{{ path('app_middle_link-register_list') }}">
                                     <i class="fa-solid fa-link ux-icon"></i>
                                     <span class="nav-text">{{ 'app.menu.members.links'|trans }}</span>
-
                                 </a>
                             </li>
                         </div>
@@ -114,12 +113,17 @@
                     </a>
                 </li>
                 <li>
+                    <a class="sidenav-item-link" href="{{ path('app_middle_meeting_index') }}">
+                        <i class="fa-solid fa-clock ux-icon mr-2"></i>
+                        <span class="nav-text">{{ 'app.menu.meeting.title'|trans }}</span>
+                    </a>
+                </li>
+                <li>
                     <a class="sidenav-item-link" href="">
                         <i class="fa-solid fa-calendar-days  ux-icon mr-2"></i>
                         <span class="nav-text">{{ 'app.menu.calendar.title'|trans }}</span>
                     </a>
                 </li>
-
             </ul>
         </div>
     </div>

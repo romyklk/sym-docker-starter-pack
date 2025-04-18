@@ -592,6 +592,8 @@ app:
             admin: "Administrator"
             packaging: "Packaging"
             category_fonction: "Category of function"
+            availability: "Availability"
+            meeting: "Meeting"
             fonction: "Function"
             entite: "Entity"
             organization: "Organisation"
@@ -676,36 +678,27 @@ app:
         password:
             label: "Password"
             confirmation_label: "Confirm your password"
-
     menu:
         linkRegister: "Registration"
-        
         members: 
             title: "Members"
             new: "New member"
             list: "Members directory"
             links: "Registration links"
-
         group:
             title: "Groups"
-
         budget:
             title: "Budgets"
-
         worship:
             title: "Worship"
-
         donation:
             title: "Donations"
-
+        meeting:
+            title: "Meetings"
         invite:
             title: "Invitations"
-
         calendar:
             title: "Calendar"
-         
-
-
     login:
         title: "Sign in"
         sign_in: "Sign in"

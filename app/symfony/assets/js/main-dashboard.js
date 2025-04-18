@@ -30,9 +30,6 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
     
-    
-    
-    
     // Common chart options for exemple
     Chart.defaults.font.family = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif';
     Chart.defaults.color = '#555';

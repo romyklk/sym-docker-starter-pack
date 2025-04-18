@@ -60,6 +60,37 @@ jobs:
       - name: Install Composer dependencies
         run: composer install --no-progress --no-scripts --prefer-dist
 
+      ## —— Additional Symfony linting 🧪 —————————————————————————————————————————
+      - name: Lint Twig templates
+        run: php bin/console lint:twig templates
+
+      - name: Lint YAML config
+        run: php bin/console lint:yaml config
+
+      - name: Lint YAML translations
+        run: php bin/console lint:yaml translations
+
+      - name: Lint Symfony container
+        run: php bin/console lint:container
+
+      - name: Check for missing translations (en, fr)
+        run: |
+          OUTPUT1=$(php bin/console debug:translation en --only-missing)
+          OUTPUT2=$(php bin/console debug:translation fr --only-missing)
+
+          echo -e "\nphp bin/console debug:translation en --only-missing\n\n$OUTPUT1"
+          echo -e "\nphp bin/console debug:translation fr --only-missing\n\n$OUTPUT2"
+
+          OUTPUT="$OUTPUT1 $OUTPUT2"
+
+          if echo "$OUTPUT" | grep -q "missing"; then
+            echo -e "\n\033[30;41m Error: Missing translations found! \033[0m\n"
+            exit 1
+          else
+            echo -e "\n\033[30;42m No missing translations. \033[0m\n"
+            exit 0
+          fi
+
       ## —— Static analysis ✨ —————————————————————————————————————————————————
       - name: Run PHP-CS-Fixer
         run: php vendor/bin/php-cs-fixer fix --config=.php-cs-fixer.dist.php -v --dry-run

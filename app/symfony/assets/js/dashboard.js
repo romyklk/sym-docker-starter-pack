@@ -1,15 +1,10 @@
 document.addEventListener('DOMContentLoaded', function () {
-
-
-
-
     const fileInput = document.querySelector('input[type="file"]');
     const previewWrapper = document.getElementById('preview-wrapper');
     const newImagePreview = document.getElementById('new-image-preview');
     const previewImage = document.getElementById('preview-image');
     const removeButton = document.getElementById('remove-image');
-
-
+    
     const fileUploadTranslations = {
         invalidFileType: document.documentElement.dataset.invalidFileType || 'Invalid file type',
         uploadFailed: document.documentElement.dataset.uploadFailed || 'Upload failed'
@@ -23,8 +18,7 @@ document.addEventListener('DOMContentLoaded', function () {
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         `;
         previewWrapper.insertAdjacentElement('beforebegin', errorDiv);
-
-
+        
         setTimeout(() => {
             errorDiv.remove();
         }, 5000);
@@ -60,11 +54,5 @@ document.addEventListener('DOMContentLoaded', function () {
             previewImage.src = '';
         });
     }
-
-
-
-
-
-
 });
 

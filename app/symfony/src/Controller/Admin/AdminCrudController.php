@@ -23,18 +23,14 @@ class AdminCrudController extends AbstractCrudController
     {
         return [
             IdField::new('id')->onlyOnIndex(),
-            TextField::new('gender'),
             ChoiceField::new('gender')
-                ->setChoices([
-                    'Homme' => GenderEnum::MAN->value,
-                    'Femme' => GenderEnum::WOMAN->value,
-                ]),
+                ->setChoices(GenderEnum::cases())
+                ->autocomplete()
+                ->onlyWhenCreating(),
             ChoiceField::new('role')
-                ->setChoices([
-                    'User' => RoleEnum::ROLE_USER->value,
-                    'Admin' => RoleEnum::ROLE_ADMIN->value,
-                    'Super Admin' => RoleEnum::ROLE_SUPER_ADMIN->value,
-                ])->onlyWhenCreating(),
+                ->setChoices(RoleEnum::cases())
+                ->autocomplete()
+                ->onlyWhenCreating(),
             TextField::new('lastName'),
             TextField::new('firstName'),
             TextField::new('email'),
