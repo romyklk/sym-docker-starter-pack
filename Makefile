@@ -53,14 +53,38 @@ shell: ## Enter to apache container
 docker-compile: ## clean cache/delete assets and compile new assets
 	$(DOCKER_DEV) exec apache sh -c 'php bin/console cache:clear && rm -rf public/assets/* && php bin/console asset-map:compile'
 
-quality: ## Exécute php-cs-fixer, twig-cs-fixer et phpstan
+quality: ## Exécute php-cs-fixer, twig-cs-fixer, phpstan, et les linters Symfony
 	$(DOCKER_DEV) exec apache vendor/bin/php-cs-fixer fix src && \
 	$(DOCKER_DEV) exec apache vendor/bin/twig-cs-fixer lint --fix templates && \
-	$(DOCKER_DEV) exec apache vendor/bin/phpstan analyse src --configuration=phpstan.neon
+	$(DOCKER_DEV) exec apache vendor/bin/phpstan analyse src --configuration=phpstan.neon && \
+	$(DOCKER_DEV) exec apache php bin/console lint:twig templates && \
+	$(DOCKER_DEV) exec apache php bin/console lint:yaml config && \
+	$(DOCKER_DEV) exec apache php bin/console lint:yaml translations && \
+	$(DOCKER_DEV) exec apache php bin/console lint:container
+
+translations-lint: ## Vérifie les traductions manquantes
+	$(DOCKER_DEV) exec apache bash -c '\
+		OUTPUT1="$$(php bin/console debug:translation en --only-missing)"; \
+		OUTPUT2="$$(php bin/console debug:translation fr --only-missing)"; \
+		echo -e "\nphp bin/console debug:translation en --only-missing\n\n$$OUTPUT1"; \
+		echo -e "\nphp bin/console debug:translation fr --only-missing\n\n$$OUTPUT2"; \
+		OUTPUT="$$OUTPUT1 $$OUTPUT2"; \
+		if echo "$$OUTPUT" | grep -q "missing"; then \
+			echo -e "\n\033[30;41m Warning: Missing translations found! \033[0m\n"; \
+		else \
+			echo -e "\n\033[30;42m No missing translations. \033[0m\n"; \
+		fi; \
+		exit 0'
+
+translations: ## Affiche les traductions manquantes sans échouer
+	-$(DOCKER_DEV) exec apache php bin/console debug:translation en --only-missing || true
+	-$(DOCKER_DEV) exec apache php bin/console debug:translation fr --only-missing || true
+
+phpunit: ## phpunit
+    $(DOCKER_DEV) exec apache vendor/bin/phpunit --colors=always --coverage-html reports/
 
 fixtures: ## load doctrine fixtures
 	$(DOCKER_DEV) exec apache bin/console doctrine:fixtures:load
-
 
 ## ----- Help -----
 help: ## Display this help

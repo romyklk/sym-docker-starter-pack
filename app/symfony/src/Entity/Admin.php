@@ -126,9 +126,9 @@ class Admin implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
-    public function getGender(): string
+    public function getGender(): GenderEnum
     {
-        return $this->gender->value;
+        return $this->gender;
     }
 
     public function setGender(GenderEnum $gender): static

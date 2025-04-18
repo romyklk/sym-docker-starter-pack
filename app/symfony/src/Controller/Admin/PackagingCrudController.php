@@ -4,6 +4,7 @@ namespace App\Controller\Admin;
 
 use App\Entity\Packaging;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
+use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
@@ -21,6 +22,8 @@ class PackagingCrudController extends AbstractCrudController
             IdField::new('id'),
             TextField::new('title'),
             TextEditorField::new('description'),
+            DateTimeField::new('updatedAt')->onlyOnIndex(),
+            DateTimeField::new('createdAt')->onlyOnIndex(),
         ];
     }
 }

@@ -75,6 +75,11 @@ class Meeting
         $this->availabilities = new ArrayCollection();
     }
 
+    public function __toString(): string
+    {
+        return $this->getFirstName().' '.$this->getLastName();
+    }
+
     public function getId(): ?int
     {
         return $this->id;

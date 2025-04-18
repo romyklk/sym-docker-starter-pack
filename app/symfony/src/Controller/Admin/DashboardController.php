@@ -3,9 +3,11 @@
 namespace App\Controller\Admin;
 
 use App\Entity\Admin;
+use App\Entity\Availability;
 use App\Entity\CategoryFonction;
 use App\Entity\Entite;
 use App\Entity\Fonction;
+use App\Entity\Meeting;
 use App\Entity\Organization;
 use App\Entity\Packaging;
 use App\Entity\User;
@@ -39,6 +41,8 @@ class DashboardController extends AbstractDashboardController
         yield MenuItem::linkToRoute('app.admin.menu.audit', 'fas fa-user-secret', 'dh_auditor_list_audits');
         yield MenuItem::linkToCrud('app.admin.menu.user', 'fas fa-users', User::class);
         yield MenuItem::linkToCrud('app.admin.menu.admin', 'fas fa-web-awesome', Admin::class);
+        yield MenuItem::linkToCrud('app.admin.menu.availability', 'fas fa-clock', Availability::class);
+        yield MenuItem::linkToCrud('app.admin.menu.meeting', 'fas fa-calendar', Meeting::class);
         yield MenuItem::linkToCrud('app.admin.menu.packaging', 'fas fa-layer-group', Packaging::class);
         yield MenuItem::linkToCrud('app.admin.menu.category_fonction', 'fas fa-list', CategoryFonction::class);
         yield MenuItem::linkToCrud('app.admin.menu.fonction', 'fas fa-heart', Fonction::class);

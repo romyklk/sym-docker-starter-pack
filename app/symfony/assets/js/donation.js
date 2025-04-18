@@ -53,8 +53,6 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-
-
     document.querySelectorAll('.donation-item').forEach(function (item) {
         item.addEventListener('click', function () {
             const trigger = this.querySelector('.donation-item-trigger');
@@ -75,8 +73,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
     });
-
-
+    
     document.querySelectorAll('.donation__worship-detail-popover-close, .donation__worship-detail-popover-btn--secondary').forEach(function (button) {
         button.addEventListener('click', function () {
             const popoverId = this.getAttribute('popovertarget');

@@ -586,6 +586,8 @@ app:
             audit: "Audit des données"
             packaging: "Emballages"
             category_fonction: "Catégorie de fonction"
+            availability: "Disponibilité"
+            meeting: "Rendez-vous"
             fonction: "Fonctions"
             entite: "Entités"
             organization: "Organisations"
@@ -673,31 +675,25 @@ app:
 
     menu:
         linkRegister: "Inscription"
-   
         members: 
             title: "Membres"
             new: "Nouveau membre"
             list: "Annuaire des membres"
             links: "Liens d'inscription"
-
         group:
             title: "Groupes"
-
         budget:
             title: "Budget"
-
         worship:
             title: "Cultes"
-
         donation:
             title: "Donations"
-
+        meeting:
+            title: "Rendez-vous"
         invite:
             title: "Invitations"
-
         calendar:
             title: "Calendrier"
-
     login:
         title: "Connexion"
         sign_in: "Se connecter"

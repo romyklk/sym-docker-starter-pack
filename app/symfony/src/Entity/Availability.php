@@ -46,6 +46,11 @@ class Availability
     #[ORM\ManyToOne(inversedBy: 'availabilities')]
     private ?User $createdBy = null;
 
+    public function __toString(): string
+    {
+        return $this->getName() ?? 'Availability';
+    }
+
     public function getId(): ?int
     {
         return $this->id;
