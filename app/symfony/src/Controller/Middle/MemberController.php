@@ -13,6 +13,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -39,14 +40,19 @@ final class MemberController extends AbstractController
         }
 
         $member = new User();
-        $form = $this->createForm(AddMemberType::class, $member);
+        $form = $this->createForm(AddMemberType::class, $member, [
+            'csrf_protection' => true,
+            'csrf_field_name' => '_token',
+            'csrf_token_id' => 'add_member_from_admin_form',
+            'show_picture_field' => true,
+        ]);
 
         $form->handleRequest($request);
 
         if ($form->isSubmitted()) {
             if (!$form->isValid()) {
                 return $this->render('middle/member/add.html.twig', [
-                    'form' => $form->createView(),
+                    'form' => $form,
                 ]);
             }
 
@@ -60,7 +66,7 @@ final class MemberController extends AbstractController
                 $this->addFlash('error', $result['message']);
 
                 return $this->render('middle/member/add.html.twig', [
-                    'form' => $form->createView(),
+                    'form' => $form,
                 ]);
             }
 
@@ -91,28 +97,40 @@ final class MemberController extends AbstractController
         }
 
         return $this->render('middle/member/add.html.twig', [
-            'form' => $form->createView(),
+            'form' => $form,
         ]);
     }
 
     #[Route('/list', name: 'list')]
-    public function list(Request $request): Response
-    {
+    public function list(
+        Request $request,
+        #[MapQueryParameter] string $sort_by = 'createdAt',
+        #[MapQueryParameter] string $direction = 'DESC',
+        #[MapQueryParameter(name: 'search')] ?string $keyword = null,
+    ): Response {
         $user = $this->getUser();
         if (!$user instanceof User) {
             return $this->redirectToRoute('app_middle_member_list');
         }
 
-        $membersQuery = $this->memberManager->listByEntite($user);
+        $query = null;
+        if ($keyword) {
+            $query = $this->memberManager->searchMembers($user, $keyword, $sort_by, $direction);
+        } else {
+            $query = $this->memberManager->listByEntiteSorted($user, $sort_by, $direction);
+        }
 
         $pagination = $this->paginator->paginate(
-            $membersQuery,
+            $query,
             $request->query->getInt('page', 1),
-            5 // Items per page
+            10
         );
 
         return $this->render('middle/member/list.html.twig', [
             'members' => $pagination,
+            'sortBy' => $sort_by,
+            'direction' => $direction,
+            'keyword' => $keyword,
         ]);
     }
 
@@ -158,13 +176,18 @@ final class MemberController extends AbstractController
         }
         $isCurrentUser = $member->getId() === $currentUser->getId();
 
-        $form = $this->createForm(AddMemberType::class, $member);
+        $form = $this->createForm(AddMemberType::class, $member, [
+            'csrf_protection' => true,
+            'csrf_field_name' => '_token',
+            'csrf_token_id' => 'add_member_from_admin_form',
+            'show_picture_field' => false,
+        ]);
         $form->handleRequest($request);
 
         if ($form->isSubmitted()) {
             if (!$form->isValid()) {
                 return $this->render('middle/member/edit.html.twig', [
-                    'form' => $form->createView(),
+                    'form' => $form,
                     'member' => $result['member'],
                 ]);
             }
@@ -187,12 +210,12 @@ final class MemberController extends AbstractController
         }
 
         return $this->render('middle/member/edit.html.twig', [
-            'form' => $form->createView(),
+            'form' => $form,
             'member' => $result['member'],
         ]);
     }
 
-    #[Route('/delete/{id}', name: 'delete', methods: ['GET'])]
+    #[Route('/delete/{id}', name: 'delete', methods: ['POST'])]
     public function delete(#[MapEntity] User $member): Response
     {
         $currentUser = $this->getUser();
@@ -214,50 +237,89 @@ final class MemberController extends AbstractController
         return $this->redirectToRoute('app_middle_member_list');
     }
 
-    #[Route('/toggle-status/{id}', name: 'toggle_status', methods: ['POST'])]
+    #[Route('/toggle-status/{id}', name: 'toggle_status', methods: ['GET', 'POST'])]
     public function toggleStatus(#[MapEntity] User $member, Request $request): Response
     {
-        if (!$request->isXmlHttpRequest()) {
-            return new Response('', Response::HTTP_BAD_REQUEST);
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            $this->addFlash('error', $this->translator->trans('app.user.api.error.not_authenticated'));
+
+            return $this->redirectToRoute('app_middle_member_list');
         }
 
+        if (!$this->memberManager->canViewMember($currentUser, $member)) {
+            $this->addFlash('error', $this->translator->trans('app.user.api.error.no_member_access'));
+
+            return $this->redirectToRoute('app_middle_member_list');
+        }
+
+        $result = $this->memberManager->toggleMemberStatus($member);
+
+        if ($result['success']) {
+            $this->addFlash('success', $result['message']);
+        } else {
+            $this->addFlash('error', $result['message']);
+        }
+
+        $referer = $request->headers->get('referer');
+        if ($referer) {
+            return $this->redirect($referer);
+        }
+
+        return $this->redirectToRoute('app_middle_member_list');
+    }
+
+    #[Route('/upload-profile-picture/{id}', name: 'upload_profile_picture', methods: ['POST'])]
+    public function uploadProfilePicture(#[MapEntity] User $member, Request $request): JsonResponse
+    {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
             return new JsonResponse([
                 'success' => false,
-                'message' => $this->translator->trans('app.user.api.error.not_authenticated'),
+                'message' => $this->translator->trans('app.member.api.error.not_authenticated'),
             ], Response::HTTP_FORBIDDEN);
         }
 
-        if (!$this->memberManager->canViewMember($currentUser, $member)) {
+        $result = $this->memberManager->getMember($member, $currentUser);
+
+        if (!$result['success']) {
             return new JsonResponse([
                 'success' => false,
-                'message' => $this->translator->trans('app.user.api.error.no_member_access'),
+                'message' => $this->translator->trans('app.member.api.error.no_member_access'),
             ], Response::HTTP_FORBIDDEN);
         }
 
+        $member = $result['member'];
+
         try {
-            $member->setEnabled(!$member->isEnabled());
+            $file = $request->files->get('pictureFile');
+
+            if (!$file) {
+                return new JsonResponse([
+                    'success' => false,
+                    'message' => $this->translator->trans('app.member.upload_picture.error.no_file'),
+                ], Response::HTTP_BAD_REQUEST);
+            }
+            $member->setPictureFile($file);
             $this->entityManager->flush();
+            $imageUrl = '';
+            if ($member->getPicture()) {
+                $imageUrl = $request->getSchemeAndHttpHost().'/uploads/members/'.$member->getPicture();
+            }
 
-            $messageKey = $member->isEnabled()
-                ? 'app.user.api.success.status_updated.enabled'
-                : 'app.user.api.success.status_updated.disabled';
-            $message = $this->translator->trans($messageKey);
-
-            $this->addFlash('success', $message);
+            $this->addFlash('success', $this->translator->trans('app.member.upload_picture.success'));
 
             return new JsonResponse([
                 'success' => true,
-                'message' => $message,
+                'imageUrl' => $imageUrl,
+                'message' => $this->translator->trans('app.member.upload_picture.success'),
             ]);
         } catch (\Exception $e) {
-            $message = $this->translator->trans('app.user.api.error.status_update');
-            $this->addFlash('error', $message);
+            $this->addFlash('error', $this->translator->trans('app.member.upload_picture.error.general'));
 
             return new JsonResponse([
                 'success' => false,
-                'message' => $message,
+                'message' => $this->translator->trans('app.member.upload_picture.error.general'),
             ], Response::HTTP_INTERNAL_SERVER_ERROR);
         }
     }

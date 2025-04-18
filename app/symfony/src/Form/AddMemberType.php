@@ -97,6 +97,7 @@ class AddMemberType extends AbstractType
             ])
             ->add('phone', TelType::class, [
                 'label' => 'app.member.add.form.phone',
+                'required' => false,
                 'attr' => [
                     'class' => 'form-control',
                     'placeholder' => 'app.member.add.form.placeholder.phone',
@@ -104,7 +105,6 @@ class AddMemberType extends AbstractType
                     'autocomplete' => 'tel',
                 ],
                 'constraints' => [
-                    new NotBlank(['message' => 'app.member.add.form.validation.phone.required']),
                     new Regex([
                         'pattern' => '/^\+?[0-9\s-]{10,}$/',
                         'message' => 'app.member.add.form.validation.phone.format',
@@ -113,22 +113,22 @@ class AddMemberType extends AbstractType
             ])
             ->add('address', TextType::class, [
                 'label' => 'app.member.add.form.address',
+                'required' => false,
                 'attr' => [
                     'class' => 'form-control',
                     'placeholder' => 'app.member.add.form.placeholder.address',
                     'autocomplete' => 'street-address',
                 ],
-                'constraints' => [new NotBlank(['message' => 'app.member.add.form.validation.address.required'])],
             ])
             ->add('code_postal', TextType::class, [
                 'label' => 'app.member.add.form.postal_code',
+                'required' => false,
                 'attr' => [
                     'class' => 'form-control',
                     'placeholder' => 'app.member.add.form.placeholder.postal_code',
                     'autocomplete' => 'postal-code',
                 ],
                 'constraints' => [
-                    new NotBlank(['message' => 'app.member.add.form.validation.postal_code.required']),
                     new Regex([
                         'pattern' => '/^\d{5}$/',
                         'message' => 'app.member.add.form.validation.postal_code.format',
@@ -137,12 +137,12 @@ class AddMemberType extends AbstractType
             ])
             ->add('city', TextType::class, [
                 'label' => 'app.member.add.form.city',
+                'required' => false,
                 'attr' => [
                     'class' => 'form-control',
                     'placeholder' => 'app.member.add.form.placeholder.city',
                     'autocomplete' => 'address-level2',
                 ],
-                'constraints' => [new NotBlank(['message' => 'app.member.add.form.validation.city.required'])],
             ])
 
             ->add('gender', ChoiceType::class, [
@@ -166,6 +166,9 @@ class AddMemberType extends AbstractType
                 'attr' => [
                     'class' => 'form-control',
                 ],
+                'constraints' => [
+                    new NotBlank(['message' => 'app.member.add.form.validation.function.required']),
+                ],
             ])
             ->add('birthdate', DateType::class, [
                 'label' => 'app.member.add.form.birthdate',
@@ -179,7 +182,6 @@ class AddMemberType extends AbstractType
                     'max' => (new \DateTime())->format('Y-m-d'),
                 ],
             ])
-
         ;
     }
 
@@ -187,9 +189,10 @@ class AddMemberType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => User::class,
-            'show_picture_field' => true,
+            'show_picture_field' => true,  // Par défaut, afficher le champ
+            'csrf_protection' => true,
+            'csrf_field_name' => '_token',
+            'csrf_token_id' => 'add_member_from_admin_form',
         ]);
-
-        $resolver->setAllowedTypes('show_picture_field', 'bool');
     }
 }

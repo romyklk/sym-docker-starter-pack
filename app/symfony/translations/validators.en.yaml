@@ -154,5 +154,30 @@ app:
         add:
             form:
                 validation:
+                    
+                    firstName:
+                        required: ""
+                        min: "First name must contain at least {{ limit }} characters"
+                        max: "First name cannot exceed {{ limit }} characters"
+                    lastName:
+                        required: ""
+                        min: "Last name must contain at least {{ limit }} characters"
+                        max: "Last name cannot exceed {{ limit }} characters"
                     email:
+                        required: "Email address is required"
+                        format: "Please enter a valid email address"
                         exists: "This email address is already associated with an account"
+                    gender:
+                        required: "Please select a gender"
+                    function:
+                        required: "Please select a function"
+                    phone:
+                        required: "Phone number is required"
+                        format: "Phone number must contain 10 digits (spaces and hyphens allowed)"
+                    postal_code:
+                        required: "Postal code is required"
+                        format: "Postal code must contain exactly 5 digits"
+                    address:
+                        required: "Address is required"
+                    city:
+                        required: "City is required"
