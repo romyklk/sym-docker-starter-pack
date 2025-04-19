@@ -11,10 +11,12 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class AppController extends AbstractController
 {
-    #[Route('/', name: 'app_home')]
-    public function index(): Response
+    #[Route('/{_locale}', name: 'app_home', requirements: ['_locale' => 'fr|en'], defaults: ['_locale' => 'fr'])]
+    public function index(string $_locale = 'fr'): Response
     {
-        return $this->render('home/home.html.twig');
+        return $this->render('home/home.html.twig', [
+            'locale' => $_locale,
+        ]);
     }
 
     #[Route('/_sentry-test', name: 'sentry_test')]
