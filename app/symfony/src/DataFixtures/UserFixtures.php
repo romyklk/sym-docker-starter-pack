@@ -9,6 +9,7 @@ use App\Enum\RoleEnum;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;
+use Faker\Factory;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 class UserFixtures extends Fixture implements DependentFixtureInterface
@@ -46,196 +47,6 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
                 'code_postal' => '75001',
                 'city' => 'Paris',
                 'phone' => '06 12 34 56 78',
-            ],
-            [
-                'firstName' => 'Marie',
-                'lastName' => 'Martin',
-                'username' => 'marie.martin@gmail.com',
-                'role' => RoleEnum::ROLE_USER,
-                'address' => '45 Rue de la Paix',
-                'code_postal' => '75002',
-                'city' => 'Paris',
-                'phone' => '06 23 45 67 89',
-            ],
-            [
-                'firstName' => 'Pierre',
-                'lastName' => 'Dubois',
-                'username' => 'pierre.dubois@gmail.com',
-                'role' => RoleEnum::ROLE_USER,
-                'address' => '78 Avenue des Champs-Élysées',
-                'code_postal' => '75008',
-                'city' => 'Paris',
-                'phone' => '06 34 56 78 90',
-            ],
-            [
-                'firstName' => 'Sophie',
-                'lastName' => 'Bernard',
-                'username' => 'sophie.bernard@gmail.com',
-                'role' => RoleEnum::ROLE_USER,
-                'address' => '12 Rue du Commerce',
-                'code_postal' => '75015',
-                'city' => 'Paris',
-                'phone' => '06 45 67 89 01',
-            ],
-            [
-                'firstName' => 'Lucas',
-                'lastName' => 'Petit',
-                'username' => 'lucas.petit@gmail.com',
-                'role' => RoleEnum::ROLE_USER,
-                'address' => '34 Boulevard Saint-Germain',
-                'code_postal' => '75006',
-                'city' => 'Paris',
-                'phone' => '06 56 78 90 12',
-            ],
-            [
-                'firstName' => 'Emma',
-                'lastName' => 'Roux',
-                'username' => 'emma.roux@gmail.com',
-                'role' => RoleEnum::ROLE_USER,
-                'address' => '56 Rue de Rivoli',
-                'code_postal' => '75004',
-                'city' => 'Paris',
-                'phone' => '06 67 89 01 23',
-            ],
-            [
-                'firstName' => 'Thomas',
-                'lastName' => 'Moreau',
-                'username' => 'thomas.moreau@gmail.com',
-                'role' => RoleEnum::ROLE_USER,
-                'address' => '89 Rue de Vaugirard',
-                'code_postal' => '75015',
-                'city' => 'Paris',
-                'phone' => '06 78 90 12 34',
-            ],
-            [
-                'firstName' => 'Léa',
-                'lastName' => 'Simon',
-                'username' => 'lea.simon@gmail.com',
-                'role' => RoleEnum::ROLE_USER,
-                'address' => '23 Avenue Montaigne',
-                'code_postal' => '75008',
-                'city' => 'Paris',
-                'phone' => '06 89 01 23 45',
-            ],
-            [
-                'firstName' => 'Hugo',
-                'lastName' => 'Michel',
-                'username' => 'hugo.michel@gmail.com',
-                'role' => RoleEnum::ROLE_USER,
-                'address' => '67 Rue Saint-Honoré',
-                'code_postal' => '75001',
-                'city' => 'Paris',
-                'phone' => '06 90 12 34 56',
-            ],
-            [
-                'firstName' => 'Chloé',
-                'lastName' => 'Laurent',
-                'username' => 'chloe.laurent@gmail.com',
-                'role' => RoleEnum::ROLE_USER,
-                'address' => '45 Boulevard Haussmann',
-                'code_postal' => '75009',
-                'city' => 'Paris',
-                'phone' => '06 01 23 45 67',
-            ],
-            [
-                'firstName' => 'Antoine',
-                'lastName' => 'Lefebvre',
-                'username' => 'antoine.lefebvre@gmail.com',
-                'role' => RoleEnum::ROLE_USER,
-                'address' => '12 Rue du Faubourg Saint-Honoré',
-                'code_postal' => '75008',
-                'city' => 'Paris',
-                'phone' => '06 12 34 56 78',
-            ],
-            [
-                'firstName' => 'Camille',
-                'lastName' => 'Garcia',
-                'username' => 'camille.garcia@gmail.com',
-                'role' => RoleEnum::ROLE_USER,
-                'address' => '78 Rue de la Roquette',
-                'code_postal' => '75011',
-                'city' => 'Paris',
-                'phone' => '06 23 45 67 89',
-            ],
-            [
-                'firstName' => 'Louis',
-                'lastName' => 'David',
-                'username' => 'louis.david@gmail.com',
-                'role' => RoleEnum::ROLE_USER,
-                'address' => '34 Rue des Martyrs',
-                'code_postal' => '75009',
-                'city' => 'Paris',
-                'phone' => '06 34 56 78 90',
-            ],
-            [
-                'firstName' => 'Julie',
-                'lastName' => 'Bertrand',
-                'username' => 'julie.bertrand@gmail.com',
-                'role' => RoleEnum::ROLE_USER,
-                'address' => '56 Avenue de la République',
-                'code_postal' => '75011',
-                'city' => 'Paris',
-                'phone' => '06 45 67 89 01',
-            ],
-            [
-                'firstName' => 'Gabriel',
-                'lastName' => 'Morel',
-                'username' => 'gabriel.morel@gmail.com',
-                'role' => RoleEnum::ROLE_USER,
-                'address' => '90 Rue de la Convention',
-                'code_postal' => '75015',
-                'city' => 'Paris',
-                'phone' => '06 56 78 90 12',
-            ],
-            [
-                'firstName' => 'Sarah',
-                'lastName' => 'Fournier',
-                'username' => 'sarah.fournier@gmail.com',
-                'role' => RoleEnum::ROLE_USER,
-                'address' => '23 Rue de Bretagne',
-                'code_postal' => '75003',
-                'city' => 'Paris',
-                'phone' => '06 67 89 01 23',
-            ],
-            [
-                'firstName' => 'Maxime',
-                'lastName' => 'Girard',
-                'username' => 'maxime.girard@gmail.com',
-                'role' => RoleEnum::ROLE_USER,
-                'address' => '67 Rue Oberkampf',
-                'code_postal' => '75011',
-                'city' => 'Paris',
-                'phone' => '06 78 90 12 34',
-            ],
-            [
-                'firstName' => 'Alice',
-                'lastName' => 'Lambert',
-                'username' => 'alice.lambert@gmail.com',
-                'role' => RoleEnum::ROLE_USER,
-                'address' => '89 Boulevard Voltaire',
-                'code_postal' => '75011',
-                'city' => 'Paris',
-                'phone' => '06 89 01 23 45',
-            ],
-            [
-                'firstName' => 'Paul',
-                'lastName' => 'Bonnet',
-                'username' => 'paul.bonnet@gmail.com',
-                'role' => RoleEnum::ROLE_USER,
-                'address' => '12 Rue de Charonne',
-                'code_postal' => '75011',
-                'city' => 'Paris',
-                'phone' => '06 90 12 34 56',
-            ],
-            [
-                'firstName' => 'Manon',
-                'lastName' => 'Rousseau',
-                'username' => 'manon.rousseau@gmail.com',
-                'role' => RoleEnum::ROLE_USER,
-                'address' => '45 Rue Saint-Antoine',
-                'code_postal' => '75004',
-                'city' => 'Paris',
-                'phone' => '06 01 23 45 67',
             ],
         ];
 
@@ -276,7 +87,34 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
             // Ajouter une référence numérotée pour tous les utilisateurs
             $this->addReference('user-'.$index, $newUser);
         }
+        $manager->flush();
 
+        // Créer 100 user avec faker
+
+        for ($i = 0; $i < 100; ++$i) {
+            $faker = Factory::create('fr_FR');
+            $newUser = new User();
+            $newUser->setFirstName($faker->firstName());
+            $newUser->setLastName($faker->lastName());
+            $newUser->setUsername($faker->email());
+            $newUser->setRole(RoleEnum::ROLE_USER);
+            $newUser->setGender($faker->randomElement([GenderEnum::MAN, GenderEnum::WOMAN]));
+            $newUser->setEnabled(1 === rand(0, 1));
+            $newUser->setEmail($faker->email());
+            $newUser->setPassword($this->passwordHasher->hashPassword($newUser, self::PASSWORD));
+            $newUser->setAddress($faker->address());
+            $newUser->setCodePostal($faker->postcode());
+            $newUser->setCity($faker->city());
+            $newUser->setPhone($faker->phoneNumber());
+
+            $entityReference = $this->getReference(
+                'entite-'.(($i % 3) + 1),
+                Entite::class
+            );
+            $newUser->setEntite($entityReference);
+
+            $manager->persist($newUser);
+        }
         $manager->flush();
     }
 

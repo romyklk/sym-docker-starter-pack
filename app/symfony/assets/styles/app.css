@@ -17,6 +17,9 @@
 @import url('./components/_add_button.css');
 @import url('./admin-form.css');
 @import url('./admin-member-list.css');
+@import url('./components/_tab_component.css');
+@import url('./components/_anchors_tab_component.css');
+@import url('./profil.css');
 
 /* .ux-icon {
     display: inline-block;

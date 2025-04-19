@@ -4,7 +4,23 @@
 {{ 'app.member.add.title'|trans }} | {{ parent() }}
 {% endblock %}
 
+{% set page_title = 'app.member.add.title'|trans %}
+
 {% block content %}
+<!-- Tab Navigation -->
+{{ component('tab_component', {
+tabs: [
+{id: 'list', title: 'app.member.list.tabs.list'|trans, icon: 'fa-solid fa-list-ol', redirectUrl:
+path('app_middle_member_list')},
+{id: 'add', title: 'app.member.list.tabs.add'|trans, icon: 'fa-solid fa-user-plus', redirectUrl:
+path('app_middle_member_add')},
+{id: 'links', title: 'app.member.list.tabs.links'|trans, icon: 'fa-solid fa-link', redirectUrl:
+path('app_middle_link-register_list')},
+],
+activeTab: 'add',
+storageKey: 'memberTabsNavigation',
+}) }}
+
 <div class="admin-form">
     <div class="row justify-content-center">
         <div class="col-lg-10 col-md-12 col-sm-12">

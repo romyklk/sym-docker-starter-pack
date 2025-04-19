@@ -1,0 +1,22 @@
+<div {{ attributes }} class="component__anchors-tab-container" data-controller="anchors-tabs"
+    data-anchors-tabs-storage-key-value="{{ storageKey }}"
+    data-anchors-tabs-content-container="{{ contentContainer|default('tab-content') }}">
+    <div class="component__anchors-tab-header">
+        <div class="component__anchors-tab-list">
+            {% for tab in tabs %}
+            <div class="component__anchors-tab-item">
+                <a href="#{{ tab.id }}"
+                    class="component__anchors-tab-link {% if tab.id == this.getActiveTabId() %}active{% endif %}"
+                    data-tab="{{ tab.id }}" data-action="click->anchors-tabs#switchTab" {% if tab.url is defined
+                    %}data-anchors-tabs-url="{{ tab.url }}" {% endif %} {% if tab.target is defined
+                    %}data-anchors-tabs-target="{{ tab.target }}" {% endif %}>
+                    {% if tab.icon|default('') is not empty %}
+                    <i class="{{ tab.icon }} component__anchors-tab-icon"></i>
+                    {% endif %}
+                    <span>{{ tab.title }}</span>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>

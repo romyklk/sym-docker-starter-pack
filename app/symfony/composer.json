@@ -115,7 +115,7 @@
     },
     "require-dev": {
         "doctrine/doctrine-fixtures-bundle": "^4.1",
-        "fakerphp/faker": "^1.24.1",
+        "fakerphp/faker": "^1.24",
         "friendsofphp/php-cs-fixer": "^3.75",
         "friendsoftwig/twigcs": "^6.5",
         "phpstan/phpstan-symfony": "^2.0.4",

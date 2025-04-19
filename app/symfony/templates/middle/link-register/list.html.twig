@@ -7,7 +7,18 @@
 {% set page_title = 'app.link-register.title'|trans %}
 
 {% block content %}
-
+{{ component('tab_component', {
+tabs: [
+{id: 'list', title: 'app.member.list.tabs.list'|trans, icon: 'fa-solid fa-list-ol', redirectUrl:
+path('app_middle_member_list')},
+{id: 'add', title: 'app.member.list.tabs.add'|trans, icon: 'fa-solid fa-user-plus', redirectUrl:
+path('app_middle_member_add')},
+{id: 'links', title: 'app.member.list.tabs.links'|trans, icon: 'fa-solid fa-link', redirectUrl:
+path('app_middle_link-register_list')},
+],
+activeTab: 'links',
+storageKey: 'memberTabsNavigation',
+}) }}
 <div class="row">
     <div class="col-12">
         {{ include('layouts/_flash_messages.html.twig') }}

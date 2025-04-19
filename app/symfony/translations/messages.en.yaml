@@ -942,6 +942,10 @@ app:
                 member_name: "John Doe"
                 joined_ministry: "Joined the Youth Ministry"
                 today: "Today"
+            tabs: 
+                list: "Member List"
+                add: "Add Member"
+                links: "Registration Links"
         modal: 
             delete_confirmation: "Delete Confirmation"
             delete_confirmation_message: "Are you sure you want to delete '%name%' from the member list? "
