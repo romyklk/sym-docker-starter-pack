@@ -33,18 +33,16 @@
 </style>
 
 <aside class="left-sidebar sidebar-dark" id="left-sidebar">
-    <div
-        id="sidebar" class="sidebar sidebar-with-footer">
+    <div id="sidebar" class="sidebar sidebar-with-footer">
         <!-- Aplication Brand -->
         <div class="app-brand">
             <a href="">
-                <img src="https://api.dicebear.com/9.x/shapes/svg?seed=Andrea" alt="eglise ES" class="church-image">
-                <span class="brand-name">ES Church</span>
+                <img src="https://api.dicebear.com/9.x/shapes/svg?seed=Andrea" alt="{{ app.user.entite.name }}" class="church-image">
+                <span class="brand-name">{{ app.user.entite.name }}</span>
             </a>
         </div>
         <!-- begin sidebar scrollbar -->
-        <div
-            class="sidebar-left" data-simplebar style="height: 100%;">
+        <div class="sidebar-left" data-simplebar style="height: 100%;">
             <!-- sidebar menu -->
             <ul class="nav sidebar-inner" id="sidebar-menu">
                 <li class="active">
@@ -54,10 +52,11 @@
                     </a>
                 </li>
                 <li class="has-sub">
-                    <a class="sidenav-item-link" href="javascript:void(0)" data-toggle="collapse" data-target="#ui-elements" aria-expanded="false" aria-controls="ui-elements">
+                    <a class="sidenav-item-link" href="javascript:void(0)" data-toggle="collapse"
+                        data-target="#ui-elements" aria-expanded="false" aria-controls="ui-elements">
                         <i class="fa-solid fa-users ux-icon mr-2"></i>
                         <span class="nav-text ml-1">{{ 'app.menu.members.title'|trans }}</span>
-                        <b class="caret"></b>
+                        <i class="fa-solid fa-chevron-down"></i>
                     </a>
                     <ul class="collapse" id="ui-elements" data-parent="#sidebar-menu">
                         <div class="sub-menu">
@@ -65,34 +64,29 @@
                                 <a class="sidenav-item-link" href="{{ path('app_middle_member_add') }}">
                                     <i class="fa-solid fa-user-plus ux-icon"></i>
                                     <span class="nav-text">{{ 'app.menu.members.new'|trans }}</span>
-
                                 </a>
                             </li>
                             <li>
                                 <a class="sidenav-item-link" href="{{ path('app_middle_member_list') }}">
                                     <i class="fa-solid fa-list-ol ux-icon"></i>
                                     <span class="nav-text">{{ 'app.menu.members.list'|trans }}</span>
-
                                 </a>
                             </li>
                             <li>
                                 <a class="sidenav-item-link" href="{{ path('app_middle_link-register_list') }}">
                                     <i class="fa-solid fa-link ux-icon"></i>
                                     <span class="nav-text">{{ 'app.menu.members.links'|trans }}</span>
-
                                 </a>
                             </li>
                         </div>
                     </ul>
                 </li>
-
                 <li>
                     <a class="sidenav-item-link" href="{{ path('app_middle_group-member_list') }}">
                         <i class="fa-solid fa-people-group ux-icon mr-2"></i>
                         <span class="nav-text">{{ 'app.menu.group.title'|trans }}</span>
                     </a>
                 </li>
-
                 <li>
                     <a class="sidenav-item-link" href="{{ path('app_middle_budget_list') }}">
                         <i class="fa-solid fa-euro-sign ux-icon mr-2"></i>
@@ -100,7 +94,6 @@
 
                     </a>
                 </li>
-
                 <li>
                     <a class="sidenav-item-link" href="{{ path('app_middle_worship_index') }}">
                         <i class="fas fa-church class: 'ux-icon mr-2'"></i>
@@ -120,37 +113,18 @@
                     </a>
                 </li>
                 <li>
+                    <a class="sidenav-item-link" href="{{ path('app_middle_meeting_index') }}">
+                        <i class="fa-solid fa-clock ux-icon mr-2"></i>
+                        <span class="nav-text">{{ 'app.menu.meeting.title'|trans }}</span>
+                    </a>
+                </li>
+                <li>
                     <a class="sidenav-item-link" href="">
                         <i class="fa-solid fa-calendar-days  ux-icon mr-2"></i>
                         <span class="nav-text">{{ 'app.menu.calendar.title'|trans }}</span>
                     </a>
                 </li>
             </ul>
-        </div>
-
-        <div class="sidebar-footer">
-            <div class="sidebar-footer-content">
-
-                <li style="text-align: center; list-style: none;  border-radius: 5px; display: flex; justify-content: center; align-items: center;"></li>
-
-                <a class="text-white  bg-primary border-bottom border-4 py-4" href="{{ path('app_home') }}" style="text-decoration: none; width: 100%; text-align: center !important; display: block;" data-toggle="tooltip" title="Retour à l'accueil">
-                    <span style="font-weight: 500; display: block; text-align: center;">
-                        <i class="fa-solid fa-house ux-icon"></i>
-                    </a>
-                </li>
-                <ul class="d-flex">
-                    <li>
-                        <a href="" data-toggle="tooltip" title="Réglages de profil">
-                            <i class="fa-solid fa-gear"></i>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#" data-toggle="tooltip" title="Messages de chat">
-                            <i class="fa-solid fa-comment-dots"></i>
-                        </a>
-                    </li>
-                </ul>
-            </div>
         </div>
     </div>
 </aside>

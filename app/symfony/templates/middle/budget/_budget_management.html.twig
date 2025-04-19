@@ -1,14 +1,12 @@
-
 {% set nonFavoriteCount = 0 %}
 
-<div data-controller="budget-add-form budget-detail" data-budget-add-form-url-value="{{ path('app_middle_budget_add') }}" class="budget-management">
+<div data-controller="budget-detail" class="budget-management">
 
     <div class="budget-management__header">
-        <div class="budget-management__actions">
-            <button type="button" class="budget__management-tab-add-button" data-action="budget-add-form#openModal" title="Ajouter un budget">
-                <i class="fas fa-plus-circle budget__management-tab-add-icon"></i>
-            </button>
-        </div>
+        {{ component('add_button', {
+            url: path('app_middle_budget_add'),
+            title: 'Ajouter un budget',
+        }) }}
     </div>
 
     <div class="budget-list-section mt-4">
@@ -24,19 +22,20 @@
                     <div class="card-body p-4">
                         <div tabindex="0" class="budget-tracking-list">
                             {% if favoritBudgets|length > 0 %}
-                                {% for favoritBudget in favoritBudgets %}
-                                    <div class="mb-3" style="pointer-events: auto;">
-                                        {{ include('middle/budget/_budget_card_item.html.twig', {budget: favoritBudget}) }}
-                                    </div>
-                                {% endfor %}
+                            {% for favoritBudget in favoritBudgets %}
+                            <div class="mb-3" style="pointer-events: auto;">
+                                {{ include('middle/budget/_budget_card_item.html.twig', {budget: favoritBudget}) }}
+                            </div>
+                            {% endfor %}
 
                             {% else %}
-                                <div class="empty-state">
+                            <div class="empty-state">
                                 <i class="fa-regular fa-star empty-state-icon"></i>
-                                    <p class="empty-state-text">
-                                        {{ 'app.budget.management.no_favorite_title'|trans }}</p>
-                                    <p class="empty-state-subtext">{{ 'app.budget.management.no_favorite_message'|trans }}</p>
-                                </div>
+                                <p class="empty-state-text">
+                                    {{ 'app.budget.management.no_favorite_title'|trans }}</p>
+                                <p class="empty-state-subtext">{{ 'app.budget.management.no_favorite_message'|trans }}
+                                </p>
+                            </div>
                             {% endif %}
 
                         </div>
@@ -49,7 +48,7 @@
                 <div class="card card-default h-100">
                     <div class="card-header d-flex justify-content-between align-items-center">
                         <h2 class="mb-0">
-                        <i class="fa-solid fa-list text-primary"></i>
+                            <i class="fa-solid fa-list text-primary"></i>
                             {{ 'app.budget.management.in_progress'|trans }}
                         </h2>
                     </div>
@@ -58,39 +57,39 @@
                         <div class="budget-active-list">
                             <div class="row">
                                 {% if budgets|length > 0 %}
-                                    {% for budget in budgets %}
-                                        <div class="col-md-6 mb-4">
-                                            {{ include('middle/budget/_budget_card_item.html.twig', {budget: budget}) }}
-                                        </div>
-                                    {% endfor %}
+                                {% for budget in budgets %}
+                                <div class="col-md-6 mb-4">
+                                    {{ include('middle/budget/_budget_card_item.html.twig', {budget: budget}) }}
+                                </div>
+                                {% endfor %}
 
                                 {% endif %}
                                 {% if favoritBudgets|length == 0 and budgets|length == 0 %}
-                                    <div class="col-12">
-                                        <div class="empty-budget-state">
-                                            <div class="empty-budget-icon">
-                                                <i class="fa-solid fa-wallet"></i>
-                                            </div>
-                                            <div class="empty-budget-content">
-                                                <h3>{{ 'app.budget.management.no_in_progress_title'|trans }}</h3>
-                                                <p>{{ 'app.budget.management.no_in_progress_message'|trans }}</p>
-                                                <div class="empty-budget-action">
-                                                    <button type="button" class="btn-create-budget" data-action="budget-add-form#openModal">
-                                                        <i class="fas fa-plus"></i>
-                                                        {{ 'app.budget.create'|trans }}
-                                                    </button>
-                                                </div>
+                                <div class="col-12">
+                                    <div class="empty-budget-state">
+                                        <div class="empty-budget-icon">
+                                            <i class="fa-solid fa-wallet"></i>
+                                        </div>
+                                        <div class="empty-budget-content">
+                                            <h3>{{ 'app.budget.management.no_in_progress_title'|trans }}</h3>
+                                            <p>{{ 'app.budget.management.no_in_progress_message'|trans }}</p>
+                                            <div class="empty-budget-action">
+                                                <a href="{{ path('app_middle_budget_add') }}" class="btn-create-budget">
+                                                    <i class="fas fa-plus"></i>
+                                                    {{ 'app.budget.create'|trans }}
+                                                </a>
                                             </div>
                                         </div>
                                     </div>
+                                </div>
 
                                 {% endif %}
                             </div>
                             <div class="row">
                                 {% if budgets|length > 0 %}
-                                    <div class="col-12 mt-4 d-flex justify-content-center">
-                                        {{ knp_pagination_render(budgets, 'pagination/custom_pagination.html.twig') }}
-                                    </div>
+                                <div class="col-12 mt-4 d-flex justify-content-center">
+                                    {{ knp_pagination_render(budgets, 'pagination/custom_pagination.html.twig') }}
+                                </div>
                                 {% endif %}
                             </div>
                         </div>
@@ -103,82 +102,5 @@
 
     {# Modal de détail #}
     <div data-budget-detail-target="modal" class="budget__detail-modal"></div>
-
-    {# Modal d'ajout budger #}
-    <div class="budget__management-modal" data-budget-add-form-target="modal" data-action="click->budget-add-form#closeOnBackdrop">
-        <div class="budget__management-modal__content">
-            <div class="budget__management-modal__header">
-                <h5 class="budget__management-modal__title">
-                    <i class="fa-solid fa-wallet"></i>
-                    {{ 'app.budget.form.title'|trans }}
-                </h5>
-                <button type="button" class="budget__management-modal__close rounded-circle" data-action="budget-add-form#closeModal">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-            <div class="budget__management-modal__body">
-                {{ form_start(form, {
-                    attr: {
-                        class: 'budget__management-modal__form',
-                        'data-budget-add-form-target': 'form',
-                        'data-action': 'submit->budget-add-form#onSubmit',
-                        'data-turbo': 'false',
-                    },
-                }) }}
-                <div class="budget__management-tab-form-group" style="--animation-order: 1">
-                    {{ form_widget(form.name, {
-                        attr: {
-                            class: 'input' ~ (form.name.vars.valid ? '' : ' is-invalid'),
-                            placeholder: 'app.budget.form.name'|trans,
-                        },
-                    }) }}
-                    {% if not form.name.vars.valid %}
-                        <div class="error-message">
-                            {{ form_errors(form.name) }}
-                        </div>
-                    {% endif %}
-                </div>
-                <div class="budget__management-tab-form-group" style="--animation-order: 2">
-                    <div class="input-group">
-                        {{ form_widget(form.amount, {
-                            attr: {
-                                class: 'input' ~ (form.amount.vars.valid ? '' : ' is-invalid'),
-                                placeholder: 'app.budget.form.amount'|trans,
-                            },
-                        }) }}
-                    </div>
-                    {% if not form.amount.vars.valid %}
-                        <div class="error-message">
-                            {{ form_errors(form.amount) }}
-                        </div>
-                    {% endif %}
-                </div>
-                <div class="budget__management-tab-form-group" style="--animation-order: 3">
-                    {{ form_widget(form.note, {
-                        attr: {
-                            class: 'input' ~ (form.note.vars.valid ? '' : ' is-invalid'),
-                            placeholder: 'app.budget.form.description'|trans,
-                            style: 'height: 100px; resize: none;',
-                        },
-                    }) }}
-                    {% if not form.note.vars.valid %}
-                        <div class="error-message">
-                            {{ form_errors(form.note) }}
-                        </div>
-                    {% endif %}
-                </div>
-                <div class="budget__management-tab-form-actions">
-                    <button type="button" class="budget__management-tab-form-cancel" data-action="budget-add-form#closeModal">
-                    {{ 'app.budget.form.cancel'|trans }}
-                    </button>
-                    <button type="submit" class="budget__management-tab-form-submit">
-                        <i class="fas fa-check-circle"></i>
-                        {{ 'app.budget.form.create'|trans }}
-                    </button>
-                </div>
-                {{ form_end(form) }}
-            </div>
-        </div>
-    </div>
 
 </div>

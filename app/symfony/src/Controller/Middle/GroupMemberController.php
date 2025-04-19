@@ -8,12 +8,10 @@ use App\Form\GroupMemberType;
 use App\Manager\GroupMemberManager;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
-use Symfony\Contracts\Translation\TranslatorInterface;
 
 #[Route('/middle/group-member', name: 'app_middle_group-member_')]
 #[IsGranted('VIEW_ENTITE')]
@@ -22,7 +20,6 @@ final class GroupMemberController extends AbstractController
     public function __construct(
         public GroupMemberManager $groupMemberManager,
         private PaginatorInterface $paginator,
-        private TranslatorInterface $translator,
     ) {
     }
 
@@ -34,37 +31,6 @@ final class GroupMemberController extends AbstractController
             throw $this->createAccessDeniedException();
         }
 
-        $groupMember = new GroupMember();
-        $form = $this->createForm(GroupMemberType::class, $groupMember);
-        $form->handleRequest($request);
-
-        if ($form->isSubmitted()) {
-            if ($form->isValid()) {
-                $groupMember->setEntite($currentUser->getEntite());
-                $this->groupMemberManager->create($groupMember);
-
-                if ($request->isXmlHttpRequest()) {
-                    return $this->json([
-                        'success' => true,
-                        'message' => $this->translator->trans('app.group_member.create.success'),
-                    ]);
-                }
-
-                return $this->redirectToRoute('app_middle_group-member_list');
-            } elseif ($request->isXmlHttpRequest()) {
-                $errors = [];
-                foreach ($form->getErrors(true) as $error) {
-                    $fieldName = $error->getOrigin()->getName();
-                    $errors[$fieldName] = $error->getMessage();
-                }
-
-                return $this->json([
-                    'success' => false,
-                    'errors' => $errors,
-                ], Response::HTTP_UNPROCESSABLE_ENTITY);
-            }
-        }
-
         $query = $this->groupMemberManager->listGroupByEntite($currentUser->getEntite());
         $pagination = $this->paginator->paginate(
             $query,
@@ -74,39 +40,81 @@ final class GroupMemberController extends AbstractController
 
         return $this->render('middle/group-member/group.html.twig', [
             'groupMembers' => $pagination,
+        ]);
+    }
+
+    #[Route('/create', name: 'create', methods: ['GET', 'POST'])]
+    public function create(Request $request): Response
+    {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            throw $this->createAccessDeniedException();
+        }
+
+        $groupMember = new GroupMember();
+        $form = $this->createForm(GroupMemberType::class, $groupMember, [
+            'csrf_protection' => true,
+            'csrf_field_name' => '_token',
+            'csrf_token_id' => 'group_member_form',
+        ]);
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $groupMember->setEntite($currentUser->getEntite());
+            $this->groupMemberManager->create($groupMember);
+
+            return $this->redirectToRoute('app_middle_group-member_list');
+        }
+
+        return $this->render('middle/group-member/create.html.twig', [
             'form' => $form,
         ]);
     }
 
-    #[Route('/edit/{id}/group', name: 'edit_group', methods: ['POST'])]
-    public function editGroup(GroupMember $groupMember, Request $request): JsonResponse
+    #[Route('/edit/{id}', name: 'edit', methods: ['GET', 'POST'])]
+    public function editGroup(GroupMember $groupMember, Request $request): Response
     {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
             throw $this->createAccessDeniedException();
         }
 
-        $groupMember->setName($request->request->get('name'));
-        $groupMember->setDescription($request->request->get('description'));
+        $form = $this->createForm(GroupMemberType::class, $groupMember, [
+            'csrf_protection' => true,
+            'csrf_field_name' => '_token',
+            'csrf_token_id' => 'group_member_edit_form',
+            'is_edit' => true,
+        ]);
 
-        $this->groupMemberManager->create($groupMember);
+        $form->handleRequest($request);
 
-        return new JsonResponse(['success' => true]);
+        if ($form->isSubmitted() && $form->isValid()) {
+            $this->groupMemberManager->create($groupMember);
+
+            return $this->redirectToRoute('app_middle_group-member_list');
+        }
+
+        return $this->render('middle/group-member/edit.html.twig', [
+            'form' => $form,
+            'groupMember' => $groupMember,
+        ]);
     }
 
-    #[Route('/delete/{id}', name: 'delete', methods: ['DELETE'])]
-    public function delete(GroupMember $groupMember): Response
+    #[Route('/delete/{id}', name: 'delete', methods: ['GET', 'POST'])]
+    public function delete(GroupMember $groupMember, Request $request): Response
     {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
             throw $this->createAccessDeniedException();
+        }
+
+        if ($request->isMethod('GET')) {
+            return $this->redirectToRoute('app_middle_group-member_list');
         }
 
         $this->groupMemberManager->delete($groupMember);
 
-        $response = new JsonResponse(['success' => true]);
-        $response->headers->set('Content-Type', 'application/json');
-
-        return $response;
+        return $this->redirectToRoute('app_middle_group-member_list');
     }
 }

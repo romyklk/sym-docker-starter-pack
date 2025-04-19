@@ -1,4 +1,6 @@
 ###> symfony/framework-bundle ###
+.env
+.env.dev
 /.env.local
 /.env.local.php
 /.env.*.local
@@ -8,6 +10,8 @@
 /vendor/
 app/symfony/.php-cs-fixer.cache
 
+app/symfony/public/.htaccess
+app/symfony/public/.htpasswd
 
 public/uploads/
 .php-cs-fixer.php

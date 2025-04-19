@@ -1,4 +1,6 @@
 app:
+    common: 
+        back: "Back"
     alert_modal:
         title: ""
         message: ""
@@ -582,12 +584,16 @@ app:
         confirm: "Confirm"
         new-members: "New Member"
         donation: "Donation"
-    amin:
+    admin:
         menu:
             user: "User"
+            dashboard: "Dashboard"
+            audit: "Audit data"
             admin: "Administrator"
             packaging: "Packaging"
             category_fonction: "Category of function"
+            availability: "Availability"
+            meeting: "Meeting"
             fonction: "Function"
             entite: "Entity"
             organization: "Organisation"
@@ -623,6 +629,16 @@ app:
                 label: "Expiration Date"
             category_fonction:
                 label: "Category"
+        filter: 
+            status_label: "Status"
+            all: "All"
+            active: "Active"
+            expired: "Expired"
+            sort_by: "Sort by"
+            date: "Date"
+            users: "Users"
+            category: "Category"
+            loading: "Loading..."
 
     terms:
         accept: "I agree to the"
@@ -656,70 +672,33 @@ app:
             firstname: "John"
             lastname: "DOE"
             email: "example@email.com"
-            phone: "0988777777"
+            phone: "01 23 45 67 89"
             password: "Choose your password"
             password_confirmation: "Confirm your password"
         password:
             label: "Password"
             confirmation_label: "Confirm your password"
-
-        validation:
-            required: "This value should not be blank"
-            firstName:
-                required: "This value should not be blank"
-                min: "First name must contain at least { min } characters"
-                max: "First name cannot exceed { max } characters"
-            lastName:
-                required: "This value should not be blank"
-                min: "Last name must contain at least { min } characters"
-                max: "Last name cannot exceed { max } characters"
-            email:
-                required: "This value should not be blank"
-                format: "Please enter a valid email address"
-                exists: "This email address is already associated with an account"
-            password:
-                required: "This value should not be blank"
-                min: "Password must contain at least { min } characters"
-                max: "Password cannot exceed { max } characters"
-                match: "The passwords must match"
-            gender:
-                required: "This value should not be blank"
-            function:
-                required: "This value should not be blank"
-            phone:
-                format: "Phone number must contain 10 digits (spaces and hyphens allowed)"
-            profile_picture:
-                format: "File must be a valid image (JPG, PNG)"
-                size: "Image must not exceed 2MB"
     menu:
         linkRegister: "Registration"
-        
         members: 
             title: "Members"
             new: "New member"
             list: "Members directory"
             links: "Registration links"
-
         group:
             title: "Groups"
-
         budget:
             title: "Budgets"
-
         worship:
             title: "Worship"
-
         donation:
             title: "Donations"
-
+        meeting:
+            title: "Meetings"
         invite:
             title: "Invitations"
-
         calendar:
             title: "Calendar"
-         
-
-
     login:
         title: "Sign in"
         sign_in: "Sign in"
@@ -833,8 +812,11 @@ app:
             actions:
                 edit: "Edit"
                 back_to_list: "Back to List"
+                delete: "Delete"
+                
         add:
             title: "Add New Member"
+            subtitle: "Fill in the form to add a new member"
             success: "Member added successfully"
             error: "Error adding member"
             form:
@@ -852,35 +834,13 @@ app:
                     label: "Profile Picture"
                     help: "Click or drop your picture here"
                     delete: "Delete Picture"
-                validation:
-                    required: "This field is required"
-                    firstName:
-                        required: "First name is required"
-                        min: "First name must contain at least { min } characters"
-                        max: "First name cannot exceed { max } characters"
-                    lastName:
-                        required: "Last name is required"
-                        min: "Last name must contain at least { min } characters"
-                        max: "Last name cannot exceed { max } characters"
-                    email:
-                        required: "Email address is required"
-                        format: "Please enter a valid email address"
-                        exists: "This email address is already associated with an account"
-                    gender:
-                        required: "Please select a gender"
-                    phone:
-                        format: "Phone number must contain 10 digits (spaces and hyphens allowed)"
-                    postal_code:
-                        required: "Postal code is required"
-                        format: "Postal code must contain exactly 5 digits"
-                    address:
-                        required: "Address is required"
-                    city:
-                        required: "City is required"
+                    hint: "Accepted formats: JPG, PNG. Max size: 2MB"
+                    choose: "Choose a profile picture"
+                
                 placeholder:
                     firstName: "John"
                     lastName: "DOE"
-                    email: "john.doe@email.com"
+                    email: "exemple@email.com"
                     phone: "01 23 45 67 89"
                     address: "123 Peace Street"
                     postal_code: "12345"
@@ -889,6 +849,7 @@ app:
                     gender: "Select a gender"
         edit:
             title: "Edit Member"
+            subtitle: "Fill in the form to edit the member's information"
             error:
                 required: "This field is required"
                 invalid_email: "Please enter a valid email address"
@@ -929,17 +890,26 @@ app:
                 create_with_message: "Error while creating member: %message%"
         list:
             title: "Member List"
-            datatable:
-                search: "Search:"
-                zeroRecords: "No members found"
-                info: "Showing _START_ to _END_ of _TOTAL_ members"
-                info_empty: "No members available"
-                info_filtered: "(filtered from _MAX_ total members)"
-                no_members: "No members found"
-                no_records: "No members found"
             directory: "Member Directory"
             search: "Search for a member..."
             search_placeholder: "Search for a member..."
+            sort_by: "Sort by:"
+            no_members: "No members found"
+            not_defined: "Not defined"
+            columns:
+                photo: "Photo"
+                lastname: "Last Name"
+                firstname: "First Name"
+                fonction: "Function"
+                city: "City"
+                member_since: "Member since"
+                status: "Status"
+            change_status: "Change status of %name%"
+            confirm_activate: "Are you sure you want to activate member %name%?"
+            confirm_deactivate: "Are you sure you want to deactivate member %name%?"
+            activate: "Activate"
+            deactivate: "Deactivate"
+
             header:
                 profile: "Photo"
                 member: "Member"
@@ -972,6 +942,13 @@ app:
                 member_name: "John Doe"
                 joined_ministry: "Joined the Youth Ministry"
                 today: "Today"
+        modal: 
+            delete_confirmation: "Delete Confirmation"
+            delete_confirmation_message: "Are you sure you want to delete '%name%' from the member list? "
+            delete_confirmation_warning: "This action is irreversible and will result in the loss of all associated data."
+            cancel: "Cancel"
+            confirm_delete: "Delete Permanently"
+            
     group:
         list:
             title: "Church Groups"
@@ -1012,11 +989,18 @@ app:
         title: "Group Management"
         title_edit: "Edit Group Member"
         create:
+            title: "Create a new group"
+            subtitle: "Fill in the form to create a new group"
             success: "The group has been created successfully"
             error: "Error creating the group"
+
         delete:
             success: "The group has been deleted successfully"
             error: "Error deleting the group"
+            title: "Confirm the deletion of the group"
+            confirmation_message: "Are you sure you want to delete this group?"
+            detail_message: "This action is irreversible."
+            confirm: "Delete"
 
         btn:
             show_form: "Show Form"
@@ -1030,6 +1014,14 @@ app:
             placeholder_name: "Faith Fellowship "
             description: "Group description"
             placeholder_description: "Group description"
+            submit: "Create"
+            cancel: "Cancel"
+            save: "Save"
+        edit:
+            title: "Edit Group"
+        
+
+            
 
         group:
             list: "Members"
@@ -1042,6 +1034,7 @@ app:
             label: "Group profile picture"
             help: "Click or drop your picture here"
             delete: "Delete Group picture"
+            hint: "Accepted formats: JPG, PNG. Max size: 2MB"
     group_member_list:
             title: "Groups"
             table_header:
@@ -1083,6 +1076,7 @@ app:
                 btn: "Add a member"
                 cancel: "Cancel"
                 submit: "Add"
+                placeholder: "Select a member"
             edit:
                 title: "Edit Group"
                 group_name: "Group name"
@@ -1096,6 +1090,12 @@ app:
                 text: "This action is irreversible."
                 cancel: "Cancel"
                 confirm: "Delete"
+            delete_member:
+                title: "Remove Member From Group"
+                message: "Are you sure you want to remove \"%name%\" from the group?"
+                detail_message: "This action will remove the member from this group but will not delete their account."
+                confirm: "Remove"
+                cancel: "Cancel"
 
 form:
     gender:
@@ -1230,3 +1230,5 @@ month:
   december:
     full: December
     short: Dec
+legal:
+    footer_text: "All rights reserved."

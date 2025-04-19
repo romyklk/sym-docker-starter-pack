@@ -41,7 +41,7 @@ app:
                 invalid: "La date d'expiration doit être supérieure ou égale à aujourd'hui"
             category_fonction:
                 required: "Vous devez sélectionner une catégorie"
-
+            
     group_member:
         form:
             name:
@@ -119,4 +119,65 @@ app:
                 required: "Le mot de passe est obligatoire"
                 min_length: "Votre mot de passe doit contenir au moins {{ limit }} caractères"
                 max_length: "Votre mot de passe ne peut pas dépasser {{ limit }} caractères"
+
+    register:
+        validation:
+            required: "Ce champ est obligatoire"
+            firstName:
+                required: "Ce champ est obligatoire"
+                min: "Le prénom doit contenir au moins {{ limit }} caractères"
+                max: "Le prénom ne peut pas excéder {{ limit }} caractères"
+            lastName:
+                required: "Ce champ est obligatoire"
+                min: "Le nom doit contenir au moins {{ limit }} caractères"
+                max: "Le nom ne peut pas excéder {{ limit }} caractères"
+            email:
+                required: "Ce champ est obligatoire"
+                format: "Veuillez entrer une adresse email valide"
+                exists: "Cette adresse email est déjà associée à un compte"
+            password:
+                required: "Ce champ est obligatoire"
+                min: "Le mot de passe doit contenir au moins {{ limit }} caractères"
+                max: "Le mot de passe ne peut pas excéder {{ limit }} caractères"
+                match: "Les mots de passe doivent correspondre"
+            gender:
+                required: "Ce champ est obligatoire"
+            function:
+                required: "Ce champ est obligatoire"
+            phone:
+                format: "Le numéro de téléphone doit contenir 10 chiffres (espace et tiret autorisés)"
+            picture:
+                invalid: "Veuillez télécharger une image valide (JPG, PNG)"
+                size: "L'image ne doit pas dépasser 2Mo"
+
+    member:
+        add:
+            form:
+                validation:
+                    firstName:
+                        required: "Le prénom est obligatoire"
+                        min: "Le prénom doit contenir au moins {{ limit }} caractères"
+                        max: "Le prénom ne peut pas excéder {{ limit }} caractères"
+                    lastName:
+                        required: "Le nom est obligatoire"
+                        min: "Le nom doit contenir au moins {{ limit }} caractères"
+                        max: "Le nom ne peut pas excéder {{ limit }} caractères"
+                    email:
+                        required: "L'adresse email est obligatoire"
+                        format: "Veuillez entrer une adresse email valide"
+                        exists: "Cette adresse email est déjà associée à un compte"
+                    gender:
+                        required: "Veuillez sélectionner un genre"
+                    function:
+                        required: "Veuillez sélectionner une fonction"
+                    phone:
+                        required: "Le numéro de téléphone est obligatoire"
+                        format: "Le numéro de téléphone doit contenir 10 chiffres (espaces et tirets autorisés)"
+                    postal_code:
+                        required: "Le code postal est obligatoire"
+                        format: "Le code postal doit contenir exactement 5 chiffres"
+                    address:
+                        required: "L'adresse est obligatoire"
+                    city:
+                        required: "La ville est obligatoire"
 

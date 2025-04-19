@@ -3,9 +3,11 @@
 namespace App\Controller\Admin;
 
 use App\Entity\Admin;
+use App\Entity\Availability;
 use App\Entity\CategoryFonction;
 use App\Entity\Entite;
 use App\Entity\Fonction;
+use App\Entity\Meeting;
 use App\Entity\Organization;
 use App\Entity\Packaging;
 use App\Entity\User;
@@ -20,24 +22,31 @@ class DashboardController extends AbstractDashboardController
     #[Route(path: '/admin_ze34xev/dashboard', name: 'app_admin_dashboard')]
     public function index(): Response
     {
-        return $this->render('admin/dashboard.html.twig', []);
+        return $this->render('admin/dashboard.html.twig', [
+            'title' => 'Church Manager Admin',
+        ]);
     }
 
     public function configureDashboard(): Dashboard
     {
         return Dashboard::new()
-            ->setTitle('Symfony');
+            ->setTitle('Church Manager Admin')
+            ->setFaviconPath('img/logo/32X32.png')
+        ;
     }
 
     public function configureMenuItems(): iterable
     {
-        yield MenuItem::linkToDashboard('Dashboard', 'fa fa-home');
-        yield MenuItem::linkToCrud('app.amin.menu.user', 'fas fa-list', User::class);
-        yield MenuItem::linkToCrud('app.amin.menu.admin', 'fas fa-list', Admin::class);
-        yield MenuItem::linkToCrud('app.amin.menu.packaging', 'fas fa-list', Packaging::class);
-        yield MenuItem::linkToCrud('app.amin.menu.category_fonction', 'fas fa-list', CategoryFonction::class);
-        yield MenuItem::linkToCrud('app.amin.menu.fonction', 'fas fa-list', Fonction::class);
-        yield MenuItem::linkToCrud('app.amin.menu.entite', 'fas fa-list', Entite::class);
-        yield MenuItem::linkToCrud('app.amin.menu.organization', 'fas fa-list', Organization::class);
+        yield MenuItem::linkToDashboard('app.admin.menu.dashboard', 'fa fa-home');
+        yield MenuItem::linkToRoute('app.admin.menu.audit', 'fas fa-user-secret', 'dh_auditor_list_audits');
+        yield MenuItem::linkToCrud('app.admin.menu.user', 'fas fa-users', User::class);
+        yield MenuItem::linkToCrud('app.admin.menu.admin', 'fas fa-web-awesome', Admin::class);
+        yield MenuItem::linkToCrud('app.admin.menu.availability', 'fas fa-clock', Availability::class);
+        yield MenuItem::linkToCrud('app.admin.menu.meeting', 'fas fa-calendar', Meeting::class);
+        yield MenuItem::linkToCrud('app.admin.menu.packaging', 'fas fa-layer-group', Packaging::class);
+        yield MenuItem::linkToCrud('app.admin.menu.category_fonction', 'fas fa-list', CategoryFonction::class);
+        yield MenuItem::linkToCrud('app.admin.menu.fonction', 'fas fa-heart', Fonction::class);
+        yield MenuItem::linkToCrud('app.admin.menu.entite', 'fas fa-paperclip', Entite::class);
+        yield MenuItem::linkToCrud('app.admin.menu.organization', 'fas fa-landmark', Organization::class);
     }
 }

@@ -4,18 +4,18 @@ export default class extends Controller {
     static targets = ['fileInput', 'avatar']
 
     connect() {
-        console.log('ProfileImage controller connected');
     }
 
     triggerFileUpload(event) {
+        event.preventDefault();
         this.fileInputTarget.click();
     }
 
     async handleFileUpload(event) {
         const file = event.target.files[0];
         if (!file) return;
+
         if (!file.type.match('image.*')) {
-            console.error('Le fichier sélectionné n\'est pas une image');
             this.fileInputTarget.value = '';
             return;
         }
@@ -30,14 +30,19 @@ export default class extends Controller {
                 credentials: 'same-origin'
             });
 
+            if (!response.ok) {
+                throw new Error(`Erreur HTTP: ${response.status}`);
+            }
+
             const data = await response.json();
 
-            if (data.success && this.hasAvatarTarget) {
+            if (data.success) {
                 this.avatarTarget.src = data.imageUrl + '?v=' + new Date().getTime();
             }
         } catch (error) {
             console.error('Upload error:', error);
         }
+
         this.fileInputTarget.value = '';
     }
 }

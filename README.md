@@ -31,10 +31,10 @@ $ make docker-exec apache bash
 $ composer install
 
 # create migrations
-$ make docker-exec apache bin/console doctrine:migrations:migrate
+$ make migrate
 
 # load fixtures
-$ make docker-exec apache bin/console doctrine:fixtures:load
+$ make fixtures
 
 server running on http://localhost:8000
 ```
@@ -58,9 +58,10 @@ printf "[dn]\nCN=localhost\n[req]\ndistinguished_name = dn\n[EXT]\nsubjectAltNam
 ---
 
 ```yaml
-make phpstan
-
-make php-cs-fixer
+make fixtures # load fixtures
+make quality # run quality checks
+make translations-lint # check translations
+make phpunit # run unit tests
 ```
 
 ### Authors

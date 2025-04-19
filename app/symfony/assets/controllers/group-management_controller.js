@@ -27,19 +27,32 @@ export default class extends Controller {
             const data = await response.json();
 
             if (data.success) {
-                const imageContainer = this.element.querySelector('.group__management-image-container');
-                const imageElement = imageContainer.querySelector('.group__management-image');
+
+                let imageElement = this.element.querySelector('.group__management-image');
+
+                if (!imageElement) {
+                    const placeholder = this.element.querySelector('.group__management-image-placeholder');
+                    if (placeholder) {
+                        imageElement = placeholder.querySelector('.group__management-image');
+                    }
+                }
 
                 if (imageElement) {
-                    imageElement.src = data.imageUrl;
+                    imageElement.src = data.imageUrl + '?t=' + new Date().getTime();
                 } else {
+                    const uploadButton = this.element.querySelector('.group__management-upload');
+                    const fileInput = this.element.querySelector('input[type="file"]');
+
+                    this.element.innerHTML = '';
                     const newImage = document.createElement('img');
-                    newImage.src = data.imageUrl;
+                    newImage.src = data.imageUrl + '?t=' + new Date().getTime();
                     newImage.alt = "Group picture";
                     newImage.classList.add('group__management-image');
-                    imageContainer.innerHTML = '';
-                    imageContainer.appendChild(newImage);
+                    this.element.appendChild(newImage);
+                    if (uploadButton) this.element.appendChild(uploadButton);
+                    if (fileInput) this.element.appendChild(fileInput);
                 }
+
             }
         } catch (error) {
             console.error('Upload error:', error);

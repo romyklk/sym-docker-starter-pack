@@ -85,7 +85,7 @@
   --primary-gradient: linear-gradient(135deg, var(--primary) 0%, var(--indigo) 100%);
 
 
-
+  --border-radius: clamp(0.5rem, 1.2vw, 1rem);
 
   /* Couleurs de statut */
   --green-light: rgba(16, 185, 129, 0.08);
@@ -14323,14 +14323,16 @@ button {
 
 .accordion .card-header h2 .btn[aria-expanded=false]:after,
 .accordion .card-header h2 a[aria-expanded=false]:after {
-  content: "\f415";
-  font-family: "Material Design Icons";
+  content: "\f078";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
 }
 
 .accordion .card-header h2 .btn[aria-expanded=true]:after,
 .accordion .card-header h2 a[aria-expanded=true]:after {
-  content: "\f374";
-  font-family: "Material Design Icons";
+  content: "\f077";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
 }
 
 /* Accordion Shadow */
@@ -14791,8 +14793,8 @@ code {
 }
 
 .navbar .sidebar-offcanvas-toggle:before,
-.navbar .sidebar-toggle:before {
-  content: "\f35c";
+.navbar:before {
+  content: "";
   font-family: "Material Design Icons";
 }
 
@@ -15101,8 +15103,9 @@ code {
 
 .navbar .navbar-right .navbar-nav .user-menu .dropdown-toggle:after {
   border: none;
-  font-family: "Material Design Icons";
-  content: "\f140";
+  font-family: "Font Awesome 6 Free";
+  content: "\f107";
+  font-weight: 900;
   vertical-align: -3px;
   font-size: 1.25rem;
   transform: rotate(0);
@@ -17813,8 +17816,9 @@ table.dataTable thead .sorting {
 }
 
 .icon-burger-mini:before {
-  font-family: "Material Design Icons";
-  content: "\f1d9";
+  font-family: "Font Awesome 6 Free";
+  content: "\f0c9";
+  font-weight: 900;
   color: #b6bdca;
 }
 

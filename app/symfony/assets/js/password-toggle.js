@@ -5,8 +5,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const loginPasswordInput = document.querySelector('.login__form-control[type="password"]');
         handlePasswordToggle(loginPasswordToggle, loginPasswordInput);
     }
-
-  
+    
     const registerPasswordToggles = document.querySelectorAll('.register__password-toggle');
     if (registerPasswordToggles.length > 0) {
         const registerPasswordInputs = document.querySelectorAll('.register__form-control[type="password"]');

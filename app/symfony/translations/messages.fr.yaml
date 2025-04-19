@@ -1,4 +1,7 @@
 app:
+    common: 
+        back: "Retour"
+        
     alert_modal:
         title: ""
         message: ""
@@ -486,12 +489,6 @@ app:
             create: "Le budget a été créé avec succès"
             error: 
                 create: "Une erreur est survenue"
-
-
-
-
-
-
         tabs:
             dashboard: "Tableau de bord"
             transactions: "Cotisations"
@@ -581,12 +578,16 @@ app:
         confirm: "Confirmer"
         new-members: "Nouveau membre"
         donation: "Donation"
-    amin:
+    admin:
         menu:
             user: "Utilisateurs"
             admin: "Administrateurs"
+            dashboard: "Tableau de bord"
+            audit: "Audit des données"
             packaging: "Emballages"
             category_fonction: "Catégorie de fonction"
+            availability: "Disponibilité"
+            meeting: "Rendez-vous"
             fonction: "Fonctions"
             entite: "Entités"
             organization: "Organisations"
@@ -622,6 +623,17 @@ app:
                 label: "Date d'expiration"
             category_fonction:
                 label: "Catégorie"
+        filter: 
+            status_label: "Statut"
+            all: "Tous"
+            active: "Actifs"
+            expired: "Expirés"
+            sort_by: "Trier par"
+            date: "Date"
+            users: "Utilisateurs"
+            category: "Catégorie"
+            loading: "Chargement..."
+
     terms:
         accept: "J'accepte les termes"
         link: "Conditions d'utilisation"
@@ -643,34 +655,9 @@ app:
             firstname: "Jean"
             lastname: "DUPONT"
             email: "example@email.com"
-            phone: "0988777777"
+            phone: "01 23 45 67 89"
             password: "Choisissez un mot de passe"
             password_confirmation: "Confirmez votre mot de passe"
-        validation:
-            required: "Ce champ est obligatoire"
-            firstName:
-                required: "Ce champ est obligatoire"
-                min: "Le prénom doit contenir au moins { min } caractères"
-                max: "Le prénom ne peut pas excéder { max } caractères"
-            lastName:
-                required: "Ce champ est obligatoire"
-                min: "Le nom doit contenir au moins { min } caractères"
-                max: "Le nom ne peut pas excéder { max } caractères"
-            email:
-                required: "Ce champ est obligatoire"
-                format: "Veuillez entrer une adresse email valide"
-                exists: "Cette adresse email est déjà associée à un compte"
-            password:
-                required: "Ce champ est obligatoire"
-                min: "Le mot de passe doit contenir au moins { min } caractères"
-                max: "Le mot de passe ne peut pas excéder { max } caractères"
-                match: "Les mots de passe doivent correspondre"
-            gender:
-                required: "Ce champ est obligatoire"
-            function:
-                required: "Ce champ est obligatoire"
-            phone:
-                format: "Le numéro de téléphone doit contenir 10 chiffres (espace et tiret autorisés)"
         password:
             label: "Mot de passe"
             confirmation_label: "Confirmez votre mot de passe"
@@ -688,31 +675,25 @@ app:
 
     menu:
         linkRegister: "Inscription"
-   
         members: 
             title: "Membres"
             new: "Nouveau membre"
             list: "Annuaire des membres"
             links: "Liens d'inscription"
-
         group:
             title: "Groupes"
-
         budget:
             title: "Budget"
-
         worship:
             title: "Cultes"
-
         donation:
             title: "Donations"
-
+        meeting:
+            title: "Rendez-vous"
         invite:
             title: "Invitations"
-
         calendar:
             title: "Calendrier"
-
     login:
         title: "Connexion"
         sign_in: "Se connecter"
@@ -825,8 +806,10 @@ app:
             actions:
                 edit: "Modifier"
                 back_to_list: "Retour à la liste"
+                delete: "Supprimer"
         add:
             title: "Ajouter un nouveau membre"
+            subtitle: "Complétez le formulaire pour ajouter un nouveau membre"
             success: "Membre ajouté avec succès"
             error: "Erreur lors de l'ajout du membre"
             form:
@@ -844,44 +827,23 @@ app:
                     label: "Photo de profil"
                     help: "Déposez votre photo ici ou cliquez pour sélectionner"
                     delete: "Supprimer la photo"
+                    hint: "Formats acceptés: JPG, PNG. Taille max: 2Mo"
+                    choose: "Choisir une photo"
                 placeholder:
                     firstName: "Marie"
                     lastName: "DUPONT"
-                    email: "marie.dupont@email.com"
+                    email: "exemple@email.com"
                     phone: "06 12 34 56 78"
                     address: "123 Rue de la Paix"
                     postal_code: "75001"
                     city: "Paris"
                     function: "Sélectionner une fonction"
                     gender: "Sélectionner un genre"
-                validation:
-                    required: "Ce champ est obligatoire"
-                    firstName:
-                        required: "Prénom est requis"
-                        min: "Prénom doit contenir au moins { min } caractères"
-                        max: "Prénom ne peut pas excéder { max } caractères"
-                    lastName:
-                        required: "Nom est requis"
-                        min: "Nom doit contenir au moins { min } caractères"
-                        max: "Nom ne peut pas excéder { max } caractères"
-                    email:
-                        required: "Email est requis"
-                        format: "Veuillez entrer une adresse email valide"
-                        exists: "Cette adresse email est déjà associée à un compte"
-                    gender:
-                        required: "Veuillez sélectionner un genre"
-                    phone:
-                        format: "Numéro de téléphone doit contenir 10 chiffres (espaces et tirets autorisés)"
-                    postal_code:
-                        required: "Code postal est requis"
-                        format: "Code postal doit contenir exactement 5 chiffres"
-                    address:
-                        required: "Adresse est requise"
-                    city:
-                        required: "Ville est requise"
+                
 
         edit:
             title: "Modifier le membre"
+            subtitle: "Mettez à jour les informations du membre"
             image:
                 title: "Photo de profil"
                 current: "Photo de profil actuelle"
@@ -913,17 +875,25 @@ app:
                 create_with_message: "Erreur lors de la création du membre : %message%"
         list:
             title: "Liste des membres"
-            datatable:
-                search: "Rechercher:"
-                zeroRecords: "Aucun membre trouvé"
-                info: "Affichage de _START_ à _END_ sur _TOTAL_ membres"
-                info_empty: "Aucun membre disponible"
-                info_filtered: "(filtré de _MAX_ membres au total)"
-                no_members: "Aucun membre trouvé"
-                no_records: "Aucun membre trouvé"
             directory: "Annuaire des membres"
             search: "Rechercher un membre..."
             search_placeholder: "Rechercher un membre..."
+            sort_by: "Trier par :"
+            no_members: "Aucun membre trouvé"
+            not_defined: "Non défini"
+            columns:
+                photo: "Photo"
+                lastname: "Nom"
+                firstname: "Prénom"
+                fonction: "Fonction"
+                city: "Ville"
+                member_since: "Membre depuis"
+                status: "Statut"
+            change_status: "Changer le statut de %name%"
+            confirm_activate: "Êtes-vous sûr de vouloir activer le membre %name% ?"
+            confirm_deactivate: "Êtes-vous sûr de vouloir désactiver le membre %name% ?"
+            activate: "Activer"
+            deactivate: "Désactiver"
             header:
                 profile: "Photo"
                 member: "Membre"
@@ -956,6 +926,14 @@ app:
                 member_name: "Jean Dupont"
                 joined_ministry: "A rejoint le Ministère de la Jeunesse"
                 today: "Aujourd'hui"
+
+        modal: 
+            delete_confirmation: "Confirmation de suppression"
+            delete_confirmation_message: "Êtes-vous sûr de vouloir supprimer '%name%' de la liste des membres ?"
+            delete_confirmation_warning: "Cette action est irréversible et entraînera la perte de toutes les données associées."
+            cancel: "Annuler"
+            confirm_delete: "Supprimer définitivement"
+
     group:
         
         image:
@@ -986,11 +964,17 @@ app:
         title: "Gestion des groupes"
         title_edit: "Gestion des groupes"
         create:
+            title: "Créer un groupe"
+            subtitle: "Complétez le formulaire pour créer un groupe"
             success: "Le groupe a été créé avec succès"
             error: "Erreur lors de la création du groupe"
         delete:
             success: "Le groupe a été supprimé avec succès"
             error: "Erreur lors de la suppression du groupe"
+            title: "Vous confirmez la suppression du groupe"
+            confirmation_message: "Êtes-vous sûr de vouloir supprimer ce groupe ?"
+            detail_message: "Cette action est irréversible."
+            confirm: "Supprimer"
         btn:
             show_form: "Ajouter un groupe"
             add: "Ajouter"
@@ -1002,6 +986,13 @@ app:
             placeholder: "Communauté de foi"
             description: "Description du groupe"
             placeholder_description: "Description du groupe"
+            submit: "Créer le groupe"
+            cancel: "Annuler"
+            save: "Enregistrer"
+        edit:
+            title: "Modifier le groupe"
+        
+
 
         group:
             list: "Membres"
@@ -1014,6 +1005,7 @@ app:
             label: "Photo de profil du groupe"
             help: "Cliquez ou déposez votre photo ici"
             delete: "Supprimer la photo du groupe"
+            hint: "Formats acceptés: JPG, PNG (max. 5MB)"
     group_member_list:
             title: "Groupes"
             table_header:
@@ -1055,6 +1047,7 @@ app:
                 btn: "Ajouter un membre"
                 cancel: "Annuler"
                 submit: "Ajouter"
+                placeholder: "Sélectionnez un ou plusieurs membres..."
             edit:
                 title: "Modifier le groupe"
                 group_name: "Nom du groupe"
@@ -1068,6 +1061,13 @@ app:
                 text: "Cette action est irréversible."
                 cancel: "Annuler"
                 confirm: "Supprimer"
+            delete_member:
+                title: "Supprimer un membre du groupe"
+                message: "Êtes-vous sûr de vouloir retirer \"%name%\" du groupe ?"
+                detail_message: "Cette action supprimera le membre de ce groupe mais ne supprimera pas son compte."
+                confirm: "Retirer"
+                cancel: "Annuler"
+
 form:
     gender:
         man: "Homme"
@@ -1148,6 +1148,7 @@ form:
         type:
             type_invite: "Invitation"
             type_speaker: "Intervenant"
+            type_leader: "Leader"
 worship:
     index:
         title: "Culte"
@@ -1200,3 +1201,5 @@ month:
   december:
     full: Décembre
     short: Déc
+legal:
+    footer_text: "Tous droits réservés"

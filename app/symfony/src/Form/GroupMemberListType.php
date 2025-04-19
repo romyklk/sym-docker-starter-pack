@@ -2,7 +2,6 @@
 
 namespace App\Form;
 
-use App\Entity\GroupMemberList;
 use App\Entity\User;
 use App\Repository\UserRepository;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
@@ -17,26 +16,37 @@ class GroupMemberListType extends AbstractType
         $builder
             ->add('member', EntityType::class, [
                 'class' => User::class,
+                'autocomplete' => true,
+                'multiple' => true,
+                'mapped' => false,
+                'required' => false,
                 'label' => 'app.group-member-list.table-header.member',
                 'choice_label' => 'userIdentifier',
-                'query_builder' => function (UserRepository $er) use ($options) {
-                    return $er->createQueryBuilder('u')
-                        ->where('u.entite = :entite')
-                        ->setParameter('entite', $options['entite'])
-                        ->orderBy('u.lastName', 'ASC');
+                'query_builder' => function (UserRepository $repository) use ($options) {
+                    return $repository->findByEntiteNotInGroupQueryBuilder(
+                        $options['entite'],
+                        $options['group_id'] ?? null
+                    );
                 },
                 'attr' => [
-                    'class' => 'form-control',
+                    'class' => 'form-control group__member-form-addToGroup-select',
                 ],
-            ])
-        ;
+                'tom_select_options' => [
+                    'allowEmptyOption' => true,
+                    'hidePlaceholder' => true,
+                ],
+            ]);
     }
 
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
-            'data_class' => GroupMemberList::class,
+            'data_class' => null,
             'entite' => null,
+            'group_id' => null,
+            'csrf_protection' => true,
+            'csrf_field_name' => '_token',
+            'csrf_token_id' => 'group_member_add-user',
         ]);
     }
 }
