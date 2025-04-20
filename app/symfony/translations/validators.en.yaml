@@ -181,3 +181,7 @@ app:
                         required: "Address is required"
                     city:
                         required: "City is required"
+
+    reset_password:
+        email_required: "Please enter your email address"
+        captcha_failed: "The reCAPTCHA verification failed. Please try again."

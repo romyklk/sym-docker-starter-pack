@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Réinitialisation de mot de passe</title>
+    <title>{{ 'app.reset_password.email_subject'|trans }}</title>
     <style>
         body {
             font-family: 'Helvetica Neue', Arial, sans-serif;
@@ -95,38 +95,35 @@
 <body>
     <div class="email-container">
         <div class="email-header">
-            <h1>Réinitialisation de votre mot de passe</h1>
+            <h1>{{ 'app.reset_password.email_subject'|trans }}</h1>
         </div>
 
         <div class="email-content">
-            <p>Bonjour,</p>
+            <p>{{ 'app.reset_password.email_hello'|trans }},</p>
 
-            <p>Nous avons reçu une demande de réinitialisation de mot de passe pour votre compte Church Manager. Si vous
-                n'avez pas fait cette demande, vous pouvez ignorer cet email.</p>
+            <p>{{ 'app.reset_password.email_request_message'|trans }}</p>
 
-            <p>Pour réinitialiser votre mot de passe, cliquez sur le bouton ci-dessous :</p>
+            <p>{{ 'app.reset_password.email_reset_button'|trans }} :</p>
 
             <div style="text-align: center;">
-                <a class="reset-link" href="{{ url('app_reset_password', {token: resetToken.token}) }}">Réinitialiser
-                    mon mot de passe</a>
+                <a class="reset-link" href="{{ url('app_reset_password', {token: resetToken.token}) }}">{{
+                    'app.reset_password.email_reset_button'|trans }}</a>
             </div>
 
-            <p>Si le bouton ne fonctionne pas, vous pouvez également copier et coller le lien suivant dans votre
-                navigateur :</p>
+            <p>{{ 'app.reset_password.email_link_not_working'|trans }}</p>
 
             <p style="word-break: break-all;"><small>{{ url('app_reset_password', {token: resetToken.token}) }}</small>
             </p>
 
             <div class="security-info">
-                <p><strong>Note de sécurité :</strong> Ce lien expirera dans <span class="expiry-info">{{
+                <p><strong>{{ 'app.reset_password.email_security_note'|trans }}</strong> <span class="expiry-info">{{
                         resetToken.expirationMessageKey|trans(resetToken.expirationMessageData, 'ResetPasswordBundle')
                         }}</span>.</p>
-                <p>Si vous n'avez pas demandé cette réinitialisation, veuillez sécuriser votre compte en changeant votre
-                    mot de passe.</p>
+                <p>{{ 'app.reset_password.email_security_message'|trans }}</p>
             </div>
 
-            <p>Cordialement,</p>
-            <p><strong>L'équipe Church Manager</strong></p>
+            <p>{{ 'app.reset_password.email_regards'|trans }}</p>
+            <p><strong>{{ 'app.reset_password.email_team'|trans }}</strong></p>
         </div>
 
         <div class="email-footer">

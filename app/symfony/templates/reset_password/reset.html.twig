@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Réinitialiser votre mot de passe{% endblock %}
+{% block title %}{{ 'app.reset_password.create_new_password_title'|trans }}{% endblock %}
 
 {% block body %}
 <div class="container-fluid px-4 py-5 d-flex align-items-center justify-content-center min-vh-100">
@@ -8,8 +8,8 @@
         <div class="col-12 col-md-8 col-lg-8">
             <div class="login__card">
                 <div class="login__card-header text-center">
-                    <h2 class="mb-0 text-white">Créer un nouveau mot de passe</h2>
-                    <p class="text-white mt-2 mb-0">Choisissez un mot de passe sécurisé</p>
+                    <h2 class="mb-0 text-white">{{ 'app.reset_password.create_new_password_title'|trans }}</h2>
+                    <p class="text-white mt-2 mb-0">{{ 'app.reset_password.create_new_password_subtitle'|trans }}</p>
                 </div>
 
                 <div class="card-body p-4 p-lg-5" data-turbo="false">
@@ -24,7 +24,8 @@
                     <div class="row g-4">
                         <div class="col-12">
                             <div class="form-group">
-                                {{ form_label(resetForm.plainPassword.first, 'Nouveau mot de passe', {label_attr:
+                                {{ form_label(resetForm.plainPassword.first, 'app.reset_password.new_password'|trans,
+                                {label_attr:
                                 {class: 'login__form-label'}}) }}
                                 <div class="login__input-group">
                                     <div class="login__icon-container">
@@ -34,7 +35,7 @@
                                     {{ form_widget(resetForm.plainPassword.first, {
                                     attr: {
                                     class: 'login__form-control',
-                                    placeholder: 'Entrez votre nouveau mot de passe',
+                                    placeholder: 'app.reset_password.new_password_placeholder'|trans,
                                     autocomplete: 'new-password'
                                     }
                                     }) }}
@@ -44,14 +45,15 @@
                                     </button>
                                 </div>
                                 <small class="form-text text-muted mt-2">
-                                    Votre mot de passe doit contenir au moins 12 caractères.
+                                    {{ 'app.reset_password.password_hint'|trans }}
                                 </small>
                             </div>
                         </div>
 
                         <div class="col-12">
                             <div class="form-group">
-                                {{ form_label(resetForm.plainPassword.second, 'Confirmer le mot de passe', {label_attr:
+                                {{ form_label(resetForm.plainPassword.second,
+                                'app.reset_password.confirm_password'|trans, {label_attr:
                                 {class: 'login__form-label'}}) }}
                                 <div class="login__input-group">
                                     <div class="login__icon-container">
@@ -61,7 +63,7 @@
                                     {{ form_widget(resetForm.plainPassword.second, {
                                     attr: {
                                     class: 'login__form-control',
-                                    placeholder: 'Confirmez votre nouveau mot de passe',
+                                    placeholder: 'app.reset_password.confirm_password_placeholder'|trans,
                                     autocomplete: 'new-password'
                                     }
                                     }) }}
@@ -75,7 +77,7 @@
 
                         <div class="col-12 mt-4">
                             <button type="submit" class="login__btn">
-                                <span>Réinitialiser mon mot de passe</span>
+                                <span>{{ 'app.reset_password.reset_button'|trans }}</span>
                             </button>
                         </div>
                     </div>
