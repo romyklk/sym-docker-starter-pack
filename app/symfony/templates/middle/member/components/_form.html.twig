@@ -176,11 +176,21 @@ class: 'admin-form__add-member',
 <!-- Form Buttons -->
 <div class="admin-form__footer">
     <button type="submit" class="admin-form__button admin-form__button--primary">
+        {% if app.request.attributes.get('_route') == 'app_middle_member_edit' %}
+        {{ 'app.action.update_member'|trans }}
+        {% else %}
         {{ 'app.action.save_member'|trans }}
+        {% endif %}
     </button>
+    {% if app.request.attributes.get('_route') == 'app_middle_member_edit' %}
+    <a href="{{ path('app_middle_member_list') }}" class="group__member-back-button">
+        <i class="fas fa-arrow-left"></i> {{ 'app.common.back'|trans }}
+    </a>
+    {% else %}
     <button type="reset" class="admin-form__button admin-form__button--secondary">
         {{ 'app.action.reset'|trans }}
     </button>
+    {% endif %}
 </div>
 
 {{ form_end(form) }}
