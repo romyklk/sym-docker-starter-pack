@@ -1,0 +1,60 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Email de réinitialisation envoyé{% endblock %}
+
+{% block body %}
+<div class="container-fluid px-4 py-5 d-flex align-items-center justify-content-center min-vh-100">
+    <div class="row justify-content-center w-100">
+        <div class="col-12 col-md-8 col-lg-8">
+            <div class="login__card">
+                <div class="login__card-header text-center">
+                    <h2 class="mb-0 text-white">Email envoyé</h2>
+                    <p class="text-white mt-2 mb-0">Vérifiez votre boîte de réception</p>
+                </div>
+
+                <div class="card-body p-4 p-lg-5">
+                    <div class="alert alert-primary mb-4">
+                        <i class="fas fa-envelope-circle-check me-2"></i>
+                        Si un compte correspondant à votre email existe, un email contenant un lien de réinitialisation vient d'être envoyé.
+                    </div>
+                    
+                    <div class="info-box my-4 p-3 border-start border-4 border-primary bg-light rounded">
+                        <p class="mb-0">
+                            <i class="fas fa-clock text-primary me-2"></i>
+                            Ce lien expirera dans <span class="fw-bold">{{ resetToken.expirationMessageKey|trans(resetToken.expirationMessageData, 'ResetPasswordBundle') }}</span>.
+                        </p>
+                    </div>
+                    
+                    <div class="info-box my-4 p-3 border-start border-4 border-info rounded">
+                        <p class="mb-0">
+                            Si vous ne recevez pas d'email, veuillez vérifier votre dossier de spam ou 
+                            <a href="{{ path('app_forgot_password_request') }}" class="login__forgot-link fw-bold">essayer à nouveau</a>.
+                        </p>
+                    </div>
+                    
+                    <div class="text-center mt-5">
+                        <a href="{{ path('app_login') }}" class="login__btn">
+                            <span><i class="fas fa-arrow-left me-2"></i>Retour à la page de connexion</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+{{ parent() }}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Add animation effects
+        const card = document.querySelector('.login__card');
+        if (card) {
+            setTimeout(() => {
+                card.classList.add('animated');
+            }, 100);
+        }
+    });
+</script>
+{% endblock %}
