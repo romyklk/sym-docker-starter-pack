@@ -85,17 +85,17 @@
     }
 
     /* Style pour tab active */
-    #tab-info:checked ~ .dashboard__settings-container .dashboard__settings-menu label[for="tab-info"],
-    #tab-account:checked ~ .dashboard__settings-container .dashboard__settings-menu label[for="tab-account"],
-    #tab-edit:checked ~ .dashboard__settings-container .dashboard__settings-menu label[for="tab-edit"] {
+    #tab-info:checked~.dashboard__settings-container .dashboard__settings-menu label[for="tab-info"],
+    #tab-account:checked~.dashboard__settings-container .dashboard__settings-menu label[for="tab-account"],
+    #tab-edit:checked~.dashboard__settings-container .dashboard__settings-menu label[for="tab-edit"] {
         background-color: rgba(255, 255, 255, 0.2);
         border-left: 4px solid white;
         color: white;
     }
 
-    #tab-info:checked ~ .dashboard__settings-container .dashboard__settings-menu label[for="tab-info"] i,
-    #tab-account:checked ~ .dashboard__settings-container .dashboard__settings-menu label[for="tab-account"] i,
-    #tab-edit:checked ~ .dashboard__settings-container .dashboard__settings-menu label[for="tab-edit"] i {
+    #tab-info:checked~.dashboard__settings-container .dashboard__settings-menu label[for="tab-info"] i,
+    #tab-account:checked~.dashboard__settings-container .dashboard__settings-menu label[for="tab-account"] i,
+    #tab-edit:checked~.dashboard__settings-container .dashboard__settings-menu label[for="tab-edit"] i {
         color: white;
     }
 
@@ -124,6 +124,7 @@
             opacity: 0;
             transform: translateY(10px);
         }
+
         to {
             opacity: 1;
             transform: translateY(0);
@@ -131,9 +132,9 @@
     }
 
     /* Affichage des panels selon le tab actif */
-    #tab-info:checked ~ .dashboard__settings-container .dashboard__settings-content #info,
-    #tab-account:checked ~ .dashboard__settings-container .dashboard__settings-content #account,
-    #tab-edit:checked ~ .dashboard__settings-container .dashboard__settings-content #edit {
+    #tab-info:checked~.dashboard__settings-container .dashboard__settings-content #info,
+    #tab-account:checked~.dashboard__settings-container .dashboard__settings-content #account,
+    #tab-edit:checked~.dashboard__settings-container .dashboard__settings-content #edit {
         display: block;
     }
 
@@ -164,17 +165,14 @@
     }
 </style>
 
-<div
-    class="dashboard__settings">
+<div class="dashboard__settings" id="content-settings">
     <!-- Inputs radio de contrôle -->
     <input type="radio" class="dashboard__settings-tab-input" name="settings-tabs" id="tab-info" checked>
     <input type="radio" class="dashboard__settings-tab-input" name="settings-tabs" id="tab-account">
-    <input
-    type="radio" class="dashboard__settings-tab-input" name="settings-tabs" id="tab-edit">
+    <input type="radio" class="dashboard__settings-tab-input" name="settings-tabs" id="tab-edit">
 
     <!-- Layout principal -->
-    <div
-        class="dashboard__settings-container">
+    <div class="dashboard__settings-container">
         <!-- Sidebar de navigation -->
         <div class="dashboard__settings-sidebar">
             <div class="dashboard__settings-header">

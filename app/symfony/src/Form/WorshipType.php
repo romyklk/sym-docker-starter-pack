@@ -239,6 +239,9 @@ class WorshipType extends AbstractType
             'data_class' => Worship::class,
             'creation_mode' => false,
             'translation_domain' => 'messages',
+            'csrf_protection' => true,
+            'csrf_field_name' => '_token',
+            'csrf_token_id' => 'worship_form',
         ]);
     }
 }

@@ -367,26 +367,25 @@ app:
             no_donations_message: "Vous n’avez aucun don pour le moment."
 
         form:
-            labels:
-                name:
-                    title: "Nom du donateur"
-                    placeholder: "Entrez le nom du donateur"
-                note:
-                    label: "Note"
-                    placeholder: "Note ou commentaire (optionnel)"
-                amount:
+            name:
+                title: "Nom du donateur"
+                placeholder: "Entrez le nom du donateur"
+            note:
+                label: "Note"
+                placeholder: "Note ou commentaire (optionnel)"
+            amount:
                     label: "Montant"
                     placeholder: "Montant du don"
-                dateDonation:
+            dateDonation:
                     label: "Date du don"
                     placeholder: "Sélectionnez une date"
-                typeOperation:
+            typeOperation:
                     label: "Type d'opération"
                     placeholder: "Sélectionnez le type d'opération"
-                typeDonation:
+            typeDonation:
                     label: "Type de don"
                     placeholder: "Sélectionnez le type de don"
-                worship:
+            worship:
                     label: "Service"
                     placeholder: "Sélectionnez un service"
             placeholders:
@@ -926,6 +925,10 @@ app:
                 member_name: "Jean Dupont"
                 joined_ministry: "A rejoint le Ministère de la Jeunesse"
                 today: "Aujourd'hui"
+            tabs:
+                list: "Annuaire des membres"
+                add: "Ajouter un membre"
+                links: "Liens d'inscription"
 
         modal: 
             delete_confirmation: "Confirmation de suppression"

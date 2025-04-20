@@ -39,7 +39,12 @@ final class WorshipController extends AbstractController
         $worship = new Worship();
         $worship->setEstimatedMembers(0);
 
-        $form = $this->createForm(WorshipType::class, $worship, ['creation_mode' => true]);
+        $form = $this->createForm(WorshipType::class, $worship, [
+            'creation_mode' => true,
+            'csrf_protection' => true,
+            'csrf_field_name' => '_token',
+            'csrf_token_id' => 'worship_form',
+        ]);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
@@ -62,7 +67,12 @@ final class WorshipController extends AbstractController
             return $this->redirectToRoute('app_middle_member_list');
         }
 
-        $form = $this->createForm(WorshipType::class, $worship, ['creation_mode' => true]);
+        $form = $this->createForm(WorshipType::class, $worship, [
+            'creation_mode' => true,
+            'csrf_protection' => true,
+            'csrf_field_name' => '_token',
+            'csrf_token_id' => 'worship_form',
+        ]);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {

@@ -37,7 +37,8 @@
         <!-- Aplication Brand -->
         <div class="app-brand">
             <a href="">
-                <img src="https://api.dicebear.com/9.x/shapes/svg?seed=Andrea" alt="{{ app.user.entite.name }}" class="church-image">
+                <img src="https://api.dicebear.com/9.x/shapes/svg?seed=Andrea" alt="{{ app.user.entite.name }}"
+                    class="church-image">
                 <span class="brand-name">{{ app.user.entite.name }}</span>
             </a>
         </div>
@@ -45,80 +46,56 @@
         <div class="sidebar-left" data-simplebar style="height: 100%;">
             <!-- sidebar menu -->
             <ul class="nav sidebar-inner" id="sidebar-menu">
-                <li class="active">
+                <li class="{{ app.request.get('_route') starts with 'app_middle_user_dashboard' ? 'active' : '' }}">
                     <a class="sidenav-item-link" href="{{ path('app_middle_user_dashboard') }}">
                         <i class="fa-solid fa-gauge ux-icon mr-2"></i>
                         <span class="nav-text">{{ 'app.dashboard.title'|trans }}</span>
                     </a>
                 </li>
-                <li class="has-sub">
-                    <a class="sidenav-item-link" href="javascript:void(0)" data-toggle="collapse"
-                        data-target="#ui-elements" aria-expanded="false" aria-controls="ui-elements">
+
+                <li class="{{ app.request.get('_route') starts with 'app_middle_member' ? 'active' : '' }}">
+                    <a class="sidenav-item-link" href="{{ path('app_middle_member_list') }}">
                         <i class="fa-solid fa-users ux-icon mr-2"></i>
-                        <span class="nav-text ml-1">{{ 'app.menu.members.title'|trans }}</span>
-                        <i class="fa-solid fa-chevron-down"></i>
+                        <span class="nav-text">{{ 'app.menu.members.title'|trans }}</span>
                     </a>
-                    <ul class="collapse" id="ui-elements" data-parent="#sidebar-menu">
-                        <div class="sub-menu">
-                            <li>
-                                <a class="sidenav-item-link" href="{{ path('app_middle_member_add') }}">
-                                    <i class="fa-solid fa-user-plus ux-icon"></i>
-                                    <span class="nav-text">{{ 'app.menu.members.new'|trans }}</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a class="sidenav-item-link" href="{{ path('app_middle_member_list') }}">
-                                    <i class="fa-solid fa-list-ol ux-icon"></i>
-                                    <span class="nav-text">{{ 'app.menu.members.list'|trans }}</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a class="sidenav-item-link" href="{{ path('app_middle_link-register_list') }}">
-                                    <i class="fa-solid fa-link ux-icon"></i>
-                                    <span class="nav-text">{{ 'app.menu.members.links'|trans }}</span>
-                                </a>
-                            </li>
-                        </div>
-                    </ul>
                 </li>
-                <li>
+                <li class="{{ app.request.get('_route') starts with 'app_middle_group-member' ? 'active' : '' }}">
                     <a class="sidenav-item-link" href="{{ path('app_middle_group-member_list') }}">
                         <i class="fa-solid fa-people-group ux-icon mr-2"></i>
                         <span class="nav-text">{{ 'app.menu.group.title'|trans }}</span>
                     </a>
                 </li>
-                <li>
+                <li class="{{ app.request.get('_route') starts with 'app_middle_budget' ? 'active' : '' }}">
                     <a class="sidenav-item-link" href="{{ path('app_middle_budget_list') }}">
                         <i class="fa-solid fa-euro-sign ux-icon mr-2"></i>
                         <span class="nav-text">{{ 'app.menu.budget.title'|trans }}</span>
-
                     </a>
                 </li>
-                <li>
+                <li class="{{ app.request.get('_route') starts with 'app_middle_worship' ? 'active' : '' }}">
                     <a class="sidenav-item-link" href="{{ path('app_middle_worship_index') }}">
                         <i class="fas fa-church class: 'ux-icon mr-2'"></i>
                         <span class="nav-text">{{ 'app.menu.worship.title'|trans }}</span>
                     </a>
                 </li>
-                <li>
+                <li class="{{ app.request.get('_route') starts with 'app_middle_donation' ? 'active' : '' }}">
                     <a class="sidenav-item-link" href="{{ path('app_middle_donation_index') }}">
                         <i class="fa fa-hand-holding-heart ux-icon mr-2"></i>
                         <span class="nav-text">{{ 'app.menu.donation.title'|trans }}</span>
                     </a>
                 </li>
-                <li>
+                <li class="{{ app.request.get('_route') starts with 'app_middle_invite' ? 'active' : '' }}">
                     <a class="sidenav-item-link" href="{{ path('app_middle_invite_index') }}">
                         <i class="fa-solid fa-user-plus ux-icon mr-2"></i>
                         <span class="nav-text">{{ 'app.menu.invite.title'|trans }}</span>
                     </a>
                 </li>
-                <li>
+                <li class="{{ app.request.get('_route') starts with 'app_middle_meeting' ? 'active' : '' }}">
                     <a class="sidenav-item-link" href="{{ path('app_middle_meeting_index') }}">
                         <i class="fa-solid fa-clock ux-icon mr-2"></i>
                         <span class="nav-text">{{ 'app.menu.meeting.title'|trans }}</span>
                     </a>
                 </li>
-                <li>
+                <li class="{{ app.request.get('_route') starts with 'app_middle_calendar' ? 'active' : '' }}">
                     <a class="sidenav-item-link" href="">
                         <i class="fa-solid fa-calendar-days  ux-icon mr-2"></i>
                         <span class="nav-text">{{ 'app.menu.calendar.title'|trans }}</span>
