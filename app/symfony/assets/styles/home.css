@@ -673,3 +673,54 @@
 .home__services-card:hover::before {
     opacity: 1;
 }
+
+/* Language Selector Styles */
+
+.language-selector {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.language-selector__wrapper {
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    padding: 8px;
+}
+
+.language-selector__item {
+    display: flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 6px;
+    margin: 4px 0;
+    text-decoration: none;
+    color: #333;
+    transition: all 0.3s ease;
+}
+
+.language-selector__item:hover {
+    background-color: #f5f5f5;
+}
+
+.language-selector__item.active {
+    background-color: var(--purple, #6412f3);
+    color: white;
+}
+
+.language-selector__flag {
+    width: 20px;
+    height: 15px;
+    margin-right: 8px;
+    border-radius: 2px;
+    object-fit: cover;
+}
+
+.language-selector__label {
+    font-size: 14px;
+    font-weight: 500;
+}

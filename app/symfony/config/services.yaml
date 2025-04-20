@@ -7,6 +7,8 @@ parameters:
     app.email.admin: '%env(APP_EMAIL_ADMIN)%'
     app.email.service: '%env(APP_EMAIL_SERVICE)%'
     google_maps_api_key: '%env(GOOGLE_MAPS_API_KEY)%'
+    locale: 'fr'
+    app_locales: 'fr|en'
 
 
 # Paramètres pour les documents

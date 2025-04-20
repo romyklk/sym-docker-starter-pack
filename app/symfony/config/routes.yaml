@@ -3,3 +3,10 @@ controllers:
         path: ../src/Controller/
         namespace: App\Controller
     type: attribute
+    prefix: 
+        fr: '' # Pas de préfixe pour le français (langue par défaut)
+        en: '/en' # Préfixe /en pour l'anglais
+    requirements:
+        _locale: '%app_locales%'
+    defaults:
+        _locale: '%locale%'
