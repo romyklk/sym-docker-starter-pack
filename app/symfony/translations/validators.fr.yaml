@@ -181,3 +181,7 @@ app:
                     city:
                         required: "La ville est obligatoire"
 
+    reset_password:
+        email_required: "Veuillez saisir votre adresse e-mail"
+        captcha_failed: "La vérification reCAPTCHA a échoué. Veuillez réessayer."
+

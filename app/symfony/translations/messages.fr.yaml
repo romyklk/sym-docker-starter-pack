@@ -1,6 +1,38 @@
 app:
     common: 
         back: "Retour"
+    
+    reset_password: 
+        title: "Réinitialisation de mot de passe"
+        email_sent_title: "Email envoyé"
+        check_inbox: "Vérifiez votre boîte de réception"
+        email_message: "Si un compte correspondant à votre email existe, un email contenant un lien de réinitialisation vient d'être envoyé."
+        link_expire: "Ce lien expirera dans"
+        no_email_received: "Si vous ne recevez pas d'email, veuillez vérifier votre dossier de spam ou"
+        try_again: "essayer à nouveau"
+        back_to_login: "Retour à la page de connexion"
+        enter_email: "Entrez votre email pour recevoir un lien de réinitialisation"
+        email_field: "Email"
+        email_placeholder: "Entrez votre adresse email"
+        email_help: "Nous vous enverrons un lien pour réinitialiser votre mot de passe."
+        send_email_button: "Envoyer l'email de réinitialisation"
+        create_new_password_title: "Créer un nouveau mot de passe"
+        create_new_password_subtitle: "Choisissez un mot de passe sécurisé"
+        new_password: "Nouveau mot de passe"
+        new_password_placeholder: "Entrez votre nouveau mot de passe"
+        password_hint: "Votre mot de passe doit contenir au moins 12 caractères."
+        confirm_password: "Confirmer le mot de passe"
+        confirm_password_placeholder: "Confirmez votre nouveau mot de passe"
+        reset_button: "Réinitialiser mon mot de passe"
+        email_subject: "Réinitialisation de votre mot de passe"
+        email_hello: "Bonjour"
+        email_request_message: "Nous avons reçu une demande de réinitialisation de mot de passe pour votre compte Church Manager. Si vous n'avez pas fait cette demande, vous pouvez ignorer cet email."
+        email_reset_button: "Réinitialiser mon mot de passe"
+        email_link_not_working: "Si le bouton ne fonctionne pas, vous pouvez également copier et coller le lien suivant dans votre navigateur :"
+        email_security_note: "Note de sécurité :"
+        email_security_message: "Si vous n'avez pas demandé cette réinitialisation, veuillez sécuriser votre compte en changeant votre mot de passe."
+        email_regards: "Cordialement,"
+        email_team: "L'équipe Church Manager"
         cancel: "Annuler"
         
     alert_modal:

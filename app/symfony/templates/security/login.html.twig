@@ -7,7 +7,7 @@
 {% block body %}
 <div class="container-fluid px-4 py-5 d-flex align-items-center justify-content-center min-vh-100">
     <div class="row justify-content-center w-100">
-        <div class="col-12 col-md-8 col-lg-5">
+        <div class="col-12 col-md-8 col-lg-8">
 
             <div class="login__card">
                 <div class="login__card-header text-center">
@@ -89,7 +89,7 @@
 
                         <div class="col-12 mt-3">
                             <p class="text-center mb-0">
-                                <a href="#" class="login__forgot-link">{{ 'app.login.password_forgotten'|trans }}</a>
+                                <a href="{{ path('app_forgot_password_request') }}" class="login__forgot-link">{{ 'app.login.password_forgotten'|trans }}</a>
                             </p>
                         </div>
                     </div>
