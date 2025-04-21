@@ -51,15 +51,5 @@
 
 {% block javascripts %}
 {{ parent() }}
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        // Add animation effects
-        const card = document.querySelector('.login__card');
-        if (card) {
-            setTimeout(() => {
-                card.classList.add('animated');
-            }, 100);
-        }
-    });
-</script>
+<script src="{{ asset('js/check-email.js') }}"></script>
 {% endblock %}
