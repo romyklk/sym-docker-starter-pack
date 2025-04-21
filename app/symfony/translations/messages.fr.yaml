@@ -1,6 +1,7 @@
 app:
     common: 
         back: "Retour"
+        cancel: "Annuler"
         
     alert_modal:
         title: ""
@@ -947,6 +948,12 @@ app:
             update_member: "Mettre à jour le membre"
             reset: "Réinitialiser le formulaire"
         delete: "Retirer"
+
+    action: 
+        save_member: "Enregistrer le membre"
+        update_member: "Mettre à jour le membre"
+        reset: "Réinitialiser"
+        delete: "Supprimer"
     form:
         optional: "optionnel"
         required: "*"
@@ -1042,9 +1049,9 @@ app:
                 member: "Membres"
             stats:
                 title: "Statistiques"
-                totalMembers: "Nombre total de membres"
-                active_members: "Nombre de membres actifs"
-                new_members: "Nombre de nouveaux membres"
+                total_members: "Total de membres"
+                active_members: "Membres actifs"
+                new_members: "Nouveaux membres"
                 gender_ratio: "Ratio genre"
             form:
                 btn: "Ajouter un membre"

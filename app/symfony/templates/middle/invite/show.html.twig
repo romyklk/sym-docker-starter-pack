@@ -80,7 +80,7 @@
                         </div>
                         <div class="invite-item-content">
                             <span class="invite-label">{{ 'app.invite.details.role'|trans }}</span>
-                            <div class="invite-value">{{ invite.role ? invite.role.value|trans : '-' }}</div>
+                            <div class="invite-value">{{ invite.role ? ('form.invite.role.' ~ invite.role.value)|trans : '-' }}</div>
                         </div>
                     </div>
 
@@ -90,7 +90,7 @@
                         </div>
                         <div class="invite-item-content">
                             <span class="invite-label">{{ 'app.invite.details.type'|trans }}</span>
-                            <div class="invite-value">{{ invite.type ? invite.type.value|trans : '-' }}</div>
+                            <div class="invite-value">{{ invite.type ? ('form.invite.type.' ~ invite.type.value)|trans : '-' }}</div>
                         </div>
                     </div>
 

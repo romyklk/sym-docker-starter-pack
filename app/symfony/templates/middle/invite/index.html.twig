@@ -65,6 +65,7 @@
             </thead>
             <tbody>
                 {% for invite in invites %}
+
                 <tr style="--index: {{ loop.index }}" class="invite-row">
                     <td>
                         {{ (invites.currentPageNumber - 1) * invites.itemNumberPerPage + loop.index }}
@@ -75,7 +76,7 @@
                     <td>{{ invite.firstName }}</td>
                     <td>
                         {% if invite.type %}
-                        <span class="invites-table-badge invites-table-badge-success">{{ invite.type.value }}</span>
+                        <span class="invites-table-badge invites-table-badge-success">{{ ('form.invite.type.' ~ invite.type.value)|trans }}</span>
                         {% else %}
                         <span class="invites-table-badge invites-table-badge-danger">{{
                             'app.invite.table.undefined'|trans }}</span>

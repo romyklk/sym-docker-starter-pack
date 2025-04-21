@@ -1,6 +1,7 @@
 app:
     common: 
         back: "Back"
+        cancel: "Cancel"
     alert_modal:
         title: ""
         message: ""
@@ -1181,6 +1182,7 @@ form:
         type:
             type_invite: "Invitation"
             type_speaker: "Speaker"
+type_leader: "Leader"
 worship:
     index:
         title: "Liste des cultes"
