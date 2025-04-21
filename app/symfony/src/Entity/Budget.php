@@ -44,6 +44,9 @@ class Budget
     #[ORM\Column(type: 'boolean')]
     private bool $favorite;
 
+    #[ORM\ManyToOne(inversedBy: 'budgets')]
+    private ?CategoryFonction $categoryFonction = null;
+
     public function __construct()
     {
         $this->expenses = new ArrayCollection();
@@ -176,5 +179,17 @@ class Budget
         $percentage = ($usedAmount / $this->amount) * 100;
 
         return min(100, $percentage);
+    }
+
+    public function getCategoryFonction(): ?CategoryFonction
+    {
+        return $this->categoryFonction;
+    }
+
+    public function setCategoryFonction(?CategoryFonction $categoryFonction): static
+    {
+        $this->categoryFonction = $categoryFonction;
+
+        return $this;
     }
 }
