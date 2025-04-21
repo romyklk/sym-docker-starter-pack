@@ -34,6 +34,7 @@ app:
         email_regards: "Best regards,"
         email_team: "The Church Manager Team"
 
+        cancel: "Cancel"
     alert_modal:
         title: ""
         message: ""
@@ -1214,6 +1215,7 @@ form:
         type:
             type_invite: "Invitation"
             type_speaker: "Speaker"
+type_leader: "Leader"
 worship:
     index:
         title: "Liste des cultes"
