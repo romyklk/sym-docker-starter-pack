@@ -158,6 +158,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(targetEntity: Availability::class, mappedBy: 'createdBy')]
     private Collection $availabilities;
 
+    /**
+     * @var Collection<int, Availability>
+     */
+    #[ORM\OneToMany(targetEntity: Availability::class, mappedBy: 'member')]
+    private Collection $availabilitiesUsers;
+
     public function __construct()
     {
         $this->linkRegisters = new ArrayCollection();
@@ -170,6 +176,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->invites = new ArrayCollection();
         $this->meetings = new ArrayCollection();
         $this->availabilities = new ArrayCollection();
+        $this->availabilitiesUsers = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -733,6 +740,36 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
             // set the owning side to null (unless already changed)
             if ($availability->getCreatedBy() === $this) {
                 $availability->setCreatedBy(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Availability>
+     */
+    public function getAvailabilitiesUsers(): Collection
+    {
+        return $this->availabilitiesUsers;
+    }
+
+    public function addAvailabilitiesUser(Availability $availabilitiesUser): static
+    {
+        if (!$this->availabilitiesUsers->contains($availabilitiesUser)) {
+            $this->availabilitiesUsers->add($availabilitiesUser);
+            $availabilitiesUser->setMember($this);
+        }
+
+        return $this;
+    }
+
+    public function removeAvailabilitiesUser(Availability $availabilitiesUser): static
+    {
+        if ($this->availabilitiesUsers->removeElement($availabilitiesUser)) {
+            // set the owning side to null (unless already changed)
+            if ($availabilitiesUser->getMember() === $this) {
+                $availabilitiesUser->setMember(null);
             }
         }
 

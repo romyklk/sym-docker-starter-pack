@@ -35,10 +35,17 @@ class CategoryFonction
     #[ORM\OneToMany(targetEntity: LinkRegister::class, mappedBy: 'categoryFonction')]
     private Collection $linkRegisters;
 
+    /**
+     * @var Collection<int, Budget>
+     */
+    #[ORM\OneToMany(targetEntity: Budget::class, mappedBy: 'categoryFonction')]
+    private Collection $budgets;
+
     public function __construct()
     {
         $this->fonctions = new ArrayCollection();
         $this->linkRegisters = new ArrayCollection();
+        $this->budgets = new ArrayCollection();
     }
 
     public function __toString(): string
@@ -117,6 +124,36 @@ class CategoryFonction
             // set the owning side to null (unless already changed)
             if ($linkRegister->getCategoryFonction() === $this) {
                 $linkRegister->setCategoryFonction(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Budget>
+     */
+    public function getBudgets(): Collection
+    {
+        return $this->budgets;
+    }
+
+    public function addBudget(Budget $budget): static
+    {
+        if (!$this->budgets->contains($budget)) {
+            $this->budgets->add($budget);
+            $budget->setCategoryFonction($this);
+        }
+
+        return $this;
+    }
+
+    public function removeBudget(Budget $budget): static
+    {
+        if ($this->budgets->removeElement($budget)) {
+            // set the owning side to null (unless already changed)
+            if ($budget->getCategoryFonction() === $this) {
+                $budget->setCategoryFonction(null);
             }
         }
 
