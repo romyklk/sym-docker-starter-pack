@@ -1,6 +1,18 @@
 app:
     common: 
         back: "Back"
+        cancel: "Cancel"
+    
+    on: "on"
+    to: "to"
+    of: "of"
+    
+    meeting:
+        title: "Meeting Management"
+        date: "Date"
+        time: "Time"
+        location: "Location"
+        agenda: "Agenda"
 
     reset_password:
         title: "Password Reset"
@@ -424,6 +436,9 @@ app:
                 delete: "Delete Donation"
                 show: "View Donation"
                 cancel: "Cancel"
+        
+        actions:
+            create: "Create Donation"
 
 
 
@@ -437,6 +452,18 @@ app:
         title: "Dashboard"
 
     expense:
+        title: "Expense Management"
+        title_list: "Expense List"
+        title_edit: "Edit Expense"
+        table: 
+            note: "Note"
+            amount: "Amount"
+            date: "Date"
+            actions: "Actions"
+        btn:
+            add: "Add Expense"
+            edit: "Edit Expense"
+            delete: "Delete Expense"
         flashMessage:
             withdraw: "Expense recorded successfully"
         error:
@@ -461,6 +488,7 @@ app:
                 max: "The description cannot exceed 255 characters"
             document:
                 invalid: "The document must be a PDF, JPG, or PNG file(not exceed 5MB)"
+        
 
     pdf_print:
         title: "Budget Statement"
@@ -607,6 +635,9 @@ app:
             entite_name: "Entity"
             empty_description: "No description available for this budget."
             back: "Back to budget details"
+            no_description: "No description available for this budget."
+        page: 
+            add : "Add a new budget"
 
     btn:
         new: "New"
@@ -648,6 +679,8 @@ app:
             firstname: "First Name"
             lastname: "Last Name"
             no_members: "No members have used this registration link"
+            loading: "Loading..."
+            close : "Close"
         status:
             label: "Status"
             valid: "Valid"
@@ -678,6 +711,7 @@ app:
         accept: "I agree to the"
         link: "Terms of Service"
         error: "You must agree to the Terms of Service to continue"
+        
     register:
         flash:
             error:
@@ -767,6 +801,8 @@ app:
                 access_denied: "Access denied"
                 no_member_access: "You don't have access to this member"
                 status_update: "An error occurred while updating the status"
+                bad_request: "Bad request"
+                server_error: "Internal server error"
             success:
                 status_updated:
                     enabled: "User has been enabled successfully"
@@ -826,7 +862,17 @@ app:
             type: "numeric"  # Can be 'numeric' for '03/06/2025' or 'full' for 'March 6, 2025'
             numeric: "m/d/Y"
             full: "F j, Y"
+
     member:
+        upload_picture: 
+            error:
+                no_file: "No file selected"
+                general: "An error occurred while uploading the file"
+            success: "Profile picture uploaded successfully"
+        api:
+            error:
+                not_authenticated: "User not authenticated"
+                no_member_access: "You don't have access to this member"
         show:
             title: "Member Details"
             page_title: "Member Details"
@@ -1215,7 +1261,7 @@ form:
         type:
             type_invite: "Invitation"
             type_speaker: "Speaker"
-type_leader: "Leader"
+            type_leader: "Leader"
 worship:
     index:
         title: "Liste des cultes"

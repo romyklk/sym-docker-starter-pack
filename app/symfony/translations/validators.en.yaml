@@ -41,6 +41,8 @@ app:
                 invalid: "The expiration date must be greater than or equal to today"
             category_fonction:
                 required: "You must select a category"
+            category:
+                required: "You must select a category"
             
     group_member:
         form:
@@ -103,12 +105,16 @@ app:
         validation:
             firstName:
                 required: "First name is required"
-                min_length: "First name must be at least {{ limit }} characters long"
-                max_length: "First name cannot exceed {{ limit }} characters"
+                min_length: "Firstname must be at least {{ limit }} characters long"
+                min: "Firstname must contain at least {{ limit }} characters"
+                max_length: "Firstname cannot exceed {{ limit }} characters"
+                max: "Firstname cannot exceed {{ limit }} characters"
             lastName:
                 required: "Last name is required"
-                min_length: "Last name must be at least {{ limit }} characters long"
+                min_length: "Lastname must be at least {{ limit }} characters long"
+                min: "Lastname must contain at least {{ limit }} characters"
                 max_length: "Last name cannot exceed {{ limit }} characters"
+                max: "Lastname cannot exceed {{ limit }} characters"
                 
     login:
         validation:
@@ -149,6 +155,14 @@ app:
             picture:
                 invalid: "File must be a valid image (JPG, PNG)"
                 size: "Image must not exceed 2MB"
+            subject: 
+                required: "This value should not be blank"
+
+            description:
+                required: "this value should not be blank"
+
+            numberOfPeople:
+                required: "This value should not be blank"
 
     member:
         add:
@@ -181,7 +195,35 @@ app:
                         required: "Address is required"
                     city:
                         required: "City is required"
+        edit:
+            password:
+                hint: "Leave blank if you don't want to change it"
+                error:
+                    invalid_current: "The current password is incorrect"
+        
+        api:
+            error:
+                no_member_access: "You do not have access to this member"
+        
+        upload_picture:
+            error:
+                no_file: "Please upload a file"
+                general: "An error occurred while uploading the file"
+            success: "Profile picture updated successfully"
 
     reset_password:
         email_required: "Please enter your email address"
         captcha_failed: "The reCAPTCHA verification failed. Please try again."
+    
+    user:
+       api:
+          error:
+              bad_request: "Bad request"
+              server_error : "Server error"
+    
+    terms:
+       error: "You must accept the terms of service"
+
+Please enter a password: "Please enter a password"
+Your password should be at least {{ limit }} characters: "Your password should be at least {{ limit }} characters"
+There is already an account with this email: "There is already an account with this email"
