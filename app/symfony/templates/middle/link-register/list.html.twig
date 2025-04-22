@@ -210,8 +210,8 @@ storageKey: 'memberTabsNavigation',
                     </div>
                     <div class="d-flex justify-content-between align-items-center p-3 border-top">
                         <div class="text-gray-600" style="font-size: 13px;">
-                            {{ '1 à %count% sur %total% '|trans({'%count%': pagination.items|length, '%total%':
-                            pagination.getTotalItemCount}) }}
+
+                            {{ '1 ' ~ 'app.to'|trans ~ ' ' ~ pagination.items|length ~ ' ' ~ 'app.of'|trans ~ ' ' ~ pagination.getTotalItemCount }}
                         </div>
                         <div class="list__pagination-wrapper">
                             {{ knp_pagination_render(pagination, 'pagination/custom_pagination.html.twig') }}

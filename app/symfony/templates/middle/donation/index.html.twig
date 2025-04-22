@@ -13,8 +13,8 @@
         <div class="donation__card">
             <div class="donation__header">
                 <h1 class="donation__title">{{ 'app.donation.list'|trans }}</h1>
-                <div class="donation__action-new-wrapper" data-tooltip="{{ 'donation.actions.create'|trans }}">
-                    <a href="{{ path('app_middle_donation_new') }}" class="donation__action-new" title="{{ 'donation.actions.create'|trans }}">
+                <div class="donation__action-new-wrapper" data-tooltip="{{ 'app.donation.actions.create'|trans }}">
+                    <a href="{{ path('app_middle_donation_new') }}" class="donation__action-new" title="{{ 'app.donation.actions.create'|trans }}">
                         <i class="fas fa-plus"></i>
                     </a>
                 </div>
@@ -58,7 +58,7 @@
                                     <div class="donation__empty">
                                         <i class="fas fa-cash-register"></i>
                                         <p>{{ 'app.donation.table.no_donations'|trans }}</p>
-                                        <p>{{ 'app.donation.table.no_donations.description'|trans }}</p>
+                                        <p>{{ 'app.donation.table.no_donations_message'|trans }}</p>
                                     </div>
                                 </td>
                             </tr>
