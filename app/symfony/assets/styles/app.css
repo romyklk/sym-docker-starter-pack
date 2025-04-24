@@ -21,11 +21,11 @@
 @import url('./components/_anchors_tab_component.css');
 @import url('./profil.css');
 
-/* .ux-icon {
-    display: inline-block;
-    width: 1.4em;
-    height: 1.4em;
-    stroke-width: 0;
-    stroke: currentColor;
-    fill: currentColor;
-} */
+.social-icon {
+    width: 30px;
+    height: 30px;
+    margin: 10px;
+    padding-top: 6px;
+    text-align: center;
+    border-radius: 5px;
+}
