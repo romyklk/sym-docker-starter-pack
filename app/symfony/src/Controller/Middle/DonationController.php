@@ -22,7 +22,7 @@ final class DonationController extends AbstractController
     }
 
     #[IsGranted('VIEW_ENTITE')]
-    #[Route('/middle/donation', name: 'app_middle_donation_index', methods: ['GET'])]
+    #[Route('/middle/donation/{_locale}', name: 'app_middle_donation_index', requirements: ['_locale' => 'fr|en'], defaults: ['_locale' => 'fr'], methods: ['GET'])]
     public function index(Request $request): Response
     {
         return $this->render('middle/donation/index.html.twig', [
@@ -35,7 +35,7 @@ final class DonationController extends AbstractController
     }
 
     #[IsGranted('VIEW_ENTITE')]
-    #[Route('/middle/donation/new', name: 'app_middle_donation_new', methods: ['GET', 'POST'])]
+    #[Route('/middle/donation/new/{_locale}', name: 'app_middle_donation_new', requirements: ['_locale' => 'fr|en'], defaults: ['_locale' => 'fr'], methods: ['GET', 'POST'])]
     public function new(Request $request): Response
     {
         $donation = new Donation();
@@ -55,7 +55,7 @@ final class DonationController extends AbstractController
     }
 
     #[IsGranted('VIEW_ENTITE')]
-    #[Route('/middle/donation/add/{id}/worship', name: 'app_middle_donation_add_worship', methods: ['GET', 'POST'])]
+    #[Route('/middle/donation/add/{id}/worship/{_locale}', name: 'app_middle_donation_add_worship', requirements: ['_locale' => 'fr|en'], defaults: ['_locale' => 'fr'], methods: ['GET', 'POST'])]
     public function addByWorship(Worship $worship, Request $request): Response
     {
         $donation = new Donation();
@@ -78,7 +78,7 @@ final class DonationController extends AbstractController
     }
 
     #[IsGranted('VIEW_ENTITE')]
-    #[Route('/middle/donation/{id}', name: 'app_middle_donation_show', methods: ['GET'])]
+    #[Route('/middle/donation/{id}/{_locale}', name: 'app_middle_donation_show', requirements: ['_locale' => 'fr|en'], defaults: ['_locale' => 'fr'], methods: ['GET'])]
     public function show(Donation $donation): Response
     {
         return $this->render('middle/donation/show.html.twig', [
@@ -87,7 +87,7 @@ final class DonationController extends AbstractController
     }
 
     #[IsGranted('VIEW_ENTITE')]
-    #[Route('/middle/donation/{id}/edit', name: 'app_middle_donation_edit', methods: ['GET', 'POST'])]
+    #[Route('/middle/donation/{id}/edit/{_locale}', name: 'app_middle_donation_edit', requirements: ['_locale' => 'fr|en'], defaults: ['_locale' => 'fr'], methods: ['GET', 'POST'])]
     public function edit(Request $request, Donation $donation): Response
     {
         $form = $this->createForm(DonationType::class, $donation);
@@ -106,7 +106,7 @@ final class DonationController extends AbstractController
     }
 
     #[IsGranted('VIEW_ENTITE')]
-    #[Route('/middle/donation/{id}', name: 'app_middle_donation_delete', methods: ['POST'])]
+    #[Route('/middle/donation/{id}/{_locale}', name: 'app_middle_donation_delete', requirements: ['_locale' => 'fr|en'], defaults: ['_locale' => 'fr'], methods: ['DELETE', 'POST'])]
     public function delete(Request $request, Donation $donation): Response
     {
         if ($this->isCsrfTokenValid('delete'.$donation->getId(), $request->getPayload()->getString('_token'))) {

@@ -1,0 +1,11 @@
+error:
+    error:
+        title: "Erreur inconnu"
+    500:
+        title: "Erreur interne du serveur"
+    404:
+        title: "Page non trouvée"
+    403:
+        title: "Accès refusé"
+    410:
+        title: "Page supprimée"

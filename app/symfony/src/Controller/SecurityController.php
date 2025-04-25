@@ -10,7 +10,12 @@ use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
 
 class SecurityController extends AbstractController
 {
-    #[Route(path: '/login', name: 'app_login')]
+    #[Route(
+        path: '/login/{_locale}',
+        name: 'app_login',
+        requirements: ['_locale' => 'fr|en'],
+        defaults: ['_locale' => 'fr']
+    )]
     public function login(AuthenticationUtils $authenticationUtils): Response
     {
         if ($this->getUser()) {
@@ -31,7 +36,12 @@ class SecurityController extends AbstractController
         ]);
     }
 
-    #[Route(path: '/admin_ze34xev/login', name: 'admin_login')]
+    #[Route(
+        path: '/admin_ze34xev/login/{_locale}',
+        name: 'admin_login',
+        requirements: ['_locale' => 'fr|en'],
+        defaults: ['_locale' => 'fr']
+    )]
     public function admin(AuthenticationUtils $authenticationUtils): Response
     {
         $lastUsername = $authenticationUtils->getLastUsername();
@@ -47,13 +57,23 @@ class SecurityController extends AbstractController
         ]);
     }
 
-    #[Route(path: '/logout', name: 'app_logout')]
+    #[Route(
+        path: '/logout/{_locale}',
+        name: 'app_logout',
+        requirements: ['_locale' => 'fr|en'],
+        defaults: ['_locale' => 'fr']
+    )]
     public function logout(): void
     {
         throw new \LogicException('This method can be blank - it will be intercepted by the logout key on your firewall.');
     }
 
-    #[Route(path: '/admin_ze34xev/logout', name: 'admin_logout')]
+    #[Route(
+        path: '/admin_ze34xev/logout/{_locale}',
+        name: 'admin_logout',
+        requirements: ['_locale' => 'fr|en'],
+        defaults: ['_locale' => 'fr']
+    )]
     public function logout_admin(): void
     {
         throw new \LogicException('This method can be blank - it will be intercepted by the logout key on your firewall.');
