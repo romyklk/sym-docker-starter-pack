@@ -15,7 +15,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
-#[Route('/middle/budget', name: 'app_middle_budget_')]
+#[Route('/middle/budget/{_locale}', name: 'app_middle_budget_', requirements: ['_locale' => 'fr|en'], defaults: ['_locale' => 'fr'])]
 #[IsGranted('VIEW_ENTITE')]
 #[IsGranted(UserBudgetVoter::IS_AUTHENTICATED_USER)]
 final class BudgetController extends AbstractController
