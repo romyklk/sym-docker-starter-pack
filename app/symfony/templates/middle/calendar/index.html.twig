@@ -1,0 +1,34 @@
+{% extends 'base_app.html.twig' %}
+
+{% block title %}
+    {{ 'app.meeting.title'|trans }}
+{% endblock %}
+
+{% block content %}
+    <div class="meeting-container">
+        {{ include('layouts/_flash_messages.html.twig') }}
+
+        <h1>{{ 'app.meeting.title'|trans }}</h1>
+        <h2>Calendar2</h2>
+
+        <table class="meeting-table">
+            <thead>
+                <tr>
+                    <th>{{ 'app.meeting.date'|trans }}</th>
+                    <th>{{ 'app.meeting.time'|trans }}</th>
+                    <th>{{ 'app.meeting.location'|trans }}</th>
+                    <th>{{ 'app.meeting.agenda'|trans }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for meeting in meetings %}
+                    <tr>
+                        <td>{{ meeting.id }}</td>
+                        <td>{{ meeting.id }}</td>
+                        <td>{{ meeting.id }}</td>
+                        <td>{{ meeting.id }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+    </div>
+{% endblock %}

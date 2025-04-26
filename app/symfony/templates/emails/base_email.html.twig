@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ 'app.reset_password.email_subject'|trans }}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 0;
+        }
+        .header-logo{
+            height:40px;
+        }
+
+        .hello{
+            color:#4527a0;
+        }
+
+        .email-container {
+            max-width: 800px;
+            margin: auto;
+            background-color: #ffffff;
+            /*border-radius: 20px;*/
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            
+        
+        }
+
+        .email-header {
+            /*background: linear-gradient(135deg, #4527a0, #7b1fa2);*/
+            background-color:#4527a042;;
+            color:  #4527a0;
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom-left-radius: 10%;
+            border-bottom-right-radius: 10%;
+        }
+         .email-header img{
+         height: 200px;
+         margin: 20px;
+        }
+
+        .email-header h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .email-content {
+            padding: 30px 20px;
+        }
+
+        .email-content p {
+            margin: 0 0 15px;
+            font-size: 16px;
+            color: #858282;
+        }
+
+        .reset-link {
+            display: inline-block;
+            background:  #4527a0;
+            color: white;
+            text-decoration: none;
+            padding: 15px 25px;
+            border-radius: 4px;
+            font-weight: 600;
+            margin: 20px 0;
+            transition: all 0.3s;
+        }
+
+        .security-message{
+            color:#4527a0 !important;
+        }
+
+        .reset-link:hover {
+            background:rgb(75, 49, 150);
+            transform: translateY(-2px);
+        }
+        strong{
+            color:black;
+        }
+
+        .email-footer {
+            background-color: #f5f5f5;
+            padding: 20px;
+            text-align: center;
+            font-size: 14px;
+            color: #666;
+        }
+
+      .email-footer p {
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+
+         .email-footer p img{
+            height:30px;
+        }
+
+        .security-info {
+            background-color: #4527a042;
+            border-left: 4px solid #4527a0;;
+            padding: 10px 15px;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .expiry-info {
+            font-weight: 600;
+            color: #4527a0;
+        }
+
+        .church-logo {
+            margin-bottom: 15px;
+            max-width: 120px;
+            height: auto;
+        }
+        .media-sociaux-email a{
+            margin:0 15px;
+            color: #4527a0;
+            font-size:15px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="email-container">
+
+        <div class="email-header">
+            {% block header %}{% endblock %}
+
+              <h1>{{ 'app.reset_password.email_subject'|trans }}</h1>
+        </div>
+
+        <div class="email-content">
+         {% block content %}{% endblock %}
+
+        </div>
+
+   <table class="email-footer" width="100%" border="0" cellspacing="0" cellpadding="0" style="text-align: center;">
+  <tr>
+    <td align="center" valign="middle" style="padding: 20px 0;">
+      {% block footer %}
+        <p style="margin: 0; padding: 0;">
+          <img src="http://localhost:8000/assets/img/logo/pdfLogo-_XeKbBh.png" alt="Logo" style="max-width: 150px; height: auto; display: block; margin: 0 auto;">
+        </p>
+        <p style="margin: 10px 0 0 0; padding: 0; font-size: 12px; color: #777777;" class="media-sociaux-email">
+            <a href=""><i class="fa-brands fa-instagram"></i></a>
+            <a href=""><i class="fa-brands fa-youtube"></i></a>
+            <a href=""><i class="fa-brands fa-tiktok"></i></a>
+            <a href=""><i class="fa-brands fa-square-facebook"></i></a>
+        </p>
+        <p style="margin: 10px 0 0 0; padding: 0; font-size: 12px; color: #777777;">
+          © {{ "now"|date("Y") }} {{'app.reset_password.copyright'|trans}}
+        </p>
+      {% endblock %}
+    </td>
+  </tr>
+</table>
+
+
+    </div>
+</body>
+
+</html>

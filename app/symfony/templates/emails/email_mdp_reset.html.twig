@@ -1,0 +1,35 @@
+{% extends 'emails/base_email.html.twig' %}
+
+{% block header %}
+<table class="header-logo" width="100%" border="0" cellspacing="0" cellpadding="0">
+  <tr>
+    <td align="right" style="padding: 0;">
+      <img src="http://localhost:8000/assets/img/logo/192X192-5B_6FY4.png" alt="Logo" style="max-width: 60px; height: auto; display: block; margin:2px">
+    </td>
+  </tr>
+</table>
+
+  <img src="http://localhost:8000/assets/img/logo/reset-password.png" alt="logo">
+
+{% endblock %}
+
+{% block content %}
+    <h3 class="hello">{{ 'app.reset_password.email_hello'|trans }},</h3>
+
+    <p>{{ 'app.reset_password.email_request_message'|trans }}</p>
+
+    <div style="text-align: center;">
+        <a class="reset-link" href="{{ url('app_reset_password', {token: resetToken.token}) }}">{{
+            'app.reset_password.email_reset_button'|trans }}</a>
+    </div>
+
+    <p>{{ 'app.reset_password.email_link_not_working'|trans }}</p>
+
+    <div class="security-info">
+        <p><strong>{{ 'app.reset_password.email_security_note'|trans }}</strong></p>
+        <p class="security-message">{{ 'app.reset_password.email_security_message'|trans }}</p>
+    </div>
+
+    <p>{{ 'app.reset_password.email_regards'|trans }}</p>
+    <p><strong>{{ 'app.reset_password.email_team'|trans }}</strong></p>
+{% endblock %}
