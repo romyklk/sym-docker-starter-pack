@@ -1,12 +1,12 @@
 {% extends 'emails/base_email.html.twig' %}
 
 {% block header %}
-  <img src="http://localhost:8000/assets/img/logo/reset-password.png" alt="logo">
+  <img src="http://localhost:8000/assets/img/email/reset-password.png" alt="logo">
 
 {% endblock %}
 
 {% block content %}
-    <h3 class="hello">{{ 'app.reset_password.email_hello'|trans }},</h3>
+    <h3 class="hello">{{ 'app.email_general.hello'|trans }} Julia,</h3>
 
     <p>{{ 'app.reset_password.email_request_message'|trans }}</p>
 
