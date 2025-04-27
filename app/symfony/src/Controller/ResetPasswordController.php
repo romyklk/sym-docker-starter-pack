@@ -147,9 +147,10 @@ class ResetPasswordController extends AbstractController
             $translator->trans('app.reset_password.email_subject'),
             'noreply@churchmanager.fr',
             (string) $user->getEmail(),
-            'emails/email_mdp_reset.html.twig',
+            'emails/email_registration_link.html.twig',
             [
                 'resetToken' => $resetToken,
+                'user' => $user->getUserIdentifier(),
             ]
         );
 

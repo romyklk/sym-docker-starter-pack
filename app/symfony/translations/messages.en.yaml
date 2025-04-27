@@ -13,7 +13,12 @@ app:
         time: "Time"
         location: "Location"
         agenda: "Agenda"
-    
+
+    email_greeting:
+        morning: "Good morning"
+        evening: "Good evening"
+
+
     reset_password:
         title: "Password Reset"
         email_sent_title: "Email Sent"
@@ -37,7 +42,6 @@ app:
         confirm_password_placeholder: "Confirm your new password"
         reset_button: "Reset my password"
         email_subject: "Password Reset Request"
-        email_hello: "Hello"
         email_request_message: "We have received a request to reset the password for your Church Manager account. Please click the button below to get started:"
         email_reset_button: "Reset my password"
         email_link_not_working: "Please note that this password reset link will expire in 1 hour. Once expired, a new request will be necessary."
@@ -46,8 +50,20 @@ app:
         email_regards: "Best regards,"
         email_team: "The Church Manager Team"
         copyright: "All rights reserved."
-
         cancel: "Cancel"
+
+    registration_validation_link:
+        subject: "Registration successful !"
+        message: "We are pleased to inform you that your registration on Church Manager has been successfully received. Your account has been created and is now awaiting approval by your church administrator."
+        infos: "Your registration information"
+        eglise: "Church"
+        departement: "Service"
+        fonction: "Fonction"
+        note: "Account activation"
+        bote_message: "For security and confidentiality reasons, your account will only be activated after validation by your church's administrator."
+        note_rappel: "You will be notified as soon as your account is activated and ready to be used."
+        note_guide: "If your account is not activated within 24 hours, please contact the head of your department or your church administration."
+    
     alert_modal:
         title: ""
         message: ""

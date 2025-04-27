@@ -1,17 +1,17 @@
 {% extends 'emails/base_email.html.twig' %}
 
 {% block header %}
-  <img src="http://localhost:8000/assets/img/email/reset-password.png" alt="logo">
+<img src="{{ absolute_url('assets/img/email/reset-password.png') }}"/>
 
 {% endblock %}
 
 {% block content %}
-    <h3 class="hello">{{ 'app.email_general.hello'|trans }} Julia,</h3>
+    <h3 class="hello">{{ greeting()|trans }}, {{ user }}</h3>
 
     <p>{{ 'app.reset_password.email_request_message'|trans }}</p>
 
     <div style="text-align: center;">
-        <a class="reset-link" href="{{ url('app_reset_password', {token: resetToken.token}) }}">{{
+        <a class="reset-link" href="href="{{ url('app_reset_password', {token: resetToken.token}) }}"">{{
             'app.reset_password.email_reset_button'|trans }}</a>
     </div>
 

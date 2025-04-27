@@ -18,34 +18,58 @@
         .header-logo{
             height:40px;
         }
+        .header-logo {
+            width: 100%;
+            border: 0;
+            cellspacing: 0;
+            cellpadding: 0;
+        }
 
         .hello{
             color:#4527a0;
         }
 
-        .email-container {
+        .email-container{
             max-width: 800px;
             margin: auto;
             background-color: #ffffff;
-            /*border-radius: 20px;*/
             overflow: hidden;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-            
-        
         }
 
         .email-header {
-            /*background: linear-gradient(135deg, #4527a0, #7b1fa2);*/
-            background-color:#4527a042;;
+            background-color:#4527a042;
             color:  #4527a0;
             padding: 30px 20px;
             text-align: center;
             border-bottom-left-radius: 10%;
             border-bottom-right-radius: 10%;
         }
-         .email-header img{
-         height: 200px;
-         margin: 20px;
+
+        .email-header img {
+            width: 100%;
+            max-width: 180px;
+            height: auto;
+            margin: 20px;
+        }
+
+        .logo-left, .logo-right {
+            padding: 0;
+        }
+      .logo-left {
+            float: left;
+            margin-right: 10px;
+        }
+        .logo-right {
+            float: right;
+            margin-left: 10px;
+        }
+
+        .logo-left img, .logo-right img {
+            max-width: 40px !important;
+            height: auto;
+            margin: 2px;
+            height: 40px !important;
         }
 
         .email-header h1 {
@@ -101,8 +125,6 @@
             padding: 0;
             text-align: center;
         }
-
-
          .email-footer p img{
             height:30px;
         }
@@ -130,6 +152,16 @@
             color: #4527a0;
             font-size:15px;
         }
+
+        .infosInscriptionEmail span{
+             color: #4527a0;
+            font-weight:500;
+            font-size:16px;
+        }
+        .infosInscriptionEmail i{
+            font-size:7px;
+        }
+
     </style>
 </head>
 
@@ -137,23 +169,21 @@
     <div class="email-container">
 
         <div class="email-header">
-            <table class="header-logo" width="100%" border="0" cellspacing="0" cellpadding="0">
+          <table class="header-logo" width="100%" border="0" cellspacing="0" cellpadding="0">
+    {# Logo Church Manager celui-ci reste tout le temps présent #}
+    <tr>
+        <td class="logo-left">
+            <img src="http://localhost:8000/assets/img/logo/192X192-5B_6FY4.png" alt="Logo 1">
+        </td>
 
-                {# Logo Church Manager celui-ci reste tout le temps présent  #}
-                <tr>
-                    <td align="left" style="padding: 0;">
-                    <img src="http://localhost:8000/assets/img/logo/192X192-5B_6FY4.png" alt="Logo 1" style="max-width: 40px; height: auto; display: block; margin: 2px;">
-                    </td>
-
-                    {# logo de l'église concernée on recupere le logo de l'église auquel fait partie le membre#}
-                    <td align="right" style="padding: 0;">
-                    <img src="http://localhost:8000/assets/img/logo/LOGO-PHILA-BLEU.png" alt="Logo 2" style="max-width: 40px; height: auto; display: block; margin: 2px;">
-                    </td>
-                </tr>
-            </table>
+        {# logo de l'église concernée #}
+        <td class="logo-right">
+            <img src="http://localhost:8000/assets/img/logo/LOGO-PHILA-BLEU.png" alt="Logo 2">
+        </td>
+    </tr>
+</table>
 
             {% block header %}{% endblock %}
-            <h1>{{ 'app.reset_password.email_subject'|trans }}</h1>
 
         </div>
 
@@ -162,27 +192,26 @@
 
     </div>
 
-   <table class="email-footer" width="100%" border="0" cellspacing="0" cellpadding="0" style="text-align: center;">
-        <tr>
-            <td align="center" valign="middle" style="padding: 20px 0;">
-                {% block footer %}
-                    <p style="margin: 0; padding: 0;">
-                    <img src="http://localhost:8000/assets/img/logo/pdfLogo-_XeKbBh.png" alt="Logo" style="max-width: 150px; height: auto; display: block; margin: 0 auto;">
-                    </p>
-                    <p style="margin: 10px 0 0 0; padding: 0; font-size: 12px; color: #777777;" class="media-sociaux-email">
-                        <a href=""><i class="fa-brands fa-instagram"></i></a>
-                        <a href=""><i class="fa-brands fa-youtube"></i></a>
-                        <a href=""><i class="fa-brands fa-tiktok"></i></a>
-                        <a href=""><i class="fa-brands fa-square-facebook"></i></a>
-                    </p>
-                    <p style="margin: 10px 0 0 0; padding: 0; font-size: 12px; color: #777777;">
-                        © {{ "now"|date("Y") }} {{'app.reset_password.copyright'|trans}}
-                    </p>
-                {% endblock %}
-            </td>
-        </tr>
-    </table>
-
+    <table class="email-footer" width="100%" border="0" cellspacing="0" cellpadding="0" style="text-align: center;">
+            <tr>
+                <td align="center" valign="middle" style="padding: 20px 0;">
+                    {% block footer %}
+                        <p style="margin: 0; padding: 0;">
+                        <img src="http://localhost:8000/assets/img/logo/pdfLogo-_XeKbBh.png" alt="Logo" style="max-width: 150px; height: auto; display: block; margin: 0 auto;">
+                        </p>
+                        <p style="margin: 10px 0 0 0; padding: 0; font-size: 12px; color: #777777;" class="media-sociaux-email">
+                            <a href=""><i class="fa-brands fa-instagram"></i></a>
+                            <a href=""><i class="fa-brands fa-youtube"></i></a>
+                            <a href=""><i class="fa-brands fa-tiktok"></i></a>
+                            <a href=""><i class="fa-brands fa-square-facebook"></i></a>
+                        </p>
+                        <p style="margin: 10px 0 0 0; padding: 0; font-size: 12px; color: #777777;">
+                            © {{ 'now'|date('Y') }} {{ 'app.reset_password.copyright'|trans }}
+                        </p>
+                    {% endblock %}
+                </td>
+            </tr>
+        </table>
 
     </div>
 </body>

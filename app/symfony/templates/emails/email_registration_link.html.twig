@@ -1,0 +1,34 @@
+{% extends 'emails/base_email.html.twig' %}
+
+{% block header %}
+<img src="{{ absolute_url('assets/img/email/userregister.png') }}"/> 
+
+ <h1>{{ 'app.registration_validation_link.subject'|trans }}</h1>
+{% endblock %}
+
+{% block content %}
+    <h3 class="hello">{{ ('app.email_greeting.' ~ greeting())|trans }} {{ user }}</h3>
+
+    <p>{{ 'app.registration_validation_link.message'|trans }}</p>
+
+    <div style="text-align: center;">
+        <h3 class="hello">{{'app.registration_validation_link.infos'|trans }}</h3>
+    </div>
+
+    <div class="infosInscriptionEmail"> 
+        <p><span><i class="fa-solid fa-circle"></i>&nbsp;{{'app.registration_validation_link.eglise'|trans }}:</span> Phila Cité des adorateurs</p>
+        <p><span><i class="fa-solid fa-circle"></i>&nbsp;{{'app.registration_validation_link.departement'|trans }}:</span> Multimédia</p>
+        <p><span><i class="fa-solid fa-circle"></i>&nbsp;{{'app.registration_validation_link.fonction'|trans }}:</span> Photographe/retoucheur</p>
+    </div>
+   
+
+    <div class="security-info">
+        <p><strong>{{ 'app.registration_validation_link.note'|trans }}</strong></p>
+        <p class="security-message">{{ 'app.registration_validation_link.note_message'|trans }}</p>
+        <p class="security-message">{{ 'app.registration_validation_link.note_rappel'|trans }}</p>
+        <p class="security-message">{{ 'app.registration_validation_link.note_guide'|trans }}</p>
+    </div>
+
+    <p>{{ 'app.reset_password.email_regards'|trans }}</p>
+    <p><strong>{{ 'app.reset_password.email_team'|trans }}</strong></p>
+{% endblock %}

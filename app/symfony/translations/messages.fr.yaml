@@ -14,6 +14,12 @@ app:
         location: "Lieu"
         agenda: "Ordre du jour"
 
+    email_greeting:
+        morning: "Bonjour"
+        evening: "Bonsoir"
+
+
+
     reset_password:
         title: "Réinitialisation de mot de passe"
         email_sent_title: "Email envoyé"
@@ -37,7 +43,6 @@ app:
         confirm_password_placeholder: "Confirmez votre nouveau mot de passe"
         reset_button: "Réinitialiser mon mot de passe"
         email_subject: "Réinitialisation de votre mot de passe"
-        email_hello: "Bonjour"
         email_request_message: "Nous avons reçu une demande de réinitialisation de mot de passe pour votre compte Church Manager. Cliquez sur le bouton ci-dessous pour commencer:"
         email_reset_button: "Réinitialiser maintenant"
         email_link_not_working: "Veuillez noter que ce lien de réinitialisation expirera dans 1 heure. Une nouvelle demande sera nécessaire après expiration."
@@ -46,8 +51,21 @@ app:
         email_regards: "Cordialement,"
         email_team: "L'équipe Church Manager"
         copyright: "Tous droits réservés."
-
         cancel: "Annuler"
+
+    registration_validation_link:
+        subject: "Inscription réussie !"
+        message: "Nous sommes heureux de vous informer que votre inscription sur Church Manager a été prise en compte. Votre compte a été créé avec succès et est maintenant en attente de validation par l'administrateur de votre église."
+        infos: "Informations de votre inscription"
+        eglise: "Église"
+        departement: "Département"
+        fonction: "Fonction"
+        note: "Activation du compte"
+        note_message: "Dans un souci de sécurité et de confidentialité, votre compte sera activé uniquement après validation par l'administrateur de votre église."
+        note_rappel: "Vous serez informé(e) dès que votre compte sera activé et prêt à être utilisé."
+        note_guide: "Si votre compte n'est pas activé dans les 24 heures, veuillez contacter le responsable de votre département ou l'administration de votre église."
+
+
     alert_modal:
         title: ""
         message: ""
