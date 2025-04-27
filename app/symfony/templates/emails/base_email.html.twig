@@ -137,36 +137,51 @@
     <div class="email-container">
 
         <div class="email-header">
-            {% block header %}{% endblock %}
+            <table class="header-logo" width="100%" border="0" cellspacing="0" cellpadding="0">
 
-              <h1>{{ 'app.reset_password.email_subject'|trans }}</h1>
+                {# Logo Church Manager celui-ci reste tout le temps présent  #}
+                <tr>
+                    <td align="left" style="padding: 0;">
+                    <img src="http://localhost:8000/assets/img/logo/192X192-5B_6FY4.png" alt="Logo 1" style="max-width: 40px; height: auto; display: block; margin: 2px;">
+                    </td>
+
+                    {# logo de l'église concernée on recupere le logo de l'église auquel fait partie le membre#}
+                    <td align="right" style="padding: 0;">
+                    <img src="http://localhost:8000/assets/img/logo/LOGO-PHILA-BLEU.png" alt="Logo 2" style="max-width: 40px; height: auto; display: block; margin: 2px;">
+                    </td>
+                </tr>
+            </table>
+
+            {% block header %}{% endblock %}
+            <h1>{{ 'app.reset_password.email_subject'|trans }}</h1>
+
         </div>
 
         <div class="email-content">
          {% block content %}{% endblock %}
 
-        </div>
+    </div>
 
    <table class="email-footer" width="100%" border="0" cellspacing="0" cellpadding="0" style="text-align: center;">
-  <tr>
-    <td align="center" valign="middle" style="padding: 20px 0;">
-      {% block footer %}
-        <p style="margin: 0; padding: 0;">
-          <img src="http://localhost:8000/assets/img/logo/pdfLogo-_XeKbBh.png" alt="Logo" style="max-width: 150px; height: auto; display: block; margin: 0 auto;">
-        </p>
-        <p style="margin: 10px 0 0 0; padding: 0; font-size: 12px; color: #777777;" class="media-sociaux-email">
-            <a href=""><i class="fa-brands fa-instagram"></i></a>
-            <a href=""><i class="fa-brands fa-youtube"></i></a>
-            <a href=""><i class="fa-brands fa-tiktok"></i></a>
-            <a href=""><i class="fa-brands fa-square-facebook"></i></a>
-        </p>
-        <p style="margin: 10px 0 0 0; padding: 0; font-size: 12px; color: #777777;">
-          © {{ "now"|date("Y") }} {{'app.reset_password.copyright'|trans}}
-        </p>
-      {% endblock %}
-    </td>
-  </tr>
-</table>
+        <tr>
+            <td align="center" valign="middle" style="padding: 20px 0;">
+                {% block footer %}
+                    <p style="margin: 0; padding: 0;">
+                    <img src="http://localhost:8000/assets/img/logo/pdfLogo-_XeKbBh.png" alt="Logo" style="max-width: 150px; height: auto; display: block; margin: 0 auto;">
+                    </p>
+                    <p style="margin: 10px 0 0 0; padding: 0; font-size: 12px; color: #777777;" class="media-sociaux-email">
+                        <a href=""><i class="fa-brands fa-instagram"></i></a>
+                        <a href=""><i class="fa-brands fa-youtube"></i></a>
+                        <a href=""><i class="fa-brands fa-tiktok"></i></a>
+                        <a href=""><i class="fa-brands fa-square-facebook"></i></a>
+                    </p>
+                    <p style="margin: 10px 0 0 0; padding: 0; font-size: 12px; color: #777777;">
+                        © {{ "now"|date("Y") }} {{'app.reset_password.copyright'|trans}}
+                    </p>
+                {% endblock %}
+            </td>
+        </tr>
+    </table>
 
 
     </div>
