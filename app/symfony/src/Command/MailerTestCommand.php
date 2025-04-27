@@ -18,8 +18,8 @@ use Symfony\Component\Mime\Email;
 class MailerTestCommand extends Command
 {
     public const SUBJECT_TEST = '🧪 Test SMTP Symfony';
-    public const FROM_EMAIL = 'jonathan.kablan@gmail.com';
-    public const TO_EMAIL = 'hello@churchmanager.fr';
+    public const FROM_EMAIL = 'hello@churchmanager.fr';
+    public const TO_EMAIL = 'jonathan.kablan@gmail.com';
 
     public function __construct(private MailerInterface $mailer)
     {
