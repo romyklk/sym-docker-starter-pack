@@ -10,10 +10,12 @@ use App\Entity\User;
 use App\Enum\RoleEnum;
 use App\Repository\FonctionRepository;
 use App\Service\FlashMessageService;
+use App\Service\MailerService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
+use SymfonyCasts\Bundle\ResetPassword\Model\ResetPasswordToken;
 
 class UserRegisterManager extends BaseManager
 {
@@ -24,6 +26,7 @@ class UserRegisterManager extends BaseManager
         MessageBusInterface $messageBus,
         private readonly UserPasswordHasherInterface $userPasswordHasher,
         private readonly FonctionRepository $fonctionRepository,
+        private readonly MailerService $mailerService,
     ) {
         parent::__construct($entityManager, $flashMessageService, $messageBus, $translator);
     }
@@ -79,5 +82,19 @@ class UserRegisterManager extends BaseManager
     public function getFunctionsByCategory(?CategoryFonction $categoryFonction = null): array
     {
         return $this->fonctionRepository->findByCategory($categoryFonction);
+    }
+
+    public function sendResetPasswordEmail(User $user, ResetPasswordToken $resetToken, TranslatorInterface $translator): void
+    {
+        $this->mailerService->send(
+            $translator->trans('app.reset_password.email_subject'),
+            'noreply@churchmanager.fr',
+            (string) $user->getEmail(),
+            'emails/email.html.twig',
+            [
+                'resetToken' => $resetToken,
+                'user' => $user->getUserIdentifier(),
+            ]
+        );
     }
 }
