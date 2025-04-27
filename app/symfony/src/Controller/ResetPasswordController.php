@@ -150,6 +150,7 @@ class ResetPasswordController extends AbstractController
             'emails/email.html.twig',
             [
                 'resetToken' => $resetToken,
+                'user' => $user->getUserIdentifier(),
             ]
         );
 
