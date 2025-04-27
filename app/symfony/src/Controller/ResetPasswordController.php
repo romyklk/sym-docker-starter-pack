@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Entity\User;
 use App\Form\ChangePasswordFormType;
 use App\Form\ResetPasswordRequestFormType;
+use App\Manager\UserRegisterManager;
 use App\Service\MailerService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -27,8 +28,8 @@ class ResetPasswordController extends AbstractController
         private ResetPasswordHelperInterface $resetPasswordHelper,
         private EntityManagerInterface $entityManager,
         private MailerService $mailerService,
-    ) {
-    }
+        private UserRegisterManager $userRegisterManager,
+    ) {}
 
     /**
      * Display & process form to request a password reset.
@@ -143,16 +144,7 @@ class ResetPasswordController extends AbstractController
             return $this->redirectToRoute('app_check_email');
         }
 
-        $this->mailerService->send(
-            $translator->trans('app.reset_password.email_subject'),
-            'noreply@churchmanager.fr',
-            (string) $user->getEmail(),
-            'emails/email.html.twig',
-            [
-                'resetToken' => $resetToken,
-                'user' => $user->getUserIdentifier(),
-            ]
-        );
+        $this->userRegisterManager->sendResetPasswordEmail($user, $resetToken, $translator);
 
         // Store the token object in session for retrieval in check-email route.
         $this->setTokenObjectInSession($resetToken);
