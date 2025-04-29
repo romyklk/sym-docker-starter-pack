@@ -1,17 +1,23 @@
 <div class="language-selector">
     <div class="language-selector__wrapper">
         {% if app.request.locale != 'fr' %}
-        <a href="{{ path('app_home', {_locale: 'fr'}) }}" class="language-selector__item">
-            <img src="{{ asset('img/flags/fr.svg') }}" alt="Français" class="language-selector__flag">
-            <span class="language-selector__label">FR</span>
-        </a>
+            {% set route = app.request.get('_route') %}
+            {% set route_params = app.request.get('_route_params') %}
+            {% set route_params = route_params|merge({_locale: 'fr'}) %}
+            <a href="{{ path(route, route_params) }}" class="language-selector__item">
+                <img src="{{ asset('img/flags/fr.svg') }}" alt="Français" class="language-selector__flag">
+                <span class="language-selector__label">FR</span>
+            </a>
         {% endif %}
 
         {% if app.request.locale != 'en' %}
-        <a href="{{ path('app_home', {_locale: 'en'}) }}" class="language-selector__item">
-            <img src="{{ asset('img/flags/us.svg') }}" alt="English" class="language-selector__flag">
-            <span class="language-selector__label">EN</span>
-        </a>
+            {% set route = app.request.get('_route') %}
+            {% set route_params = app.request.get('_route_params') %}
+            {% set route_params = route_params|merge({_locale: 'en'}) %}
+            <a href="{{ path(route, route_params) }}" class="language-selector__item">
+                <img src="{{ asset('img/flags/us.svg') }}" alt="English" class="language-selector__flag">
+                <span class="language-selector__label">EN</span>
+            </a>
         {% endif %}
     </div>
 </div>

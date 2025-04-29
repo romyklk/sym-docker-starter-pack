@@ -25,7 +25,10 @@
 
     </head>
     <body class="navbar-fixed sidebar-fixed" id="body">
-        <div class="wrapper">
+        <div
+            class="wrapper">
+            <!-- Language Selector -->
+            {{ include('layouts/_language_selector.html.twig') }}
 
             {{ include('middle/partials/_dashboard_sidebar.html.twig') }}
             <div class="page-wrapper">
