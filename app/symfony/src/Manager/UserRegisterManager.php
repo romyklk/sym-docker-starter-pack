@@ -20,13 +20,13 @@ use SymfonyCasts\Bundle\ResetPassword\Model\ResetPasswordToken;
 class UserRegisterManager extends BaseManager
 {
     public function __construct(
-        EntityManagerInterface                       $entityManager,
-        TranslatorInterface                          $translator,
-        FlashMessageService                          $flashMessageService,
-        MessageBusInterface                          $messageBus,
+        EntityManagerInterface $entityManager,
+        TranslatorInterface $translator,
+        FlashMessageService $flashMessageService,
+        MessageBusInterface $messageBus,
         private readonly UserPasswordHasherInterface $userPasswordHasher,
-        private readonly FonctionRepository          $fonctionRepository,
-        private readonly MailerService               $mailerService,
+        private readonly FonctionRepository $fonctionRepository,
+        private readonly MailerService $mailerService,
     ) {
         parent::__construct($entityManager, $flashMessageService, $messageBus, $translator);
     }

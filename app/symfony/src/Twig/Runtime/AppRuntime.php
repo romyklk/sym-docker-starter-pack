@@ -2,8 +2,8 @@
 
 namespace App\Twig\Runtime;
 
-use Twig\Extension\RuntimeExtensionInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
+use Twig\Extension\RuntimeExtensionInterface;
 
 class AppRuntime implements RuntimeExtensionInterface
 {
@@ -20,6 +20,6 @@ class AppRuntime implements RuntimeExtensionInterface
     {
         $hour = (new \DateTime())->format('H');
 
-         return ($hour >= 18) ? 'evening' : 'morning';
+        return ($hour >= 18) ? 'evening' : 'morning';
     }
 }
