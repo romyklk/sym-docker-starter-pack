@@ -139,21 +139,10 @@ class ResetPasswordController extends AbstractController
 
         try {
             $resetToken = $this->resetPasswordHelper->generateResetToken($user);
+            $this->userRegisterManager->sendResetPasswordEmail($user, $resetToken);
         } catch (ResetPasswordExceptionInterface $e) {
             return $this->redirectToRoute('app_check_email');
         }
-
-        $this->mailerService->send(
-            $translator->trans('app.reset_password.email_subject'),
-            'noreply@churchmanager.fr',
-            (string) $user->getEmail(),
-            'emails/email_registration_link.html.twig',
-            [
-                'resetToken' => $resetToken,
-                'user' => $user->getUserIdentifier(),
-            ]
-        );
-        $this->userRegisterManager->sendResetPasswordEmail($user, $resetToken, $translator);
 
         // Store the token object in session for retrieval in check-email route.
         $this->setTokenObjectInSession($resetToken);

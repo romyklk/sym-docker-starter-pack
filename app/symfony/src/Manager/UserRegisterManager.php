@@ -20,13 +20,13 @@ use SymfonyCasts\Bundle\ResetPassword\Model\ResetPasswordToken;
 class UserRegisterManager extends BaseManager
 {
     public function __construct(
-        EntityManagerInterface $entityManager,
-        TranslatorInterface $translator,
-        FlashMessageService $flashMessageService,
-        MessageBusInterface $messageBus,
+        EntityManagerInterface                       $entityManager,
+        TranslatorInterface                          $translator,
+        FlashMessageService                          $flashMessageService,
+        MessageBusInterface                          $messageBus,
         private readonly UserPasswordHasherInterface $userPasswordHasher,
-        private readonly FonctionRepository $fonctionRepository,
-        private readonly MailerService $mailerService,
+        private readonly FonctionRepository          $fonctionRepository,
+        private readonly MailerService               $mailerService,
     ) {
         parent::__construct($entityManager, $flashMessageService, $messageBus, $translator);
     }
@@ -84,11 +84,11 @@ class UserRegisterManager extends BaseManager
         return $this->fonctionRepository->findByCategory($categoryFonction);
     }
 
-    public function sendResetPasswordEmail(User $user, ResetPasswordToken $resetToken, TranslatorInterface $translator): void
+    public function sendResetPasswordEmail(User $user, ResetPasswordToken $resetToken): void
     {
         $this->mailerService->send(
-            $translator->trans('app.reset_password.email_subject'),
-            'noreply@churchmanager.fr',
+            $this->translator->trans('app.reset_password.email_subject'),
+            (string) $_ENV['APP_EMAIL_SERVICE'],
             (string) $user->getEmail(),
             'emails/email.html.twig',
             [
