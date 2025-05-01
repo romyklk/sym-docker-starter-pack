@@ -16,7 +16,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
-#[Route('middle/availability', name: 'app_middle_availability_')]
+#[Route('middle/availability/{_locale}', name: 'app_middle_availability_', requirements: ['_locale' => 'fr|en'], defaults: ['_locale' => 'fr'])]
 #[IsGranted('VIEW_ENTITE')]
 final class AvailabilityController extends AbstractController
 {
