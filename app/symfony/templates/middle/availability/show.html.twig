@@ -1,0 +1,425 @@
+{% extends 'base_app.html.twig' %}
+
+{% block title %}{{ 'availability.title'|trans }} - {{ availability.name }}{% endblock %}
+
+{% block stylesheets %}
+{{ parent() }}
+<style>
+    .availability__show-container {
+        max-width: 1000px;
+        margin: 0 auto;
+        animation: fadeIn 0.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .availability__show-header {
+        border-top-right-radius: 12px;
+        border-top-left-radius: 12px;
+        position: relative;
+        padding: 2rem 2rem;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+    }
+
+    .availability__show-title-container {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .availability__show-title {
+        font-size: 1.75rem;
+        font-weight: 600;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        color: var(--white);
+    }
+
+    .availability__show-title-color {
+        display: inline-block;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        margin-right: 1rem;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        transition: transform 0.3s ease;
+    }
+
+    .availability__show-title-color:hover {
+        transform: scale(1.2);
+    }
+
+    .availability__show-card {
+        background-color: var(--white);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+        border: none;
+        margin-bottom: 1.5rem;
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .availability__show-card-header {
+        padding: 1.25rem 1.5rem;
+        border-bottom: 1px solid var(--light);
+        background-color: var(--white);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .availability__show-card-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin: 0;
+        color: var(--dark);
+    }
+
+    .availability__show-card-actions {
+        display: flex;
+        gap: 0.75rem;
+    }
+
+    .availability__show-action-btn {
+        border-radius: 50%;
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+        border: none;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .availability__show-action-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        color: var(--white);
+    }
+
+    .availability__show-action-btn-edit {
+        background-color: var(--indigo);
+        color: var(--white);
+    }
+
+    .availability__show-action-btn-delete {
+        background-color: var(--danger);
+        color: var(--white);
+    }
+
+    .availability__show-card-body {
+        padding: 1.5rem;
+    }
+
+    .availability__show-grid {
+        display: grid;
+        grid-template-columns: repeat(1, 1fr);
+        gap: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+        .availability__show-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    .availability__show-item {
+        margin-bottom: 0.5rem;
+        transition: all 0.3s ease;
+    }
+
+    .availability__show-label {
+        font-weight: 500;
+        color: var(--gray);
+        font-size: 0.875rem;
+        margin-bottom: 0.35rem;
+        display: flex;
+        align-items: center;
+    }
+
+    .availability__show-label i {
+        margin-right: 0.5rem;
+        color: var(--indigo);
+        font-size: 1rem;
+    }
+
+    .availability__show-value {
+        color: var(--dark);
+        font-size: 1rem;
+        font-weight: 500;
+    }
+
+    .availability__show-badge {
+        display: inline-block;
+        padding: 0.35rem 0.75rem;
+        border-radius: 30px;
+        font-weight: 500;
+        font-size: 0.875rem;
+        color: var(--white);
+    }
+
+    .availability__show-member {
+        display: flex;
+        align-items: center;
+    }
+
+    .availability__show-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: var(--primary);
+        color: var(--white);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 0.875rem;
+        margin-right: 0.75rem;
+        background-position: center;
+        background-size: cover;
+        transition: transform 0.3s ease;
+    }
+
+    .availability__show-description {
+        grid-column: 1 / -1;
+        padding-top: 1rem;
+        border-top: 1px solid var(--light);
+    }
+
+    .availability__show-description-title {
+        font-size: 1.125rem;
+        font-weight: 600;
+        margin-bottom: 0.75rem;
+        color: var(--dark);
+        display: flex;
+        align-items: center;
+    }
+
+    .availability__show-description-title i {
+        margin-right: 0.5rem;
+        color: var(--indigo);
+    }
+
+    .availability__show-description-content {
+        color: var(--gray);
+        white-space: pre-line;
+        line-height: 1.6;
+        padding: 1rem;
+        background-color: var(--light);
+        border-radius: 8px;
+    }
+
+    .availability__show-back-btn {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.65rem 1.25rem;
+        border-radius: 8px;
+        font-weight: 500;
+        font-size: 0.95rem;
+        transition: all 0.2s ease;
+        background-color: var(--light);
+        color: var(--gray);
+    }
+
+    .availability__show-back-btn:hover {
+        background-color: var(--secondary);
+        color: var(--white);
+        transform: translateY(-2px);
+        text-decoration: none;
+    }
+
+    .availability__show-timestamp {
+        font-size: 0.85rem;
+        color: var(--gray);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        margin-top: 0.5rem;
+    }
+
+    .availability__show-tabs {
+        margin-bottom: 1.5rem;
+    }
+
+    .availability__show-name {
+        grid-column: 1 / -1;
+        padding-top: 1rem;
+    }
+
+    .availability__show-name-title {
+        font-size: 1.125rem;
+        font-weight: 600;
+        margin-bottom: 0.75rem;
+        color: var(--dark);
+        display: flex;
+        align-items: center;
+    }
+
+    .availability__show-name-title i {
+        margin-right: 0.5rem;
+        color: var(--indigo);
+    }
+
+    .availability__show-name-content {
+        font-weight: bold;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- Tab Navigation -->
+{{ component('tab_component', {
+tabs: [
+{id: 'list', title: 'availability.tabs.list'|trans, icon: 'fa-solid fa-list-ol', redirectUrl:
+path('app_middle_availability_index')},
+{id: 'add', title: 'availability.tabs.add'|trans, icon: 'fa-solid fa-plus', redirectUrl:
+path('app_middle_availability_new')},
+{id: 'details', title: 'availability.tabs.manage'|trans, icon: 'fa-solid fa-cog', redirectUrl:
+path('app_middle_availability_index')},
+],
+activeTab: 'details',
+storageKey: 'availabilityTabsNavigation',
+}) }}
+
+<div class="availability__show-container">
+    <div class="availability__show-header" style="background-color: {{ availability.color }};">
+        <div class="availability__show-title-container">
+            <h2 class="availability__show-title">
+                {{ availability.name }}
+            </h2>
+        </div>
+        <a href="{{ path('app_middle_availability_index') }}" class="availability__show-back-btn">
+            <i class="fas fa-arrow-left me-2"></i> {{ 'Back to list'|trans }}
+        </a>
+    </div>
+
+    <div class="availability__show-card">
+        <div class="availability__show-card-header">
+            <h3 class="availability__show-card-title">{{ 'Details'|trans }}</h3>
+            <div class="availability__show-card-actions">
+                {{ component('SuccessAlertModal', {
+                title: 'Éditer la disponibilité'|trans,
+                message: 'Souhaitez-vous modifier cette disponibilité ?'|trans,
+                detailMessage: 'Vous pourrez modifier les informations, dates et paramètres de cette
+                disponibilité.'|trans,
+                confirmUrl: path('app_middle_availability_edit', {id: availability.id}),
+                confirmButtonText: 'Éditer'|trans,
+                cancelButtonText: 'Annuler'|trans,
+                buttonText: '<i class="fas fa-edit"></i>',
+                buttonClass: 'availability__show-action-btn availability__show-action-btn-edit',
+                }) }}
+
+                {{ component('WarningAlertModal', {
+                title: 'Supprimer la disponibilité'|trans,
+                message: 'Êtes-vous sûr de vouloir supprimer cette disponibilité ?'|trans,
+                detailMessage: 'Cette action est irréversible et ne peut pas être annulée.'|trans,
+                confirmUrl: path('app_middle_availability_delete', {id: availability.id}),
+                confirmButtonText: 'Supprimer'|trans,
+                cancelButtonText: 'Annuler'|trans,
+                buttonClass: 'availability__show-action-btn availability__show-action-btn-delete',
+                tokenValue: csrf_token('delete' ~ availability.id),
+                tokenName: '_token',
+                buttonText: '<i class="fas fa-trash-alt"></i>',
+                }) }}
+            </div>
+        </div>
+        <div class="availability__show-card-body">
+            <div class="availability__show-grid">
+                <div class="availability__show-item">
+                    <div class="availability__show-label">
+                        <i class="far fa-calendar-alt"></i>
+                        {{ 'availability.form.date_start'|trans }}
+                    </div>
+                    <div class="availability__show-value">{{ availability.dateStart ? availability.dateStart|date('d/m/Y
+                        H:i') : '-' }}</div>
+                </div>
+
+                <div class="availability__show-item">
+                    <div class="availability__show-label">
+                        <i class="far fa-calendar-check"></i>
+                        {{ 'availability.form.date_end'|trans }}
+                    </div>
+                    <div class="availability__show-value">{{ availability.dateEnd ? availability.dateEnd|date('d/m/Y
+                        H:i') : '-' }}</div>
+                </div>
+
+                <div class="availability__show-item">
+                    <div class="availability__show-label">
+                        <i class="fas fa-users"></i>
+                        {{ 'availability.form.max_meeting'|trans }}
+                    </div>
+                    <div class="availability__show-value">
+                        <span class="availability__show-badge" style="background-color: var(--indigo);">{{
+                            availability.maxMeeting ?? '∞' }}</span>
+                    </div>
+                </div>
+
+                <div class="availability__show-item">
+                    <div class="availability__show-label">
+                        <i class="fas fa-palette"></i>
+                        {{ 'availability.form.color'|trans }}
+                    </div>
+                    <div class="availability__show-value">
+                        <span class="availability__show-badge" style="background-color: {{ availability.color }};">{{
+                            availability.color }}</span>
+                    </div>
+                </div>
+
+                {% if availability.entite %}
+                <div class="availability__show-item">
+                    <div class="availability__show-label">
+                        <i class="fas fa-building"></i>
+                        {{ 'availability.form.entity'|trans }}
+                    </div>
+                    <div class="availability__show-value">{{ availability.entite.name }}</div>
+                </div>
+                {% endif %}
+
+                {% if availability.createdBy %}
+                <div class="availability__show-item">
+                    <div class="availability__show-label">
+                        <i class="fas fa-user-edit"></i>
+                        {{ 'availability.form.created_by'|trans }}
+                    </div>
+                    <div class="availability__show-value">{{ availability.createdBy.firstName }} {{
+                        availability.createdBy.lastName }}</div>
+                </div>
+                {% endif %}
+
+                <div class="availability__show-name">
+                    <h4 class="availability__show-name-title">
+                        <i class="fas fa-tag"></i>
+                        {{ 'availability.form.name'|trans }}
+                    </h4>
+                    <div class="availability__show-name-content">{{ availability.name }}</div>
+                </div>
+
+                {% if availability.description %}
+                <div class="availability__show-description">
+                    <h4 class="availability__show-description-title">
+                        <i class="fas fa-align-left"></i>
+                        {{ 'availability.form.description'|trans }}
+                    </h4>
+                    <div class="availability__show-description-content">{{ availability.description|raw }}</div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

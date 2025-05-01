@@ -1,7 +1,7 @@
 <div {{ attributes }}>
     {% set modalId = this.getModalId() %}
 
-    <button popovertarget="{{ modalId }}" class="btn btn-success btn-pill shadow-sm">
+    <button popovertarget="{{ modalId }}" class="{{ buttonClass }}" title="{{ confirmButtonText }}">
         {{ buttonText|default('app.alert_modal.success.default_button_text'|trans)|raw }}
     </button>
 
