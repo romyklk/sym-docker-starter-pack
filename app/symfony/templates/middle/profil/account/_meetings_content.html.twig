@@ -6,6 +6,8 @@
             <div class="dashboard__filter-pills" data-controller="filter-tabs">
                 <button class="dashboard__filter-pill active" data-filter="all" data-action="filter-tabs#filter">{{ 'meetings.filter.all'|trans }}</button>
                 <button class="dashboard__filter-pill" data-filter="in_progress" data-action="filter-tabs#filter">{{ 'meetings.filter.in_progress'|trans }}</button>
+                <button class="dashboard__filter-pill" data-filter="confirmed" data-action="filter-tabs#filter">{{ 'meetings.filter.confirmed'|trans }}</button>
+                <button class="dashboard__filter-pill" data-filter="pending" data-action="filter-tabs#filter">{{ 'meetings.filter.pending'|trans }}</button>
                 <button class="dashboard__filter-pill" data-filter="archived" data-action="filter-tabs#filter">{{ 'meetings.filter.archived'|trans }}</button>
                 <button class="dashboard__filter-pill" data-filter="canceled" data-action="filter-tabs#filter">{{ 'meetings.filter.canceled'|trans }}</button>
             </div>
@@ -826,6 +828,61 @@
         box-shadow: 0 5px 12px rgba(158, 109, 224, 0.4);
     }
 
+    /* Style pour le message "aucun résultat" du filtrage */
+    .dashboard__no-results {
+        margin: 40px auto;
+        max-width: 600px;
+        animation: fadeIn 0.4s ease-out;
+    }
+
+    .dashboard__empty-state--filter {
+        background-color: rgba(248, 249, 250, 0.7);
+        border: 1px solid var(--gray-light);
+        border-radius: 12px;
+        padding: 30px;
+        text-align: center;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        backdrop-filter: blur(5px);
+    }
+
+    .dashboard__empty-state--filter .dashboard__empty-icon {
+        background-color: rgba(102, 16, 242, 0.1);
+        color: var(--primary);
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 2rem;
+        transition: all 0.3s ease;
+    }
+
+    .dashboard__empty-state--filter .dashboard__empty-text h5 {
+        color: var(--gray-dark);
+        font-size: 1.25rem;
+        margin-bottom: 10px;
+        font-weight: 600;
+    }
+
+    .dashboard__empty-state--filter .dashboard__empty-text p {
+        color: var(--gray);
+        font-size: 1rem;
+        margin-bottom: 0;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
     /* Responsive */
     @media(max-width: 768px) {
         .dashboard__event-cards {
@@ -841,32 +898,3 @@
         }
     }
 </style>
-
-<script>
-    document.addEventListener('DOMContentLoaded', function () { // Filter functionality
-const filterPills = document.querySelectorAll('.dashboard__filter-pill');
-const eventCards = document.querySelectorAll('.dashboard__event-card');
-
-filterPills.forEach(pill => {
-pill.addEventListener('click', function () { // Remove active class from all pills
-filterPills.forEach(p => p.classList.remove('active'));
-
-// Add active class to clicked pill
-this.classList.add('active');
-
-const filter = this.getAttribute('data-filter');
-
-// Show/hide meetings based on filter
-eventCards.forEach(card => {
-const status = card.getAttribute('data-status');
-
-if (filter === 'all' || status === filter) {
-card.style.display = 'flex';
-} else {
-card.style.display = 'none';
-}
-});
-});
-});
-});
-</script>
