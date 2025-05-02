@@ -45,6 +45,11 @@
             border-bottom-left-radius: 10%;
             border-bottom-right-radius: 10%;
         }
+        .header-invitation{
+            border-radius: 0;
+            border-bottom: solid 5px  #4527a0;
+        
+        }
 
         .email-header img {
             width: 100%;
@@ -74,7 +79,7 @@
 
         .email-header h1 {
             margin: 0;
-            font-size: 24px;
+            font-size: 20px;
             font-weight: 700;
         }
 
@@ -84,7 +89,7 @@
 
         .email-content p {
             margin: 0 0 15px;
-            font-size: 16px;
+            font-size: 13px;
             color: #858282;
         }
 
@@ -99,7 +104,86 @@
             margin: 20px 0;
             transition: all 0.3s;
         }
+        .lead_pastor{
+            margin-left:-15px !important;
+        }
 
+        .details_invitation{
+            margin:50px 0;
+           
+            width:100%;
+        }
+
+      .card_details_invitation {
+            background: linear-gradient(135deg, #4527a0 0%, #b39ddb 100%);
+            min-height: 350px;
+            width: 100%;
+            margin-top: 50px;
+            padding: 20px 0;
+        }
+          .card_details_invitation b{
+            padding: 4px 15px;
+            background-color:#8866f061;
+            color: white;
+            margin-left: 10px;
+            border-radius: 5px;
+        }
+        .church_detail_invitation{
+            margin-top:20px;
+        }
+
+        .pb_invitation{
+            margin-bottom: 50px !important;
+        }
+
+        .details_invitation b{
+            background-color: #4527a0;
+            color: white;
+            padding: 15px 30px;
+        }
+        
+        .guest-details {
+            display: table;
+            min-height: 100px;
+            width: 95%;
+            margin: 20px 0;
+            background-color: #a388f64d;
+            color: white;
+            margin-left: 7px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 5px;
+        }
+
+        .invitation-img-container {
+            display: table-cell;
+            vertical-align: middle;
+            width: 50px;
+        }
+
+        .invitation-img {
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: block;
+            margin-left: 10px;
+        }
+
+        .invitation-text {
+            display: table-cell;
+            vertical-align: middle;
+            padding-left: 6px;
+        }
+
+        .guest-name {
+            margin: 0 !important;
+            font-weight: bold;
+            color: #ffffff !important;
+        }
+
+        .guest-role {
+            margin: 0 !important;
+            color:rgb(209, 209, 209) !important;
+        }
         .security-message{
             color:#4527a0 !important;
         }
@@ -167,37 +251,19 @@
 
 <body>
     <div class="email-container">
-
-        <div class="email-header">
-          <table class="header-logo" width="100%" border="0" cellspacing="0" cellpadding="0">
-    {# Logo Church Manager celui-ci reste tout le temps présent #}
-    <tr>
-        <td class="logo-left">
-            <img src="http://localhost:8000/assets/img/logo/192X192-5B_6FY4.png" alt="Logo 1">
-        </td>
-
-        {# logo de l'église concernée #}
-        <td class="logo-right">
-            <img src="http://localhost:8000/assets/img/logo/LOGO-PHILA-BLEU.png" alt="Logo 2">
-        </td>
-    </tr>
-</table>
-
-            {% block header %}{% endblock %}
-
-        </div>
+        {% block header %}{% endblock %} 
 
         <div class="email-content">
-         {% block content %}{% endblock %}
+            {% block content %}{% endblock %}
+        </div>
 
-    </div>
-
-    <table class="email-footer" width="100%" border="0" cellspacing="0" cellpadding="0" style="text-align: center;">
+        <table class="email-footer" width="100%" border="0" cellspacing="0" cellpadding="0" style="text-align: center;">
             <tr>
                 <td align="center" valign="middle" style="padding: 20px 0;">
+
                     {% block footer %}
                         <p style="margin: 0; padding: 0;">
-                        <img src="http://localhost:8000/assets/img/logo/pdfLogo-_XeKbBh.png" alt="Logo" style="max-width: 150px; height: auto; display: block; margin: 0 auto;">
+                        <img src="{{ absolute_url('assets/img/logo/pdfLogo-_XeKbBh.png') }}" alt="Logo" style="max-width: 150px; height: auto; display: block; margin: 0 auto;">
                         </p>
                         <p style="margin: 10px 0 0 0; padding: 0; font-size: 12px; color: #777777;" class="media-sociaux-email">
                             <a href=""><i class="fa-brands fa-instagram"></i></a>
@@ -209,6 +275,7 @@
                             © {{ 'now'|date('Y') }} {{ 'app.reset_password.copyright'|trans }}
                         </p>
                     {% endblock %}
+
                 </td>
             </tr>
         </table>

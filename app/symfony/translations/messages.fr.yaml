@@ -49,9 +49,19 @@ app:
         email_security_note: "Note de sécurité"
         email_security_message: "Si vous n'êtes pas à l'origine de cette demande de réinitialisation, nous vous recommandons de sécuriser votre compte en modifiant votre mot de passe."
         email_regards: "Cordialement,"
-        email_team: "L'équipe Church Manager"
+        email_team: "L'équipe "
+        email_team_cm: "L'équipe Church Manager"
         copyright: "Tous droits réservés."
         cancel: "Annuler"
+
+    email_activate_count: 
+        subject: "Votre compte est activé !"
+        message: "Votre compte Church Manager a été activé par votre administrateur, vous pouvez dès maintenant vous connecter en utilisant l’adresse e-mail et le mot de passe renseignés lors de votre inscription."
+        login: "Je me connecte"
+        forget: "Vous avez oublié votre mot de passe ? Pas d’inquiétude."
+        solution: "Vous pouvez le réinitialiser en toute sécurité en cliquant sur « Mot de passe oublié » depuis la page de connexion."
+        security_note: "Note de sécurité"
+        security_message: "La sécurité et la confidentialité de vos données sont une priorité pour nous. Pour votre protection, ne partagez jamais votre mot de passe. Toute divulgation pourrait compromettre la sécurité de votre compte."
 
     registration_validation_link:
         subject: "Inscription réussie !"
@@ -64,6 +74,18 @@ app:
         note_message: "Dans un souci de sécurité et de confidentialité, votre compte sera activé uniquement après validation par l'administrateur de votre église."
         note_rappel: "Vous serez informé(e) dès que votre compte sera activé et prêt à être utilisé."
         note_guide: "Si votre compte n'est pas activé dans les 24 heures, veuillez contacter le responsable de votre département ou l'administration de votre église."
+
+    email_invitation_worship:
+        subject: "Invitation spéciale"
+        church: "L’église"
+        message: "est honorée de pouvoir vous accueillir en tant qu’hôte d’honneur à l’occasion de son programme exceptionnel "
+        dear: "Cher(e)"
+        details: "Détails de l'invitation"
+        guest: "Hôte"
+        organizer: "Église"
+        lead_pastor: "Pasteur.P :"
+        event: "Événement"
+
 
 
     alert_modal:

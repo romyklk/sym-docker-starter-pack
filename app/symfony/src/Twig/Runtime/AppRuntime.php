@@ -2,7 +2,6 @@
 
 namespace App\Twig\Runtime;
 
-use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Extension\RuntimeExtensionInterface;
 
 class AppRuntime implements RuntimeExtensionInterface

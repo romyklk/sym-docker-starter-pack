@@ -121,7 +121,7 @@ class ResetPasswordController extends AbstractController
             return $this->redirectToRoute('app_login');
         }
 
-        return $this->render('reset_password/reset.html.twig', [
+        return $this->render('email_registration_link.html.twig', [
             'resetForm' => $form,
         ]);
     }
