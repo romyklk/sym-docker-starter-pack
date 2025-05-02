@@ -7,10 +7,6 @@ use Twig\Extension\RuntimeExtensionInterface;
 
 class AppRuntime implements RuntimeExtensionInterface
 {
-    public function __construct(private TranslatorInterface $translator)
-    {
-    }
-
     public function calculateSubscriptionProgress(): float
     {
         return max(0, min(100, 10));
