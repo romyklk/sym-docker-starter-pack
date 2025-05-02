@@ -130,47 +130,6 @@
            gap: 1.5rem;
        }
 
-       .dashboard__card {
-           background-color: white;
-           border-radius: var(--dashboard-border-radius);
-           box-shadow: var(--dashboard-shadow);
-           height: 100%;
-           overflow: hidden;
-           transition: var(--dashboard-transition);
-       }
-
-       .dashboard__card:hover {
-           transform: translateY(-3px);
-           box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
-       }
-
-       .dashboard__card-header {
-           display: flex;
-           justify-content: space-between;
-           align-items: center;
-           padding: 1.25rem 1.5rem;
-           border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-       }
-
-       .dashboard__card-title {
-           font-size: 1.15rem;
-           font-weight: 600;
-           margin: 0;
-           display: flex;
-           align-items: center;
-       }
-
-       .dashboard__card-title i {
-           margin-right: 0.75rem;
-           color: var(--dashboard-primary);
-       }
-
-       .dashboard__card-body {
-           padding: 1.5rem;
-           max-height: 350px;
-           overflow-y: auto;
-       }
-
        /* Notification list */
        .dashboard__notification-list {
            list-style: none;
@@ -219,66 +178,6 @@
            display: block;
        }
 
-       /* Todo list */
-       .dashboard__todo-form {
-           margin-bottom: 1rem;
-       }
-
-       .dashboard__todo-list {
-           list-style: none;
-           padding: 0;
-           margin: 0;
-       }
-
-       .dashboard__todo-item {
-           display: flex;
-           align-items: center;
-           padding: 0.75rem;
-           background-color: rgba(0, 0, 0, 0.02);
-           border-radius: 8px;
-           margin-bottom: 0.5rem;
-           transition: var(--dashboard-transition);
-       }
-
-       .dashboard__todo-item:hover {
-           background-color: rgba(0, 0, 0, 0.04);
-       }
-
-       .dashboard__todo-checkbox {
-           display: flex;
-           align-items: center;
-           justify-content: center;
-           width: 24px;
-           height: 24px;
-           border-radius: 50%;
-           margin-right: 0.75rem;
-           cursor: pointer;
-           font-size: 1.25rem;
-           color: var(--text-muted);
-           transition: var(--dashboard-transition);
-       }
-
-       .dashboard__todo-text {
-           flex: 1;
-           font-size: 0.95rem;
-           transition: var(--dashboard-transition);
-       }
-
-       .dashboard__todo-badge {
-           padding: 0.25rem 0.75rem;
-           border-radius: 50px;
-           font-size: 0.75rem;
-           font-weight: 500;
-       }
-
-       .dashboard__todo-item.finished .dashboard__todo-checkbox {
-           color: var(--dashboard-success);
-       }
-
-       .dashboard__todo-item.finished .dashboard__todo-text {
-           text-decoration: line-through;
-           color: var(--text-muted);
-       }
 
        /* Welcome message with profile */
        .dashboard__welcome {

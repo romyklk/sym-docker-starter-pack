@@ -2,6 +2,7 @@
 
 namespace App\Controller\Middle;
 
+use App\Entity\Availability;
 use App\Entity\User;
 use App\Form\AddMemberType;
 use App\Form\ProfilePasswordType;
@@ -16,21 +17,34 @@ use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 
-#[Route('middle/user/profil', name: 'app_middle_user_profil_')]
+#[Route('middle/user/profil/{_locale}', name: 'app_middle_user_profil_', requirements: ['_locale' => 'fr|en'], defaults: ['_locale' => 'fr'])]
 final class UserProfilController extends AbstractController
 {
     public function __construct(
         private readonly UserPasswordHasherInterface $passwordHasher,
         private readonly EntityManagerInterface $entityManager,
         private readonly UserProfilManager $userProfilManager,
-    ) {
-    }
+    ) {}
 
     #[Route('/account/{id}', name: 'account', methods: ['GET', 'POST'])]
     public function myAccount(#[MapEntity] ?User $user = null): Response
     {
+        $currentUser = $user ?? $this->getUser();
+        if (!$currentUser instanceof User) {
+            throw new AccessDeniedException('Utilisateur non authentifié');
+        }
+
+
+
+        // Récupération des disponibilités de l'entité de l'utilisateur
+        $availabilities = $this->userProfilManager->getUserEntiteAvailabilities($currentUser);
+
+        $upcomingEvents = $this->userProfilManager->getUpcomingEventsCount($currentUser);
+
         return $this->render('middle/profil/dashboard.html.twig', [
-            'member' => $user ?? $this->getUser(),
+            'member' => $currentUser,
+            'availabilities' => $availabilities,
+            'upcomingEvents' => $upcomingEvents,
         ]);
     }
 
@@ -152,7 +166,7 @@ final class UserProfilController extends AbstractController
                     $this->entityManager->flush();
                     $this->addFlash('success', 'Votre profil a été mis à jour avec succès');
                 } catch (\Exception $e) {
-                    $this->addFlash('error', 'Une erreur est survenue lors de la mise à jour du profil: '.$e->getMessage());
+                    $this->addFlash('error', 'Une erreur est survenue lors de la mise à jour du profil: ' . $e->getMessage());
                 }
             }
         }
@@ -194,7 +208,7 @@ final class UserProfilController extends AbstractController
                 'imageUrl' => $imageUrl,
             ]);
         } catch (\Exception $e) {
-            $this->addFlash('error', 'Une erreur est survenue: '.$e->getMessage());
+            $this->addFlash('error', 'Une erreur est survenue: ' . $e->getMessage());
 
             return new JsonResponse([
                 'success' => false,
@@ -232,6 +246,32 @@ final class UserProfilController extends AbstractController
             'member' => $user,
             'passwordForm' => $passwordForm,
             'editForm' => $editForm,
+        ]);
+    }
+
+    /**
+     * Affiche les détails d'une disponibilité
+     */
+    #[Route('/account/eventdetail/{availabilityId}', name: 'event_detail', methods: ['GET'])]
+    public function eventDetail(int $availabilityId): Response
+    {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            throw new AccessDeniedException('Utilisateur non authentifié');
+        }
+
+        // On utilise le manager pour récupérer les données
+        $availability = $this->userProfilManager->getAvailabilityDetails($currentUser, $availabilityId);
+
+        if (!$availability) {
+            throw $this->createNotFoundException('Événement non trouvé ou vous n\'avez pas les permissions nécessaires');
+        }
+
+        // On affiche les détails
+        return $this->render('middle/profil/account/_event_detail.html.twig', [
+            'user' => $currentUser,
+            'availability' => $availability,
+ 
         ]);
     }
 }

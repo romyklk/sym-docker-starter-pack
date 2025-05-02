@@ -1,34 +1,64 @@
 {% extends 'base_app.html.twig' %}
 
 {% block title %}
-    {{ 'app.meeting.title'|trans }}
+{{ 'app.meeting.title'|trans }}
+{% endblock %}
+
+{% block stylesheets %}
+{{ parent() }}
+{{ encore_entry_link_tags('meeting') }}
 {% endblock %}
 
 {% block content %}
-    <div class="meeting-container">
-        {{ include('layouts/_flash_messages.html.twig') }}
+<div class="meeting-container">
+    {{ include('layouts/_flash_messages.html.twig') }}
 
+    <div class="d-flex justify-content-between mb-3">
         <h1>{{ 'app.meeting.title'|trans }}</h1>
-
-        <table class="meeting-table">
-            <thead>
-                <tr>
-                    <th>{{ 'app.meeting.date'|trans }}</th>
-                    <th>{{ 'app.meeting.time'|trans }}</th>
-                    <th>{{ 'app.meeting.location'|trans }}</th>
-                    <th>{{ 'app.meeting.agenda'|trans }}</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for meeting in meetings %}
-                    <tr>
-                        <td>{{ meeting.id }}</td>
-                        <td>{{ meeting.id }}</td>
-                        <td>{{ meeting.id }}</td>
-                        <td>{{ meeting.id }}</td>
-                    </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+        <div>
+            <a href="{{ path('app_middle_meeting_new') }}" class="btn btn-primary">
+                <i class="fas fa-plus"></i> {{ 'app.meeting.new'|trans }}
+            </a>
+        </div>
     </div>
+
+    {% if meetings is empty %}
+    <div class="alert alert-info">{{ 'app.meeting.no_meetings'|trans }}</div>
+    {% else %}
+    <table class="meeting-table">
+        <thead>
+            <tr>
+                <th>{{ 'app.meeting.person'|trans }}</th>
+                <th>{{ 'app.meeting.subject'|trans }}</th>
+                <th>{{ 'app.meeting.type'|trans }}</th>
+                <th>{{ 'app.meeting.mode'|trans }}</th>
+                <th>{{ 'app.meeting.status'|trans }}</th>
+                <th>{{ 'app.meeting.actions'|trans }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for meeting in meetings %}
+            <tr>
+                <td>{{ meeting.firstName }} {{ meeting.lastName }}</td>
+                <td>{{ meeting.subject }}</td>
+                <td>{{ ('form.type.' ~ meeting.type.value)|trans }}</td>
+                <td>{{ ('form.mode.' ~ meeting.mode.value)|trans }}</td>
+                <td>{{ ('form.status.' ~ meeting.status.value)|trans }}</td>
+                <td class="meeting-actions">
+                    <a href="{{ path('app_middle_meeting_view', {'id': meeting.id}) }}" class="btn-meeting btn-view">
+                        <i class="fas fa-eye"></i>
+                    </a>
+                    <a href="{{ path('app_middle_meeting_edit', {'id': meeting.id}) }}" class="btn-meeting btn-edit">
+                        <i class="fas fa-edit"></i>
+                    </a>
+                    <a href="{{ path('app_middle_meeting_delete', {'id': meeting.id}) }}" class="btn-meeting btn-delete">
+                        <i class="fas fa-trash"></i>
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+</div>
 {% endblock %}

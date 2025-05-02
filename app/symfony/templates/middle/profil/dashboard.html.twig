@@ -1,8 +1,28 @@
 {% extends 'base_app.html.twig' %}
 
 {% block title %}
-Tableau de bord |
+{{ 'Tableau de bord'|trans }}
+{% endblock %}
+
+{% block stylesheets %}
 {{ parent() }}
+{# templates/base.html.twig #}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fullcalendar/core@6.1.10/main.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fullcalendar/daygrid@6.1.10/main.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fullcalendar/timegrid@6.1.10/main.min.css">
+
+{% endblock %}
+
+{% block javascripts %}
+{{ parent() }}
+<script src="https://cdn.jsdelivr.net/npm/@fullcalendar/core@6.1.10/index.global.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@fullcalendar/daygrid@6.1.10/index.global.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@fullcalendar/interaction@6.1.10/index.global.min.js"></script>
+{% endblock %}
+
+{% block head %}
+{{ parent() }}
+<meta name="user-id" content="{{ app.user.id }}">
 {% endblock %}
 
 {% block content %}
@@ -72,6 +92,7 @@ Tableau de bord |
     <div class="dashboard__content" id="tab-content">
         <!-- Default View (Dashboard) -->
         <div id="default-content">
+
             <!-- Stats Row - Only visible in Dashboard tab -->
             <div class="dashboard__header">
                 <div class="dashboard__stats">
@@ -90,7 +111,9 @@ Tableau de bord |
                             <i class="fa-solid fa-users"></i>
                         </div>
                         <div class="dashboard__stat-content">
-                            <h3 class="dashboard__stat-value">12</h3>
+                            <h3 class="dashboard__stat-value">
+                                {{ upcomingEvents }}
+                            </h3>
                             <p class="dashboard__stat-label">Événements à venir</p>
                         </div>
                     </div>
@@ -100,7 +123,7 @@ Tableau de bord |
                             <i class="fa-solid fa-envelope"></i>
                         </div>
                         <div class="dashboard__stat-content">
-                            <h3 class="dashboard__stat-value">5</h3>
+                            <h3 class="dashboard__stat-value">2</h3>
                             <p class="dashboard__stat-label">Messages non lus</p>
                         </div>
                     </div>
@@ -163,58 +186,8 @@ Tableau de bord |
                     </div>
                 </div>
 
-                <!-- Todo List Card -->
-                <div class="dashboard__card">
-                    <div class="dashboard__card-header">
-                        <h5 class="dashboard__card-title">
-                            <i class="fa-solid fa-list-check"></i>
-                            À faire
-                        </h5>
-                        <button class="btn btn-sm btn-primary rounded-pill" id="add-task">
-                            <i class="fa-solid fa-plus mr-1"></i>Ajouter
-                        </button>
-                    </div>
-                    <div class="dashboard__card-body">
-                        <div class="dashboard__todo-form d-none" id="todo-input">
-                            <div class="input-group mb-3">
-                                <input type="text" class="form-control" placeholder="Nouvelle tâche...">
-                                <div class="input-group-append">
-                                    <button class="btn btn-primary" type="button">Ajouter</button>
-                                </div>
-                            </div>
-                        </div>
-                        <ul class="dashboard__todo-list">
-                            <li class="dashboard__todo-item finished">
-                                <div class="dashboard__todo-checkbox">
-                                    <i class="fa-solid fa-circle-check"></i>
-                                </div>
-                                <span class="dashboard__todo-text">Mettre à jour mon profil</span>
-                                <span class="dashboard__todo-badge badge badge-success">Terminé</span>
-                            </li>
-                            <li class="dashboard__todo-item">
-                                <div class="dashboard__todo-checkbox">
-                                    <i class="fa-regular fa-circle"></i>
-                                </div>
-                                <span class="dashboard__todo-text">Confirmer le rendez-vous du 15 juin</span>
-                                <span class="dashboard__todo-badge badge badge-primary">Aujourd'hui</span>
-                            </li>
-                            <li class="dashboard__todo-item">
-                                <div class="dashboard__todo-checkbox">
-                                    <i class="fa-regular fa-circle"></i>
-                                </div>
-                                <span class="dashboard__todo-text">Répondre aux messages en attente</span>
-                                <span class="dashboard__todo-badge badge badge-warning">Demain</span>
-                            </li>
-                            <li class="dashboard__todo-item">
-                                <div class="dashboard__todo-checkbox">
-                                    <i class="fa-regular fa-circle"></i>
-                                </div>
-                                <span class="dashboard__todo-text">Préparer la réunion générale</span>
-                                <span class="dashboard__todo-badge badge badge-info">20 juin</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
+                {# Intégration du calendrier à partir du fichier partiel #}
+                {{ include('middle/profil/account/_eventcalendar.html.twig') }}
             </div>
         </div>
     </div>
