@@ -192,6 +192,7 @@ final class AvailabilityController extends AbstractController
         #[MapEntity] User $user,
     ): Response {
         $currentUser = $this->getUser();
+
         if (!$currentUser instanceof User) {
             return $this->redirectToRoute('app_login');
         }

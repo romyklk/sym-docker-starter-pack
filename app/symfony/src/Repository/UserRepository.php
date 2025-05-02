@@ -125,21 +125,18 @@ class UserRepository extends ServiceEntityRepository
                 u.phone LIKE :keyword
             )')
             ->setParameter('entite', $entite)
-            ->setParameter('keyword', '%' . $keyword . '%')
+            ->setParameter('keyword', '%'.$keyword.'%')
             ->orderBy($allowedSortFields[$sortBy], $direction);
 
         return $queryBuilder->getQuery();
     }
 
-
     /* availability & meeting */
 
     /**
      * Récupère toutes les disponibilités pour l'entité du membre connecté.
-     * 
+     *
      * @param User $user L'utilisateur connecté
-     * 
-     * @return Query
      */
     public function findAvailabilitiesForUserEntite(User $user): Query
     {
@@ -153,10 +150,10 @@ class UserRepository extends ServiceEntityRepository
     }
 
     /**
-     * Compte le nombre d'événements à venir à partir d'aujourd'hui pour l'entité d'un utilisateur
-     * 
+     * Compte le nombre d'événements à venir à partir d'aujourd'hui pour l'entité d'un utilisateur.
+     *
      * @param User $user L'utilisateur connecté
-     * 
+     *
      * @return int Le nombre d'événements à venir
      */
     public function countUpcomingEventsForUserEntite(User $user): int

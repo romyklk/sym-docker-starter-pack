@@ -21,7 +21,8 @@ final class MeetingController extends AbstractController
     public function __construct(
         private readonly MeetingManager $meetingManager,
         private readonly TranslatorInterface $translator,
-    ) {}
+    ) {
+    }
 
     #[Route(name: 'index', methods: ['GET'])]
     public function index(Request $request): Response

@@ -20,7 +20,8 @@ class UserProfilManager
         private readonly TokenStorageInterface $tokenStorage,
         private readonly AuthorizationCheckerInterface $authChecker,
         private readonly UserRepository $userRepository,
-    ) {}
+    ) {
+    }
 
     public function getCurrentUser(): ?User
     {
@@ -66,24 +67,23 @@ class UserProfilManager
             $this->entityManager->flush();
             $user->setPictureFile(null);
         } catch (\Exception $e) {
-            throw new \Exception('Erreur lors de l\'upload de l\'image: ' . $e->getMessage());
+            throw new \Exception('Erreur lors de l\'upload de l\'image: '.$e->getMessage());
         }
     }
 
     public function getProfilePictureUrl(Request $request, User $user): string
     {
-        return $request->getUriForPath('/uploads/members/' . $user->getPicture());
+        return $request->getUriForPath('/uploads/members/'.$user->getPicture());
     }
-
 
     /* availability & meeting */
 
     /**
-     * Récupère les disponibilités de l'entité du membre connecté
-     * 
+     * Récupère les disponibilités de l'entité du membre connecté.
+     *
      * @param User $user L'utilisateur connecté
-     * 
-     * @return array Les disponibilités sous forme de tableau
+     *
+     * @return array<int, Availability> Les disponibilités sous forme de tableau
      */
     public function getUserEntiteAvailabilities(User $user): array
     {
@@ -98,10 +98,10 @@ class UserProfilManager
     }
 
     /**
-     * Récupère le nombre d'événements à venir à partir d'aujourd'hui
-     * 
+     * Récupère le nombre d'événements à venir à partir d'aujourd'hui.
+     *
      * @param User $user L'utilisateur connecté
-     * 
+     *
      * @return int Le nombre d'événements à venir
      */
     public function getUpcomingEventsCount(User $user): int
@@ -114,11 +114,11 @@ class UserProfilManager
     }
 
     /**
-     * Récupère les détails d'une disponibilité pour un utilisateur
-     * 
-     * @param User $user L'utilisateur connecté
-     * @param int $availabilityId L'ID de la disponibilité
-     * 
+     * Récupère les détails d'une disponibilité pour un utilisateur.
+     *
+     * @param User $user           L'utilisateur connecté
+     * @param int  $availabilityId L'ID de la disponibilité
+     *
      * @return Availability|null La disponibilité si elle existe et est accessible à l'utilisateur
      */
     public function getAvailabilityDetails(User $user, int $availabilityId): ?Availability
@@ -131,9 +131,7 @@ class UserProfilManager
         return $this->entityManager->getRepository(Availability::class)
             ->findOneBy([
                 'id' => $availabilityId,
-                'entite' => $user->getEntite()
+                'entite' => $user->getEntite(),
             ]);
     }
-
-
 }

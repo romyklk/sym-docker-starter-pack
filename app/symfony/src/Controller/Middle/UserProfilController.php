@@ -3,10 +3,14 @@
 namespace App\Controller\Middle;
 
 use App\Entity\Availability;
+use App\Entity\Meeting;
 use App\Entity\User;
 use App\Form\AddMemberType;
+use App\Form\MeetingType;
 use App\Form\ProfilePasswordType;
+use App\Manager\MeetingManager;
 use App\Manager\UserProfilManager;
+use App\Repository\MeetingRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -24,7 +28,10 @@ final class UserProfilController extends AbstractController
         private readonly UserPasswordHasherInterface $passwordHasher,
         private readonly EntityManagerInterface $entityManager,
         private readonly UserProfilManager $userProfilManager,
-    ) {}
+        private readonly MeetingManager $meetingManager,
+    ) {
+        // Toutes les propriétés sont utilisées dans les méthodes de cette classe
+    }
 
     #[Route('/account/{id}', name: 'account', methods: ['GET', 'POST'])]
     public function myAccount(#[MapEntity] ?User $user = null): Response
@@ -33,8 +40,6 @@ final class UserProfilController extends AbstractController
         if (!$currentUser instanceof User) {
             throw new AccessDeniedException('Utilisateur non authentifié');
         }
-
-
 
         // Récupération des disponibilités de l'entité de l'utilisateur
         $availabilities = $this->userProfilManager->getUserEntiteAvailabilities($currentUser);
@@ -166,7 +171,7 @@ final class UserProfilController extends AbstractController
                     $this->entityManager->flush();
                     $this->addFlash('success', 'Votre profil a été mis à jour avec succès');
                 } catch (\Exception $e) {
-                    $this->addFlash('error', 'Une erreur est survenue lors de la mise à jour du profil: ' . $e->getMessage());
+                    $this->addFlash('error', 'Une erreur est survenue lors de la mise à jour du profil: '.$e->getMessage());
                 }
             }
         }
@@ -208,7 +213,7 @@ final class UserProfilController extends AbstractController
                 'imageUrl' => $imageUrl,
             ]);
         } catch (\Exception $e) {
-            $this->addFlash('error', 'Une erreur est survenue: ' . $e->getMessage());
+            $this->addFlash('error', 'Une erreur est survenue: '.$e->getMessage());
 
             return new JsonResponse([
                 'success' => false,
@@ -250,11 +255,14 @@ final class UserProfilController extends AbstractController
     }
 
     /**
-     * Affiche les détails d'une disponibilité
+     * Affiche les détails d'une disponibilité.
      */
-    #[Route('/account/eventdetail/{availabilityId}', name: 'event_detail', methods: ['GET'])]
-    public function eventDetail(int $availabilityId): Response
-    {
+    #[Route('/account/eventdetail/{availabilityId}', name: 'event_detail', methods: ['GET', 'POST'])]
+    public function eventDetail(
+        int $availabilityId,
+        Request $request,
+        MeetingRepository $meetingRepository,
+    ): Response {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
             throw new AccessDeniedException('Utilisateur non authentifié');
@@ -267,11 +275,54 @@ final class UserProfilController extends AbstractController
             throw $this->createNotFoundException('Événement non trouvé ou vous n\'avez pas les permissions nécessaires');
         }
 
+        // Utiliser le MeetingManager pour calculer les places disponibles et réservées
+        $availablePlaces = $this->meetingManager->calculateAvailablePlaces($availability);
+        $reservedPlaces = $this->meetingManager->countReservedPlacesForAvailability($availability);
+
+        // Utiliser le MeetingManager pour déterminer si le formulaire doit être affiché
+        $showForm = $this->meetingManager->shouldShowReservationForm($currentUser, $availability);
+
+        // Utiliser le MeetingManager pour obtenir le message à afficher si le formulaire est caché
+        $formMessage = $this->meetingManager->getReservationFormMessage($currentUser, $availability);
+
+        // Création du formulaire avec le nombre de places disponibles
+        $meeting = new Meeting();
+        $form = $this->createForm(MeetingType::class, $meeting, [
+            'available_places' => $availablePlaces,
+        ]);
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            // Associer les informations de base
+            $meeting->setEntite($currentUser->getEntite());
+            $meeting->setMember($currentUser);
+
+            // Associer cette réservation à l'événement (Availability)
+            $meeting->addAvailability($availability);
+
+            // Créer la réservation
+            $this->meetingManager->create($meeting);
+
+            return $this->redirectToRoute('app_middle_user_profil_event_detail', [
+                'availabilityId' => $availabilityId,
+            ]);
+        }
+
         // On affiche les détails
+        // Récupérer le nombre maximum de places pour l'affichage
+        $maxPlaces = $availability->getMaxMeeting();
+
         return $this->render('middle/profil/account/_event_detail.html.twig', [
             'user' => $currentUser,
             'availability' => $availability,
- 
+            'form' => $form->createView(),
+            'showForm' => $showForm,
+            'formMessage' => $formMessage,
+            'reservedPlaces' => $reservedPlaces,
+            'availablePlaces' => $availablePlaces,
+            'maxPlaces' => $maxPlaces,
+            'isFullyBooked' => (0 === $availablePlaces && null !== $maxPlaces),
         ]);
     }
 }
