@@ -93,4 +93,52 @@ class MeetingRepository extends ServiceEntityRepository
             return false;
         }
     }
+
+    /**
+     * Récupère toutes les réservations d'un utilisateur avec les informations associées.
+     *
+     * @return array<int, Meeting> Tableau de réservations avec les détails
+     */
+    public function getUserMeetingsWithDetails(User $user): array
+    {
+        try {
+            return $this->createQueryBuilder('m')
+                ->select('m', 'a', 'e')
+                ->leftJoin('m.availabilities', 'a')
+                ->leftJoin('m.entite', 'e')
+                ->where('m.member = :userId')
+                ->setParameter('userId', $user->getId())
+                ->orderBy('m.createdAt', 'DESC')
+                ->getQuery()
+                ->getResult();
+        } catch (\Exception $e) {
+            // En cas d'erreur, retourner un tableau vide
+            return [];
+        }
+    }
+
+    /**
+     * Récupère les réservations d'un utilisateur filtrées par statut.
+     *
+     * @param array<int, string> $statuses Liste des statuts à inclure
+     *
+     * @return array<int, Meeting> Tableau de réservations filtrées
+     */
+    public function getUserMeetingsByStatus(User $user, array $statuses = []): array
+    {
+        $qb = $this->createQueryBuilder('m')
+            ->leftJoin('m.availabilities', 'a')
+            ->leftJoin('m.entite', 'e')
+            ->where('m.member = :userId')
+            ->setParameter('userId', $user->getId());
+
+        if (!empty($statuses)) {
+            $qb->andWhere('m.status IN (:statuses)')
+               ->setParameter('statuses', $statuses);
+        }
+
+        return $qb->orderBy('m.createdAt', 'DESC')
+                 ->getQuery()
+                 ->getResult();
+    }
 }

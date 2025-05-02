@@ -1,0 +1,367 @@
+{% extends 'base_app.html.twig' %}
+
+{% block title %}
+{{ 'Mes réservations'|trans }}
+{% endblock %}
+
+{% block body %}
+<div class="dashboard">
+    {{ include('layouts/_flash_messages.html.twig') }}
+
+    <!-- Header Section -->
+    <div class="dashboard__header">
+        <h1 class="dashboard__title">Mes réservations</h1>
+        <a href="{{ path('app_middle_user_profil_account') }}" class="dashboard__btn dashboard__btn--secondary">
+            <i class="fa-solid fa-arrow-left"></i> Retour au tableau de bord
+        </a>
+    </div>
+
+    <!-- Meetings Content -->
+    <div class="dashboard__content">
+        <!-- Filters -->
+        <div class="dashboard__filters mb-4">
+            <div class="dashboard__filter-group">
+                <label class="dashboard__filter-label">Filtrer par statut:</label>
+                <div class="dashboard__filter-buttons">
+                    <button class="dashboard__filter-btn active" data-filter="all">Tous</button>
+                    <button class="dashboard__filter-btn" data-filter="in_progress">En cours</button>
+                    <button class="dashboard__filter-btn" data-filter="archived">Archivés</button>
+                    <button class="dashboard__filter-btn" data-filter="canceled">Annulés</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Meetings List -->
+        <div class="dashboard__meetings-container">
+            {% if userMeetings is empty %}
+                <div class="dashboard__empty-state">
+                    <i class="fa-solid fa-calendar-xmark dashboard__empty-icon"></i>
+                    <p class="dashboard__empty-text">Vous n'avez aucune réservation pour le moment.</p>
+                    <a href="#" class="dashboard__btn dashboard__btn--primary">Découvrir les événements</a>
+                </div>
+            {% else %}
+                <div class="dashboard__meetings-grid">
+                    {% for meeting in userMeetings %}
+                        {% set availability = meeting.availabilities.first %}
+                        <div class="dashboard__meeting-card" data-status="{{ meeting.status.value }}">
+                            <div class="dashboard__meeting-card-header">
+                                <span class="dashboard__meeting-status dashboard__meeting-status--{{ meeting.status.value }}">
+                                    {% if meeting.status and translator is defined %}
+                                        {{ meeting.status.trans(translator) }}
+                                    {% elseif meeting.status %}
+                                        {% if meeting.status.value == 'in_progress' %}
+                                            En cours
+                                        {% elseif meeting.status.value == 'archived' %}
+                                            Archivé
+                                        {% elseif meeting.status.value == 'canceled' %}
+                                            Annulé
+                                        {% else %}
+                                            {{ meeting.status.value|capitalize }}
+                                        {% endif %}
+                                    {% endif %}
+                                </span>
+                                <span class="dashboard__meeting-date">
+                                    {% if availability %}
+                                        {{ availability.dateStart ? availability.dateStart|date('d/m/Y H:i') : 'Date non définie' }}
+                                    {% else %}
+                                        Date non définie
+                                    {% endif %}
+                                </span>
+                            </div>
+                            <div class="dashboard__meeting-card-body">
+                                <h3 class="dashboard__meeting-card-title">
+                                    {% if meeting.type and translator is defined %}
+                                        {{ meeting.type.trans(translator) }}
+                                    {% elseif meeting.type %}
+                                        {{ meeting.type.value|capitalize }}
+                                    {% else %}
+                                        Rendez-vous
+                                    {% endif %}
+                                </h3>
+                                <div class="dashboard__meeting-info">
+                                    <div class="dashboard__meeting-info-item">
+                                        <i class="fa-solid {% if meeting.mode.value == 'visio' %}fa-video{% elseif meeting.mode.value == 'telephone' %}fa-phone{% else %}fa-person{% endif %}"></i>
+                                        <span>
+                                            {% if meeting.mode and translator is defined %}
+                                                {{ meeting.mode.trans(translator) }}
+                                            {% elseif meeting.mode %}
+                                                {% if meeting.mode.value == 'visio' %}
+                                                    Visioconférence
+                                                {% elseif meeting.mode.value == 'telephone' %}
+                                                    Téléphone
+                                                {% elseif meeting.mode.value == 'presentiel' %}
+                                                    Présentiel
+                                                {% else %}
+                                                    {{ meeting.mode.value|capitalize }}
+                                                {% endif %}
+                                            {% endif %}
+                                        </span>
+                                    </div>
+                                    <div class="dashboard__meeting-info-item">
+                                        <i class="fa-solid fa-users"></i>
+                                        <span>{{ meeting.numberOfPeople }} personne(s)</span>
+                                    </div>
+                                    {% if meeting.entite %}
+                                        <div class="dashboard__meeting-info-item">
+                                            <i class="fa-solid fa-building"></i>
+                                            <span>{{ meeting.entite.name }}</span>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                                {% if meeting.subject %}
+                                    <div class="dashboard__meeting-subject">
+                                        <h4>Sujet:</h4>
+                                        <p>{{ meeting.subject }}</p>
+                                    </div>
+                                {% endif %}
+                                {% if meeting.description %}
+                                    <div class="dashboard__meeting-description">
+                                        <h4>Description:</h4>
+                                        <p>{{ meeting.description }}</p>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="dashboard__meeting-card-footer">
+                                {% if meeting.status.value != 'canceled' and meeting.status.value != 'archived' %}
+                                    <form method="post" action="{{ path('app_middle_user_profil_cancel_meeting', {id: meeting.id}) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir annuler cette réservation ?');">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('cancel_meeting_' ~ meeting.id) }}">
+                                        <button type="submit" class="dashboard__btn dashboard__btn--danger">
+                                            <i class="fa-solid fa-times"></i> Annuler la réservation
+                                        </button>
+                                    </form>
+                                {% endif %}
+                                {% if availability %}
+                                    <a href="{{ path('app_middle_user_profil_event_detail', {id: availability.id}) }}" class="dashboard__btn dashboard__btn--secondary">
+                                        <i class="fa-solid fa-eye"></i> Voir l'événement
+                                    </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block stylesheets %}
+{{ parent() }}
+<style>
+    /* Meeting Card Styles */
+    .dashboard__meetings-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px;
+    }
+
+    .dashboard__meeting-card {
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .dashboard__meeting-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    }
+
+    .dashboard__meeting-card-header {
+        padding: 15px;
+        background-color: #f8f9fa;
+        border-bottom: 1px solid #e9ecef;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .dashboard__meeting-card-body {
+        padding: 20px;
+    }
+
+    .dashboard__meeting-card-footer {
+        padding: 15px;
+        border-top: 1px solid #e9ecef;
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .dashboard__meeting-card-title {
+        font-size: 1.25rem;
+        margin-bottom: 15px;
+        color: #333;
+    }
+
+    .dashboard__meeting-info {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 15px;
+    }
+
+    .dashboard__meeting-info-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.9rem;
+        color: #555;
+    }
+
+    .dashboard__meeting-status {
+        display: inline-flex;
+        align-items: center;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+
+    .dashboard__meeting-status--in_progress {
+        background-color: #e3f2fd;
+        color: #0d47a1;
+    }
+
+    .dashboard__meeting-status--archived {
+        background-color: #e0f2f1;
+        color: #004d40;
+    }
+
+    .dashboard__meeting-status--canceled {
+        background-color: #ffebee;
+        color: #b71c1c;
+    }
+
+    .dashboard__meeting-date {
+        font-size: 0.85rem;
+        color: #666;
+    }
+
+    .dashboard__meeting-subject,
+    .dashboard__meeting-description {
+        margin-top: 15px;
+        padding-top: 15px;
+        border-top: 1px solid #eee;
+    }
+
+    .dashboard__meeting-subject h4,
+    .dashboard__meeting-description h4 {
+        font-size: 0.9rem;
+        color: #666;
+        margin-bottom: 5px;
+    }
+
+    .dashboard__meeting-subject p,
+    .dashboard__meeting-description p {
+        font-size: 0.95rem;
+        color: #333;
+        margin: 0;
+    }
+
+    /* Filter Styles */
+    .dashboard__filters {
+        background-color: #fff;
+        padding: 15px;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+
+    .dashboard__filter-group {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .dashboard__filter-label {
+        font-weight: 600;
+        margin: 0;
+    }
+
+    .dashboard__filter-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .dashboard__filter-btn {
+        background-color: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 20px;
+        padding: 6px 15px;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .dashboard__filter-btn:hover {
+        background-color: #e9ecef;
+    }
+
+    .dashboard__filter-btn.active {
+        background-color: #4a6cf7;
+        color: white;
+        border-color: #4a6cf7;
+    }
+
+    /* Empty State */
+    .dashboard__empty-state {
+        text-align: center;
+        padding: 50px 20px;
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .dashboard__empty-icon {
+        font-size: 3rem;
+        color: #ccc;
+        margin-bottom: 20px;
+    }
+
+    .dashboard__empty-text {
+        font-size: 1.1rem;
+        color: #666;
+        margin-bottom: 20px;
+    }
+</style>
+{% endblock %}
+
+{% block javascripts %}
+{{ parent() }}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Filter functionality
+    const filterButtons = document.querySelectorAll('.dashboard__filter-btn');
+    const meetingCards = document.querySelectorAll('.dashboard__meeting-card');
+
+    filterButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            // Remove active class from all buttons
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+
+            // Add active class to clicked button
+            this.classList.add('active');
+
+            const filter = this.getAttribute('data-filter');
+
+            // Show/hide cards based on filter
+            meetingCards.forEach(card => {
+                if (filter === 'all') {
+                    card.style.display = 'block';
+                } else {
+                    const cardStatus = card.getAttribute('data-status');
+                    if (cardStatus === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                }
+            });
+        });
+    });
+});
+</script>
+{% endblock %}

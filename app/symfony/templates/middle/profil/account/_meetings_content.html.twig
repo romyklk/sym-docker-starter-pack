@@ -1,0 +1,872 @@
+{# Template partiel pour l'affichage des réservations dans l'onglet du tableau de bord - Design inspiré de l'image de référence #}
+<div class="dashboard__meetings-container">
+    <div class="dashboard__meetings-header">
+        <div class="d-flex justify-content-between align-items-center flex-wrap mb-3">
+            <h4 class="mb-0">{{ 'meetings.my_meetings'|trans }}</h4>
+            <div class="dashboard__filter-pills" data-controller="filter-tabs">
+                <button class="dashboard__filter-pill active" data-filter="all" data-action="filter-tabs#filter">{{ 'meetings.filter.all'|trans }}</button>
+                <button class="dashboard__filter-pill" data-filter="in_progress" data-action="filter-tabs#filter">{{ 'meetings.filter.in_progress'|trans }}</button>
+                <button class="dashboard__filter-pill" data-filter="archived" data-action="filter-tabs#filter">{{ 'meetings.filter.archived'|trans }}</button>
+                <button class="dashboard__filter-pill" data-filter="canceled" data-action="filter-tabs#filter">{{ 'meetings.filter.canceled'|trans }}</button>
+            </div>
+        </div>
+    </div>
+
+    {% if userMeetings is empty %}
+        <div class="dashboard__empty-state">
+            <div class="dashboard__empty-icon">
+                <i class="fas fa-calendar-alt"></i>
+            </div>
+            <div class="dashboard__empty-text">
+                Vous n'avez aucune réservation pour le moment.
+            </div>
+        </div>
+    {% else %}
+        <div class="dashboard__event-cards">
+            {% for meeting in userMeetings %}
+                <div class="dashboard__event-card" data-status="{{ meeting.status.value }}">
+                    <div class="dashboard__event-card-date">
+                        {% if meeting.availabilities|length > 0 %}
+                            {% set availability = meeting.availabilities.first %}
+                            <div class="dashboard__event-date-block">
+                                <div class="dashboard__event-month">{{ availability.dateStart|date('M')|capitalize }}</div>
+                                <div class="dashboard__event-day">{{ availability.dateStart|date('d') }}</div>
+                                <div class="dashboard__event-weekday">{{ availability.dateStart|date('D')|capitalize }}</div>
+                            </div>
+                        {% else %}
+                            <div class="dashboard__event-date-block dashboard__event-date-block--empty">
+                                <i class="fas fa-calendar"></i>
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="dashboard__event-card-content">
+                        <div class="dashboard__event-card-header">
+                            <h5 class="dashboard__event-title">
+                                {% if meeting.type is defined %}
+                                    {{ meeting.type.value|capitalize }}
+                                {% else %}
+                                    Rendez-vous
+                                {% endif %}
+                            </h5>
+                            {% if meeting.availabilities|length > 0 %}
+                                {% set availability = meeting.availabilities.first %}
+                                <div class="dashboard__event-time">
+                                    <i class="far fa-clock"></i>
+                                    {{ availability.dateStart|date('H:i') }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="dashboard__event-location">
+                            <i class="fas {% if meeting.mode.value == 'telephone' %}fa-phone{% elseif meeting.mode.value == 'visio' %}fa-video{% else %}fa-map-marker-alt{% endif %}"></i>
+                            {% if meeting.mode is defined %}
+                                {% if meeting.mode.value == 'visio' %}
+                                    Visioconférence
+                                {% elseif meeting.mode.value == 'telephone' %}
+                                    Téléphone
+                                {% elseif meeting.mode.value == 'presentiel' %}
+                                    Présentiel
+                                {% else %}
+                                    {{ meeting.mode.value|capitalize }}
+                                {% endif %}
+                            {% endif %}
+                        </div>
+                        {% if meeting.entite is defined and meeting.entite %}
+                            <div class="dashboard__event-entity">
+                                <i class="fas fa-building"></i>
+                                {{ meeting.entite.name }}
+                            </div>
+                        {% endif %}
+
+                        <div class="dashboard__event-subject">
+                            {{ meeting.subject|word_limit(5) }}
+                        </div>
+
+                        <div class="dashboard__event-footer">
+                            <div class="dashboard__event-status dashboard__event-status--{{ meeting.status.value }}">
+                                <i class="fas {% if meeting.status.value == 'in_progress' %}fa-clock
+                                                                                                                                                {% elseif meeting.status.value == 'confirmed' %}fa-check
+                                                                                                                                                {% elseif meeting.status.value == 'pending' %}fa-hourglass-half
+                                                                                                                                                {% elseif meeting.status.value == 'archived' %}fa-archive
+                                                                                                                                                {% else %}fa-times-circle{% endif %}"></i>
+                                {% if meeting.status.value == 'in_progress' %}
+                                    En cours
+                                {% elseif meeting.status.value == 'confirmed' %}
+                                    Confirmé
+                                {% elseif meeting.status.value == 'pending' %}
+                                    En attente
+                                {% elseif meeting.status.value == 'archived' %}
+                                    Archivé
+                                {% elseif meeting.status.value == 'canceled' %}
+                                    Annulé
+                                {% else %}
+                                    {{ meeting.status.value|capitalize }}
+                                {% endif %}
+                            </div>
+
+                            <div class="dashboard__event-actions">
+                                {% if meeting.status.value == 'in_progress' and can_cancel_meeting(meeting) %}
+                                    <form method="post" action="{{ path('app_middle_user_profil_cancel_meeting', {id: meeting.id}) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir annuler cette réservation ?')">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('cancel_meeting_' ~ meeting.id) }}">
+                                        <button type="submit" class="dashboard__event-btn dashboard__event-btn--cancel" title="Annuler">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </form>
+                                {% endif %}
+                                <button type="button" class="dashboard__event-btn dashboard__event-btn--details" popovertarget="meetingPopover{{ meeting.id }}" title="Détails">
+                                    <i class="fas fa-info-circle"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Popover pour les détails de la réservation -->
+                <div id="meetingPopover{{ meeting.id }}" class="dashboard__meeting-popover" popover>
+                    <div class="dashboard__meeting-popover-header">
+                        <h5 class="dashboard__meeting-popover-title">{{ 'meeting.details_title'|trans }}</h5>
+                        <button type="button" class="dashboard__meeting-popover-close" popovertarget="meetingPopover{{ meeting.id }}" popovertargetaction="hide">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="dashboard__meeting-popover-body">
+                        <div class="dashboard__meeting-popover-content">
+                            <div class="dashboard__meeting-popover-status dashboard__meeting-popover-status--{{ meeting.status.value }}">
+                                <i class="fas {% if meeting.status.value == 'in_progress' %}fa-clock
+                                                {% elseif meeting.status.value == 'confirmed' %}fa-check
+                                                {% elseif meeting.status.value == 'pending' %}fa-hourglass-half
+                                                {% elseif meeting.status.value == 'archived' %}fa-archive
+                                                {% else %}fa-times-circle{% endif %}"></i>
+                                {% if meeting.status.value == 'in_progress' %}
+                                    En cours
+                                {% elseif meeting.status.value == 'confirmed' %}
+                                    Confirmé
+                                {% elseif meeting.status.value == 'pending' %}
+                                    En attente
+                                {% elseif meeting.status.value == 'archived' %}
+                                    Archivé
+                                {% elseif meeting.status.value == 'canceled' %}
+                                    Annulé
+                                {% else %}
+                                    {{ meeting.status.value|capitalize }}
+                                {% endif %}
+                            </div>
+
+                            <div class="dashboard__meeting-popover-info">
+                                <div class="dashboard__meeting-popover-row">
+                                    <i class="fas fa-tag"></i>
+                                    <strong>{{ meeting.type|trans }}</strong>
+                                </div>
+
+                                <div class="dashboard__meeting-popover-row">
+                                    <i class="fas {% if meeting.mode.value == 'telephone' %}fa-phone{% elseif meeting.mode.value == 'visio' %}fa-video{% else %}fa-map-marker-alt{% endif %}"></i>
+                                    {% if meeting.mode is defined %}
+                                        {% if meeting.mode.value == 'visio' %}
+                                            Visioconférence
+                                        {% elseif meeting.mode.value == 'telephone' %}
+                                            Téléphone
+                                        {% elseif meeting.mode.value == 'presentiel' %}
+                                            Présentiel
+                                        {% else %}
+                                            {{ meeting.mode.value|capitalize }}
+                                        {% endif %}
+                                    {% endif %}
+                                </div>
+
+                                {% if meeting.entite is defined and meeting.entite %}
+                                    <div class="dashboard__meeting-popover-row">
+                                        <i class="fas fa-building"></i>
+                                        {{ meeting.entite.name }}
+                                    </div>
+                                {% endif %}
+
+                                <div class="dashboard__meeting-popover-row">
+                                    <i class="fas fa-users"></i>
+                                    {{ meeting.numberOfPeople }}
+                                    {{ 'meeting.people'|trans }}
+                                </div>
+
+                                {% if meeting.availabilities|length > 0 %}
+                                    {% set availability = meeting.availabilities.first %}
+                                    <div class="dashboard__meeting-popover-row">
+                                        <i class="far fa-calendar-alt"></i>
+                                        {{ availability.dateStart|date('d/m/Y') }}
+                                    </div>
+
+                                    <div class="dashboard__meeting-popover-row">
+                                        <i class="far fa-clock"></i>
+                                        {{ availability.dateStart|date('H:i') }}
+                                        {% if availability.dateEnd %}
+                                            -
+                                            {{ availability.dateEnd|date('H:i') }}
+                                        {% endif %}
+                                    </div>
+                                {% endif %}
+                            </div>
+
+                            <div class="dashboard__meeting-popover-section">
+                                <h6>{{ 'meeting.subject'|trans }}</h6>
+                                <p>{{ meeting.subject|default('N/A') }}</p>
+                            </div>
+
+                            {% if meeting.description %}
+                                <div class="dashboard__meeting-popover-section">
+                                    <h6>{{ 'meeting.description'|trans }}</h6>
+                                    <p>{{ meeting.description|nl2br }}</p>
+                                </div>
+                            {% endif %}
+
+                            {% if meeting.availabilities|length > 0 %}
+                                {% set availability = meeting.availabilities.first %}
+                                <div class="dashboard__meeting-popover-section">
+                                    <a href="{{ path('app_middle_user_profil_event_detail', {availabilityId: availability.id}) }}" class="dashboard__meeting-popover-link">
+                                        <i class="fas fa-calendar-alt"></i>
+                                        Voir l'événement
+                                    </a>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>
+
+<style>
+    /* Styles pour le design inspiré de l'image de référence */
+    .dashboard__meetings-container {
+        padding: 0;
+        margin: 10px;
+    }
+
+    .dashboard__meetings-header {
+        margin-bottom: 20px;
+    }
+
+    /* Filtres en pilules */
+    .dashboard__filter-pills {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+    }
+
+    .dashboard__filter-pill {
+        background: none;
+        border: 1px solid var(--gray-light);
+        padding: 8px 20px;
+        border-radius: 30px;
+        font-size: 0.85rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        color: var(--gray-dark);
+        font-weight: 500;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .dashboard__filter-pill:hover {
+        border-color: var(--primary);
+        color: var(--primary);
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .dashboard__filter-pill.active {
+        background-color: var(--primary);
+        color: white;
+        border-color: var(--primary);
+        box-shadow: 0 3px 8px rgba(158, 109, 224, 0.3);
+    }
+
+    /* Cartes d'événements */
+    .dashboard__event-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        max-width: 1200px;
+        margin: 0 auto;
+        gap: 24px;
+    }
+
+    @media(min-width: 992px) {
+        .dashboard__event-cards {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    .dashboard__event-card {
+        display: flex;
+        background-color: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        height: 100%;
+        border: 1px solid var(--gray-light);
+    }
+
+    .dashboard__event-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Bloc de date avec couleurs selon statut */
+    .dashboard__event-card-date {
+        width: 80px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .dashboard__event-card[data-status="in_progress"] .dashboard__event-card-date {
+        background-color: rgba(102, 16, 242, 0.1);
+        border-right: 1px solid var(--indigo);
+    }
+
+    .dashboard__event-card[data-status="confirmed"] .dashboard__event-card-date {
+        background-color: rgba(32, 201, 151, 0.1);
+        border-right: 1px solid var(--teal);
+    }
+
+    .dashboard__event-card[data-status="pending"] .dashboard__event-card-date {
+        background-color: rgba(4, 199, 224, 0.1);
+        border-right: 1px solid var(--info);
+    }
+
+    .dashboard__event-card[data-status="archived"] .dashboard__event-card-date {
+        background-color: rgba(52, 58, 64, 0.1);
+        border-right: 1px solid var(--gray-dark);
+    }
+
+    .dashboard__event-card[data-status="canceled"] .dashboard__event-card-date {
+        background-color: rgba(254, 84, 97, 0.1);
+        border-right: 1px solid var(--danger);
+    }
+
+    .dashboard__event-date-block {
+        text-align: center;
+        padding: 15px 0;
+        width: 100%;
+    }
+
+    .dashboard__event-month {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        color: var(--primary);
+        font-weight: 600;
+        margin-bottom: 4px;
+        letter-spacing: 1px;
+    }
+
+    .dashboard__event-card[data-status="archived"] .dashboard__event-month {
+        color: var(--gray);
+    }
+
+    .dashboard__event-card[data-status="canceled"] .dashboard__event-month {
+        color: var(--danger);
+    }
+
+    .dashboard__event-day {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #31343d;
+        line-height: 1;
+        margin-bottom: 4px;
+    }
+
+    .dashboard__event-card[data-status="canceled"] .dashboard__event-day {
+        text-decoration: line-through;
+    }
+
+    .dashboard__event-weekday {
+        font-size: 0.75rem;
+        color: #6c757d;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .dashboard__event-date-block--empty {
+        font-size: 1.5rem;
+        color: var(--gray);
+        padding: 30px 0;
+    }
+
+    /* Contenu de la carte */
+    .dashboard__event-card-content {
+        flex-grow: 1;
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .dashboard__event-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 12px;
+        border-bottom: 1px solid var(--gray-light);
+        padding-bottom: 12px;
+    }
+
+    .dashboard__event-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--dark);
+        margin: 0;
+        padding-right: 10px;
+    }
+
+    .dashboard__event-card[data-status="canceled"] .dashboard__event-title {
+        color: var(--gray);
+    }
+
+    .dashboard__event-time {
+        font-size: 0.85rem;
+        color: var(--primary);
+        white-space: nowrap;
+        font-weight: 500;
+    }
+
+    .dashboard__event-card[data-status="canceled"] .dashboard__event-time {
+        color: var(--gray);
+        text-decoration: line-through;
+    }
+
+    .dashboard__event-location {
+        font-size: 0.85rem;
+        color: var(--gray-dark);
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .dashboard__event-location i {
+        color: var(--secondary);
+    }
+
+    .dashboard__event-card[data-status="canceled"] .dashboard__event-location {
+        color: var(--gray);
+    }
+
+    .dashboard__event-card[data-status="canceled"] .dashboard__event-location i {
+        color: var(--gray);
+    }
+
+    .dashboard__event-entity {
+        font-size: 0.85rem;
+        color: var(--gray-dark);
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 500;
+    }
+
+    .dashboard__event-entity i {
+        color: var(--info);
+    }
+
+    .dashboard__event-card[data-status="canceled"] .dashboard__event-entity {
+        color: var(--gray);
+    }
+
+    .dashboard__event-card[data-status="canceled"] .dashboard__event-entity i {
+        color: var(--gray);
+    }
+
+    .dashboard__event-subject {
+        font-size: 0.9rem;
+        color: var(--dark);
+        margin-bottom: 15px;
+        flex-grow: 1;
+        line-height: 1.5;
+    }
+
+    .dashboard__event-card[data-status="canceled"] .dashboard__event-subject {
+        color: var(--gray);
+        font-style: italic;
+    }
+
+    /* Pied de carte */
+    .dashboard__event-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: auto;
+        padding-top: 12px;
+        border-top: 1px solid var(--gray-light);
+    }
+
+    .dashboard__event-status {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        border-radius: 20px;
+        padding: 4px 10px;
+    }
+
+    .dashboard__event-status--in_progress {
+        color: var(--indigo);
+        background-color: rgba(102, 16, 242, 0.1);
+    }
+
+    .dashboard__event-status--confirmed {
+        color: var(--teal);
+        background-color: rgba(32, 201, 151, 0.1);
+    }
+
+    .dashboard__event-status--pending {
+        color: var(--info);
+        background-color: rgba(4, 199, 224, 0.1);
+    }
+
+    .dashboard__event-status--archived {
+        color: var(--gray-dark);
+        background-color: rgba(52, 58, 64, 0.1);
+    }
+
+    .dashboard__event-status--canceled {
+        color: var(--danger);
+        background-color: rgba(254, 84, 97, 0.1);
+    }
+
+    .dashboard__event-actions {
+        display: flex;
+        gap: 10px;
+    }
+
+    .dashboard__event-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        font-size: 0.9rem;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .dashboard__event-btn--cancel {
+        background-color: var(--white);
+        color: var(--danger);
+        border: 1px solid var(--danger);
+    }
+
+    .dashboard__event-btn--cancel:hover {
+        background-color: var(--danger);
+        color: var(--white);
+    }
+
+    .dashboard__event-btn--details {
+        background-color: var(--primary);
+        color: var(--white);
+    }
+
+    .dashboard__event-btn--details:hover {
+        background-color: var(--indigo);
+        opacity: 0.9;
+    }
+
+    /* Popover de détails */
+    .dashboard__meeting-popover {
+        min-width: 500px;
+        max-width: 600px;
+        width: 90%;
+        background-color: var(--white);
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        border: 1px solid var(--gray-light);
+        z-index: 1000;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        max-height: 85vh;
+        overflow-y: auto;
+        animation: popoverFadeIn 0.3s ease-out;
+    }
+
+    @keyframes popoverFadeIn {
+        from {
+            opacity: 0;
+            transform: translate(-50%, -48%);
+        }
+        to {
+            opacity: 1;
+            transform: translate(-50%, -50%);
+        }
+    }
+
+    .dashboard__meeting-popover-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 25px;
+        border-bottom: 1px solid var(--gray-light);
+        background-color: var(--primary-light);
+        border-top-left-radius: 12px;
+        border-top-right-radius: 12px;
+    }
+
+    .dashboard__meeting-popover-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--primary);
+        margin: 0;
+        letter-spacing: 0.5px;
+    }
+
+    .dashboard__meeting-popover-close {
+        background: none;
+        border: none;
+        font-size: 1.1rem;
+        color: var(--primary);
+        cursor: pointer;
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        transition: all 0.2s ease;
+        background-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .dashboard__meeting-popover-close:hover {
+        background-color: rgba(255, 255, 255, 0.8);
+        color: var(--indigo);
+        transform: rotate(90deg);
+    }
+
+    .dashboard__meeting-popover-body {
+        padding: 25px;
+    }
+
+    .dashboard__meeting-popover-content {
+        padding: 0;
+    }
+
+    .dashboard__meeting-popover-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 16px;
+        border-radius: 30px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 20px;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .dashboard__meeting-popover-status--in_progress {
+        background-color: rgba(102, 16, 242, 0.1);
+        color: var(--indigo);
+    }
+
+    .dashboard__meeting-popover-status--confirmed {
+        background-color: rgba(32, 201, 151, 0.1);
+        color: var(--teal);
+    }
+
+    .dashboard__meeting-popover-status--pending {
+        background-color: rgba(4, 199, 224, 0.1);
+        color: var(--info);
+    }
+
+    .dashboard__meeting-popover-status--archived {
+        background-color: rgba(52, 58, 64, 0.1);
+        color: var(--gray-dark);
+    }
+
+    .dashboard__meeting-popover-status--canceled {
+        background-color: rgba(254, 84, 97, 0.1);
+        color: var(--danger);
+    }
+
+    .dashboard__meeting-popover-info {
+        margin-bottom: 25px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        background-color: var(--light);
+        padding: 20px;
+        border-radius: 10px;
+    }
+
+    .dashboard__meeting-popover-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 5px;
+        font-size: 0.95rem;
+        padding: 8px 0;
+    }
+
+    .dashboard__meeting-popover-row i {
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary);
+        background-color: var(--primary-light);
+        border-radius: 50%;
+        font-size: 0.8rem;
+    }
+
+    .dashboard__meeting-popover-section {
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 1px solid var(--gray-light);
+    }
+
+    .dashboard__meeting-popover-section h6 {
+        font-size: 1rem;
+        font-weight: 600;
+        margin-bottom: 12px;
+        color: var(--primary);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .dashboard__meeting-popover-section h6::before {
+        content: '';
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        background-color: var(--primary);
+        border-radius: 50%;
+    }
+
+    .dashboard__meeting-popover-section p {
+        font-size: 0.95rem;
+        color: var(--gray-dark);
+        line-height: 1.6;
+        margin: 0;
+        padding: 0 0 0 16px;
+    }
+
+    .dashboard__meeting-popover-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 12px 24px;
+        background-color: var(--primary);
+        color: var(--white);
+        border-radius: 30px;
+        font-size: 1rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(158, 109, 224, 0.4);
+        margin-top: 10px;
+        width: 100%;
+        text-align: center;
+        letter-spacing: 0.5px;
+    }
+
+    .dashboard__meeting-popover-link:hover {
+        background-color: var(--indigo);
+        transform: translateY(-3px);
+        box-shadow: 0 6px 15px rgba(158, 109, 224, 0.5);
+    }
+
+    .dashboard__meeting-popover-link i {
+        font-size: 1.1rem;
+    }
+
+    /* État vide */
+    .dashboard__empty-state {
+        text-align: center;
+        padding: 50px 20px;
+        background-color: var(--white);
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        border: 1px solid var(--gray-light);
+        max-width: 500px;
+        margin: 30px auto;
+    }
+
+    .dashboard__empty-icon {
+        font-size: 4rem;
+        color: var(--primary);
+        margin-bottom: 20px;
+        opacity: 0.7;
+    }
+
+    .dashboard__empty-text {
+        font-size: 1.1rem;
+        color: var(--gray-dark);
+        margin-bottom: 25px;
+        font-weight: 500;
+    }
+
+    .dashboard__empty-state .btn {
+        background-color: var(--primary);
+        color: var(--white);
+        border: none;
+        padding: 10px 20px;
+        border-radius: 30px;
+        font-weight: 500;
+        box-shadow: 0 3px 8px rgba(158, 109, 224, 0.3);
+        transition: all 0.2s ease;
+    }
+
+    .dashboard__empty-state .btn:hover {
+        background-color: var(--indigo);
+        box-shadow: 0 5px 12px rgba(158, 109, 224, 0.4);
+    }
+
+    /* Responsive */
+    @media(max-width: 768px) {
+        .dashboard__event-cards {
+            grid-template-columns: 1fr;
+        }
+
+        .dashboard__event-card-header {
+            flex-direction: column;
+        }
+
+        .dashboard__event-time {
+            margin-top: 5px;
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () { // Filter functionality
+const filterPills = document.querySelectorAll('.dashboard__filter-pill');
+const eventCards = document.querySelectorAll('.dashboard__event-card');
+
+filterPills.forEach(pill => {
+pill.addEventListener('click', function () { // Remove active class from all pills
+filterPills.forEach(p => p.classList.remove('active'));
+
+// Add active class to clicked pill
+this.classList.add('active');
+
+const filter = this.getAttribute('data-filter');
+
+// Show/hide meetings based on filter
+eventCards.forEach(card => {
+const status = card.getAttribute('data-status');
+
+if (filter === 'all' || status === filter) {
+card.style.display = 'flex';
+} else {
+card.style.display = 'none';
+}
+});
+});
+});
+});
+</script>

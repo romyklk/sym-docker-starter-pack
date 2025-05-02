@@ -248,10 +248,6 @@
             transition: var(--transition-fast);
         }
 
-        .dashboard__profil-event__metadata-item:hover {
-            transform: translateX(5px);
-        }
-
         button.btn.dashboard__profil-event__btn.dashboard__profil-event__btn--primary {
             color: var(--white);
         }
@@ -302,7 +298,6 @@
         }
 
         .dashboard__profil-event__btn--primary:hover {
-            transform: translateY(-3px);
             box-shadow: var(--shadow-md);
         }
 
@@ -314,7 +309,6 @@
 
         .dashboard__profil-event__btn--secondary:hover {
             background-color: var(--gray-bg);
-            transform: translateY(-3px);
             box-shadow: var(--shadow-md);
         }
 
@@ -507,19 +501,31 @@
 {% endblock %}
 
 {% block content %}
-    <div
-        class="container py-4">
+    <div class="container py-4">
+        <div class="d-flex justify-content-end mb-3">
+            <a href="{{ path('app_middle_user_profil_account', {id: user.id}) }}" class="dashboard__profil-event__btn dashboard__profil-event__btn--secondary">
+                <i class="fas fa-arrow-left me-2"></i>
+                Retour aux événements
+            </a>
+        </div>
         <!-- Hero Section -->
         <div class="dashboard__profil-event__hero" style="background: linear-gradient(135deg, {{ availability.color }} 0%, {{ availability.color|replace({'#': '#4'}) }} 100%);">
             <div class="container">
                 <div class="row justify-content-center">
                     <div class="col-md-8">
-                        <span class="dashboard__profil-event__badge" style="background-color: {{ availability.color }};">
-                            <i class="fas fa-users me-1"></i>
-                            Limité
-                            {{ availability.maxMeeting }}
-                            participants
-                        </span>
+                        {% if availablePlaces is not null and availablePlaces <= 0 %}
+                            <span class="dashboard__profil-event__badge" style="background-color: #dc3545;">
+                                <i class="fas fa-ban me-1"></i>
+                                COMPLET
+                            </span>
+                        {% else %}
+                            <span class="dashboard__profil-event__badge" style="background-color: {{ availability.color }};">
+                                <i class="fas fa-users me-1"></i>
+                                Limité
+                                {{ availability.maxMeeting }}
+                                participants
+                            </span>
+                        {% endif %}
                         <h1 class="display-4 fw-bold mt-3 text-white">{{ availability.name }}</h1>
                         <p class="lead mb-0 mt-2 text-center">
                             {% if availability.dateStart %}
@@ -638,8 +644,6 @@
                                             {% else %}
                                                 <span class="badge bg-success me-2">{{ availablePlaces }}</span>
                                             {% endif %}
-                                            /
-                                            {{ availability.maxMeeting }}
                                             {% if reservedPlaces > 0 %}
                                                 <span class="ms-2 text-muted small">({{ reservedPlaces }}
                                                     réservée{{ reservedPlaces > 1 ? 's' : '' }})</span>

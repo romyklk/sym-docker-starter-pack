@@ -1,0 +1,142 @@
+<style>
+/* Styles pour le composant de suivi des réservations */
+.dashboard__meeting-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.dashboard__meeting-item {
+    display: flex;
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    transition: background-color 0.2s ease;
+}
+
+.dashboard__meeting-item:last-child {
+    border-bottom: none;
+}
+
+.dashboard__meeting-item:hover {
+    background-color: #f8f9fa;
+}
+
+.dashboard__meeting-status {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    flex-shrink: 0;
+}
+
+.dashboard__meeting-status--in_progress {
+    background-color: #e3f2fd;
+    color: #0d47a1;
+}
+
+.dashboard__meeting-status--archived {
+    background-color: #e0f2f1;
+    color: #004d40;
+}
+
+.dashboard__meeting-status--canceled {
+    background-color: #ffebee;
+    color: #b71c1c;
+}
+
+.dashboard__meeting-content {
+    flex-grow: 1;
+}
+
+.dashboard__meeting-title {
+    font-size: 1rem;
+    margin: 0 0 5px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dashboard__meeting-date {
+    font-size: 0.8rem;
+    color: #666;
+    font-weight: normal;
+}
+
+.dashboard__meeting-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.dashboard__meeting-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    gap: 5px;
+}
+
+.dashboard__meeting-badge--mode {
+    background-color: #f0f4ff;
+    color: #3b5998;
+}
+
+.dashboard__meeting-badge--status {
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+.dashboard__meeting-people {
+    font-size: 0.8rem;
+    color: #666;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.dashboard__meeting-actions {
+    margin-top: 10px;
+}
+
+.dashboard__meeting-btn {
+    background: none;
+    border: none;
+    font-size: 0.8rem;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.dashboard__meeting-btn--cancel {
+    color: #d32f2f;
+}
+
+.dashboard__meeting-btn--cancel:hover {
+    background-color: #ffebee;
+}
+
+.dashboard__empty-state {
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.dashboard__empty-icon {
+    font-size: 3rem;
+    color: #ccc;
+    margin-bottom: 15px;
+}
+
+.dashboard__empty-text {
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 15px;
+}
+</style>

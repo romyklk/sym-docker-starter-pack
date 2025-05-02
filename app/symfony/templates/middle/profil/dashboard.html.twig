@@ -11,6 +11,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fullcalendar/daygrid@6.1.10/main.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fullcalendar/timegrid@6.1.10/main.min.css">
 
+{# Styles pour le composant de suivi des réservations #}
+{{ include('middle/profil/account/_user_meetings_styles.html.twig') }}
 {% endblock %}
 
 {% block javascripts %}
@@ -79,8 +81,8 @@
     {{ component('tab_component_with_anchors', {
     tabs: [
     {id: 'profile', title: 'Tableau de bord', icon: 'fa-solid fa-gauge-high'},
-    {id: 'activities', title: 'Activités', icon: 'fa-solid fa-calendar-check', url:
-    path('app_middle_user_profil_activities')},
+    {id: 'meetings', title: 'Mes réservations', icon: 'fa-solid fa-calendar-check', url: path('app_middle_user_profil_meetings_api')},
+    {id: 'activities', title: 'Activités', icon: 'fa-solid fa-calendar-days', url: path('app_middle_user_profil_activities')},
     {id: 'settings', title: 'Réglages', icon: 'fa-solid fa-gear', url: path('app_middle_user_profil_settings')},
     ],
     activeTab: app.request.get('_fragment') ?: 'profile',
@@ -142,49 +144,6 @@
 
             <!-- Activity Cards -->
             <div class="dashboard__activity">
-                <!-- Notifications Card -->
-                <div class="dashboard__card">
-                    <div class="dashboard__card-header">
-                        <h5 class="dashboard__card-title">
-                            <i class="fa-solid fa-bell"></i>
-                            Notifications récentes
-                        </h5>
-                    </div>
-                    <div class="dashboard__card-body">
-                        <ul class="dashboard__notification-list">
-                            <li class="dashboard__notification-item">
-                                <img src="https://api.dicebear.com/9.x/avataaars/svg?seed=Amaya&backgroundColor=65c9ff"
-                                    alt="Notification" class="dashboard__notification-avatar">
-                                <div class="dashboard__notification-content">
-                                    <h6 class="dashboard__notification-title">Nouveau rendez-vous</h6>
-                                    <p class="dashboard__notification-text">Un rendez-vous a été confirmé pour le 15
-                                        juin à 14h30.</p>
-                                    <span class="dashboard__notification-time">Il y a 2 heures</span>
-                                </div>
-                            </li>
-                            <li class="dashboard__notification-item">
-                                <img src="https://api.dicebear.com/9.x/avataaars/svg?seed=Felix&backgroundColor=b6e3f4"
-                                    alt="Notification" class="dashboard__notification-avatar">
-                                <div class="dashboard__notification-content">
-                                    <h6 class="dashboard__notification-title">Message de l'administrateur</h6>
-                                    <p class="dashboard__notification-text">Veuillez mettre à jour vos informations
-                                        personnelles.</p>
-                                    <span class="dashboard__notification-time">Hier</span>
-                                </div>
-                            </li>
-                            <li class="dashboard__notification-item">
-                                <img src="https://api.dicebear.com/9.x/avataaars/svg?seed=Sophie&backgroundColor=ffcaa6"
-                                    alt="Notification" class="dashboard__notification-avatar">
-                                <div class="dashboard__notification-content">
-                                    <h6 class="dashboard__notification-title">Événement à venir</h6>
-                                    <p class="dashboard__notification-text">La réunion générale aura lieu le 20 juin à
-                                        18h00.</p>
-                                    <span class="dashboard__notification-time">Il y a 2 jours</span>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
 
                 {# Intégration du calendrier à partir du fichier partiel #}
                 {{ include('middle/profil/account/_eventcalendar.html.twig') }}

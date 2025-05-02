@@ -46,11 +46,71 @@ final class UserProfilController extends AbstractController
 
         $upcomingEvents = $this->userProfilManager->getUpcomingEventsCount($currentUser);
 
+        // Récupérer les réservations de l'utilisateur
+        $userMeetings = $this->meetingManager->getUserMeetings($currentUser);
+
         return $this->render('middle/profil/dashboard.html.twig', [
             'member' => $currentUser,
             'availabilities' => $availabilities,
             'upcomingEvents' => $upcomingEvents,
+            'userMeetings' => $userMeetings,
         ]);
+    }
+
+    /**
+     * Affiche les réservations de l'utilisateur.
+     */
+    #[Route('/account/meetings', name: 'meetings', methods: ['GET'])]
+    public function userMeetings(): Response
+    {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            throw new AccessDeniedException('Utilisateur non authentifié');
+        }
+
+        // Récupérer les réservations de l'utilisateur
+        $userMeetings = $this->meetingManager->getUserMeetings($currentUser);
+
+        return $this->render('middle/profil/account/meetings.html.twig', [
+            'member' => $currentUser,
+            'userMeetings' => $userMeetings,
+        ]);
+    }
+
+    /**
+     * Annule une réservation.
+     */
+    #[Route('/account/meeting/{id}/cancel', name: 'cancel_meeting', methods: ['POST'])]
+    public function cancelMeeting(Request $request, Meeting $meeting): Response
+    {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            throw new AccessDeniedException('Utilisateur non authentifié');
+        }
+
+        // Vérifier que la réservation appartient à l'utilisateur
+        if ($meeting->getMember() !== $currentUser) {
+            throw new AccessDeniedException('Vous n\'avez pas accès à cette réservation');
+        }
+
+        // Vérifier le token CSRF
+        if (!$this->isCsrfTokenValid('cancel_meeting_'.$meeting->getId(), $request->request->get('_token'))) {
+            $this->addFlash('danger', 'Token CSRF invalide');
+
+            return $this->redirectToRoute('app_middle_user_profil_meetings');
+        }
+
+        // Vérifier que la réservation peut être annulée
+        if (!$this->meetingManager->canCancelMeeting($meeting)) {
+            $this->addFlash('danger', 'Cette réservation ne peut pas être annulée');
+
+            return $this->redirectToRoute('app_middle_user_profil_meetings');
+        }
+
+        // Annuler la réservation
+        $this->meetingManager->cancelMeeting($meeting);
+
+        return $this->redirectToRoute('app_middle_user_profil_meetings');
     }
 
     #[Route('/account/{id}/change-password', name: 'change_password', methods: ['POST'])]
@@ -220,6 +280,26 @@ final class UserProfilController extends AbstractController
                 'error' => $e->getMessage(),
             ], 400);
         }
+    }
+
+    /**
+     * Route API pour l'onglet "Mes réservations" dans le tableau de bord.
+     */
+    #[Route('/api/account/meetings', name: 'meetings_api')]
+    public function meetingsApi(): Response
+    {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            throw new AccessDeniedException('Utilisateur non authentifié');
+        }
+
+        // Récupérer les réservations de l'utilisateur
+        $userMeetings = $this->meetingManager->getUserMeetings($currentUser);
+
+        return $this->render('middle/profil/account/_meetings_content.html.twig', [
+            'member' => $currentUser,
+            'userMeetings' => $userMeetings,
+        ]);
     }
 
     #[Route('/api/account/activities', name: 'activities')]

@@ -145,4 +145,85 @@ class MeetingManager extends BaseManager
         // Aucun message à afficher si le formulaire doit être affiché
         return null;
     }
+
+    /**
+     * Récupère toutes les réservations d'un utilisateur.
+     *
+     * @return array<int, array<string, mixed>|Meeting>
+     */
+    public function getUserMeetings(User $user): array
+    {
+        return $this->meetingRepository->getUserMeetingsWithDetails($user);
+    }
+
+    /**
+     * Récupère les réservations d'un utilisateur filtrées par statut.
+     *
+     * @param array<int, string> $statuses Liste des statuts à inclure
+     *
+     * @return array<int, Meeting>
+     */
+    public function getUserMeetingsByStatus(User $user, array $statuses = []): array
+    {
+        return $this->meetingRepository->getUserMeetingsByStatus($user, $statuses);
+    }
+
+    /**
+     * Annule une réservation (change son statut en CANCELED).
+     */
+    public function cancelMeeting(Meeting $meeting): void
+    {
+        $meeting->setStatus(\App\Enum\MeetingStatusEnum::CANCELED);
+        $this->entityManager->persist($meeting);
+        $this->entityManager->flush();
+
+        $this->flashMessageService->addFlashMessage('success', 'Votre réservation a été annulée avec succès.');
+    }
+
+    /**
+     * Obtient les informations détaillées d'une réservation pour l'affichage.
+     *
+     * @return array<string, mixed>
+     */
+    public function getMeetingDetails(Meeting $meeting): array
+    {
+        // Récupérer l'événement associé (première disponibilité)
+        $availability = $meeting->getAvailabilities()->first() ?: null;
+
+        // Construire le tableau de détails
+        return [
+            'id' => $meeting->getId(),
+            'status' => $meeting->getStatus(),
+            'mode' => $meeting->getMode(),
+            'type' => $meeting->getType(),
+            'numberOfPeople' => $meeting->getNumberOfPeople(),
+            'createdAt' => $meeting->getCreatedAt(),
+            'subject' => $meeting->getSubject(),
+            'description' => $meeting->getDescription(),
+            'availability' => $availability,
+            'canCancel' => $this->canCancelMeeting($meeting),
+        ];
+    }
+
+    /**
+     * Détermine si une réservation peut être annulée.
+     * Une réservation peut être annulée si elle n'est pas déjà annulée ou archivée
+     * et si l'événement n'est pas déjà passé.
+     */
+    public function canCancelMeeting(Meeting $meeting): bool
+    {
+        // Vérifier si la réservation n'est pas déjà annulée ou archivée
+        if (\App\Enum\MeetingStatusEnum::CANCELED === $meeting->getStatus()
+            || \App\Enum\MeetingStatusEnum::ARCHIVED === $meeting->getStatus()) {
+            return false;
+        }
+
+        // Vérifier si l'événement n'est pas déjà passé
+        $availability = $meeting->getAvailabilities()->first();
+        if ($availability && $availability->getDateEnd() && $availability->getDateEnd() < new \DateTime()) {
+            return false;
+        }
+
+        return true;
+    }
 }
