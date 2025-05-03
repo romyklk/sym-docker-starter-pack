@@ -60,32 +60,51 @@ final class UserProfilController extends AbstractController
     /**
      * Affiche les réservations de l'utilisateur.
      */
-    #[Route('/account/meetings', name: 'meetings', methods: ['GET'])]
-    public function userMeetings(): Response
+    #[Route('/account/{id}/meetings', name: 'meetings', methods: ['GET'])]
+    public function userMeetings(#[MapEntity] ?User $user = null): Response
     {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
             throw new AccessDeniedException('Utilisateur non authentifié');
         }
 
-        // Récupérer les réservations de l'utilisateur
-        $userMeetings = $this->meetingManager->getUserMeetings($currentUser);
+        // Vérifier que l'utilisateur demandé est l'utilisateur connecté
+        if ($user->getId() !== $currentUser->getId()) {
+            throw new AccessDeniedException('Vous n\'avez pas accès aux réservations de cet utilisateur');
+        }
 
-        return $this->render('middle/profil/account/meetings.html.twig', [
-            'member' => $currentUser,
-            'userMeetings' => $userMeetings,
-        ]);
+        try {
+            // Récupérer les réservations de l'utilisateur
+            $userMeetings = $this->meetingManager->getUserMeetings($currentUser);
+
+            // Rendre le template avec les données
+            return $this->render('middle/profil/account/meetings.html.twig', [
+                'member' => $currentUser,
+                'userMeetings' => $userMeetings,
+            ]);
+        } catch (\Exception $e) {
+            // En cas d'erreur, afficher un message d'erreur
+            $this->addFlash('danger', 'Une erreur est survenue lors du chargement de vos réservations: '.$e->getMessage());
+
+            // Rediriger vers le tableau de bord
+            return $this->redirectToRoute('app_middle_user_profil_account', ['id' => $user->getId()]);
+        }
     }
 
     /**
      * Annule une réservation.
      */
-    #[Route('/account/meeting/{id}/cancel', name: 'cancel_meeting', methods: ['POST'])]
-    public function cancelMeeting(Request $request, Meeting $meeting): Response
+    #[Route('/account/{userId}/meeting/{id}/cancel', name: 'cancel_meeting', methods: ['POST'])]
+    public function cancelMeeting(Request $request, Meeting $meeting, int $userId): Response
     {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
             throw new AccessDeniedException('Utilisateur non authentifié');
+        }
+
+        // Vérifier que l'utilisateur demandé est l'utilisateur connecté
+        if ($userId !== $currentUser->getId()) {
+            throw new AccessDeniedException('Vous n\'avez pas l\'autorisation d\'annuler cette réservation');
         }
 
         // Vérifier que la réservation appartient à l'utilisateur
@@ -97,20 +116,24 @@ final class UserProfilController extends AbstractController
         if (!$this->isCsrfTokenValid('cancel_meeting_'.$meeting->getId(), $request->request->get('_token'))) {
             $this->addFlash('danger', 'Token CSRF invalide');
 
-            return $this->redirectToRoute('app_middle_user_profil_meetings');
+            return $this->redirectToRoute('app_middle_user_profil_meetings', ['id' => $currentUser->getId()]);
         }
 
         // Vérifier que la réservation peut être annulée
         if (!$this->meetingManager->canCancelMeeting($meeting)) {
             $this->addFlash('danger', 'Cette réservation ne peut pas être annulée');
 
-            return $this->redirectToRoute('app_middle_user_profil_meetings');
+            return $this->redirectToRoute('app_middle_user_profil_meetings', ['id' => $currentUser->getId()]);
         }
 
         // Annuler la réservation
         $this->meetingManager->cancelMeeting($meeting);
 
-        return $this->redirectToRoute('app_middle_user_profil_meetings');
+        // Ajouter un message de succès
+        $this->addFlash('success', 'Votre réservation a été annulée avec succès');
+
+        // Rediriger vers le tableau de bord principal au lieu de la page des réservations
+        return $this->redirectToRoute('app_middle_user_profil_account', ['id' => $currentUser->getId()]);
     }
 
     #[Route('/account/{id}/change-password', name: 'change_password', methods: ['POST'])]
@@ -166,18 +189,23 @@ final class UserProfilController extends AbstractController
     ): Response {
         try {
             if (!$user) {
-                return $this->redirectToRoute('app_middle_user_profil_account');
+                $currentUser = $this->getUser();
+                if (!$currentUser instanceof User) {
+                    throw new AccessDeniedException('Utilisateur non authentifié');
+                }
+
+                return $this->redirectToRoute('app_middle_user_profil_account', ['id' => $currentUser->getId()]);
             }
 
             $currentUser = $this->getUser();
-            if (!$currentUser instanceof User || $currentUser !== $user) {
-                return $this->redirectToRoute('app_middle_user_profil_account');
+            if (!$currentUser instanceof User) {
+                // Rediriger vers la page de connexion si l'utilisateur n'est pas authentifié
+                return $this->redirectToRoute('app_login');
             }
 
             $this->entityManager->remove($user);
             $this->entityManager->flush();
-
-            $session = $request->getSession();
+            @$session = $request->getSession();
 
             $session->invalidate();
             $this->container->get('security.token_storage')->setToken(null);
@@ -186,7 +214,8 @@ final class UserProfilController extends AbstractController
         } catch (\Exception $e) {
             $this->addFlash('error', 'Une erreur est survenue lors de la suppression du compte');
 
-            return $this->redirectToRoute('app_middle_user_profil_account');
+            // Rediriger vers la page de connexion en cas d'erreur
+            return $this->redirectToRoute('app_login');
         }
     }
 
@@ -197,15 +226,15 @@ final class UserProfilController extends AbstractController
     ): Response {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
-            return $this->redirectToRoute('app_middle_user_profil_account');
+            throw new AccessDeniedException('Utilisateur non authentifié');
         }
 
         if (!$user) {
-            return $this->redirectToRoute('app_middle_user_profil_account');
+            return $this->redirectToRoute('app_middle_user_profil_account', ['id' => $currentUser->getId()]);
         }
 
         if ($currentUser->getId() !== $user->getId()) {
-            return $this->redirectToRoute('app_middle_user_profil_account');
+            return $this->redirectToRoute('app_middle_user_profil_account', ['id' => $currentUser->getId()]);
         }
 
         $form = $this->createForm(AddMemberType::class, $user, [
@@ -337,15 +366,26 @@ final class UserProfilController extends AbstractController
     /**
      * Affiche les détails d'une disponibilité.
      */
-    #[Route('/account/eventdetail/{availabilityId}', name: 'event_detail', methods: ['GET', 'POST'])]
+    /**
+     * Route pour les détails d'un événement.
+     * Nous définissons deux routes pour la même action pour assurer la compatibilité avec les liens existants.
+     */
+    #[Route('/account/{userId}/eventdetail/{availabilityId}', name: 'event_detail', methods: ['GET', 'POST'])]
+    #[Route('/account/eventdetail/{availabilityId}', name: 'event_detail_legacy', methods: ['GET', 'POST'])]
     public function eventDetail(
         int $availabilityId,
         Request $request,
         MeetingRepository $meetingRepository,
+        ?int $userId = null,
     ): Response {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
             throw new AccessDeniedException('Utilisateur non authentifié');
+        }
+
+        // Si userId est fourni, vérifier qu'il correspond à l'utilisateur connecté
+        if (null !== $userId && $userId !== $currentUser->getId()) {
+            throw new AccessDeniedException('Vous n\'avez pas l\'autorisation de voir cet événement');
         }
 
         // On utilise le manager pour récupérer les données
@@ -369,6 +409,9 @@ final class UserProfilController extends AbstractController
         $meeting = new Meeting();
         $form = $this->createForm(MeetingType::class, $meeting, [
             'available_places' => $availablePlaces,
+            'csrf_protection' => true,
+            'csrf_field_name' => '_token',
+            'csrf_token_id' => 'reservation_meeting_form',
         ]);
 
         $form->handleRequest($request);
@@ -385,6 +428,7 @@ final class UserProfilController extends AbstractController
             $this->meetingManager->create($meeting);
 
             return $this->redirectToRoute('app_middle_user_profil_event_detail', [
+                'userId' => $currentUser->getId(),
                 'availabilityId' => $availabilityId,
             ]);
         }

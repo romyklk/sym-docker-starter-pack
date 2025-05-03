@@ -6,6 +6,7 @@ use App\Entity\Availability;
 use App\Entity\Entite;
 use App\Entity\Meeting;
 use App\Entity\User;
+use App\Enum\MeetingStatusEnum;
 use App\Repository\MeetingRepository;
 use App\Service\FlashMessageService;
 use Doctrine\ORM\EntityManagerInterface;
@@ -173,7 +174,7 @@ class MeetingManager extends BaseManager
      */
     public function cancelMeeting(Meeting $meeting): void
     {
-        $meeting->setStatus(\App\Enum\MeetingStatusEnum::CANCELED);
+        $meeting->setStatus(MeetingStatusEnum::CANCELED);
         $this->entityManager->persist($meeting);
         $this->entityManager->flush();
 
@@ -213,8 +214,8 @@ class MeetingManager extends BaseManager
     public function canCancelMeeting(Meeting $meeting): bool
     {
         // Vérifier si la réservation n'est pas déjà annulée ou archivée
-        if (\App\Enum\MeetingStatusEnum::CANCELED === $meeting->getStatus()
-            || \App\Enum\MeetingStatusEnum::ARCHIVED === $meeting->getStatus()) {
+        if (MeetingStatusEnum::CANCELED === $meeting->getStatus()
+            || MeetingStatusEnum::ARCHIVED === $meeting->getStatus()) {
             return false;
         }
 

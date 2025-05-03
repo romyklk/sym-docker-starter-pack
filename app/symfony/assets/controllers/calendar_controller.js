@@ -45,7 +45,8 @@ export default class extends Controller {
                 },
                 eventDisplay: 'block', // Afficher les événements sous forme de bloc
                 eventClick: (info) => {
-                    // Redirection vers la page de détail avec le bon chemin
+                    // Utiliser la route alternative qui ne nécessite pas l'ID de l'utilisateur
+                    // Cette route a été ajoutée dans le contrôleur PHP pour assurer la compatibilité
                     window.location.href = `/middle/user/profil/${locale}/account/eventdetail/${info.event.id}`;
                 }
             });

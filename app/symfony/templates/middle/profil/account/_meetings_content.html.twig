@@ -87,10 +87,10 @@
                         <div class="dashboard__event-footer">
                             <div class="dashboard__event-status dashboard__event-status--{{ meeting.status.value }}">
                                 <i class="fas {% if meeting.status.value == 'in_progress' %}fa-clock
-                                                                                                                                                {% elseif meeting.status.value == 'confirmed' %}fa-check
-                                                                                                                                                {% elseif meeting.status.value == 'pending' %}fa-hourglass-half
-                                                                                                                                                {% elseif meeting.status.value == 'archived' %}fa-archive
-                                                                                                                                                {% else %}fa-times-circle{% endif %}"></i>
+                                                                                                                                                                                    {% elseif meeting.status.value == 'confirmed' %}fa-check
+                                                                                                                                                                                    {% elseif meeting.status.value == 'pending' %}fa-hourglass-half
+                                                                                                                                                                                    {% elseif meeting.status.value == 'archived' %}fa-archive
+                                                                                                                                                                                    {% else %}fa-times-circle{% endif %}"></i>
                                 {% if meeting.status.value == 'in_progress' %}
                                     En cours
                                 {% elseif meeting.status.value == 'confirmed' %}
@@ -107,13 +107,19 @@
                             </div>
 
                             <div class="dashboard__event-actions">
-                                {% if meeting.status.value == 'in_progress' and can_cancel_meeting(meeting) %}
-                                    <form method="post" action="{{ path('app_middle_user_profil_cancel_meeting', {id: meeting.id}) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir annuler cette réservation ?')">
-                                        <input type="hidden" name="_token" value="{{ csrf_token('cancel_meeting_' ~ meeting.id) }}">
-                                        <button type="submit" class="dashboard__event-btn dashboard__event-btn--cancel" title="Annuler">
-                                            <i class="fas fa-times"></i>
-                                        </button>
-                                    </form>
+                                {% if meeting.status.value == 'in_progress' %}
+                                    {{ component('WarningAlertModal', {
+                                        title: 'Annulation de réservation',
+                                        message: 'Êtes-vous sûr de vouloir annuler cette réservation ?',
+                                        detailMessage: meeting.type.value|capitalize ~ ' du ' ~ meeting.availabilities.first.dateStart|date('d/m/Y'),
+                                        confirmUrl: path('app_middle_user_profil_cancel_meeting', {userId: app.user.id, id: meeting.id}),
+                                        confirmButtonText: 'Confirmer l\'annulation',
+                                        cancelButtonText: 'Annuler',
+                                        buttonText: '<i class="fas fa-times"></i>',
+                                        buttonClass: 'dashboard__event-btn dashboard__event-btn--cancel',
+                                        tokenName: '_token',
+                                        tokenValue: csrf_token('cancel_meeting_' ~ meeting.id),
+                                    }) }}
                                 {% endif %}
                                 <button type="button" class="dashboard__event-btn dashboard__event-btn--details" popovertarget="meetingPopover{{ meeting.id }}" title="Détails">
                                     <i class="fas fa-info-circle"></i>
@@ -135,10 +141,10 @@
                         <div class="dashboard__meeting-popover-content">
                             <div class="dashboard__meeting-popover-status dashboard__meeting-popover-status--{{ meeting.status.value }}">
                                 <i class="fas {% if meeting.status.value == 'in_progress' %}fa-clock
-                                                {% elseif meeting.status.value == 'confirmed' %}fa-check
-                                                {% elseif meeting.status.value == 'pending' %}fa-hourglass-half
-                                                {% elseif meeting.status.value == 'archived' %}fa-archive
-                                                {% else %}fa-times-circle{% endif %}"></i>
+                                                                                    {% elseif meeting.status.value == 'confirmed' %}fa-check
+                                                                                    {% elseif meeting.status.value == 'pending' %}fa-hourglass-half
+                                                                                    {% elseif meeting.status.value == 'archived' %}fa-archive
+                                                                                    {% else %}fa-times-circle{% endif %}"></i>
                                 {% if meeting.status.value == 'in_progress' %}
                                     En cours
                                 {% elseif meeting.status.value == 'confirmed' %}
@@ -221,7 +227,7 @@
                             {% if meeting.availabilities|length > 0 %}
                                 {% set availability = meeting.availabilities.first %}
                                 <div class="dashboard__meeting-popover-section">
-                                    <a href="{{ path('app_middle_user_profil_event_detail', {availabilityId: availability.id}) }}" class="dashboard__meeting-popover-link">
+                                    <a href="{{ path('app_middle_user_profil_event_detail', {userId: app.user.id, availabilityId: availability.id}) }}" class="dashboard__meeting-popover-link">
                                         <i class="fas fa-calendar-alt"></i>
                                         Voir l'événement
                                     </a>

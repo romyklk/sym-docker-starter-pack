@@ -123,7 +123,7 @@
                             </div>
                             <div class="dashboard__meeting-card-footer">
                                 {% if meeting.status.value != 'canceled' and meeting.status.value != 'archived' %}
-                                    <form method="post" action="{{ path('app_middle_user_profil_cancel_meeting', {id: meeting.id}) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir annuler cette réservation ?');">
+                                    <form method="post" action="{{ path('app_middle_user_profil_cancel_meeting', {userId: app.user.id, id: meeting.id}) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir annuler cette réservation ?');">
                                         <input type="hidden" name="_token" value="{{ csrf_token('cancel_meeting_' ~ meeting.id) }}">
                                         <button type="submit" class="dashboard__btn dashboard__btn--danger">
                                             <i class="fa-solid fa-times"></i> Annuler la réservation
@@ -131,7 +131,7 @@
                                     </form>
                                 {% endif %}
                                 {% if availability %}
-                                    <a href="{{ path('app_middle_user_profil_event_detail', {id: availability.id}) }}" class="dashboard__btn dashboard__btn--secondary">
+                                    <a href="{{ path('app_middle_user_profil_event_detail', {userId: app.user.id, availabilityId: availability.id}) }}" class="dashboard__btn dashboard__btn--secondary">
                                         <i class="fa-solid fa-eye"></i> Voir l'événement
                                     </a>
                                 {% endif %}

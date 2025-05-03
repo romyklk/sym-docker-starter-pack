@@ -53,6 +53,9 @@ class MeetingType extends AbstractType
         $resolver->setDefaults([
             'data_class' => Meeting::class,
             'available_places' => null, // Nombre de places disponibles pour l'événement
+            'csrf_protection' => true,
+            'csrf_field_name' => '_token',
+            'csrf_token_id' => 'reservation_meeting_form',
         ]);
 
         $resolver->setAllowedTypes('available_places', ['null', 'int']);

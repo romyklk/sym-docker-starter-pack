@@ -5,7 +5,7 @@
             <i class="fa-solid fa-calendar-check"></i>
             Mes réservations
         </h5>
-        <a href="{{ path('app_middle_user_profil_meetings') }}" class="dashboard__card-link">
+        <a href="{{ path('app_middle_user_profil_meetings', {id: app.user.id}) }}" class="dashboard__card-link">
             <i class="fa-solid fa-list"></i> Voir tout
         </a>
     </div>
@@ -14,7 +14,7 @@
             <div class="dashboard__empty-state">
                 <i class="fa-solid fa-calendar-xmark dashboard__empty-icon"></i>
                 <p class="dashboard__empty-text">Vous n'avez aucune réservation pour le moment.</p>
-                <a href="{{ path('app_middle_user_profil_meetings') }}" class="dashboard__btn dashboard__btn--primary">Gérer mes réservations</a>
+                <a href="{{ path('app_middle_user_profil_meetings', {id: app.user.id}) }}" class="dashboard__btn dashboard__btn--primary">Gérer mes réservations</a>
             </div>
         {% else %}
             <ul class="dashboard__meeting-list">
@@ -77,7 +77,7 @@
                             </div>
                             {% if meeting.status.value != 'canceled' and meeting.status.value != 'archived' %}
                                 <div class="dashboard__meeting-actions">
-                                    <form method="post" action="{{ path('app_middle_user_profil_cancel_meeting', {id: meeting.id}) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir annuler cette réservation ?');">
+                                    <form method="post" action="{{ path('app_middle_user_profil_cancel_meeting', {userId: app.user.id, id: meeting.id}) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir annuler cette réservation ?');">
                                         <input type="hidden" name="_token" value="{{ csrf_token('cancel_meeting_' ~ meeting.id) }}">
                                         <button type="submit" class="dashboard__meeting-btn dashboard__meeting-btn--cancel">
                                             <i class="fa-solid fa-times"></i> Annuler
