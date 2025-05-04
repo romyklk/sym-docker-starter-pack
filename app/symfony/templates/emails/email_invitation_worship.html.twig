@@ -1,6 +1,6 @@
 {% extends 'emails/base_email.html.twig' %}
 
-    {% block header %} 
+    {% block header %}
         <div class="email-header header-invitation" style="background-image: url('{{ absolute_url(asset('assets/img/email/start.png')) }}'); background-size: cover;">
             <table class="header-logo" width="100%" border="0" cellspacing="0" cellpadding="0">
                     {# Logo Church Manager celui-ci reste tout le temps présent #}
@@ -22,9 +22,9 @@
 
     {% block content %}
         <h3 class="hello">{{ 'app.email_invitation_worship.dear'|trans }}, {{ user }}</h3> <!-- ici user reprensente l'invité -->
-        <p class="pb_invitation">{{ 'app.email_invitation_worship.church'|trans }} <strong>Phila cité des adorateur</strong> {{'app.email_invitation_worship.message'|trans}} <strong>INSHA CONFÉRENCE 2026</strong> </p> <!-- la 1er strong afficher le nom de l'église et le second le nom du programme -->
+        <p class="pb_invitation">{{ 'app.email_invitation_worship.church'|trans }} <strong>Phila cité des adorateur</strong> {{ 'app.email_invitation_worship.message'|trans }} <strong>INSHA CONFÉRENCE 2026</strong> </p> <!-- la 1er strong afficher le nom de l'église et le second le nom du programme -->
 
-        <div style="text-align: center;" class="details_invitation">
+        <div style="text-align: center;" class="more_infos_email">
             <b>{{ 'app.email_invitation_worship.details'|trans }}&nbsp; <i class="fa-solid fa-arrow-down"></i></b>
         </div>
 
@@ -32,7 +32,7 @@
             <b>
                 <i class="fa-solid fa-user"></i>&nbsp; {{ 'app.email_invitation_worship.guest'|trans }}
             </b>
-            
+
                 {# Guest details #}
             <div class="guest-details">
                 <div class="invitation-img-container">
@@ -60,7 +60,7 @@
                     <div class="invitation-text">
                         <p class="guest-name">Phila cité des adorateurs</p><!--! Nom de l'église qui invite-->
                         <p class="guest-role">48 rue Jean Jaures 77015 Pontault Combault </p>
-                        <p class="guest-role">{{'app.email_invitation_worship.lead_pastor'|trans}}<b class="lead_pastor">Nomaq Muzembe</b></p> <!-- Pasteur principale de l'église qui invite l'invité -->
+                        <p class="guest-role">{{ 'app.email_invitation_worship.lead_pastor'|trans }}<b class="lead_pastor">Nomaq Muzembe</b></p> <!-- Pasteur principale de l'église qui invite l'invité -->
                     </div>
                 </div>
 
