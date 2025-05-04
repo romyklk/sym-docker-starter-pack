@@ -48,7 +48,7 @@
         .header-invitation{
             border-radius: 0;
             border-bottom: solid 5px  #4527a0;
-        
+
         }
 
         .email-header img {
@@ -108,9 +108,8 @@
             margin-left:-15px !important;
         }
 
-        .details_invitation{
+        .more_infos_email{
             margin:50px 0;
-           
             width:100%;
         }
 
@@ -136,12 +135,12 @@
             margin-bottom: 50px !important;
         }
 
-        .details_invitation b{
+        .more_infos_email b{
             background-color: #4527a0;
             color: white;
             padding: 15px 30px;
         }
-        
+
         .guest-details {
             display: table;
             min-height: 100px;
@@ -215,10 +214,59 @@
 
         .security-info {
             background-color: #4527a042;
-            border-left: 4px solid #4527a0;;
+            border-left: 4px solid #4527a0;
             padding: 10px 15px;
             margin: 20px 0;
             font-size: 14px;
+        }
+
+        .infos-connexion-user{
+            height: 150px;
+            width: 100%;
+            background-color:rgb(245 245 245 / 75%);
+            border-radius: 7px;
+        }
+
+        .infos-connexion-user {
+            height: 150px;
+            width: 100%;
+            background-color: rgba(245, 245, 245, 0.75);
+            border-radius: 7px;
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        .infos-connexion-user strong{
+            font-size: 15px;
+        }
+
+        .label {
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .valeur {
+            background-color: rgba(0, 0, 0, 0.05);
+            padding: 5px 10px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 6px;
+        }
+
+        .login_email{
+            height: 40px;
+            width:100%;
+            padding-top: 15px;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .login_email a{
+            padding: 13px 30px;
+            color: white;
+            font-size: 15px;
+            background-color:#4527a0;
+            text-decoration: none;
         }
 
         .expiry-info {
@@ -240,8 +288,20 @@
         .infosInscriptionEmail span{
              color: #4527a0;
             font-weight:500;
-            font-size:16px;
+            font-size:14px;
         }
+        .sommary_booking{
+            width: 100%;
+            background-color: rgba(240, 240, 240, 0.84);
+            border-radius: 7px;
+            border: solid 1px  #4527a014;
+            padding: 10px 0;
+        }
+
+        .sommary_booking p{
+            padding: 0 10px;
+        }
+
         .infosInscriptionEmail i{
             font-size:7px;
         }
@@ -251,7 +311,7 @@
 
 <body>
     <div class="email-container">
-        {% block header %}{% endblock %} 
+        {% block header %}{% endblock %}
 
         <div class="email-content">
             {% block content %}{% endblock %}

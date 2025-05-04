@@ -67,13 +67,50 @@ app:
         subject: "Inscription réussie !"
         message: "Nous sommes heureux de vous informer que votre inscription sur Church Manager a été prise en compte. Votre compte a été créé avec succès et est maintenant en attente de validation par l'administrateur de votre église."
         infos: "Informations de votre inscription"
-        eglise: "Église"
+        church: "Église"
         departement: "Département"
         fonction: "Fonction"
         note: "Activation du compte"
         note_message: "Dans un souci de sécurité et de confidentialité, votre compte sera activé uniquement après validation par l'administrateur de votre église."
         note_rappel: "Vous serez informé(e) dès que votre compte sera activé et prêt à être utilisé."
         note_guide: "Si votre compte n'est pas activé dans les 24 heures, veuillez contacter le responsable de votre département ou l'administration de votre église."
+
+    registration_count_user_manual:
+        subject: "Votre compte a été crée !"
+        article: "L'église"
+        message: "vous a créé un compte ChurchManager, notre plateforme dédiée à la gestion d’églises. Vous pouvez accéder à votre espace membre à l’aide de vos identifiants ci-dessous :"
+        login: "Je me connecte"
+        security_note: "Note de sécurité"
+        security_message: "Par mesure de sécurité, il est recommandé de modifier ce mot de passe dès votre première connexion depuis votre espace membre."
+        priority: "La confidentialité et la sécurité de vos données sont notre priorité. Veillez à ne jamais partager votre mot de passe"
+        user_name: "Votre identifiant"
+        password: "Mot de passe temporaire"
+
+    email_booking:
+        subject: "Prise de rendez-vous" 
+        request_received: "Votre demande de rendez-vous a bien été enregistrée. Elle est actuellement en attente de confirmation"
+        notification: "Vous recevrez une notification dès que votre rendez-vous sera validé."
+        detail: "Récapitulatif"
+        church: "Église:"
+        address: "Adresse:"
+        city: "Ville:"
+        type: "Type de rdv:"
+        theme: "Thème:"
+        date_time: "Date et heure:"
+        with: "Avec:"
+        description: "Description:"
+        participant: "Participant(s): "
+        question: "Si vous avez la moindre question, n’hésitez pas à contacter votre église directement depuis votre espace personnel Church Manager."
+        note: "Note important"
+        note_user: "Bonjour Pasteur,
+            Je souhaite prendre rendez-vous concernant les préparatifs de mon mariage,
+            car depuis notre dernier rendez-vous, il y a. 1 mois maintnenat les choses
+            ont évolué et nous avons des nouvelles mises à jours auquel j'aimerai faire
+            part à l'église pour la bonne organisation. Lors de ce rendez-vous il est
+            possible que je soit avec mon fiancé mais pas encore sur car la date que je
+            souhaite vous voir il travail et en attendant que sa demande de repos soit accepté.
+            Cordialement"
+        caller: "Demandeur:"
 
     email_invitation_worship:
         subject: "Invitation spéciale"
