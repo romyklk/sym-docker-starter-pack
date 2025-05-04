@@ -3,8 +3,10 @@
 namespace App\Repository;
 
 use App\Entity\Availability;
+use App\Entity\Entite;
 use App\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
@@ -12,7 +14,7 @@ use Doctrine\Persistence\ManagerRegistry;
  */
 class AvailabilityRepository extends ServiceEntityRepository
 {
-    public const ALIAS = 'availability';
+    public const ALIAS = 'a';
 
     public function __construct(ManagerRegistry $registry)
     {
@@ -40,7 +42,6 @@ class AvailabilityRepository extends ServiceEntityRepository
 
     /**
      * Retourne tous les créneaux disponibles (où il reste des places).
-     * Cette méthode devra être complétée avec un LEFT JOIN sur Meeting.
      *
      * @return Availability[]
      *
@@ -92,5 +93,107 @@ class AvailabilityRepository extends ServiceEntityRepository
         $end = $start->modify('last day of this month')->setTime(23, 59, 59);
 
         return $this->findByAdminAndPeriod($admin, $start, $end);
+    }
+
+    /**
+     * Crée un QueryBuilder de base pour les disponibilités d'une entité avec filtres.
+     */
+    public function createFilteredQueryBuilder(
+        Entite $entite,
+        ?string $searchTerm = null,
+        ?string $meetingId = null,
+    ): QueryBuilder {
+        $queryBuilder = $this->createQueryBuilder(self::ALIAS)
+            ->where(self::ALIAS.'.entite = :entite')
+            ->setParameter('entite', $entite);
+
+        if ($searchTerm) {
+            $queryBuilder
+                ->andWhere(self::ALIAS.'.name LIKE :search OR '.self::ALIAS.'.description LIKE :search')
+                ->setParameter('search', '%'.$searchTerm.'%');
+        }
+
+        if ($meetingId) {
+            $queryBuilder
+                ->andWhere(self::ALIAS.'.meeting = :meetingId')
+                ->setParameter('meetingId', $meetingId);
+        }
+
+        return $queryBuilder;
+    }
+
+    /**
+     * Applique le tri au QueryBuilder en fonction des paramètres fournis.
+     */
+    public function applySorting(QueryBuilder $queryBuilder, ?string $sortField = null, ?string $sortDirection = null): QueryBuilder
+    {
+        // Tri par défaut sur created_at DESC si aucun tri n'est spécifié
+        if (!$sortField) {
+            return $queryBuilder->orderBy(self::ALIAS.'.createdAt', 'DESC');
+        }
+
+        // Mapping des champs de tri disponibles
+        $sortMapping = [
+            'name' => self::ALIAS.'.name',
+            'dateStart' => self::ALIAS.'.dateStart',
+            'dateEnd' => self::ALIAS.'.dateEnd',
+            'maxMeeting' => self::ALIAS.'.maxMeeting',
+            'created' => self::ALIAS.'.createdAt',
+            'member' => 'CASE WHEN m.firstName IS NULL THEN \'\' ELSE CONCAT(m.firstName, \' \', m.lastName) END',
+        ];
+
+        // Si le champ de tri est valide
+        if (isset($sortMapping[$sortField])) {
+            // Si le champ est membre, on doit faire un left join
+            if ('member' === $sortField && !$queryBuilder->getDQLPart('join')) {
+                $queryBuilder->leftJoin(self::ALIAS.'.member', 'm');
+            }
+
+            $direction = in_array(strtoupper($sortDirection), ['ASC', 'DESC']) ? strtoupper($sortDirection) : 'ASC';
+            $queryBuilder->orderBy($sortMapping[$sortField], $direction);
+        } else {
+            // Tri par défaut
+            $queryBuilder->orderBy(self::ALIAS.'.createdAt', 'DESC');
+        }
+
+        return $queryBuilder;
+    }
+
+    /**
+     * Récupère les disponibilités filtrées et triées pour une entité.
+     */
+    public function getFilteredAndSortedAvailabilities(
+        Entite $entite,
+        ?string $searchTerm = null,
+        ?string $meetingId = null,
+        ?string $sortField = null,
+        ?string $sortDirection = null,
+    ): QueryBuilder {
+        $queryBuilder = $this->createFilteredQueryBuilder($entite, $searchTerm, $meetingId);
+
+        return $this->applySorting($queryBuilder, $sortField, $sortDirection);
+    }
+
+    /**
+     * Crée un QueryBuilder pour rechercher des disponibilités.
+     *
+     * @param string|null $search Terme de recherche
+     * @param Entite|null $entite Entité à filtrer
+     */
+    public function createSearchQueryBuilder(?string $search = null, ?Entite $entite = null): QueryBuilder
+    {
+        $qb = $this->createQueryBuilder('a');
+
+        if ($entite) {
+            $qb->andWhere('a.entite = :entite')
+                ->setParameter('entite', $entite);
+        }
+
+        if ($search) {
+            $qb->andWhere('a.name LIKE :search OR a.description LIKE :search')
+                ->setParameter('search', '%'.$search.'%');
+        }
+
+        return $qb;
     }
 }

@@ -1,0 +1,44 @@
+{% extends 'base_app.html.twig' %}
+
+{% block title %}
+{{ 'availability.tabs.add'|trans }}
+{% endblock %}
+
+{% block stylesheets %}
+{{ parent() }}
+
+{% endblock %}
+
+{% block content %}
+
+<!-- Tab Navigation -->
+{{ component('tab_component', {
+tabs: [
+{id: 'list', title: 'availability.tabs.list'|trans, icon: 'fa-solid fa-list-ol', redirectUrl:
+path('app_middle_availability_index')},
+{id: 'add', title: 'availability.tabs.add'|trans, icon: 'fa-solid fa-plus', redirectUrl:
+path('app_middle_availability_new')},
+{id: 'details', title: 'availability.tabs.manage'|trans, icon: 'fa-solid fa-cog', redirectUrl:
+path('app_middle_availability_index')},
+],
+activeTab: 'add',
+storageKey: 'availabilityTabsNavigation',
+}) }}
+
+<div class="availability__new-container">
+    <div class="availability__new-card card">
+        <div class="availability__new-header card-header" style="background: {{ availability.color }}">
+            <h3 class="availability__new-title">{{ 'availability.tabs.edit'|trans }}</h3>
+        </div>
+        <div class="card-body">
+            {{ include('middle/availability/_form.html.twig', {
+            form: form,
+            button_label: 'Update'|trans,
+            availability: availability,
+            }) }}
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

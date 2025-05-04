@@ -1,0 +1,412 @@
+{% extends 'base_app.html.twig' %}
+
+{% block title %}
+    {{ availability.name }}
+    - Détail de l'événement
+{% endblock %}
+
+{% block content %}
+    <div class="container py-4">
+        <div class="d-flex justify-content-end mb-3">
+            <a href="{{ path('app_middle_user_profil_account', {id: user.id}) }}" class="dashboard__profil-event__btn dashboard__profil-event__btn--secondary">
+                <i class="fas fa-arrow-left me-2"></i>
+                Retour aux événements
+            </a>
+        </div>
+        <!-- Hero Section -->
+        <div class="dashboard__profil-event__hero" style="background: linear-gradient(135deg, {{ availability.color }} 0%, {{ availability.color|replace({'#': '#4'}) }} 100%);">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-md-8">
+                        {% if availablePlaces is not null and availablePlaces <= 0 %}
+                            <span class="dashboard__profil-event__badge" style="background-color: #dc3545;">
+                                <i class="fas fa-ban me-1"></i>
+                                COMPLET
+                            </span>
+                        {% else %}
+                            <span class="dashboard__profil-event__badge" style="background-color: {{ availability.color }};">
+                                <i class="fas fa-users me-1"></i>
+                                Limité
+                                {{ availability.maxMeeting }}
+                                participants
+                            </span>
+                        {% endif %}
+                        <h1 class="display-4 fw-bold mt-3 text-white">{{ availability.name }}</h1>
+                        <p class="lead mb-0 mt-2 text-center">
+                            {% if availability.dateStart %}
+                                {{ availability.dateStart|date('d F Y') }}
+                                {% if availability.dateStart|date('d F Y') != availability.dateEnd|date('d F Y') %}
+                                    -
+                                    {{ availability.dateEnd|date('d F Y') }}
+                                {% endif %}
+                            {% else %}
+                                Date à confirmer
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Date & Time Section -->
+        <div class="dashboard__profil-event__dates">
+            <div class="row justify-content-center">
+                <div class="col-md-5 mx-2">
+                    <div class="dashboard__profil-event__datetime">
+                        <div class="dashboard__profil-event__datetime-icon" style="background-color: {{ availability.color }};">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="dashboard__profil-event__datetime-details">
+                            <h5>Date de début</h5>
+                            <p>{{ availability.dateStart ? availability.dateStart|date('d F Y') : 'Non définie' }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-5 mx-2">
+                    <div class="dashboard__profil-event__datetime">
+                        <div class="dashboard__profil-event__datetime-icon" style="background-color: {{ availability.color }};">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="dashboard__profil-event__datetime-details">
+                            <h5>Heure de début</h5>
+                            <p>{{ availability.dateStart ? availability.dateStart|date('H:i') : 'Non définie' }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-5 mx-2">
+                    <div class="dashboard__profil-event__datetime">
+                        <div class="dashboard__profil-event__datetime-icon" style="background-color: {{ availability.color }};">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="dashboard__profil-event__datetime-details">
+                            <h5>Date de fin</h5>
+                            <p>{{ availability.dateEnd ? availability.dateEnd|date('d F Y') : 'Non définie' }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-5 mx-2">
+                    <div class="dashboard__profil-event__datetime">
+                        <div class="dashboard__profil-event__datetime-icon" style="background-color: {{ availability.color }};">
+                            <i class="fas fa-hourglass-end"></i>
+                        </div>
+                        <div class="dashboard__profil-event__datetime-details">
+                            <h5>Heure de fin</h5>
+                            <p>{{ availability.dateEnd ? availability.dateEnd|date('H:i') : 'Non définie' }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div
+            class="row mt-4">
+            <!-- Main Content -->
+            <div
+                class="col-lg-8">
+                <!-- Description Card -->
+                <div class="dashboard__profil-event__card">
+                    <div class="dashboard__profil-event__card-header">
+                        <h3>
+                            <i class="fas fa-align-left"></i>
+                            Description</h3>
+                    </div>
+                    <div class="dashboard__profil-event__card-body">
+                        {% if availability.description %}
+                            <div class="dashboard__profil-event__description">
+                                {{ availability.description|nl2br }}
+                            </div>
+                        {% else %}
+                            <p class="text-muted fst-italic">Aucune description disponible pour cet événement.</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Details Card -->
+                <div class="dashboard__profil-event__card">
+                    <div class="dashboard__profil-event__card-header">
+                        <h3>
+                            <i class="fas fa-info-circle"></i>
+                            Détails</h3>
+                    </div>
+                    <div class="dashboard__profil-event__card-body">
+                        <div class="dashboard__profil-event__metadata">
+                            <div class="dashboard__profil-event__metadata-item">
+                                <h5>
+                                    <i class="fas fa-building me-1"></i>
+                                    Entité</h5>
+                                <p>{{ availability.entite ? availability.entite.name : 'Non définie' }}</p>
+                            </div>
+
+                            {% if availability.maxMeeting is not null %}
+                                <div class="dashboard__profil-event__metadata-item">
+                                    <h5>
+                                        <i class="fas fa-users me-1"></i>
+                                        Places disponibles</h5>
+                                    <p class="d-flex align-items-center">
+                                        {% if availablePlaces is not null %}
+                                            {% if isFullyBooked %}
+                                                <span class="badge bg-danger me-2">COMPLET</span>
+                                            {% else %}
+                                                <span class="badge bg-success me-2">{{ availablePlaces }}</span>
+                                            {% endif %}
+                                        {% else %}
+                                            {{ availability.maxMeeting }}
+                                        {% endif %}
+                                    </p>
+                                </div>
+                            {% endif %}
+                            <div class="dashboard__profil-event__metadata-item">
+                                <h5>
+                                    <i class="fas fa-calendar-plus me-1"></i>
+                                    Date de création</h5>
+                                <p>{{ availability.createdAt ? availability.createdAt|date('d/m/Y à H:i') : 'Inconnue' }}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div
+                class="col-lg-4">
+                <!-- Actions Card -->
+                <div class="dashboard__profil-event__card">
+                    <div class="dashboard__profil-event__card-header">
+                        <h3>
+                            <i class="fas fa-bolt"></i>
+                            Actions</h3>
+                    </div>
+                    <div class="dashboard__profil-event__card-body">
+                        <div
+                            class="d-grid gap-3">
+                            {# Cas 1: Si l'utilisateur a déjà une réservation #}
+                            {% if formMessage and formMessage.type == 'info' %}
+                                <div class="btn dashboard__profil-event__btn dashboard__profil-event__btn--info" style="background-color: {{ availability.color }}; color: white;">
+                                    <i class="fas fa-check-circle me-2"></i>
+                                    Réservation confirmée
+                                </div>
+
+                                {# Cas 2: S'il n'y a plus de places disponibles #}
+                            {% elseif formMessage and formMessage.type == 'danger' %}
+                                <div class="btn dashboard__profil-event__btn dashboard__profil-event__btn--danger" style="background-color: {{ availability.color }}; color: white;">
+                                    <i class="fas fa-ban me-2"></i>
+                                    Événement complet
+                                </div>
+
+                                {# Cas 3: Si la date de fin est antérieure à aujourd'hui #}
+                            {% elseif availability.dateEnd and availability.dateEnd < date() %}
+                                <div class="btn dashboard__profil-event__btn dashboard__profil-event__btn--secondary">
+                                    <i class="fas fa-history me-2"></i>
+                                    Événement terminé
+                                </div>
+
+                                {# Cas 4: Si la date de début est antérieure à aujourd'hui mais la date de fin est postérieure #}
+                            {% elseif availability.dateStart and availability.dateStart < date() and availability.dateEnd and availability.dateEnd > date() %}
+                                <a href="#reservation-section" class="btn dashboard__profil-event__btn dashboard__profil-event__btn--warning" style="background-color: {{ availability.color }}; color: white;">
+                                    <i class="fas fa-play-circle me-2"></i>
+                                    Événement en cours
+                                </a>
+
+                                {# Cas 5: Dans tous les autres cas #}
+                            {% else %}
+                                <a href="#reservation-section" class="btn dashboard__profil-event__btn dashboard__profil-event__btn--primary" style="background-color: {{ availability.color }}; color: white;">
+                                    <i class="fas fa-calendar-plus me-2"></i>
+                                    Ajouter à mon calendrier
+                                </a>
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Calendar Preview Card -->
+                <div class="dashboard__profil-event__card">
+                    <div class="dashboard__profil-event__card-header">
+                        <h3>
+                            <i class="fas fa-calendar"></i>
+                            Date</h3>
+                    </div>
+                    <div class="dashboard__profil-event__card-body p-0">
+                        {% if availability.dateStart %}
+                            <div class="text-center p-4" style="background-color: {{ availability.color }}; color: white;">
+                                <div style="font-size: 0.9rem; text-transform: uppercase; font-weight: 600; margin-bottom: 5px;">
+                                    {{ availability.dateStart|date('F') }}
+                                </div>
+                                <div style="font-size: 3rem; font-weight: 700; line-height: 1;">
+                                    {{ availability.dateStart|date('d') }}
+                                </div>
+                                <div style="font-size: 1.2rem; font-weight: 600;">
+                                    {{ availability.dateStart|date('Y') }}
+                                </div>
+                            </div>
+
+                        {% else %}
+                            <div class="p-4 text-center">
+                                <i class="fas fa-calendar-times fa-3x text-muted mb-3"></i>
+                                <p class="mb-0 text-muted">Date non définie</p>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Share Card -->
+                <div class="dashboard__profil-event__card">
+                    <div class="dashboard__profil-event__card-header">
+                        <h3>
+                            <i class="fas fa-share-alt"></i>
+                            Partager</h3>
+                    </div>
+                    <div class="dashboard__profil-event__card-body">
+                        <div class="d-flex justify-content-around">
+                            <a href="#" class="btn btn-light rounded-circle p-2" title="Partager sur Facebook">
+                                <i class="fab fa-facebook-f" style="color: #3b5998;"></i>
+                            </a>
+                            <a href="#" class="btn btn-light rounded-circle p-2" title="Partager sur Twitter">
+                                <i class="fab fa-twitter" style="color: #1da1f2;"></i>
+                            </a>
+                            <a href="#" class="btn btn-light rounded-circle p-2" title="Partager par email">
+                                <i class="fas fa-envelope" style="color: #ea4335;"></i>
+                            </a>
+                            <a href="#" class="btn btn-light rounded-circle p-2" title="Copier le lien">
+                                <i class="fas fa-link" style="color: #333;"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reservation Section -->
+    <div class="container py-5" id="reservation-section">
+        <div class="row">
+            <div class="col-12">
+                <div class="dashboard__profil-event__card">
+                    <div class="dashboard__profil-event__card-header">
+                        <h3>
+                            <i class="fas fa-calendar-check"></i>
+                            Réserver votre place</h3>
+                    </div>
+                    <div class="dashboard__profil-event__card-body">
+                        {% if formMessage %}
+                            <div class="dashboard__profil-event__message dashboard__profil-event__message--{{ formMessage.type }} mb-4">
+                                <div class="dashboard__profil-event__message-icon">
+                                    <i class="fas {% if formMessage.type == 'info' %}fa-check-circle{% else %}fa-exclamation-circle{% endif %}"></i>
+                                </div>
+                                <div class="dashboard__profil-event__message-content">
+                                    <h4>
+                                        {% if formMessage.type == 'info' %}Réservation existante{% else %}Evénement complet
+                                        {% endif %}
+                                    </h4>
+                                    <p>{{ formMessage.content }}</p>
+                                    {% if formMessage.type == 'info' %}
+                                        <a href="#" class="dashboard__profil-event__message-link">Voir ma réservation</a>
+                                    {% elseif formMessage.type == 'danger' %}
+                                        <a href="{{ path('app_middle_user_profil_account', {id: user.id}) }}" class="dashboard__profil-event__message-link">Voir d'autres événements</a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        {% endif %}
+
+                        {% if showForm %}
+                            {{ form_start(form, {attr: {class: 'dashboard__profil-event__form', id: 'meeting-form', 'data-turbo': 'false'}}) }}
+                            {{ form_row(form._token) }}
+
+                            <div class="row mb-4">
+                                <div class="col-12 mb-3">
+                                    <h4 class="text-dark fw-bold fs-5 mb-3">Vos informations</h4>
+                                </div>
+                                <div class="col-md-2 mb-3">
+                                    <div class="dashboard__profil-event__form-group">
+                                        {{ form_label(form.gender, null, {label_attr: {class: 'dashboard__profil-event__form-label'}}) }}
+                                        {{ form_widget(form.gender, {attr: {class: 'dashboard__profil-event__select'}}) }}
+                                        {{ form_errors(form.gender) }}
+                                    </div>
+                                </div>
+                                <div class="col-md-5 mb-3">
+                                    <div class="dashboard__profil-event__form-group">
+                                        {{ form_label(form.firstName, null, {label_attr: {class: 'dashboard__profil-event__form-label'}}) }}
+                                        {{ form_widget(form.firstName, {attr: {class: 'dashboard__profil-event__input'}}) }}
+                                        {{ form_errors(form.firstName) }}
+                                    </div>
+                                </div>
+                                <div class="col-md-5 mb-3">
+                                    <div class="dashboard__profil-event__form-group">
+                                        {{ form_label(form.lastName, null, {label_attr: {class: 'dashboard__profil-event__form-label'}}) }}
+                                        {{ form_widget(form.lastName, {attr: {class: 'dashboard__profil-event__input'}}) }}
+                                        {{ form_errors(form.lastName) }}
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="dashboard__profil-event__form-group">
+                                        {{ form_label(form.email, null, {label_attr: {class: 'dashboard__profil-event__form-label'}}) }}
+                                        {{ form_widget(form.email, {attr: {class: 'dashboard__profil-event__input'}}) }}
+                                        {{ form_errors(form.email) }}
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="dashboard__profil-event__form-group">
+                                        {{ form_label(form.phone, null, {label_attr: {class: 'dashboard__profil-event__form-label'}}) }}
+                                        {{ form_widget(form.phone, {attr: {class: 'dashboard__profil-event__input'}}) }}
+                                        {{ form_errors(form.phone) }}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row mb-4">
+                                <div class="col-12 mb-3">
+                                    <h4 class="text-dark fw-bold fs-5 mb-3">Détails de la réservation</h4>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="dashboard__profil-event__form-group">
+                                        {{ form_label(form.type, null, {label_attr: {class: 'dashboard__profil-event__form-label'}}) }}
+                                        {{ form_widget(form.type, {attr: {class: 'dashboard__profil-event__select'}}) }}
+                                        {{ form_errors(form.type) }}
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="dashboard__profil-event__form-group">
+                                        {{ form_label(form.mode, null, {label_attr: {class: 'dashboard__profil-event__form-label'}}) }}
+                                        {{ form_widget(form.mode, {attr: {class: 'dashboard__profil-event__select'}}) }}
+                                        {{ form_errors(form.mode) }}
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="dashboard__profil-event__form-group">
+                                        {{ form_label(form.subject, null, {label_attr: {class: 'dashboard__profil-event__form-label'}}) }}
+                                        {{ form_widget(form.subject, {attr: {class: 'dashboard__profil-event__input'}}) }}
+                                        {{ form_errors(form.subject) }}
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="dashboard__profil-event__form-group">
+                                        {{ form_label(form.numberOfPeople, null, {label_attr: {class: 'dashboard__profil-event__form-label'}}) }}
+                                        {{ form_widget(form.numberOfPeople, {attr: {class: 'dashboard__profil-event__input', min: '1'}}) }}
+                                        {{ form_errors(form.numberOfPeople) }}
+                                    </div>
+                                </div>
+                                <div class="col-12 mb-3">
+                                    <div class="dashboard__profil-event__form-group">
+                                        {{ form_label(form.description, null, {label_attr: {class: 'dashboard__profil-event__form-label'}}) }}
+                                        {{ form_widget(form.description, {attr: {class: 'dashboard__profil-event__input dashboard__profil-event__textarea', rows: '4'}}) }}
+                                        {{ form_errors(form.description) }}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-end">
+                                <button type="submit" class="btn dashboard__profil-event__btn dashboard__profil-event__btn--primary" style="background: var(--primary-gradient);">
+                                    <i class="fas fa-check-circle"></i>
+                                    Confirmer ma réservation
+                                </button>
+                            </div>
+                            {{ form_end(form) }}
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

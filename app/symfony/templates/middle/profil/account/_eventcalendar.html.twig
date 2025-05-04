@@ -1,0 +1,25 @@
+<div class="dashboard__event-calendar">
+    <div class="dashboard__event-calendar-header">
+        <h5 class="dashboard__event-calendar-title">
+            <i class="fa-solid fa-calendar-check"></i>
+            Événements
+        </h5>
+    </div>
+    <div class="dashboard__event-calendar-body">
+        <div data-controller="calendar"
+             data-calendar-events-value="{{ availabilities|map(a => ({
+                id: a.id,
+                title: a.dateStart ? a.dateStart|date('H:i') : '',
+                start: a.dateStart ? a.dateStart|date('Y-m-d\\TH:i:s') : null,
+                backgroundColor: a.color ?? '#6c5ce7',
+                borderColor: a.color ?? '#6c5ce7',
+                textColor: '#ffffff',
+                classNames: ['event-item'],
+                allDay: false,
+            }))|json_encode|e('html_attr') }}"
+             data-calendar-height-value="800"
+             data-calendar-auto-height-value="true"
+             class="dashboard__calendar">
+        </div>
+    </div>
+</div>

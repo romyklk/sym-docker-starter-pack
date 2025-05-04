@@ -1,0 +1,698 @@
+{% extends 'base_app.html.twig' %}
+
+{% block title %}
+{{ 'availability.title'|trans }}
+{% endblock %}
+
+{% block stylesheets %}
+{{ parent() }}
+<style>
+    .availability__list-container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .availability__list-card {
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+        border: none;
+        overflow: hidden;
+        background-color: #ffffff;
+        margin-bottom: 1.5rem;
+    }
+
+    .availability__list-header {
+        background: var(--indigo);
+        color: white;
+        border: none;
+        padding: 2rem;
+    }
+
+    .availability__list-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin: 0;
+        letter-spacing: 0.3px;
+        color: var(--white);
+    }
+
+    .availability__list-search {
+        padding: 1.25rem;
+        background-color: var(--light);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .availability__list-search-input {
+        border-radius: 8px 0 0 8px;
+        border: 1px solid var(--border-color);
+        padding: 0.75rem 1rem;
+        box-shadow: none;
+        transition: all 0.2s ease;
+    }
+
+    .availability__list-search-input:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 2px rgba(var(--primary-rgb), 0.1);
+    }
+
+    .availability__list-search-btn {
+        border-radius: 0 8px 8px 0;
+        background: var(--primary);
+        border: none;
+        padding: 0.75rem 1.25rem;
+        transition: all 0.2s ease;
+    }
+
+    .availability__list-filter {
+        padding: 1.5rem 1.5rem 1rem;
+        background-color: var(--white);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .availability__filter-form .card {
+        background-color: var(--white);
+        border-radius: 10px;
+        transition: all 0.3s ease;
+    }
+
+    .availability__filter-form .card-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--dark);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    .availability__filter-form .card-title i {
+        color: var(--primary);
+        font-size: 1rem;
+    }
+
+    .availability__filter-form .badge {
+        font-size: 0.7rem;
+        padding: 0.35em 0.65em;
+        font-weight: 500;
+        margin-right: auto;
+        margin-left: 0.5rem;
+    }
+
+    .availability__filter-form .btn-outline-secondary {
+        border-color: transparent;
+        color: var(--gray-600);
+        font-size: 0.85rem;
+        padding: 0.4rem 0.8rem;
+        transition: all 0.2s ease;
+        border-radius: 6px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        background-color: #f8f9fa;
+        font-weight: 500;
+    }
+
+    .availability__filter-form .btn-outline-secondary:hover {
+        background-color: var(--light);
+        color: var(--danger);
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+        transform: translateY(-1px);
+    }
+
+    .availability__filter-form .form-label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--gray-700);
+        margin-bottom: 0.4rem;
+        white-space: nowrap;
+    }
+
+    .availability__filter-form .form-select,
+    .availability__filter-form .form-select::picker(select) {
+        appearance: base-select;
+        border-radius: 6px;
+        border: 1px solid #e0e0e0;
+        font-size: 0.9rem;
+        padding: 0.5rem 2.5rem 0.5rem 0.75rem;
+        transition: all 0.2s ease;
+        color: var(--dark);
+        background-color: var(--white);
+        cursor: pointer;
+        width: auto;
+        min-width: 140px;
+        max-width: 180px;
+    }
+
+    .availability__filter-form #filterBy,
+    .availability__filter-form #filterBy::picker(select) {
+        min-width: 200px;
+        max-width: 240px;
+    }
+
+    .availability__filter-form .form-select::picker-icon {
+        color: var(--gray-600);
+        transition: 0.3s rotate;
+    }
+
+    .availability__filter-form .form-select:open::picker-icon {
+        rotate: 180deg;
+        color: var(--primary);
+    }
+
+    .availability__filter-form .form-control {
+        border-radius: 6px;
+        border: 1px solid #e0e0e0;
+        font-size: 0.9rem;
+        padding: 0.5rem 0.75rem;
+        transition: all 0.2s ease;
+        color: var(--dark);
+        background-color: var(--white);
+    }
+
+    .availability__filter-form .form-select:focus,
+    .availability__filter-form .form-control:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 0.2rem rgba(var(--primary-rgb), 0.15);
+        outline: none;
+    }
+
+    .availability__filter-form .form-select:hover {
+        border-color: var(--primary);
+    }
+
+    .availability__filter-form .input-group-text {
+        background-color: #f8f9fa;
+        border: 1px solid #e0e0e0;
+        color: var(--gray);
+        border-radius: 6px 0 0 6px;
+        padding: 0.5rem 0.75rem;
+    }
+
+    .availability__filter-form .btn-primary {
+        background-color: var(--primary);
+        border: none;
+        border-radius: 6px;
+        padding: 0.5rem 1rem;
+        font-weight: 500;
+        transition: all 0.2s ease;
+    }
+
+    .availability__filter-form .btn-primary:hover {
+        background-color: var(--indigo);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .availability__filter-form .d-flex.gap-2 {
+        flex-wrap: nowrap;
+    }
+
+    .availability__filter-form .form-group {
+        margin-bottom: 0.5rem;
+    }
+
+    .availability__filter-form .filter-row {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: flex-end;
+        gap: 1.25rem;
+        width: 100%;
+        margin-bottom: 0;
+    }
+
+    .availability__filter-form .filter-item {
+        flex: 0 0 auto;
+        min-width: 0;
+    }
+
+    .availability__filter-form .filter-item--date {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .availability__filter-form .filter-item--date .d-flex.gap-2 {
+        gap: 1rem !important;
+    }
+
+    .availability__filter-form .filter-item--date .input-group {
+        width: auto;
+    }
+
+    .availability__filter-form .filter-btn {
+        margin-bottom: 0.5rem;
+        height: 38px;
+    }
+
+    .availability__list-filter-wrapper {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+
+    .availability__list-filter-group {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .availability__list-filter-label {
+        font-weight: 600;
+        color: var(--dark);
+        font-size: 0.9rem;
+        min-width: 60px;
+        display: inline-block;
+    }
+
+    .availability__list-filter-option {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.4rem 0.8rem;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        color: var(--dark);
+        background-color: var(--light);
+        text-decoration: none;
+        transition: all 0.2s;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .availability__list-filter-option:hover {
+        background-color: var(--gray-200);
+        color: var(--primary);
+    }
+
+    .availability__list-filter-option--active {
+        background-color: var(--primary);
+        color: white;
+        border-color: var(--primary);
+    }
+
+    .availability__list-filter-option--active:hover {
+        background-color: var(--indigo);
+        color: white;
+    }
+
+    .availability__list-filter-icon {
+        font-size: 0.8rem;
+    }
+
+    .availability__list-filter-separator {
+        width: 1px;
+        height: 20px;
+        background-color: var(--gray-300);
+        margin: 0 0.5rem;
+    }
+
+    .availability__list-content {
+        padding: 0;
+    }
+
+    .availability__list-empty {
+        text-align: center;
+        padding: 3rem 1.5rem;
+    }
+
+    .availability__list-empty-icon {
+        color: var(--secondary);
+        margin-bottom: 1.5rem;
+    }
+
+    .availability__list-table {
+        margin: 0;
+    }
+
+    .availability__list-table thead th {
+        background-color: var(--light);
+        color: var(--gray);
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 0.5px;
+        padding: 0.875rem 1.25rem;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .availability__list-table tbody tr {
+        transition: all 0.2s ease;
+    }
+
+    .availability__list-table tbody tr:hover {
+        background-color: rgba(var(--primary-rgb), 0.03);
+        transform: translateY(-1px);
+    }
+
+    .availability__list-table td {
+        padding: 0;
+        vertical-align: middle;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .availability__list-row {
+        display: block;
+        padding: 1rem 1.25rem;
+        color: inherit;
+        text-decoration: none;
+        width: 100%;
+        height: 100%;
+    }
+
+    .availability__list-row:hover {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .availability__list-color-dot {
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        margin-right: 0.75rem;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .availability__list-name {
+        font-weight: 500;
+        color: var(--dark);
+    }
+
+    .availability__list-date {
+        color: var(--gray);
+        font-size: 0.9rem;
+    }
+
+    .availability__list-date-separator {
+        color: var(--secondary);
+        margin: 0 0.5rem;
+        font-size: 0.8rem;
+    }
+
+    .availability__list-avatar {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--primary);
+        color: white;
+        font-weight: 600;
+        font-size: 0.8rem;
+        margin-right: 0.75rem;
+        background-position: center;
+        background-size: cover;
+    }
+
+    .availability__list-member-name {
+        font-weight: 500;
+        color: var(--dark);
+    }
+
+    .availability__list-footer {
+        padding: 1.25rem;
+        background-color: var(--light);
+        border-top: 1px solid rgba(0, 0, 0, 0.05);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    @media(max-width: 768px) {
+        .availability__list-filter-wrapper {
+            flex-direction: column;
+        }
+
+        .availability__list-filter-group {
+            width: 100%;
+            justify-content: flex-start;
+            overflow-x: auto;
+            padding-bottom: 0.5rem;
+        }
+
+        .availability__list-filter-separator {
+            display: none;
+        }
+
+        .availability__list-table thead th:nth-child(2),
+        .availability__list-table tbody td:nth-child(2) {
+            display: none;
+        }
+
+        .availability__filter-form .d-flex.gap-2 {
+            flex-direction: column;
+        }
+
+        .availability__filter-form .input-group {
+            margin-bottom: 0.5rem;
+        }
+
+        .availability__filter-form .btn-primary {
+            width: 100%;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- Tab Navigation -->
+{{ component('tab_component', {
+tabs: [
+{id: 'list', title: 'availability.tabs.list'|trans, icon: 'fa-solid fa-list-ol', redirectUrl:
+path('app_middle_availability_index')},
+{id: 'add', title: 'availability.tabs.add'|trans, icon: 'fa-solid fa-plus', redirectUrl:
+path('app_middle_availability_new')},
+{id: 'links', title: 'availability.tabs.manage'|trans, icon: 'fa-solid fa-cog', redirectUrl:
+path('app_middle_availability_index')},
+],
+activeTab: 'list',
+storageKey: 'availabilityTabsNavigation',
+}) }}
+
+<div class="availability__list-container">
+    <!-- Search form -->
+    <div class="availability__list-card card">
+        <div class="availability__list-search">
+            <form method="get" action="{{ path('app_middle_availability_index') }}">
+                <div class="row g-2">
+                    <div class="col-md-12">
+                        <div class="input-group">
+                            <input type="text" name="search" class="form-control availability__list-search-input"
+                                placeholder="{{ 'Search'|trans }}" value="{{ app.request.query.get('search') }}">
+                            {% if app.request.query.get('status') %}
+                            <input type="hidden" name="status" value="{{ app.request.query.get('status') }}">
+                            {% endif %}
+
+                            {% if app.request.query.get('filterBy') %}
+                            <input type="hidden" name="filterBy" value="{{ app.request.query.get('filterBy') }}">
+                            {% endif %}
+
+                            <button type="submit" class="btn availability__list-search-btn text-white">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- filter  -->
+        <div class="availability__list-filter">
+            <form method="GET" action="{{ path('app_middle_availability_index') }}" class="availability__filter-form">
+                <div class="card card-body border-0 shadow-sm mb-3">
+                    <h5 class="card-title mb-3">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-filter me-2 text-primary"></i>
+                            {{ 'Filtrer les disponibilités'|trans }}
+                        </div>
+
+                        {% if queryParams|length > 1 %}
+                        <a href="{{ path('app_middle_availability_index') }}"
+                            class="btn btn-sm btn-outline-secondary border-primary">
+                            <i class="fas fa-times me-1"></i>
+                            {{ 'Réinitialiser'|trans }}
+                        </a>
+                        {% endif %}
+                    </h5>
+
+                    <div class="filter-row">
+                        <div class="filter-item">
+                            <div class="form-group">
+                                <label for="status" class="form-label">{{ 'Statut'|trans }}</label>
+                                <select name="status" id="status" class="form-select" onchange="this.form.submit()">
+                                    <option value="all" {{ queryParams.status is not defined or
+                                        queryParams.status == 'all' ? 'selected' : '' }}>
+                                        {{ 'Tous'|trans }}
+                                    </option>
+                                    <option value="active" {{ queryParams.status is defined and
+                                        queryParams.status == 'active' ? 'selected' : '' }}>
+                                        {{ 'Actifs'|trans }}
+                                    </option>
+                                    <option value="upcoming" {{ queryParams.status is defined and
+                                        queryParams.status == 'upcoming' ? 'selected' : '' }}>
+                                        {{ 'À venir'|trans }}
+                                    </option>
+                                    <option value="past" {{ queryParams.status is defined and queryParams.status == 'past'
+                                        ? 'selected' : '' }}>
+                                        {{ 'Passés'|trans }}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="filter-item">
+                            <div class="form-group">
+                                <label for="filterBy" class="form-label">{{ 'Trier par'|trans }}</label>
+                                <select name="filterBy" id="filterBy" class="form-select" onchange="this.form.submit()">
+                                    <option value="" {{ queryParams.filterBy is not defined or queryParams.filterBy == ''
+                                        ? 'selected' : '' }}>
+                                        {{ 'Tous'|trans }}
+                                    </option>
+                                    <option value="name_asc" {{ queryParams.filterBy is defined and
+                                        queryParams.filterBy == 'name_asc' ? 'selected' : '' }}>
+                                        {{ 'Nom (A-Z)'|trans }}
+                                    </option>
+                                    <option value="name_desc" {{ queryParams.filterBy is defined and
+                                        queryParams.filterBy == 'name_desc' ? 'selected' : '' }}>
+                                        {{ 'Nom (Z-A)'|trans }}
+                                    </option>
+                                    <option value="dateStart_asc" {{ queryParams.filterBy is defined and
+                                        queryParams.filterBy == 'dateStart_asc' ? 'selected' : '' }}>
+                                        {{ 'Date (plus anciennes)'|trans }}
+                                    </option>
+                                    <option value="dateStart_desc" {{ queryParams.filterBy is defined and
+                                        queryParams.filterBy == 'dateStart_desc' ? 'selected' : '' }}>
+                                        {{ 'Date (plus récentes)'|trans }}
+                                    </option>
+                                    <option value="maxMeeting_asc" {{ queryParams.filterBy is defined and
+                                        queryParams.filterBy == 'maxMeeting_asc' ? 'selected' : '' }}>
+                                        {{ 'Capacité (croissant)'|trans }}
+                                    </option>
+                                    <option value="maxMeeting_desc" {{ queryParams.filterBy is defined and
+                                        queryParams.filterBy == 'maxMeeting_desc' ? 'selected' : '' }}>
+                                        {{ 'Capacité (décroissant)'|trans }}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="filter-item filter-item--date">
+                            <div class="form-group">
+                                <label class="form-label">{{ 'Période'|trans }}</label>
+                                <div class="d-flex gap-2">
+                                    <div class="input-group">
+                                        <span class="input-group-text">
+                                            <i class="fas fa-calendar-alt"></i>
+                                        </span>
+                                        <input type="date" name="dateFrom" class="form-control"
+                                            placeholder="{{ 'Du'|trans }}"
+                                            value="{{ queryParams.dateFrom is defined ? queryParams.dateFrom : '' }}">
+                                    </div>
+                                    <div class="input-group">
+                                        <span class="input-group-text">
+                                            <i class="fas fa-calendar-alt"></i>
+                                        </span>
+                                        <input type="date" name="dateTo" class="form-control"
+                                            placeholder="{{ 'Au'|trans }}"
+                                            value="{{ queryParams.dateTo is defined ? queryParams.dateTo : '' }}">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="filter-btn">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-filter"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+    </div>
+
+    <!-- Availabilities list -->
+    <div class="availability__list-card card">
+        <div class="availability__list-header">
+            <h3 class="availability__list-title">{{ 'availability.title'|trans }}</h3>
+        </div>
+        <div class="availability__list-content">
+            {% if availabilities is empty %}
+            <div class="availability__list-empty">
+                <div class="availability__list-empty-icon">
+                    <i class="fas fa-calendar-alt fa-3x"></i>
+                </div>
+                <p class="h4 mb-3">{{ 'No availabilities found'|trans }}</p>
+                <p class="text-muted mb-4">
+                    {{ 'Try adjusting your search or filter to find what you are looking for.'|trans }}
+                </p>
+                <div>
+                    <a href="{{ path('app_middle_availability_new') }}" class="btn btn-primary">
+                        <i class="fas fa-plus me-2"></i>
+                        {{ 'Add availability'|trans }}
+                    </a>
+                </div>
+            </div>
+            {% else %}
+            <div class="table-responsive">
+                <table class="availability__list-table table">
+                    <thead>
+                        <tr>
+                            <th>{{ 'Name'|trans }}</th>
+                            <th>{{ 'Date'|trans }}</th>
+                            <th class="text-center">{{ 'Max Meetings'|trans }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for availability in availabilities %}
+                        <tr>
+                            <td>
+                                <a href="{{ path('app_middle_availability_show', {id: availability.id}) }}"
+                                    class="availability__list-row">
+                                    <div class="d-flex align-items-center">
+                                        <span class="availability__list-color-dot"
+                                            style="background-color: {{ availability.color }};"></span>
+                                        <span class="availability__list-name">{{ availability.name }}</span>
+                                    </div>
+                                </a>
+                            </td>
+
+                            <td>
+                                <a href="{{ path('app_middle_availability_show', {id: availability.id}) }}"
+                                    class="availability__list-row">
+                                    <div class="availability__list-date">
+                                        {{ availability.dateStart ? availability.dateStart|date('d/m/Y H:i') : '' }}
+                                        <span class="availability__list-date-separator">→</span>
+                                        {{ availability.dateEnd ? availability.dateEnd|date('d/m/Y H:i') : '' }}
+                                    </div>
+                                </a>
+                            </td>
+                            <td class="text-center">
+                                <a href="{{ path('app_middle_availability_show', {id: availability.id}) }}"
+                                    class="availability__list-row">
+                                    <span class="badge bg-indigo">{{ availability.maxMeeting ?? '∞'
+                                        }}</span>
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% endif %}
+        </div>
+
+        {% if availabilities is not empty %}
+        <div class="availability__list-footer">
+            <!-- Pagination -->
+            <div class="pagination-custom">
+                {{ knp_pagination_render(availabilities, 'pagination/custom_pagination.html.twig') }}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

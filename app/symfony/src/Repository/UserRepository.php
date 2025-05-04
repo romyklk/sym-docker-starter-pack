@@ -130,4 +130,42 @@ class UserRepository extends ServiceEntityRepository
 
         return $queryBuilder->getQuery();
     }
+
+    /* availability & meeting */
+
+    /**
+     * Récupère toutes les disponibilités pour l'entité du membre connecté.
+     */
+    public function findAvailabilitiesForUserEntite(User $user): Query
+    {
+        return $this->getEntityManager()->createQueryBuilder()
+            ->select('a')
+            ->from('App\Entity\Availability', 'a')
+            ->where('a.entite = :entite')
+            ->setParameter('entite', $user->getEntite())
+            ->orderBy('a.dateStart', 'ASC')
+            ->getQuery();
+    }
+
+    /**
+     * Compte le nombre d'événements à venir à partir d'aujourd'hui pour l'entité d'un utilisateur.
+     */
+    public function countUpcomingEventsForUserEntite(User $user): int
+    {
+        if (!$user->getEntite()) {
+            return 0;
+        }
+
+        $today = new \DateTimeImmutable('today');
+
+        $queryBuilder = $this->getEntityManager()->createQueryBuilder();
+        $queryBuilder->select('COUNT(a.id)')
+            ->from('App\Entity\Availability', 'a')
+            ->where('a.entite = :entite')
+            ->andWhere('a.dateStart >= :today')
+            ->setParameter('entite', $user->getEntite())
+            ->setParameter('today', $today);
+
+        return (int) $queryBuilder->getQuery()->getSingleScalarResult();
+    }
 }

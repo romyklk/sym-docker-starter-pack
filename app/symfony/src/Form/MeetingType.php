@@ -16,16 +16,49 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\Email;
+use Symfony\Component\Validator\Constraints\LessThanOrEqual;
 use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\Validator\Constraints\Regex;
 
 class MeetingType extends AbstractType
 {
+    /**
+     * Génère les contraintes de validation pour le champ numberOfPeople
+     * en fonction du nombre de places disponibles.
+     *
+     * @return array<int, \Symfony\Component\Validator\Constraint>
+     */
+    private function getNumberOfPeopleConstraints(?int $availablePlaces): array
+    {
+        $constraints = [
+            new NotBlank([
+                'message' => 'app.register.validation.numberOfPeople.required',
+            ]),
+        ];
+
+        // Ajouter la contrainte de validation pour le nombre maximum de personnes
+        // seulement si des places sont disponibles
+        if (null !== $availablePlaces && $availablePlaces > 0) {
+            $constraints[] = new LessThanOrEqual([
+                'value' => $availablePlaces,
+                'message' => 'Vous ne pouvez pas réserver plus de {{ compared_value }} place(s) disponible(s).',
+            ]);
+        }
+
+        return $constraints;
+    }
+
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
             'data_class' => Meeting::class,
+            'available_places' => null, // Nombre de places disponibles pour l'événement
+            'csrf_protection' => true,
+            'csrf_field_name' => '_token',
+            'csrf_token_id' => 'reservation_meeting_form',
         ]);
+
+        $resolver->setAllowedTypes('available_places', ['null', 'int']);
     }
 
     public function buildForm(FormBuilderInterface $builder, array $options): void
@@ -139,12 +172,10 @@ class MeetingType extends AbstractType
                     'placeholder' => 'app.register.placeholder.numberOfPeople',
                     'class' => 'form-control',
                     'autocomplete' => 'number-of-people',
+                    'min' => 1,
+                    'max' => $options['available_places'] ?: null,
                 ],
-                'constraints' => [
-                    new NotBlank([
-                        'message' => 'app.register.validation.numberOfPeople.required',
-                    ]),
-                ],
+                'constraints' => $this->getNumberOfPeopleConstraints($options['available_places']),
             ])
             ->add('mode', ChoiceType::class, [
                 'label' => 'app.register.form.mode',

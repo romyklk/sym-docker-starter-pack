@@ -2,7 +2,10 @@
 
 namespace App\Manager;
 
+use App\Entity\Availability;
+use App\Entity\Meeting;
 use App\Entity\User;
+use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\Request;
@@ -16,6 +19,7 @@ class UserProfilManager
         private readonly EntityManagerInterface $entityManager,
         private readonly TokenStorageInterface $tokenStorage,
         private readonly AuthorizationCheckerInterface $authChecker,
+        private readonly UserRepository $userRepository,
     ) {
     }
 
@@ -70,5 +74,52 @@ class UserProfilManager
     public function getProfilePictureUrl(Request $request, User $user): string
     {
         return $request->getUriForPath('/uploads/members/'.$user->getPicture());
+    }
+
+    /* availability & meeting */
+
+    /**
+     * Récupère les disponibilités de l'entité du membre connecté.
+     *
+     * @return array<int, Availability>
+     */
+    public function getUserEntiteAvailabilities(User $user): array
+    {
+        if (!$user->getEntite()) {
+            return [];
+        }
+
+        $query = $this->userRepository->findAvailabilitiesForUserEntite($user);
+        $availabilities = $query->getResult();
+
+        return $availabilities;
+    }
+
+    /**
+     * Récupère le nombre d'événements à venir à partir d'aujourd'hui.
+     */
+    public function getUpcomingEventsCount(User $user): int
+    {
+        if (!$user->getEntite()) {
+            return 0;
+        }
+
+        return $this->userRepository->countUpcomingEventsForUserEntite($user);
+    }
+
+    /**
+     * Récupère les détails d'une disponibilité pour un utilisateur.
+     */
+    public function getAvailabilityDetails(User $user, int $availabilityId): ?Availability
+    {
+        if (!$user->getEntite()) {
+            return null;
+        }
+
+        return $this->entityManager->getRepository(Availability::class)
+            ->findOneBy([
+                'id' => $availabilityId,
+                'entite' => $user->getEntite(),
+            ]);
     }
 }
