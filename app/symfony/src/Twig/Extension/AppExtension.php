@@ -20,6 +20,7 @@ class AppExtension extends AbstractExtension
     {
         return [
             new TwigFunction('function_name', [AppRuntime::class, 'doSomething']),
+            new TwigFunction('greeting', [AppRuntime::class, 'getGreeting']),
         ];
     }
 }

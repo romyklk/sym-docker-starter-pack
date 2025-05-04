@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ 'app.reset_password.email_subject'|trans }}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 0;
+        }
+        .header-logo{
+            height:40px;
+        }
+        .header-logo {
+            width: 100%;
+            border: 0;
+            cellspacing: 0;
+            cellpadding: 0;
+        }
+
+        .hello{
+            color:#4527a0;
+        }
+
+        .email-container{
+            max-width: 800px;
+            margin: auto;
+            background-color: #ffffff;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .email-header {
+            background-color:#4527a042;
+            color:  #4527a0;
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom-left-radius: 10%;
+            border-bottom-right-radius: 10%;
+        }
+        .header-invitation{
+            border-radius: 0;
+            border-bottom: solid 5px  #4527a0;
+        
+        }
+
+        .email-header img {
+            width: 100%;
+            max-width: 180px;
+            height: auto;
+            margin: 20px;
+        }
+
+        .logo-left, .logo-right {
+            padding: 0;
+        }
+      .logo-left {
+            float: left;
+            margin-right: 10px;
+        }
+        .logo-right {
+            float: right;
+            margin-left: 10px;
+        }
+
+        .logo-left img, .logo-right img {
+            max-width: 40px !important;
+            height: auto;
+            margin: 2px;
+            height: 40px !important;
+        }
+
+        .email-header h1 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .email-content {
+            padding: 30px 20px;
+        }
+
+        .email-content p {
+            margin: 0 0 15px;
+            font-size: 13px;
+            color: #858282;
+        }
+
+        .reset-link {
+            display: inline-block;
+            background:  #4527a0;
+            color: white;
+            text-decoration: none;
+            padding: 15px 25px;
+            border-radius: 4px;
+            font-weight: 600;
+            margin: 20px 0;
+            transition: all 0.3s;
+        }
+        .lead_pastor{
+            margin-left:-15px !important;
+        }
+
+        .details_invitation{
+            margin:50px 0;
+           
+            width:100%;
+        }
+
+      .card_details_invitation {
+            background: linear-gradient(135deg, #4527a0 0%, #b39ddb 100%);
+            min-height: 350px;
+            width: 100%;
+            margin-top: 50px;
+            padding: 20px 0;
+        }
+          .card_details_invitation b{
+            padding: 4px 15px;
+            background-color:#8866f061;
+            color: white;
+            margin-left: 10px;
+            border-radius: 5px;
+        }
+        .church_detail_invitation{
+            margin-top:20px;
+        }
+
+        .pb_invitation{
+            margin-bottom: 50px !important;
+        }
+
+        .details_invitation b{
+            background-color: #4527a0;
+            color: white;
+            padding: 15px 30px;
+        }
+        
+        .guest-details {
+            display: table;
+            min-height: 100px;
+            width: 95%;
+            margin: 20px 0;
+            background-color: #a388f64d;
+            color: white;
+            margin-left: 7px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 5px;
+        }
+
+        .invitation-img-container {
+            display: table-cell;
+            vertical-align: middle;
+            width: 50px;
+        }
+
+        .invitation-img {
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: block;
+            margin-left: 10px;
+        }
+
+        .invitation-text {
+            display: table-cell;
+            vertical-align: middle;
+            padding-left: 6px;
+        }
+
+        .guest-name {
+            margin: 0 !important;
+            font-weight: bold;
+            color: #ffffff !important;
+        }
+
+        .guest-role {
+            margin: 0 !important;
+            color:rgb(209, 209, 209) !important;
+        }
+        .security-message{
+            color:#4527a0 !important;
+        }
+
+        .reset-link:hover {
+            background:rgb(75, 49, 150);
+            transform: translateY(-2px);
+        }
+        strong{
+            color:black;
+        }
+
+        .email-footer {
+            background-color: #f5f5f5;
+            padding: 20px;
+            text-align: center;
+            font-size: 14px;
+            color: #666;
+        }
+
+      .email-footer p {
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+         .email-footer p img{
+            height:30px;
+        }
+
+        .security-info {
+            background-color: #4527a042;
+            border-left: 4px solid #4527a0;;
+            padding: 10px 15px;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .expiry-info {
+            font-weight: 600;
+            color: #4527a0;
+        }
+
+        .church-logo {
+            margin-bottom: 15px;
+            max-width: 120px;
+            height: auto;
+        }
+        .media-sociaux-email a{
+            margin:0 15px;
+            color: #4527a0;
+            font-size:15px;
+        }
+
+        .infosInscriptionEmail span{
+             color: #4527a0;
+            font-weight:500;
+            font-size:16px;
+        }
+        .infosInscriptionEmail i{
+            font-size:7px;
+        }
+
+    </style>
+</head>
+
+<body>
+    <div class="email-container">
+        {% block header %}{% endblock %} 
+
+        <div class="email-content">
+            {% block content %}{% endblock %}
+        </div>
+
+        <table class="email-footer" width="100%" border="0" cellspacing="0" cellpadding="0" style="text-align: center;">
+            <tr>
+                <td align="center" valign="middle" style="padding: 20px 0;">
+
+                    {% block footer %}
+                        <p style="margin: 0; padding: 0;">
+                        <img src="{{ absolute_url('assets/img/logo/pdfLogo-_XeKbBh.png') }}" alt="Logo" style="max-width: 150px; height: auto; display: block; margin: 0 auto;">
+                        </p>
+                        <p style="margin: 10px 0 0 0; padding: 0; font-size: 12px; color: #777777;" class="media-sociaux-email">
+                            <a href=""><i class="fa-brands fa-instagram"></i></a>
+                            <a href=""><i class="fa-brands fa-youtube"></i></a>
+                            <a href=""><i class="fa-brands fa-tiktok"></i></a>
+                            <a href=""><i class="fa-brands fa-square-facebook"></i></a>
+                        </p>
+                        <p style="margin: 10px 0 0 0; padding: 0; font-size: 12px; color: #777777;">
+                            © {{ 'now'|date('Y') }} {{ 'app.reset_password.copyright'|trans }}
+                        </p>
+                    {% endblock %}
+
+                </td>
+            </tr>
+        </table>
+
+    </div>
+</body>
+
+</html>

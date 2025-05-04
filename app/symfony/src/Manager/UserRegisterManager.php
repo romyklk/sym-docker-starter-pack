@@ -84,13 +84,13 @@ class UserRegisterManager extends BaseManager
         return $this->fonctionRepository->findByCategory($categoryFonction);
     }
 
-    public function sendResetPasswordEmail(User $user, ResetPasswordToken $resetToken, TranslatorInterface $translator): void
+    public function sendResetPasswordEmail(User $user, ResetPasswordToken $resetToken): void
     {
         $this->mailerService->send(
-            $translator->trans('app.reset_password.email_subject'),
-            'noreply@churchmanager.fr',
+            $this->translator->trans('app.reset_password.email_subject'),
+            (string) $_ENV['APP_EMAIL_SERVICE'],
             (string) $user->getEmail(),
-            'emails/email.html.twig',
+            'emails/email_mdp_reset.html.twig',
             [
                 'resetToken' => $resetToken,
                 'user' => $user->getUserIdentifier(),
