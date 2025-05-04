@@ -1,0 +1,58 @@
+{% extends 'emails/base_email.html.twig' %}
+
+{% block title %}Nouvelle demande de rendez-vous{% endblock %}
+
+{% block content %}
+    <h1>Nouvelle demande de rendez-vous</h1>
+    
+    <p>Bonjour,</p>
+    
+    <p>Une nouvelle demande de rendez-vous a été enregistrée et est en attente de traitement.</p>
+    
+    <div class="meeting-details">
+        <h2>Détails du rendez-vous</h2>
+        
+        <table>
+            <tr>
+                <th>Demandeur :</th>
+                <td>{{ name }}</td>
+            </tr>
+            <tr>
+                <th>Email :</th>
+                <td>{{ recipient_email }}</td>
+            </tr>
+            <tr>
+                <th>Sujet :</th>
+                <td>{{ meeting.subject }}</td>
+            </tr>
+            <tr>
+                <th>Type :</th>
+                <td>{{ meeting.type.value|capitalize }}</td>
+            </tr>
+            <tr>
+                <th>Mode :</th>
+                <td>{{ meeting.mode.value|capitalize }}</td>
+            </tr>
+            {% if meeting.availabilities|length > 0 %}
+                {% set availability = meeting.availabilities.first %}
+                <tr>
+                    <th>Date :</th>
+                    <td>{{ availability.dateStart|date('d/m/Y') }}</td>
+                </tr>
+                <tr>
+                    <th>Heure :</th>
+                    <td>{{ availability.dateStart|date('H:i') }}</td>
+                </tr>
+            {% endif %}
+            <tr>
+                <th>Statut :</th>
+                <td>{{ meeting.status.value|capitalize }}</td>
+            </tr>
+        </table>
+    </div>
+    
+    <p>Veuillez vous connecter à la plateforme pour traiter cette demande.</p>
+    
+    <p>Cordialement,<br>
+    L'équipe {{ meeting.entite ? meeting.entite.name : 'ManageChurch' }}</p>
+{% endblock %}

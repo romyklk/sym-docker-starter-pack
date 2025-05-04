@@ -1,0 +1,54 @@
+{% extends 'emails/base_email.html.twig' %}
+
+{% block title %}Annulation d'un rendez-vous{% endblock %}
+
+{% block content %}
+    <h1>Annulation d'un rendez-vous</h1>
+    
+    <p>Bonjour,</p>
+    
+    <p>Un rendez-vous a été annulé par l'utilisateur.</p>
+    
+    <div class="meeting-details">
+        <h2>Détails du rendez-vous annulé</h2>
+        
+        <table>
+            <tr>
+                <th>Demandeur :</th>
+                <td>{{ name }}</td>
+            </tr>
+            <tr>
+                <th>Email :</th>
+                <td>{{ recipient_email }}</td>
+            </tr>
+            <tr>
+                <th>Sujet :</th>
+                <td>{{ meeting.subject }}</td>
+            </tr>
+            <tr>
+                <th>Type :</th>
+                <td>{{ meeting.type.value|capitalize }}</td>
+            </tr>
+            <tr>
+                <th>Mode :</th>
+                <td>{{ meeting.mode.value|capitalize }}</td>
+            </tr>
+            {% if meeting.availabilities|length > 0 %}
+                {% set availability = meeting.availabilities.first %}
+                <tr>
+                    <th>Date :</th>
+                    <td>{{ availability.dateStart|date('d/m/Y') }}</td>
+                </tr>
+                <tr>
+                    <th>Heure :</th>
+                    <td>{{ availability.dateStart|date('H:i') }}</td>
+                </tr>
+            {% endif %}
+        </table>
+    </div>
+    
+    <p>Veuillez mettre à jour votre planning en conséquence.</p>
+    
+    <p>Cordialement,<br>
+    L'équipe {{ meeting.entite ? meeting.entite.name : 'ManageChurch' }}</p>
+{% endblock %}

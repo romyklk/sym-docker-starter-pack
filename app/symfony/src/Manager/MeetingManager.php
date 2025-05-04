@@ -7,6 +7,8 @@ use App\Entity\Entite;
 use App\Entity\Meeting;
 use App\Entity\User;
 use App\Enum\MeetingStatusEnum;
+use App\Message\MeetingCanceledMessage;
+use App\Message\MeetingCreatedMessage;
 use App\Repository\MeetingRepository;
 use App\Service\FlashMessageService;
 use Doctrine\ORM\EntityManagerInterface;
@@ -37,6 +39,10 @@ class MeetingManager extends BaseManager
     {
         $this->entityManager->persist($meeting);
         $this->entityManager->flush();
+
+        // Dispatch du message pour l'envoi d'email
+        $meetingMessage = new MeetingCreatedMessage($meeting);
+        $this->messageBus->dispatch($meetingMessage);
 
         $this->flashMessageService->addFlashMessage('success', 'app.meeting.flashMessage.create');
     }
@@ -164,6 +170,10 @@ class MeetingManager extends BaseManager
         $meeting->setStatus(MeetingStatusEnum::CANCELED);
         $this->entityManager->persist($meeting);
         $this->entityManager->flush();
+
+        // Dispatch du message pour l'envoi d'email
+        $meetingMessage = new MeetingCanceledMessage($meeting);
+        $this->messageBus->dispatch($meetingMessage);
 
         $this->flashMessageService->addFlashMessage('success', 'Votre réservation a été annulée avec succès.');
     }
