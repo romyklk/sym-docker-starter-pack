@@ -42,6 +42,7 @@ final class UserProfilController extends AbstractController
         $availabilities = $this->userProfilManager->getUserEntiteAvailabilities($currentUser);
 
         $upcomingEvents = $this->userProfilManager->getUpcomingEventsCount($currentUser);
+        $upcomingEventsForMonth = $this->userProfilManager->getUpcomingEventsForCurrentMonth($currentUser);
 
         // Récupérer les réservations de l'utilisateur
         $userMeetings = $this->meetingManager->getUserMeetings($currentUser);
@@ -50,6 +51,7 @@ final class UserProfilController extends AbstractController
             'member' => $currentUser,
             'availabilities' => $availabilities,
             'upcomingEvents' => $upcomingEvents,
+            'upcomingEventsForMonth' => $upcomingEventsForMonth,
             'userMeetings' => $userMeetings,
         ]);
     }

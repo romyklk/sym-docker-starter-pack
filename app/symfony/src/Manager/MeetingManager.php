@@ -7,6 +7,8 @@ use App\Entity\Entite;
 use App\Entity\Meeting;
 use App\Entity\User;
 use App\Enum\MeetingStatusEnum;
+use App\Message\MeetingCanceledMessage;
+use App\Message\MeetingCreatedMessage;
 use App\Repository\MeetingRepository;
 use App\Service\FlashMessageService;
 use Doctrine\ORM\EntityManagerInterface;
@@ -37,6 +39,10 @@ class MeetingManager extends BaseManager
     {
         $this->entityManager->persist($meeting);
         $this->entityManager->flush();
+
+        // Dispatch du message pour l'envoi d'email
+        $meetingMessage = new MeetingCreatedMessage($meeting);
+        $this->messageBus->dispatch($meetingMessage);
 
         $this->flashMessageService->addFlashMessage('success', 'app.meeting.flashMessage.create');
     }
@@ -158,14 +164,39 @@ class MeetingManager extends BaseManager
 
     /**
      * Annule une réservation.
+     * Si l'événement n'est pas encore terminé, met à jour le nombre de places disponibles.
      */
     public function cancelMeeting(Meeting $meeting): void
     {
+        // Récupérer le nombre de personnes de la réservation
+        $numberOfPeople = $meeting->getNumberOfPeople() ?: 0;
+
+        // Mettre à jour le statut de la réservation
         $meeting->setStatus(MeetingStatusEnum::CANCELED);
         $this->entityManager->persist($meeting);
+
+        // Mettre à jour le nombre de places disponibles pour chaque disponibilité associée
+        // si l'événement n'est pas encore terminé
+        $now = new \DateTimeImmutable();
+        foreach ($meeting->getAvailabilities() as $availability) {
+            // Vérifier si l'événement n'est pas encore terminé
+            if ($availability->getDateEnd() > $now) {
+                // Augmenter le nombre de places disponibles
+                $currentMaxMeeting = $availability->getMaxMeeting();
+                if (null !== $currentMaxMeeting) {
+                    $availability->setMaxMeeting($currentMaxMeeting + $numberOfPeople);
+                    $this->entityManager->persist($availability);
+                }
+            }
+        }
+
         $this->entityManager->flush();
 
-        $this->flashMessageService->addFlashMessage('success', 'Votre réservation a été annulée avec succès.');
+        // Dispatch du message pour l'envoi d'email
+        $meetingMessage = new MeetingCanceledMessage($meeting);
+        $this->messageBus->dispatch($meetingMessage);
+
+        $this->flashMessageService->addFlashMessage('success', 'Votre réservation a été annulée avec succès. Les places ont été libérées pour d\'autres participants.');
     }
 
     /**

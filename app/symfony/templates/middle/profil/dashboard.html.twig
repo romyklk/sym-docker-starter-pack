@@ -1,85 +1,80 @@
 {% extends 'base_app.html.twig' %}
 
 {% block title %}
-{{ 'Tableau de bord'|trans }}
+    {{ 'Tableau de bord'|trans }}
 {% endblock %}
 
 {% block stylesheets %}
-{{ parent() }}
+    {{ parent() }}
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fullcalendar/core@6.1.10/main.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fullcalendar/daygrid@6.1.10/main.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fullcalendar/timegrid@6.1.10/main.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fullcalendar/core@6.1.10/main.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fullcalendar/daygrid@6.1.10/main.min.css">
+    <link rel="stylesheet" href="{{ asset('styles/meetings-popover.css') }}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fullcalendar/timegrid@6.1.10/main.min.css">
 
-<style>
-
-</style>
+    <style></style>
 {% endblock %}
 
 {% block javascripts %}
-{{ parent() }}
-<script src="https://cdn.jsdelivr.net/npm/@fullcalendar/core@6.1.10/index.global.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@fullcalendar/daygrid@6.1.10/index.global.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@fullcalendar/interaction@6.1.10/index.global.min.js"></script>
+    {{ parent() }}
+    <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/core@6.1.10/index.global.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/daygrid@6.1.10/index.global.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/interaction@6.1.10/index.global.min.js"></script>
 {% endblock %}
 
 {% block head %}
-{{ parent() }}
-<meta name="user-id" content="{{ app.user.id }}">
+    {{ parent() }}
+    <meta name="user-id" content="{{ app.user.id }}">
 {% endblock %}
 
 {% block content %}
-<div class="dashboard">
-    {{ include('layouts/_flash_messages.html.twig') }}
+    <div class="dashboard">
+        {{ include('layouts/_flash_messages.html.twig') }}
 
-    <!-- Welcome Section -->
-    <div class="dashboard__welcome">
-        <div class="dashboard__welcome-profile">
-            <div class="dashboard__welcome-avatar" data-controller="profile-image"
-                data-upload-url="{{ path('app_middle_user_profil_upload_picture', {id: app.user.id}) }}">
-                <img src="{{ app.user.picture ? vich_uploader_asset(app.user, 'pictureFile') : asset('build/images/avatar-placeholder.png') }}"
-                    alt="{{ app.user.firstName }} {{ app.user.lastName }}" class="dashboard__avatar-img"
-                    data-profile-image-target="avatar">
-                <div class="dashboard__avatar-edit" data-action="click->profile-image#triggerFileUpload">
-                    <i class="fa-solid fa-camera"></i>
+        <!-- Welcome Section -->
+        <div class="dashboard__welcome">
+            <div class="dashboard__welcome-profile">
+                <div class="dashboard__welcome-avatar" data-controller="profile-image" data-upload-url="{{ path('app_middle_user_profil_upload_picture', {id: app.user.id}) }}">
+                    <img src="{{ app.user.picture ? vich_uploader_asset(app.user, 'pictureFile') : asset('build/images/avatar-placeholder.png') }}" alt="{{ app.user.firstName }} {{ app.user.lastName }}" class="dashboard__avatar-img" data-profile-image-target="avatar">
+                    <div class="dashboard__avatar-edit" data-action="click->profile-image#triggerFileUpload">
+                        <i class="fa-solid fa-camera"></i>
+                    </div>
+                    <input type="file" class="d-none" data-profile-image-target="fileInput" data-action="change->profile-image#handleFileUpload" accept="image/*">
                 </div>
-                <input type="file" class="d-none" data-profile-image-target="fileInput"
-                    data-action="change->profile-image#handleFileUpload" accept="image/*">
             </div>
-        </div>
-        <div class="dashboard__welcome-content">
-            <h2 class="dashboard__welcome-title">
-                {{ app.user.firstName|capitalize }}
-                {{ app.user.lastName|upper }}
-            </h2>
+            <div class="dashboard__welcome-content">
+                <h2 class="dashboard__welcome-title">
+                    {{ app.user.firstName|capitalize }}
+                    {{ app.user.lastName|upper }}
+                </h2>
 
-            {% if app.user.entite %}
-            <div class="dashboard__welcome-entity-badge">
-                <span>{{ app.user.entite.name }}</span>
-                {% if app.user.entite.organization %}
-                <span class="separator"></span>
-                <span>{{ app.user.entite.organization.name }}</span>
+                {% if app.user.entite %}
+                    <div class="dashboard__welcome-entity-badge">
+                        <span>{{ app.user.entite.name }}</span>
+                        {% if app.user.entite.organization %}
+                            <span class="separator"></span>
+                            <span>{{ app.user.entite.organization.name }}</span>
+                        {% endif %}
+                    </div>
                 {% endif %}
-            </div>
-            {% endif %}
 
-            <div class="dashboard__welcome-info">
-                <div class="dashboard__welcome-location">
-                    <i class="fa-solid fa-location-dot"></i>
-                    <span>{{ app.user.city ? app.user.city : 'Aucune localisation' }}</span>
+                <div class="dashboard__welcome-info">
+                    <div class="dashboard__welcome-location">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>{{ app.user.city ? app.user.city : 'Aucune localisation' }}</span>
+                    </div>
+                </div>
+
+                <div class="dashboard__welcome-status mt-2">
+                    <span class="dashboard__welcome-badge {{ app.user.enabled ? 'badge-success' : 'badge-danger' }}">
+                        {{ app.user.enabled ? 'Actif' : 'Inactif' }}
+                    </span>
                 </div>
             </div>
-
-            <div class="dashboard__welcome-status mt-2">
-                <span class="dashboard__welcome-badge {{ app.user.enabled ? 'badge-success' : 'badge-danger' }}">
-                    {{ app.user.enabled ? 'Actif' : 'Inactif' }}
-                </span>
-            </div>
         </div>
-    </div>
 
-    <!-- Tabs Navigation -->
-    {{ component('tab_component_with_anchors', {
+        <!-- Tabs Navigation -->
+        {{ component('tab_component_with_anchors', {
     tabs: [
     {id: 'profile', title: 'Tableau de bord', icon: 'fa-solid fa-gauge-high'},
     {id: 'meetings', title: 'Mes réservations', icon: 'fa-solid fa-calendar-check', url: path('app_middle_user_profil_meetings_api')},
@@ -91,74 +86,183 @@
     contentContainer: 'tab-content',
     }) }}
 
-    <!-- Content Area -->
-    <div class="dashboard__content" id="tab-content">
-        <!-- Default View (Dashboard) -->
-        <div id="default-content">
+        <!-- Content Area -->
+        <div
+            class="dashboard__content" id="tab-content">
+            <!-- Default View (Dashboard) -->
+            <div
+                id="default-content">
 
-            <!-- Stats Row - Only visible in Dashboard tab -->
-            <div class="dashboard__header">
-                <div class="dashboard__stats">
-                    <div class="dashboard__stat-card">
-                        <div class="dashboard__stat-icon" style="background-color: var(--primary);">
-                            <i class="fa-solid fa-calendar-day"></i>
-                        </div>
-                        <div class="dashboard__stat-content">
-                            {% set upcomingMeetingsCount = 0 %}
-                            {% for meeting in userMeetings %}
-                                {% if meeting.availabilities|length > 0 and meeting.status.value == 'confirmed' %}
-                                    {% set availability = meeting.availabilities.first %}
-                                    {% if availability.dateStart > date() %}
-                                        {% set upcomingMeetingsCount = upcomingMeetingsCount + 1 %}
+                <!-- Stats Row - Only visible in Dashboard tab -->
+                <div class="dashboard__header">
+                    <div class="dashboard__stats">
+                        <div class="dashboard__stat-card">
+                            <div class="dashboard__stat-icon" style="background-color: var(--primary);">
+                                <i class="fa-solid fa-calendar-day"></i>
+                            </div>
+                            <div class="dashboard__stat-content">
+                                {% set upcomingMeetingsCount = 0 %}
+                                {% for meeting in userMeetings %}
+                                    {% if meeting.availabilities|length > 0 and meeting.status.value == 'confirmed' %}
+                                        {% set availability = meeting.availabilities.first %}
+                                        {% if availability.dateStart > date() %}
+                                            {% set upcomingMeetingsCount = upcomingMeetingsCount + 1 %}
+                                        {% endif %}
                                     {% endif %}
-                                {% endif %}
-                            {% endfor %}
-                            <h3 class="dashboard__stat-value">{{ upcomingMeetingsCount }}</h3>
-                            <p class="dashboard__stat-label">Rendez-vous à venir</p>
-                        </div>
-                    </div>
+                                {% endfor %}
+                                <button class="dashboard__stat-clickable" popovertarget="upcomingMeetingsPopover">
+                                    <h3 class="dashboard__stat-value">{{ upcomingMeetingsCount }}
+                                        <span class="dashboard__stat-label">Rendez-vous</span>
+                                    </h3>
+                                </button>
 
-                    <div class="dashboard__stat-card">
-                        <div class="dashboard__stat-icon" style="background-color: var(--success);">
-                            <i class="fa-solid fa-users"></i>
-                        </div>
-                        <div class="dashboard__stat-content">
-                            <h3 class="dashboard__stat-value">
-                                {{ upcomingEvents }}
-                            </h3>
-                            <p class="dashboard__stat-label">Événements à venir</p>
-                        </div>
-                    </div>
+                                <!-- Popover pour afficher les rendez-vous à venir -->
+                                <div id="upcomingMeetingsPopover" popover="auto" class="dashboard__meetings-popover">
+                                    <div class="dashboard__meetings-popover-header">
+                                        <h3 class="dashboard__meetings-popover-title">
+                                            <i class="fa-solid fa-calendar-check"></i>
+                                            Vos prochains rendez-vous
+                                        </h3>
+                                        <button class="dashboard__meetings-popover-close" popovertarget="upcomingMeetingsPopover" popovertargetaction="hide">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </div>
+                                    <div class="dashboard__meetings-popover-body">
+                                        {% set hasUpcomingMeetings = false %}
+                                        {% for meeting in userMeetings %}
+                                            {% if meeting.availabilities|length > 0 and meeting.status.value == 'confirmed' %}
+                                                {% set availability = meeting.availabilities.first %}
+                                                {% if availability.dateStart >= date() %}
+                                                    {% set hasUpcomingMeetings = true %}
+                                                    <div class="dashboard__meetings-popover-item" data-status="{{ meeting.status.value }}">
+                                                        <div class="dashboard__meetings-popover-date">
+                                                            <div class="dashboard__meetings-popover-day">{{ availability.dateStart|date('d') }}</div>
+                                                            <div class="dashboard__meetings-popover-month">{{ availability.dateStart|date('M')|capitalize }}</div>
+                                                        </div>
+                                                        <div class="dashboard__meetings-popover-content">
+                                                            <h4 class="dashboard__meetings-popover-title">{{ meeting.subject|default('Sans sujet')|word_limit(5) }}</h4>
+                                                            <div class="dashboard__meetings-popover-details">
+                                                                <div class="dashboard__meetings-popover-time">
+                                                                    <i class="fa-regular fa-clock"></i>
+                                                                    {{ availability.dateStart|date('H:i') }}
+                                                                </div>
+                                                                <div class="dashboard__meetings-popover-mode">
+                                                                    <i class="fa-solid fa-{% if meeting.mode.value == 'presentiel' %}person{% elseif meeting.mode.value == 'distanciel' %}video{% else %}phone{% endif %}"></i>
+                                                                    {{ meeting.mode.value|capitalize }}
+                                                                </div>
+                                                                <div class="dashboard__meetings-popover-type">
+                                                                    <i class="fa-solid fa-tag"></i>
+                                                                    {{ meeting.type.value|capitalize }}
+                                                                </div>
+                                                                <div class="dashboard__meetings-popover-entite">
+                                                                    <i class="fa-solid fa-building"></i>
+                                                                    {{ meeting.entite ? meeting.entite.name : 'Non précisé' }}
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <a href="{{ path('app_middle_user_profil_event_detail_legacy', {availabilityId: availability.id}) }}" class="dashboard__meetings-popover-link">
+                                                            <i class="fa-solid fa-arrow-right"></i>
+                                                        </a>
+                                                    </div>
+                                                {% endif %}
+                                            {% endif %}
+                                        {% endfor %}
 
-                    <div class="dashboard__stat-card">
-                        <div class="dashboard__stat-icon" style="background-color: var(--info);">
-                            <i class="fa-solid fa-envelope"></i>
+                                        {% if not hasUpcomingMeetings %}
+                                            <div class="dashboard__meetings-popover-empty">
+                                                <i class="fa-regular fa-calendar-xmark"></i>
+                                                <p>Vous n'avez aucun rendez-vous à venir</p>
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                    <div class="dashboard__meetings-popover-footer">
+                                        <a href="{{ path('app_middle_user_profil_account', {id: app.user.id}) }}#meetings" class="dashboard__meetings-popover-button">
+                                            Voir tous mes rendez-vous
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                        <div class="dashboard__stat-content">
-                            <h3 class="dashboard__stat-value">2</h3>
-                            <p class="dashboard__stat-label">Messages non lus</p>
-                        </div>
-                    </div>
 
-                    <div class="dashboard__stat-card">
-                        <div class="dashboard__stat-icon" style="background-color: var(--secondary);">
-                            <i class="fa-solid fa-bell"></i>
+                        <div class="dashboard__stat-card">
+                            <div class="dashboard__stat-icon" style="background-color: var(--success);">
+                                <i class="fa-solid fa-users"></i>
+                            </div>
+                            <div class="dashboard__stat-content">
+                                <button class="dashboard__stat-clickable" popovertarget="upcomingEventsPopover">
+                                    <h3 class="dashboard__stat-value">{{ upcomingEvents }}
+                                        <span class="dashboard__stat-label">Événements à venir</span>
+                                    </h3>
+
+                                </button>
+
+                                <!-- Popover pour afficher les événements à venir -->
+                                <div id="upcomingEventsPopover" popover="auto" class="dashboard__meetings-popover events-theme">
+                                    <div class="dashboard__meetings-popover-header events-theme">
+                                        <h3 class="dashboard__meetings-popover-title">
+                                            <i class="fa-solid fa-calendar-days"></i>
+                                            Événements à venir ce mois
+                                        </h3>
+                                        <button class="dashboard__meetings-popover-close" popovertarget="upcomingEventsPopover" popovertargetaction="hide">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </div>
+                                    <div class="dashboard__meetings-popover-body">
+                                        {% set hasUpcomingEvents = false %}
+                                        {% for event in upcomingEventsForMonth %}
+                                            {% set hasUpcomingEvents = true %}
+                                            <div class="dashboard__meetings-popover-item events-theme">
+                                                <div class="dashboard__meetings-popover-date events-theme">
+                                                    <div class="dashboard__meetings-popover-day">{{ event.dateStart|date('d') }}</div>
+                                                    <div class="dashboard__meetings-popover-month">{{ event.dateStart|date('M')|capitalize }}</div>
+                                                </div>
+                                                <div class="dashboard__meetings-popover-content">
+                                                    <h4 class="dashboard__meetings-popover-title">{{ event.name|default('Sans titre') }}</h4>
+                                                    <div class="dashboard__meetings-popover-time">
+                                                        <i class="fa-regular fa-clock"></i>
+                                                        {{ event.dateStart|date('H:i') }}
+                                                        -
+                                                        {{ event.dateEnd|date('H:i') }}
+                                                    </div>
+                                                </div>
+                                                <a href="{{ path('app_middle_user_profil_event_detail_legacy', {availabilityId: event.id}) }}" class="dashboard__meetings-popover-link events-theme">
+                                                    <i class="fa-solid fa-arrow-right"></i>
+                                                </a>
+                                            </div>
+                                        {% endfor %}
+
+                                        {% if not hasUpcomingEvents %}
+                                            <div class="dashboard__meetings-popover-empty events-theme">
+                                                <i class="fa-regular fa-calendar-xmark"></i>
+                                                <p>Aucun événement prévu ce mois-ci</p>
+                                            </div>
+                                        {% endif %}
+                                    </div>
+
+                                </div>
+                            </div>
                         </div>
-                        <div class="dashboard__stat-content">
-                            <h3 class="dashboard__stat-value">3</h3>
-                            <p class="dashboard__stat-label">Notifications</p>
+
+                        <div class="dashboard__stat-card">
+                            <div class="dashboard__stat-icon" style="background-color: var(--info);">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div class="dashboard__stat-content">
+                                <h3 class="dashboard__stat-value">2</h3>
+                                <p class="dashboard__stat-label">Messages non lus</p>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <!-- Activity Cards -->
-            <div class="dashboard__activity">
+                <!-- Activity Cards -->
+                <div
+                    class="dashboard__activity">
 
-                {# Intégration du calendrier à partir du fichier partiel #}
-                {{ include('middle/profil/account/_eventcalendar.html.twig') }}
+                    {# Intégration du calendrier à partir du fichier partiel #}
+                    {{ include('middle/profil/account/_eventcalendar.html.twig') }}
+                </div>
             </div>
         </div>
     </div>
-</div>
 {% endblock %}
