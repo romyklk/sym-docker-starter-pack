@@ -99,9 +99,18 @@ app:
         date_time: "Date et heure:"
         with: "Avec:"
         description: "Description:"
-        participant: "Participant: "
+        participant: "Participant(s): "
         question: "Si vous avez la moindre question, n’hésitez pas à contacter votre église directement depuis votre espace personnel Church Manager."
         note: "Note important"
+        note_user: "Bonjour Pasteur,
+            Je souhaite prendre rendez-vous concernant les préparatifs de mon mariage,
+            car depuis notre dernier rendez-vous, il y a. 1 mois maintnenat les choses
+            ont évolué et nous avons des nouvelles mises à jours auquel j'aimerai faire
+            part à l'église pour la bonne organisation. Lors de ce rendez-vous il est
+            possible que je soit avec mon fiancé mais pas encore sur car la date que je
+            souhaite vous voir il travail et en attendant que sa demande de repos soit accepté.
+            Cordialement"
+        caller: "Demandeur:"
 
     email_invitation_worship:
         subject: "Invitation spéciale"
