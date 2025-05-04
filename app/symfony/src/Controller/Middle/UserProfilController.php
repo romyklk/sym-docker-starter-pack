@@ -2,7 +2,6 @@
 
 namespace App\Controller\Middle;
 
-use App\Entity\Availability;
 use App\Entity\Meeting;
 use App\Entity\User;
 use App\Form\AddMemberType;
@@ -10,7 +9,6 @@ use App\Form\MeetingType;
 use App\Form\ProfilePasswordType;
 use App\Manager\MeetingManager;
 use App\Manager\UserProfilManager;
-use App\Repository\MeetingRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -30,13 +28,12 @@ final class UserProfilController extends AbstractController
         private readonly UserProfilManager $userProfilManager,
         private readonly MeetingManager $meetingManager,
     ) {
-        // Toutes les propriétés sont utilisées dans les méthodes de cette classe
     }
 
     #[Route('/account/{id}', name: 'account', methods: ['GET', 'POST'])]
     public function myAccount(#[MapEntity] ?User $user = null): Response
     {
-        $currentUser = $user ?? $this->getUser();
+        $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
             throw new AccessDeniedException('Utilisateur non authentifié');
         }
@@ -68,25 +65,20 @@ final class UserProfilController extends AbstractController
             throw new AccessDeniedException('Utilisateur non authentifié');
         }
 
-        // Vérifier que l'utilisateur demandé est l'utilisateur connecté
         if ($user->getId() !== $currentUser->getId()) {
             throw new AccessDeniedException('Vous n\'avez pas accès aux réservations de cet utilisateur');
         }
 
         try {
-            // Récupérer les réservations de l'utilisateur
             $userMeetings = $this->meetingManager->getUserMeetings($currentUser);
 
-            // Rendre le template avec les données
             return $this->render('middle/profil/account/meetings.html.twig', [
                 'member' => $currentUser,
                 'userMeetings' => $userMeetings,
             ]);
         } catch (\Exception $e) {
-            // En cas d'erreur, afficher un message d'erreur
             $this->addFlash('danger', 'Une erreur est survenue lors du chargement de vos réservations: '.$e->getMessage());
 
-            // Rediriger vers le tableau de bord
             return $this->redirectToRoute('app_middle_user_profil_account', ['id' => $user->getId()]);
         }
     }
@@ -102,37 +94,30 @@ final class UserProfilController extends AbstractController
             throw new AccessDeniedException('Utilisateur non authentifié');
         }
 
-        // Vérifier que l'utilisateur demandé est l'utilisateur connecté
         if ($userId !== $currentUser->getId()) {
             throw new AccessDeniedException('Vous n\'avez pas l\'autorisation d\'annuler cette réservation');
         }
 
-        // Vérifier que la réservation appartient à l'utilisateur
         if ($meeting->getMember() !== $currentUser) {
             throw new AccessDeniedException('Vous n\'avez pas accès à cette réservation');
         }
 
-        // Vérifier le token CSRF
         if (!$this->isCsrfTokenValid('cancel_meeting_'.$meeting->getId(), $request->request->get('_token'))) {
             $this->addFlash('danger', 'Token CSRF invalide');
 
             return $this->redirectToRoute('app_middle_user_profil_meetings', ['id' => $currentUser->getId()]);
         }
 
-        // Vérifier que la réservation peut être annulée
         if (!$this->meetingManager->canCancelMeeting($meeting)) {
             $this->addFlash('danger', 'Cette réservation ne peut pas être annulée');
 
             return $this->redirectToRoute('app_middle_user_profil_meetings', ['id' => $currentUser->getId()]);
         }
 
-        // Annuler la réservation
         $this->meetingManager->cancelMeeting($meeting);
 
-        // Ajouter un message de succès
         $this->addFlash('success', 'Votre réservation a été annulée avec succès');
 
-        // Rediriger vers le tableau de bord principal au lieu de la page des réservations
         return $this->redirectToRoute('app_middle_user_profil_account', ['id' => $currentUser->getId()]);
     }
 
@@ -199,7 +184,6 @@ final class UserProfilController extends AbstractController
 
             $currentUser = $this->getUser();
             if (!$currentUser instanceof User) {
-                // Rediriger vers la page de connexion si l'utilisateur n'est pas authentifié
                 return $this->redirectToRoute('app_login');
             }
 
@@ -214,7 +198,6 @@ final class UserProfilController extends AbstractController
         } catch (\Exception $e) {
             $this->addFlash('error', 'Une erreur est survenue lors de la suppression du compte');
 
-            // Rediriger vers la page de connexion en cas d'erreur
             return $this->redirectToRoute('app_login');
         }
     }
@@ -322,7 +305,6 @@ final class UserProfilController extends AbstractController
             throw new AccessDeniedException('Utilisateur non authentifié');
         }
 
-        // Récupérer les réservations de l'utilisateur
         $userMeetings = $this->meetingManager->getUserMeetings($currentUser);
 
         return $this->render('middle/profil/account/_meetings_content.html.twig', [
@@ -368,14 +350,13 @@ final class UserProfilController extends AbstractController
      */
     /**
      * Route pour les détails d'un événement.
-     * Nous définissons deux routes pour la même action pour assurer la compatibilité avec les liens existants.
+     * J'ai choisi de définir deux routes pour la même action pour assurer la compatibilité avec les liens existants.Simplifier les URLs générées par des composants externes comme FullCalendar.
      */
     #[Route('/account/{userId}/eventdetail/{availabilityId}', name: 'event_detail', methods: ['GET', 'POST'])]
     #[Route('/account/eventdetail/{availabilityId}', name: 'event_detail_legacy', methods: ['GET', 'POST'])]
     public function eventDetail(
         int $availabilityId,
         Request $request,
-        MeetingRepository $meetingRepository,
         ?int $userId = null,
     ): Response {
         $currentUser = $this->getUser();
@@ -383,29 +364,21 @@ final class UserProfilController extends AbstractController
             throw new AccessDeniedException('Utilisateur non authentifié');
         }
 
-        // Si userId est fourni, vérifier qu'il correspond à l'utilisateur connecté
         if (null !== $userId && $userId !== $currentUser->getId()) {
             throw new AccessDeniedException('Vous n\'avez pas l\'autorisation de voir cet événement');
         }
 
-        // On utilise le manager pour récupérer les données
         $availability = $this->userProfilManager->getAvailabilityDetails($currentUser, $availabilityId);
 
         if (!$availability) {
             throw $this->createNotFoundException('Événement non trouvé ou vous n\'avez pas les permissions nécessaires');
         }
 
-        // Utiliser le MeetingManager pour calculer les places disponibles et réservées
         $availablePlaces = $this->meetingManager->calculateAvailablePlaces($availability);
         $reservedPlaces = $this->meetingManager->countReservedPlacesForAvailability($availability);
 
-        // Utiliser le MeetingManager pour déterminer si le formulaire doit être affiché
         $showForm = $this->meetingManager->shouldShowReservationForm($currentUser, $availability);
-
-        // Utiliser le MeetingManager pour obtenir le message à afficher si le formulaire est caché
         $formMessage = $this->meetingManager->getReservationFormMessage($currentUser, $availability);
-
-        // Création du formulaire avec le nombre de places disponibles
         $meeting = new Meeting();
         $form = $this->createForm(MeetingType::class, $meeting, [
             'available_places' => $availablePlaces,
@@ -417,14 +390,10 @@ final class UserProfilController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            // Associer les informations de base
             $meeting->setEntite($currentUser->getEntite());
             $meeting->setMember($currentUser);
-
-            // Associer cette réservation à l'événement (Availability)
             $meeting->addAvailability($availability);
 
-            // Créer la réservation
             $this->meetingManager->create($meeting);
 
             return $this->redirectToRoute('app_middle_user_profil_event_detail', [
@@ -433,8 +402,6 @@ final class UserProfilController extends AbstractController
             ]);
         }
 
-        // On affiche les détails
-        // Récupérer le nombre maximum de places pour l'affichage
         $maxPlaces = $availability->getMaxMeeting();
 
         return $this->render('middle/profil/account/_event_detail.html.twig', [

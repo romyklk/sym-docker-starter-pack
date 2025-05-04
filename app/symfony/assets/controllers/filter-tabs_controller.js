@@ -25,7 +25,6 @@ export default class extends Controller {
             }
         });
 
-        // Récupérer toutes les cartes de réservation
         const cards = document.querySelectorAll('.dashboard__event-card');
         
         // Filtrer les cartes en fonction du statut sélectionné

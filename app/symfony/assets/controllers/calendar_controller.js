@@ -26,27 +26,25 @@ export default class extends Controller {
                 },
                 locale: locale,
                 events: events,
-                displayEventTime: false, // Désactiver l'affichage automatique de l'heure
-                displayEventEnd: false,  // Désactiver l'affichage de l'heure de fin
+                displayEventTime: false, 
+                displayEventEnd: false, 
                 buttonText: {
                     today: "Aujourd'hui",
                     month: 'Mois',
                     week: 'Semaine'
                 },
-                firstDay: 1, // Lundi comme premier jour de la semaine
+                firstDay: 1, 
                 height: 'auto',
                 views: {
                     dayGridMonth: {
-                        dayMaxEvents: 2, // Limiter le nombre d'événements en vue mois
+                        dayMaxEvents: 2, 
                     },
                     dayGridWeek: {
-                        dayMaxEvents: false // Afficher tous les événements en vue semaine
+                        dayMaxEvents: false 
                     }
                 },
-                eventDisplay: 'block', // Afficher les événements sous forme de bloc
+                eventDisplay: 'block', 
                 eventClick: (info) => {
-                    // Utiliser la route alternative qui ne nécessite pas l'ID de l'utilisateur
-                    // Cette route a été ajoutée dans le contrôleur PHP pour assurer la compatibilité
                     window.location.href = `/middle/user/profil/${locale}/account/eventdetail/${info.event.id}`;
                 }
             });

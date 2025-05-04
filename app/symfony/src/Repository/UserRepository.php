@@ -135,8 +135,6 @@ class UserRepository extends ServiceEntityRepository
 
     /**
      * Récupère toutes les disponibilités pour l'entité du membre connecté.
-     *
-     * @param User $user L'utilisateur connecté
      */
     public function findAvailabilitiesForUserEntite(User $user): Query
     {
@@ -151,10 +149,6 @@ class UserRepository extends ServiceEntityRepository
 
     /**
      * Compte le nombre d'événements à venir à partir d'aujourd'hui pour l'entité d'un utilisateur.
-     *
-     * @param User $user L'utilisateur connecté
-     *
-     * @return int Le nombre d'événements à venir
      */
     public function countUpcomingEventsForUserEntite(User $user): int
     {

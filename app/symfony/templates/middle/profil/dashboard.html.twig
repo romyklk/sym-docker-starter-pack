@@ -6,13 +6,14 @@
 
 {% block stylesheets %}
 {{ parent() }}
-{# templates/base.html.twig #}
+
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fullcalendar/core@6.1.10/main.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fullcalendar/daygrid@6.1.10/main.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fullcalendar/timegrid@6.1.10/main.min.css">
 
-{# Styles pour le composant de suivi des réservations #}
-{{ include('middle/profil/account/_user_meetings_styles.html.twig') }}
+<style>
+
+</style>
 {% endblock %}
 
 {% block javascripts %}
@@ -103,8 +104,17 @@
                             <i class="fa-solid fa-calendar-day"></i>
                         </div>
                         <div class="dashboard__stat-content">
-                            <h3 class="dashboard__stat-value">7</h3>
-                            <p class="dashboard__stat-label">Rendez-vous</p>
+                            {% set upcomingMeetingsCount = 0 %}
+                            {% for meeting in userMeetings %}
+                                {% if meeting.availabilities|length > 0 and meeting.status.value == 'confirmed' %}
+                                    {% set availability = meeting.availabilities.first %}
+                                    {% if availability.dateStart > date() %}
+                                        {% set upcomingMeetingsCount = upcomingMeetingsCount + 1 %}
+                                    {% endif %}
+                                {% endif %}
+                            {% endfor %}
+                            <h3 class="dashboard__stat-value">{{ upcomingMeetingsCount }}</h3>
+                            <p class="dashboard__stat-label">Rendez-vous à venir</p>
                         </div>
                     </div>
 

@@ -6,7 +6,8 @@
         </h5>
     </div>
     <div class="dashboard__event-calendar-body">
-        <div data-controller="calendar" data-calendar-events-value="{{ availabilities|map(a => ({
+        <div data-controller="calendar"
+             data-calendar-events-value="{{ availabilities|map(a => ({
                 id: a.id,
                 title: a.dateStart ? a.dateStart|date('H:i') : '',
                 start: a.dateStart ? a.dateStart|date('Y-m-d\\TH:i:s') : null,
@@ -15,107 +16,10 @@
                 textColor: '#ffffff',
                 classNames: ['event-item'],
                 allDay: false,
-            }))|json_encode|e('html_attr') }}" class="dashboard__calendar" style="height: 500px;">
+            }))|json_encode|e('html_attr') }}"
+             data-calendar-height-value="800"
+             data-calendar-auto-height-value="true"
+             class="dashboard__calendar">
         </div>
     </div>
 </div>
-
-<style>
-    /* Style général du calendrier */
-    .fc {
-        font-family: var(--font-family-sans-serif);
-        border-radius: 0.5rem;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-    }
-
-    /* En-tête et navigation */
-    .fc .fc-toolbar {
-        padding: 1rem;
-        background-color: #fff;
-        border-bottom: 1px solid #eaeaea;
-    }
-
-    .fc .fc-toolbar-title {
-        font-size: 1.2rem !important;
-        font-weight: 600;
-        color: #333;
-    }
-
-    /* Boutons de navigation */
-    .fc .fc-button-primary {
-        background-color: #6c5ce7;
-        border-color: #6c5ce7;
-        box-shadow: none;
-        transition: all 0.2s ease;
-    }
-
-    /* Style spécifique pour les événements */
-    .fc-daygrid-event {
-        padding: 4px 8px !important;
-        margin: 2px 5px 4px 5px !important;
-        border-radius: 4px !important;
-        border: none !important;
-        font-weight: 600 !important;
-        font-size: 0.9em !important;
-        text-align: center !important;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    }
-
-    /* Masquer l'heure générée automatiquement par FullCalendar */
-    .fc-event-time {
-        display: none !important;
-    }
-
-    /* Réduire la taille du texte de l'événement */
-    .fc-event-title {
-        font-size: 1em !important;
-        font-weight: 700 !important;
-        text-align: center !important;
-        display: block !important;
-    }
-
-    /* Augmenter l'espacement entre les événements */
-    .fc-daygrid-day-events {
-        padding-top: 2px !important;
-        padding-bottom: 2px !important;
-        margin-top: 3px !important;
-    }
-
-    /* Style pour "plus d'événements" */
-    .fc-daygrid-more-link {
-        font-size: 0.85em;
-        font-weight: 600;
-        color: #6c5ce7;
-        text-align: center;
-        margin-top: 2px;
-        display: block;
-    }
-
-    /* Style du jour actuel */
-    .fc .fc-day-today {
-        background-color: rgba(108, 92, 231, 0.15) !important;
-    }
-
-    .fc .fc-day-today .fc-daygrid-day-number {
-        background-color: #6c5ce7;
-        color: white;
-        border-radius: 50%;
-        width: 30px;
-        height: 30px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin: 5px;
-    }
-
-    /* Popup des événements */
-    .fc-popover {
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
-        border: none !important;
-    }
-
-    .fc-popover-header {
-        background-color: #6c5ce7 !important;
-        color: white !important;
-    }
-</style>

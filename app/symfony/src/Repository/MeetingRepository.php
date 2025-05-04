@@ -35,13 +35,11 @@ class MeetingRepository extends ServiceEntityRepository
     }
 
     /**
-     * Compte le nombre de personnes inscrites à un événement (availability)
-     * Compte toutes les réservations quel que soit leur statut.
+     * Compte le nombre de personnes inscrites à un événement (availability).
      */
     public function countPeopleByAvailability(Availability $availability): int
     {
         try {
-            // Utiliser COUNT(*) pour vérifier d'abord s'il y a des réservations
             $count = $this->createQueryBuilder('m')
                 ->select('COUNT(m.id)')
                 ->innerJoin('m.availabilities', 'av')
@@ -51,10 +49,9 @@ class MeetingRepository extends ServiceEntityRepository
                 ->getSingleScalarResult();
 
             if (0 == $count) {
-                return 0; // Aucune réservation trouvée
+                return 0;
             }
 
-            // S'il y a des réservations, calculer la somme des personnes
             $sum = $this->createQueryBuilder('m')
                 ->select('SUM(m.numberOfPeople)')
                 ->innerJoin('m.availabilities', 'av')
@@ -65,8 +62,6 @@ class MeetingRepository extends ServiceEntityRepository
 
             return $sum ? (int) $sum : 0;
         } catch (\Exception $e) {
-            // En cas d'erreur, retourner 0 et logger l'erreur
-            // Si vous avez un logger, vous pouvez l'utiliser ici
             return 0;
         }
     }
@@ -89,7 +84,6 @@ class MeetingRepository extends ServiceEntityRepository
 
             return $count > 0;
         } catch (\Exception $e) {
-            // En cas d'erreur, retourner false
             return false;
         }
     }
@@ -97,7 +91,7 @@ class MeetingRepository extends ServiceEntityRepository
     /**
      * Récupère toutes les réservations d'un utilisateur avec les informations associées.
      *
-     * @return array<int, Meeting> Tableau de réservations avec les détails
+     * @return array<int, Meeting>
      */
     public function getUserMeetingsWithDetails(User $user): array
     {
@@ -112,7 +106,6 @@ class MeetingRepository extends ServiceEntityRepository
                 ->getQuery()
                 ->getResult();
         } catch (\Exception $e) {
-            // En cas d'erreur, retourner un tableau vide
             return [];
         }
     }
@@ -120,9 +113,9 @@ class MeetingRepository extends ServiceEntityRepository
     /**
      * Récupère les réservations d'un utilisateur filtrées par statut.
      *
-     * @param array<int, string> $statuses Liste des statuts à inclure
+     * @param array<int, string> $statuses
      *
-     * @return array<int, Meeting> Tableau de réservations filtrées
+     * @return array<int, Meeting>
      */
     public function getUserMeetingsByStatus(User $user, array $statuses = []): array
     {

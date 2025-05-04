@@ -81,9 +81,7 @@ class UserProfilManager
     /**
      * Récupère les disponibilités de l'entité du membre connecté.
      *
-     * @param User $user L'utilisateur connecté
-     *
-     * @return array<int, Availability> Les disponibilités sous forme de tableau
+     * @return array<int, Availability>
      */
     public function getUserEntiteAvailabilities(User $user): array
     {
@@ -99,10 +97,6 @@ class UserProfilManager
 
     /**
      * Récupère le nombre d'événements à venir à partir d'aujourd'hui.
-     *
-     * @param User $user L'utilisateur connecté
-     *
-     * @return int Le nombre d'événements à venir
      */
     public function getUpcomingEventsCount(User $user): int
     {
@@ -115,11 +109,6 @@ class UserProfilManager
 
     /**
      * Récupère les détails d'une disponibilité pour un utilisateur.
-     *
-     * @param User $user           L'utilisateur connecté
-     * @param int  $availabilityId L'ID de la disponibilité
-     *
-     * @return Availability|null La disponibilité si elle existe et est accessible à l'utilisateur
      */
     public function getAvailabilityDetails(User $user, int $availabilityId): ?Availability
     {
@@ -127,7 +116,6 @@ class UserProfilManager
             return null;
         }
 
-        // On délègue la recherche au repository
         return $this->entityManager->getRepository(Availability::class)
             ->findOneBy([
                 'id' => $availabilityId,

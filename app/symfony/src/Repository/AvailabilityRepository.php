@@ -42,7 +42,6 @@ class AvailabilityRepository extends ServiceEntityRepository
 
     /**
      * Retourne tous les créneaux disponibles (où il reste des places).
-     * Cette méthode devra être complétée avec un LEFT JOIN sur Meeting.
      *
      * @return Availability[]
      *

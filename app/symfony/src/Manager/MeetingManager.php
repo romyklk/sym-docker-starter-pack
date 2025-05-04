@@ -74,57 +74,45 @@ class MeetingManager extends BaseManager
     }
 
     /**
-     * Calcule le nombre de places disponibles pour un événement
-     * Retourne null si le nombre maximum de places n'est pas défini.
+     * Calcule le nombre de places disponibles pour un événement.
      */
     public function calculateAvailablePlaces(Availability $availability): ?int
     {
         $maxPlaces = $availability->getMaxMeeting();
 
-        // Si le nombre maximum de places n'est pas défini, retourner null
         if (null === $maxPlaces) {
             return null;
         }
-
-        // Calculer le nombre de places réservées
         $reservedPlaces = $this->countReservedPlacesForAvailability($availability);
 
-        // Si le nombre de places réservées dépasse le maximum, plafonner à maxMeeting
         if ($reservedPlaces > $maxPlaces) {
             $reservedPlaces = $maxPlaces;
         }
 
-        // Calculer le nombre de places disponibles (ne peut pas être négatif)
         return max(0, $maxPlaces - $reservedPlaces);
     }
 
     /**
-     * Détermine si le formulaire de réservation doit être affiché
-     * Le formulaire est caché si l'utilisateur a déjà une réservation ou si l'événement est complet.
+     * Détermine si le formulaire de réservation doit être affiché.
      */
     public function shouldShowReservationForm(User $user, Availability $availability): bool
     {
-        // Vérifier si l'utilisateur a déjà une réservation
         if ($this->hasUserReservationForAvailability($user, $availability)) {
             return false;
         }
 
-        // Calculer le nombre de places disponibles
         $availablePlaces = $this->calculateAvailablePlaces($availability);
 
-        // Afficher le formulaire si le nombre de places n'est pas défini ou s'il reste des places
         return null === $availablePlaces || $availablePlaces > 0;
     }
 
     /**
-     * Génère un message à afficher si le formulaire est caché
-     * Retourne null si le formulaire doit être affiché.
+     * Génère un message à afficher si le formulaire est caché.
      *
      * @return array<string, string>|null
      */
     public function getReservationFormMessage(User $user, Availability $availability): ?array
     {
-        // Vérifier si l'utilisateur a déjà une réservation
         if ($this->hasUserReservationForAvailability($user, $availability)) {
             return [
                 'type' => 'info',
@@ -143,7 +131,6 @@ class MeetingManager extends BaseManager
             ];
         }
 
-        // Aucun message à afficher si le formulaire doit être affiché
         return null;
     }
 
@@ -160,7 +147,7 @@ class MeetingManager extends BaseManager
     /**
      * Récupère les réservations d'un utilisateur filtrées par statut.
      *
-     * @param array<int, string> $statuses Liste des statuts à inclure
+     * @param array<int, string> $statuses
      *
      * @return array<int, Meeting>
      */
@@ -170,7 +157,7 @@ class MeetingManager extends BaseManager
     }
 
     /**
-     * Annule une réservation (change son statut en CANCELED).
+     * Annule une réservation.
      */
     public function cancelMeeting(Meeting $meeting): void
     {
@@ -188,10 +175,8 @@ class MeetingManager extends BaseManager
      */
     public function getMeetingDetails(Meeting $meeting): array
     {
-        // Récupérer l'événement associé (première disponibilité)
         $availability = $meeting->getAvailabilities()->first() ?: null;
 
-        // Construire le tableau de détails
         return [
             'id' => $meeting->getId(),
             'status' => $meeting->getStatus(),
@@ -208,8 +193,6 @@ class MeetingManager extends BaseManager
 
     /**
      * Détermine si une réservation peut être annulée.
-     * Une réservation peut être annulée si elle n'est pas déjà annulée ou archivée
-     * et si l'événement n'est pas déjà passé.
      */
     public function canCancelMeeting(Meeting $meeting): bool
     {
