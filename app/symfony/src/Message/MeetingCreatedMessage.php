@@ -8,7 +8,7 @@ class MeetingCreatedMessage
 {
     public const TEMPLATE_MEETING_CREATED = 'emails/meeting_created.html.twig';
     public const TEMPLATE_MEETING_CREATED_ADMIN = 'emails/meeting_created_admin.html.twig';
-    
+
     private Meeting $meeting;
 
     public function __construct(Meeting $meeting)

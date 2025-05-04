@@ -4,14 +4,14 @@
 
 {% block content %}
     <h1>Nouvelle demande de rendez-vous</h1>
-    
+
     <p>Bonjour,</p>
-    
+
     <p>Une nouvelle demande de rendez-vous a été enregistrée et est en attente de traitement.</p>
-    
+
     <div class="meeting-details">
         <h2>Détails du rendez-vous</h2>
-        
+
         <table>
             <tr>
                 <th>Demandeur :</th>
@@ -50,9 +50,9 @@
             </tr>
         </table>
     </div>
-    
+
     <p>Veuillez vous connecter à la plateforme pour traiter cette demande.</p>
-    
+
     <p>Cordialement,<br>
     L'équipe {{ meeting.entite ? meeting.entite.name : 'ManageChurch' }}</p>
 {% endblock %}

@@ -8,7 +8,7 @@ class MeetingCanceledMessage
 {
     public const TEMPLATE_MEETING_CANCELED = 'emails/meeting_canceled.html.twig';
     public const TEMPLATE_MEETING_CANCELED_ADMIN = 'emails/meeting_canceled_admin.html.twig';
-    
+
     private Meeting $meeting;
 
     public function __construct(Meeting $meeting)

@@ -164,18 +164,39 @@ class MeetingManager extends BaseManager
 
     /**
      * Annule une réservation.
+     * Si l'événement n'est pas encore terminé, met à jour le nombre de places disponibles.
      */
     public function cancelMeeting(Meeting $meeting): void
     {
+        // Récupérer le nombre de personnes de la réservation
+        $numberOfPeople = $meeting->getNumberOfPeople() ?: 0;
+
+        // Mettre à jour le statut de la réservation
         $meeting->setStatus(MeetingStatusEnum::CANCELED);
         $this->entityManager->persist($meeting);
+
+        // Mettre à jour le nombre de places disponibles pour chaque disponibilité associée
+        // si l'événement n'est pas encore terminé
+        $now = new \DateTimeImmutable();
+        foreach ($meeting->getAvailabilities() as $availability) {
+            // Vérifier si l'événement n'est pas encore terminé
+            if ($availability->getDateEnd() > $now) {
+                // Augmenter le nombre de places disponibles
+                $currentMaxMeeting = $availability->getMaxMeeting();
+                if (null !== $currentMaxMeeting) {
+                    $availability->setMaxMeeting($currentMaxMeeting + $numberOfPeople);
+                    $this->entityManager->persist($availability);
+                }
+            }
+        }
+
         $this->entityManager->flush();
 
         // Dispatch du message pour l'envoi d'email
         $meetingMessage = new MeetingCanceledMessage($meeting);
         $this->messageBus->dispatch($meetingMessage);
 
-        $this->flashMessageService->addFlashMessage('success', 'Votre réservation a été annulée avec succès.');
+        $this->flashMessageService->addFlashMessage('success', 'Votre réservation a été annulée avec succès. Les places ont été libérées pour d\'autres participants.');
     }
 
     /**
