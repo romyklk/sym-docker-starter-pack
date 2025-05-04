@@ -108,6 +108,20 @@ class UserProfilManager
     }
 
     /**
+     * Récupère la liste des événements à venir pour le mois en cours.
+     *
+     * @return array<int, Availability>
+     */
+    public function getUpcomingEventsForCurrentMonth(User $user): array
+    {
+        if (!$user->getEntite()) {
+            return [];
+        }
+
+        return $this->userRepository->findUpcomingEventsForCurrentMonth($user);
+    }
+
+    /**
      * Récupère les détails d'une disponibilité pour un utilisateur.
      */
     public function getAvailabilityDetails(User $user, int $availabilityId): ?Availability

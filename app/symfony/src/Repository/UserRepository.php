@@ -2,6 +2,7 @@
 
 namespace App\Repository;
 
+use App\Entity\Availability;
 use App\Entity\GroupMemberList;
 use App\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
@@ -167,5 +168,34 @@ class UserRepository extends ServiceEntityRepository
             ->setParameter('today', $today);
 
         return (int) $queryBuilder->getQuery()->getSingleScalarResult();
+    }
+
+    /**
+     * Récupère la liste des événements à venir pour le mois en cours pour l'entité d'un utilisateur.
+     *
+     * @return array<int, Availability>
+     */
+    public function findUpcomingEventsForCurrentMonth(User $user): array
+    {
+        if (!$user->getEntite()) {
+            return [];
+        }
+
+        $today = new \DateTimeImmutable('today');
+        $endOfMonth = new \DateTimeImmutable('last day of this month');
+        $endOfMonth = $endOfMonth->setTime(23, 59, 59);
+
+        $queryBuilder = $this->getEntityManager()->createQueryBuilder();
+        $queryBuilder->select('a')
+            ->from(Availability::class, 'a')
+            ->where('a.entite = :entite')
+            ->andWhere('a.dateStart >= :today')
+            ->andWhere('a.dateStart <= :endOfMonth')
+            ->setParameter('entite', $user->getEntite())
+            ->setParameter('today', $today)
+            ->setParameter('endOfMonth', $endOfMonth)
+            ->orderBy('a.dateStart', 'ASC');
+
+        return $queryBuilder->getQuery()->getResult();
     }
 }
