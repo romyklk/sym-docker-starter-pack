@@ -1,0 +1,53 @@
+{% extends 'emails/base_email.html.twig' %}
+
+    {% block header %}
+        <div class="email-header header-invitation">
+            <table class="header-logo" width="100%" border="0" cellspacing="0" cellpadding="0">
+                        {# Logo Church Manager celui-ci reste tout le temps présent #}
+                <tr>
+                    <td class="logo-left">
+                            <img src="{{ absolute_url('assets/img/logo/192X192-5B_6FY4.png') }}" alt="Logo 1">
+                    </td>
+
+                    {# logo de l'église concernée #}
+                    <td class="logo-right">
+                        <img src="{{ absolute_url('assets/img/logo_entite/LOGO-PHILA-BLEU.png') }}" alt="Logo 2">
+                    </td>
+                </tr>
+            </table>
+                <img src="{{ absolute_url('assets/img/email/booking_validate.png') }}"/>
+                <h1>{{ 'app.validation_booking.subject'|trans }}</h1>
+        </div>
+    {% endblock %}
+
+    {% block content %}
+        <h3 class="hello">{{ greeting()|trans }}, {{ user }}</h3>
+        <p>{{ 'app.validation_booking.your_metting'|trans }} <strong>12 Juin 2025</strong> {{'app.validation_booking.on'|trans}} <strong>14h30</strong> {{'app.validation_booking.with'|trans}} <strong>Pasteur Nomaq Muzembe</strong> {{'app.validation_booking.goal'|trans}} </p>
+        <p>{{ 'app.validation_booking.respect'|trans }}</p>
+        <p>{{ 'app.validation_booking.why'|trans }}</p>
+
+       <div class="security-info">
+            <p> <strong>{{'app.validation_booking.note'|trans}}</strong> </p>
+            <p class="security-message">{{'app.validation_booking.after'|trans}} <strong>{{ 'app.validation_booking.number'|trans }}</strong> {{'app.validation_booking.next'|trans}} </p>
+        </div>
+
+        <div style="text-align: center;" class="more_infos_email">
+            <b>{{ 'app.validation_booking.detail'|trans }}&nbsp; <i class="fa-solid fa-arrow-down"></i></b>
+        </div>
+
+        <div class="infosInscriptionEmail sommary_booking" style="background-image: url('{{ absolute_url('assets/img/email/backOne.png') }}');">
+        <p><span>{{ 'app.email_booking.caller'|trans }}</span> Josué Khany</p><!-- la persone qui as demandé le rdv -->
+        <p><span>{{ 'app.email_booking.date_time'|trans }}</span> 12 juin 2025 à 14h30</p><!-- Date et heure du rendez-vous-->
+        <p><span>{{ 'app.email_booking.theme'|trans }}</span> Préparatif du mariage</p><!-- Raison à choisir -->
+        <p><span>{{ 'app.email_booking.type'|trans }}</span> Présentiel</p><!-- Nom de la fonction-->
+        <p><span>{{ 'app.email_booking.participant'|trans }}</span> 2 Personnes</p><!-- Nombre des participants-->
+        <p><span>{{ 'app.email_booking.with'|trans }}</span> Pasteur NomaQ Muzembe</p><!-- Nom de la personne avec qui on a rendez-vous-->
+        <p><span>{{ 'app.email_booking.church'|trans }}</span> Phila Cité des adorateurs</p><!-- Nom de l'église -->
+        <p><span>{{ 'app.email_booking.address'|trans }}</span> 48 rue Jeans Juress dupont</p><!-- Adresse d el'église -->
+        <p><span>{{ 'app.email_booking.city'|trans }}</span> 77340 Pontault-Combault</p><!-- Ville de l'église -->
+        <p><span>{{ 'app.email_booking.description'|trans }}</span>&nbsp; {{ 'app.email_booking.note_user'|trans }} </p><!-- remplacer la trad note_user par la variable qui stock la description de l'utilisateur -->
+        </div>
+        
+        <p>{{ 'app.reset_password.email_regards'|trans }}</p>
+        <p><strong>{{ 'app.reset_password.email_team_cm'|trans }}</strong></p>
+    {% endblock %}
