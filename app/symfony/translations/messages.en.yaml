@@ -109,6 +109,21 @@ app:
             Kind regards"
         caller: "Applicant:"
 
+    validation_booking: 
+        subject: "Appointment Confirmed!"
+        detail: "Appointment Summary"
+        your_metting: "Good news, your appointment scheduled for"
+        on: "at"
+        with: "with"
+        goal: "has been successfully confirmed."
+        respect: "Please make sure to attend this appointment. If you're unable to, you can cancel it at any time directly from your personal Church Manager account."
+        why: "This helps the team better organize the schedule and allows someone else to take the available time slot."
+        note: "Important Note"
+        after: "After"
+        number: "2 missed or canceled appointments"
+        next: "without justification, it will no longer be possible to book online. Any new request will have to be made directly through your church's administration."
+
+
     email_invitation_worship:
         subject: "Special invitation"
         dear: "Drear"
