@@ -4,11 +4,6 @@
 {{ 'app.meeting.title'|trans }}
 {% endblock %}
 
-{% block stylesheets %}
-{{ parent() }}
-{{ encore_entry_link_tags('meeting') }}
-{% endblock %}
-
 {% block content %}
 <div class="meeting-container">
     {{ include('layouts/_flash_messages.html.twig') }}

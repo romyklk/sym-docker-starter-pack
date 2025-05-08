@@ -1,0 +1,384 @@
+{% extends 'base_app.html.twig' %}
+
+{% block title %}{{ 'Liste Des Réunions'|trans }}{% endblock %}
+
+{% block content %}
+<div class="meetings-dashboard">
+    <div class="meetings-dashboard__header">
+        <h1 class="meetings-dashboard__title">
+            Gestion des rendez-vous
+        </h1>
+        <div>
+            <div class="meetings-dashboard__filter">
+                <div class="meetings-dashboard__filter-pills">
+                    <a href="{{ path('app_middle_meeting_list', {status: 'all'}) }}"
+                       class="meetings-dashboard__filter-pill {{ currentFilter == 'all' ? 'active' : '' }}">
+                        Tous
+                    </a>
+                    <a href="{{ path('app_middle_meeting_list', {status: 'confirmed'}) }}"
+                       class="meetings-dashboard__filter-pill {{ currentFilter == 'confirmed' ? 'active' : '' }}">
+                        Confirmés
+                    </a>
+                    <a href="{{ path('app_middle_meeting_list', {status: 'pending'}) }}"
+                       class="meetings-dashboard__filter-pill {{ currentFilter == 'pending' ? 'active' : '' }}">
+                        En attente
+                    </a>
+                    <a href="{{ path('app_middle_meeting_list', {status: 'archived'}) }}"
+                       class="meetings-dashboard__filter-pill {{ currentFilter == 'archived' ? 'active' : '' }}">
+                        Archivés
+                    </a>
+                    <a href="{{ path('app_middle_meeting_list', {status: 'canceled'}) }}"
+                       class="meetings-dashboard__filter-pill {{ currentFilter == 'canceled' ? 'active' : '' }}">
+                        Annulés
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if meetings is empty %}
+    <div class="meetings-dashboard__empty">
+        <div class="meetings-dashboard__empty-icon">
+            <i class="fas fa-calendar-times" style="color: #7c4dff;"></i>
+        </div>
+        <h2>Aucune réunion trouvée</h2>
+    </div>
+    {% else %}
+    <div class="meetings-dashboard__grid">
+        {% for meeting in meetings %}
+        <a href="{{ path('app_middle_meeting_view', {id: meeting.id}) }}" class="meeting-card">
+            <div class="meeting-card__header meeting-card__header--{{ meeting.status.value }}">
+                <div class="meeting-card__date">
+                    <span class="meeting-card__date-month">{{ meeting.createdAt|date('M')|upper }}</span>
+                    <span class="meeting-card__date-day">{{ meeting.createdAt|date('d') }}</span>
+                </div>
+                <div class="meeting-card__details">
+                    <h3 class="meeting-card__name">{{ meeting.firstName }} {{ meeting.lastName }}</h3>
+                    <div class="meeting-card__meta">
+                        <span class="meeting-card__type">{{ meeting.type.value }}</span>
+                        <span class="meeting-card__mode">
+                            <i class="fas
+                                {% if meeting.mode.value == 'visio' %}fa-video
+                                {% elseif meeting.mode.value == 'telephone' %}fa-phone-alt
+                                {% else %}fa-map-marker-alt{% endif %}"></i>
+                            {{ meeting.mode.value }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="meeting-card__body">
+                <div class="meeting-card__info">
+                    <div class="meeting-card__info-item">
+                        <i class="fas fa-users"></i>
+                        <span>{{ meeting.numberOfPeople }} participant(s)</span>
+                    </div>
+                    <div class="meeting-card__info-item">
+                        <i class="fas fa-clock"></i>
+                        <span>{{ meeting.createdAt|date('H:i') }}</span>
+                    </div>
+                </div>
+                <div class="meeting-card__status meeting-card__status--{{ meeting.status.value }}">
+                    <span class="meeting-card__status-badge">
+                        {% if meeting.status.value == 'confirmed' %}
+                        <i class="fas fa-check-circle"></i> Confirmé
+                        {% elseif meeting.status.value == 'pending' %}
+                        <i class="fas fa-clock"></i> En attente
+                        {% elseif meeting.status.value == 'canceled' %}
+                        <i class="fas fa-times-circle"></i> Annulé
+                        {% else %}
+                        <i class="fas fa-archive"></i> Archivé
+                        {% endif %}
+                    </span>
+                </div>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+
+    <div class="meetings-dashboard__pagination">
+        {{ knp_pagination_render(meetings, 'pagination/custom_pagination.html.twig', {status: currentFilter}) }}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block stylesheets %}
+{{ parent() }}
+<style>
+    /* Dashboard container */
+    .meetings-dashboard {
+        padding: 2rem;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    /* Header */
+    .meetings-dashboard__header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .meetings-dashboard__title {
+        font-weight: 700;
+        color: #333;
+        position: relative;
+        padding-left: 1rem;
+        margin: 0;
+    }
+
+    .meetings-dashboard__title::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 5px;
+        background: linear-gradient(to bottom, #9c5fff, #7c4dff);
+        border-radius: 5px;
+    }
+
+    .meetings-dashboard__action-btn {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.75rem 1.5rem;
+        background: linear-gradient(135deg, #7c4dff, #9c5fff);
+        color: white;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 500;
+        box-shadow: 0 4px 10px rgba(124, 77, 255, 0.2);
+        transition: all 0.3s ease;
+    }
+
+    .meetings-dashboard__action-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(124, 77, 255, 0.3);
+        color: white;
+    }
+
+    .meetings-dashboard__action-btn i {
+        margin-right: 0.5rem;
+    }
+
+    /* Empty state */
+    .meetings-dashboard__empty {
+        text-align: center;
+        padding: 4rem 0;
+        background-color: white;
+        border-radius: 1rem;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .meetings-dashboard__empty-icon {
+        font-size: 5rem;
+        color: #dee2e6;
+        margin-bottom: 1.5rem;
+    }
+
+    .meetings-dashboard__empty h2 {
+        font-weight: 600;
+        color: #495057;
+        margin-bottom: 0.5rem;
+    }
+
+    .meetings-dashboard__empty p {
+        color: #6c757d;
+    }
+
+    /* Grid layout */
+    .meetings-dashboard__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 1.5rem;
+    }
+
+    /* Meeting card */
+    .meeting-card {
+        background-color: white;
+        border-radius: 1rem;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .meeting-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .meeting-card__header {
+        background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        padding: 1.25rem;
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+    }
+
+    /* Status-based header colors */
+    .meeting-card__header--confirmed {
+        background: linear-gradient(135deg, rgba(32, 201, 151, 0.1), rgba(56, 217, 169, 0.2));
+    }
+
+    .meeting-card__header--pending {
+        background: linear-gradient(135deg, rgba(252, 196, 25, 0.1), rgba(255, 222, 102, 0.2));
+    }
+
+    .meeting-card__header--canceled {
+        background: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(255, 168, 168, 0.2));
+    }
+
+    .meeting-card__header--archived {
+        background: linear-gradient(135deg, rgba(134, 142, 150, 0.1), rgba(206, 212, 218, 0.2));
+    }
+
+    .meeting-card__date {
+        background: white;
+        border-radius: 0.75rem;
+        padding: 0.75rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-width: 3.5rem;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .meeting-card__date-month {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #7c4dff;
+        text-transform: uppercase;
+        line-height: 1;
+    }
+
+    .meeting-card__date-day {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #343a40;
+        line-height: 1.2;
+    }
+
+    .meeting-card__details {
+        flex-grow: 1;
+    }
+
+    .meeting-card__name {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #343a40;
+        margin: 0 0 0.5rem;
+    }
+
+    .meeting-card__meta {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .meeting-card__type,
+    .meeting-card__mode {
+        font-size: 0.9rem;
+        color: #6c757d;
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+    }
+
+    .meeting-card__mode i {
+        color: #7c4dff;
+    }
+
+    /* Card body */
+    .meeting-card__body {
+        padding: 1.25rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: none;
+    }
+
+    .meeting-card__info {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .meeting-card__info-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #6c757d;
+        font-size: 0.95rem;
+    }
+
+    .meeting-card__info-item i {
+        color: #7c4dff;
+    }
+
+    /* Status badge */
+    .meeting-card__status {
+        padding: 0.5rem;
+    }
+
+    .meeting-card__status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.5rem 1rem;
+        border-radius: 50px;
+        font-weight: 500;
+        font-size: 0.85rem;
+        color: white;
+    }
+
+    .meeting-card__status--confirmed .meeting-card__status-badge {
+        background: linear-gradient(45deg, #20c997, #38d9a9);
+    }
+
+    .meeting-card__status--pending .meeting-card__status-badge {
+        background: linear-gradient(45deg, #fcc419, #ffde66);
+        color: #664d03;
+    }
+
+    .meeting-card__status--canceled .meeting-card__status-badge {
+        background: linear-gradient(45deg, #ff6b6b, #ffa8a8);
+    }
+
+    .meeting-card__status--archived .meeting-card__status-badge {
+        background: linear-gradient(45deg, #868e96, #ced4da);
+    }
+
+    /* Pagination */
+    .meetings-dashboard__pagination {
+        margin-top: 2rem;
+        display: flex;
+        justify-content: center;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .meetings-dashboard {
+            padding: 1rem;
+        }
+
+        .meetings-dashboard__header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .meetings-dashboard__grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
