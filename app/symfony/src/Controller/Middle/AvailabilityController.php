@@ -29,7 +29,6 @@ final class AvailabilityController extends AbstractController
     #[Route('/', name: 'index', methods: ['GET'])]
     public function index(
         Request $request,
-        ?int $page = 1,
     ): Response {
         $currentUser = $this->getUser();
 
@@ -38,6 +37,9 @@ final class AvailabilityController extends AbstractController
         }
 
         $userEntite = $currentUser->getEntite();
+
+        // Récupérer le numéro de page depuis la requête
+        $page = $request->query->getInt('page', 1);
 
         // Créer le formulaire de filtrage
         $filterForm = $this->createForm(AvailabilityFilterType::class, null, [
