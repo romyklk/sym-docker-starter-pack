@@ -13,6 +13,7 @@ use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
@@ -20,6 +21,8 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 #[IsGranted('VIEW_ENTITE')]
 final class AvailabilityController extends AbstractController
 {
+    private const ITEMS_PER_PAGE = 20;
+
     public function __construct(
         private readonly AvailabilityManager $availabilityManager,
         private readonly PaginatorInterface $paginator,
@@ -29,7 +32,7 @@ final class AvailabilityController extends AbstractController
     #[Route('/', name: 'index', methods: ['GET'])]
     public function index(
         Request $request,
-        ?int $page = 1,
+        #[MapQueryParameter] int $page = 1,
     ): Response {
         $currentUser = $this->getUser();
 
@@ -56,7 +59,7 @@ final class AvailabilityController extends AbstractController
         $availabilities = $this->paginator->paginate(
             $queryBuilder,
             $page,
-            5,
+            self::ITEMS_PER_PAGE,
             [
                 'defaultSortFieldName' => 'a.'.($filters['sort'] ?? 'dateStart'),
                 'defaultSortDirection' => strtoupper($filters['direction'] ?? 'desc'),
