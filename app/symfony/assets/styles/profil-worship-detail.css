@@ -1,0 +1,556 @@
+	/* Styles spécifiques pour la page de détail du culte */
+	.worship-detail-profil {
+	    font-family: var(--font-family-sans-serif);
+	    color: var(--dark);
+	    background-color: #f5f7fa;
+	    min-height: 100vh;
+	}
+
+	/* Header Section */
+	.worship-detail-profil__header {
+	    padding: 3rem 0;
+	    background: var(--budget-gradient-primary);
+	    color: white;
+	    border-bottom-left-radius: 2rem;
+	    border-bottom-right-radius: 2rem;
+	    margin-bottom: 4rem;
+	}
+
+	.worship-detail-profil__actions {
+	    display: flex;
+	    justify-content: flex-end;
+	    margin-bottom: 2rem;
+	}
+
+	.worship-detail-profil__back-btn {
+	    display: inline-flex;
+	    align-items: center;
+	    gap: 0.5rem;
+	    padding: 0.65rem 1.25rem;
+	    background-color: rgba(255, 255, 255, 0.2);
+	    color: white;
+	    font-weight: 500;
+	    border-radius: var(--radius);
+	    text-decoration: none;
+	    transition: var(--transition);
+	}
+
+
+
+	.worship-detail-profil__hero {
+	    text-align: center;
+	    max-width: 800px;
+	    margin: 0 auto;
+	    position: relative;
+	}
+
+	.worship-detail-profil__entity {
+	    display: inline-block;
+	    padding: 0.4rem 1rem;
+	    background-color: rgba(255, 255, 255, 0.2);
+	    border-radius: 2rem;
+	    font-size: 0.85rem;
+	    font-weight: 500;
+	    margin-bottom: 1rem;
+	}
+
+	.worship-detail-profil__title {
+	    font-size: 2.5rem;
+	    font-weight: 700;
+	    margin-bottom: 0.5rem;
+	}
+
+	.worship-detail-profil__subtitle {
+	    font-size: 1.25rem;
+	    opacity: 0.9;
+	    margin-bottom: 1.5rem;
+	}
+
+	.worship-detail-profil__meta {
+	    display: flex;
+	    justify-content: center;
+	    gap: 1.5rem;
+	    margin-bottom: 2rem;
+	    flex-wrap: wrap;
+	}
+
+	.worship-detail-profil__date,
+	.worship-detail-profil__theme {
+	    display: flex;
+	    align-items: center;
+	    gap: 0.5rem;
+	    font-weight: 500;
+	}
+
+	.worship-detail-profil__status {
+	    position: relative;
+	    display: flex;
+	    justify-content: center;
+	}
+
+	.worship-detail-profil__status-badge {
+	    display: inline-flex;
+	    align-items: center;
+	    gap: 0.5rem;
+	    padding: 0.65rem 1.5rem;
+	    border-radius: 2rem;
+	    font-weight: 600;
+	    font-size: 0.95rem;
+	}
+
+	.worship-detail-profil__status-badge--upcoming {
+	    background-color: var(--info);
+	}
+
+	.worship-detail-profil__status-badge--ongoing {
+	    background-color: var(--success);
+	}
+
+	.worship-detail-profil__status-badge--past {
+	    background-color: var(--gray);
+	}
+
+	.worship-detail-profil__status-badge--unknown {
+	    background-color: var(--warning);
+	    color: var(--dark);
+	}
+
+	/* Schedule Section */
+	.worship-detail-profil__schedule {
+	    margin-top: -3.5rem;
+	    margin-bottom: 2rem;
+	}
+
+	.worship-detail-profil__schedule-item {
+	    display: flex;
+	    align-items: center;
+	    background-color: white;
+	    border-radius: var(--radius-lg);
+	    padding: 1rem;
+	    height: 100%;
+	    box-shadow: var(--shadow);
+	    transition: var(--transition);
+	    margin-bottom: .5rem;
+	}
+
+
+
+	.worship-detail-profil__schedule-icon {
+	    display: flex;
+	    align-items: center;
+	    justify-content: center;
+	    width: 3.5rem;
+	    height: 3.5rem;
+	    border-radius: 50%;
+	    background: var(--indigo);
+	    color: white;
+	    font-size: 1.25rem;
+	    margin-right: 1.25rem;
+	    flex-shrink: 0;
+	}
+
+	.worship-detail-profil__schedule-info h5 {
+	    font-size: 0.95rem;
+	    font-weight: 600;
+	    margin-bottom: 0.25rem;
+	    color: var(--gray);
+	}
+
+	.worship-detail-profil__schedule-info p {
+	    font-size: 1.15rem;
+	    font-weight: 600;
+	    margin-bottom: 0;
+	}
+
+	/* Content Area */
+	.worship-detail-profil__content {
+	    margin-bottom: 3rem;
+	}
+
+	.worship-detail-profil__card {
+	    background-color: white;
+	    border-radius: var(--radius-lg);
+	    box-shadow: var(--shadow);
+	    overflow: hidden;
+	    margin-bottom: 1.5rem;
+	    transition: var(--transition);
+	}
+
+
+	.worship-detail-profil__card-header {
+	    padding: 1.25rem 1.5rem;
+	    border-bottom: 1px solid var(--gray-light);
+	}
+
+	.worship-detail-profil__card-header h3 {
+	    display: flex;
+	    align-items: center;
+	    margin: 0;
+	    font-size: 1.2rem;
+	    font-weight: 600;
+	    color: var(--indigo);
+	}
+
+	.worship-detail-profil__card-header h3 i {
+	    margin-right: 0.75rem;
+	    color: var(--indigo);
+	}
+
+	.worship-detail-profil__card-body {
+	    padding: 1.5rem;
+	}
+
+	/* People */
+	.worship-detail-profil__person {
+	    display: flex;
+	    align-items: center;
+	    padding: 1rem;
+	    background-color: var(--gray-lighter);
+	    border-radius: var(--radius);
+	    height: 100%;
+	}
+
+	.worship-detail-profil__person-image {
+	    width: 4.5rem;
+	    height: 4.5rem;
+	    border-radius: 50%;
+	    overflow: hidden;
+	    margin-right: 1rem;
+	    flex-shrink: 0;
+	}
+
+	.worship-detail-profil__person-image img {
+	    width: 100%;
+	    height: 100%;
+	    object-fit: cover;
+	}
+
+	.worship-detail-profil__person-placeholder {
+	    width: 100%;
+	    height: 100%;
+	    display: flex;
+	    align-items: center;
+	    justify-content: center;
+	    background: var(--budget-gradient-primary);
+	    color: white;
+	    font-size: 1.75rem;
+	    font-weight: 600;
+	}
+
+	.worship-detail-profil__person-info h4 {
+	    font-size: 1.1rem;
+	    font-weight: 600;
+	    margin-bottom: 0.25rem;
+	}
+
+	.worship-detail-profil__person-role {
+	    display: inline-block;
+	    padding: 0.25rem 0.75rem;
+	    background-color: var(--primary);
+	    color: white;
+	    border-radius: 1rem;
+	    font-size: 0.75rem;
+	    font-weight: 600;
+	}
+
+	.worship-detail-profil__speakers {
+	    margin-top: 2rem;
+	}
+
+	/* Info Items */
+	.worship-detail-profil__info-item {
+	    margin-bottom: 1rem;
+	}
+
+	.worship-detail-profil__info-label {
+	    display: flex;
+	    align-items: center;
+	    gap: 0.5rem;
+	    margin-bottom: 0.5rem;
+	    font-weight: 600;
+	    color: var(--gray);
+	    font-size: 0.95rem;
+	}
+
+	.worship-detail-profil__info-label i {
+	    color: var(--indigo);
+	}
+
+	.worship-detail-profil__info-value {
+	    font-size: 1.1rem;
+	    font-weight: 500;
+	}
+
+	.worship-detail-profil__description {
+	    font-size: 1.05rem;
+	    line-height: 1.7;
+	}
+
+	.worship-detail-profil__badge {
+	    display: inline-block;
+	    padding: 0.25rem 0.75rem;
+	    background-color: var(--primary);
+	    color: white;
+	    border-radius: 1rem;
+	    font-size: 0.85rem;
+	    font-weight: 600;
+	}
+
+	/* Empty States */
+	.worship-detail-profil__empty-state {
+	    display: flex;
+	    flex-direction: column;
+	    align-items: center;
+	    justify-content: center;
+	    padding: 2rem;
+	    text-align: center;
+	    color: var(--gray);
+	}
+
+	.worship-detail-profil__empty-state i {
+	    font-size: 2.5rem;
+	    margin-bottom: 1rem;
+	    opacity: 0.5;
+	}
+
+	.worship-detail-profil__empty-state p {
+	    font-size: 1.1rem;
+	    margin: 0;
+	}
+
+	/* Table */
+	.worship-detail-profil__table {
+	    width: 100%;
+	    border-collapse: separate;
+	    border-spacing: 0;
+	}
+
+	.worship-detail-profil__table th {
+	    padding: 0.75rem 1rem;
+	    font-weight: 600;
+	    color: var(--gray);
+	    background-color: var(--gray-lighter);
+	    border-bottom: 2px solid var(--gray-light);
+	    font-size: 0.9rem;
+	    text-transform: uppercase;
+	}
+
+	.worship-detail-profil__table td {
+	    padding: 1rem;
+	    border-bottom: 1px solid var(--gray-light);
+	    font-size: 1rem;
+	}
+
+
+
+	.worship-detail-profil__counter {
+	    display: inline-flex;
+	    align-items: center;
+	    justify-content: center;
+	    width: 1.75rem;
+	    height: 1.75rem;
+	    background-color: var(--primary);
+	    color: white;
+	    border-radius: 50%;
+	    font-size: 0.85rem;
+	    margin-left: 0.5rem;
+	}
+
+	.worship-detail-profil__status-pill {
+	    display: inline-block;
+	    padding: 0.25rem 0.75rem;
+	    border-radius: 1rem;
+	    font-size: 0.75rem;
+	    font-weight: 600;
+	}
+
+	.worship-detail-profil__status-pill--completed {
+	    background-color: var(--success);
+	    color: white;
+	}
+
+	.worship-detail-profil__status-pill--pending {
+	    background-color: var(--warning);
+	    color: var(--dark);
+	}
+
+	.worship-detail-profil__status-pill--failed {
+	    background-color: var(--danger);
+	    color: white;
+	}
+
+	/* Sidebar */
+	.worship-detail-profil__sidebar {
+	    position: sticky;
+	    top: 2rem;
+	}
+
+	.worship-detail-profil__sidebar-section {
+	    background-color: white;
+	    border-radius: var(--radius-lg);
+	    box-shadow: var(--shadow);
+	    margin-bottom: 1.5rem;
+	    overflow: hidden;
+	    transition: var(--transition);
+	}
+
+
+
+	.worship-detail-profil__sidebar-header {
+	    padding: 1.25rem 1.5rem;
+	    border-bottom: 1px solid var(--gray-light);
+	    display: flex;
+	    align-items: center;
+	}
+
+	.worship-detail-profil__sidebar-header i {
+	    font-size: 1.25rem;
+	    color: var(--indigo);
+	    margin-right: 0.75rem;
+
+	}
+
+	.worship-detail-profil__sidebar-header h3 {
+	    font-size: 1.2rem;
+	    font-weight: 600;
+	    margin: 0;
+	    color: var(--indigo);
+	}
+
+	.worship-detail-profil__sidebar-content {
+	    padding: 1.5rem;
+	}
+
+	.worship-detail-profil__summary-item {
+	    display: flex;
+	    align-items: center;
+	    padding: 0.75rem 0;
+	    border-bottom: 1px solid var(--gray-light);
+	}
+
+	.worship-detail-profil__summary-item:last-child {
+	    border-bottom: none;
+	}
+
+	.worship-detail-profil__summary-icon {
+	    display: flex;
+	    align-items: center;
+	    justify-content: center;
+	    width: 2.5rem;
+	    height: 2.5rem;
+	    border-radius: 50%;
+	    color: white;
+	    margin-right: 1rem;
+	    flex-shrink: 0;
+	}
+
+	.worship-detail-profil__summary-icon--purple {
+	    background-color: var(--primary);
+	}
+
+	.worship-detail-profil__summary-icon--blue {
+	    background-color: var(--info);
+	}
+
+	.worship-detail-profil__summary-icon--green {
+	    background-color: var(--success);
+	}
+
+	.worship-detail-profil__summary-icon--orange {
+	    background-color: var(--warning);
+	}
+
+	.worship-detail-profil__summary-icon--red {
+	    background-color: var(--danger);
+	}
+
+	.worship-detail-profil__summary-info h4 {
+	    font-size: 0.85rem;
+	    font-weight: 600;
+	    margin-bottom: 0.25rem;
+	    color: var(--gray);
+	}
+
+	.worship-detail-profil__summary-info p {
+	    font-size: 1.1rem;
+	    font-weight: 500;
+	    margin-bottom: 0;
+	}
+
+	.worship-detail-profil__sidebar-person {
+	    display: flex;
+	    align-items: center;
+	    padding: 1rem 0;
+	    border-bottom: 1px solid var(--gray-light);
+	}
+
+	.worship-detail-profil__sidebar-person:last-child {
+	    border-bottom: none;
+	}
+
+	.worship-detail-profil__sidebar-person-image {
+	    width: 3.5rem;
+	    height: 3.5rem;
+	    border-radius: 50%;
+	    overflow: hidden;
+	    margin-right: 1rem;
+	    flex-shrink: 0;
+	}
+
+	.worship-detail-profil__sidebar-person-image img {
+	    width: 100%;
+	    height: 100%;
+	    object-fit: cover;
+	}
+
+	.worship-detail-profil__sidebar-person-placeholder {
+	    width: 100%;
+	    height: 100%;
+	    display: flex;
+	    align-items: center;
+	    justify-content: center;
+	    background: var(--budget-gradient-primary);
+	    color: white;
+	    font-size: 1.5rem;
+	    font-weight: 600;
+	}
+
+	.worship-detail-profil__sidebar-person-info h4 {
+	    font-size: 1rem;
+	    font-weight: 600;
+	    margin-bottom: 0.25rem;
+	}
+
+	.worship-detail-profil__sidebar-person-info span {
+	    font-size: 0.85rem;
+	    color: var(--gray);
+	}
+
+	/* Responsive */
+	@media (max-width: 992px) {
+	    .worship-detail-profil__title {
+	        font-size: 2rem;
+	    }
+
+	    .worship-detail-profil__sidebar {
+	        margin-top: 2rem;
+	    }
+	}
+
+	@media (max-width: 768px) {
+	    .worship-detail-profil__header {
+	        padding: 2rem 0;
+	    }
+
+	    .worship-detail-profil__title {
+	        font-size: 1.75rem;
+	    }
+
+	    .worship-detail-profil__meta {
+	        flex-direction: column;
+	        gap: 0.75rem;
+	        align-items: center;
+	    }
+
+
+	}

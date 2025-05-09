@@ -76,4 +76,23 @@ class WorshipRepository extends ServiceEntityRepository
 
         return $qb;
     }
+
+    /**
+     * Récupère les cultes pour l'entité d'un utilisateur.
+     *
+     * @return array<int, Worship>
+     */
+    public function findWorshipsByUserEntity(User $user): array
+    {
+        if (!$user->getEntite()) {
+            return [];
+        }
+
+        return $this->createQueryBuilder('w')
+            ->where('w.entity = :entity')
+            ->setParameter('entity', $user->getEntite())
+            ->orderBy('w.startDate', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
 }
