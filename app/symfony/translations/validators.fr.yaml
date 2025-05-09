@@ -221,6 +221,45 @@ app:
     terms:
        error: "Vous devez accepter les conditions d'utilisation"
 
+    availability:
+        form:
+            validation: 
+                gender: 
+                    required: "Veuillez sélectionner un genre"
+                last_name: 
+                    required: "Le nom de famille est requis"
+                first_name: 
+                    required: "Le prénom est requis"
+                full_name: 
+                    required: "Le nom est obligatoire"
+                email: 
+                    required: "Veuillez saisir votre adresse e-mail"
+                    format: "Le format de l'adresse e-mail est invalide"
+                phone:
+                    format: "Le du numéro de téléphone saisi est invalide"
+                    required: "Le numéro de téléphone est requis"
+                subject: 
+                    required: "Veuillez indiquer un sujet"
+                description:
+                    required: "Veuillez saisir une description"
+                people: 
+                    required: "Veuillez indiquer le nombre de personnes"
+                place: 
+                    max_limit_start: "Vous ne pouvez pas réserver plus de "
+                    max_limit_end: "place(s) disponible(s)."
+                max_meeting: 
+                    required: "Le nombre maximum de places est obligatoire"
+                date_start: 
+                    required: "La date de début est obligatoire"
+                date_end: 
+                    required: "La date de fin est obligatoire"
+                date_parent_start: 
+                    required: "La date de fin ne peut pas être antérieure à la date de début"
+                date_parent_end: 
+                    required: "La date de début ne peut pas être antérieure à maintenant"
+
+
 Please enter a password: "Veuillez entrer un mot de passe"
 Your password should be at least {{ limit }} characters: "Votre mot de passe doit contenir au moins {{ limit }} caractères"
 There is already an account with this email: "Il existe déjà un compte avec cet e-mail"
+

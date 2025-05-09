@@ -459,11 +459,11 @@
 <!-- Tab Navigation -->
 {{ component('tab_component', {
 tabs: [
-{id: 'list', title: 'availability.tabs.list'|trans, icon: 'fa-solid fa-list-ol', redirectUrl:
+{id: 'list', title: 'app.availability.tab_component.title_list' | trans, icon: 'fa-solid fa-list-ol', redirectUrl:
 path('app_middle_availability_index')},
-{id: 'add', title: 'availability.tabs.add'|trans, icon: 'fa-solid fa-plus', redirectUrl:
+{id: 'add', title: 'app.availability.tab_component.title_add'| trans, icon: 'fa-solid fa-plus', redirectUrl:
 path('app_middle_availability_new')},
-{id: 'links', title: 'availability.tabs.manage'|trans, icon: 'fa-solid fa-cog', redirectUrl:
+{id: 'links', title: 'app.availability.tab_component.title_manager'| trans, icon: 'fa-solid fa-cog', redirectUrl:
 path('app_middle_availability_index')},
 ],
 activeTab: 'list',
@@ -479,7 +479,7 @@ storageKey: 'availabilityTabsNavigation',
                     <div class="col-md-12">
                         <div class="input-group">
                             <input type="text" name="search" class="form-control availability__list-search-input"
-                                placeholder="{{ 'Search'|trans }}" value="{{ app.request.query.get('search') }}">
+                                placeholder="{{ 'app.availability.availability_filter.search'|trans }}" value="{{ app.request.query.get('search') }}">
                             {% if app.request.query.get('status') %}
                             <input type="hidden" name="status" value="{{ app.request.query.get('status') }}">
                             {% endif %}
@@ -504,14 +504,14 @@ storageKey: 'availabilityTabsNavigation',
                     <h5 class="card-title mb-3">
                         <div class="d-flex align-items-center">
                             <i class="fas fa-filter me-2 text-primary"></i>
-                            {{ 'Filtrer les disponibilités'|trans }}
+                            {{ 'app.availability.availability_filter.title'| trans }}
                         </div>
 
                         {% if queryParams|length > 1 %}
                         <a href="{{ path('app_middle_availability_index') }}"
                             class="btn btn-sm btn-outline-secondary border-primary">
                             <i class="fas fa-times me-1"></i>
-                            {{ 'Réinitialiser'|trans }}
+                            {{ 'app.availability.availability_filter.reset'| trans }}
                         </a>
                         {% endif %}
                     </h5>
@@ -519,23 +519,23 @@ storageKey: 'availabilityTabsNavigation',
                     <div class="filter-row">
                         <div class="filter-item">
                             <div class="form-group">
-                                <label for="status" class="form-label">{{ 'Statut'|trans }}</label>
+                                <label for="status" class="form-label">{{ 'app.availability.availability_filter.status'|trans }}</label>
                                 <select name="status" id="status" class="form-select" onchange="this.form.submit()">
                                     <option value="all" {{ queryParams.status is not defined or
                                         queryParams.status == 'all' ? 'selected' : '' }}>
-                                        {{ 'Tous'|trans }}
+                                        {{ 'app.availability.availability_filter.all'| trans }}
                                     </option>
                                     <option value="active" {{ queryParams.status is defined and
                                         queryParams.status == 'active' ? 'selected' : '' }}>
-                                        {{ 'Actifs'|trans }}
+                                        {{ 'app.availability.availability_filter.active'| trans }}
                                     </option>
                                     <option value="upcoming" {{ queryParams.status is defined and
                                         queryParams.status == 'upcoming' ? 'selected' : '' }}>
-                                        {{ 'À venir'|trans }}
+                                        {{ 'app.availability.availability_filter.future'| trans }}
                                     </option>
                                     <option value="past" {{ queryParams.status is defined and queryParams.status == 'past'
                                         ? 'selected' : '' }}>
-                                        {{ 'Passés'|trans }}
+                                        {{ 'app.availability.availability_filter.past'| trans }}
                                     </option>
                                 </select>
                             </div>
@@ -543,35 +543,35 @@ storageKey: 'availabilityTabsNavigation',
 
                         <div class="filter-item">
                             <div class="form-group">
-                                <label for="filterBy" class="form-label">{{ 'Trier par'|trans }}</label>
+                                <label for="filterBy" class="form-label">{{ 'app.availability.availability_filter.filter_by'|trans }}</label>
                                 <select name="filterBy" id="filterBy" class="form-select" onchange="this.form.submit()">
                                     <option value="" {{ queryParams.filterBy is not defined or queryParams.filterBy == ''
                                         ? 'selected' : '' }}>
-                                        {{ 'Tous'|trans }}
+                                        {{ 'app.availability.availability_filter.all'| trans }}
                                     </option>
                                     <option value="name_asc" {{ queryParams.filterBy is defined and
                                         queryParams.filterBy == 'name_asc' ? 'selected' : '' }}>
-                                        {{ 'Nom (A-Z)'|trans }}
+                                        {{ 'app.availability.availability_filter.name_asc'| trans }}
                                     </option>
                                     <option value="name_desc" {{ queryParams.filterBy is defined and
                                         queryParams.filterBy == 'name_desc' ? 'selected' : '' }}>
-                                        {{ 'Nom (Z-A)'|trans }}
+                                        {{ 'app.availability.availability_filter.name_desc'| trans }}
                                     </option>
                                     <option value="dateStart_asc" {{ queryParams.filterBy is defined and
                                         queryParams.filterBy == 'dateStart_asc' ? 'selected' : '' }}>
-                                        {{ 'Date (plus anciennes)'|trans }}
+                                        {{ 'app.availability.availability_filter.older'| trans }}
                                     </option>
                                     <option value="dateStart_desc" {{ queryParams.filterBy is defined and
                                         queryParams.filterBy == 'dateStart_desc' ? 'selected' : '' }}>
-                                        {{ 'Date (plus récentes)'|trans }}
+                                        {{ 'app.availability.availability_filter.most_recent'| trans }}
                                     </option>
                                     <option value="maxMeeting_asc" {{ queryParams.filterBy is defined and
                                         queryParams.filterBy == 'maxMeeting_asc' ? 'selected' : '' }}>
-                                        {{ 'Capacité (croissant)'|trans }}
+                                        {{ 'app.availability.availability_filter.croissant'| trans }}
                                     </option>
                                     <option value="maxMeeting_desc" {{ queryParams.filterBy is defined and
                                         queryParams.filterBy == 'maxMeeting_desc' ? 'selected' : '' }}>
-                                        {{ 'Capacité (décroissant)'|trans }}
+                                        {{ 'app.availability.availability_filter.decreasing'| trans }}
                                     </option>
                                 </select>
                             </div>
@@ -579,7 +579,7 @@ storageKey: 'availabilityTabsNavigation',
 
                         <div class="filter-item filter-item--date">
                             <div class="form-group">
-                                <label class="form-label">{{ 'Période'|trans }}</label>
+                                <label class="form-label">{{ 'app.availability.availability_filter.period'|trans }}</label>
                                 <div class="d-flex gap-2">
                                     <div class="input-group">
                                         <span class="input-group-text">
@@ -616,7 +616,7 @@ storageKey: 'availabilityTabsNavigation',
     <!-- Availabilities list -->
     <div class="availability__list-card card">
         <div class="availability__list-header">
-            <h3 class="availability__list-title">{{ 'availability.title'|trans }}</h3>
+            <h3 class="availability__list-title">{{ 'app.availability.availability_list.title'| trans }}</h3>
         </div>
         <div class="availability__list-content">
             {% if availabilities is empty %}
@@ -631,7 +631,7 @@ storageKey: 'availabilityTabsNavigation',
                 <div>
                     <a href="{{ path('app_middle_availability_new') }}" class="btn btn-primary">
                         <i class="fas fa-plus me-2"></i>
-                        {{ 'Add availability'|trans }}
+                        {{ 'app.availability.availability_list.add'| trans }}
                     </a>
                 </div>
             </div>
@@ -640,9 +640,9 @@ storageKey: 'availabilityTabsNavigation',
                 <table class="availability__list-table table">
                     <thead>
                         <tr>
-                            <th>{{ 'Name'|trans }}</th>
-                            <th>{{ 'Date'|trans }}</th>
-                            <th class="text-center">{{ 'Max Meetings'|trans }}</th>
+                            <th>{{ 'app.availability.availability_list.name'| trans }}</th>
+                            <th>{{ 'app.availability.availability_list.date'| trans }}</th>
+                            <th class="text-center">{{ 'app.availability.availability_list.meeting_number'| trans }}</th>
                         </tr>
                     </thead>
                     <tbody>

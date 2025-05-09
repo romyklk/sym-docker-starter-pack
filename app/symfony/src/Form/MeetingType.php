@@ -32,19 +32,23 @@ class MeetingType extends AbstractType
     {
         $constraints = [
             new NotBlank([
-                'message' => 'app.register.validation.numberOfPeople.required',
+                'message' => 'app.availability.form.validation.people.required',
             ]),
         ];
 
         // Ajouter la contrainte de validation pour le nombre maximum de personnes
         // seulement si des places sont disponibles
         if (null !== $availablePlaces && $availablePlaces > 0) {
+            $messageStart = 'app.availability.form.validation.place.max_limit_start';
+            $messageEnd = 'app.availability.form.validation.place.max_limit_end';
+            $messageNumber = '{{ compared_value }}';
+        
             $constraints[] = new LessThanOrEqual([
                 'value' => $availablePlaces,
-                'message' => 'Vous ne pouvez pas réserver plus de {{ compared_value }} place(s) disponible(s).',
+                'message' => $messageStart . ' ' . $messageNumber . ' ' . $messageEnd,
             ]);
         }
-
+        
         return $constraints;
     }
 
@@ -65,111 +69,111 @@ class MeetingType extends AbstractType
     {
         $builder
             ->add('gender', ChoiceType::class, [
-                'label' => 'app.register.form.gender',
+                'label' => 'app.availability.form.label.gender',
                 'attr' => [
                     'class' => 'form-control',
                     'autocomplete' => 'sex',
                 ],
                 'choices' => GenderEnum::cases(),
-                'choice_label' => fn (GenderEnum $gender) => 'form.gender.'.strtolower($gender->name),
+                'choice_label' => fn (GenderEnum $gender) => 'label.gender.'.strtolower($gender->name),
                 'choice_value' => fn (?GenderEnum $gender) => $gender?->value,
                 'translation_domain' => 'messages',
                 'expanded' => false,
                 'multiple' => false,
                 'constraints' => [
                     new NotBlank([
-                        'message' => 'app.register.validation.gender.required',
+                        'message' => 'app.availability.form.validation.gender.required',
                     ]),
                 ],
             ])
             ->add('lastName', TextType::class, [
-                'label' => 'app.register.form.lastName',
+                'label' => 'app.availability.form.label.last_name',
                 'attr' => [
-                    'placeholder' => 'app.register.placeholder.lastname',
+                    'placeholder' => 'app.availability.form.placeholder.last_name',
                     'class' => 'form-control',
                     'autocomplete' => 'family-name',
                 ],
                 'constraints' => [
                     new NotBlank([
-                        'message' => 'app.register.validation.lastName.required',
+                        'message' => 'app.availability.form.validation.last_name.required',
                     ]),
                 ],
             ])
             ->add('firstName', TextType::class, [
-                'label' => 'app.register.form.firstName',
+                'label' => 'app.availability.form.label.first_name',
                 'attr' => [
-                    'placeholder' => 'app.register.placeholder.firstname',
+                    'placeholder' => 'app.availability.form.placeholder.first_name',
                     'class' => 'form-control',
                     'autocomplete' => 'given-name',
                 ],
                 'constraints' => [
                     new NotBlank([
-                        'message' => 'app.register.validation.firstName.required',
+                        'message' => 'app.availability.form.validation.first_name.required',
                     ]),
                 ],
             ])
             ->add('email', EmailType::class, [
-                'label' => 'app.register.form.email',
+                'label' => 'app.availability.form.label.email',
                 'attr' => [
-                    'placeholder' => 'app.register.placeholder.email',
+                    'placeholder' => 'app.availability.form.placeholder.email',
                     'class' => 'form-control',
                     'autocomplete' => 'email',
                 ],
                 'constraints' => [
                     new NotBlank([
-                        'message' => 'app.register.validation.email.required',
+                        'message' => 'app.availability.form.validation.email.required',
                     ]),
                     new Email([
-                        'message' => 'app.register.validation.email.format',
+                        'message' => 'app.availability.form.validation.email.format',
                     ]),
                 ],
             ])
             ->add('phone', TelType::class, [
-                'label' => 'app.register.form.phone',
+                'label' => 'app.availability.form.label.phone',
                 'required' => false,
                 'attr' => [
                     'class' => 'form-control',
-                    'placeholder' => 'app.register.placeholder.phone',
+                    'placeholder' => 'app.availability.form.placeholder.phone',
                     'pattern' => '[0-9 ]{10,}',
                     'autocomplete' => 'tel',
                 ],
                 'constraints' => [
                     new Regex([
                         'pattern' => '/^\+?[0-9\s-]{10,}$/',
-                        'message' => 'app.register.validation.phone.format',
+                        'message' => 'app.availability.form.validation.phone.format',
                     ]),
                 ],
             ])
             ->add('subject', TextType::class, [
-                'label' => 'app.register.form.subject',
+                'label' => 'app.availability.form.label.subject',
                 'attr' => [
-                    'placeholder' => 'app.register.placeholder.subject',
+                    'placeholder' => 'app.availability.form.placeholder.subject',
                     'class' => 'form-control',
                     'autocomplete' => 'subject',
                 ],
                 'constraints' => [
                     new NotBlank([
-                        'message' => 'app.register.validation.subject.required',
+                        'message' => 'app.availability.form.validation.subject.required',
                     ]),
                 ],
             ])
             ->add('description', TextareaType::class, [
-                'label' => 'app.register.form.description',
+                'label' => 'app.availability.form.label.description',
                 'attr' => [
-                    'placeholder' => 'app.register.placeholder.description',
+                    'placeholder' => 'app.availability.form.placeholder.description',
                     'class' => 'form-control',
                     'autocomplete' => 'description',
                 ],
                 'constraints' => [
                     new NotBlank([
-                        'message' => 'app.register.validation.description.required',
+                        'message' => 'app.availability.form.alidation.description.required',
                     ]),
                 ],
             ])
             ->add('numberOfPeople', NumberType::class, [
-                'label' => 'app.register.form.numberOfPeople',
+                'label' => 'app.availability.form.label.people',
                 'attr' => [
-                    'placeholder' => 'app.register.placeholder.numberOfPeople',
+                    'placeholder' => 'app.availability.placeholder.people',
                     'class' => 'form-control',
                     'autocomplete' => 'number-of-people',
                     'min' => 1,
@@ -178,26 +182,26 @@ class MeetingType extends AbstractType
                 'constraints' => $this->getNumberOfPeopleConstraints($options['available_places']),
             ])
             ->add('mode', ChoiceType::class, [
-                'label' => 'app.register.form.mode',
+                'label' => 'app.availability.form.label.mode',
                 'attr' => [
                     'class' => 'form-control',
                     'autocomplete' => 'mode',
                 ],
                 'choices' => MeetingModeEnum::cases(),
-                'choice_label' => fn (MeetingModeEnum $mode) => 'form.mode.'.strtolower($mode->name),
+                'choice_label' => fn (MeetingModeEnum $mode) => 'label.mode.'.strtolower($mode->name),
                 'choice_value' => fn (?MeetingModeEnum $mode) => $mode?->value,
                 'translation_domain' => 'messages',
                 'expanded' => false,
                 'multiple' => false,
             ])
             ->add('type', ChoiceType::class, [
-                'label' => 'app.register.form.type',
+                'label' => 'app.availability.form.label.type',
                 'attr' => [
                     'class' => 'form-control',
                     'autocomplete' => 'type',
                 ],
                 'choices' => MeetingTypeEnum::cases(),
-                'choice_label' => fn (MeetingTypeEnum $type) => 'form.type.'.strtolower($type->name),
+                'choice_label' => fn (MeetingTypeEnum $type) => 'label.type.'.strtolower($type->name),
                 'choice_value' => fn (?MeetingTypeEnum $type) => $type?->value,
                 'translation_domain' => 'messages',
                 'expanded' => false,

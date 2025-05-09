@@ -1255,6 +1255,72 @@ app:
                 detail_message: "This action will remove the member from this group but will not delete their account."
                 confirm: "Remove"
                 cancel: "Cancel"
+availability:
+    form:
+        label: 
+            date_start: "Start Date"
+            date_end: "End Date"
+            max_meeting: "Number of places"
+            color: "Color"
+            last_name: "Last Name"
+            first_name: "First Name"
+            full_name: "Full name"
+            email: "Email"
+            description: "Description"
+            created: "Create"
+            gender: "Gender"
+            phone: "Phone"
+            people: "Number of People"
+            mode: "Mode"
+            type: "Type"
+            subject: "Subject"
+        button: 
+            cancel: "Cancel"
+            save: "Save"
+        placeholder: 
+            last_name: "Doe"
+            first_name: "John"
+            full_name: "Full name"
+            email: "example@gmail.com"
+            phone: "+1 123 456 7890"
+            subject: "Couple Counseling"
+            description: "Enter your description here..."
+            people: "5"
+            color: "Choose a color"
+            date_start: "Start Date"
+            date_end: "End Date"
+    tab_component: 
+    title_list: "Availabilities"
+    title_add: "Add Availability"
+    title_manager: "Manage Availabilities"
+
+    availability_list: 
+        title: "Availability List"
+        name: "Name"
+        date: "Date"
+        meeting_number: "Number of Slots"
+        add: "Add"
+    availability_filter: 
+        title: "Filter Availabilities"
+        status: "Status"
+        filter_by: "Sort by"
+        period: "Period"
+        reset: "Reset"
+        all: "All"
+        past: "Past"
+        future: "Upcoming"
+        active: "Active"
+        name_asc: "Name (A-Z)"
+        name_desc: "Name (Z-A)"
+        search: "Search"
+        older: "Older"
+        most_recent: "Most Recent"
+        croissant: "Ascending Order"
+        decreasing: "Descending Order"
+    availability_new:
+        title_add: "Add Availability"
+        button_label: "Create"
+
 
 form:
     gender:
