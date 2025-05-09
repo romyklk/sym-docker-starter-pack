@@ -4,11 +4,13 @@ namespace App\Controller\Middle;
 
 use App\Entity\Meeting;
 use App\Entity\User;
+use App\Entity\Worship;
 use App\Form\AddMemberType;
 use App\Form\MeetingType;
 use App\Form\ProfilePasswordType;
 use App\Manager\MeetingManager;
 use App\Manager\UserProfilManager;
+use App\Repository\WorshipRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -27,6 +29,7 @@ final class UserProfilController extends AbstractController
         private readonly EntityManagerInterface $entityManager,
         private readonly UserProfilManager $userProfilManager,
         private readonly MeetingManager $meetingManager,
+        private readonly WorshipRepository $worshipRepository,
     ) {
     }
 
@@ -47,12 +50,16 @@ final class UserProfilController extends AbstractController
         // Récupérer les réservations de l'utilisateur
         $userMeetings = $this->meetingManager->getUserMeetings($currentUser);
 
+        // Récupérer les cultes de l'entité de l'utilisateur
+        $worships = $this->worshipRepository->findWorshipsByUserEntity($currentUser);
+
         return $this->render('middle/profil/dashboard.html.twig', [
             'member' => $currentUser,
             'availabilities' => $availabilities,
             'upcomingEvents' => $upcomingEvents,
             'upcomingEventsForMonth' => $upcomingEventsForMonth,
             'userMeetings' => $userMeetings,
+            'worships' => $worships,
         ]);
     }
 
@@ -416,6 +423,35 @@ final class UserProfilController extends AbstractController
             'availablePlaces' => $availablePlaces,
             'maxPlaces' => $maxPlaces,
             'isFullyBooked' => (0 === $availablePlaces && null !== $maxPlaces),
+        ]);
+    }
+
+    /**
+     * Affiche les détails d'un culte pour un membre.
+     */
+    #[Route('/account/worshipdetail/{worshipId}', name: 'worship_detail', methods: ['GET'])]
+    public function worshipDetail(int $worshipId): Response
+    {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            throw new AccessDeniedException('Utilisateur non authentifié');
+        }
+
+        // Récupérer le culte
+        $worship = $this->entityManager->getRepository(Worship::class)->find($worshipId);
+
+        if (!$worship) {
+            throw $this->createNotFoundException('Le culte demandé n\'existe pas');
+        }
+
+        // Vérifier que le culte appartient à l'entité de l'utilisateur
+        if ($worship->getEntity() !== $currentUser->getEntite()) {
+            throw new AccessDeniedException('Vous n\'avez pas accès à ce culte');
+        }
+
+        return $this->render('middle/profil/account/worship_detail.html.twig', [
+            'worship' => $worship,
+            'member' => $currentUser,
         ]);
     }
 }
