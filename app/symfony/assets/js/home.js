@@ -1,25 +1,26 @@
-document.addEventListener('DOMContentLoaded', () => { // Initialiser AOS
-    AOS.init({ duration: 1000, easing: 'ease-out-cubic', once: true, offset: 50 });
-    
+function initializeHomePage() {
     const faqItems = document.querySelectorAll('.home__faq-item');
 
     faqItems.forEach(item => {
         const question = item.querySelector('.home__faq-question');
-
-        const answer = item.querySelector('.home__faq-answer');
         
-        question.addEventListener('click', () => {
-            const isActive = item.classList.contains('active');
+        if (question) {
+            const newQuestion = question.cloneNode(true);
+            question.parentNode.replaceChild(newQuestion, question);
+            
+            newQuestion.addEventListener('click', () => {
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                    }
+                });
 
-            // Fermer tous les items actifs
-            faqItems.forEach(otherItem => {
-                if (otherItem !== item) {
-                    otherItem.classList.remove('active');
-                }
+                item.classList.toggle('active');
             });
-
-            // Basculer l'état de l'item cliqué
-            item.classList.toggle('active');
-        });
+        }
     });
-});
+}
+
+document.addEventListener('DOMContentLoaded', initializeHomePage);
+document.addEventListener('turbo:load', initializeHomePage);
+document.addEventListener('turbo:render', initializeHomePage);
