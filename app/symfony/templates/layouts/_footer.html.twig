@@ -1,9 +1,11 @@
 <link href="{{ asset('styles/footer.css') }}" rel="stylesheet"/>
 
 <footer class="footer">
-    <div class="container">
+    <div
+        class="container">
         <!-- Top Section -->
-        <div class="row">
+        <div
+            class="row">
             <!-- Company Info Column -->
             <div class="col-lg-4 col-md-6 footer-col">
                 <img src="{{ asset('img/logo/logo256X256.png') }}" alt="Church Manager" class="footer-logo">
@@ -32,27 +34,32 @@
                 <ul class="footer-links">
                     <li>
                         <a href="{{ path('app_home') }}">
-                            <i class="fas fa-chevron-right"></i> Accueil
+                            <i class="fas fa-chevron-right"></i>
+                            Accueil
                         </a>
                     </li>
                     <li>
                         <a href="#">
-                            <i class="fas fa-chevron-right"></i> À Propos
+                            <i class="fas fa-chevron-right"></i>
+                            À Propos
                         </a>
                     </li>
                     <li>
                         <a href="#">
-                            <i class="fas fa-chevron-right"></i> Services
+                            <i class="fas fa-chevron-right"></i>
+                            Services
                         </a>
                     </li>
                     <li>
                         <a href="#">
-                            <i class="fas fa-chevron-right"></i> Tarifs
+                            <i class="fas fa-chevron-right"></i>
+                            Tarifs
                         </a>
                     </li>
                     <li>
                         <a href="#">
-                            <i class="fas fa-chevron-right"></i> Contact
+                            <i class="fas fa-chevron-right"></i>
+                            Contact
                         </a>
                     </li>
                 </ul>
@@ -66,7 +73,8 @@
                     <div class="footer-contact-text">123 Rue de l'Église<br>75000 Paris, France</div>
                 </div>
                 <div class="footer-contact-item">
-                    <i class="fas fa-phone-alt footer-contact-icon"></i>
+                    <i class="fa-solid fa-phone footer-contact-icon"></i>
+
                     <div class="footer-contact-text">+33 1 23 45 67 89</div>
                 </div>
                 <div class="footer-contact-item">
@@ -92,13 +100,15 @@
         <!-- Bottom Section -->
         <div class="footer-bottom">
             <div class="footer-copyright">
-                &copy; {{ 'now'|date('Y') }} Church Manager. Tous droits réservés.
+                &copy;
+                {{ 'now'|date('Y') }}
+                Church Manager. Tous droits réservés.
             </div>
 
             <div class="footer-legal-links">
-                <a href="#">Politique de Confidentialité</a>
-                <a href="#">Conditions d'Utilisation</a>
-                <a href="#">Mentions Légales</a>
+                <a href="{{ path('app_privacy') }}">Politique de Confidentialité</a>
+                <a href="{{ path('app_terms') }}">Conditions d'Utilisation</a>
+                <a href="{{ path('app_legal') }}">Mentions Légales</a>
             </div>
         </div>
     </div>
