@@ -73,9 +73,7 @@ class ContactType extends AbstractType
                 'label' => 'What type of service do you need?',
                 'choices' => [
                     'Church Management' => 'church_management',
-                    'Event Planning' => 'event_planning',
-                    'Member Management' => 'member_management',
-                    'Donation Management' => 'donation_management',
+                    'Book Demo' => 'book_demo',
                     'Other' => 'other',
                 ],
                 'expanded' => true,
