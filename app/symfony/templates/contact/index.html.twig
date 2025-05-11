@@ -1,0 +1,712 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'contact.page.title'|trans|default('Contact Us') }}{% endblock %}
+
+{% block stylesheets %}
+{{ parent() }}
+<style>
+    /* Variables CSS */
+    :root {
+        --primary-color: #5e35b1;
+        --primary-light: #8e62e3;
+        --primary-dark: #3b1c74;
+        --secondary-color: #ff7043;
+        --secondary-light: #ffa270;
+        --secondary-dark: #c63f17;
+        --accent-color: #3f51b5;
+        --light-color: #f5f7ff;
+        --dark-color: #2c2c2c;
+        --success-color: #4caf50;
+        --border-radius: 16px;
+        --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    
+    /* Styles globaux de la page */
+    .contact-page {
+        background-color: var(--light-color);
+        position: relative;
+        overflow: hidden;
+        padding-top: 100px;
+        padding-bottom: 100px;
+    }
+    
+    /* Éléments décoratifs */
+    .contact-page::before {
+        content: '';
+        position: absolute;
+        top: -150px;
+        right: -150px;
+        width: 400px;
+        height: 400px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--primary-light), var(--primary-color));
+        opacity: 0.1;
+        z-index: 0;
+    }
+    
+    .contact-page::after {
+        content: '';
+        position: absolute;
+        bottom: -150px;
+        left: -150px;
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--secondary-color), var(--secondary-light));
+        opacity: 0.1;
+        z-index: 0;
+    }
+    
+    /* Carte principale */
+    .contact-card {
+        background-color: white;
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+        overflow: hidden;
+        position: relative;
+        z-index: 1;
+        margin-bottom: 50px;
+    }
+    
+    /* En-tête de la page */
+    .contact-header {
+        background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+        padding: 60px 0;
+        color: white;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .contact-header h1 {
+        font-size: 3rem;
+        font-weight: 800;
+        margin-bottom: 20px;
+        position: relative;
+        z-index: 2;
+    }
+    
+    .contact-header p {
+        font-size: 1.2rem;
+        max-width: 600px;
+        margin: 0 auto;
+        opacity: 0.9;
+        position: relative;
+        z-index: 2;
+    }
+    
+    /* Motif de fond pour l'en-tête */
+    .contact-header-pattern {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        opacity: 0.5;
+        z-index: 1;
+    }
+    
+    /* Contenu principal */
+    .contact-content {
+        display: flex;
+        flex-wrap: wrap;
+    }
+    
+    /* Colonne d'informations */
+    .contact-info {
+        flex: 1;
+        min-width: 300px;
+        background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+        color: white;
+        padding: 40px;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .contact-info h3 {
+        font-size: 1.8rem;
+        margin-bottom: 25px;
+        font-weight: 700;
+        position: relative;
+    }
+    
+    .contact-info h3::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 0;
+        width: 50px;
+        height: 3px;
+        background-color: var(--secondary-color);
+    }
+    
+    .contact-info-text {
+        margin-bottom: 30px;
+        opacity: 0.9;
+        line-height: 1.6;
+    }
+    
+    /* Éléments d'information de contact */
+    .contact-info-list {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 30px 0;
+    }
+    
+    .contact-info-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+    
+    .contact-info-icon {
+        width: 40px;
+        height: 40px;
+        background-color: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 15px;
+        flex-shrink: 0;
+    }
+    
+    .contact-info-icon i {
+        font-size: 1.2rem;
+    }
+    
+    .contact-info-detail {
+        font-size: 1rem;
+        line-height: 1.4;
+    }
+    
+    /* Réseaux sociaux */
+    .contact-social {
+        display: flex;
+        gap: 10px;
+    }
+    
+    .contact-social-link {
+        width: 40px;
+        height: 40px;
+        background-color: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        text-decoration: none;
+        transition: var(--transition);
+    }
+    
+    .contact-social-link:hover {
+        background-color: var(--secondary-color);
+        transform: translateY(-3px);
+    }
+    
+    /* Formulaire de contact */
+    .contact-form-container {
+        flex: 2;
+        min-width: 300px;
+        padding: 40px;
+        background-color: white;
+    }
+    
+    .contact-form-title {
+        font-size: 1.8rem;
+        color: var(--dark-color);
+        margin-bottom: 30px;
+        font-weight: 700;
+        position: relative;
+    }
+    
+    .contact-form-title::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 0;
+        width: 50px;
+        height: 3px;
+        background-color: var(--primary-color);
+    }
+    
+    /* Styles des champs du formulaire */
+    .form-group {
+        margin-bottom: 25px;
+    }
+    
+    .form-label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+        color: var(--dark-color);
+    }
+    
+    .form-control {
+        width: 100%;
+        padding: 15px;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        background-color: #f9f9f9;
+        transition: var(--transition);
+    }
+    
+    .form-control:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(94, 53, 177, 0.1);
+        outline: none;
+        background-color: white;
+    }
+    
+    textarea.form-control {
+        min-height: 120px;
+        resize: vertical;
+    }
+    
+    /* Options de service */
+    .service-options {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+    
+    .service-option {
+        position: relative;
+    }
+    
+    .service-option input[type="radio"] {
+        position: absolute;
+        opacity: 0;
+    }
+    
+    .service-option label {
+        display: flex;
+        align-items: center;
+        padding: 15px;
+        background-color: #f5f5f5;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: var(--transition);
+        border: 2px solid transparent;
+    }
+    
+    .service-option input[type="radio"]:checked + label {
+        background-color: rgba(94, 53, 177, 0.1);
+        border-color: var(--primary-color);
+    }
+    
+    .service-option label::before {
+        content: '';
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        border: 2px solid #ccc;
+        margin-right: 10px;
+        transition: var(--transition);
+        flex-shrink: 0;
+    }
+    
+    .service-option input[type="radio"]:checked + label::before {
+        border-color: var(--primary-color);
+        background-color: var(--primary-color);
+        box-shadow: inset 0 0 0 4px white;
+    }
+    
+    /* Bouton d'envoi */
+    .btn-submit {
+        background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+        color: white;
+        border: none;
+        padding: 15px 30px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: var(--transition);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+    }
+    
+    .btn-submit:hover {
+        background: linear-gradient(135deg, var(--primary-light), var(--primary-color));
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(94, 53, 177, 0.3);
+    }
+    
+    .btn-submit i {
+        margin-right: 8px;
+    }
+    
+    /* Messages flash */
+    .alert {
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+    }
+    
+    .alert-success {
+        background-color: rgba(76, 175, 80, 0.1);
+        border: 1px solid rgba(76, 175, 80, 0.3);
+        color: var(--success-color);
+    }
+    
+    /* Carte de contact supplémentaire */
+    .contact-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 30px;
+        margin-top: 50px;
+    }
+    
+    .contact-mini-card {
+        background-color: white;
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+        padding: 30px;
+        text-align: center;
+        transition: var(--transition);
+    }
+    
+    .contact-mini-card:hover {
+        transform: translateY(-10px);
+    }
+    
+    .contact-mini-icon {
+        width: 70px;
+        height: 70px;
+        background-color: rgba(94, 53, 177, 0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+    }
+    
+    .contact-mini-icon i {
+        font-size: 2rem;
+        color: var(--primary-color);
+    }
+    
+    .contact-mini-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+        color: var(--dark-color);
+    }
+    
+    .contact-mini-text {
+        color: #666;
+        margin-bottom: 20px;
+        line-height: 1.6;
+    }
+    
+    .contact-mini-link {
+        color: var(--primary-color);
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+    }
+    
+    .contact-mini-link i {
+        margin-left: 5px;
+        transition: var(--transition);
+    }
+    
+    .contact-mini-link:hover i {
+        transform: translateX(5px);
+    }
+    
+    /* Responsive */
+    @media (max-width: 991px) {
+        .contact-content {
+            flex-direction: column;
+        }
+        
+        .contact-info {
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+        }
+        
+        .contact-header h1 {
+            font-size: 2.5rem;
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .contact-page {
+            padding-top: 60px;
+            padding-bottom: 60px;
+        }
+        
+        .contact-header {
+            padding: 40px 0;
+        }
+        
+        .contact-header h1 {
+            font-size: 2rem;
+        }
+        
+        .service-options {
+            grid-template-columns: 1fr;
+        }
+        
+        .contact-cards {
+            grid-template-columns: 1fr;
+        }
+    }
+    
+    /* Animations */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .fade-in {
+        animation: fadeIn 0.6s ease forwards;
+    }
+    
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+    .delay-5 { animation-delay: 0.5s; }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="contact-page">
+    <!-- En-tête de la page -->
+    <div class="container">
+        <div class="contact-header fade-in">
+            <div class="contact-header-pattern"></div>
+            <h1>{{ 'contact.hero.title'|trans|default('Contactez-nous') }}</h1>
+            <p>{{ 'contact.hero.subtitle'|trans|default('Des questions ou des remarques ? Écrivez-nous un message !') }}</p>
+        </div>
+    </div>
+    
+    <!-- Carte principale de contact -->
+    <div class="container">
+        <div class="contact-card fade-in delay-1">
+            <div class="contact-content">
+                <!-- Colonne d'informations -->
+                <div class="contact-info">
+                    <h3>{{ 'contact.info.title'|trans|default('Informations de contact') }}</h3>
+                    <p class="contact-info-text">{{ 'contact.info.text'|trans|default('Remplissez le formulaire et notre équipe vous répondra dans les 24 heures.') }}</p>
+                    
+                    <ul class="contact-info-list">
+                        <li class="contact-info-item">
+                            <div class="contact-info-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div class="contact-info-detail">+0123 4567 8910</div>
+                        </li>
+                        <li class="contact-info-item">
+                            <div class="contact-info-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-info-detail">hello@churchmanager.com</div>
+                        </li>
+                        <li class="contact-info-item">
+                            <div class="contact-info-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-info-detail">102 Street 2714 Don</div>
+                        </li>
+                    </ul>
+                    
+                    <div class="contact-social">
+                        <a href="#" class="contact-social-link">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="contact-social-link">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="contact-social-link">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="contact-social-link">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Formulaire de contact -->
+                <div class="contact-form-container">
+                    {% for label, messages in app.flashes %}
+                        {% for message in messages %}
+                            <div class="alert alert-{{ label }}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endfor %}
+                    
+                    <h3 class="contact-form-title">{{ 'contact.form.title'|trans|default('Envoyez-nous un message') }}</h3>
+                    
+                    {{ form_start(form, {'attr': {'class': 'contact-form'}}) }}
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                {{ form_label(form.firstName, null, {'label_attr': {'class': 'form-label'}}) }}
+                                {{ form_widget(form.firstName, {'attr': {'class': 'form-control'}}) }}
+                                {{ form_errors(form.firstName) }}
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                {{ form_label(form.lastName, null, {'label_attr': {'class': 'form-label'}}) }}
+                                {{ form_widget(form.lastName, {'attr': {'class': 'form-control'}}) }}
+                                {{ form_errors(form.lastName) }}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                {{ form_label(form.email, null, {'label_attr': {'class': 'form-label'}}) }}
+                                {{ form_widget(form.email, {'attr': {'class': 'form-control'}}) }}
+                                {{ form_errors(form.email) }}
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                {{ form_label(form.phone, null, {'label_attr': {'class': 'form-label'}}) }}
+                                {{ form_widget(form.phone, {'attr': {'class': 'form-control'}}) }}
+                                {{ form_errors(form.phone) }}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        {{ form_label(form.serviceType, null, {'label_attr': {'class': 'form-label'}}) }}
+                        <div class="service-options">
+                            {% for choice in form.serviceType %}                            
+                                <div class="service-option">
+                                    {{ form_widget(choice) }}
+                                    {{ form_label(choice) }}
+                                </div>
+                            {% endfor %}
+                        </div>
+                        {{ form_errors(form.serviceType) }}
+                    </div>
+                    
+                    <div class="form-group">
+                        {{ form_label(form.message, null, {'label_attr': {'class': 'form-label'}}) }}
+                        {{ form_widget(form.message, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_errors(form.message) }}
+                    </div>
+                    
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-paper-plane"></i> {{ 'contact.form.submit'|trans|default('Envoyer le message') }}
+                    </button>
+                    
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Cartes d'information supplémentaires -->
+    <div class="container">
+        <div class="contact-cards">
+            <div class="contact-mini-card fade-in delay-2">
+                <div class="contact-mini-icon">
+                    <i class="fas fa-church"></i>
+                </div>
+                <h4 class="contact-mini-title">{{ 'contact.card1.title'|trans|default('Gestion d\'église') }}</h4>
+                <p class="contact-mini-text">{{ 'contact.card1.text'|trans|default('Découvrez comment notre plateforme peut aider votre église à gérer efficacement ses activités.') }}</p>
+                <a href="#" class="contact-mini-link">{{ 'contact.card.link'|trans|default('En savoir plus') }} <i class="fas fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="contact-mini-card fade-in delay-3">
+                <div class="contact-mini-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h4 class="contact-mini-title">{{ 'contact.card2.title'|trans|default('Gestion des membres') }}</h4>
+                <p class="contact-mini-text">{{ 'contact.card2.text'|trans|default('Organisez et suivez facilement les informations de vos membres d\'église.') }}</p>
+                <a href="#" class="contact-mini-link">{{ 'contact.card.link'|trans|default('En savoir plus') }} <i class="fas fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="contact-mini-card fade-in delay-4">
+                <div class="contact-mini-icon">
+                    <i class="fas fa-hand-holding-heart"></i>
+                </div>
+                <h4 class="contact-mini-title">{{ 'contact.card3.title'|trans|default('Gestion des dons') }}</h4>
+                <p class="contact-mini-text">{{ 'contact.card3.text'|trans|default('Suivez et gérez les dons et les contributions de votre communauté.') }}</p>
+                <a href="#" class="contact-mini-link">{{ 'contact.card.link'|trans|default('En savoir plus') }} <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+{{ parent() }}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Animations des éléments avec la classe fade-in
+        const fadeElements = document.querySelectorAll('.fade-in');
+        fadeElements.forEach(element => {
+            element.style.opacity = '0';
+            element.style.transform = 'translateY(20px)';
+        });
+        
+        // Fonction pour vérifier si un élément est visible dans la fenêtre
+        function isElementInViewport(el) {
+            const rect = el.getBoundingClientRect();
+            return (
+                rect.top <= (window.innerHeight || document.documentElement.clientHeight) &&
+                rect.bottom >= 0
+            );
+        }
+        
+        // Fonction pour animer les éléments visibles
+        function animateVisibleElements() {
+            fadeElements.forEach(element => {
+                if (isElementInViewport(element) && element.style.opacity === '0') {
+                    // Obtenir le délai d'animation
+                    let delay = 0;
+                    if (element.classList.contains('delay-1')) delay = 100;
+                    if (element.classList.contains('delay-2')) delay = 200;
+                    if (element.classList.contains('delay-3')) delay = 300;
+                    if (element.classList.contains('delay-4')) delay = 400;
+                    if (element.classList.contains('delay-5')) delay = 500;
+                    
+                    setTimeout(() => {
+                        element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                        element.style.opacity = '1';
+                        element.style.transform = 'translateY(0)';
+                    }, delay);
+                }
+            });
+        }
+        
+        // Animer les éléments au chargement initial
+        setTimeout(animateVisibleElements, 100);
+        
+        // Animer les éléments lors du défilement
+        window.addEventListener('scroll', animateVisibleElements);
+        
+        // Améliorer l'interaction des boutons radio
+        const radioButtons = document.querySelectorAll('input[type="radio"]');
+        radioButtons.forEach(radio => {
+            radio.addEventListener('change', function() {
+                // Réinitialiser tous les labels
+                document.querySelectorAll('.service-option label').forEach(label => {
+                    label.parentElement.classList.remove('selected');
+                });
+                
+                // Ajouter la classe au label sélectionné
+                if (this.checked) {
+                    this.parentElement.classList.add('selected');
+                }
+            });
+        });
+    });
+</script>
+{% endblock %}

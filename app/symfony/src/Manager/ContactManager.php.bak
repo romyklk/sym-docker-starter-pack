@@ -1,0 +1,128 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Manager;
+
+use App\DTO\ContactDTO;
+use App\Message\ContactMessage;
+use App\Service\FlashMessageService;
+use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\Form\FormInterface;
+use Symfony\Component\HttpFoundation\RedirectResponse;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\Messenger\MessageBusInterface;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
+
+/**
+ * Manager for handling contact form submissions and related business logic
+ */
+class ContactManager extends BaseManager
+{
+    /**
+     * @var UrlGeneratorInterface
+     */
+    private $urlGenerator;
+
+    /**
+     * ContactManager constructor.
+     */
+    public function __construct(
+        UrlGeneratorInterface $urlGenerator,
+        EntityManagerInterface $entityManager,
+        FlashMessageService $flashMessageService,
+        MessageBusInterface $messageBus,
+        TranslatorInterface $translator
+    ) {
+        parent::__construct($entityManager, $flashMessageService, $messageBus, $translator);
+        $this->urlGenerator = $urlGenerator;
+    }
+
+    /**
+     * Process the contact form submission
+     * 
+     * @param FormInterface $form The contact form
+     * @param Request $request The HTTP request
+     * @return RedirectResponse|null Redirect response if form is submitted and valid, null otherwise
+     */
+    public function processContactForm(FormInterface $form, Request $request): ?RedirectResponse
+    {
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $data = $form->getData();
+            
+            // Create a DTO from form data
+            $contactDTO = $this->createContactDTO($data);
+            
+            // Dispatch the contact message to the message bus
+            $this->dispatchContactMessage($data);
+            
+            // Add a success flash message
+            $this->addSuccessFlashMessage();
+            
+            // Redirect to the contact page
+            return $this->createRedirectResponse();
+        }
+        
+        return null;
+    }
+    
+    /**
+     * Create a contact DTO from form data
+     * 
+     * @param array<string, mixed> $data Form data
+     * @return ContactDTO Data transfer object for contact
+     */
+    private function createContactDTO(array $data): ContactDTO
+    {
+        return new ContactDTO(
+            $data['firstName'],
+            $data['lastName'],
+            $data['email'],
+            $data['phone'] ?? null,
+            $data['serviceType'],
+            $data['message']
+        );
+    }
+    
+    /**
+     * Dispatch the contact message to the message bus
+     * 
+     * @param array<string, mixed> $data Form data
+     */
+    private function dispatchContactMessage(array $data): void
+    {
+        $this->messageBus->dispatch(new ContactMessage(
+            $data['firstName'],
+            $data['lastName'],
+            $data['email'],
+            $data['phone'] ?? null,
+            $data['serviceType'],
+            $data['message']
+        ));
+    }
+    
+    /**
+     * Add a success flash message
+     */
+    private function addSuccessFlashMessage(): void
+    {
+        $this->flashMessageService->addSuccessMessage(
+            $this->translator->trans('contact.message.success', [], 'messages')
+        );
+    }
+    
+    /**
+     * Create a redirect response to the contact page
+     * 
+     * @return RedirectResponse Redirect response to the contact page
+     */
+    private function createRedirectResponse(): RedirectResponse
+    {
+        return new RedirectResponse(
+            $this->urlGenerator->generate('app_contact')
+        );
+    }
+}

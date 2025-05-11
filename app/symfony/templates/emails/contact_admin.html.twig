@@ -1,0 +1,58 @@
+{% extends 'emails/base_email.html.twig' %}
+
+{% block title %}Nouvelle demande de contact{% endblock %}
+
+{% block content %}
+<tr>
+    <td align="center" valign="top" style="padding-bottom:10px">
+        <table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-bottom:1px solid #e0e0e0">
+            <tr>
+                <td align="center" valign="top" style="padding-top:10px;padding-bottom:30px">
+                    <h1 style="color:#5e35b1;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:24px;font-weight:700;line-height:28px;letter-spacing:-0.2px;margin:0;padding:0;text-align:center">Nouvelle demande de contact</h1>
+                </td>
+            </tr>
+        </table>
+    </td>
+</tr>
+<tr>
+    <td align="center" valign="top" style="padding-bottom:40px;padding-top:40px">
+        <table width="100%" cellpadding="0" cellspacing="0" border="0">
+            <tr>
+                <td align="left" valign="top" style="color:#333333;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;font-weight:400;line-height:24px;padding-bottom:15px">
+                    <p style="margin:0">Une nouvelle demande de contact a été soumise via le formulaire de contact du site web.</p>
+                </td>
+            </tr>
+            <tr>
+                <td align="left" valign="top" style="color:#333333;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;font-weight:400;line-height:24px;padding-bottom:20px">
+                    <p style="margin:0;padding-bottom:10px"><strong>Détails de la demande :</strong></p>
+                    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f8f9fa;border-radius:6px;margin-bottom:20px">
+                        <tr>
+                            <td align="left" valign="top" style="padding:15px">
+                                <p style="margin:0;padding-bottom:10px"><strong>Nom :</strong> {{ firstName }} {{ lastName }}</p>
+                                <p style="margin:0;padding-bottom:10px"><strong>Email :</strong> {{ email }}</p>
+                                {% if phone %}
+                                <p style="margin:0;padding-bottom:10px"><strong>Téléphone :</strong> {{ phone }}</p>
+                                {% endif %}
+                                <p style="margin:0;padding-bottom:10px"><strong>Type de service :</strong> {{ serviceType }}</p>
+                                <p style="margin:0;padding-bottom:10px"><strong>Message :</strong></p>
+                                <p style="margin:0;padding-bottom:10px;background-color:white;padding:15px;border-radius:6px;border-left:4px solid #5e35b1">{{ message|nl2br }}</p>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td align="center" valign="top" style="padding-top:10px;padding-bottom:10px">
+                    <table cellpadding="0" cellspacing="0" border="0">
+                        <tr>
+                            <td align="center" valign="top" style="background-color:#5e35b1;border-radius:6px">
+                                <a href="#" style="display:inline-block;color:#ffffff;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;font-weight:700;line-height:24px;text-decoration:none;padding:12px 24px">Répondre au message</a>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+    </td>
+</tr>
+{% endblock %}
