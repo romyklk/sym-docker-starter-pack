@@ -5,17 +5,17 @@ declare(strict_types=1);
 namespace App\DTO;
 
 /**
- * Data Transfer Object for contact form data
+ * Data Transfer Object for contact form data.
  */
 final class ContactDTO
 {
     /**
-     * @param string $firstName First name of the contact
-     * @param string $lastName Last name of the contact
-     * @param string $email Email address of the contact
-     * @param string|null $phone Phone number of the contact (optional)
-     * @param string $serviceType Type of service requested
-     * @param string $message Message content
+     * @param string      $firstName   First name of the contact
+     * @param string      $lastName    Last name of the contact
+     * @param string      $email       Email address of the contact
+     * @param string|null $phone       Phone number of the contact (optional)
+     * @param string      $serviceType Type of service requested
+     * @param string      $message     Message content
      */
     public function __construct(
         public string $firstName,
@@ -26,10 +26,10 @@ final class ContactDTO
         public string $message,
     ) {
     }
-    
+
     /**
-     * Convert to array representation
-     * 
+     * Convert to array representation.
+     *
      * @return array<string, mixed>
      */
     public function toArray(): array
@@ -43,9 +43,9 @@ final class ContactDTO
             'message' => $this->message,
         ];
     }
-    
+
     /**
-     * Get full name
+     * Get full name.
      */
     public function getFullName(): string
     {

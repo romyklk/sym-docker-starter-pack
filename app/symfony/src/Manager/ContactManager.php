@@ -14,21 +14,18 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 class ContactManager extends BaseManager
 {
-    private $urlGenerator;
-
     public function __construct(
-        UrlGeneratorInterface $urlGenerator,
+        private readonly UrlGeneratorInterface $urlGenerator,
         EntityManagerInterface $entityManager,
         FlashMessageService $flashMessageService,
         MessageBusInterface $messageBus,
-        TranslatorInterface $translator
+        TranslatorInterface $translator,
     ) {
         parent::__construct($entityManager, $flashMessageService, $messageBus, $translator);
-        $this->urlGenerator = $urlGenerator;
     }
 
     /**
-     * Process the contact form submission
+     * Process the contact form submission.
      */
     public function processContactForm(FormInterface $form, Request $request): ?RedirectResponse
     {
@@ -36,24 +33,34 @@ class ContactManager extends BaseManager
 
         if ($form->isSubmitted() && $form->isValid()) {
             $data = $form->getData();
-            
+
             // Dispatch the contact message to the message bus
             $this->dispatchContactMessage($data);
-            
-            // Add a success flash message
-            $this->addSuccessFlashMessage();
-            
+
+            // Ajouter directement un message flash de succès
+            $this->flashMessageService->addFlashMessage(
+                'success',
+                'contact.form.success'
+            );
+
             // Redirect to the contact page
             return $this->createRedirectResponse();
         }
-        
+
         return null;
     }
-    
+
     /**
-     * Dispatch the contact message to the message bus
-     * 
-     * @param array $data Form data
+     * Dispatch the contact message to the message bus.
+     *
+     * @param array{
+     *     firstName: string,
+     *     lastName: string,
+     *     email: string,
+     *     phone: string|null,
+     *     serviceType: string,
+     *     message: string
+     * } $data Form data
      */
     private function dispatchContactMessage(array $data): void
     {
@@ -66,19 +73,9 @@ class ContactManager extends BaseManager
             $data['message']
         ));
     }
-    
+
     /**
-     * Add a success flash message
-     */
-    private function addSuccessFlashMessage(): void
-    {
-        $this->flashMessageService->addSuccessMessage(
-            $this->translator->trans('contact.message.success', [], 'messages')
-        );
-    }
-    
-    /**
-     * Create a redirect response to the contact page
+     * Create a redirect response to the contact page.
      */
     private function createRedirectResponse(): RedirectResponse
     {

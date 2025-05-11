@@ -22,13 +22,13 @@ class ContactType extends AbstractType
                 'label' => 'First Name',
                 'attr' => [
                     'placeholder' => 'Your first name',
-                    'class' => 'form-control contact-input'
+                    'class' => 'form-control contact-input',
                 ],
                 'constraints' => [
                     new NotBlank(['message' => 'Please enter your first name']),
                     new Length([
                         'min' => 2,
-                        'max' => 50,
+                        'max' => 100,
                         'minMessage' => 'Your first name should be at least {{ limit }} characters',
                         'maxMessage' => 'Your first name should not be longer than {{ limit }} characters',
                     ]),
@@ -38,13 +38,13 @@ class ContactType extends AbstractType
                 'label' => 'Last Name',
                 'attr' => [
                     'placeholder' => 'Your last name',
-                    'class' => 'form-control contact-input'
+                    'class' => 'form-control contact-input',
                 ],
                 'constraints' => [
                     new NotBlank(['message' => 'Please enter your last name']),
                     new Length([
                         'min' => 2,
-                        'max' => 50,
+                        'max' => 150,
                         'minMessage' => 'Your last name should be at least {{ limit }} characters',
                         'maxMessage' => 'Your last name should not be longer than {{ limit }} characters',
                     ]),
@@ -54,7 +54,7 @@ class ContactType extends AbstractType
                 'label' => 'Email',
                 'attr' => [
                     'placeholder' => 'Your email address',
-                    'class' => 'form-control contact-input'
+                    'class' => 'form-control contact-input',
                 ],
                 'constraints' => [
                     new NotBlank(['message' => 'Please enter your email']),
@@ -66,7 +66,7 @@ class ContactType extends AbstractType
                 'required' => false,
                 'attr' => [
                     'placeholder' => 'Your phone number',
-                    'class' => 'form-control contact-input'
+                    'class' => 'form-control contact-input',
                 ],
             ])
             ->add('serviceType', ChoiceType::class, [
@@ -78,8 +78,9 @@ class ContactType extends AbstractType
                 ],
                 'expanded' => true,
                 'multiple' => false,
+                'required' => true,
                 'attr' => [
-                    'class' => 'service-options'
+                    'class' => 'service-options',
                 ],
                 'constraints' => [
                     new NotBlank(['message' => 'Please select a service type']),
@@ -90,7 +91,7 @@ class ContactType extends AbstractType
                 'attr' => [
                     'placeholder' => 'Write your message...',
                     'rows' => 5,
-                    'class' => 'form-control contact-textarea'
+                    'class' => 'form-control contact-textarea',
                 ],
                 'constraints' => [
                     new NotBlank(['message' => 'Please enter your message']),
@@ -107,6 +108,9 @@ class ContactType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => null,
+            'csrf_protection' => true,
+            'csrf_field_name' => '_token',
+            'csrf_token_id' => 'contact_form',
             'attr' => [
                 'class' => 'contact-form',
                 'novalidate' => 'novalidate',

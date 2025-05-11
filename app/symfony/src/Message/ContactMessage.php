@@ -20,7 +20,7 @@ final class ContactMessage
         string $email,
         ?string $phone,
         string $serviceType,
-        string $message
+        string $message,
     ) {
         $this->firstName = $firstName;
         $this->lastName = $lastName;

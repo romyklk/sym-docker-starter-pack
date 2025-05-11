@@ -24,10 +24,10 @@ final class ContactMessageHandler
     {
         $emailAdmin = $this->parameterBag->get('app.email.admin');
         $emailService = $this->parameterBag->get('app.email.service');
-        
+
         $this->logger->info('Processing contact form submission', [
             'email' => $message->getEmail(),
-            'service_type' => $message->getServiceType()
+            'service_type' => $message->getServiceType(),
         ]);
 
         // Envoi de l'email à l'administrateur
@@ -39,7 +39,7 @@ final class ContactMessageHandler
             [
                 'firstName' => $message->getFirstName(),
                 'lastName' => $message->getLastName(),
-                'email' => $message->getEmail(),
+                'userEmail' => $message->getEmail(),
                 'phone' => $message->getPhone(),
                 'serviceType' => $message->getServiceType(),
                 'message' => $message->getMessage(),
@@ -60,7 +60,7 @@ final class ContactMessageHandler
         );
 
         $this->logger->info('Contact form emails sent successfully', [
-            'email' => $message->getEmail()
+            'email' => $message->getEmail(),
         ]);
     }
 }

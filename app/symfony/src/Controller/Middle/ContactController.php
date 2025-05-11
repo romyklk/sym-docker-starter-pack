@@ -19,8 +19,12 @@ final class ContactController extends AbstractController
     #[Route('/contact', name: 'app_contact')]
     public function index(Request $request): Response
     {
-        $form = $this->createForm(ContactType::class);
-        
+        $form = $this->createForm(ContactType::class, [
+            'csrf_protection' => true,
+            'csrf_field_name' => '_token',
+            'csrf_token_id' => 'contact_form',
+        ]);
+
         // Utiliser le manager pour traiter le formulaire de contact
         $response = $this->contactManager->processContactForm($form, $request);
         if ($response) {
