@@ -5,16 +5,21 @@ namespace App\Controller\Middle;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 final class PagesController extends AbstractController
 {
+    public function __construct(private TranslatorInterface $translator)
+    {
+    }
+
     #[Route('/privacy', name: 'app_privacy')]
     public function privacy(): Response
     {
         return $this->render('pages/content.html.twig', [
-            'page_title' => 'Politique de confidentialité',
-            'heading_text' => 'Politique de confidentialité',
-            'page_content' => 'Contenu de la politique de confidentialité',
+            'page_title' => $this->translator->trans('app.privacy.title'),
+            'heading_text' => $this->translator->trans('app.privacy.heading'),
+            'page_content' => $this->translator->trans('app.privacy.content'),
         ]);
     }
 
@@ -22,9 +27,9 @@ final class PagesController extends AbstractController
     public function terms(): Response
     {
         return $this->render('pages/content.html.twig', [
-            'page_title' => 'Conditions d\'utilisation',
-            'heading_text' => 'Conditions d\'utilisation',
-            'page_content' => 'Contenu des conditions d\'utilisation',
+            'page_title' => $this->translator->trans('app.terms.title'),
+            'heading_text' => $this->translator->trans('app.terms.heading'),
+            'page_content' => $this->translator->trans('app.terms.content'),
         ]);
     }
 
@@ -32,9 +37,9 @@ final class PagesController extends AbstractController
     public function legal(): Response
     {
         return $this->render('pages/content.html.twig', [
-            'page_title' => 'Mentions légales',
-            'heading_text' => 'Mentions légales',
-            'page_content' => 'Contenu des mentions légales',
+            'page_title' => $this->translator->trans('app.legal.title'),
+            'heading_text' => $this->translator->trans('app.legal.heading'),
+            'page_content' => $this->translator->trans('app.legal.content'),
         ]);
     }
 }
