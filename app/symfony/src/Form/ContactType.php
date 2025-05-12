@@ -2,6 +2,7 @@
 
 namespace App\Form;
 
+use Karser\Recaptcha3Bundle\Form\Recaptcha3Type;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
@@ -100,6 +101,11 @@ class ContactType extends AbstractType
                         'minMessage' => 'Your message should be at least {{ limit }} characters',
                     ]),
                 ],
+            ])
+            ->add('captcha', Recaptcha3Type::class, [
+                'action_name' => 'contact',
+                'script_nonce_csp' => true,
+                'mapped' => false,
             ])
         ;
     }

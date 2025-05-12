@@ -32,19 +32,17 @@ class ContactManager extends BaseManager
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $data = $form->getData();
+            try {
+                $data = $form->getData();
+                unset($data['captcha']);
 
-            // Dispatch the contact message to the message bus
-            $this->dispatchContactMessage($data);
+                $this->dispatchContactMessage($data);
+                $this->flashMessageService->addFlashMessage('success', 'contact.form.success');
 
-            // Ajouter directement un message flash de succès
-            $this->flashMessageService->addFlashMessage(
-                'success',
-                'contact.form.success'
-            );
-
-            // Redirect to the contact page
-            return $this->createRedirectResponse();
+                return $this->createRedirectResponse();
+            } catch (\Exception $e) {
+                return $this->createRedirectResponse();
+            }
         }
 
         return null;

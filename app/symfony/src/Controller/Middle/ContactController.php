@@ -31,7 +31,7 @@ final class ContactController extends AbstractController
             return $response;
         }
 
-        return $this->render('contact/index.html.twig', [
+        return $this->render('contact/contact.html.twig', [
             'form' => $form->createView(),
         ]);
     }
