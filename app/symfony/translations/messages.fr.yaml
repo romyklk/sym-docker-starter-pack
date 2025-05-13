@@ -6,7 +6,6 @@ app:
     common: 
         back: "Retour"
         cancel: "Annuler"
-    
     meeting:
         title: "Gestion des réunions"
         date: "Date"
@@ -841,11 +840,13 @@ app:
         donation:
             title: "Dons"
         meeting:
-            title: "Réunions"
+            title: "Rendez-vous"
         invite:
             title: "Invitations"
         calendar:
             title: "Calendrier"
+        availability:
+            title: "Disponibilité"
     login:
         title: "Connexion"
         sign_in: "Se connecter"
