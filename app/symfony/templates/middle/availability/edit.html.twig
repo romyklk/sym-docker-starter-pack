@@ -1,7 +1,8 @@
+{% trans_default_domain 'meeting' %}
 {% extends 'base_app.html.twig' %}
 
 {% block title %}
-{{ 'availability.tabs.add'|trans }}
+{{ 'app.availability.page_title.edit'|trans }}
 {% endblock %}
 
 {% block stylesheets %}
@@ -14,11 +15,11 @@
 <!-- Tab Navigation -->
 {{ component('tab_component', {
 tabs: [
-{id: 'list', title: 'availability.tabs.list'|trans, icon: 'fa-solid fa-list-ol', redirectUrl:
+{id: 'list', title: 'app.availability.tab_component.title'|trans, icon: 'fa-solid fa-list-ol', redirectUrl:
 path('app_middle_availability_index')},
-{id: 'add', title: 'availability.tabs.add'|trans, icon: 'fa-solid fa-plus', redirectUrl:
+{id: 'add', title: 'app.availability.tab_component.title_add'|trans, icon: 'fa-solid fa-plus', redirectUrl:
 path('app_middle_availability_new')},
-{id: 'details', title: 'availability.tabs.manage'|trans, icon: 'fa-solid fa-cog', redirectUrl:
+{id: 'details', title: 'app.availability.tab_component.title_manager'|trans, icon: 'fa-solid fa-cog', redirectUrl:
 path('app_middle_availability_index')},
 ],
 activeTab: 'add',
@@ -28,12 +29,12 @@ storageKey: 'availabilityTabsNavigation',
 <div class="availability__new-container">
     <div class="availability__new-card card">
         <div class="availability__new-header card-header" style="background: {{ availability.color }}">
-            <h3 class="availability__new-title">{{ 'availability.tabs.edit'|trans }}</h3>
+            <h3 class="availability__new-title">{{ 'app.availability.form_edit.title'|trans }}</h3>
         </div>
         <div class="card-body">
             {{ include('middle/availability/_form.html.twig', {
             form: form,
-            button_label: 'Update'|trans,
+            button_label: 'app.availability.common.update'|trans,
             availability: availability,
             }) }}
 

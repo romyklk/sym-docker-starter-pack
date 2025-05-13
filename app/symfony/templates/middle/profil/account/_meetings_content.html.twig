@@ -1,15 +1,15 @@
-
+{% trans_default_domain 'meeting' %}
 <div class="dashboard__meetings-container">
     <div class="dashboard__meetings-header">
         <div class="d-flex justify-content-between align-items-center flex-wrap mb-3">
-            <h4 class="mb-0">{{ 'meetings.my_meetings'|trans }}</h4>
+            <!--<h4 class="mb-0">{{ 'meetings.my_meetings'|trans }}</h4>!-->
             <div class="dashboard__filter-pills" data-controller="filter-tabs">
-                <button class="dashboard__filter-pill active" data-filter="all" data-action="filter-tabs#filter">{{ 'meetings.filter.all'|trans }}</button>
-                <button class="dashboard__filter-pill" data-filter="in_progress" data-action="filter-tabs#filter">{{ 'meetings.filter.in_progress'|trans }}</button>
-                <button class="dashboard__filter-pill" data-filter="confirmed" data-action="filter-tabs#filter">{{ 'meetings.filter.confirmed'|trans }}</button>
-                <button class="dashboard__filter-pill" data-filter="pending" data-action="filter-tabs#filter">{{ 'meetings.filter.pending'|trans }}</button>
-                <button class="dashboard__filter-pill" data-filter="archived" data-action="filter-tabs#filter">{{ 'meetings.filter.archived'|trans }}</button>
-                <button class="dashboard__filter-pill" data-filter="canceled" data-action="filter-tabs#filter">{{ 'meetings.filter.canceled'|trans }}</button>
+                <button class="dashboard__filter-pill active" data-filter="all" data-action="filter-tabs#filter">{{ 'app.availability.meeting_content.button.all'|trans }}</button>
+                <button class="dashboard__filter-pill" data-filter="in_progress" data-action="filter-tabs#filter">{{ 'app.availability.meeting_content.button.in_progress'|trans }}</button>
+                <button class="dashboard__filter-pill" data-filter="confirmed" data-action="filter-tabs#filter">{{ 'app.availability.meeting_content.button.confirmed'|trans }}</button>
+                <button class="dashboard__filter-pill" data-filter="pending" data-action="filter-tabs#filter">{{ 'app.availability.meeting_content.button.pending'|trans }}</button>
+                <button class="dashboard__filter-pill" data-filter="archived" data-action="filter-tabs#filter">{{ 'app.availability.meeting_content.button.archived'|trans }}</button>
+                <button class="dashboard__filter-pill" data-filter="canceled" data-action="filter-tabs#filter">{{ 'app.availability.meeting_content.button.canceled'|trans }}</button>
             </div>
         </div>
     </div>
@@ -20,7 +20,7 @@
                 <i class="fas fa-calendar-alt"></i>
             </div>
             <div class="dashboard__empty-text">
-                Vous n'avez aucune réservation pour le moment.
+               {{'app.availability.meeting_content.message.no_book'|trans}}
             </div>
         </div>
     {% else %}
@@ -47,7 +47,7 @@
                                 {% if meeting.type is defined %}
                                     {{ meeting.type.value|capitalize }}
                                 {% else %}
-                                    Rendez-vous
+                                   {{'app.availability.common.booking'|trans}}
                                 {% endif %}
                             </h5>
                             {% if meeting.availabilities|length > 0 %}
@@ -63,11 +63,11 @@
                             <i class="fas {% if meeting.mode.value == 'telephone' %}fa-phone{% elseif meeting.mode.value == 'visio' %}fa-video{% else %}fa-map-marker-alt{% endif %}"></i>
                             {% if meeting.mode is defined %}
                                 {% if meeting.mode.value == 'visio' %}
-                                    Visioconférence
+                                    {{'app.availability.common.visio'|trans}}
                                 {% elseif meeting.mode.value == 'telephone' %}
-                                    Téléphone
+                                    {{'app.availability.common.phone'|trans}}
                                 {% elseif meeting.mode.value == 'presentiel' %}
-                                    Présentiel
+                                    {{'app.availability.common.face_to_face'|trans}}
                                 {% else %}
                                     {{ meeting.mode.value|capitalize }}
                                 {% endif %}
@@ -92,15 +92,15 @@
                                                                                                                                                                                     {% elseif meeting.status.value == 'archived' %}fa-archive
                                                                                                                                                                                     {% else %}fa-times-circle{% endif %}"></i>
                                 {% if meeting.status.value == 'in_progress' %}
-                                    En cours
+                                    {{'app.availability.meeting_content.button.in_progress'|trans}}
                                 {% elseif meeting.status.value == 'confirmed' %}
-                                    Confirmé
+                                    {{'app.availability.meeting_content.button.confirmed'|trans}}
                                 {% elseif meeting.status.value == 'pending' %}
-                                    En attente
+                                    {{'app.availability.meeting_content.button.pending'|trans}}
                                 {% elseif meeting.status.value == 'archived' %}
-                                    Archivé
+                                    {{'app.availability.meeting_content.button.archived'|trans}}
                                 {% elseif meeting.status.value == 'canceled' %}
-                                    Annulé
+                                    {{'app.availability.meeting_content.button.canceled'|trans}}
                                 {% else %}
                                     {{ meeting.status.value|capitalize }}
                                 {% endif %}
@@ -109,12 +109,12 @@
                             <div class="dashboard__event-actions">
                                 {% if meeting.status.value == 'in_progress' %}
                                     {{ component('WarningAlertModal', {
-                                        title: 'Annulation de réservation',
-                                        message: 'Êtes-vous sûr de vouloir annuler cette réservation ?',
-                                        detailMessage: meeting.type.value|capitalize ~ ' du ' ~ meeting.availabilities.first.dateStart|date('d/m/Y'),
+                                        title: 'app.availability.meeting_content.event_action.canceled.title'|trans,
+                                        message:'app.availability.meeting_content.event_action.canceled.delete_message'|trans,
+                                        detailMessage: meeting.type.value|capitalize ~ 'app.availability.common.min_of'|trans ~ meeting.availabilities.first.dateStart|date('d/m/Y'),
                                         confirmUrl: path('app_middle_user_profil_cancel_meeting', {userId: app.user.id, id: meeting.id}),
-                                        confirmButtonText: 'Confirmer l\'annulation',
-                                        cancelButtonText: 'Annuler',
+                                        confirmButtonText: 'app.availability.common.confirm'|trans,
+                                        cancelButtonText: 'app.availability.common.cancel'|trans,
                                         buttonText: '<i class="fas fa-times"></i>',
                                         buttonClass: 'dashboard__event-btn dashboard__event-btn--cancel',
                                         tokenName: '_token',
@@ -132,7 +132,7 @@
                 <!-- Popover pour les détails de la réservation -->
                 <div id="meetingPopover{{ meeting.id }}" class="dashboard__meeting-popover" popover>
                     <div class="dashboard__meeting-popover-header">
-                        <h5 class="dashboard__meeting-popover-title">{{ 'meeting.details_title'|trans }}</h5>
+                        <h5 class="dashboard__meeting-popover-title">{{ 'app.availability.common.details'|trans }}</h5>
                         <button type="button" class="dashboard__meeting-popover-close" popovertarget="meetingPopover{{ meeting.id }}" popovertargetaction="hide">
                             <i class="fas fa-times"></i>
                         </button>
@@ -146,15 +146,15 @@
                                                                                     {% elseif meeting.status.value == 'archived' %}fa-archive
                                                                                     {% else %}fa-times-circle{% endif %}"></i>
                                 {% if meeting.status.value == 'in_progress' %}
-                                    En cours
+                                    {{'app.availability.meeting_content.button.in_progress'|trans}}
                                 {% elseif meeting.status.value == 'confirmed' %}
-                                    Confirmé
+                                    {{'app.availability.meeting_content.button.confirmed'|trans}}
                                 {% elseif meeting.status.value == 'pending' %}
-                                    En attente
+                                    {{'app.availability.meeting_content.button.pending'|trans}}
                                 {% elseif meeting.status.value == 'archived' %}
-                                    Archivé
+                                    {{'app.availability.meeting_content.button.archived'|trans}}
                                 {% elseif meeting.status.value == 'canceled' %}
-                                    Annulé
+                                    {{'app.availability.meeting_content.button.canceled'|trans}}
                                 {% else %}
                                     {{ meeting.status.value|capitalize }}
                                 {% endif %}
@@ -170,11 +170,11 @@
                                     <i class="fas {% if meeting.mode.value == 'telephone' %}fa-phone{% elseif meeting.mode.value == 'visio' %}fa-video{% else %}fa-map-marker-alt{% endif %}"></i>
                                     {% if meeting.mode is defined %}
                                         {% if meeting.mode.value == 'visio' %}
-                                            Visioconférence
+                                           {{'app.availability.common.visio'|trans}}
                                         {% elseif meeting.mode.value == 'telephone' %}
-                                            Téléphone
+                                            {{'app.availability.common.phone'|trans}}
                                         {% elseif meeting.mode.value == 'presentiel' %}
-                                            Présentiel
+                                            {{'app.availability.common.face_to_face'|trans}}
                                         {% else %}
                                             {{ meeting.mode.value|capitalize }}
                                         {% endif %}
@@ -191,7 +191,7 @@
                                 <div class="dashboard__meeting-popover-row">
                                     <i class="fas fa-users"></i>
                                     {{ meeting.numberOfPeople }}
-                                    {{ 'meeting.people'|trans }}
+                                    {{ 'app.availability.common.participant'|trans }}
                                 </div>
 
                                 {% if meeting.availabilities|length > 0 %}
@@ -213,13 +213,13 @@
                             </div>
 
                             <div class="dashboard__meeting-popover-section">
-                                <h6>{{ 'meeting.subject'|trans }}</h6>
+                                <h6>{{ 'app.availability.common.subject'|trans }}</h6>
                                 <p>{{ meeting.subject|default('N/A') }}</p>
                             </div>
 
                             {% if meeting.description %}
                                 <div class="dashboard__meeting-popover-section">
-                                    <h6>{{ 'meeting.description'|trans }}</h6>
+                                    <h6>{{ 'app.availability.common.description'|trans }}</h6>
                                     <p>{{ meeting.description|nl2br }}</p>
                                 </div>
                             {% endif %}
@@ -229,7 +229,7 @@
                                 <div class="dashboard__meeting-popover-section">
                                     <a href="{{ path('app_middle_user_profil_event_detail', {userId: app.user.id, availabilityId: availability.id}) }}" class="dashboard__meeting-popover-link">
                                         <i class="fas fa-calendar-alt"></i>
-                                        Voir l'événement
+                                        {{'app.availability.meeting_content.event_action.see.see_event'|trans}}
                                     </a>
                                 </div>
                             {% endif %}
