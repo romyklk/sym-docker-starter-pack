@@ -45,7 +45,18 @@ export default class extends Controller {
                 },
                 eventDisplay: 'block', 
                 eventClick: (info) => {
-                    window.location.href = `/middle/user/profil/${locale}/account/eventdetail/${info.event.id}`;
+                    // Vérifier le type d'événement
+                    const eventType = info.event.extendedProps.type;
+                    
+                    if (eventType === 'worship') {
+                        // C'est un culte, rediriger vers la page de détails du culte
+                        const worshipId = info.event.id.replace('worship_', '');
+                        window.location.href = `/middle/user/profil/${locale}/account/worshipdetail/${worshipId}`;
+                    } else {
+                        // C'est une disponibilité, rediriger vers la page de détails
+                        const eventId = info.event.id.replace('availability_', '');
+                        window.location.href = `/middle/user/profil/${locale}/account/eventdetail/${eventId}`;
+                    }
                 }
             });
 

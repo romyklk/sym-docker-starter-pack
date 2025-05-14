@@ -1,79 +1,114 @@
-<footer class="footer bg-white mt-auto py-5">
-    <div class="container-fluid">
-        <div class="row">
+<link href="{{ asset('styles/footer.css') }}" rel="stylesheet"/>
+
+<footer class="footer">
+    <div
+        class="container">
+        <!-- Top Section -->
+        <div
+            class="row">
             <!-- Company Info Column -->
-            <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
-                <h5 class="text-dark mb-4">Church Manager</h5>
-                <p class="text-muted mb-4">Votre solution complète pour la gestion efficace de votre église et de votre communauté religieuse.</p>
-                <p class="text-muted">&copy;
-                    {{ 'now'|date('Y') }}
-                    Church Manager. Tous droits réservés.
-                </p>
-            </div>
-            <!-- Quick Links Column -->
-            <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
-                <h5 class="text-dark mb-4">Liens Rapides</h5>
-                <ul class="list-unstyled">
-                    <li class="mb-2">
-                        <a href="" class="text-muted hover-primary">Accueil</a>
-                    </li>
-                    <li class="mb-2">
-                        <a href="" class="text-muted hover-primary">À Propos</a>
-                    </li>
-                    <li class="mb-2">
-                        <a href="" class="text-muted hover-primary">Services</a>
-                    </li>
-                    <li class="mb-2">
-                        <a href="" class="text-muted hover-primary">Contact</a>
-                    </li>
-                </ul>
-            </div>
-            <!-- Contact Info Column -->
-            <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
-                <h5 class="text-dark mb-4">Contact</h5>
-                <ul class="list-unstyled">
-                    <li class="mb-2 text-muted">
-                        <i class="fa-solid fa-map-location-dot ux-icon mr-2 text-primary"></i>
-                        123 Rue de l'Église, 75000 Paris
-                    </li>
-                    <li class="mb-2 text-muted">
-                        <i class="fa-solid fa-phone ux-icon mr-2 text-primary"></i>
-                        +33 1 23 45 67 89
-                    </li>
-                    <li class="mb-2 text-muted">
-                        <i class="fa-solid fa-envelope-open-text ux-icon mr-2 text-primary"></i>
-                        contact@churchmanager.fr
-                    </li>
-                </ul>
-            </div>
-            <!-- Legal Links Column -->
-            <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
-                <h5 class="text-dark mb-4">Informations Légales</h5>
-                <ul class="list-unstyled">
-                    <li class="mb-2">
-                        <a href="#" class="text-muted hover-primary">Politique de Confidentialité</a>
-                    </li>
-                    <li class="mb-2">
-                        <a href="#" class="text-muted hover-primary">Conditions Générales d'Utilisation</a>
-                    </li>
-                    <li class="mb-2">
-                        <a href="#" class="text-muted hover-primary">Mentions Légales</a>
-                    </li>
-                    <li class="mb-2">
-                        <a href="#" class="text-muted hover-primary">Cookies</a>
-                    </li>
-                </ul>
-                <div class="social-links mt-3 d-flex justify-content-start">
-                    <a href="#" class="social-icon facebook">
+            <div class="col-lg-4 col-md-6 footer-col">
+                <img src="{{ asset('img/logo/logo256X256.png') }}" alt="Church Manager" class="footer-logo">
+                <p class="footer-text">Votre solution complète pour la gestion efficace de votre église et de votre communauté religieuse.</p>
+
+                <!-- Social Media Icons -->
+                <div class="footer-social">
+                    <a href="#" class="footer-social-icon" aria-label="Facebook">
                         <i class="fab fa-facebook-f"></i>
                     </a>
-                    <a href="#" class="social-icon tiktok">
-                        <i class="fab fa-tiktok"></i>
-                    </a>
-                    <a href="#" class="social-icon instagram">
+                    <a href="#" class="footer-social-icon" aria-label="Instagram">
                         <i class="fab fa-instagram"></i>
                     </a>
+                    <a href="#" class="footer-social-icon" aria-label="Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="footer-social-icon" aria-label="YouTube">
+                        <i class="fab fa-youtube"></i>
+                    </a>
                 </div>
+            </div>
+
+            <!-- Quick Links Column -->
+            <div class="col-lg-2 col-md-6 footer-col">
+                <h3 class="footer-heading">Liens Rapides</h3>
+                <ul class="footer-links">
+                    <li>
+                        <a href="{{ path('app_home') }}">
+                            <i class="fas fa-chevron-right"></i>
+                            Accueil
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fas fa-chevron-right"></i>
+                            À Propos
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fas fa-chevron-right"></i>
+                            Services
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fas fa-chevron-right"></i>
+                            Tarifs
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fas fa-chevron-right"></i>
+                            Contact
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Contact Info Column -->
+            <div class="col-lg-3 col-md-6 footer-col">
+                <h3 class="footer-heading">Contact</h3>
+                <div class="footer-contact-item">
+                    <i class="fas fa-map-marker-alt footer-contact-icon"></i>
+                    <div class="footer-contact-text">123 Rue de l'Église<br>75000 Paris, France</div>
+                </div>
+                <div class="footer-contact-item">
+                    <i class="fa-solid fa-phone footer-contact-icon"></i>
+
+                    <div class="footer-contact-text">+33 1 23 45 67 89</div>
+                </div>
+                <div class="footer-contact-item">
+                    <i class="fas fa-envelope footer-contact-icon"></i>
+                    <div class="footer-contact-text">contact@churchmanager.fr</div>
+                </div>
+            </div>
+
+            <!-- Book a Demo Column -->
+            <div class="col-lg-3 col-md-6 footer-col">
+                <h3 class="footer-heading">Réserver une Démo</h3>
+                <p class="footer-text">Découvrez comment Church Manager peut transformer la gestion de votre église.</p>
+
+                <div class="footer-demo-form">
+                    <form class="footer-demo-inline-form">
+                        <input type="tel" class="footer-demo-input" placeholder="Votre téléphone">
+                        <button type="submit" class="footer-demo-button">Demander</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Section -->
+        <div class="footer-bottom">
+            <div class="footer-copyright">
+                &copy;
+                {{ 'now'|date('Y') }}
+                Church Manager. Tous droits réservés.
+            </div>
+
+            <div class="footer-legal-links">
+                <a href="{{ path('app_privacy') }}">Politique de Confidentialité</a>
+                <a href="{{ path('app_terms') }}">Conditions d'Utilisation</a>
+                <a href="{{ path('app_legal') }}">Mentions Légales</a>
             </div>
         </div>
     </div>

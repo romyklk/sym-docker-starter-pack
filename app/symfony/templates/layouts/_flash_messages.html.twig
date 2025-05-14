@@ -1,55 +1,4 @@
-<style>
-    .flash-messages {
-        position: fixed;
-        top: 20px;
-        right: 20px;
-        z-index: 9999;
-        min-width: 300px;
-    }
-
-    .flash-message {
-        padding: 15px;
-        margin-bottom: 10px;
-        border-radius: 4px;
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        color: #ffffff;
-        opacity: 1;
-        transform: translateX(0);
-        transition: all 0.5s ease;
-    }
-
-    .flash-message.success { background-color: var(--success); }
-    .flash-message.error { background-color: var(--danger); }
-    .flash-message.warning { background-color: var(--warning); }
-    .flash-message.danger { background-color: var(--danger); }
-
-    .flash-message i {
-        margin-right: 10px;
-    }
-
-    .flash-close {
-        background: none;
-        border: none;
-        color: white;
-        cursor: pointer;
-        padding: 0 5px;
-        font-size: 20px;
-        opacity: 0.7;
-        transition: opacity 0.3s;
-    }
-
-    .flash-close:hover {
-        opacity: 1;
-    }
-
-    .flash-message.hiding {
-        opacity: 0;
-        transform: translateX(100%);
-    }
-</style>
+<link rel="stylesheet" href="{{ asset('styles/flash-message.css') }}">
 
 <div class="flash-messages">
     {% for flashMessage in app.session.flashBag.get('success') %}
@@ -93,28 +42,4 @@
     {% endfor %}
 </div>
 
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    function removeFlashMessage(message) {
-        message.classList.add('hiding');
-        setTimeout(function() {
-            if (message && message.parentNode) {
-                message.parentNode.removeChild(message);
-            }
-        }, 500);
-    }
-
-    document.querySelectorAll('.flash-close').forEach(function(button) {
-        button.addEventListener('click', function() {
-            var message = this.closest('.flash-message');
-            removeFlashMessage(message);
-        });
-    });
-
-    document.querySelectorAll('.flash-message').forEach(function(message) {
-        setTimeout(function() {
-            removeFlashMessage(message);
-        }, 5000);
-    });
-});
-</script>
+<script src="{{ asset('js/flash-message.js') }}"></script>

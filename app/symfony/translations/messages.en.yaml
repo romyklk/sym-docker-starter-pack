@@ -14,6 +14,7 @@ app:
         location: "Location"
         agenda: "Agenda"
 
+
     email_greeting:
         morning: "Good morning"
         evening: "Good evening"
@@ -842,6 +843,8 @@ app:
             title: "Invitations"
         calendar:
             title: "Calendar"
+        availability:
+            title: "Availability Management"
     login:
         title: "Sign in"
         sign_in: "Sign in"

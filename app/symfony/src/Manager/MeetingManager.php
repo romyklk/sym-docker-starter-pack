@@ -12,7 +12,10 @@ use App\Message\MeetingCreatedMessage;
 use App\Repository\MeetingRepository;
 use App\Service\FlashMessageService;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\QueryBuilder;
 use Symfony\Component\Messenger\MessageBusInterface;
+use Symfony\Component\Security\Csrf\CsrfToken;
+use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 class MeetingManager extends BaseManager
@@ -23,6 +26,7 @@ class MeetingManager extends BaseManager
         FlashMessageService $flashMessageService,
         MessageBusInterface $messageBus,
         public MeetingRepository $meetingRepository,
+        private readonly CsrfTokenManagerInterface $csrfTokenManager,
     ) {
         parent::__construct($entityManager, $flashMessageService, $messageBus, $translator);
     }
@@ -33,6 +37,36 @@ class MeetingManager extends BaseManager
     public function getMeeting(Entite $entite): array
     {
         return $this->meetingRepository->getByEntite($entite);
+    }
+
+    /**
+     * Récupère les rendez-vous d'une entité triés par date de création décroissante.
+     *
+     * @return Meeting[]
+     */
+    public function getMeetingsSortedByCreationDate(Entite $entite): array
+    {
+        return $this->meetingRepository->getMeetingsSortedByCreationDate($entite);
+    }
+
+    /**
+     * Récupère un QueryBuilder pour les rendez-vous d'une entité filtrés par statut.
+     */
+    public function getMeetingsFilteredQueryBuilder(Entite $entite, ?string $status = 'all'): QueryBuilder
+    {
+        return $this->meetingRepository->getFilteredMeetingsQueryBuilder($entite, $status);
+    }
+
+    /**
+     * Récupère les rendez-vous d'une entité filtrés par statut.
+     *
+     * @return Meeting[]
+     */
+    public function getMeetingsFiltered(Entite $entite, ?string $status = 'all'): array
+    {
+        $queryBuilder = $this->getMeetingsFilteredQueryBuilder($entite, $status);
+
+        return $queryBuilder->getQuery()->getResult();
     }
 
     public function create(Meeting $meeting): void
@@ -168,20 +202,14 @@ class MeetingManager extends BaseManager
      */
     public function cancelMeeting(Meeting $meeting): void
     {
-        // Récupérer le nombre de personnes de la réservation
         $numberOfPeople = $meeting->getNumberOfPeople() ?: 0;
 
-        // Mettre à jour le statut de la réservation
         $meeting->setStatus(MeetingStatusEnum::CANCELED);
         $this->entityManager->persist($meeting);
 
-        // Mettre à jour le nombre de places disponibles pour chaque disponibilité associée
-        // si l'événement n'est pas encore terminé
         $now = new \DateTimeImmutable();
         foreach ($meeting->getAvailabilities() as $availability) {
-            // Vérifier si l'événement n'est pas encore terminé
             if ($availability->getDateEnd() > $now) {
-                // Augmenter le nombre de places disponibles
                 $currentMaxMeeting = $availability->getMaxMeeting();
                 if (null !== $currentMaxMeeting) {
                     $availability->setMaxMeeting($currentMaxMeeting + $numberOfPeople);
@@ -227,9 +255,8 @@ class MeetingManager extends BaseManager
      */
     public function canCancelMeeting(Meeting $meeting): bool
     {
-        // Vérifier si la réservation n'est pas déjà annulée ou archivée
-        if (MeetingStatusEnum::CANCELED === $meeting->getStatus()
-            || MeetingStatusEnum::ARCHIVED === $meeting->getStatus()) {
+        // On ne peut annuler que les réservations en attente (pending)
+        if (MeetingStatusEnum::PENDING !== $meeting->getStatus()) {
             return false;
         }
 
@@ -238,6 +265,118 @@ class MeetingManager extends BaseManager
         if ($availability && $availability->getDateEnd() && $availability->getDateEnd() < new \DateTime()) {
             return false;
         }
+
+        return true;
+    }
+
+    /**
+     * Détermine si une réservation peut être confirmée.
+     */
+    public function canConfirmMeeting(Meeting $meeting): bool
+    {
+        // On ne peut confirmer que les réservations en attente (pending)
+        if (MeetingStatusEnum::PENDING !== $meeting->getStatus()) {
+            return false;
+        }
+
+        // Vérifier si l'événement n'est pas déjà passé
+        $availability = $meeting->getAvailabilities()->first();
+        if ($availability && $availability->getDateEnd() && $availability->getDateEnd() < new \DateTime()) {
+            return false;
+        }
+
+        return true;
+    }
+
+    /**
+     * Détermine si un meeting est expiré (toutes ses availabilities ont une date de fin passée).
+     */
+    public function isMeetingExpired(Meeting $meeting): bool
+    {
+        return $this->meetingRepository->isMeetingExpired($meeting);
+    }
+
+    /**
+     * Met à jour le statut d'un meeting selon la valeur fournie.
+     */
+    public function updateMeetingStatus(
+        Meeting $meeting,
+        ?string $statusValue = null,
+        ?string $csrfToken = null,
+        string $tokenId = '',
+    ): bool {
+        // Validation du token CSRF
+        if (null !== $csrfToken && !$this->csrfTokenManager->isTokenValid(new CsrfToken($tokenId, $csrfToken))) {
+            $this->flashMessageService->addFlashMessage('error', 'Token CSRF invalide.');
+
+            return false;
+        }
+
+        // Valeur par défaut pour le status
+        if (null === $statusValue) {
+            $statusValue = 'pending';
+            $this->flashMessageService->addFlashMessage('warning', 'Aucun statut fourni. Le statut "En attente" a été utilisé par défaut.');
+        }
+
+        // Transformer la valeur du statut en enum
+        $status = match ($statusValue) {
+            'confirmed' => MeetingStatusEnum::CONFIRMED,
+            'canceled' => MeetingStatusEnum::CANCELED,
+            'pending' => MeetingStatusEnum::PENDING,
+            'archived' => MeetingStatusEnum::ARCHIVED,
+            default => null,
+        };
+
+        if (null === $status) {
+            $this->flashMessageService->addFlashMessage('error', 'Statut invalide: "'.$statusValue.'"');
+
+            return false;
+        }
+
+        $availability = $meeting->getAvailabilities()->first();
+        if ($availability && $availability->getDateEnd() && $availability->getDateEnd() < new \DateTime()) {
+            if (MeetingStatusEnum::CONFIRMED === $status || MeetingStatusEnum::CANCELED === $status) {
+                $this->flashMessageService->addFlashMessage('error', 'Impossible de confirmer ou d\'annuler une réunion dont la date est déjà passée.');
+
+                return false;
+            }
+        }
+
+        // Mettre à jour le statut du meeting
+        $meeting->setStatus($status);
+        $this->entityManager->persist($meeting);
+        $this->entityManager->flush();
+
+        // Message de confirmation approprié selon le statut
+        $message = match ($status) {
+            MeetingStatusEnum::CONFIRMED => 'La réunion a été confirmée avec succès.',
+            MeetingStatusEnum::CANCELED => 'La réunion a été annulée avec succès.',
+            MeetingStatusEnum::PENDING => 'La réunion a été mise en attente.',
+            MeetingStatusEnum::ARCHIVED => 'La réunion a été archivée avec succès.',
+        };
+
+        $this->flashMessageService->addFlashMessage('success', $message);
+
+        return true;
+    }
+
+    /**
+     * Archive un meeting.
+     */
+    public function archiveMeeting(Meeting $meeting, ?string $csrfToken = null, string $tokenId = ''): bool
+    {
+        // Validation du token CSRF
+        if (null !== $csrfToken && !$this->csrfTokenManager->isTokenValid(new CsrfToken($tokenId, $csrfToken))) {
+            $this->flashMessageService->addFlashMessage('error', 'Token CSRF invalide.');
+
+            return false;
+        }
+
+        $meeting->setStatus(MeetingStatusEnum::ARCHIVED);
+        $this->entityManager->persist($meeting);
+        $this->entityManager->flush();
+
+        $this->flashMessageService->addFlashMessage('success', 'La réunion a été archivée avec succès.');
 
         return true;
     }
