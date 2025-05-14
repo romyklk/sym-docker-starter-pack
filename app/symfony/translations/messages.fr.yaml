@@ -118,7 +118,7 @@ app:
         on: "à"
         with: "avec"
         goal: "a bien été confirmé."
-        respect: "Merci de bien vouloir honorer ce rendez-vous. En cas d’empêchement, vous avez la possibilité de l’annuler à tout moment directement depuis votre espace personnel."
+        respect: "Merci de bien vouloir honorer ce rendez-vous. En cas d’empêchement, vous avez la possibilité de l’annuler à tout moment directement depuis votre espace personnel Church Manager"
         why: "Cela permet à l’équipe de mieux organiser les plannings et de faire bénéficier le créneau à une autre membre"
         note: "Note important"
         after: "Après"
@@ -126,8 +126,14 @@ app:
         next: "sans justification, il ne sera plus possible de prendre de rendez-vous en ligne. Toute nouvelle demande devra être effectuée directement auprès de l'administration de votre église."
 
 
-
-
+    canceled_booking: 
+        subject: "Rendez-vous annulé !"
+        your_metting: "Votre rendez-vous prévu le"
+        on: "à"
+        with: "avec"
+        goal: "a été"
+        action: "ANNULÉ"
+        motif: "Pour en savoir plus sur cette décision, vous pouvez contacter directement l'administration de votre église. Vous avez bien entendu la possibilité de reprendre un nouveau rendez-vous à une date ultérieure depuis votre espace personnel Church Manager."
 
     email_invitation_worship:
         subject: "Invitation spéciale"
