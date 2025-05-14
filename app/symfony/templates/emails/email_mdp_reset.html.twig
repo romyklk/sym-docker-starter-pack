@@ -21,7 +21,7 @@
     {% endblock %}
 
     {% block content %}
-        <h3 class="hello">{{ greeting()|trans }}, {{ user }}</h3>
+        <h3 class="hello">{{ ('app.email_greeting.'~greeting())|trans }}, {{ user }}</h3>
         <p>{{ 'app.reset_password.email_request_message'|trans }}</p>
 
         <div style="text-align: center;">
