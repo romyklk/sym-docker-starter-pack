@@ -168,3 +168,7 @@ app:
           see_event: "Voir l'événement"
       message: 
         no_book: " Vous n'avez aucune réservation pour le moment."
+      warning: 
+        canceled_title: "Annulation de réservation"
+        canceled_message: "Êtes-vous sûr de vouloir annuler cette réservation ?"
+        canceled_confirm: "Confirmer l'annulation."
