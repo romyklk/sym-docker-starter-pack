@@ -36,6 +36,9 @@
                     {% if tokenName is defined and tokenValue is defined %}
                     <input type="hidden" name="{{ tokenName }}" value="{{ tokenValue }}">
                     {% endif %}
+                    {% if statusValue is defined %}
+                    <input type="hidden" name="status" value="{{ statusValue }}">
+                    {% endif %}
                     <button type="submit" class="component__alert-modal-button component__alert-modal-button--warning">
                         <i class="fas fa-check"></i> {{ confirmButtonText }}
                     </button>

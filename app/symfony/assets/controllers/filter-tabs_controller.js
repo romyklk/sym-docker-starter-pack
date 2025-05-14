@@ -14,7 +14,7 @@ export default class extends Controller {
     filter(event) {
         // Récupérer le filtre sélectionné (soit depuis un événement, soit directement passé)
         const filterValue = typeof event === 'string' ? event : event.currentTarget.dataset.filter;
-        
+
         // Mettre à jour l'état actif des boutons de filtre
         const filterButtons = this.element.querySelectorAll('.dashboard__filter-pill');
         filterButtons.forEach(button => {
@@ -26,12 +26,16 @@ export default class extends Controller {
         });
 
         const cards = document.querySelectorAll('.dashboard__event-card');
-        
+
         // Filtrer les cartes en fonction du statut sélectionné
         cards.forEach(card => {
             const cardStatus = card.dataset.status;
-            
-            if (filterValue === 'all' || cardStatus === filterValue) {
+
+            // Traiter "in_progress" comme "pending" pour la rétrocompatibilité
+            const normalizedCardStatus = cardStatus === 'in_progress' ? 'pending' : cardStatus;
+            const normalizedFilterValue = filterValue === 'in_progress' ? 'pending' : filterValue;
+
+            if (normalizedFilterValue === 'all' || normalizedCardStatus === normalizedFilterValue) {
                 card.style.display = '';
             } else {
                 card.style.display = 'none';

@@ -89,16 +89,16 @@
                         <span class="nav-text">{{ 'app.menu.invite.title'|trans }}</span>
                     </a>
                 </li>
-                <li class="{{ app.request.get('_route') starts with 'app_middle_meeting' ? 'active' : '' }}">
+                <li class="{{ app.request.get('_route') starts with 'app_middle_availability' ? 'active' : '' }}">
                     <a class="sidenav-item-link" href="{{ path('app_middle_availability_index') }}">
-                        <i class="fa-solid fa-clock ux-icon mr-2"></i>
-                        <span class="nav-text">{{ 'app.menu.meeting.title'|trans }}</span>
+                        <i class="fa-solid fa-calendar-days  ux-icon mr-2"></i>
+                        <span class="nav-text">{{ 'app.menu.availability.title'|trans }}</span>
                     </a>
                 </li>
-                <li class="{{ app.request.get('_route') starts with 'app_middle_calendar' ? 'active' : '' }}">
-                    <a class="sidenav-item-link" href="">
-                        <i class="fa-solid fa-calendar-days  ux-icon mr-2"></i>
-                        <span class="nav-text">{{ 'app.menu.calendar.title'|trans }}</span>
+                <li class="{{ app.request.get('_route') starts with 'app_middle_meeting_list' ? 'active' : '' }}">
+                    <a class="sidenav-item-link" href="{{ path('app_middle_meeting_list') }}">
+                        <i class="fa-solid fa-clock ux-icon mr-2"></i>
+                        <span class="nav-text">{{ 'app.menu.meeting.title'|trans }}</span>
                     </a>
                 </li>
             </ul>

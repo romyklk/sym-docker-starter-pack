@@ -1,0 +1,26 @@
+    .dropdown-link-item {
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .dropdown-link-item:hover {
+        background-color: rgba(var(--primary-rgb, 33, 150, 243), 0.1);
+        color: var(--primary) !important;
+        transform: translateX(5px);
+    }
+
+    .dropdown-link-item::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background-color: var(--primary);
+        transition: width 0.3s ease;
+    }
+
+    .dropdown-link-item:hover::after {
+        width: 100%;
+    }

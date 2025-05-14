@@ -5,11 +5,12 @@ namespace App\Controller\Middle;
 use App\Entity\Entite;
 use App\Entity\Meeting;
 use App\Entity\User;
-use App\Form\MeetingType;
 use App\Manager\MeetingManager;
+use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -21,11 +22,12 @@ final class MeetingController extends AbstractController
     public function __construct(
         private readonly MeetingManager $meetingManager,
         private readonly TranslatorInterface $translator,
+        private readonly PaginatorInterface $paginator,
     ) {
     }
 
     #[Route(name: 'index', methods: ['GET'])]
-    public function index(Request $request): Response
+    public function index(): Response
     {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
@@ -42,34 +44,40 @@ final class MeetingController extends AbstractController
         ]);
     }
 
-    #[Route('/new', name: 'new', methods: ['GET', 'POST'])]
-    public function new(Request $request): Response
-    {
+    #[Route('/list', name: 'list', methods: ['GET'])]
+    public function list(
+        #[MapQueryParameter('status')] ?string $status = 'all',
+        #[MapQueryParameter('page')] int $page = 1,
+    ): Response {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
-            return $this->redirectToRoute('app_middle_user_dashboard');
+            return $this->redirectToRoute('app_login');
         }
 
         $userEntity = $currentUser->getEntite();
         if (!$userEntity instanceof Entite) {
             return $this->redirectToRoute('app_middle_user_dashboard');
         }
-
-        $meeting = new Meeting();
-        $meeting->setEntite($userEntity);
-
-        $form = $this->createForm(MeetingType::class, $meeting);
-        $form->handleRequest($request);
-
-        if ($form->isSubmitted() && $form->isValid()) {
-            $this->meetingManager->create($meeting);
-
-            return $this->redirectToRoute('app_middle_meeting_index');
+        $userEntity = $currentUser->getEntite();
+        if (!$userEntity instanceof Entite) {
+            return $this->redirectToRoute('app_middle_user_dashboard');
         }
 
-        return $this->render('middle/meeting/form.html.twig', [
-            'form' => $form->createView(),
-            'title' => 'app.meeting.new',
+        $queryBuilder = $this->meetingManager->getMeetingsFilteredQueryBuilder($userEntity, $status);
+
+        $pagination = $this->paginator->paginate(
+            $queryBuilder,
+            $page,
+            30,
+            [
+                'defaultSortFieldName' => 'meeting.createdAt',
+                'defaultSortDirection' => 'DESC',
+            ]
+        );
+
+        return $this->render('middle/meeting/list.html.twig', [
+            'meetings' => $pagination,
+            'currentFilter' => $status,
         ]);
     }
 
@@ -92,50 +100,40 @@ final class MeetingController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}/edit', name: 'edit', methods: ['GET', 'POST'])]
-    public function edit(Request $request, Meeting $meeting): Response
+    #[Route('/{id}/archive', name: 'archive', methods: ['POST'])]
+    public function archive(Meeting $meeting, Request $request): Response
     {
-        $currentUser = $this->getUser();
-        if (!$currentUser instanceof User) {
-            return $this->redirectToRoute('app_middle_user_dashboard');
+        $csrfToken = $request->request->get('archive_token');
+        if (null !== $csrfToken) {
+            $this->isCsrfTokenValid('archive_meeting_'.$meeting->getId(), $csrfToken);
         }
 
-        $userEntity = $currentUser->getEntite();
-        if (!$userEntity instanceof Entite || $meeting->getEntite() !== $userEntity) {
-            return $this->redirectToRoute('app_middle_meeting_index');
-        }
+        $this->meetingManager->archiveMeeting(
+            meeting: $meeting,
+            csrfToken: $csrfToken,
+            tokenId: 'archive_meeting_'.$meeting->getId()
+        );
 
-        $form = $this->createForm(MeetingType::class, $meeting);
-        $form->handleRequest($request);
-
-        if ($form->isSubmitted() && $form->isValid()) {
-            $this->meetingManager->edit($meeting);
-
-            return $this->redirectToRoute('app_middle_meeting_view', ['id' => $meeting->getId()]);
-        }
-
-        return $this->render('middle/meeting/form.html.twig', [
-            'form' => $form->createView(),
-            'title' => 'app.meeting.edit',
-            'meeting' => $meeting,
-        ]);
+        return $this->redirectToRoute('app_middle_meeting_view', ['id' => $meeting->getId()]);
     }
 
-    #[Route('/{id}/delete', name: 'delete', methods: ['GET'])]
-    public function delete(Meeting $meeting): Response
+    #[Route('/{id}/update-status', name: 'update_status', methods: ['POST'])]
+    public function updateStatus(Meeting $meeting, Request $request): Response
     {
-        $currentUser = $this->getUser();
-        if (!$currentUser instanceof User) {
-            return $this->redirectToRoute('app_middle_user_dashboard');
+        $csrfToken = $request->request->get('status_token');
+        if (null !== $csrfToken) {
+            $this->isCsrfTokenValid('update_status_meeting_'.$meeting->getId(), $csrfToken);
         }
 
-        $userEntity = $currentUser->getEntite();
-        if (!$userEntity instanceof Entite || $meeting->getEntite() !== $userEntity) {
-            return $this->redirectToRoute('app_middle_meeting_index');
-        }
+        $statusValue = $request->request->get('status');
 
-        $this->meetingManager->delete($meeting);
+        $this->meetingManager->updateMeetingStatus(
+            meeting: $meeting,
+            statusValue: $statusValue,
+            csrfToken: $csrfToken,
+            tokenId: 'update_status_meeting_'.$meeting->getId()
+        );
 
-        return $this->redirectToRoute('app_middle_meeting_index');
+        return $this->redirectToRoute('app_middle_meeting_view', ['id' => $meeting->getId()]);
     }
 }

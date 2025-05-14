@@ -1,0 +1,112 @@
+{% extends 'base_app.html.twig' %}
+
+{% block title %}{{ 'Liste Des Réunions'|trans }}{% endblock %}
+
+{#
+    NB:
+    Ce sera la nouvelle façon de gérer les styles  afin de limiter les casses dans le app. et permettre que le style soit chargé uniquement quand on sera sur la page . Je ferai pareil pour les autres pages.
+#}
+{% block stylesheets %}
+{{ parent() }}
+<link rel="stylesheet" href="{{ asset('styles/meeting-list.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="meetings-dashboard">
+    <div class="meetings-dashboard__header">
+        <h1 class="meetings-dashboard__title">
+            Gestion des rendez-vous
+        </h1>
+        <div>
+            <div class="meetings-dashboard__filter">
+                <div class="meetings-dashboard__filter-pills">
+                    <a href="{{ path('app_middle_meeting_list', {status: 'all'}) }}"
+                       class="meetings-dashboard__filter-pill {{ currentFilter == 'all' ? 'active' : '' }}">
+                        Tous
+                    </a>
+                    <a href="{{ path('app_middle_meeting_list', {status: 'confirmed'}) }}"
+                       class="meetings-dashboard__filter-pill {{ currentFilter == 'confirmed' ? 'active' : '' }}">
+                        Confirmés
+                    </a>
+                    <a href="{{ path('app_middle_meeting_list', {status: 'pending'}) }}"
+                       class="meetings-dashboard__filter-pill {{ currentFilter == 'pending' ? 'active' : '' }}">
+                        En attente
+                    </a>
+                    <a href="{{ path('app_middle_meeting_list', {status: 'archived'}) }}"
+                       class="meetings-dashboard__filter-pill {{ currentFilter == 'archived' ? 'active' : '' }}">
+                        Archivés
+                    </a>
+                    <a href="{{ path('app_middle_meeting_list', {status: 'canceled'}) }}"
+                       class="meetings-dashboard__filter-pill {{ currentFilter == 'canceled' ? 'active' : '' }}">
+                        Annulés
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if meetings is empty %}
+    <div class="meetings-dashboard__empty">
+        <div class="meetings-dashboard__empty-icon">
+            <i class="fas fa-calendar-times" style="color: #7c4dff;"></i>
+        </div>
+        <h2>Aucune réunion trouvée</h2>
+    </div>
+    {% else %}
+    <div class="meetings-dashboard__grid">
+        {% for meeting in meetings %}
+        <a href="{{ path('app_middle_meeting_view', {id: meeting.id}) }}" class="meeting-card">
+            <div class="meeting-card__header meeting-card__header--{{ meeting.status.value }}">
+                <div class="meeting-card__date">
+                    <span class="meeting-card__date-month">{{ meeting.createdAt|date('M')|upper }}</span>
+                    <span class="meeting-card__date-day">{{ meeting.createdAt|date('d') }}</span>
+                </div>
+                <div class="meeting-card__details">
+                    <h3 class="meeting-card__name">{{ meeting.firstName }} {{ meeting.lastName }}</h3>
+                    <div class="meeting-card__meta">
+                        <span class="meeting-card__type">{{ meeting.type.value }}</span>
+                        <span class="meeting-card__mode">
+                            <i class="fas
+                                {% if meeting.mode.value == 'visio' %}fa-video
+                                {% elseif meeting.mode.value == 'telephone' %}fa-phone-alt
+                                {% else %}fa-map-marker-alt{% endif %}"></i>
+                            {{ meeting.mode.value }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="meeting-card__body">
+                <div class="meeting-card__info">
+                    <div class="meeting-card__info-item">
+                        <i class="fas fa-users"></i>
+                        <span>{{ meeting.numberOfPeople }} participant(s)</span>
+                    </div>
+                    <div class="meeting-card__info-item">
+                        <i class="fas fa-clock"></i>
+                        <span>{{ meeting.createdAt|date('H:i') }}</span>
+                    </div>
+                </div>
+                <div class="meeting-card__status meeting-card__status--{{ meeting.status.value }}">
+                    <span class="meeting-card__status-badge">
+                        {% if meeting.status.value == 'confirmed' %}
+                        <i class="fas fa-check-circle"></i> Confirmé
+                        {% elseif meeting.status.value == 'pending' %}
+                        <i class="fas fa-clock"></i> En attente
+                        {% elseif meeting.status.value == 'canceled' %}
+                        <i class="fas fa-times-circle"></i> Annulé
+                        {% else %}
+                        <i class="fas fa-archive"></i> Archivé
+                        {% endif %}
+                    </span>
+                </div>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+
+    <div class="meetings-dashboard__pagination">
+        {{ knp_pagination_render(meetings, 'pagination/custom_pagination.html.twig', {status: currentFilter}) }}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
