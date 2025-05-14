@@ -24,7 +24,7 @@ app:
       yes: "Yes"
       delete: "Delete"
       not_found: "No availability found!"
-      title_add: "Add an availability"
+      title_add: "Add availability"
       cancel: "Cancel"
       creat: "Create"
       edit: "Edit"
@@ -38,10 +38,10 @@ app:
       back: "Back"
       details: "Details"
       action: "Action"
-      confirmed: "Booking confirmed"
+      confirmed: "Confirmed booking"
       complete_event: "Event full"
-      finish_event: "Event finished"
-      progress_event: "Ongoing event"
+      finish_event: "Event ended"
+      progress_event: "Event in progress"
       booking: "Appointment"
       visio: "Videoconference"
       phone: "Phone"
@@ -52,7 +52,7 @@ app:
     tab_component:
       title: "Availabilities"
       title_add: "Add availabilities"
-      title_manager: "Availability management"
+      title_manager: "Manage availabilities"
       title_list: "Availability list"
 
     filter:
@@ -84,10 +84,10 @@ app:
         meeting_number: "Example: 5"
       required:
         title: "Please provide a title for this availability"
-        meeting_number: "The number of slots is required."
-        date_start: "Choose the start date."
-        date_end: "Choose the end date"
-        date_parent_start: "Start date cannot be earlier than now"
+        meeting_number: "Number of slots is required."
+        date_start: "Select the start date."
+        date_end: "Select the end date."
+        date_parent_start: "Start date cannot be earlier than now."
 
     meeting_type:
       form:
@@ -110,7 +110,7 @@ app:
           first_name: "John"
           email: "Example@gmail.com"
           phone: "+33 7 56 35 72 77"
-          subject: "Couple and family"
+          subject: "Couples and family"
           description: "Enter your description here..."
           people: "2"
         required: 
@@ -119,16 +119,17 @@ app:
           email_required: "Email address is required."
           email_format: "Please enter a valid email address."
           phone_format: "Please enter a valid phone number."
-          meeting_number: "The number of slots is required."
+          meeting_number: "Number of slots is required."
           subject: "Please enter the subject of your appointment"
           description: "Please enter a description"
 
     form_edit: 
       title: "Edit availability"
+
     edit:
       edit_modal:
         title: "Edit availability"
-        message: "Do you want to modify this availability?"
+        message: "Do you want to edit this availability?"
         detail_message: "You will be able to change the information, dates, and settings of this availability."
       delete_modal: 
         title: "Delete availability"
@@ -137,13 +138,13 @@ app:
 
     event_details:
       complete: "Full"
-      limit: "Limited to: "
+      limit: "Limited to:"
       participants: "Participant(s)"
       confirmed: "To be confirmed"
       add_calendar: "Add to my calendar"
       to_book: "Book your slot"
       exist: "Existing booking"
-      see_book: "See my booking"
+      see_book: "View my booking"
       your_infos: "Your information"
       confirm: "Confirm my booking"
       book_details: "Booking details"
@@ -167,3 +168,7 @@ app:
           see_event: "View event"
       message: 
         no_book: "You have no bookings at the moment."
+      warning: 
+        canceled_title: "Cancel booking"
+        canceled_message: "Are you sure you want to cancel this booking?"
+        canceled_confirm: "Confirm cancellation."
