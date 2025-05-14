@@ -15,6 +15,6 @@ class AppRuntime implements RuntimeExtensionInterface
     {
         $hour = (new \DateTime())->format('H');
 
-        return ($hour >= 18) ? 'Good evening' : 'Good morning';
+        return ($hour >= 18) ? 'evening' : 'morning';
     }
 }
