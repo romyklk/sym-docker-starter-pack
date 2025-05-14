@@ -19,7 +19,7 @@
                 <i class="fas fa-calendar-alt"></i>
             </div>
             <div class="dashboard__empty-text">
-               {{'app.availability.meeting_content.message.no_book'|trans}}
+               {{ 'app.availability.meeting_content.message.no_book'|trans }}
             </div>
         </div>
     {% else %}
@@ -46,7 +46,7 @@
                                 {% if meeting.type is defined %}
                                     {{ meeting.type.value|capitalize }}
                                 {% else %}
-                                   {{'app.availability.common.booking'|trans}}
+                                   {{ 'app.availability.common.booking'|trans }}
                                 {% endif %}
                             </h5>
                             {% if meeting.availabilities|length > 0 %}
@@ -62,11 +62,11 @@
                             <i class="fas {% if meeting.mode.value == 'telephone' %}fa-phone{% elseif meeting.mode.value == 'visio' %}fa-video{% else %}fa-map-marker-alt{% endif %}"></i>
                             {% if meeting.mode is defined %}
                                 {% if meeting.mode.value == 'visio' %}
-                                    {{'app.availability.common.visio'|trans}}
+                                    {{ 'app.availability.common.visio'|trans }}
                                 {% elseif meeting.mode.value == 'telephone' %}
-                                    {{'app.availability.common.phone'|trans}}
+                                    {{ 'app.availability.common.phone'|trans }}
                                 {% elseif meeting.mode.value == 'presentiel' %}
-                                    {{'app.availability.common.face_to_face'|trans}}
+                                    {{ 'app.availability.common.face_to_face'|trans }}
                                 {% else %}
                                     {{ meeting.mode.value|capitalize }}
                                 {% endif %}
@@ -91,15 +91,15 @@
                                                                                                                                                                                     {% elseif meeting.status.value == 'archived' %}fa-archive
                                                                                                                                                                                     {% else %}fa-times-circle{% endif %}"></i>
                                 {% if meeting.status.value == 'in_progress' %}
-                                    {{'app.availability.meeting_content.button.in_progress'|trans}}
+                                    {{ 'app.availability.meeting_content.button.in_progress'|trans }}
                                 {% elseif meeting.status.value == 'confirmed' %}
-                                    {{'app.availability.meeting_content.button.confirmed'|trans}}
+                                    {{ 'app.availability.meeting_content.button.confirmed'|trans }}
                                 {% elseif meeting.status.value == 'pending' %}
-                                    {{'app.availability.meeting_content.button.pending'|trans}}
+                                    {{ 'app.availability.meeting_content.button.pending'|trans }}
                                 {% elseif meeting.status.value == 'archived' %}
-                                    {{'app.availability.meeting_content.button.archived'|trans}}
+                                    {{ 'app.availability.meeting_content.button.archived'|trans }}
                                 {% elseif meeting.status.value == 'canceled' %}
-                                    {{'app.availability.meeting_content.button.canceled'|trans}}
+                                    {{ 'app.availability.meeting_content.button.canceled'|trans }}
                                 {% else %}
                                     {{ meeting.status.value|capitalize }}
                                 {% endif %}
@@ -109,7 +109,7 @@
                                 {% if meeting.status.value == 'in_progress' %}
                                     {{ component('WarningAlertModal', {
                                         title: 'app.availability.meeting_content.event_action.canceled.title'|trans,
-                                        message:'app.availability.meeting_content.event_action.canceled.delete_message'|trans,
+                                        message: 'app.availability.meeting_content.event_action.canceled.delete_message'|trans,
                                         detailMessage: meeting.type.value|capitalize ~ 'app.availability.common.min_of'|trans ~ meeting.availabilities.first.dateStart|date('d/m/Y'),
                                         confirmUrl: path('app_middle_user_profil_cancel_meeting', {userId: app.user.id, id: meeting.id}),
                                         confirmButtonText: 'app.availability.common.confirm'|trans,
@@ -145,15 +145,15 @@
                                                                                     {% elseif meeting.status.value == 'archived' %}fa-archive
                                                                                     {% else %}fa-times-circle{% endif %}"></i>
                                 {% if meeting.status.value == 'in_progress' %}
-                                    {{'app.availability.meeting_content.button.in_progress'|trans}}
+                                    {{ 'app.availability.meeting_content.button.in_progress'|trans }}
                                 {% elseif meeting.status.value == 'confirmed' %}
-                                    {{'app.availability.meeting_content.button.confirmed'|trans}}
+                                    {{ 'app.availability.meeting_content.button.confirmed'|trans }}
                                 {% elseif meeting.status.value == 'pending' %}
-                                    {{'app.availability.meeting_content.button.pending'|trans}}
+                                    {{ 'app.availability.meeting_content.button.pending'|trans }}
                                 {% elseif meeting.status.value == 'archived' %}
-                                    {{'app.availability.meeting_content.button.archived'|trans}}
+                                    {{ 'app.availability.meeting_content.button.archived'|trans }}
                                 {% elseif meeting.status.value == 'canceled' %}
-                                    {{'app.availability.meeting_content.button.canceled'|trans}}
+                                    {{ 'app.availability.meeting_content.button.canceled'|trans }}
                                 {% else %}
                                     {{ meeting.status.value|capitalize }}
                                 {% endif %}
@@ -169,11 +169,11 @@
                                     <i class="fas {% if meeting.mode.value == 'telephone' %}fa-phone{% elseif meeting.mode.value == 'visio' %}fa-video{% else %}fa-map-marker-alt{% endif %}"></i>
                                     {% if meeting.mode is defined %}
                                         {% if meeting.mode.value == 'visio' %}
-                                           {{'app.availability.common.visio'|trans}}
+                                           {{ 'app.availability.common.visio'|trans }}
                                         {% elseif meeting.mode.value == 'telephone' %}
-                                            {{'app.availability.common.phone'|trans}}
+                                            {{ 'app.availability.common.phone'|trans }}
                                         {% elseif meeting.mode.value == 'presentiel' %}
-                                            {{'app.availability.common.face_to_face'|trans}}
+                                            {{ 'app.availability.common.face_to_face'|trans }}
                                         {% else %}
                                             {{ meeting.mode.value|capitalize }}
                                         {% endif %}
@@ -228,7 +228,7 @@
                                 <div class="dashboard__meeting-popover-section">
                                     <a href="{{ path('app_middle_user_profil_event_detail', {userId: app.user.id, availabilityId: availability.id}) }}" class="dashboard__meeting-popover-link">
                                         <i class="fas fa-calendar-alt"></i>
-                                        {{'app.availability.meeting_content.event_action.see.see_event'|trans}}
+                                        {{ 'app.availability.meeting_content.event_action.see.see_event'|trans }}
                                     </a>
                                 </div>
                             {% endif %}

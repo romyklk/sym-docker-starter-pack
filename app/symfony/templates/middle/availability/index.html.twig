@@ -461,11 +461,11 @@
 <!-- Tab Navigation -->
 {{ component('tab_component', {
 tabs: [
-{id: 'list', title: 'app.availability.tab_component.title' | trans, icon: 'fa-solid fa-list-ol', redirectUrl:
+{id: 'list', title: 'app.availability.tab_component.title'|trans, icon: 'fa-solid fa-list-ol', redirectUrl:
 path('app_middle_availability_index')},
-{id: 'add', title: 'app.availability.tab_component.title_add'| trans, icon: 'fa-solid fa-plus', redirectUrl:
+{id: 'add', title: 'app.availability.tab_component.title_add'|trans, icon: 'fa-solid fa-plus', redirectUrl:
 path('app_middle_availability_new')},
-{id: 'links', title: 'app.availability.tab_component.title_manager'| trans, icon: 'fa-solid fa-cog', redirectUrl:
+{id: 'links', title: 'app.availability.tab_component.title_manager'|trans, icon: 'fa-solid fa-cog', redirectUrl:
 path('app_middle_availability_index')},
 ],
 activeTab: 'list',
@@ -506,14 +506,14 @@ storageKey: 'availabilityTabsNavigation',
                     <h5 class="card-title mb-3">
                         <div class="d-flex align-items-center">
                             <i class="fas fa-filter me-2 text-primary me-2"></i>
-                            {{ 'app.availability.filter.title'| trans }}
+                            {{ 'app.availability.filter.title'|trans }}
                         </div>
 
                         {% if queryParams|length > 1 %}
                         <a href="{{ path('app_middle_availability_index') }}"
                             class="btn btn-sm btn-outline-secondary border-primary">
                             <i class="fas fa-times me-1"></i>
-                            {{ 'app.availability.filter.reset'| trans }}
+                            {{ 'app.availability.filter.reset'|trans }}
                         </a>
                         {% endif %}
                     </h5>
@@ -525,19 +525,19 @@ storageKey: 'availabilityTabsNavigation',
                                 <select name="status" id="status" class="form-select" onchange="this.form.submit()">
                                     <option value="all" {{ queryParams.status is not defined or
                                         queryParams.status == 'all' ? 'selected' : '' }}>
-                                        {{ 'app.availability.filter.all'| trans }}
+                                        {{ 'app.availability.filter.all'|trans }}
                                     </option>
                                     <option value="active" {{ queryParams.status is defined and
                                         queryParams.status == 'active' ? 'selected' : '' }}>
-                                        {{ 'app.availability.filter.active'| trans }}
+                                        {{ 'app.availability.filter.active'|trans }}
                                     </option>
                                     <option value="upcoming" {{ queryParams.status is defined and
                                         queryParams.status == 'upcoming' ? 'selected' : '' }}>
-                                        {{ 'app.availability.filter.futur'| trans }}
+                                        {{ 'app.availability.filter.futur'|trans }}
                                     </option>
                                     <option value="past" {{ queryParams.status is defined and queryParams.status == 'past'
                                         ? 'selected' : '' }}>
-                                        {{ 'app.availability.filter.past'| trans }}
+                                        {{ 'app.availability.filter.past'|trans }}
                                     </option>
                                 </select>
                             </div>
@@ -549,31 +549,31 @@ storageKey: 'availabilityTabsNavigation',
                                 <select name="filterBy" id="filterBy" class="form-select" onchange="this.form.submit()">
                                     <option value="" {{ queryParams.filterBy is not defined or queryParams.filterBy == ''
                                         ? 'selected' : '' }}>
-                                        {{ 'app.availability.filter.all'| trans }}
+                                        {{ 'app.availability.filter.all'|trans }}
                                     </option>
                                     <option value="name_asc" {{ queryParams.filterBy is defined and
                                         queryParams.filterBy == 'name_asc' ? 'selected' : '' }}>
-                                        {{ 'app.availability.filter.name_asc'| trans }}
+                                        {{ 'app.availability.filter.name_asc'|trans }}
                                     </option>
                                     <option value="name_desc" {{ queryParams.filterBy is defined and
                                         queryParams.filterBy == 'name_desc' ? 'selected' : '' }}>
-                                        {{ 'app.availability.filter.name_desc'| trans }}
+                                        {{ 'app.availability.filter.name_desc'|trans }}
                                     </option>
                                     <option value="dateStart_asc" {{ queryParams.filterBy is defined and
                                         queryParams.filterBy == 'dateStart_asc' ? 'selected' : '' }}>
-                                        {{ 'app.availability.filter.older'| trans }}
+                                        {{ 'app.availability.filter.older'|trans }}
                                     </option>
                                     <option value="dateStart_desc" {{ queryParams.filterBy is defined and
                                         queryParams.filterBy == 'dateStart_desc' ? 'selected' : '' }}>
-                                        {{ 'app.availability.filter.most_recent'| trans }}
+                                        {{ 'app.availability.filter.most_recent'|trans }}
                                     </option>
                                     <option value="maxMeeting_asc" {{ queryParams.filterBy is defined and
                                         queryParams.filterBy == 'maxMeeting_asc' ? 'selected' : '' }}>
-                                        {{ 'app.availability.filter.croissant'| trans }}
+                                        {{ 'app.availability.filter.croissant'|trans }}
                                     </option>
                                     <option value="maxMeeting_desc" {{ queryParams.filterBy is defined and
                                         queryParams.filterBy == 'maxMeeting_desc' ? 'selected' : '' }}>
-                                        {{ 'app.availability.filter.decreasing'| trans }}
+                                        {{ 'app.availability.filter.decreasing'|trans }}
                                     </option>
                                 </select>
                             </div>
@@ -618,7 +618,7 @@ storageKey: 'availabilityTabsNavigation',
     <!-- Availabilities list -->
     <div class="availability__list-card card">
         <div class="availability__list-header">
-            <h3 class="availability__list-title">{{ 'app.availability.tab_component.title_list'| trans }}</h3>
+            <h3 class="availability__list-title">{{ 'app.availability.tab_component.title_list'|trans }}</h3>
         </div>
         <div class="availability__list-content">
             {% if availabilities is empty %}
@@ -642,9 +642,9 @@ storageKey: 'availabilityTabsNavigation',
                 <table class="availability__list-table table">
                     <thead>
                         <tr>
-                            <th>{{ 'app.availability.common.title'| trans }}</th>
-                            <th>{{ 'app.availability.common.period'| trans }}</th>
-                            <th class="text-center">{{ 'app.availability.common.meeting_number'| trans }}</th>
+                            <th>{{ 'app.availability.common.title'|trans }}</th>
+                            <th>{{ 'app.availability.common.period'|trans }}</th>
+                            <th class="text-center">{{ 'app.availability.common.meeting_number'|trans }}</th>
                         </tr>
                     </thead>
                     <tbody>

@@ -8,7 +8,7 @@
                     <td class="logo-left">
                             <img src="{{ absolute_url('assets/img/logo/192X192-5B_6FY4.png') }}" alt="Logo 1">
                     </td>
-                    
+
                     {# logo de l'église concernée #}
                     <td class="logo-right">
                         <img src="{{ absolute_url('assets/img/logo_entite/LOGO-PHILA-BLEU.png') }}" alt="Logo 2">
@@ -22,7 +22,7 @@
 
     {% block content %}
         <h3 class="hello">{{ greeting()|trans }}, {{ user }}</h3>
-        <p>{{ 'app.canceled_booking.your_metting'|trans }} <strong>34 Juin 2025</strong> {{'app.canceled_booking.on'|trans}} <strong>14h30</strong> {{'app.canceled_booking.with'|trans}} <strong>Pasteur Nomaq Muzembe</strong> {{'app.canceled_booking.goal'|trans}} <b class="red"> " {{'app.canceled_booking.action'|trans}} "</b></p>
+        <p>{{ 'app.canceled_booking.your_metting'|trans }} <strong>34 Juin 2025</strong> {{ 'app.canceled_booking.on'|trans }} <strong>14h30</strong> {{ 'app.canceled_booking.with'|trans }} <strong>Pasteur Nomaq Muzembe</strong> {{ 'app.canceled_booking.goal'|trans }} <b class="red"> " {{ 'app.canceled_booking.action'|trans }} "</b></p>
         <p>{{ 'app.canceled_booking.motif'|trans }}</p>
         <p>{{ 'app.reset_password.email_regards'|trans }}</p>
         <p><strong>{{ 'app.reset_password.email_team_cm'|trans }}</strong></p>

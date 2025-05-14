@@ -42,13 +42,13 @@ class MeetingType extends AbstractType
             $messageStart = 'app.availability.form.validation.place.max_limit_start';
             $messageEnd = 'app.availability.form.validation.place.max_limit_end';
             $messageNumber = '{{ compared_value }}';
-        
+
             $constraints[] = new LessThanOrEqual([
                 'value' => $availablePlaces,
-                'message' => $messageStart . ' ' . $messageNumber . ' ' . $messageEnd,
+                'message' => $messageStart.' '.$messageNumber.' '.$messageEnd,
             ]);
         }
-        
+
         return $constraints;
     }
 
