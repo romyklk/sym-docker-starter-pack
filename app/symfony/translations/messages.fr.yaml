@@ -1260,6 +1260,71 @@ app:
                 detail_message: "Cette action retirera le membre de ce groupe mais ne supprimera pas son compte."
                 confirm: "Retirer"
                 cancel: "Annuler"
+                
+    availability:
+        form:
+            label: 
+                date_start: "Date de début"
+                date_end: "Date de fin"
+                max_meeting: "Nombre de places"
+                color: "Couleur"
+                last_name: "Nom"
+                first_name: "Prénom"
+                full_name: "Nom complet"
+                email: "E-mail"
+                description: "Descriotion"
+                created: "Créer"
+                gender: "Genre"
+                phone: "Téléphone"
+                people: "Nombre de personnes"
+                mode: "Mode"
+                type: "Type"
+                subject: "Sujet"
+            button: 
+                cancel: "Annuler"
+                save: "Enregistrer"
+            placeholder: 
+                last_name: "Dupont"
+                first_name: "Daniel"
+                full_name: "Dupont Daniel"
+                email: "Exemple@gmail.com"
+                phone: "+33 7 67 54 35 37"
+                subject: "Accompagnement de couple"
+                description: "Saisissez votre description ici..."
+                people: "5"
+                color: "Choissiez une couleur"
+                date_start: "Date de début"
+                date_end: "Date de fin"
+        tab_component: 
+            title_list: "Disponibilités"
+            title_add: "Ajouter disponibilités"
+            title_manager: "Gérer disponibilités"
+        availability_list: 
+            title: "Liste de disponibilité"
+            name: "Nom"
+            date: "Date"
+            meeting_number: "Nombre de places"
+            add: "Ajouter"
+        availability_filter: 
+            title: "Filtrer les disponibilités"
+            status: "Statut"
+            filter_by: "Trier par"
+            period: "Période"
+            reset: "Réinitialiser"
+            all: "Tous"
+            past: Passés
+            future: "À venir"
+            active: "Actifs"
+            name_asc: "Nom (A-Z)"
+            name_desc: "Nom (Z-A)"
+            search: "Rechercher"
+            older: "Plus anciennes"
+            most_recent: "Plus récentes"
+            croissant: "Ordre croissant"
+            decreasing: "Ordre décroissant"
+        availability_new:
+            title_add: "Ajouter disponibilités"
+            button_label: "Créer"
 
 form:
     gender:
@@ -1359,7 +1424,4 @@ operation:
 
 legal:
     footer_text: "Tous droits réservés."
-
-
-
 

@@ -197,7 +197,7 @@
     <div class="row mb-4">
         <div class="col-md-6">
             <div class="availability__form-group">
-                {{ form_label(form.dateStart, 'availability.form.date_start'|trans, {label_attr: {class:
+                {{ form_label(form.dateStart, 'app.availability.form.label.date_start'|trans, {label_attr: {class:
                 'availability__form-label'}}) }}
                 {{ form_widget(form.dateStart, {attr: {class: 'availability__form-input'}}) }}
                 {{ form_errors(form.dateStart) }}
@@ -205,7 +205,7 @@
         </div>
         <div class="col-md-6">
             <div class="availability__form-group">
-                {{ form_label(form.dateEnd, 'availability.form.date_end'|trans, {label_attr: {class:
+                {{ form_label(form.dateEnd, 'app.availability.form.label.date_end'|trans, {label_attr: {class:
                 'availability__form-label'}}) }}
                 {{ form_widget(form.dateEnd, {attr: {class: 'availability__form-input'}}) }}
                 {{ form_errors(form.dateEnd) }}
@@ -217,7 +217,7 @@
     <div class="row mb-4">
         <div class="col-md-6">
             <div class="availability__form-group">
-                {{ form_label(form.maxMeeting, 'availability.form.max_meeting'|trans, {label_attr: {class:
+                {{ form_label(form.maxMeeting, 'app.availability.form.label.max_meeting'|trans, {label_attr: {class:
                 'availability__form-label'}}) }}
                 {{ form_widget(form.maxMeeting, {attr: {class: 'availability__form-input'}}) }}
                 {{ form_errors(form.maxMeeting) }}
@@ -225,7 +225,7 @@
         </div>
         <div class="col-md-6">
             <div class="availability__form-group">
-                {{ form_label(form.color, 'availability.form.color'|trans, {label_attr: {class:
+                {{ form_label(form.color, 'app.availability.form.label.color'|trans, {label_attr: {class:
                 'availability__form-label'}}) }}
                 {% if availability is defined and availability.color %}
                 {{ form_widget(form.color, {attr: {class: 'availability__form-input', value: availability.color}})
@@ -242,7 +242,7 @@
     <div class="row mb-4">
         <div class="col-md-12">
             <div class="availability__form-group">
-                {{ form_label(form.name, 'availability.form.name'|trans, {label_attr: {class:
+                {{ form_label(form.name, 'app.availability.form.label.full_name'|trans, {label_attr: {class:
                 'availability__form-label'}}) }}
                 {{ form_widget(form.name, {attr: {class: 'availability__form-input'}}) }}
                 {{ form_errors(form.name) }}
@@ -256,7 +256,7 @@
     <div class="row mb-4">
         <div class="col-md-12">
             <div class="availability__form-group">
-                {{ form_label(form.description, 'availability.form.description'|trans, {label_attr: {class:
+                {{ form_label(form.description, 'app.availability.form.label.description'|trans, {label_attr: {class:
                 'availability__form-label'}}) }}
                 {{ form_widget(form.description, {attr: {class: 'availability__form-input', rows: '4'}}) }}
                 {{ form_errors(form.description) }}
@@ -268,10 +268,10 @@
 <div class="availability__actions d-grid gap-3 d-md-flex justify-content-md-end">
     <button type="submit" class="availability__btn availability__btn-primary btn" {% if availability is defined and
         availability.color %}style="background: {{ availability.color }} !important;" {% endif %}>
-        <i class="fas fa-save me-2"></i> {{ button_label|default('Save'|trans) }}
+        <i class="fas fa-save me-2"></i>&nbsp; {{ button_label|default('app.availability_form.button.save'|trans) }}
     </button>
     <a href="{{ path('app_middle_availability_index') }}" class="availability__btn availability__btn-secondary btn">
-        <i class="fas fa-arrow-left me-2"></i> {{ 'Cancel'|trans }}
+        <i class="fas fa-arrow-left me-2"></i>&nbsp; {{ 'app.availability.form.button.cancel'|trans }}
     </a>
 </div>
 

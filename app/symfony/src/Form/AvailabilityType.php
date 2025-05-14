@@ -38,19 +38,19 @@ class AvailabilityType extends AbstractType
             ->add('name', TextType::class, [
                 'label' => 'app.availability.form.name',
                 'attr' => [
-                    'placeholder' => 'app.availability.placeholder.name',
+                    'placeholder' => 'app.availability.form.placeholder.full_name',
                     'class' => 'form-control',
                     'autocomplete' => 'name',
                 ],
                 'constraints' => [
-                    new NotBlank(['message' => 'Le nom est obligatoire']),
+                    new NotBlank(['message' => 'app.availability.form.validation.full_name.required']),
                 ],
                 'required' => true,
             ])
             ->add('color', ColorType::class, [
-                'label' => 'app.availability.form.color',
+                'label' => 'app.availability.form.label.color',
                 'attr' => [
-                    'placeholder' => 'app.availability.placeholder.color',
+                    'placeholder' => 'app.availability.form.placeholder.color',
                     'class' => 'form-control',
                     'autocomplete' => 'color',
                 ],
@@ -58,21 +58,21 @@ class AvailabilityType extends AbstractType
                 'data' => '#800080', // Default color
             ])
             ->add('maxMeeting', NumberType::class, [
-                'label' => 'app.availability.form.max_meeting',
+                'label' => 'app.availability.form.label.max_meeting',
                 'attr' => [
-                    'placeholder' => 'app.availability.placeholder.max_meeting',
+                    'placeholder' => 'app.availability.form.placeholder.people',
                     'class' => 'form-control',
                     'autocomplete' => 'max-meeting',
                 ],
                 'constraints' => [
-                    new NotBlank(['message' => 'Le nombre maximum de réunions est obligatoire']),
+                    new NotBlank(['message' => 'app.availability.max_meeting.required']),
                 ],
                 'required' => true,
             ])
             ->add('description', TextareaType::class, [
-                'label' => 'app.availability.form.description',
+                'label' => 'app.availability.form.label.description',
                 'attr' => [
-                    'placeholder' => 'app.availability.placeholder.description',
+                    'placeholder' => 'app.availability.form.placeholder.description',
                     'class' => 'form-control',
                     'autocomplete' => 'description',
                 ],
@@ -82,31 +82,31 @@ class AvailabilityType extends AbstractType
         // Configuration des champs de date en fonction du mode (création ou édition)
         $dateStartOptions = [
             'widget' => 'single_text',
-            'label' => 'app.availability.form.date_start',
+            'label' => 'app.availability.form.label.date_start',
             'attr' => [
-                'placeholder' => 'app.availability.placeholder.date_start',
+                'placeholder' => 'app.availability.form.placeholder.date_start',
                 'class' => 'form-control',
                 'autocomplete' => 'date-start',
             ],
             'constraints' => [
-                new NotBlank(['message' => 'La date de début est obligatoire']),
+                new NotBlank(['message' => 'app.availability.form.validation.date_start.required']),
             ],
             'required' => true,
         ];
 
         $dateEndOptions = [
             'widget' => 'single_text',
-            'label' => 'app.availability.form.date_end',
+            'label' => 'app.availability.form.label.date_end',
             'attr' => [
-                'placeholder' => 'app.availability.placeholder.date_end',
+                'placeholder' => 'app.availability.form.placeholder.date_end',
                 'class' => 'form-control',
                 'autocomplete' => 'date-end',
             ],
             'constraints' => [
-                new NotBlank(['message' => 'La date de fin est obligatoire']),
+                new NotBlank(['message' => 'app.availability.form.validation.date_end.required']),
                 new GreaterThanOrEqual([
                     'propertyPath' => 'parent.all[dateStart].data',
-                    'message' => 'La date de fin ne peut pas être antérieure à la date de début',
+                    'message' => 'app.availability.form.validation.date_parent_start.required',
                 ]),
             ],
             'required' => true,
@@ -117,7 +117,7 @@ class AvailabilityType extends AbstractType
             $dateStartOptions['attr']['min'] = (new \DateTime())->format('Y-m-d\TH:i');
             $dateStartOptions['constraints'][] = new GreaterThanOrEqual([
                 'value' => $now,
-                'message' => 'La date de début ne peut pas être antérieure à maintenant',
+                'message' => 'app.availability.form.validation.date_parent_end.required',
             ]);
 
             $dateEndOptions['attr']['min'] = (new \DateTime())->format('Y-m-d\TH:i');

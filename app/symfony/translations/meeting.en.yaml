@@ -1,0 +1,169 @@
+app:
+  availability:
+    page_title:
+      list: "List || Availability"
+      add: "Add || Availability"
+      manage: "Manage || Availabilities"
+      edit: "Edit || Availability"
+
+    common: 
+      date: "Date"
+      date_start: "Start date"
+      date_end: "End date"
+      time_start: "Start time"
+      time_end: "End time"
+      meeting_number: "Number of slots"
+      meeting_valable: "Available slots"
+      title: "Title"
+      share: "Share"
+      period: "Period"
+      of: "From"
+      min_of: " from"
+      at: "To"
+      no: "No"
+      yes: "Yes"
+      delete: "Delete"
+      not_found: "No availability found!"
+      title_add: "Add an availability"
+      cancel: "Cancel"
+      creat: "Create"
+      edit: "Edit"
+      confirm: "Confirm"
+      update: "Update"
+      description: "Description"
+      color: "Color"
+      church: "Church"
+      created_by: "Created by"
+      created_date: "Creation date"
+      back: "Back"
+      details: "Details"
+      action: "Action"
+      confirmed: "Booking confirmed"
+      complete_event: "Event full"
+      finish_event: "Event finished"
+      progress_event: "Ongoing event"
+      booking: "Appointment"
+      visio: "Videoconference"
+      phone: "Phone"
+      face_to_face: "In-person"
+      participant: "Participant(s)"
+      subject: "Subject"
+
+    tab_component:
+      title: "Availabilities"
+      title_add: "Add availabilities"
+      title_manager: "Availability management"
+      title_list: "Availability list"
+
+    filter:
+      search: "Search"
+      title: "Availability filter"
+      reset: "Reset"
+      status: "Status"
+      all: "All"
+      active: "Active"
+      futur: "Upcoming"
+      filter_by: "Filter by"
+      past: "Past"
+      name_asc: "Name (A-Z)"
+      name_desc: "Name (Z-A)"
+      older: "Oldest"
+      most_recent: "Most recent"
+      croissant: "Capacity | Ascending"
+      decreasing: "Capacity | Descending"
+
+    form_add: 
+      label: 
+        name: "Name"
+        date_start: "Start date"
+        date_end: "End date"
+        color: "Color"
+      placeholder:
+        description: "Enter your description here..."
+        title: "Enter a title here..."
+        meeting_number: "Example: 5"
+      required:
+        title: "Please provide a title for this availability"
+        meeting_number: "The number of slots is required."
+        date_start: "Choose the start date."
+        date_end: "Choose the end date"
+        date_parent_start: "Start date cannot be earlier than now"
+
+    meeting_type:
+      form:
+        label:
+          last_name: "Last name"
+          first_name: "First name"
+          gender:
+            title: "Gender"
+            man: "Male"
+            woman: "Female"
+          type: "Type"
+          mode: "Mode"
+          email: "Email"
+          phone: "Phone"
+          subject: "Subject"
+          description: "Description"
+          people: "Number of people"
+        placeholder: 
+          last_name: " Dupont"
+          first_name: "John"
+          email: "Example@gmail.com"
+          phone: "+33 7 56 35 72 77"
+          subject: "Couple and family"
+          description: "Enter your description here..."
+          people: "2"
+        required: 
+          last_name: "Please enter your last name"
+          first_name: "Please enter your first name"
+          email_required: "Email address is required."
+          email_format: "Please enter a valid email address."
+          phone_format: "Please enter a valid phone number."
+          meeting_number: "The number of slots is required."
+          subject: "Please enter the subject of your appointment"
+          description: "Please enter a description"
+
+    form_edit: 
+      title: "Edit availability"
+    edit:
+      edit_modal:
+        title: "Edit availability"
+        message: "Do you want to modify this availability?"
+        detail_message: "You will be able to change the information, dates, and settings of this availability."
+      delete_modal: 
+        title: "Delete availability"
+        message: "Are you sure you want to delete this availability?"
+        detail_message: "This action is irreversible and cannot be undone."
+
+    event_details:
+      complete: "Full"
+      limit: "Limited to: "
+      participants: "Participant(s)"
+      confirmed: "To be confirmed"
+      add_calendar: "Add to my calendar"
+      to_book: "Book your slot"
+      exist: "Existing booking"
+      see_book: "See my booking"
+      your_infos: "Your information"
+      confirm: "Confirm my booking"
+      book_details: "Booking details"
+      details_title: "- Event details"
+      message: 
+        event_book: "You already have a booking for this event."
+
+    meeting_content:
+      button: 
+        all: "All"
+        in_progress: "In progress"
+        confirmed: "Confirmed"
+        pending: "Pending"
+        archived: "Archived"
+        canceled: "Canceled"
+      event_action: 
+        canceled: 
+          title: "Cancel booking"
+          delete_message: "Are you sure you want to cancel this booking?"
+        see: 
+          see_event: "View event"
+      message: 
+        no_book: "You have no bookings at the moment."

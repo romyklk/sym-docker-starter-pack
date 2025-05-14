@@ -224,6 +224,43 @@ app:
     terms:
        error: "You must accept the terms of service"
 
+availability:
+    form:
+        validation: 
+            gender: 
+                required: "Please select a gender"
+            last_name: 
+                required: "Last name is required"
+            first_name: 
+                required: "First name is required"
+            full_name: "Name is required"
+            email: 
+                required: "Please enter your email address"
+                format: "The email address format is invalid"
+            phone:
+                format: "The entered phone number format is invalid"
+                required: "Phone number is required"
+            subject: 
+                required: "Please specify a subject"
+            description:
+                required: "Please enter a description"
+            people: 
+                required: "Please indicate the number of people"
+            place: 
+                max_limit_start: "You cannot book more than "
+                max_limit_end: "available place(s)"
+            max_meeting:
+                required: "The maximum number of slots is required"
+            date_start:
+                required: "The start date is required"
+            date_end:
+                required: "The end date is required"
+            date_parent_start:
+                required: "The end date cannot be earlier than the start date"
+            date_parent_end:
+                required: "The start date cannot be earlier than now"
+
+
 Please enter a password: "Please enter a password"
 Your password should be at least {{ limit }} characters: "Your password should be at least {{ limit }} characters"
 There is already an account with this email: "There is already an account with this email"
