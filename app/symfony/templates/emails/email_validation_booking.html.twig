@@ -22,13 +22,13 @@
 
     {% block content %}
         <h3 class="hello">{{ greeting()|trans }}, {{ user }}</h3>
-        <p>{{ 'app.validation_booking.your_metting'|trans }} <strong>12 Juin 2025</strong> {{'app.validation_booking.on'|trans}} <strong>14h30</strong> {{'app.validation_booking.with'|trans}} <strong>Pasteur Nomaq Muzembe</strong> {{'app.validation_booking.goal'|trans}} </p>
+        <p>{{ 'app.validation_booking.your_metting'|trans }} <strong>12 Juin 2025</strong> {{ 'app.validation_booking.on'|trans }} <strong>14h30</strong> {{ 'app.validation_booking.with'|trans }} <strong>Pasteur Nomaq Muzembe</strong> {{ 'app.validation_booking.goal'|trans }} </p>
         <p>{{ 'app.validation_booking.respect'|trans }}</p>
         <p>{{ 'app.validation_booking.why'|trans }}</p>
 
        <div class="security-info">
-            <p> <strong>{{'app.validation_booking.note'|trans}}</strong> </p>
-            <p class="security-message">{{'app.validation_booking.after'|trans}} <strong>{{ 'app.validation_booking.number'|trans }}</strong> {{'app.validation_booking.next'|trans}} </p>
+            <p> <strong>{{ 'app.validation_booking.note'|trans }}</strong> </p>
+            <p class="security-message">{{ 'app.validation_booking.after'|trans }} <strong>{{ 'app.validation_booking.number'|trans }}</strong> {{ 'app.validation_booking.next'|trans }} </p>
         </div>
 
         <div style="text-align: center;" class="more_infos_email">
@@ -47,7 +47,7 @@
         <p><span>{{ 'app.email_booking.city'|trans }}</span> 77340 Pontault-Combault</p><!-- Ville de l'église -->
         <p><span>{{ 'app.email_booking.description'|trans }}</span>&nbsp; {{ 'app.email_booking.note_user'|trans }} </p><!-- remplacer la trad note_user par la variable qui stock la description de l'utilisateur -->
         </div>
-        
+
         <p>{{ 'app.reset_password.email_regards'|trans }}</p>
         <p><strong>{{ 'app.reset_password.email_team_cm'|trans }}</strong></p>
     {% endblock %}

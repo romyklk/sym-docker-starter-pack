@@ -1,7 +1,8 @@
+{% trans_default_domain 'meeting' %}
 {% extends 'base_app.html.twig' %}
 
 {% block title %}
-{{ 'Mes réservations'|trans }}
+{{ 'app.availability.user_meeting.booking_title'|trans }}
 {% endblock %}
 
 {% block body %}
@@ -10,9 +11,9 @@
 
     <!-- Header Section -->
     <div class="dashboard__header">
-        <h1 class="dashboard__title">Mes réservations</h1>
+        <h1 class="dashboard__title">{{ 'app.availability.user_meeting.booking_title'|trans }}</h1>
         <a href="{{ path('app_middle_user_profil_account') }}" class="dashboard__btn dashboard__btn--secondary">
-            <i class="fa-solid fa-arrow-left"></i> Retour au tableau de bord
+            <i class="fa-solid fa-arrow-left"></i> {{ 'app.availability.common.back'|trans }}
         </a>
     </div>
 
@@ -21,12 +22,12 @@
         <!-- Filters -->
         <div class="dashboard__filters mb-4">
             <div class="dashboard__filter-group">
-                <label class="dashboard__filter-label">Filtrer par statut:</label>
+                <label class="dashboard__filter-label">{{ ' app.availability.filter.filter_by_status '|trans }}</label>
                 <div class="dashboard__filter-buttons">
-                    <button class="dashboard__filter-btn active" data-filter="all">Tous</button>
-                    <button class="dashboard__filter-btn" data-filter="in_progress">En cours</button>
-                    <button class="dashboard__filter-btn" data-filter="archived">Archivés</button>
-                    <button class="dashboard__filter-btn" data-filter="canceled">Annulés</button>
+                    <button class="dashboard__filter-btn active" data-filter="all">{{ ' app.availability.filter.all '|trans }}</button>
+                    <button class="dashboard__filter-btn" data-filter="in_progress">{{ ' app.availability.meeting_content.button.in_progress '|trans }}</button>
+                    <button class="dashboard__filter-btn" data-filter="archived">{{ ' app.availability.meeting_content.button.archiveds '|trans }}</button>
+                    <button class="dashboard__filter-btn" data-filter="canceled">{{ ' app.availability.meeting_content.button.canceleds '|trans }}</button>
                 </div>
             </div>
         </div>
@@ -36,8 +37,8 @@
             {% if userMeetings is empty %}
                 <div class="dashboard__empty-state">
                     <i class="fa-solid fa-calendar-xmark dashboard__empty-icon"></i>
-                    <p class="dashboard__empty-text">Vous n'avez aucune réservation pour le moment.</p>
-                    <a href="#" class="dashboard__btn dashboard__btn--primary">Découvrir les événements</a>
+                    <p class="dashboard__empty-text">{{ 'app.availability.meeting_content.message.no_book'|trans }}</p>
+                    <a href="#" class="dashboard__btn dashboard__btn--primary">{{ 'app.availability.meeting_content.message.discover'|trans }}</a>
                 </div>
             {% else %}
                 <div class="dashboard__meetings-grid">
@@ -50,11 +51,11 @@
                                         {{ meeting.status.trans(translator) }}
                                     {% elseif meeting.status %}
                                         {% if meeting.status.value == 'in_progress' %}
-                                            En cours
+                                            {{ ' app.availability.meeting_content.button.in_progress'|trans }}
                                         {% elseif meeting.status.value == 'archived' %}
-                                            Archivé
+                                            {{ ' app.availability.meeting_content.button.archived'|trans }}
                                         {% elseif meeting.status.value == 'canceled' %}
-                                            Annulé
+                                            {{ ' app.availability.meeting_content.button.canceled'|trans }}
                                         {% else %}
                                             {{ meeting.status.value|capitalize }}
                                         {% endif %}
@@ -64,7 +65,7 @@
                                     {% if availability %}
                                         {{ availability.dateStart ? availability.dateStart|date('d/m/Y H:i') : 'Date non définie' }}
                                     {% else %}
-                                        Date non définie
+                                        {{ ' app.availability.common.date_not_defined '|trans }}
                                     {% endif %}
                                 </span>
                             </div>
@@ -75,7 +76,7 @@
                                     {% elseif meeting.type %}
                                         {{ meeting.type.value|capitalize }}
                                     {% else %}
-                                        Rendez-vous
+                                        {{ ' app.availability.common.booking'|trans }}
                                     {% endif %}
                                 </h3>
                                 <div class="dashboard__meeting-info">
@@ -86,11 +87,11 @@
                                                 {{ meeting.mode.trans(translator) }}
                                             {% elseif meeting.mode %}
                                                 {% if meeting.mode.value == 'visio' %}
-                                                    Visioconférence
+                                                    {{ ' app.availability.common.visio'|trans }}
                                                 {% elseif meeting.mode.value == 'telephone' %}
-                                                    Téléphone
+                                                    {{ ' app.availability.common.phone'|trans }}
                                                 {% elseif meeting.mode.value == 'presentiel' %}
-                                                    Présentiel
+                                                    {{ ' app.availability.common.face_to_face'|trans }}
                                                 {% else %}
                                                     {{ meeting.mode.value|capitalize }}
                                                 {% endif %}
@@ -110,13 +111,13 @@
                                 </div>
                                 {% if meeting.subject %}
                                     <div class="dashboard__meeting-subject">
-                                        <h4>Sujet:</h4>
+                                        <h4>{{ 'app.availability.common.subject'|trans }}:</h4>
                                         <p>{{ meeting.subject }}</p>
                                     </div>
                                 {% endif %}
                                 {% if meeting.description %}
                                     <div class="dashboard__meeting-description">
-                                        <h4>Description:</h4>
+                                        <h4>{{ 'app.availability.common.description'|trans }}</h4>
                                         <p>{{ meeting.description }}</p>
                                     </div>
                                 {% endif %}
@@ -126,13 +127,13 @@
                                     <form method="post" action="{{ path('app_middle_user_profil_cancel_meeting', {userId: app.user.id, id: meeting.id}) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir annuler cette réservation ?');">
                                         <input type="hidden" name="_token" value="{{ csrf_token('cancel_meeting_' ~ meeting.id) }}">
                                         <button type="submit" class="dashboard__btn dashboard__btn--danger">
-                                            <i class="fa-solid fa-times"></i> Annuler la réservation
+                                            <i class="fa-solid fa-times"></i> {{ ' app.availability.common.cancel_booking'|trans }}
                                         </button>
                                     </form>
                                 {% endif %}
                                 {% if availability %}
                                     <a href="{{ path('app_middle_user_profil_event_detail', {userId: app.user.id, availabilityId: availability.id}) }}" class="dashboard__btn dashboard__btn--secondary">
-                                        <i class="fa-solid fa-eye"></i> Voir l'événement
+                                        <i class="fa-solid fa-eye"></i>{{ 'app.availability.meeting_content.event_action.see.see_event'|trans }}
                                     </a>
                                 {% endif %}
                             </div>

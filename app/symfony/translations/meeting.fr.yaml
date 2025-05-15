@@ -10,6 +10,7 @@ app:
       date: "Date"
       date_start: "Dtae de début"
       date_end: "Date de fin"
+      date_not_defined: "Date non définie"
       time_start: "Heure de début"
       time_end: "Heure de fin"
       meeting_number: "Nombre de places"
@@ -22,6 +23,8 @@ app:
       at: "Au"
       no: "Non"
       yes: "Oui"
+      all: "Tous"
+      see_all: "Voir tous"
       delete: "Supprimer"
       not_found: "Aucune disponibilité trouvée !"
       title_add: "Ajouter une disponibilité"
@@ -36,6 +39,7 @@ app:
       created_by: "Crée par "
       created_date: "Date de création" 
       back: "Retour"
+      back_dash: "Retour au tableau de bord"
       details: "Détails"
       action: "Action"
       confirmed: "Réservation confirmée"
@@ -48,6 +52,7 @@ app:
       face_to_face: "Présentiel"
       participant: "Participant(s)"
       subject: "Sujet"
+      cancel_booking: "Annuler la réservation"
       
 
     tab_component:
@@ -57,6 +62,7 @@ app:
       title_list: "Liste de disponibilités"
 
     filter:
+      filter_by_status: "Filtrer par statut"
       search: "Rechercher"
       title: "Filtre de disponibilités"
       reset: "Réinitialiser"
@@ -159,16 +165,24 @@ app:
         confirmed: "Confirmée"
         pending: "En attente"
         archived: "Archivée"
+        archiveds: "Archivés"
         canceled: "Annulée"
+        canceleds: "Annulés"
       event_action: 
         canceled: 
           title: "Annulation de réservation"
           delete_message: "Êtes-vous sûr de vouloir annuler cette réservation ?"
         see: 
           see_event: "Voir l'événement"
+          discover: "Découvrir"
       message: 
         no_book: " Vous n'avez aucune réservation pour le moment."
       warning: 
         canceled_title: "Annulation de réservation"
         canceled_message: "Êtes-vous sûr de vouloir annuler cette réservation ?"
         canceled_confirm: "Confirmer l'annulation."
+
+    user_meeting: 
+      booking_title: "Mes réservations"
+      see_my_booking: "Voir tous mes événements"
+      manage_booking: "Gérer mes réservations"
