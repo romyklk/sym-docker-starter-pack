@@ -18,7 +18,7 @@ security:
             security: false
         main:
             lazy: true
-            pattern: ^/(login|logout|middle|api)
+            pattern: ^/(login|logout|middle|api|fr/login|en/login|login/fr|login/fr)
             provider: app_user_provider
             logout:
                 path: app_logout
@@ -52,6 +52,7 @@ security:
         - { path: ^/audit/, roles: ROLE_USER }
         - { path: ^/middle/, roles: ROLE_USER }
         - { path: ^/api/, roles: ROLE_USER }
+        - { path: ^/login$, roles: PUBLIC_ACCESS }
         - { path: ^/logout$, roles: PUBLIC_ACCESS }
 
 when@test:

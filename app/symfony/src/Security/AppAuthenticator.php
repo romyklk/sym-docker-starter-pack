@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Security;
 
+use App\Entity\User;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -47,13 +48,20 @@ class AppAuthenticator extends AbstractLoginFormAuthenticator
         );
     }
 
-    /**
-     * @throws \Exception
-     */
     public function onAuthenticationSuccess(Request $request, TokenInterface $token, string $firewallName): ?Response
     {
-        if ($targetPath = $this->getTargetPath($request->getSession(), $firewallName)) {
-            return new RedirectResponse($targetPath);
+        $user = $token->getUser();
+
+        if (!$user instanceof User) {
+            $request->getSession()->set(SecurityRequestAttributes::AUTHENTICATION_ERROR, 'Utilisateur introuvable.');
+
+            return new RedirectResponse($this->urlGenerator->generate(self::LOGIN_ROUTE));
+        }
+
+        if (false === $user->isEnabled()) {
+            $request->getSession()->set(SecurityRequestAttributes::AUTHENTICATION_ERROR, 'Votre compte n\'est pas encore activé. Vérifiez vos courriers indésirables.');
+
+            return new RedirectResponse($this->urlGenerator->generate(self::LOGIN_ROUTE));
         }
 
         return new RedirectResponse($this->urlGenerator->generate('app_middle_user_dashboard'));
@@ -63,11 +71,11 @@ class AppAuthenticator extends AbstractLoginFormAuthenticator
     {
         $request->getSession()->set(SecurityRequestAttributes::AUTHENTICATION_ERROR, $exception);
 
-        return new RedirectResponse($this->urlGenerator->generate(self::LOGOUT_ROUTE));
+        return new RedirectResponse($this->urlGenerator->generate(self::LOGIN_ROUTE));
     }
 
     protected function getLoginUrl(Request $request): string
     {
-        return $this->urlGenerator->generate(self::LOGOUT_ROUTE);
+        return $this->urlGenerator->generate(self::LOGIN_ROUTE);
     }
 }

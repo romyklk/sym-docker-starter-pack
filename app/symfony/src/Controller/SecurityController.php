@@ -14,14 +14,11 @@ class SecurityController extends AbstractController
         path: '/login/{_locale}',
         name: 'app_login',
         requirements: ['_locale' => 'fr|en'],
-        defaults: ['_locale' => 'fr']
+        defaults: ['_locale' => 'fr'],
+        methods: ['GET', 'POST']
     )]
     public function login(AuthenticationUtils $authenticationUtils): Response
     {
-        if ($this->getUser()) {
-            return $this->redirectToRoute('app_home');
-        }
-
         $error = $authenticationUtils->getLastAuthenticationError();
         $lastUsername = $authenticationUtils->getLastUsername();
 
