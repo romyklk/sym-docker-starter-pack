@@ -3,18 +3,18 @@
     <div class="dashboard__card-header">
         <h5 class="dashboard__card-title">
             <i class="fa-solid fa-calendar-check"></i>
-            Mes réservations
+           {{ 'app.availability.user_meeting.booking_title'|trans }}
         </h5>
         <a href="{{ path('app_middle_user_profil_meetings', {id: app.user.id}) }}" class="dashboard__card-link">
-            <i class="fa-solid fa-list"></i> Voir tout
+            <i class="fa-solid fa-list"></i> {{ 'app.availability.common.see_all'|trans }}
         </a>
     </div>
     <div class="dashboard__card-body">
         {% if userMeetings is empty %}
             <div class="dashboard__empty-state">
                 <i class="fa-solid fa-calendar-xmark dashboard__empty-icon"></i>
-                <p class="dashboard__empty-text">Vous n'avez aucune réservation pour le moment.</p>
-                <a href="{{ path('app_middle_user_profil_meetings', {id: app.user.id}) }}" class="dashboard__btn dashboard__btn--primary">Gérer mes réservations</a>
+                <p class="dashboard__empty-text">{{ 'app.availability.meeting_content.warning.canceled_message'|trans }}</p>
+                <a href="{{ path('app_middle_user_profil_meetings', {id: app.user.id}) }}" class="dashboard__btn dashboard__btn--primary">{{ 'app.availability.user_meeting.manage_booking'|trans }}</a>
             </div>
         {% else %}
             <ul class="dashboard__meeting-list">
@@ -31,7 +31,7 @@
                                 {% elseif meeting.type %}
                                     {{ meeting.type.value|capitalize }}
                                 {% else %}
-                                    Rendez-vous
+                                    {{ ' app.availability.common.booking'|trans }}
                                 {% endif %}
                                 {% if availability %}
                                     <span class="dashboard__meeting-date">
@@ -46,11 +46,11 @@
                                         {{ meeting.mode.trans(translator) }}
                                     {% elseif meeting.mode %}
                                         {% if meeting.mode.value == 'visio' %}
-                                            Visioconférence
+                                            {{ ' app.availability.common.visio'|trans }}
                                         {% elseif meeting.mode.value == 'telephone' %}
-                                            Téléphone
+                                            {{ ' app.availability.common.phone'|trans }}
                                         {% elseif meeting.mode.value == 'presentiel' %}
-                                            Présentiel
+                                            {{ ' app.availability.common.face_to_face'|trans }}
                                         {% else %}
                                             {{ meeting.mode.value|capitalize }}
                                         {% endif %}
@@ -61,11 +61,11 @@
                                         {{ meeting.status.trans(translator) }}
                                     {% elseif meeting.status %}
                                         {% if meeting.status.value == 'in_progress' %}
-                                            En cours
+                                            {{ ' app.availability.meeting_content.button.in_progress'|trans }}
                                         {% elseif meeting.status.value == 'archived' %}
-                                            Archivé
+                                            {{ ' app.availability.meeting_content.button.archived'|trans }}
                                         {% elseif meeting.status.value == 'canceled' %}
-                                            Annulé
+                                            {{ ' app.availability.meeting_content.button.canceled'|trans }}
                                         {% else %}
                                             {{ meeting.status.value|capitalize }}
                                         {% endif %}
@@ -77,10 +77,10 @@
                             </div>
                             {% if meeting.status.value != 'canceled' and meeting.status.value != 'archived' %}
                                 <div class="dashboard__meeting-actions">
-                                    <form method="post" action="{{ path('app_middle_user_profil_cancel_meeting', {userId: app.user.id, id: meeting.id}) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir annuler cette réservation ?');">
+                                    <form method="post" action="{{ path('app_middle_user_profil_cancel_meeting', {userId: app.user.id, id: meeting.id}) }}" onsubmit="return confirm('{{ 'app.availability.meeting_content.event_action.delete_message'|trans }}');">
                                         <input type="hidden" name="_token" value="{{ csrf_token('cancel_meeting_' ~ meeting.id) }}">
                                         <button type="submit" class="dashboard__meeting-btn dashboard__meeting-btn--cancel">
-                                            <i class="fa-solid fa-times"></i> Annuler
+                                            <i class="fa-solid fa-times"></i> {{ 'app.availability.common.cancel'|trans }}
                                         </button>
                                     </form>
                                 </div>
@@ -92,7 +92,7 @@
             {% if userMeetings|length > 3 %}
                 <div class="dashboard__card-footer mt-3 text-center">
                     <a href="{{ path('app_middle_user_profil_meetings') }}" class="dashboard__btn dashboard__btn--outline">
-                        <i class="fa-solid fa-list"></i> Voir toutes mes réservations ({{ userMeetings|length }})
+                        <i class="fa-solid fa-list"></i> {{ ' app.availability.user_meeting.see_my_booking'|trans }} ({{ userMeetings|length }})
                     </a>
                 </div>
             {% endif %}
