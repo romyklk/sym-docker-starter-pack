@@ -1,7 +1,8 @@
+{% trans_default_domain 'meeting' %}
 {% extends 'base_app.html.twig' %}
 
 {% block title %}
-    {{ 'Tableau de bord'|trans }}
+    {{ 'app.availability.dashboard.common.dash'|trans }}
 {% endblock %}
 
 {% block stylesheets %}
@@ -61,7 +62,7 @@
                 <div class="dashboard__welcome-info">
                     <div class="dashboard__welcome-location">
                         <i class="fa-solid fa-location-dot"></i>
-                        <span>{{ app.user.city ? app.user.city : 'Aucune localisation' }}</span>
+                        <span>{{ app.user.city ? app.user.city : 'app.availability.dashboard.common.not_localisation'|trans }}</span>
                     </div>
                 </div>
 
@@ -76,10 +77,10 @@
         <!-- Tabs Navigation -->
         {{ component('tab_component_with_anchors', {
     tabs: [
-    {id: 'profile', title: 'Tableau de bord', icon: 'fa-solid fa-gauge-high'},
-    {id: 'meetings', title: 'Mes réservations', icon: 'fa-solid fa-calendar-check', url: path('app_middle_user_profil_meetings_api')},
-    {id: 'activities', title: 'Activités', icon: 'fa-solid fa-calendar-days', url: path('app_middle_user_profil_activities')},
-    {id: 'settings', title: 'Réglages', icon: 'fa-solid fa-gear', url: path('app_middle_user_profil_settings')},
+    {id: 'profile', title: 'app.availability.dashboard.common.dash'|trans, icon: 'fa-solid fa-gauge-high'},
+    {id: 'meetings', title: 'app.availability.dashboard.common.my_booking'|trans, icon: 'fa-solid fa-calendar-check', url: path('app_middle_user_profil_meetings_api')},
+    {id: 'activities', title: 'app.availability.dashboard.common.activity'|trans, icon: 'fa-solid fa-calendar-days', url: path('app_middle_user_profil_activities')},
+    {id: 'settings', title: 'app.availability.dashboard.common.setings'|trans, icon: 'fa-solid fa-gear', url: path('app_middle_user_profil_settings')},
     ],
     activeTab: app.request.get('_fragment') ?: 'profile',
     storageKey: 'userProfileTabs',
@@ -112,7 +113,7 @@
                                 {% endfor %}
                                 <button class="dashboard__stat-clickable" popovertarget="upcomingMeetingsPopover">
                                     <h3 class="dashboard__stat-value">{{ upcomingMeetingsCount }}
-                                        <span class="dashboard__stat-label">Rendez-vous</span>
+                                        <span class="dashboard__stat-label"> {{ 'app.availability.common.booking'|trans }} </span>
                                     </h3>
                                 </button>
 
@@ -121,7 +122,7 @@
                                     <div class="dashboard__meetings-popover-header">
                                         <h3 class="dashboard__meetings-popover-title">
                                             <i class="fa-solid fa-calendar-check"></i>
-                                            Vos prochains rendez-vous
+                                           {{ 'app.availability.dashboard.common.next_meeting'|trans }}
                                         </h3>
                                         <button class="dashboard__meetings-popover-close" popovertarget="upcomingMeetingsPopover" popovertargetaction="hide">
                                             <i class="fas fa-times"></i>
@@ -171,13 +172,13 @@
                                         {% if not hasUpcomingMeetings %}
                                             <div class="dashboard__meetings-popover-empty">
                                                 <i class="fa-regular fa-calendar-xmark"></i>
-                                                <p>Vous n'avez aucun rendez-vous à venir</p>
+                                                <p>{{ 'app.availability.dashboard.message.not_meeting'|trans }}</p>
                                             </div>
                                         {% endif %}
                                     </div>
                                     <div class="dashboard__meetings-popover-footer">
                                         <a href="{{ path('app_middle_user_profil_account', {id: app.user.id}) }}#meetings" class="dashboard__meetings-popover-button">
-                                            Voir tous mes rendez-vous
+                                            {{ 'app.availability.dashboard.common.see_all_meeting'|trans }}
                                         </a>
                                     </div>
                                 </div>
@@ -191,7 +192,7 @@
                             <div class="dashboard__stat-content">
                                 <button class="dashboard__stat-clickable" popovertarget="upcomingEventsPopover">
                                     <h3 class="dashboard__stat-value">{{ upcomingEvents }}
-                                        <span class="dashboard__stat-label">Événements à venir</span>
+                                        <span class="dashboard__stat-label">{{ 'app.availability.dashboard.common.next_event'|trans }}</span>
                                     </h3>
 
                                 </button>
@@ -201,7 +202,7 @@
                                     <div class="dashboard__meetings-popover-header events-theme">
                                         <h3 class="dashboard__meetings-popover-title">
                                             <i class="fa-solid fa-calendar-days"></i>
-                                            Événements à venir ce mois
+                                            {{ 'app.availability.dashboard.common.event_month'|trans }}
                                         </h3>
                                         <button class="dashboard__meetings-popover-close" popovertarget="upcomingEventsPopover" popovertargetaction="hide">
                                             <i class="fas fa-times"></i>
@@ -234,7 +235,7 @@
                                         {% if not hasUpcomingEvents %}
                                             <div class="dashboard__meetings-popover-empty events-theme">
                                                 <i class="fa-regular fa-calendar-xmark"></i>
-                                                <p>Aucun événement prévu ce mois-ci</p>
+                                                <p> {{ 'app.availability.dashboard.message.not_event_month'|trans }} </p>
                                             </div>
                                         {% endif %}
                                     </div>
@@ -249,7 +250,7 @@
                             </div>
                             <div class="dashboard__stat-content">
                                 <h3 class="dashboard__stat-value">2</h3>
-                                <p class="dashboard__stat-label">Messages non lus</p>
+                                <p class="dashboard__stat-label"> {{ 'app.availability.dashboard.common.unread_message'|trans }} </p>
                             </div>
                         </div>
                     </div>

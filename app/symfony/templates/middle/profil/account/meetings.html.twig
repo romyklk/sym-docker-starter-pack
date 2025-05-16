@@ -63,7 +63,7 @@
                                 </span>
                                 <span class="dashboard__meeting-date">
                                     {% if availability %}
-                                        {{ availability.dateStart ? availability.dateStart|date('d/m/Y H:i') : 'Date non définie' }}
+                                        {{ availability.dateStart ? availability.dateStart|date('d/m/Y H:i') : 'app.availability.common.date_not_defined'|trans }}
                                     {% else %}
                                         {{ ' app.availability.common.date_not_defined '|trans }}
                                     {% endif %}

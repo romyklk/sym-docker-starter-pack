@@ -1,0 +1,68 @@
+app:
+  worship: 
+    common:
+      worship_details: "| Détails du culte"
+      back: "Retour"
+      date_unconfirmed: "Date à confirmer"
+      date_start: "Date de début"
+      date_end: "Date de fin"
+      min_time: "heures"
+      time_start: "Heure de début"
+      time_end: "Heure de fin"
+      undefined: "Non définie"
+      speakers: "Intervenants"
+      main_speakers: "Intervenants principaux"
+      driver: "Dirigeant du culte"
+      host: "Orateur"
+      main_host: "Orateur principal"
+      not_speakers: "Aucun intervenant défini pour ce culte"
+      description: "Description"
+      theme: "Thématique"
+      not_theme: "Aucune thématique définie"
+      main_theme: "Thème principal"
+      sub_theme: "Sous-thème"
+      min_peoples: "personne(s)"
+      last_name: "Nom"
+      first_name: "Prénom"
+      email: "E-mail"
+      phone: "Téléphone"
+      new_member: "Nouveaux membres"
+      date: "Date"
+      status: "Statut"
+      anonymous: "Anonyme"
+      participants: "Participant(s)"
+      leader_worship: "Dirigeant du culte"
+    photo_message: 
+      main_host: "Photo de l'orateur principale"
+      driver: "Photo du dirigéant de culte"
+      
+
+  status:
+    cooming: "À venir"
+    finished: "Terminé"
+    in_progress: "En cours"
+    unplanned: "Non planifié"
+    pending: "En attente"
+
+  main_infos: 
+    title: "Informations générales"
+    church: "Église"
+    organisation: "Organisation"
+    estemated_participant: "Participans estimés"
+
+  block_guests:
+    guest: "Invités"
+
+  donation_block:
+    title: "Dons"
+    rising: "Montant"
+    donor: "Donateur"
+    method: "Méthode"
+  
+  side_bar:
+    title: "Résumé du culte"
+    duration: "Durée"
+
+
+
+
