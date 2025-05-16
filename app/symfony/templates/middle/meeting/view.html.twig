@@ -16,80 +16,88 @@
         </div>
 
         <div class="meeting-view__actions">
-            {% if meeting.status.value == 'pending' %}
-            <!-- Vérifier si la date de fin n'est pas passée -->
             {% set canUpdate = meeting.availabilities.first and meeting.availabilities.first.dateEnd > 'now'|date('Y-m-d H:i:s') %}
+            
+            {# Réunions en attente #}
+            {% if meeting.status.value == 'pending' %}
+                {% if canUpdate %}
+                <div class="meeting-actions">
+                    <!-- Bouton de confirmation avec SuccessAlertModal -->
+                    {{ component('SuccessAlertModal', {
+                        title: 'Confirmation de la réunion',
+                        message: 'Êtes-vous sûr de vouloir confirmer cette réunion ?',
+                        detailMessage: 'Un email de confirmation sera envoyé au participant.',
+                        confirmUrl: path('app_middle_meeting_update_status', {id: meeting.id}),
+                        confirmButtonText: 'Confirmer',
+                        cancelButtonText: 'Annuler',
+                        buttonText: '<i class="fas fa-check-circle"></i> Confirmer',
+                        buttonClass: 'meeting-view__action-btn meeting-view__action-btn--confirm',
+                        tokenName: 'status_token',
+                        tokenValue: csrf_token('update_status_meeting_' ~ meeting.id),
+                        statusValue: 'confirmed',
+                    }) }}
 
-            {% if canUpdate %}
-            <div class="meeting-actions">
-                <!-- Bouton de confirmation avec SuccessAlertModal -->
-                {{ component('SuccessAlertModal', {
-                    title: 'Confirmation de la réunion',
-                    message: 'Êtes-vous sûr de vouloir confirmer cette réunion ?',
-                    detailMessage: 'Un email de confirmation sera envoyé au participant.',
-                    confirmUrl: path('app_middle_meeting_update_status', {id: meeting.id}),
-                    confirmButtonText: 'Confirmer',
-                    cancelButtonText: 'Annuler',
-                    buttonText: '<i class="fas fa-check-circle"></i> Confirmer',
-                    buttonClass: 'meeting-view__action-btn meeting-view__action-btn--confirm',
-                    tokenName: 'status_token',
-                    tokenValue: csrf_token('update_status_meeting_' ~ meeting.id),
-                    statusValue: 'confirmed',
-                }) }}
+                    <!-- Bouton d'annulation avec WarningAlertModal -->
+                    {{ component('WarningAlertModal', {
+                        title: 'Annulation de la réunion',
+                        message: 'Êtes-vous sûr de vouloir annuler cette réunion ?',
+                        detailMessage: 'Cette action ne peut être annulée.',
+                        confirmUrl: path('app_middle_meeting_update_status', {id: meeting.id}),
+                        confirmButtonText: 'Annuler la réunion',
+                        cancelButtonText: 'Fermer',
+                        buttonText: '<i class="fas fa-times-circle"></i> Annuler',
+                        buttonClass: 'meeting-view__action-btn meeting-view__action-btn--cancel',
+                        tokenName: 'status_token',
+                        tokenValue: csrf_token('update_status_meeting_' ~ meeting.id),
+                        statusValue: 'canceled',
+                    }) }}
+                </div>
+                {% else %}
+                <div class="alert alert-warning">
+                    La date de cette réunion est dépassée. Elle ne peut plus être confirmée ou annulée.
+                </div>
+                {% endif %}
+            {% endif %}
 
-                <!-- Bouton d'annulation avec WarningAlertModal -->
+            {# Réunions confirmées #}
+            {% if meeting.status.value == 'confirmed' %}
+                {% if canUpdate %}
+                <!-- Utilisation du composant WarningAlertModal pour annuler -->
                 {{ component('WarningAlertModal', {
-                    title: 'Annulation de la réunion',
+                    title: 'Annulation de réunion',
                     message: 'Êtes-vous sûr de vouloir annuler cette réunion ?',
-                    detailMessage: 'Cette action ne peut être annulée.',
+                    detailMessage: 'Un email d\'annulation sera envoyé au participant.',
                     confirmUrl: path('app_middle_meeting_update_status', {id: meeting.id}),
                     confirmButtonText: 'Annuler la réunion',
-                    cancelButtonText: 'Fermer',
-                    buttonText: '<i class="fas fa-times-circle"></i> Annuler',
+                    buttonText: '<i class="fas fa-times"></i> Annuler',
                     buttonClass: 'meeting-view__action-btn meeting-view__action-btn--cancel',
                     tokenName: 'status_token',
                     tokenValue: csrf_token('update_status_meeting_' ~ meeting.id),
+                    type: 'cancel',
                     statusValue: 'canceled',
                 }) }}
-            </div>
-            {% else %}
-            <div class="alert alert-warning">
-                La date de cette réunion est dépassée. Elle ne peut plus être confirmée ou annulée.
-            </div>
-            {% endif %}
-            {% endif %}
-
-            {% if meeting.status.value == 'confirmed' or meeting.status.value == 'in_progress' %}
-            <!-- Utilisation du composant WarningAlertModal pour annuler -->
-            {{ component('WarningAlertModal', {
-            title: 'Annulation de réunion',
-            message: 'Êtes-vous sûr de vouloir annuler cette réunion ?',
-            detailMessage: 'Un email d\'annulation sera envoyé au participant.',
-            confirmUrl: path('app_middle_meeting_update_status', {id: meeting.id}),
-            confirmButtonText: 'Annuler la réunion',
-            buttonText: '<i class="fas fa-times"></i> Annuler',
-            buttonClass: 'meeting-view__action-btn meeting-view__action-btn--cancel',
-            tokenName: 'status_token',
-            tokenValue: csrf_token('update_status_meeting_' ~ meeting.id),
-            type: 'cancel',
-            statusValue: 'canceled',
-            }) }}
+                {% else %}
+                <div class="alert alert-info">
+                    Cette réunion est terminée et ne peut plus être modifiée.
+                </div>
+                {% endif %}
             {% endif %}
 
+            {# Réunions annulées #}
             {% if meeting.status.value == 'canceled' %}
-            <!-- Utilisation du composant SuccessInfoModal pour archiver -->
-            {{ component('SuccessInfoModal', {
-            title: 'Archivage de réunion',
-            message: 'Êtes-vous sûr de vouloir archiver cette réunion annulée ?',
-            detailMessage: 'Cette action est irréversible. La réunion sera déplacée dans les archives.',
-            confirmUrl: path('app_middle_meeting_archive', {id: meeting.id}),
-            confirmButtonText: 'Archiver',
-            buttonText: '<i class="fas fa-archive"></i> Archiver',
-            buttonClass: 'meeting-view__action-btn meeting-view__action-btn--archive',
-            tokenName: 'archive_token',
-            tokenValue: csrf_token('archive_meeting_' ~ meeting.id),
-            type: 'archive',
-            }) }}
+                <!-- Utilisation du composant SuccessInfoModal pour archiver -->
+                {{ component('SuccessInfoModal', {
+                    title: 'Archivage de réunion',
+                    message: 'Êtes-vous sûr de vouloir archiver cette réunion annulée ?',
+                    detailMessage: 'Cette action est irréversible. La réunion sera déplacée dans les archives.',
+                    confirmUrl: path('app_middle_meeting_archive', {id: meeting.id}),
+                    confirmButtonText: 'Archiver',
+                    buttonText: '<i class="fas fa-archive"></i> Archiver',
+                    buttonClass: 'meeting-view__action-btn meeting-view__action-btn--archive',
+                    tokenName: 'archive_token',
+                    tokenValue: csrf_token('archive_meeting_' ~ meeting.id),
+                    type: 'archive',
+                }) }}
             {% endif %}
         </div>
     </div>
