@@ -389,13 +389,13 @@ final class UserProfilController extends AbstractController
         $showForm = $this->meetingManager->shouldShowReservationForm($currentUser, $availability);
         $formMessage = $this->meetingManager->getReservationFormMessage($currentUser, $availability);
         $meeting = new Meeting();
-        
+
         $meeting->setGender($currentUser->getGender());
         $meeting->setFirstName($currentUser->getFirstName());
         $meeting->setLastName($currentUser->getLastName());
         $meeting->setEmail($currentUser->getEmail());
         $meeting->setPhone($currentUser->getPhone());
-        
+
         $form = $this->createForm(MeetingType::class, $meeting, [
             'available_places' => $availablePlaces,
             'csrf_protection' => true,
