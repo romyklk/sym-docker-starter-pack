@@ -24,13 +24,21 @@ app:
       no: "Non"
       yes: "Oui"
       all: "Tous"
+      message: "Message"
       see_all: "Voir tous"
       delete: "Supprimer"
       not_found: "Aucune disponibilité trouvée !"
       title_add: "Ajouter une disponibilité"
+      not_meeting: "Aucune réunion trouvée"
+      not_booking: "Aucun rendez-vous trouvé"
       cancel: "Annuler"
+      canceled: "Annulé"
       creat: "Créer"
+      archived: "Archiver"
+      archiv: "Archivé"
+      ok: "Confirmé"
       edit: "Éditer"
+      close: "Fermer"
       confirm: "Confirmer"
       update: "Mettre à jour"
       description: "Description"
@@ -45,12 +53,14 @@ app:
       confirmed: "Réservation confirmée"
       complete_event: "Événement complet"
       finish_event: "Événement terminé"
+      archived_meeting: "Archivage du rendez-vous"
       progress_event: "Événement en cours"
       booking: "Rendez-vous"
       visio: "Visioconférence"
       phone: "téléphone"
       face_to_face: "Présentiel"
-      participant: "Participant(s)"
+      participants: "Participant(s)"
+      participant: "Participant"
       subject: "Sujet"
       cancel_booking: "Annuler la réservation"
       
@@ -59,7 +69,9 @@ app:
       title: "Disponibilités"
       title_add: "Ajouter disponibilités"
       title_manager: "Gestion de disponibilités"
+      meeting_manage: "Gestion de rendez-vous"
       title_list: "Liste de disponibilités"
+      title_meeting: "Liste de rendez-vous"
 
     filter:
       filter_by_status: "Filtrer par statut"
@@ -154,15 +166,18 @@ app:
       your_infos: "Vos informations"
       confirm: "Confirmer ma réservation"
       book_details: "Détails de la réservation"
-      details_title: "- Détail de l'événement"
+      details_title: "Détail de l'événement"
+      back_event: "Retour aux événements"
       message: 
         event_book: "Vous avez déjà une réservation pour cet événement."
-
     meeting_content:
       button: 
         all: "Tous"
         in_progress: "En cours"
         confirmed: "Confirmée"
+        meeting_confirmed: "Confirmés"
+        meeting_archived: "Archivés"
+        meeting_canceled: "Annulés"
         pending: "En attente"
         archived: "Archivée"
         archiveds: "Archivés"
@@ -186,3 +201,24 @@ app:
       booking_title: "Mes réservations"
       see_my_booking: "Voir tous mes événements"
       manage_booking: "Gérer mes réservations"
+    
+    view: 
+      meeting_details: "Détails du rendez-vous"
+      meeting_confirmed: "Confirmation de la réunion"
+      meeting_confirmed_message: "Êtes-vous sûr de vouloir confirmer ce rendez-vous ?"
+      email_message: "Un email de confirmation sera envoyé au participant."
+      modal_canceled:
+        title: "Annulation du rendez-vous"
+        message: "Êtes-vous sûr de vouloir annuler ce rendez-vous ?"
+        message_button: "Annuler le rendez-vous"
+        details_message: "Un email d'annulation sera envoyé aux participants."
+        button_confirm: "Confirmer l'annulation"
+        no_canceled: "Cette action ne peut être annulée."
+        alert: "  La date de cette réunion est dépassée. Elle ne peut plus être confirmée ou annulée."
+      modal_archived: 
+        title: "Archivage du rendez-vous"
+        message: "Êtes-vous sûr de vouloir archiver cette réunion annulée ?"
+        warning: "Cette action est irréversible. La réunion sera déplacée dans les archives."
+
+        
+

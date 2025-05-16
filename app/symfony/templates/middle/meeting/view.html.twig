@@ -1,6 +1,7 @@
+{% trans_default_domain 'meeting' %}
 {% extends 'base_app.html.twig' %}
 
-{% block title %}{{ 'Détails de la Réunion'|trans }}{% endblock %}
+{% block title %}{{ 'app.availability.view.meeting_details'|trans }}{% endblock %}
 
 {% block content %}
 <div class="row">
@@ -11,7 +12,7 @@
     <div class="meeting-view__header">
         <div class="meeting-view__back">
             <a href="{{ path('app_middle_meeting_list') }}" class="meeting-view__back-btn">
-                <i class="fas fa-arrow-left"></i> Retour à la liste
+                <i class="fas fa-arrow-left"></i> {{ 'app.availability.common.back'|trans }}
             </a>
         </div>
 
@@ -24,12 +25,12 @@
             <div class="meeting-actions">
                 <!-- Bouton de confirmation avec SuccessAlertModal -->
                 {{ component('SuccessAlertModal', {
-                    title: 'Confirmation de la réunion',
-                    message: 'Êtes-vous sûr de vouloir confirmer cette réunion ?',
-                    detailMessage: 'Un email de confirmation sera envoyé au participant.',
+                    title: 'app.availability.view.meeting_confirmed'|trans,
+                    message: 'app.availability.view.meeting_confirmed_message'|trans,
+                    detailMessage: 'app.availability.view.meeting_email_message'|trans,
                     confirmUrl: path('app_middle_meeting_update_status', {id: meeting.id}),
-                    confirmButtonText: 'Confirmer',
-                    cancelButtonText: 'Annuler',
+                    confirmButtonText: 'app.availability.common.confirm'|trans,
+                    cancelButtonText: 'app.availability.common.cancel'|trans,
                     buttonText: '<i class="fas fa-check-circle"></i> Confirmer',
                     buttonClass: 'meeting-view__action-btn meeting-view__action-btn--confirm',
                     tokenName: 'status_token',
@@ -39,12 +40,12 @@
 
                 <!-- Bouton d'annulation avec WarningAlertModal -->
                 {{ component('WarningAlertModal', {
-                    title: 'Annulation de la réunion',
+                    title: 'app.availability.view.modal_canceled.title'|trans,
                     message: 'Êtes-vous sûr de vouloir annuler cette réunion ?',
-                    detailMessage: 'Cette action ne peut être annulée.',
+                    detailMessage: 'app.availability.view.modal_canceled.no_canceled'|trans,
                     confirmUrl: path('app_middle_meeting_update_status', {id: meeting.id}),
-                    confirmButtonText: 'Annuler la réunion',
-                    cancelButtonText: 'Fermer',
+                    confirmButtonText: 'app.availability.view.modal_canceled.message_button'|trans,
+                    cancelButtonText: 'app.availability.common.close'|trans,
                     buttonText: '<i class="fas fa-times-circle"></i> Annuler',
                     buttonClass: 'meeting-view__action-btn meeting-view__action-btn--cancel',
                     tokenName: 'status_token',
@@ -54,7 +55,7 @@
             </div>
             {% else %}
             <div class="alert alert-warning">
-                La date de cette réunion est dépassée. Elle ne peut plus être confirmée ou annulée.
+              {{ 'app.availability.view.modal_canceled.alert'|trans }}
             </div>
             {% endif %}
             {% endif %}
@@ -62,12 +63,12 @@
             {% if meeting.status.value == 'confirmed' or meeting.status.value == 'in_progress' %}
             <!-- Utilisation du composant WarningAlertModal pour annuler -->
             {{ component('WarningAlertModal', {
-            title: 'Annulation de réunion',
-            message: 'Êtes-vous sûr de vouloir annuler cette réunion ?',
-            detailMessage: 'Un email d\'annulation sera envoyé au participant.',
+            title: 'app.availability.view.modal_canceled.title'|trans,
+            message: 'app.availability.view.modal_canceled.message'|trans,
+            detailMessage: 'app.availability.view.modal_canceled.details_message'|trans,
             confirmUrl: path('app_middle_meeting_update_status', {id: meeting.id}),
-            confirmButtonText: 'Annuler la réunion',
-            buttonText: '<i class="fas fa-times"></i> Annuler',
+            confirmButtonText: 'app.availability.view.modal_canceled.button_confirm'|trans,
+            buttonText: 'app.availability.common.cancel'|trans,
             buttonClass: 'meeting-view__action-btn meeting-view__action-btn--cancel',
             tokenName: 'status_token',
             tokenValue: csrf_token('update_status_meeting_' ~ meeting.id),
@@ -79,11 +80,11 @@
             {% if meeting.status.value == 'canceled' %}
             <!-- Utilisation du composant SuccessInfoModal pour archiver -->
             {{ component('SuccessInfoModal', {
-            title: 'Archivage de réunion',
-            message: 'Êtes-vous sûr de vouloir archiver cette réunion annulée ?',
-            detailMessage: 'Cette action est irréversible. La réunion sera déplacée dans les archives.',
+            title: 'app.availability.common.archived_meeting'|trans,
+            message: 'app.availability.view.modal_archived.message'|trans,
+            detailMessage: 'app.availability.view.modal_archived.warning'|trans,
             confirmUrl: path('app_middle_meeting_archive', {id: meeting.id}),
-            confirmButtonText: 'Archiver',
+            confirmButtonText: 'app.availability.common.archived'|trans,
             buttonText: '<i class="fas fa-archive"></i> Archiver',
             buttonClass: 'meeting-view__action-btn meeting-view__action-btn--archive',
             tokenName: 'archive_token',
@@ -131,9 +132,9 @@
                     <div class="meeting-view__meta-item meeting-view__meta-item--participants">
                         <i class="fas fa-users"></i> {{ meeting.numberOfPeople }}
                         {% if meeting.numberOfPeople > 1 %}
-                        participants
+                        {{ 'app.availability.common.participants'|trans }}
                         {% else %}
-                        participant
+                        {{ 'app.availability.common.participants'|trans }}
                         {% endif %}
                     </div>
                 </div>
@@ -144,7 +145,7 @@
         <div class="meeting-view__description">
             <h3 class="meeting-view__section-title">
                 <i class="fas fa-align-left meeting-view__section-icon"></i>
-                Message
+                {{ 'app.availability.common.message'|trans }}
             </h3>
             <div class="meeting-view__description-content">
                 {{ meeting.description|nl2br }}
@@ -159,7 +160,7 @@
         <div class="meeting-view__card meeting-view__participant-card">
             <h3 class="meeting-view__section-title">
                 <i class="fas fa-user meeting-view__section-icon"></i>
-                Participant
+                {{ 'app.availability.common.participant'|trans }}
             </h3>
             <div class="meeting-view__participant">
                 <div class="meeting-view__participant-avatar">
@@ -193,7 +194,7 @@
         <div class="meeting-view__card meeting-view__status-card meeting-view__status-card--{{ meeting.status.value }}">
             <h3 class="meeting-view__section-title meeting-view__section-title--light">
                 <i class="fas fa-info-circle meeting-view__section-icon"></i>
-                Statut
+                {{ 'app.availability.filter.status'|trans }}
             </h3>
             <div class="meeting-view__status-info">
                 <div class="meeting-view__status-icon">
@@ -213,7 +214,7 @@
         <div class="meeting-view__card meeting-view__entity-card">
             <h3 class="meeting-view__section-title">
                 <i class="fas fa-church"></i>
-                Entité associée
+                {{ 'app.availability.common.church'|trans }}
             </h3>
             <div class="meeting-view__entity-info">
                 <div class="meeting-view__entity-name">{{ meeting.member.entite }}</div>

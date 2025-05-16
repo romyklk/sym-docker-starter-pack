@@ -2,7 +2,7 @@
 
 {% block title %}
     {{ availability.name }}
-    - Détail de l'événement
+    {{ 'app.availability.event_details.details_title'|trans }}
 {% endblock %}
 
 {% block content %}
@@ -10,7 +10,7 @@
         <div class="d-flex justify-content-end mb-3">
             <a href="{{ path('app_middle_user_profil_account', {id: user.id}) }}" class="dashboard__profil-event__btn dashboard__profil-event__btn--secondary">
                 <i class="fas fa-arrow-left me-2"></i>
-                Retour aux événements
+                {{ 'app.availability.event_details.back_event'|trans }}
             </a>
         </div>
         <!-- Hero Section -->
@@ -21,14 +21,14 @@
                         {% if availablePlaces is not null and availablePlaces <= 0 %}
                             <span class="dashboard__profil-event__badge" style="background-color: #dc3545;">
                                 <i class="fas fa-ban me-1"></i>
-                                COMPLET
+                               {{ 'app.availability.event_details.complete'|trans }}
                             </span>
                         {% else %}
                             <span class="dashboard__profil-event__badge" style="background-color: {{ availability.color }};">
                                 <i class="fas fa-users me-1"></i>
                                 Limité
                                 {{ availability.maxMeeting }}
-                                participants
+                                {{ 'app.availability.event_details.participant'|trans }}
                             </span>
                         {% endif %}
                         <h1 class="display-4 fw-bold mt-3 text-white">{{ availability.name }}</h1>
