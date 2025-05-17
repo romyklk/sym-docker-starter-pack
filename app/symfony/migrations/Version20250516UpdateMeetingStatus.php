@@ -23,6 +23,6 @@ final class Version20250516UpdateMeetingStatus extends AbstractMigration
     public function down(Schema $schema): void
     {
         // Pas de retour en arrière possible car in_progress n'existe plus dans l'énumération
-        $this->addSql("-- Pas de rollback possible");
+        $this->addSql('-- Pas de rollback possible');
     }
 }
