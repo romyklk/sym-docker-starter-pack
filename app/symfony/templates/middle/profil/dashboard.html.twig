@@ -11,8 +11,6 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fullcalendar/daygrid@6.1.10/main.min.css">
     <link rel="stylesheet" href="{{ asset('styles/meetings-popover.css') }}">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fullcalendar/timegrid@6.1.10/main.min.css">
-
-    <style></style>
 {% endblock %}
 
 {% block javascripts %}
@@ -34,13 +32,24 @@
         <!-- Welcome Section -->
         <div class="dashboard__welcome">
             <div class="dashboard__welcome-profile">
-                <div class="dashboard__welcome-avatar" data-controller="profile-image" data-upload-url="{{ path('app_middle_user_profil_upload_picture', {id: app.user.id}) }}">
-                    <img src="{{ app.user.picture ? vich_uploader_asset(app.user, 'pictureFile') : asset('build/images/avatar-placeholder.png') }}" alt="{{ app.user.firstName }} {{ app.user.lastName }}" class="dashboard__avatar-img" data-profile-image-target="avatar">
-                    <div class="dashboard__avatar-edit" data-action="click->profile-image#triggerFileUpload">
-                        <i class="fa-solid fa-camera"></i>
+                {% if app.user.picture %}
+
+                    <div class="dashboard__welcome-avatar" data-controller="profile-image" data-upload-url="{{ path('app_middle_user_profil_upload_picture', {id: app.user.id}) }}">
+                        <img src="{{ app.user.picture ? vich_uploader_asset(app.user, 'pictureFile') : asset('build/images/avatar-placeholder.png') }}" alt="{{ app.user.firstName }} {{ app.user.lastName }}" class="dashboard__avatar-img" data-profile-image-target="avatar">
+                        <div class="dashboard__avatar-edit" data-action="click->profile-image#triggerFileUpload">
+                            <i class="fa-solid fa-camera"></i>
+                        </div>
+                        <input type="file" class="d-none" data-profile-image-target="fileInput" data-action="change->profile-image#handleFileUpload" accept="image/*">
                     </div>
-                    <input type="file" class="d-none" data-profile-image-target="fileInput" data-action="change->profile-image#handleFileUpload" accept="image/*">
-                </div>
+                {% else %}
+                    <div class="dashboard__welcome-avatar" data-controller="profile-image" data-upload-url="{{ path('app_middle_user_profil_upload_picture', {id: app.user.id}) }}">
+                        <img src="{{ show_avatar(app.user) }}" alt="{{ app.user.userIdentifier }}" class="dashboard__avatar-img" data-profile-image-target="avatar">
+                        <div class="dashboard__avatar-edit" data-action="click->profile-image#triggerFileUpload">
+                            <i class="fa-solid fa-camera"></i>
+                        </div>
+                        <input type="file" class="d-none" data-profile-image-target="fileInput" data-action="change->profile-image#handleFileUpload" accept="image/*">
+                    </div>
+                {% endif %}
             </div>
             <div class="dashboard__welcome-content">
                 <h2 class="dashboard__welcome-title">
