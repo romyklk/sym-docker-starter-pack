@@ -388,6 +388,7 @@ final class UserProfilController extends AbstractController
 
         $showForm = $this->meetingManager->shouldShowReservationForm($currentUser, $availability);
         $formMessage = $this->meetingManager->getReservationFormMessage($currentUser, $availability);
+        $userMeeting = $this->meetingManager->getUserMeetingForAvailability($currentUser, $availability);
         $meeting = new Meeting();
         $form = $this->createForm(MeetingType::class, $meeting, [
             'available_places' => $availablePlaces,
@@ -423,6 +424,7 @@ final class UserProfilController extends AbstractController
             'availablePlaces' => $availablePlaces,
             'maxPlaces' => $maxPlaces,
             'isFullyBooked' => (0 === $availablePlaces && null !== $maxPlaces),
+            'userMeeting' => $userMeeting,
         ]);
     }
 

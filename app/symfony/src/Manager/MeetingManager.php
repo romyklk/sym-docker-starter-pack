@@ -106,6 +106,14 @@ class MeetingManager extends BaseManager
     }
 
     /**
+     * Récupère le meeting d'un utilisateur pour une disponibilité spécifique.
+     */
+    public function getUserMeetingForAvailability(User $user, Availability $availability): ?Meeting
+    {
+        return $this->meetingRepository->getUserMeetingForAvailability($user, $availability);
+    }
+
+    /**
      * Calcule le nombre de places réservées pour un événement.
      */
     public function countReservedPlacesForAvailability(Availability $availability): int

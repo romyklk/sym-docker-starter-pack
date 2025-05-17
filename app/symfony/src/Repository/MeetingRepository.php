@@ -80,7 +80,7 @@ class MeetingRepository extends ServiceEntityRepository
 
             if (null !== $statusEnum) {
                 $qb->andWhere(self::ALIAS.'.status = :status')
-                   ->setParameter('status', $statusEnum);
+                    ->setParameter('status', $statusEnum);
             }
         }
 
@@ -158,6 +158,25 @@ class MeetingRepository extends ServiceEntityRepository
             return $count > 0;
         } catch (\Exception $e) {
             return false;
+        }
+    }
+
+    /**
+     * Récupère le meeting d'un utilisateur pour une disponibilité spécifique.
+     */
+    public function getUserMeetingForAvailability(User $user, Availability $availability): ?Meeting
+    {
+        try {
+            return $this->createQueryBuilder('m')
+                ->innerJoin('m.availabilities', 'a')
+                ->where('a.id = :availabilityId')
+                ->andWhere('m.member = :userId')
+                ->setParameter('availabilityId', $availability->getId())
+                ->setParameter('userId', $user->getId())
+                ->getQuery()
+                ->getOneOrNullResult();
+        } catch (\Exception $e) {
+            return null;
         }
     }
 
