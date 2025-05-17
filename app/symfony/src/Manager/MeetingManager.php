@@ -156,7 +156,8 @@ class MeetingManager extends BaseManager
         if ($this->hasUserReservationForAvailability($user, $availability)) {
             return [
                 'type' => 'info',
-                'content' => 'Vous avez déjà une réservation pour cet événement.',
+                'content' => 'app.meeting.form.message.reservation_exists',
+                // Message de base : Vous avez déjà une réservation pour cet événement.
             ];
         }
 
@@ -167,7 +168,8 @@ class MeetingManager extends BaseManager
         if (null !== $availablePlaces && $availablePlaces <= 0) {
             return [
                 'type' => 'danger',
-                'content' => 'Cet événement est complet. Aucune place n\'est disponible.',
+                'content' => 'app.meeting.form.message.event_full',
+                // Message de base : Cet événement est complet. Aucune place n\'est disponible.
             ];
         }
 
@@ -224,7 +226,8 @@ class MeetingManager extends BaseManager
         $meetingMessage = new MeetingCanceledMessage($meeting);
         $this->messageBus->dispatch($meetingMessage);
 
-        $this->flashMessageService->addFlashMessage('success', 'Votre réservation a été annulée avec succès. Les places ont été libérées pour d\'autres participants.');
+        $this->flashMessageService->addFlashMessage('success', 'app.meeting.flashMessage.cancelledByUser');
+        // Votre réservation a été annulée avec succès. Les places ont été libérées pour d\'autres participants.
     }
 
     /**
@@ -307,7 +310,8 @@ class MeetingManager extends BaseManager
     ): bool {
         // Validation du token CSRF
         if (null !== $csrfToken && !$this->csrfTokenManager->isTokenValid(new CsrfToken($tokenId, $csrfToken))) {
-            $this->flashMessageService->addFlashMessage('error', 'Token CSRF invalide.');
+            $this->flashMessageService->addFlashMessage('error', 'app.meeting.flashMessage.errorInvalid');
+            // Message de base : Un problème est survenu. Veuillez réessayer.
 
             return false;
         }
@@ -315,7 +319,8 @@ class MeetingManager extends BaseManager
         // Valeur par défaut pour le status
         if (null === $statusValue) {
             $statusValue = 'pending';
-            $this->flashMessageService->addFlashMessage('warning', 'Aucun statut fourni. Le statut "En attente" a été utilisé par défaut.');
+            $this->flashMessageService->addFlashMessage('warning', 'app.meeting.flashMessage.warningDefault');
+            // Message de base :Aucun statut fourni. Le statut "En attente" a été utilisé par défaut.
         }
 
         // Transformer la valeur du statut en enum
@@ -328,7 +333,8 @@ class MeetingManager extends BaseManager
         };
 
         if (null === $status) {
-            $this->flashMessageService->addFlashMessage('error', 'Statut invalide: "'.$statusValue.'"');
+            $this->flashMessageService->addFlashMessage('error', 'app.meeting.flashMessage.errorInvalidStatus: "'.$statusValue.'"');
+            // Message de base : Statut invalide
 
             return false;
         }
@@ -336,7 +342,8 @@ class MeetingManager extends BaseManager
         $availability = $meeting->getAvailabilities()->first();
         if ($availability && $availability->getDateEnd() && $availability->getDateEnd() < new \DateTime()) {
             if (MeetingStatusEnum::CONFIRMED === $status || MeetingStatusEnum::CANCELED === $status) {
-                $this->flashMessageService->addFlashMessage('error', 'Impossible de confirmer ou d\'annuler une réunion dont la date est déjà passée.');
+                $this->flashMessageService->addFlashMessage('error', 'app.meeting.flashMessage.errorPastDate');
+                // Message de base : Impossible de confirmer ou d\'annuler une réunion dont la date est déjà passée.
 
                 return false;
             }
@@ -349,10 +356,14 @@ class MeetingManager extends BaseManager
 
         // Message de confirmation approprié selon le statut
         $message = match ($status) {
-            MeetingStatusEnum::CONFIRMED => 'La réunion a été confirmée avec succès.',
-            MeetingStatusEnum::CANCELED => 'La réunion a été annulée avec succès.',
-            MeetingStatusEnum::PENDING => 'La réunion a été mise en attente.',
-            MeetingStatusEnum::ARCHIVED => 'La réunion a été archivée avec succès.',
+            MeetingStatusEnum::CONFIRMED => 'app.meeting.flashMessage.confirmed',
+            MeetingStatusEnum::CANCELED => 'app.meeting.flashMessage.canceled',
+            MeetingStatusEnum::PENDING => 'app.meeting.flashMessage.pending',
+            MeetingStatusEnum::ARCHIVED => 'app.meeting.flashMessage.archived',
+            // Message de base : La réunion a été confirmée avec succès.
+            // Message de base : La réunion a été annulée avec succès.
+            // Message de base : La réunion a été mise en attente.
+            // Message de base : La réunion a été archivée avec succès.
         };
 
         $this->flashMessageService->addFlashMessage('success', $message);
@@ -367,7 +378,8 @@ class MeetingManager extends BaseManager
     {
         // Validation du token CSRF
         if (null !== $csrfToken && !$this->csrfTokenManager->isTokenValid(new CsrfToken($tokenId, $csrfToken))) {
-            $this->flashMessageService->addFlashMessage('error', 'Token CSRF invalide.');
+            $this->flashMessageService->addFlashMessage('error', 'app.meeting.flashMessage.errorInvalid');
+            // Message de base : Un problème est survenu. Veuillez réessayer.
 
             return false;
         }
@@ -376,7 +388,8 @@ class MeetingManager extends BaseManager
         $this->entityManager->persist($meeting);
         $this->entityManager->flush();
 
-        $this->flashMessageService->addFlashMessage('success', 'La réunion a été archivée avec succès.');
+        $this->flashMessageService->addFlashMessage('success', 'app.meeting.flashMessage.archived');
+        // Message de base : La réunion a été archivée avec succès.
 
         return true;
     }

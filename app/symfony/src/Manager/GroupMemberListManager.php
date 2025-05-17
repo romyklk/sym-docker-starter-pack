@@ -63,7 +63,7 @@ class GroupMemberListManager extends BaseManager
             'pardon',
         ];
 
-        // random tag
+        // Sélection aléatoire d'un tag (clé)
         $tag = $tags[array_rand($tags)];
 
         $groupMemberList->setTag($tag);
@@ -128,21 +128,21 @@ class GroupMemberListManager extends BaseManager
         $membershipChart = $chartBuilder->createChart(Chart::TYPE_LINE);
         $membershipChart->setData([
             'labels' => [
-                'Janvier',
-                'Février',
-                'Mars',
-                'Avril',
-                'Mai',
-                'Juin',
-                'Juillet',
-                'Août',
-                'Septembre',
-                'Octobre',
-                'Novembre',
-                'Décembre',
+                $this->translator->trans('months.january'),
+                $this->translator->trans('months.february'),
+                $this->translator->trans('months.march'),
+                $this->translator->trans('months.april'),
+                $this->translator->trans('months.may'),
+                $this->translator->trans('months.june'),
+                $this->translator->trans('months.july'),
+                $this->translator->trans('months.august'),
+                $this->translator->trans('months.september'),
+                $this->translator->trans('months.october'),
+                $this->translator->trans('months.november'),
+                $this->translator->trans('months.december'),
             ],
             'datasets' => [[
-                'label' => 'Croissance des membres',
+                'label' => $this->translator->trans('charts.member_growth'),
                 'data' => $membershipData,
                 'borderColor' => 'rgb(79, 70, 229)',
                 'tension' => 0.4,
@@ -153,7 +153,10 @@ class GroupMemberListManager extends BaseManager
 
         $genderChart = $chartBuilder->createChart(Chart::TYPE_PIE);
         $genderChart->setData([
-            'labels' => ['Hommes', 'Femmes'],
+            'labels' => [
+                $this->translator->trans('charts.gender.men'),
+                $this->translator->trans('charts.gender.women'),
+            ],
             'datasets' => [[
                 'data' => [$menCount, $womenCount],
                 'backgroundColor' => [

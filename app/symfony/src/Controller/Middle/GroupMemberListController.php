@@ -18,7 +18,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Symfony\UX\Chartjs\Builder\ChartBuilderInterface;
 
-#[Route('/middle/group-member-list', name: 'app_middle_group-member-list_')]
+#[Route('/middle/group-member-list/{_locale}', name: 'app_middle_group-member-list_')]
 #[IsGranted('VIEW_ENTITE')]
 final class GroupMemberListController extends AbstractController
 {
