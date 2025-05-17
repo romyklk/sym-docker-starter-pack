@@ -1,8 +1,9 @@
+{% trans_default_domain 'worship' %}
 {% extends 'base_app.html.twig' %}
 
 {% block title %}
 {{ worship.name }}
-- Détail du culte
+{{ 'app.worship.common.worship_details'|trans }}
 {% endblock %}
 
 {% block content %}
@@ -10,7 +11,7 @@
     <a href="{{ path('app_middle_user_profil_account', {id: member.id}) }}"
         class="worship-detail-profil__back-btn bg-primary">
         <i class="fas fa-arrow-left"></i>
-        <span>Retour au tableau de bord</span>
+        <span>{{ 'app.worship.common.back'|trans }}</span>
     </a>
 </div>
 <div class="worship-detail-profil">
@@ -38,7 +39,7 @@
                         {{ worship.endDate|date('d F Y') }}
                         {% endif %}
                         {% else %}
-                        Date à confirmer
+                        {{ 'app.worship.common.date_unconfirmed'|trans }}
                         {% endif %}
                     </div>
 
@@ -54,23 +55,23 @@
                     {% if worship.startDate and worship.startDate > date() %}
                     <div class="worship-detail-profil__status-badge worship-detail-profil__status-badge--upcoming">
                         <i class="fas fa-clock"></i>
-                        <span>À venir</span>
+                        <span>{{ 'app.status.cooming'|trans }}</span>
                     </div>
                     {% elseif worship.endDate and worship.endDate < date() %} <div
                         class="worship-detail-profil__status-badge worship-detail-profil__status-badge--past">
                         <i class="fas fa-check-circle"></i>
-                        <span>Terminé</span>
+                        <span>{{ 'app.worship.status.finished'|trans }}</span>
                 </div>
                 {% elseif worship.startDate and worship.startDate <= date() and worship.endDate and worship.endDate >=
                     date() %}
                     <div class="worship-detail-profil__status-badge worship-detail-profil__status-badge--ongoing">
                         <i class="fas fa-play-circle"></i>
-                        <span>En cours</span>
+                        <span>{{ 'app/worship.status.in_progress'|trans }}</span>
                     </div>
                     {% else %}
                     <div class="worship-detail-profil__status-badge worship-detail-profil__status-badge--unknown">
                         <i class="fas fa-question-circle"></i>
-                        <span>Non planifié</span>
+                        <span>{{ 'app.worship.status.unplanned'|trans }}</span>
                     </div>
                     {% endif %}
             </div>
@@ -87,8 +88,8 @@
                         <i class="fas fa-calendar-day"></i>
                     </div>
                     <div class="worship-detail-profil__schedule-info">
-                        <h5>Date de début</h5>
-                        <p>{{ worship.startDate ? worship.startDate|date('d F Y') : 'Non définie' }}</p>
+                        <h5>{{ 'app.worship.common.date_start'|trans }}</h5>
+                        <p>{{ worship.startDate ? worship.startDate|date('d F Y') : 'app.worship.common.undefined'|trans }}</p>
                     </div>
                 </div>
             </div>
@@ -98,8 +99,8 @@
                         <i class="fas fa-clock"></i>
                     </div>
                     <div class="worship-detail-profil__schedule-info">
-                        <h5>Heure de début</h5>
-                        <p>{{ worship.startDate ? worship.startDate|date('H:i') : 'Non définie' }}</p>
+                        <h5> {{ 'app.worship.common.time_start'|trans }} </h5>
+                        <p>{{ worship.startDate ? worship.startDate|date('H:i') : 'app.worship.common.undefined'|trans }}</p>
                     </div>
                 </div>
             </div>
@@ -109,8 +110,8 @@
                         <i class="fas fa-calendar-check"></i>
                     </div>
                     <div class="worship-detail-profil__schedule-info">
-                        <h5>Date de fin</h5>
-                        <p>{{ worship.endDate ? worship.endDate|date('d F Y') : 'Non définie' }}</p>
+                        <h5>{{ 'app.worship.common.date_end'|trans }}</h5>
+                        <p>{{ worship.endDate ? worship.endDate|date('d F Y') : 'app.worship.common.undefined'|trans }}</p>
                     </div>
                 </div>
             </div>
@@ -120,8 +121,8 @@
                         <i class="fas fa-hourglass-end"></i>
                     </div>
                     <div class="worship-detail-profil__schedule-info">
-                        <h5>Heure de fin</h5>
-                        <p>{{ worship.endDate ? worship.endDate|date('H:i') : 'Non définie' }}</p>
+                        <h5> {{ 'app.worship.common.time_end'|trans }} </h5>
+                        <p>{{ worship.endDate ? worship.endDate|date('H:i') : 'app.worship.common.undefined'|trans }}</p>
                     </div>
                 </div>
             </div>
@@ -135,7 +136,7 @@
                 <div class="col-md-12">
                     <div class="worship-detail-profil__card worship-detail-profil__speakers">
                         <div class="worship-detail-profil__card-header">
-                            <h3><i class="fas fa-microphone"></i> Intervenants</h3>
+                            <h3><i class="fas fa-microphone"></i> {{ 'app.worship.common.speakers'|trans }} </h3>
                         </div>
                         <div class="worship-detail-profil__card-body">
                             <div class="row">
@@ -154,7 +155,7 @@
                                         </div>
                                         <div class="worship-detail-profil__person-info">
                                             <h4>{{ worship.speaker }}</h4>
-                                            <span class="worship-detail-profil__person-role">Orateur</span>
+                                            <span class="worship-detail-profil__person-role">{{ 'app.worship.common.driver'|trans }}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -175,7 +176,7 @@
                                         </div>
                                         <div class="worship-detail-profil__person-info">
                                             <h4>{{ worship.leader }}</h4>
-                                            <span class="worship-detail-profil__person-role">Dirigeant</span>
+                                            <span class="worship-detail-profil__person-role">{{ 'app.worship.common.host'|trans }}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -185,7 +186,7 @@
                                 <div class="col-12">
                                     <div class="worship-detail-profil__empty-state">
                                         <i class="fas fa-user-slash"></i>
-                                        <p>Aucun intervenant défini pour ce culte</p>
+                                        <p>{{ 'app.worship.common.not_speakers'|trans }}</p>
                                     </div>
                                 </div>
                                 {% endif %}
@@ -199,7 +200,7 @@
                 <div class="col-md-12">
                     <div class="worship-detail-profil__card">
                         <div class="worship-detail-profil__card-header">
-                            <h3><i class="fas fa-align-left"></i> Description</h3>
+                            <h3><i class="fas fa-align-left"></i>{{ 'app.worship.common.description'|trans }}</h3>
                         </div>
                         <div class="worship-detail-profil__card-body">
                             <div class="worship-detail-profil__description">
@@ -214,7 +215,7 @@
                 <div class="col-md-12">
                     <div class="worship-detail-profil__card">
                         <div class="worship-detail-profil__card-header">
-                            <h3><i class="fas fa-bookmark"></i> Thématique</h3>
+                            <h3><i class="fas fa-bookmark"></i>{{ 'app.worship.common.theme'|trans }}</h3>
                         </div>
                         <div class="worship-detail-profil__card-body">
                             <div class="row">
@@ -223,7 +224,7 @@
                                     <div class="worship-detail-profil__info-item">
                                         <div class="worship-detail-profil__info-label">
                                             <i class="fas fa-bookmark"></i>
-                                            <span>Thème principal</span>
+                                            <span>{{ 'app.worship.common.main_theme'|trans }}</span>
                                         </div>
                                         <div class="worship-detail-profil__info-value">{{ worship.theme }}</div>
                                     </div>
@@ -235,7 +236,7 @@
                                     <div class="worship-detail-profil__info-item">
                                         <div class="worship-detail-profil__info-label">
                                             <i class="fas fa-tags"></i>
-                                            <span>Sous-thème</span>
+                                            <span>{{ 'app.worship.common.sub_theme'|trans }}</span>
                                         </div>
                                         <div class="worship-detail-profil__info-value">{{ worship.subtheme }}</div>
                                     </div>
@@ -246,7 +247,7 @@
                                 <div class="col-12">
                                     <div class="worship-detail-profil__empty-state">
                                         <i class="fas fa-bookmark"></i>
-                                        <p>Aucune thématique définie</p>
+                                        <p>{{ 'app.worship.common.not_theme'|trans }}</p>
                                     </div>
                                 </div>
                                 {% endif %}
@@ -259,7 +260,7 @@
                 <div class="col-md-12">
                     <div class="worship-detail-profil__card">
                         <div class="worship-detail-profil__card-header">
-                            <h3><i class="fas fa-info-circle"></i> Informations générales</h3>
+                            <h3><i class="fas fa-info-circle"></i>{{ 'app.main_infos.title'|trans }}</h3>
                         </div>
                         <div class="worship-detail-profil__card-body">
                             <div class="row">
@@ -267,10 +268,10 @@
                                     <div class="worship-detail-profil__info-item">
                                         <div class="worship-detail-profil__info-label">
                                             <i class="fas fa-building"></i>
-                                            <span>Entité</span>
+                                            <span>{{ 'app.main_infos.church'|trans }}</span>
                                         </div>
                                         <div class="worship-detail-profil__info-value">
-                                            {{ worship.entity ? worship.entity.name : 'Non définie' }}
+                                            {{ worship.entity ? worship.entity.name : 'app.worship.common.undefined'|trans }}
                                         </div>
                                     </div>
                                 </div>
@@ -280,12 +281,12 @@
                                     <div class="worship-detail-profil__info-item">
                                         <div class="worship-detail-profil__info-label">
                                             <i class="fas fa-users"></i>
-                                            <span>Participants estimés</span>
+                                            <span> {{ 'app.main_infos.estemated_participant'|trans }} </span>
                                         </div>
                                         <div class="worship-detail-profil__info-value">
                                             <span class="worship-detail-profil__badge">{{ worship.estimatedMembers
                                                 }}</span>
-                                            personnes
+                                            {{ 'app.worship.common.peoples'|trans }}
                                         </div>
                                     </div>
                                 </div>
@@ -296,10 +297,10 @@
                                     <div class="worship-detail-profil__info-item">
                                         <div class="worship-detail-profil__info-label">
                                             <i class="fas fa-church"></i>
-                                            <span>Organisation</span>
+                                            <span> {{ 'app.main_infos.organisation'|trans }} </span>
                                         </div>
                                         <div class="worship-detail-profil__info-value">
-                                            {{ worship.entity.organization.name ? worship.entity.organization.name : 'Non définie' }}
+                                            {{ worship.entity.organization.name ? worship.entity.organization.name : 'app.worship.common.undefined'|trans }}
                                         </div>
                                     </div>
                                 </div>
@@ -317,7 +318,7 @@
                         <div class="worship-detail-profil__card-header">
                             <h3>
                                 <i class="fas fa-user-plus"></i>
-                                Invités <span class="worship-detail-profil__counter">{{ worship.invites|length }}</span>
+                                {{ 'app.block_guests.guest'|trans }}<span class="worship-detail-profil__counter">{{ worship.invites|length }}</span>
                             </h3>
                         </div>
                         <div class="worship-detail-profil__card-body">
@@ -325,10 +326,10 @@
                                 <table class="worship-detail-profil__table">
                                     <thead>
                                         <tr>
-                                            <th>Nom</th>
-                                            <th>Prénom</th>
-                                            <th>Email</th>
-                                            <th>Téléphone</th>
+                                            <th>{{ 'app.worship.common.last_name'|trans }}</th>
+                                            <th>{{ 'app.worship.common.first_name'|trans }}</th>
+                                            <th>{{ 'app.worship.common.email'|trans }}</th>
+                                            <th>{{ 'app.worship.common.phone'|trans }}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -355,7 +356,7 @@
                         <div class="worship-detail-profil__card-header">
                             <h3>
                                 <i class="fas fa-user-check"></i>
-                                Nouveaux membres <span class="worship-detail-profil__counter">{{
+                                {{ 'app.worship.common.new_member'|trans }} <span class="worship-detail-profil__counter">{{
                                     worship.newMembers|length
                                     }}</span>
                             </h3>
@@ -365,10 +366,10 @@
                                 <table class="worship-detail-profil__table">
                                     <thead>
                                         <tr>
-                                            <th>Nom</th>
-                                            <th>Prénom</th>
-                                            <th>Email</th>
-                                            <th>Téléphone</th>
+                                            <th>{{ 'app.worship.common.last_name'|trans }}</th>
+                                            <th>{{ 'app.worship.common.first_name'|trans }}</th>
+                                            <th>{{ 'app.worship.common.email'|trans }}</th>
+                                            <th>{{ 'app.worship.common.phone'|trans }}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -395,7 +396,7 @@
                         <div class="worship-detail-profil__card-header">
                             <h3>
                                 <i class="fas fa-hand-holding-heart"></i>
-                                Dons <span class="worship-detail-profil__counter">{{ worship.donations|length }}</span>
+                                {{ 'app.donation_block.title'|trans }}<span class="worship-detail-profil__counter">{{ worship.donations|length }}</span>
                             </h3>
                         </div>
                         <div class="worship-detail-profil__card-body">
@@ -403,11 +404,11 @@
                                 <table class="worship-detail-profil__table">
                                     <thead>
                                         <tr>
-                                            <th>Montant</th>
-                                            <th>Donateur</th>
-                                            <th>Méthode</th>
-                                            <th>Date</th>
-                                            <th>Statut</th>
+                                            <th>{{ 'app.donation_block.rising'|trans }}</th>
+                                            <th>{{ 'app.donation_block.donor'|trans }}</th>
+                                            <th>{{ 'app.donation_block.method'|trans }}</th>
+                                            <th>{{ 'app.worship.common.date'|trans }}</th>
+                                            <th>{{ 'app.worship.common.status'|trans }}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -418,16 +419,16 @@
                                                 {% if donation.name %}
                                                 {{ donation.name }}
                                                 {% else %}
-                                                Anonyme
+                                                {{ 'app.worship.common.anonymous'|trans }}
                                                 {% endif %}
                                             </td>
-                                            <td>{{ donation.typeOperation ? donation.typeOperation.value : 'Non défini'
+                                            <td>{{ donation.typeOperation ? donation.typeOperation.value : 'app.worship.common.undefined'|trans
                                                 }}</td>
                                             <td>{{ donation.createdAt ? donation.createdAt|date('d/m/Y') : '' }}</td>
                                             <td>
                                                 <span
-                                                    class="worship-detail-profil__status-pill worship-detail-profil__status-pill--{{ donation.typeDonation ? donation.typeDonation.name|lower : 'pending' }}">
-                                                    {{ donation.typeDonation ? donation.typeDonation.name : 'En attente'
+                                                    class="worship-detail-profil__status-pill worship-detail-profil__status-pill--{{ donation.typeDonation ? donation.typeDonation.name|lower : 'app.status.pending'|trans }}">
+                                                    {{ donation.typeDonation ? donation.typeDonation.name : 'app.status.pending'|trans
                                                     }}
                                                 </span>
                                             </td>
@@ -449,7 +450,7 @@
                 <div class="worship-detail-profil__sidebar-section">
                     <div class="worship-detail-profil__sidebar-header">
                         <i class="fas fa-chart-pie "></i>
-                        <h3>Résumé du culte</h3>
+                        <h3>{{ 'app.side_bar.title'|trans }}</h3>
                     </div>
                     <div class="worship-detail-profil__sidebar-content">
                         <div class="worship-detail-profil__summary-item">
@@ -458,12 +459,12 @@
                                 <i class="fas fa-calendar-alt"></i>
                             </div>
                             <div class="worship-detail-profil__summary-info">
-                                <h4>Date</h4>
+                                <h4> {{ 'app.worship.common.date'|trans }}</h4>
                                 <p>
                                     {% if worship.startDate %}
                                     {{ worship.startDate|date('d F Y') }}
                                     {% else %}
-                                    Non définie
+                                   {{ 'app.worship.common.undefined'|trans }}
                                     {% endif %}
                                 </p>
                             </div>
@@ -474,13 +475,13 @@
                                 <i class="fas fa-clock"></i>
                             </div>
                             <div class="worship-detail-profil__summary-info">
-                                <h4>Durée</h4>
+                                <h4>{{ 'app.side_bar.duration'|trans }}</h4>
                                 <p>
                                     {% if worship.startDate and worship.endDate %}
                                     {{ ((worship.endDate|date('U') - worship.startDate|date('U')) / 3600)|round(1,
-                                    'floor') }} heures
+                                    'floor') }} {{ 'app.worship.common.min_time'|trans }}
                                     {% else %}
-                                    Non définie
+                                     {{ 'app.worship.common.undefined'|trans }}
                                     {% endif %}
                                 </p>
                             </div>
@@ -492,8 +493,8 @@
                                 <i class="fas fa-users"></i>
                             </div>
                             <div class="worship-detail-profil__summary-info">
-                                <h4>Participants</h4>
-                                <p>{{ worship.estimatedMembers }} personnes</p>
+                                <h4>{{ 'app.worship.participants'|trans }}</h4>
+                                <p>{{ worship.estimatedMembers }} {{ 'app.worship..common.min_peoples'|trans }}</p>
                             </div>
                         </div>
                         {% endif %}
@@ -505,8 +506,8 @@
                                 <i class="fas fa-user-plus"></i>
                             </div>
                             <div class="worship-detail-profil__summary-info">
-                                <h4>Invités</h4>
-                                <p>{{ worship.invites|length }} personnes</p>
+                                <h4>{{ 'app.block_guests.guest'|trans }}</h4>
+                                <p>{{ worship.invites|length }} {{ 'app.worship.common.min_peoples'|trans }}</p>
                             </div>
                         </div>
                         {% endif %}
@@ -517,7 +518,7 @@
                                 <i class="fas fa-hand-holding-heart"></i>
                             </div>
                             <div class="worship-detail-profil__summary-info">
-                                <h4>Dons</h4>
+                                <h4> {{ 'app.donation_block.title'|trans }} </h4>
                                 <p>
                                     {% set totalDonations = 0 %}
                                     {% for donation in worship.donations %}
@@ -535,7 +536,7 @@
                 <div class="worship-detail-profil__sidebar-section">
                     <div class="worship-detail-profil__sidebar-header">
                         <i class="fas fa-microphone-alt"></i>
-                        <h3>Intervenants principaux</h3>
+                        <h3> {{ 'app.worship.common.main_speakers'|trans }} </h3>
                     </div>
                     <div class="worship-detail-profil__sidebar-content">
                         {% if worship.speaker %}
@@ -552,7 +553,7 @@
                             </div>
                             <div class="worship-detail-profil__sidebar-person-info">
                                 <h4>{{ worship.speaker }}</h4>
-                                <span>Orateur principal</span>
+                                <span>{{ 'app.worship.common.main_host'|trans }}</span>
                             </div>
                         </div>
                         {% endif %}
@@ -571,7 +572,7 @@
                             </div>
                             <div class="worship-detail-profil__sidebar-person-info">
                                 <h4>{{ worship.leader }}</h4>
-                                <span>Dirigeant du culte</span>
+                                <span>{{ 'app.worship.common.leader_worship'|trans }}</span>
                             </div>
                         </div>
                         {% endif %}
