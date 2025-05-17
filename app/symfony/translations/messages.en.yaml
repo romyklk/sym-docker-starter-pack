@@ -1216,6 +1216,7 @@ app:
             title: "Groups"
             table_header:
                 member: "Member List"
+            # Statistics are defined further down in the file
             upload_picture:
                 success: "Member picture uploaded successfully"
                 error: "Error uploading member picture"
@@ -1438,3 +1439,50 @@ operation:
 
 legal:
     footer_text: "All rights reserved."
+
+tags:
+    default: "Default"
+    priere: "Prayer"
+    jeune: "Fasting"
+    reunion: "Meeting"
+    formation: "Training"
+    sortie: "Outing"
+    voyage: "Travel"
+    conference: "Conference"
+    fete: "Celebration"
+    anniversaire: "Birthday"
+    mariage: "Wedding"
+    deces: "Death"
+    naissance: "Birth"
+    bapteme: "Baptism"
+    premier-communion: "First Communion"
+    confirmation: "Confirmation"
+    ordination: "Ordination"
+    profesion-religieuse: "Religious Profession"
+    reconciliation: "Reconciliation"
+    malade: "Visiting the Sick"
+    deuil: "Mourning"
+    remerciement: "Thanksgiving"
+    pardon: "Forgiveness"
+
+# Translations for months
+months:
+    january: "January"
+    february: "February"
+    march: "March"
+    april: "April"
+    may: "May"
+    june: "June"
+    july: "July"
+    august: "August"
+    september: "September"
+    october: "October"
+    november: "November"
+    december: "December"
+
+# Translations for charts
+charts:
+    member_growth: "Member Growth"
+    gender:
+        men: "Men"
+        women: "Women"

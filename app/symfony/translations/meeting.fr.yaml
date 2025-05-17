@@ -27,6 +27,7 @@ app:
       message: "Message"
       see_all: "Voir tous"
       delete: "Supprimer"
+      limited: "Limité"
       not_found: "Aucune disponibilité trouvée !"
       title_add: "Ajouter une disponibilité"
       not_meeting: "Aucune réunion trouvée"
@@ -42,6 +43,7 @@ app:
       confirm: "Confirmer"
       update: "Mettre à jour"
       description: "Description"
+      no_event_description: "Aucune description disponible pour cet événement."
       color: "Couleur"
       church: "Église"
       created_by: "Crée par "
@@ -63,7 +65,8 @@ app:
       participant: "Participant"
       subject: "Sujet"
       cancel_booking: "Annuler la réservation"
-      
+      booking_confirmed: "Réservation confirmée"
+
 
     tab_component:
       title: "Disponibilités"
@@ -159,10 +162,13 @@ app:
       limit: "Limité à: "
       participants: "Participant(s)"
       confirmed: "À confirmer"
+      event_completed: "Evénement complet"
+      date_not_confirmed: "Date à confirmer"
       add_calendar: "Ajouter à mon calendrier"
       to_book: "Réserver votre place"
       exist: "Réservation existante"
       see_book: "Voir ma réservation"
+      see_another_event: "Voir d'autres événements<"
       your_infos: "Vos informations"
       confirm: "Confirmer ma réservation"
       book_details: "Détails de la réservation"
@@ -220,5 +226,22 @@ app:
         message: "Êtes-vous sûr de vouloir archiver cette réunion annulée ?"
         warning: "Cette action est irréversible. La réunion sera déplacée dans les archives."
 
-        
+    dashboard: 
+      common: 
+        my_booking: "Mes réservtions" 
+        dash: "Tableau de bord"
+        not_localisation: "Aucune localisation"
+        activity: "Activité"
+        setings: "Réglages"
+        next_meeting: "Vos prochains rendez-vous"
+        see_all_meeting: "Voir tous mes rendez-vous"
+        next_event: "Événements à venir"
+        event_month: "Événements à venir ce mois"
+        unread_message: "Messages non lus"
+      message: 
+        not_meeting: "Vous n'avez aucun rendez-vous"
+        not_event_month: "Aucun événement prévu ce mois-ci"
+      calendar: 
+        event_title: "Événements"
+
 

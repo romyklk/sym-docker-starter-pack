@@ -1,0 +1,63 @@
+app:
+  worship: 
+    common:
+      worship_details: "| Worship details"
+      back: "Back"
+      date_unconfirmed: "Date to be confirmed"
+      date_start: "Start date"
+      date_end: "End date"
+      min_time: "hours"
+      time_start: "Start time"
+      time_end: "End time"
+      undefined: "Undefined"
+      speakers: "Speakers"
+      main_speakers: "Main speakers"
+      driver: "Worship leader"
+      host: "Speaker"
+      main_host: "Main speaker"
+      not_speakers: "No speakers defined for this worship"
+      description: "Description"
+      theme: "Theme"
+      not_theme: "No theme defined"
+      main_theme: "Main theme"
+      sub_theme: "Sub-theme"
+      min_peoples: "person(s)"
+      last_name: "Last name"
+      first_name: "First name"
+      email: "Email"
+      phone: "Phone"
+      new_member: "New members"
+      date: "Date"
+      status: "Status"
+      anonymous: "Anonymous"
+      participants: "Participant(s)"
+      leader_worship: "Worship leader"
+    photo_message: 
+      main_host: "Main speaker photo"
+      driver: "Worship leader photo"
+
+  status:
+    cooming: "Upcoming"
+    finished: "Finished"
+    in_progress: "In progress"
+    unplanned: "Unplanned"
+    pending: "Pending"
+
+  main_infos: 
+    title: "General information"
+    church: "Church"
+    organisation: "Organization"
+    estemated_participant: "Estimated participants"
+
+  block_guests:
+    guest: "Guests"
+
+  donation_block:
+    title: "Donations"
+    rising: "Amount"
+    donor: "Donor"
+    method: "Method"
+
+  side_bar:
+    title: "Worship summary"
+    duration: "Duration"

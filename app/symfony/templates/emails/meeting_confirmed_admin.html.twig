@@ -1,0 +1,57 @@
+{% extends 'emails/base_email.html.twig' %}
+
+{% block title %}Confirmation d'un rendez-vous{% endblock %}
+
+{% block content %}
+    <h2>Bonjour,</h2>
+
+    <p>Un rendez-vous a été confirmé dans votre système :</p>
+
+    <div class="email-meeting-details">
+        <p><strong>Sujet :</strong> {{ meeting.subject }}</p>
+        <p><strong>Participant :</strong> {{ name }}</p>
+        <p><strong>Email du participant :</strong> {{ recipient_email }}</p>
+
+        {% if meeting.availabilities.first %}
+            <p>
+                <strong>Date :</strong>
+                {{ meeting.availabilities.first.dateStart|date('d/m/Y') }}
+                {% if meeting.availabilities.first.dateStart|date('d/m/Y') != meeting.availabilities.first.dateEnd|date('d/m/Y') %}
+                    au {{ meeting.availabilities.first.dateEnd|date('d/m/Y') }}
+                {% endif %}
+            </p>
+            <p>
+                <strong>Horaire :</strong>
+                {{ meeting.availabilities.first.dateStart|date('H:i') }} à
+                {{ meeting.availabilities.first.dateEnd|date('H:i') }}
+            </p>
+        {% endif %}
+
+        <p><strong>Type :</strong> {{ meeting.type.value }}</p>
+        <p><strong>Mode :</strong> {{ meeting.mode.value }}</p>
+
+        {% if meeting.numberOfPeople %}
+            <p><strong>Nombre de participants :</strong> {{ meeting.numberOfPeople }}</p>
+        {% endif %}
+
+        {% if meeting.description %}
+            <p><strong>Message du participant :</strong></p>
+            <div class="email-meeting-message">
+                {{ meeting.description|nl2br }}
+            </div>
+        {% endif %}
+    </div>
+
+    {% if meeting.mode.value == 'presentiel' %}
+        <p><strong>Mode :</strong> Présentiel</p>
+    {% elseif meeting.mode.value == 'visio' %}
+        <p><strong>Mode :</strong> Visioconférence</p>
+    {% elseif meeting.mode.value == 'telephone' %}
+        <p><strong>Mode :</strong> Téléphone</p>
+    {% endif %}
+
+    <p>Vous pouvez consulter les détails de ce rendez-vous dans votre espace d'administration.</p>
+
+    <p>Cordialement,<br>
+    L'équipe Church Manager</p>
+{% endblock %}

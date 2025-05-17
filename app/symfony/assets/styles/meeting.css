@@ -223,8 +223,9 @@
 }
 
 .meeting-view__action-btn--archive {
-    background: linear-gradient(135deg, #6c757d, #495057);
-    color: white;
+    background: linear-gradient(135deg, #6c757d, #495057) !important;
+    color: white !important;
+    border-radius: 2rem !important;
 }
 
 .meeting-view__action-btn--archive:hover {
