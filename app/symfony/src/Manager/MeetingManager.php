@@ -69,8 +69,27 @@ class MeetingManager extends BaseManager
         return $queryBuilder->getQuery()->getResult();
     }
 
+    /**
+     * Initialise les données d'un rendez-vous à partir d'un utilisateur.
+     */
+    public function initializeMeetingFromUser(Meeting $meeting, User $user): Meeting
+    {
+        $meeting->setGender($user->getGender());
+        $meeting->setFirstName($user->getFirstName());
+        $meeting->setLastName($user->getLastName());
+        $meeting->setEmail($user->getEmail());
+        $meeting->setPhone($user->getPhone());
+
+        return $meeting;
+    }
+
     public function create(Meeting $meeting): void
     {
+        // Définir le statut par défaut si non spécifié
+        if (null === $meeting->getStatus()) {
+            $meeting->setStatus(MeetingStatusEnum::PENDING);
+        }
+
         $this->entityManager->persist($meeting);
         $this->entityManager->flush();
 

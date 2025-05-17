@@ -302,7 +302,8 @@
                                     </h4>
                                     <p>{{ formMessage.content }}</p>
                                     {% if formMessage.type == 'info' %}
-                                        <a href="#" class="dashboard__profil-event__message-link">Voir ma réservation</a>
+<a href="{{ path('app_middle_user_profil_account', {id: user.id}) }}" class="dashboard__profil-event__message-link">Voir ma réservation</a>
+
                                     {% elseif formMessage.type == 'danger' %}
                                         <a href="{{ path('app_middle_user_profil_account', {id: user.id}) }}" class="dashboard__profil-event__message-link">Voir d'autres événements</a>
                                     {% endif %}
@@ -314,7 +315,7 @@
                             {{ form_start(form, {attr: {class: 'dashboard__profil-event__form', id: 'meeting-form', 'data-turbo': 'false'}}) }}
                             {{ form_row(form._token) }}
 
-                            <div class="row mb-4" style="display: none;">
+                            <div class="row mb-4 d-none">
                                 <div class="col-12 mb-3">
                                     <h4 class="text-dark fw-bold fs-5 mb-3">Vos informations</h4>
                                 </div>
