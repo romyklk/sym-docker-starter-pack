@@ -8,6 +8,7 @@ use App\Entity\Meeting;
 use App\Entity\User;
 use App\Enum\MeetingStatusEnum;
 use App\Message\MeetingCanceledMessage;
+use App\Message\MeetingConfirmedMessage;
 use App\Message\MeetingCreatedMessage;
 use App\Repository\MeetingRepository;
 use App\Service\FlashMessageService;
@@ -348,6 +349,15 @@ class MeetingManager extends BaseManager
         $meeting->setStatus($status);
         $this->entityManager->persist($meeting);
         $this->entityManager->flush();
+
+        // Dispatch du message pour l'envoi d'email selon le statut
+        if (MeetingStatusEnum::CONFIRMED === $status) {
+            $meetingMessage = new MeetingConfirmedMessage($meeting);
+            $this->messageBus->dispatch($meetingMessage);
+        } elseif (MeetingStatusEnum::CANCELED === $status) {
+            $meetingMessage = new MeetingCanceledMessage($meeting);
+            $this->messageBus->dispatch($meetingMessage);
+        }
 
         // Message de confirmation approprié selon le statut
         $message = match ($status) {
