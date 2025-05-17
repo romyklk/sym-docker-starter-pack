@@ -12,6 +12,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 class UserProfilManager
 {
@@ -20,6 +21,7 @@ class UserProfilManager
         private readonly TokenStorageInterface $tokenStorage,
         private readonly AuthorizationCheckerInterface $authChecker,
         private readonly UserRepository $userRepository,
+        private readonly TranslatorInterface $translator,
     ) {
     }
 
@@ -43,11 +45,13 @@ class UserProfilManager
         $currentUser = $this->getCurrentUser();
 
         if (!$currentUser) {
-            throw new AccessDeniedException('Utilisateur non connecté');
+            throw new AccessDeniedException($this->translator->trans('app.userProfil.flash.error.not_logged_in'));
+            // Message de base : Utilisateur non connecté
         }
 
         if ($currentUser->getId() !== $targetUser->getId() && !$this->authChecker->isGranted('ROLE_ADMIN')) {
-            throw new AccessDeniedException('Vous n\'êtes pas autorisé à modifier cette image de profil');
+            throw new AccessDeniedException($this->translator->trans('app.userProfil.flash.error.not_authorized'));
+            // Message de base : Vous n'êtes pas autorisé à modifier cette image de profil
         }
     }
 
@@ -57,7 +61,8 @@ class UserProfilManager
     public function uploadProfilePicture(User $user, ?UploadedFile $file): void
     {
         if (!$file) {
-            throw new \Exception('Aucun fichier n\'a été téléchargé');
+            throw new \Exception($this->translator->trans('app.userProfil.flash.error.no_file'));
+            // Message de base : Aucun fichier n'a été téléchargé
         }
 
         try {
@@ -67,7 +72,8 @@ class UserProfilManager
             $this->entityManager->flush();
             $user->setPictureFile(null);
         } catch (\Exception $e) {
-            throw new \Exception('Erreur lors de l\'upload de l\'image: '.$e->getMessage());
+            throw new \Exception($this->translator->trans('app.userProfil.flash.error.upload_failed').': '.$e->getMessage());
+            // Message de base : Erreur lors de l\'upload de l\'image: [message d'erreur]
         }
     }
 
