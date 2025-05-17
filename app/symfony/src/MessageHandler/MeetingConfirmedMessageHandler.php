@@ -33,12 +33,12 @@ final class MeetingConfirmedMessageHandler
         // Si le meeting a un email spécifié dans le formulaire
         if ($meeting->getEmail()) {
             $recipientEmail = $meeting->getEmail();
-            $recipientName = $meeting->getFirstName().' '.$meeting->getLastName();
+            $recipientName = $meeting->getMember()->getUserIdentifier();
         }
         // Sinon, si le meeting est associé à un membre
         elseif ($meeting->getMember() && $meeting->getMember()->getEmail()) {
             $recipientEmail = $meeting->getMember()->getEmail();
-            $recipientName = $meeting->getMember()->getFirstName().' '.$meeting->getMember()->getLastName();
+            $recipientName = $meeting->getMember()->getUserIdentifier();
         }
 
         // Si aucun email n'a été trouvé, on ne peut pas envoyer d'email

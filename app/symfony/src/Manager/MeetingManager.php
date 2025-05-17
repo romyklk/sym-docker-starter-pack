@@ -351,14 +351,15 @@ class MeetingManager extends BaseManager
         $this->entityManager->flush();
 
         // Dispatch du message pour l'envoi d'email selon le statut
-        if (MeetingStatusEnum::CONFIRMED === $status) {
-            $meetingMessage = new MeetingConfirmedMessage($meeting);
-            $this->messageBus->dispatch($meetingMessage);
-        } elseif (MeetingStatusEnum::CANCELED === $status) {
-            $meetingMessage = new MeetingCanceledMessage($meeting);
+        $meetingMessage = match ($status) {
+            MeetingStatusEnum::CONFIRMED => new MeetingConfirmedMessage($meeting),
+            MeetingStatusEnum::CANCELED => new MeetingCanceledMessage($meeting),
+            default => null,
+        };
+
+        if (null !== $meetingMessage) {
             $this->messageBus->dispatch($meetingMessage);
         }
-
         // Message de confirmation approprié selon le statut
         $message = match ($status) {
             MeetingStatusEnum::CONFIRMED => 'La réunion a été confirmée avec succès.',
