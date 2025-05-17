@@ -17,7 +17,7 @@ final class Version20250516UpdateMeetingStatus extends AbstractMigration
     public function up(Schema $schema): void
     {
         // Mettre à jour tous les meetings avec statut in_progress vers pending
-        $this->addSql("UPDATE meeting SET status = 'pending' WHERE status = 'in_progress'");
+        $this->addSql('UPDATE meeting SET status = \'pending\' WHERE status = \'in_progress\'');
     }
 
     public function down(Schema $schema): void
