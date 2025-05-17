@@ -166,7 +166,7 @@ class MeetingRepository extends ServiceEntityRepository
      */
     public function getUserMeetingForAvailability(User $user, Availability $availability): ?Meeting
     {
-        try {
+
             return $this->createQueryBuilder('m')
                 ->innerJoin('m.availabilities', 'a')
                 ->where('a.id = :availabilityId')
@@ -175,9 +175,6 @@ class MeetingRepository extends ServiceEntityRepository
                 ->setParameter('userId', $user->getId())
                 ->getQuery()
                 ->getOneOrNullResult();
-        } catch (\Exception $e) {
-            return null;
-        }
     }
 
     /**
