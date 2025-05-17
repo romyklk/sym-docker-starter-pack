@@ -17,7 +17,7 @@
 
         <div class="meeting-view__actions">
             {% set canUpdate = meeting.availabilities.first and meeting.availabilities.first.dateEnd > 'now'|date('Y-m-d H:i:s') %}
-            
+
             {# Réunions en attente #}
             {% if meeting.status.value == 'pending' %}
                 {% if canUpdate %}

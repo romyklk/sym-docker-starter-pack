@@ -72,7 +72,7 @@ class MeetingManager extends BaseManager
     public function create(Meeting $meeting): void
     {
         $meeting->setStatus(MeetingStatusEnum::PENDING);
-        
+
         $this->entityManager->persist($meeting);
         $this->entityManager->flush();
 
