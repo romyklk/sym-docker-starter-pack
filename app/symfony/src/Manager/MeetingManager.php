@@ -85,11 +85,6 @@ class MeetingManager extends BaseManager
 
     public function create(Meeting $meeting): void
     {
-        // Définir le statut par défaut si non spécifié
-        if (null === $meeting->getStatus()) {
-            $meeting->setStatus(MeetingStatusEnum::PENDING);
-        }
-
         $this->entityManager->persist($meeting);
         $this->entityManager->flush();
 
