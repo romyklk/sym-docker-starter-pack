@@ -43,7 +43,7 @@
                     </div>
                 {% else %}
                     <div class="dashboard__welcome-avatar" data-controller="profile-image" data-upload-url="{{ path('app_middle_user_profil_upload_picture', {id: app.user.id}) }}">
-                        <img src="{{ show_avatar(app.user) }}" alt="{{ app.user.firstName }} {{ app.user.lastName }}" class="dashboard__avatar-img" data-profile-image-target="avatar">
+                        <img src="{{ show_avatar(app.user) }}" alt="{{ app.user.userIdentifier }}" class="dashboard__avatar-img" data-profile-image-target="avatar">
                         <div class="dashboard__avatar-edit" data-action="click->profile-image#triggerFileUpload">
                             <i class="fa-solid fa-camera"></i>
                         </div>
