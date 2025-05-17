@@ -1,147 +1,165 @@
 {% trans_default_domain 'meeting' %}
 {% extends 'base_app.html.twig' %}
 
-{% block title %}{{ 'app.availability.view.meeting_details'|trans }}{% endblock %}
+{% block title %}
+    {{ 'app.availability.view.meeting_details'|trans }}
+{% endblock %}
 
 {% block content %}
-<div class="row">
-    {{ include('layouts/_flash_messages.html.twig') }}
-</div>
-<div class="meeting-view">
-    <!-- En-tête avec statut et actions -->
-    <div class="meeting-view__header">
-        <div class="meeting-view__back">
-            <a href="{{ path('app_middle_meeting_list') }}" class="meeting-view__back-btn">
-                <i class="fas fa-arrow-left"></i> {{ 'app.availability.common.back'|trans }}
-            </a>
-        </div>
-
-        <div class="meeting-view__actions">
-            {% if meeting.status.value == 'pending' %}
-            <!-- Vérifier si la date de fin n'est pas passée -->
-            {% set canUpdate = meeting.availabilities.first and meeting.availabilities.first.dateEnd > 'now'|date('Y-m-d H:i:s') %}
-
-            {% if canUpdate %}
-            <div class="meeting-actions">
-                <!-- Bouton de confirmation avec SuccessAlertModal -->
-                {{ component('SuccessAlertModal', {
-                    title: 'app.availability.view.meeting_confirmed'|trans,
-                    message: 'app.availability.view.meeting_confirmed_message'|trans,
-                    detailMessage: 'app.availability.view.meeting_email_message'|trans,
-                    confirmUrl: path('app_middle_meeting_update_status', {id: meeting.id}),
-                    confirmButtonText: 'app.availability.common.confirm'|trans,
-                    cancelButtonText: 'app.availability.common.cancel'|trans,
-                    buttonText: '<i class="fas fa-check-circle"></i> Confirmer',
-                    buttonClass: 'meeting-view__action-btn meeting-view__action-btn--confirm',
-                    tokenName: 'status_token',
-                    tokenValue: csrf_token('update_status_meeting_' ~ meeting.id),
-                    statusValue: 'confirmed',
-                }) }}
-
-                <!-- Bouton d'annulation avec WarningAlertModal -->
-                {{ component('WarningAlertModal', {
-                    title: 'app.availability.view.modal_canceled.title'|trans,
-                    message: 'Êtes-vous sûr de vouloir annuler cette réunion ?',
-                    detailMessage: 'app.availability.view.modal_canceled.no_canceled'|trans,
-                    confirmUrl: path('app_middle_meeting_update_status', {id: meeting.id}),
-                    confirmButtonText: 'app.availability.view.modal_canceled.message_button'|trans,
-                    cancelButtonText: 'app.availability.common.close'|trans,
-                    buttonText: '<i class="fas fa-times-circle"></i> Annuler',
-                    buttonClass: 'meeting-view__action-btn meeting-view__action-btn--cancel',
-                    tokenName: 'status_token',
-                    tokenValue: csrf_token('update_status_meeting_' ~ meeting.id),
-                    statusValue: 'canceled',
-                }) }}
-            </div>
-            {% else %}
-            <div class="alert alert-warning">
-              {{ 'app.availability.view.modal_canceled.alert'|trans }}
-            </div>
-            {% endif %}
-            {% endif %}
-
-            {% if meeting.status.value == 'confirmed' or meeting.status.value == 'in_progress' %}
-            <!-- Utilisation du composant WarningAlertModal pour annuler -->
-            {{ component('WarningAlertModal', {
-            title: 'app.availability.view.modal_canceled.title'|trans,
-            message: 'app.availability.view.modal_canceled.message'|trans,
-            detailMessage: 'app.availability.view.modal_canceled.details_message'|trans,
-            confirmUrl: path('app_middle_meeting_update_status', {id: meeting.id}),
-            confirmButtonText: 'app.availability.view.modal_canceled.button_confirm'|trans,
-            buttonText: 'app.availability.common.cancel'|trans,
-            buttonClass: 'meeting-view__action-btn meeting-view__action-btn--cancel',
-            tokenName: 'status_token',
-            tokenValue: csrf_token('update_status_meeting_' ~ meeting.id),
-            type: 'cancel',
-            statusValue: 'canceled',
-            }) }}
-            {% endif %}
-
-            {% if meeting.status.value == 'canceled' %}
-            <!-- Utilisation du composant SuccessInfoModal pour archiver -->
-            {{ component('SuccessInfoModal', {
-            title: 'app.availability.common.archived_meeting'|trans,
-            message: 'app.availability.view.modal_archived.message'|trans,
-            detailMessage: 'app.availability.view.modal_archived.warning'|trans,
-            confirmUrl: path('app_middle_meeting_archive', {id: meeting.id}),
-            confirmButtonText: 'app.availability.common.archived'|trans,
-            buttonText: '<i class="fas fa-archive"></i> Archiver',
-            buttonClass: 'meeting-view__action-btn meeting-view__action-btn--archive',
-            tokenName: 'archive_token',
-            tokenValue: csrf_token('archive_meeting_' ~ meeting.id),
-            type: 'archive',
-            }) }}
-            {% endif %}
-        </div>
+    <div class="row">
+        {{ include('layouts/_flash_messages.html.twig') }}
     </div>
-
-    <!-- Carte principale d'informations -->
-    <div class="meeting-view__card meeting-view__main-card">
-        <div class="meeting-view__hero">
-            <div class="meeting-view__date-icon">
-                <div class="meeting-view__date-month">{{ meeting.createdAt|date('M')|upper }}</div>
-                <div class="meeting-view__date-day">{{ meeting.createdAt|date('d') }}</div>
+    <div class="meeting-view">
+        <!-- En-tête avec statut et actions -->
+        <div class="meeting-view__header">
+            <div class="meeting-view__back">
+                <a href="{{ path('app_middle_meeting_list') }}" class="meeting-view__back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                    {{ 'app.availability.common.back'|trans }}
+                </a>
             </div>
 
-            <div class="meeting-view__title-wrapper">
-                <h1 class="meeting-view__title">{{ meeting.subject ? meeting.subject : 'Réunion du ' ~
-                    meeting.createdAt|date('d/m/Y') }}</h1>
-                <div class="meeting-view__meta">
-                    <div class="meeting-view__meta-item">
-                        <i class="fas fa-calendar-alt"></i> {{ meeting.createdAt|date('d/m/Y') }}
-                    </div>
-                    <div class="meeting-view__meta-item">
+            <div class="meeting-view__actions">
+                {% set canUpdate = meeting.availabilities.first and meeting.availabilities.first.dateEnd > 'now'|date('Y-m-d H:i:s') %}
 
-                        <i class="fas fa-clock"></i>
-                        {{ meeting.createdAt|date('H:i') }}
+                {# Réunions en attente #}
+                {% if meeting.status.value == 'pending' %}
+                    {% if canUpdate %}
+                        <div class="meeting-actions">
+                            <!-- Bouton de confirmation avec SuccessAlertModal -->
+                            {{ component('SuccessAlertModal', {
+                            title: 'app.availability.view.meeting_confirmed'|trans,
+                            message: 'app.availability.view.meeting_confirmed_message'|trans,
+                            detailMessage: 'app.availability.view.meeting_email_message'|trans,
+                            confirmUrl: path('app_middle_meeting_update_status', {id: meeting.id}),
+                            confirmButtonText: 'app.availability.common.confirm'|trans,
+                            cancelButtonText: 'app.availability.common.cancel'|trans,
+                            buttonText: '<i class="fas fa-check-circle"></i> Confirmer',
+                            buttonClass: 'meeting-view__action-btn meeting-view__action-btn--confirm',
+                            tokenName: 'status_token',
+                            tokenValue: csrf_token('update_status_meeting_' ~ meeting.id),
+                            statusValue: 'confirmed',
+                        }) }}
+
+                            <!-- Bouton d'annulation avec WarningAlertModal -->
+                            {{ component('WarningAlertModal', {
+                            title: 'Annulation de la réunion',
+                            message: 'Êtes-vous sûr de vouloir annuler cette réunion ?',
+                            detailMessage: 'Cette action ne peut être annulée.',
+                            confirmUrl: path('app_middle_meeting_update_status', {id: meeting.id}),
+                            confirmButtonText: 'Annuler la réunion',
+                            cancelButtonText: 'Fermer',
+                            buttonText: '<i class="fas fa-times-circle"></i> Annuler',
+                            buttonClass: 'meeting-view__action-btn meeting-view__action-btn--cancel',
+                            tokenName: 'status_token',
+                            tokenValue: csrf_token('update_status_meeting_' ~ meeting.id),
+                            statusValue: 'canceled',
+                        }) }}
+                        </div>
+                    {% else %}
+                        <div class="alert alert-warning">
+                            La date de cette réunion est dépassée. Elle ne peut plus être confirmée ou annulée.
+                        </div>
+                    {% endif %}
+                {% endif %}
+
+                {# Réunions confirmées ou en cours #}
+                {% if meeting.status.value == 'confirmed' or meeting.status.value == 'in_progress' %}
+                    {% if canUpdate %}
+                        <div class="meeting-actions">
+                            <!-- Utilisation du composant WarningAlertModal pour annuler -->
+                            {{ component('WarningAlertModal', {
+                            title: 'app.availability.view.modal_canceled.title'|trans,
+                            message: 'app.availability.view.modal_canceled.message'|trans,
+                            detailMessage: 'app.availability.view.modal_canceled.details_message'|trans,
+                            confirmUrl: path('app_middle_meeting_update_status', {id: meeting.id}),
+                            confirmButtonText: 'app.availability.view.modal_canceled.button_confirm'|trans,
+                            buttonText: 'app.availability.common.cancel'|trans,
+                            buttonClass: 'meeting-view__action-btn meeting-view__action-btn--cancel',
+                            tokenName: 'status_token',
+                            tokenValue: csrf_token('update_status_meeting_' ~ meeting.id),
+                            type: 'cancel',
+                            statusValue: 'canceled',
+                        }) }}
+                        </div>
+                    {% else %}
+                        <div class="alert alert-warning">
+                            {{ 'app.availability.view.modal_canceled.alert'|trans }}
+                        </div>
+                    {% endif %}
+                {% endif %}
+
+                {# Réunions annulées #}
+                {% if meeting.status.value == 'canceled' %}
+                    <div class="meeting-actions">
+                        <!-- Utilisation du composant SuccessInfoModal pour archiver -->
+                        {{ component('SuccessInfoModal', {
+                        title: 'app.availability.common.archived_meeting'|trans,
+                        message: 'app.availability.view.modal_archived.message'|trans,
+                        detailMessage: 'app.availability.view.modal_archived.warning'|trans,
+                        confirmUrl: path('app_middle_meeting_archive', {id: meeting.id}),
+                        confirmButtonText: 'app.availability.common.archived'|trans,
+                        buttonText: '<i class="fas fa-archive"></i> Archiver',
+                        buttonClass: 'meeting-view__action-btn meeting-view__action-btn--archive',
+                        tokenName: 'archive_token',
+                        tokenValue: csrf_token('archive_meeting_' ~ meeting.id),
+                        type: 'archive',
+                    }) }}
                     </div>
-                    <div class="meeting-view__meta-item meeting-view__meta-item--type">
-                        <i class="fas fa-tag"></i> {{ meeting.type.value|trans }}
-                    </div>
-                    <div class="meeting-view__meta-item meeting-view__meta-item--mode">
-                        <i class="fas
-                        {% if meeting.mode.value == 'visio' %}
-                            fa-video
-                        {% elseif meeting.mode.value == 'telephone' %}
-                            fa-phone-alt
-                        {% else %}
-                            fa-map-marker-alt
-                        {% endif %}"></i>
-                        {{ meeting.mode.value|trans }}
-                    </div>
-                    <div class="meeting-view__meta-item meeting-view__meta-item--participants">
-                        <i class="fas fa-users"></i> {{ meeting.numberOfPeople }}
-                        {% if meeting.numberOfPeople > 1 %}
+                {% endif %}
+            </div>
+        </div>
+
+<!-- Carte principale d'informations -->
+<div class="meeting-view__card meeting-view__main-card">
+    <div class="meeting-view__hero">
+        <div class="meeting-view__date-icon">
+            <div class="meeting-view__date-month">{{ meeting.createdAt|date('M')|upper }}</div>
+            <div class="meeting-view__date-day">{{ meeting.createdAt|date('d') }}</div>
+        </div>
+
+        <div class="meeting-view__title-wrapper">
+            <h1 class="meeting-view__title">{{ meeting.subject ? meeting.subject : 'Réunion du ' ~
+                    meeting.createdAt|date('d/m/Y') }}</h1>
+            <div class="meeting-view__meta">
+                <div class="meeting-view__meta-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    {{ meeting.createdAt|date('d/m/Y') }}
+                </div>
+                <div class="meeting-view__meta-item">
+
+                    <i class="fas fa-clock"></i>
+                    {{ meeting.createdAt|date('H:i') }}
+                </div>
+                <div class="meeting-view__meta-item meeting-view__meta-item--type">
+                    <i class="fas fa-tag"></i>
+                    {{ meeting.type.value|trans }}
+                </div>
+                <div class="meeting-view__meta-item meeting-view__meta-item--mode">
+                    <i class="fas
+                                                                                                {% if meeting.mode.value == 'visio' %}
+                                                                                                    fa-video
+                                                                                                {% elseif meeting.mode.value == 'telephone' %}
+                                                                                                    fa-phone-alt
+                                                                                                {% else %}
+                                                                                                    fa-map-marker-alt
+                                                                                                {% endif %}"></i>
+                    {{ meeting.mode.value|trans }}
+                </div>
+                <div class="meeting-view__meta-item meeting-view__meta-item--participants">
+                    <i class="fas fa-users"></i>
+                    {{ meeting.numberOfPeople }}
+                    {% if meeting.numberOfPeople > 1 %}
                         {{ 'app.availability.common.participants'|trans }}
-                        {% else %}
+                    {% else %}
                         {{ 'app.availability.common.participants'|trans }}
-                        {% endif %}
-                    </div>
+                    {% endif %}
                 </div>
             </div>
         </div>
+    </div>
 
-        {% if meeting.description %}
+    {% if meeting.description %}
         <div class="meeting-view__description">
             <h3 class="meeting-view__section-title">
                 <i class="fas fa-align-left meeting-view__section-icon"></i>
@@ -151,66 +169,68 @@
                 {{ meeting.description|nl2br }}
             </div>
         </div>
-        {% endif %}
-    </div>
+    {% endif %}
+</div>
 
-    <!-- Informations détaillées en cartes -->
-    <div class="meeting-view__cards-grid">
-        <!-- Carte participant -->
-        <div class="meeting-view__card meeting-view__participant-card">
-            <h3 class="meeting-view__section-title">
-                <i class="fas fa-user meeting-view__section-icon"></i>
-                {{ 'app.availability.common.participant'|trans }}
-            </h3>
-            <div class="meeting-view__participant">
-                <div class="meeting-view__participant-avatar">
-                    {% if meeting.gender %}
+<!-- Informations détaillées en cartes -->
+<div
+    class="meeting-view__cards-grid">
+    <!-- Carte participant -->
+    <div class="meeting-view__card meeting-view__participant-card">
+        <h3 class="meeting-view__section-title">
+            <i class="fas fa-user meeting-view__section-icon"></i>
+            {{ 'app.availability.common.participant'|trans }}
+        </h3>
+        <div class="meeting-view__participant">
+            <div class="meeting-view__participant-avatar">
+                {% if meeting.gender %}
                     <i class="fas {% if meeting.gender.value == 'man' %}fa-user{% else %}fa-user-alt{% endif %}"></i>
-                    {% endif %}
-                </div>
-                <div class="meeting-view__participant-details">
-                    <div class="meeting-view__participant-name">{{ meeting.firstName }} {{ meeting.lastName }}</div>
+                {% endif %}
+            </div>
+            <div class="meeting-view__participant-details">
+                <div class="meeting-view__participant-name">{{ meeting.firstName }}
+                    {{ meeting.lastName }}</div>
 
-                    <div class="meeting-view__participant-contacts">
-                        {% if meeting.email %}
+                <div class="meeting-view__participant-contacts">
+                    {% if meeting.email %}
                         <a href="mailto:{{ meeting.email }}" class="meeting-view__contact-link">
                             <i class="fas fa-envelope"></i>
                             <span>{{ meeting.email }}</span>
                         </a>
-                        {% endif %}
+                    {% endif %}
 
-                        {% if meeting.phone %}
+                    {% if meeting.phone %}
                         <a href="tel:{{ meeting.phone }}" class="meeting-view__contact-link">
                             <i class="fas fa-phone"></i>
                             <span>{{ meeting.phone }}</span>
                         </a>
-                        {% endif %}
-                    </div>
+                    {% endif %}
                 </div>
             </div>
         </div>
+    </div>
 
-        <!-- Carte statut -->
-        <div class="meeting-view__card meeting-view__status-card meeting-view__status-card--{{ meeting.status.value }}">
-            <h3 class="meeting-view__section-title meeting-view__section-title--light">
-                <i class="fas fa-info-circle meeting-view__section-icon"></i>
-                {{ 'app.availability.filter.status'|trans }}
-            </h3>
-            <div class="meeting-view__status-info">
-                <div class="meeting-view__status-icon">
-                    <i class="fas
-                    {% if meeting.status.value == 'confirmed' %}fa-check-circle
-                    {% elseif meeting.status.value == 'pending' %}fa-clock
-                    {% elseif meeting.status.value == 'in_progress' %}fa-play-circle
-                    {% elseif meeting.status.value == 'canceled' %}fa-times-circle
-                    {% else %}fa-archive{% endif %}"></i>
-                </div>
-                <div class="meeting-view__status-text">{{ meeting.status.value|trans }}</div>
+    <!-- Carte statut -->
+    <div class="meeting-view__card meeting-view__status-card meeting-view__status-card--{{ meeting.status.value }}">
+        <h3 class="meeting-view__section-title meeting-view__section-title--light">
+            <i class="fas fa-info-circle meeting-view__section-icon"></i>
+            {{ 'app.availability.filter.status'|trans }}
+        </h3>
+        <div class="meeting-view__status-info">
+            <div class="meeting-view__status-icon">
+                <i class="fas
+                                                                                {% if meeting.status.value == 'confirmed' %}fa-check-circle
+                                                                                {% elseif meeting.status.value == 'pending' %}fa-clock
+                                                                                {% elseif meeting.status.value == 'in_progress' %}fa-play-circle
+                                                                                {% elseif meeting.status.value == 'canceled' %}fa-times-circle
+                                                                                {% else %}fa-archive{% endif %}"></i>
             </div>
+            <div class="meeting-view__status-text">{{ meeting.status.value|trans }}</div>
         </div>
+    </div>
 
-        <!-- Carte entité -->
-        {% if meeting.member %}
+    <!-- Carte entité -->
+    {% if meeting.member %}
         <div class="meeting-view__card meeting-view__entity-card">
             <h3 class="meeting-view__section-title">
                 <i class="fas fa-church"></i>
@@ -220,8 +240,8 @@
                 <div class="meeting-view__entity-name">{{ meeting.member.entite }}</div>
             </div>
         </div>
-        {% endif %}
+    {% endif %}
 
-    </div>
+</div>
 </div>
 {% endblock %}

@@ -55,8 +55,8 @@ class Meeting
     #[ORM\Column]
     private ?int $numberOfPeople = null;
 
-    #[ORM\Column(length: 255, nullable: true, enumType: MeetingStatusEnum::class, options: ['default' => 'in_progress'])]
-    private ?MeetingStatusEnum $status = MeetingStatusEnum::IN_PROGRESS;
+    #[ORM\Column(length: 255, nullable: true, enumType: MeetingStatusEnum::class, options: ['default' => 'pending'])]
+    private ?MeetingStatusEnum $status = MeetingStatusEnum::PENDING;
 
     #[ORM\Column(length: 255, nullable: true, enumType: MeetingModeEnum::class, options: ['default' => 'presentiel'])]
     private ?MeetingModeEnum $mode = MeetingModeEnum::PRESENTIEL;
