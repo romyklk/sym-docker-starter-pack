@@ -30,6 +30,7 @@ app:
       limited: "Limité"
       not_found: "Aucune disponibilité trouvée !"
       title_add: "Ajouter une disponibilité"
+      subTitle_add: "Si vous êtes dispo de 12h à 18h, créez plusieurs créneaux selon les plages que vous souhaitez proposer."
       not_meeting: "Aucune réunion trouvée"
       not_booking: "Aucun rendez-vous trouvé"
       cancel: "Annuler"

@@ -30,6 +30,7 @@ app:
       limited: "Limited"
       not_found: "No availability found!"
       title_add: "Add availability"
+      subTitle_add: "If you're available from 12 PM to 6 PM, create multiple time slots based on the periods you want to offer."
       not_meeting: "No meeting found"
       not_booking: "No booking found"
       cancel: "Cancel"
