@@ -34,7 +34,7 @@
         {{ 'app.email_booking.teams'|trans }}
         {% if meeting.entite %}
             {{ meeting.entite.name }}
-            <img src=""{{ absolute_url('assets/img/email/rdv_attente.png') }}" alt="logo eglise">
+            <img src="{{ absolute_url('assets/img/email/rdv_attente.png') }}" alt="logo eglise">
         {% else %}
         {{ 'app.email_bookin.not_church'|trans }}
         {% endif %}
