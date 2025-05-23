@@ -86,30 +86,37 @@ app:
         password: "Mot de passe temporaire"
 
     email_booking:
-        subject: "Prise de rendez-vous" 
-        request_received: "Votre demande de rendez-vous a bien été enregistrée. Elle est actuellement en attente de confirmation"
-        notification: "Vous recevrez une notification dès que votre rendez-vous sera validé."
-        detail: "Récapitulatif"
+        subject: "Demande de rendez-vous" 
+        request_received: "Votre demande de rendez-vous a bien été enregistrée pour la date du "
+        notification: " Elle est actuellement en attente de confirmation. Vous recevrez une notification dès qu'elle sera validée."
+        detail: "Détail du rendez-vous"
         church: "Église:"
         address: "Adresse:"
         city: "Ville:"
         type: "Type:"
-        theme: "Thème:"
-        date_time: "Date et heure:"
-        with: "Avec:"
+        theme: "Sujet:"
+        mode: "Mode"
+        at: "à"
+        sincerely: "Cordialement"
+        teams: "L'équipe"
+        time: "Heure du rendez-vous: "
+        status : "Status"
+        date_time: "Date du rendez-vous: "
+        with: "avec "
+        in: "en"
+        not_church: "Église non définie"
         description: "Description:"
         participant: "Participant(s): "
         question: "Si vous avez la moindre question, n’hésitez pas à contacter votre église directement depuis votre espace personnel Church Manager."
-        note: "Note important"
-        note_user: "Bonjour Pasteur,
-            Je souhaite prendre rendez-vous concernant les préparatifs de mon mariage,
-            car depuis notre dernier rendez-vous, il y a. 1 mois maintnenat les choses
-            ont évolué et nous avons des nouvelles mises à jours auquel j'aimerai faire
-            part à l'église pour la bonne organisation. Lors de ce rendez-vous il est
-            possible que je soit avec mon fiancé mais pas encore sur car la date que je
-            souhaite vous voir il travail et en attendant que sa demande de repos soit accepté.
-            Cordialement"
-        caller: "Demandeur:"
+        note: "Note importante"
+        for: "pour le"
+        moreInfos: "Pour consulter les détails de votre rendez-vous,  accedez votre espace personnel Church Manager."
+
+    email_bookingAdmin: 
+        request_received: "Vous avez reçu une nouvelle demande de rendez-vous de la part de  "
+        notification: "Pour consulter les détails de cette demande de rendez-vous,  accedez votre espace personnel Church Manager."
+        moreInfos: "Merci de traiter les demandes de rendez-vous dans un délai maximum de 24h. Cela permet une meilleure organisation interne et montre aux membres que leur demande est prise en compte rapidement."
+
 
     validation_booking: 
         subject: "Rendez-vous confirmé !"
