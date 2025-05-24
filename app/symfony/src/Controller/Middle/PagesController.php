@@ -42,4 +42,14 @@ final class PagesController extends AbstractController
             'page_content' => $this->translator->trans('app.legal.content'),
         ]);
     }
+
+    #[Route('/about', name: 'app_cookie')]
+    public function about(): Response
+    {
+        return $this->render('about/about.html.twig', [
+            'page_title' => $this->translator->trans('app.about.title'),
+            'heading_text' => $this->translator->trans('app.about.heading'),
+            'page_content' => $this->translator->trans('app.about.content'),
+        ]);
+    }
 }
