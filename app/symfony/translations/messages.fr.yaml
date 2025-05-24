@@ -1,3 +1,35 @@
+ROLE_SUPER_ADMIN: Super Administrateur
+ROLE_ADMIN: Administrateur
+ROLE_USER: Utilisateur
+ROLE_LEADERSHIP: Pasteur principal
+ROLE_COLLABORATEUR: Collaborateur
+ROLE_MANAGER: Manager
+ROLE_MEMBRE: Membre
+ROLE_PASTORAL: Département Pastoral
+ROLE_ADMIN_FINANCE: Administration et Finance
+ROLE_LOUANGE_ADORATION: Louange et Adoration
+ROLE_PROTOCOLE: Accueil et Protocole
+ROLE_INTEGRATION: Intégration
+ROLE_MULTIMEDIA: Multimédia
+ROLE_ENTRETIEN: Entretien et Propreté
+ROLE_SANTE: Santé et Bien-être
+ROLE_AIDE_SOCIALE: Aide Sociale et Bienfaisance
+ROLE_FEMMES: Département des Femmes
+ROLE_HOMMES: Département des Hommes
+ROLE_EVANGELISATION: Évangélisation et Missions
+ROLE_JEUNESSE: Jeunesse
+ROLE_EDUCATION_CHRETIENNE: Éducation Chrétienne
+ROLE_INTERCESSION: Intercession et Prière
+ROLE_ARTS_CULTURE: Arts et Culture
+ROLE_SECURITE: Sécurité et Surveillance
+ROLE_COMMUNICATION: Communication et Presse
+ROLE_JURIDIQUE: Juridique
+ROLE_RESPONSABLE: Responsable
+ROLE_TRADUCTION: Traduction et Interprétation
+ROLE_ENFANTS: Département des Enfants
+ROLE_INFORMATIQUE: Informatique et Réseaux
+ROLE_SENIORS: Seniors / Aînés
+
 app:
     on: "de"
     to: "à"
@@ -16,8 +48,6 @@ app:
     email_greeting:
         morning: "Bonjour"
         evening: "Bonsoir"
-
-
 
     reset_password:
         title: "Réinitialisation de mot de passe"

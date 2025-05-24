@@ -34,73 +34,95 @@
 
 <aside class="left-sidebar sidebar-dark" id="left-sidebar">
     <div id="sidebar" class="sidebar sidebar-with-footer">
-        <!-- Aplication Brand -->
         <div class="app-brand">
             <a href="">
-                <img src="https://api.dicebear.com/9.x/shapes/svg?seed=Andrea" alt="{{ app.user.entite.name }}"
-                    class="church-image">
+                <img src="https://api.dicebear.com/9.x/shapes/svg?seed=Andrea" alt="{{ app.user.entite.name }}" class="church-image">
                 <span class="brand-name">{{ app.user.entite.name }}</span>
             </a>
         </div>
-        <!-- begin sidebar scrollbar -->
         <div class="sidebar-left" data-simplebar style="height: 100%;">
             <!-- sidebar menu -->
             <ul class="nav sidebar-inner" id="sidebar-menu">
-                <li class="{{ app.request.get('_route') starts with 'app_middle_user_dashboard' ? 'active' : '' }}">
-                    <a class="sidenav-item-link" href="{{ path('app_middle_user_dashboard') }}">
-                        <i class="fa-solid fa-gauge ux-icon mr-2"></i>
-                        <span class="nav-text">{{ 'app.dashboard.title'|trans }}</span>
-                    </a>
-                </li>
+                {% if is_granted(constant('App\\Security\\Voter\\AccessVoter::ACCESS_ROLE_LEADERSHIP'), app.user) %}
+                    <li class="{{ app.request.get('_route') starts with 'app_middle_user_dashboard' ? 'active' : '' }}">
+                        <a class="sidenav-item-link" href="{{ path('app_middle_user_dashboard') }}">
+                            <i class="fa-solid fa-gauge ux-icon mr-2"></i>
+                            <span class="nav-text">{{ 'app.dashboard.title'|trans }}</span>
+                        </a>
+                    </li>
+                {% endif %}
 
-                <li class="{{ app.request.get('_route') starts with 'app_middle_member' ? 'active' : '' }}">
-                    <a class="sidenav-item-link" href="{{ path('app_middle_member_list') }}">
-                        <i class="fa-solid fa-users ux-icon mr-2"></i>
-                        <span class="nav-text">{{ 'app.menu.members.title'|trans }}</span>
-                    </a>
-                </li>
-                <li class="{{ app.request.get('_route') starts with 'app_middle_group-member' ? 'active' : '' }}">
-                    <a class="sidenav-item-link" href="{{ path('app_middle_group-member_list') }}">
-                        <i class="fa-solid fa-people-group ux-icon mr-2"></i>
-                        <span class="nav-text">{{ 'app.menu.group.title'|trans }}</span>
-                    </a>
-                </li>
-                <li class="{{ app.request.get('_route') starts with 'app_middle_budget' ? 'active' : '' }}">
-                    <a class="sidenav-item-link" href="{{ path('app_middle_budget_list') }}">
-                        <i class="fa-solid fa-euro-sign ux-icon mr-2"></i>
-                        <span class="nav-text">{{ 'app.menu.budget.title'|trans }}</span>
-                    </a>
-                </li>
-                <li class="{{ app.request.get('_route') starts with 'app_middle_worship' ? 'active' : '' }}">
-                    <a class="sidenav-item-link" href="{{ path('app_middle_worship_index') }}">
-                        <i class="fas fa-church class: 'ux-icon mr-2'"></i>
-                        <span class="nav-text">{{ 'app.menu.worship.title'|trans }}</span>
-                    </a>
-                </li>
-                <li class="{{ app.request.get('_route') starts with 'app_middle_donation' ? 'active' : '' }}">
-                    <a class="sidenav-item-link" href="{{ path('app_middle_donation_index') }}">
-                        <i class="fa fa-hand-holding-heart ux-icon mr-2"></i>
-                        <span class="nav-text">{{ 'app.menu.donation.title'|trans }}</span>
-                    </a>
-                </li>
-                <li class="{{ app.request.get('_route') starts with 'app_middle_invite' ? 'active' : '' }}">
-                    <a class="sidenav-item-link" href="{{ path('app_middle_invite_index') }}">
-                        <i class="fa-solid fa-user-plus ux-icon mr-2"></i>
-                        <span class="nav-text">{{ 'app.menu.invite.title'|trans }}</span>
-                    </a>
-                </li>
-                <li class="{{ app.request.get('_route') starts with 'app_middle_availability' ? 'active' : '' }}">
-                    <a class="sidenav-item-link" href="{{ path('app_middle_availability_index') }}">
-                        <i class="fa-solid fa-calendar-days  ux-icon mr-2"></i>
-                        <span class="nav-text">{{ 'app.menu.availability.title'|trans }}</span>
-                    </a>
-                </li>
-                <li class="{{ app.request.get('_route') starts with 'app_middle_meeting_list' ? 'active' : '' }}">
-                    <a class="sidenav-item-link" href="{{ path('app_middle_meeting_list') }}">
-                        <i class="fa-solid fa-clock ux-icon mr-2"></i>
-                        <span class="nav-text">{{ 'app.menu.meeting.title'|trans }}</span>
-                    </a>
-                </li>
+                {% if is_granted(constant('App\\Security\\Voter\\AccessVoter::ACCESS_ROLE_LEADERSHIP'), app.user) %}
+                    <li class="{{ app.request.get('_route') starts with 'app_middle_member' ? 'active' : '' }}">
+                        <a class="sidenav-item-link" href="{{ path('app_middle_member_list') }}">
+                            <i class="fa-solid fa-users ux-icon mr-2"></i>
+                            <span class="nav-text">{{ 'app.menu.members.title'|trans }}</span>
+                        </a>
+                    </li>
+                {% endif %}
+
+                {% if is_granted(constant('App\\Security\\Voter\\AccessVoter::ACCESS_ROLE_LEADERSHIP'), app.user) %}
+                    <li class="{{ app.request.get('_route') starts with 'app_middle_group-member' ? 'active' : '' }}">
+                        <a class="sidenav-item-link" href="{{ path('app_middle_group-member_list') }}">
+                            <i class="fa-solid fa-people-group ux-icon mr-2"></i>
+                            <span class="nav-text">{{ 'app.menu.group.title'|trans }}</span>
+                        </a>
+                    </li>
+                {% endif %}
+
+                {% if is_granted(constant('App\\Security\\Voter\\AccessVoter::ACCESS_ROLE_LEADERSHIP'), app.user) %}
+                    <li class="{{ app.request.get('_route') starts with 'app_middle_budget' ? 'active' : '' }}">
+                        <a class="sidenav-item-link" href="{{ path('app_middle_budget_list') }}">
+                            <i class="fa-solid fa-euro-sign ux-icon mr-2"></i>
+                            <span class="nav-text">{{ 'app.menu.budget.title'|trans }}</span>
+                        </a>
+                    </li>
+                {% endif %}
+
+                {% if is_granted(constant('App\\Security\\Voter\\AccessVoter::ACCESS_ROLE_LEADERSHIP'), app.user) %}
+                    <li class="{{ app.request.get('_route') starts with 'app_middle_worship' ? 'active' : '' }}">
+                        <a class="sidenav-item-link" href="{{ path('app_middle_worship_index') }}">
+                            <i class="fas fa-church class: 'ux-icon mr-2'"></i>
+                            <span class="nav-text">{{ 'app.menu.worship.title'|trans }}</span>
+                        </a>
+                    </li>
+                {% endif %}
+
+                {% if is_granted(constant('App\\Security\\Voter\\AccessVoter::ACCESS_ROLE_LEADERSHIP'), app.user) %}
+                    <li class="{{ app.request.get('_route') starts with 'app_middle_donation' ? 'active' : '' }}">
+                        <a class="sidenav-item-link" href="{{ path('app_middle_donation_index') }}">
+                            <i class="fa fa-hand-holding-heart ux-icon mr-2"></i>
+                            <span class="nav-text">{{ 'app.menu.donation.title'|trans }}</span>
+                        </a>
+                    </li>
+                {% endif %}
+
+                {% if is_granted(constant('App\\Security\\Voter\\AccessVoter::ACCESS_ROLE_LEADERSHIP'), app.user) %}
+                    <li class="{{ app.request.get('_route') starts with 'app_middle_invite' ? 'active' : '' }}">
+                        <a class="sidenav-item-link" href="{{ path('app_middle_invite_index') }}">
+                            <i class="fa-solid fa-user-plus ux-icon mr-2"></i>
+                            <span class="nav-text">{{ 'app.menu.invite.title'|trans }}</span>
+                        </a>
+                    </li>
+                {% endif %}
+
+                {% if is_granted(constant('App\\Security\\Voter\\AccessVoter::ACCESS_ROLE_LEADERSHIP'), app.user) %}
+                    <li class="{{ app.request.get('_route') starts with 'app_middle_availability' ? 'active' : '' }}">
+                        <a class="sidenav-item-link" href="{{ path('app_middle_availability_index') }}">
+                            <i class="fa-solid fa-calendar-days  ux-icon mr-2"></i>
+                            <span class="nav-text">{{ 'app.menu.availability.title'|trans }}</span>
+                        </a>
+                    </li>
+                {% endif %}
+
+                {% if is_granted(constant('App\\Security\\Voter\\AccessVoter::ACCESS_ROLE_USER'), app.user) %}
+                    <li class="{{ app.request.get('_route') starts with 'app_middle_meeting_list' ? 'active' : '' }}">
+                        <a class="sidenav-item-link" href="{{ path('app_middle_meeting_list') }}">
+                            <i class="fa-solid fa-clock ux-icon mr-2"></i>
+                            <span class="nav-text">{{ 'app.menu.meeting.title'|trans }}</span>
+                        </a>
+                    </li>
+                {% endif %}
             </ul>
         </div>
     </div>

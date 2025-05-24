@@ -1,3 +1,35 @@
+ROLE_SUPER_ADMIN: Super Administrator
+ROLE_ADMIN: Administrator
+ROLE_USER: User
+ROLE_LEADERSHIP: Lead Pastor
+ROLE_COLLABORATEUR: Collaborator
+ROLE_MANAGER: Manager
+ROLE_MEMBRE: Member
+ROLE_PASTORAL: Pastoral Department
+ROLE_ADMIN_FINANCE: Administration and Finance
+ROLE_LOUANGE_ADORATION: Worship and Praise
+ROLE_PROTOCOLE: Welcome and Protocol
+ROLE_INTEGRATION: Integration
+ROLE_MULTIMEDIA: Multimedia
+ROLE_ENTRETIEN: Maintenance and Cleaning
+ROLE_SANTE: Health and Well-being
+ROLE_AIDE_SOCIALE: Social Aid and Charity
+ROLE_FEMMES: Women's Department
+ROLE_HOMMES: Men's Department
+ROLE_EVANGELISATION: Evangelism and Missions
+ROLE_JEUNESSE: Youth
+ROLE_EDUCATION_CHRETIENNE: Christian Education
+ROLE_INTERCESSION: Intercession and Prayer
+ROLE_ARTS_CULTURE: Arts and Culture
+ROLE_SECURITE: Security and Surveillance
+ROLE_COMMUNICATION: Communication and Press
+ROLE_JURIDIQUE: Legal
+ROLE_RESPONSABLE: Leader
+ROLE_TRADUCTION: Translation and Interpretation
+ROLE_ENFANTS: Children's Department
+ROLE_INFORMATIQUE: IT and Networks
+ROLE_SENIORS: Seniors / Elders
+
 app:
     expense:
         form:

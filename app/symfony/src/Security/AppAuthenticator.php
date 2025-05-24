@@ -25,6 +25,7 @@ class AppAuthenticator extends AbstractLoginFormAuthenticator
 
     public const LOGIN_ROUTE = 'app_login';
     public const LOGOUT_ROUTE = 'app_logout';
+    public const ACCOUNT_ROUTE = 'app_middle_user_profil_account';
 
     public function __construct(private readonly UrlGeneratorInterface $urlGenerator)
     {
@@ -64,7 +65,7 @@ class AppAuthenticator extends AbstractLoginFormAuthenticator
             return new RedirectResponse($this->urlGenerator->generate(self::LOGIN_ROUTE));
         }
 
-        return new RedirectResponse($this->urlGenerator->generate('app_middle_user_dashboard'));
+        return new RedirectResponse($this->urlGenerator->generate(self::ACCOUNT_ROUTE));
     }
 
     public function onAuthenticationFailure(Request $request, \Exception $exception): Response

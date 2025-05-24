@@ -7,6 +7,7 @@ use App\Entity\GroupMemberList;
 use App\Entity\User;
 use App\Form\GroupMemberListType;
 use App\Manager\GroupMemberListManager;
+use App\Security\Voter\AccessVoter;
 use Doctrine\ORM\EntityManagerInterface;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -32,14 +33,20 @@ final class GroupMemberListController extends AbstractController
     }
 
     #[Route('/list/{id}/group', name: 'list')]
-    public function list(
-        GroupMember $groupMember,
-        Request $request,
-    ): Response {
+    public function list(GroupMember $groupMember, Request $request, AccessVoter $accessVoter): Response
+    {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
             throw $this->createAccessDeniedException();
         }
+
+        if (!$accessVoter->canViewLeadership($currentUser)) {
+            throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
+        }
+
+        $members = $this->groupMemberListManager->listByGroup($groupMember);
+        $pagination = $this->paginator->paginate($members, $request->query->getInt('page', 1), 6);
+        $stats = $this->groupMemberListManager->getGroupStats($groupMember, $this->chartBuilder);
 
         $form = $this->createForm(GroupMemberListType::class, null, [
             'entite' => $groupMember->getEntite()->getId(),
@@ -47,7 +54,6 @@ final class GroupMemberListController extends AbstractController
         ]);
 
         $form->handleRequest($request);
-
         if ($form->isSubmitted() && $form->isValid()) {
             $selectedMembers = $form->get('member')->getData();
 
@@ -62,16 +68,6 @@ final class GroupMemberListController extends AbstractController
             return $this->redirectToRoute('app_middle_group-member-list_list', ['id' => $groupMember->getId()]);
         }
 
-        $members = $this->groupMemberListManager->listByGroup($groupMember);
-
-        $pagination = $this->paginator->paginate(
-            $members,
-            $request->query->getInt('page', 1),
-            6
-        );
-
-        $stats = $this->groupMemberListManager->getGroupStats($groupMember, $this->chartBuilder);
-
         return $this->render('middle/group-member-list/list.html.twig', [
             'groupMemberLists' => $pagination,
             'groupMember' => $groupMember,
@@ -81,16 +77,34 @@ final class GroupMemberListController extends AbstractController
     }
 
     #[Route('/delete/{id}', name: 'delete')]
-    public function delete(GroupMemberList $groupMemberList): Response
+    public function delete(GroupMemberList $groupMemberList, AccessVoter $accessVoter): Response
     {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            throw $this->createAccessDeniedException();
+        }
+
+        if (!$accessVoter->canViewLeadership($currentUser)) {
+            throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
+        }
+
         $this->groupMemberListManager->delete($groupMemberList);
 
         return $this->redirectToRoute('app_middle_group-member-list_list', ['id' => $groupMemberList->getGroupe()->getId()]);
     }
 
     #[Route('/upload-picture/{id}', name: 'upload_picture', methods: ['POST'])]
-    public function uploadPicture(Request $request, GroupMember $groupMember): JsonResponse
+    public function uploadPicture(Request $request, GroupMember $groupMember, AccessVoter $accessVoter): JsonResponse
     {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            throw $this->createAccessDeniedException();
+        }
+
+        if (!$accessVoter->canViewLeadership($currentUser)) {
+            throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
+        }
+
         try {
             $file = $request->files->get('pictureFile');
             if (!$file) {
