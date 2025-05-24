@@ -1,3 +1,28 @@
+/* Variables responsive avec clamp() */
+:root {
+    /* Typography responsive */
+    --font-size-hero-title: clamp(2rem, 6vw, 3.5rem);
+    --font-size-hero-subtitle: clamp(1rem, 2.5vw, 1.25rem);
+    --font-size-section-title: clamp(1.75rem, 4vw, 2.5rem);
+    --font-size-section-subtitle: clamp(1rem, 2vw, 1.25rem);
+    --font-size-badge: clamp(0.75rem, 1.5vw, 0.875rem);
+    --font-size-metric-number: clamp(1.5rem, 4vw, 2.5rem);
+    --font-size-metric-label: clamp(0.7rem, 1.2vw, 0.875rem);
+
+    /* Spacing responsive */
+    --spacing-hero-padding: clamp(4rem, 12vw, 8rem);
+    --spacing-section-padding: clamp(3rem, 8vw, 8rem);
+    --spacing-container-padding: clamp(.1rem, 2vw, .2rem);
+    --spacing-gap-large: clamp(2rem, 6vw, 4rem);
+    --spacing-gap-medium: clamp(1rem, 3vw, 2rem);
+    --spacing-gap-small: clamp(0.5rem, 2vw, 1rem);
+
+    /* Layout responsive */
+    --container-max-width: min(90vw, 1400px);
+    --dashboard-max-width: min(85vw, 600px);
+    --content-max-width: min(80vw, 600px);
+}
+
 .about-hero,
 .about-mission,
 .about-story,
@@ -13,7 +38,7 @@
     display: flex;
     align-items: center;
     background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #f1f5f9 100%);
-    padding: 2rem 0;
+    
     position: relative;
     overflow: hidden;
 }
@@ -62,12 +87,12 @@
 
 /* Container  */
 .about-hero__container {
-    max-width: 1400px;
+    max-width: var(--container-max-width);
     margin: 0 auto;
-    padding: 0 2rem;
+    padding: 0 var(--spacing-container-padding);
     display: flex;
     align-items: center;
-    gap: 4rem;
+    gap: var(--spacing-gap-large);
     position: relative;
     z-index: 1;
     min-height: 100vh;
@@ -75,7 +100,7 @@
 
 .about-hero__content {
     flex: 1;
-    max-width: 600px;
+    max-width: var(--content-max-width);
     position: relative;
     z-index: 2;
 }
@@ -90,15 +115,15 @@
     animation: slideInUp 0.8s ease-out 0.4s both;
 }
 
-/* Badge adapté pour fond clair */
+/* Badge responsive */
 .about-hero__badge {
     display: inline-flex;
     align-items: center;
-    padding: 0.5rem 1rem;
+    padding: clamp(0.4rem, 1vw, 0.5rem) clamp(0.8rem, 2vw, 1rem);
     background: rgba(99, 102, 241, 0.1);
     border: 1px solid rgba(99, 102, 241, 0.2);
     border-radius: 50px;
-    margin-bottom: 2rem;
+    margin-bottom: clamp(1rem, 3vw, 2rem);
     animation: slideInUp 0.6s ease-out;
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
@@ -106,17 +131,17 @@
 
 .about-hero__badge-text {
     color: #6366f1;
-    font-size: 0.875rem;
+    font-size: var(--font-size-badge);
     font-weight: 600;
     letter-spacing: 0.5px;
 }
 
-/* Titre adapté pour fond clair */
+/* Titre responsive avec clamp */
 .about-hero__title {
-    font-size: 3.5rem;
+    font-size: var(--font-size-hero-title);
     font-weight: 800;
     line-height: 1.1;
-    margin-bottom: 1.5rem;
+    margin-bottom: clamp(1rem, 2.5vw, 1.5rem);
     color: #1e293b;
     animation: slideInUp 0.6s ease-out 0.1s both;
 }
@@ -128,28 +153,32 @@
     background-clip: text;
 }
 
-/* Sous-titre adapté pour fond clair */
+/* Sous-titre responsive */
 .about-hero__subtitle {
-    font-size: 1.25rem;
+    font-size: var(--font-size-hero-subtitle);
     line-height: 1.6;
     color: #475569;
-    margin-bottom: 3rem;
+    margin-bottom: clamp(2rem, 5vw, 3rem);
     animation: slideInUp 0.6s ease-out 0.2s both;
 }
 
-/* Métriques adaptées pour fond clair */
+/* Métriques responsive */
 .about-hero__metrics {
     display: flex;
-    gap: 3rem;
+    gap: var(--spacing-gap-medium);
     animation: slideInUp 0.6s ease-out 0.3s both;
+    flex-wrap: wrap;
+    justify-content: center;
 }
 
 .about-hero__metric {
     text-align: center;
+    flex: 1;
+    min-width: clamp(60px, 15vw, 80px);
 }
 
 .about-hero__metric-number {
-    font-size: 2.5rem;
+    font-size: var(--font-size-metric-number);
     font-weight: 800;
     color: #6366f1;
     margin-bottom: 0.5rem;
@@ -157,31 +186,29 @@
 }
 
 .about-hero__metric-label {
-    font-size: 0.875rem;
+    font-size: var(--font-size-metric-label);
     color: #475569;
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.5px;
 }
 
-/* Dashboard adapté pour fond clair */
+/* Dashboard responsive */
 .about-hero__dashboard {
     width: 100%;
-    max-width: 600px;
+    max-width: var(--dashboard-max-width);
     background: rgba(255, 255, 255, 0.95);
     border: 1px solid rgba(148, 163, 184, 0.2);
-    border-radius: 16px;
-    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.08),
-        0 0 0 1px rgba(148, 163, 184, 0.05);
+    border-radius: clamp(8px, 2vw, 16px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.08);
     overflow: hidden;
-    transform: perspective(1000px) rotateY(-3deg) rotateX(2deg);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
 }
 
 .about-hero__dashboard-header {
     background: rgba(248, 250, 252, 0.8);
-    padding: 1.2rem 1.5rem;
+    padding: clamp(0.8rem, 2vw, 1.2rem) clamp(1rem, 2.5vw, 1.5rem);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -191,7 +218,7 @@
 .about-hero__dashboard-title {
     font-weight: 600;
     color: #1e293b;
-    font-size: 0.9rem;
+    font-size: clamp(0.8rem, 1.5vw, 0.9rem);
     margin: 0 auto;
 }
 
@@ -226,22 +253,22 @@
     }
 }
 
-/* Navigation adaptée pour fond clair */
+/* Navigation responsive */
 .about-hero__dashboard-nav {
     background: rgba(248, 250, 252, 0.6);
     border-right: 1px solid rgba(148, 163, 184, 0.15);
-    width: 200px;
+    width: clamp(150px, 25vw, 200px);
     flex-shrink: 0;
-    padding: 1rem 0;
+    padding: clamp(0.5rem, 1.5vw, 1rem) 0;
 }
 
 .about-hero__dashboard-nav-item {
-    padding: 0.75rem 1.5rem;
+    padding: clamp(0.5rem, 1.2vw, 0.75rem) clamp(1rem, 2vw, 1.5rem);
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: clamp(0.5rem, 1vw, 0.75rem);
     color: #475569;
-    font-size: 0.85rem;
+    font-size: clamp(0.75rem, 1.3vw, 0.85rem);
     cursor: pointer;
     transition: all 0.2s ease;
     position: relative;
@@ -261,47 +288,47 @@
 .about-hero__dashboard-nav-item i {
     width: 16px;
     text-align: center;
+    font-size: clamp(0.8rem, 1.2vw, 1rem);
 }
 
 .nav-count {
     margin-left: auto;
     background: rgba(99, 102, 241, 0.2);
     color: #6366f1;
-    font-size: 0.7rem;
+    font-size: clamp(0.6rem, 1vw, 0.7rem);
     padding: 0.2rem 0.5rem;
     border-radius: 10px;
     font-weight: 600;
 }
 
-/* Dashboard Main - Layout côte à côte */
+/* Dashboard Main responsive */
 .about-hero__dashboard-main {
     display: flex;
-    min-height: 350px;
+    min-height: clamp(250px, 40vw, 350px);
 }
 
-/* Dashboard Content - zone principale */
 .about-hero__dashboard-content {
     flex: 1;
-    padding: 1.5rem;
+    padding: clamp(1rem, 2.5vw, 1.5rem);
     overflow-y: auto;
 }
 
-/* Stats Row - 2 colonnes au lieu de 3 */
+/* Stats Row responsive */
 .about-hero__dashboard-stats-row {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
-    margin-bottom: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: clamp(0.75rem, 2vw, 1rem);
+    margin-bottom: clamp(1rem, 2.5vw, 1.5rem);
 }
 
 .about-hero__dashboard-stat-card {
     background: rgba(248, 250, 252, 0.8);
-    padding: 1rem;
+    padding: clamp(0.75rem, 1.5vw, 1rem);
     border-radius: 8px;
     border: 1px solid rgba(148, 163, 184, 0.1);
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: clamp(0.5rem, 1.2vw, 0.75rem);
     transition: all 0.3s ease;
 }
 
@@ -312,80 +339,40 @@
 }
 
 .stat-icon {
-    width: 40px;
-    height: 40px;
+    width: clamp(32px, 6vw, 40px);
+    height: clamp(32px, 6vw, 40px);
     border-radius: 8px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.1rem;
-}
-
-.stat-icon.members {
-    background: rgba(34, 197, 94, 0.2);
-    color: #22c55e;
-}
-
-.stat-icon.events {
-    background: rgba(59, 130, 246, 0.2);
-    color: #3b82f6;
-}
-
-.stat-icon.donations {
-    background: rgba(239, 68, 68, 0.2);
-    color: #ef4444;
-}
-
-.stat-content {
-    flex: 1;
+    font-size: clamp(0.9rem, 1.8vw, 1.1rem);
 }
 
 .stat-number {
-    font-size: 1.4rem;
+    font-size: clamp(1.1rem, 2.2vw, 1.4rem);
     font-weight: 700;
     color: #1e293b;
     line-height: 1;
 }
 
 .stat-label {
-    font-size: 0.7rem;
+    font-size: clamp(0.65rem, 1.1vw, 0.7rem);
     color: #475569;
     margin: 0.2rem 0;
 }
 
 .stat-change {
-    font-size: 0.65rem;
+    font-size: clamp(0.6rem, 1vw, 0.65rem);
     font-weight: 500;
 }
 
-.stat-change.positive {
-    color: #22c55e;
-}
-
-.stat-change.neutral {
-    color: #475569;
-}
-
-/* Chart section adaptée pour fond clair */
+/* Chart section responsive */
 .about-hero__dashboard-chart-section {
     background: rgba(248, 250, 252, 0.6);
     border-radius: 12px;
-    padding: 1.2rem;
-    margin-bottom: 1.5rem;
+    padding: clamp(0.8rem, 2vw, 1.2rem);
+    margin-bottom: clamp(1rem, 2vw, 1.5rem);
     border: 1px solid rgba(148, 163, 184, 0.1);
-}
-
-/* Chart section avec Canvas */
-.about-hero__dashboard-chart {
-    position: relative;
-    height: 140px;
-    padding: 1rem 0;
-}
-
-#membersChart {
-    max-height: 120px;
-    width: 100% !important;
-    height: 120px !important;
 }
 
 .chart-header {
@@ -393,11 +380,13 @@
     justify-content: space-between;
     align-items: center;
     margin-bottom: 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
 }
 
 .chart-header h4 {
     color: #1e293b;
-    font-size: 0.9rem;
+    font-size: clamp(0.8rem, 1.4vw, 0.9rem);
     font-weight: 600;
     margin: 0;
 }
@@ -408,189 +397,60 @@
 }
 
 .period-item {
-    padding: 0.3rem 0.6rem;
-    font-size: 0.7rem;
+    padding: clamp(0.2rem, 0.8vw, 0.3rem) clamp(0.4rem, 1vw, 0.6rem);
+    font-size: clamp(0.65rem, 1.1vw, 0.7rem);
     border-radius: 4px;
     cursor: pointer;
     color: #475569;
     transition: all 0.2s ease;
 }
 
-.period-item.active {
-    background: rgba(99, 102, 241, 0.1);
-    color: #6366f1;
-}
-
 .about-hero__dashboard-chart {
     position: relative;
-    height: 140px;
+    height: clamp(80px, 20vw, 140px);
     padding: 1rem 0;
 }
 
 #membersChart {
-    max-height: 120px;
+    max-height: clamp(60px, 18vw, 120px);
     width: 100% !important;
-    height: 120px !important;
+    height: clamp(60px, 18vw, 120px) !important;
 }
 
-.chart-grid {
-    position: absolute;
-    top: 1rem;
-    left: 0.5rem;
-    right: 0.5rem;
-    bottom: 2rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    z-index: 1;
-}
-
-.grid-line {
-    height: 1px;
-    background: rgba(99, 102, 241, 0.1);
-}
-
-.about-hero__dashboard-chart-bars {
-    display: flex;
-    gap: 0.4rem;
-    align-items: end;
-    height: 100%;
-    width: 100%;
-    padding: 0 0.5rem;
-    z-index: 2;
-    position: relative;
-}
-
-.chart-bar {
-    flex: 1;
-    background: linear-gradient(to top, #6366f1, #a855f7);
-    border-radius: 3px 3px 0 0;
-    opacity: 0.8;
-    transition: all 0.3s ease;
-    position: relative;
-    min-height: 10px;
-    animation: growUp 1.5s ease-out 1s both;
-}
-
-.chart-bar:hover {
-    opacity: 1;
-    transform: scaleY(1.05);
-}
-
-.bar-tooltip {
-    position: absolute;
-    bottom: 100%;
-    left: 50%;
-    transform: translateX(-50%);
-    background: rgba(15, 23, 42, 0.9);
-    color: #e2e8f0;
-    padding: 0.3rem 0.5rem;
-    border-radius: 4px;
-    font-size: 0.6rem;
-    white-space: nowrap;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s ease;
-    border: 1px solid rgba(99, 102, 241, 0.2);
-    z-index: 10;
-}
-
-.chart-bar:hover .bar-tooltip {
-    opacity: 1;
-}
-
-.chart-labels {
-    position: absolute;
-    bottom: 0;
-    left: 0.5rem;
-    right: 0.5rem;
-    display: flex;
-    justify-content: space-between;
-    padding: 0 0.5rem;
-    z-index: 3;
-}
-
-.chart-labels span {
-    font-size: 0.6rem;
-    color: #475569;
-    text-align: center;
-    flex: 1;
-}
-
-@keyframes growUp {
-    from {
-        transform: scaleY(0);
-        transform-origin: bottom;
-    }
-
-    to {
-        transform: scaleY(1);
-        transform-origin: bottom;
-    }
-}
-
-/* Quick Actions - supprimé */
-
-/* Dashboard Footer */
+/* Dashboard Footer responsive */
 .about-hero__dashboard-footer {
     background: rgba(248, 250, 252, 0.8);
-    padding: 0.75rem 1.5rem;
+    padding: clamp(0.5rem, 1.2vw, 0.75rem) clamp(1rem, 2vw, 1.5rem);
     display: flex;
     justify-content: space-between;
     border-top: 1px solid rgba(148, 163, 184, 0.1);
+    flex-wrap: wrap;
+    gap: 0.5rem;
 }
 
 .footer-item {
     display: flex;
     align-items: center;
-    gap: 0.4rem;
-    font-size: 0.65rem;
+    gap: clamp(0.3rem, 0.8vw, 0.4rem);
+    font-size: clamp(0.6rem, 1.1vw, 0.65rem);
     color: #475569;
 }
 
 .footer-item i {
     color: #6366f1;
-    font-size: 0.7rem;
+    font-size: clamp(0.65rem, 1.2vw, 0.7rem);
 }
 
-/* Particules flottantes additionnelles */
-.about-hero__container::before {
-    content: '';
-    position: absolute;
-    top: 10%;
-    right: 15%;
-    width: 6px;
-    height: 6px;
-    background: radial-gradient(circle, rgba(99, 102, 241, 0.6) 0%, transparent 70%);
-    border-radius: 50%;
-    animation: particle-float-1 6s ease-in-out infinite;
-    z-index: 0;
-}
-
-@keyframes particle-float-1 {
-
-    0%,
-    100% {
-        transform: translateY(0) translateX(0) scale(1);
-        opacity: 0.4;
-    }
-
-    50% {
-        transform: translateY(-20px) translateX(10px) scale(1.5);
-        opacity: 0.8;
-    }
-}
-
-/* Section Mission - fond plus clair */
+/* Section Mission responsive */
 .about-mission {
-    padding: 8rem 0;
+    padding: var(--spacing-section-padding) 0;
     background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
 }
 
 .about-mission__container {
-    max-width: 1200px;
+    max-width: var(--container-max-width);
     margin: 0 auto;
-    padding: 0 2rem;
+    padding: 0 var(--spacing-container-padding);
 }
 
 .about-mission__content {
@@ -600,14 +460,14 @@
 }
 
 .about-mission__title {
-    font-size: 2.5rem;
+    font-size: var(--font-size-section-title);
     font-weight: 700;
     color: #1e293b;
     margin-bottom: 1.5rem;
 }
 
 .about-mission__subtitle {
-    font-size: 1.25rem;
+    font-size: var(--font-size-section-subtitle);
     color: #475569;
     line-height: 1.6;
     margin-bottom: 4rem;
@@ -616,7 +476,7 @@
 .about-mission__features {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 3rem;
+    gap: var(--spacing-gap-medium);
     margin-top: 4rem;
 }
 
@@ -661,32 +521,50 @@
     margin: 0;
 }
 
-/* Responsive pour les 4 features */
-@media (max-width: 1200px) {
-    .about-mission__features {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 2.5rem;
-    }
-}
-
-@media (max-width: 768px) {
+/* Mobile responsive pour Mission */
+@media (max-width: 425px) {
     .about-mission__features {
         grid-template-columns: 1fr;
-        gap: 2rem;
+        gap: 1.5rem;
+    }
+
+    .about-mission__feature {
+        gap: 1rem;
+    }
+
+    .about-mission__feature-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+
+    .about-mission__feature-content h3 {
+        font-size: 1rem;
+    }
+
+    .about-mission__feature-content p {
+        font-size: 0.875rem;
     }
 }
 
-/* Section Values - fond plus clair */
+@media (max-width: 768px) and (min-width: 426px) {
+    .about-mission__features {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+    }
+}
+
+/* Section Values responsive */
 .about-values {
-    padding: 8rem 0;
+    padding: var(--spacing-section-padding) 0;
     background: #ffffff;
     color: #1e293b;
 }
 
 .about-values__container {
-    max-width: 1200px;
+    max-width: var(--container-max-width);
     margin: 0 auto;
-    padding: 0 2rem;
+    padding: 0 var(--spacing-container-padding);
 }
 
 .about-values__header {
@@ -695,7 +573,7 @@
 }
 
 .about-values__title {
-    font-size: 2.5rem;
+    font-size: var(--font-size-section-title);
     font-weight: 700;
     margin-bottom: 1rem;
     color: #1e293b;
@@ -704,7 +582,7 @@
 .about-values__grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 2rem;
+    gap: var(--spacing-gap-medium);
 }
 
 .about-values__card {
@@ -751,9 +629,40 @@
     margin: 0;
 }
 
-/* Section Story - Git Timeline Style avec fond clair */
+/* Mobile responsive pour Values */
+@media (max-width: 425px) {
+    .about-values__grid {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+
+    .about-values__card {
+        padding: 1.5rem;
+    }
+
+    .about-values__card-number {
+        font-size: 1.5rem;
+    }
+
+    .about-values__card-title {
+        font-size: 1.1rem;
+    }
+
+    .about-values__card-text {
+        font-size: 0.875rem;
+    }
+}
+
+@media (max-width: 768px) and (min-width: 426px) {
+    .about-values__grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+}
+
+/* Section Story avec Git Timeline Style responsive */
 .about-story {
-    padding: 8rem 0;
+    padding: var(--spacing-section-padding) 0;
     background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #f1f5f9 100%);
     position: relative;
     overflow: hidden;
@@ -761,9 +670,9 @@
 }
 
 .about-story__container {
-    max-width: 1400px;
+    max-width: var(--container-max-width);
     margin: 0 auto;
-    padding: 0 2rem;
+    padding: 0 var(--spacing-container-padding);
     position: relative;
 }
 
@@ -773,7 +682,7 @@
 }
 
 .about-story__title {
-    font-size: 2.75rem;
+    font-size: var(--font-size-section-title);
     font-weight: 800;
     color: #1e293b;
     margin-bottom: 1rem;
@@ -781,14 +690,14 @@
 }
 
 .about-story__subtitle {
-    font-size: 1.125rem;
+    font-size: var(--font-size-section-subtitle);
     color: #64748b;
     font-weight: 400;
     max-width: 600px;
     margin: 0 auto 1rem auto;
 }
 
-/* Git Terminal Header - adapté pour fond clair */
+/* Git Terminal responsive */
 .git-terminal {
     background: rgba(255, 255, 255, 0.95);
     border: 1px solid rgba(148, 163, 184, 0.3);
@@ -800,7 +709,7 @@
 
 .git-terminal__header {
     background: rgba(248, 250, 252, 0.9);
-    padding: 1rem 1.5rem;
+    padding: clamp(0.8rem, 2vw, 1rem) clamp(1rem, 2.5vw, 1.5rem);
     display: flex;
     align-items: center;
     gap: 1rem;
@@ -833,15 +742,15 @@
 .git-terminal__title {
     color: #475569;
     font-family: 'Monaco', 'Menlo', monospace;
-    font-size: 0.85rem;
+    font-size: clamp(0.75rem, 1.4vw, 0.85rem);
     font-weight: 500;
 }
 
-/* Git Content - adapté pour fond clair */
+/* Git Content responsive */
 .git-content {
-    padding: 2rem;
+    padding: clamp(1rem, 3vw, 2rem);
     font-family: 'Monaco', 'Menlo', monospace;
-    font-size: 0.85rem;
+    font-size: clamp(0.75rem, 1.4vw, 0.85rem);
     line-height: 1.6;
 }
 
@@ -855,26 +764,14 @@
     color: #10b981;
 }
 
-/* Git Graph Timeline - Affichage fixe sans slider */
-.git-timeline {
-    position: relative;
-    margin: 3rem 0;
-    padding: 2rem 0;
-}
-
-.git-branch-line {
-    display: none;
-}
-
+/* Git commits responsive */
 .git-commits {
-    display: flex;
-    position: relative;
-    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-gap-medium);
     max-width: 1200px;
     margin: 0 auto;
-    padding: 0 2rem;
-    gap: 2rem;
-    justify-content: center;
+    padding: 0 var(--spacing-container-padding);
 }
 
 .git-commit {
@@ -885,9 +782,6 @@
     opacity: 1;
     transform: translateY(0);
     transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-    flex: 0 0 calc(25% - 1.5rem);
-    min-width: calc(25% - 1.5rem);
-    max-width: 280px;
 }
 
 .git-commit.animate-in {
@@ -896,14 +790,14 @@
 }
 
 .git-commit-hash {
-    width: 50px;
-    height: 50px;
+    width: clamp(40px, 8vw, 50px);
+    height: clamp(40px, 8vw, 50px);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     font-weight: 700;
-    font-size: 0.85rem;
+    font-size: clamp(0.75rem, 1.4vw, 0.85rem);
     border: 4px solid #0d1117;
     z-index: 3;
     margin-bottom: 2rem;
@@ -956,11 +850,11 @@
     background: rgba(255, 255, 255, 0.95);
     border: 1px solid rgba(148, 163, 184, 0.25);
     border-radius: 16px;
-    padding: 1.5rem;
+    padding: clamp(1rem, 2.5vw, 1.5rem);
     position: relative;
     transition: all 0.3s ease;
     width: 100%;
-    height: 420px;
+    min-height: clamp(300px, 40vw, 420px);
     display: flex;
     flex-direction: column;
     backdrop-filter: blur(10px);
@@ -979,6 +873,8 @@
     margin-bottom: 1rem;
     padding-bottom: 0.75rem;
     border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+    flex-wrap: wrap;
+    gap: 0.5rem;
 }
 
 .git-commit-year {
@@ -986,14 +882,14 @@
     color: white;
     padding: 0.25rem 0.75rem;
     border-radius: 20px;
-    font-size: 0.7rem;
+    font-size: clamp(0.65rem, 1.1vw, 0.7rem);
     font-weight: 700;
     text-transform: uppercase;
 }
 
 .git-commit-author {
     color: #64748b;
-    font-size: 0.7rem;
+    font-size: clamp(0.65rem, 1.1vw, 0.7rem);
 }
 
 .git-commit-author::before {
@@ -1002,7 +898,7 @@
 
 .git-commit-title {
     color: #1e293b;
-    font-size: 1rem;
+    font-size: clamp(0.9rem, 1.6vw, 1rem);
     font-weight: 700;
     margin-bottom: 0.75rem;
     font-family: 'Inter', sans-serif;
@@ -1014,7 +910,7 @@
     color: #64748b;
     line-height: 1.5;
     margin-bottom: 1rem;
-    font-size: 0.85rem;
+    font-size: clamp(0.8rem, 1.4vw, 0.85rem);
     flex: 1;
     overflow: hidden;
     display: -webkit-box;
@@ -1023,130 +919,80 @@
     text-overflow: ellipsis;
 }
 
-.git-commit-stats {
-    display: flex;
-    justify-content: space-between;
-    gap: 0.5rem;
-    font-size: 0.7rem;
-    margin-bottom: 1rem;
-    flex-shrink: 0;
-}
-
-/* Code Block - adapté pour fond clair */
-.git-code-block {
-    background: rgba(248, 250, 252, 0.8);
-    border: 1px solid rgba(148, 163, 184, 0.2);
-    border-radius: 6px;
-    padding: 0.75rem;
-    font-family: 'Monaco', 'Menlo', monospace;
-    position: relative;
-    overflow: hidden;
-    font-size: 0.7rem;
-    flex-shrink: 0;
-    margin-top: auto;
-}
-
-.git-code-line {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.1rem 0;
-    opacity: 0;
-    animation: typewriter 0.5s ease-out forwards;
-}
-
-.git-code-line:nth-child(1) {
-    animation-delay: 0.5s;
-}
-
-.git-code-line:nth-child(2) {
-    animation-delay: 1s;
-}
-
-.git-code-line:nth-child(3) {
-    animation-delay: 1.5s;
-}
-
-.git-line-number {
-    color: #94a3b8;
-    font-size: 0.65rem;
-    width: 15px;
-    text-align: right;
-    flex-shrink: 0;
-}
-
-.git-line-added {
-    color: #059669;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.git-line-added::before {
-    content: '+';
-    margin-right: 0.25rem;
-    color: #059669;
-}
-
-/* Animation d'entrée séquentielle pour horizontal */
-.git-commit:nth-child(1) {
-    transition-delay: 0.2s;
-}
-
-.git-commit:nth-child(2) {
-    transition-delay: 0.4s;
-}
-
-.git-commit:nth-child(3) {
-    transition-delay: 0.6s;
-}
-
-.git-commit:nth-child(4) {
-    transition-delay: 0.8s;
-}
-
-/* Responsive pour timeline fixe */
-@media (max-width: 1200px) {
+/* Mobile responsive pour Story */
+@media (max-width: 425px) {
     .git-commits {
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    .git-commit {
-        flex: 0 0 calc(50% - 1rem);
-        min-width: calc(50% - 1rem);
-        max-width: 400px;
-    }
-}
-
-@media (max-width: 768px) {
-    .git-commits {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .git-commit {
-        flex: none;
-        width: 100%;
-        max-width: 500px;
-        margin-bottom: 2rem;
-    }
-
-    .git-commit-content {
-        height: auto;
-        min-height: 350px;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 0 1rem;
     }
 
     .git-commit-hash {
         width: 40px;
         height: 40px;
         font-size: 0.75rem;
+        margin-bottom: 1rem;
+    }
+
+    .git-commit-content {
+        height: auto;
+        min-height: 300px;
+        padding: 1.25rem;
+    }
+
+    .git-commit-title {
+        font-size: 0.9rem;
+        line-height: 1.2;
+    }
+
+    .git-commit-message {
+        font-size: 0.8rem;
+        -webkit-line-clamp: 3;
+    }
+
+    .git-commit-year {
+        font-size: 0.65rem;
+        padding: 0.2rem 0.5rem;
+    }
+
+    .git-commit-author {
+        font-size: 0.65rem;
+    }
+
+    .git-commit-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
     }
 }
 
-/* Section CTA Élégante */
+@media (max-width: 768px) and (min-width: 426px) {
+    .git-commits {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.75rem;
+    }
+
+    .git-commit-content {
+        height: auto;
+        min-height: 350px;
+    }
+}
+
+@keyframes pulse-current {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.3);
+    }
+
+    50% {
+        box-shadow: 0 0 0 8px rgba(245, 158, 11, 0.6);
+    }
+}
+
+/* Section CTA responsive */
 .about-cta {
-    padding: 8rem 0;
+    padding: var(--spacing-section-padding) 0;
     background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
     position: relative;
     overflow: hidden;
@@ -1155,15 +1001,15 @@
 }
 
 .about-cta__container {
-    max-width: 1200px;
+    max-width: var(--container-max-width);
     margin: 0 auto;
-    padding: 0 2rem;
+    padding: 0 var(--spacing-container-padding);
     position: relative;
     z-index: 2;
 }
 
 .about-cta__title {
-    font-size: 3rem;
+    font-size: var(--font-size-section-title);
     font-weight: 800;
     margin-bottom: 1.5rem;
     color: white;
@@ -1171,7 +1017,7 @@
 }
 
 .about-cta__subtitle {
-    font-size: 1.25rem;
+    font-size: var(--font-size-section-subtitle);
     margin-bottom: 3rem;
     color: rgba(255, 255, 255, 0.9);
     line-height: 1.6;
@@ -1187,7 +1033,7 @@
 
 .about-cta__buttons {
     display: flex;
-    gap: 1.5rem;
+    gap: var(--spacing-gap-small);
     justify-content: center;
     flex-wrap: wrap;
 }
@@ -1196,10 +1042,10 @@
     display: inline-flex;
     align-items: center;
     gap: 0.75rem;
-    padding: 1rem 2rem;
+    padding: clamp(0.75rem, 1.5vw, 1rem) clamp(1.5rem, 3vw, 2rem);
     border-radius: 50px;
     font-weight: 600;
-    font-size: 1rem;
+    font-size: clamp(0.9rem, 1.5vw, 1rem);
     text-decoration: none;
     transition: all 0.3s ease;
     border: 2px solid transparent;
@@ -1238,7 +1084,7 @@
 }
 
 .about-cta__button i {
-    font-size: 0.875rem;
+    font-size: clamp(0.8rem, 1.3vw, 0.875rem);
     transition: transform 0.3s ease;
 }
 
@@ -1264,24 +1110,24 @@
 }
 
 .about-cta__decoration-circle--1 {
-    width: 200px;
-    height: 200px;
+    width: clamp(150px, 25vw, 200px);
+    height: clamp(150px, 25vw, 200px);
     top: 10%;
     left: 10%;
     animation-delay: 0s;
 }
 
 .about-cta__decoration-circle--2 {
-    width: 150px;
-    height: 150px;
+    width: clamp(100px, 20vw, 150px);
+    height: clamp(100px, 20vw, 150px);
     top: 60%;
     right: 15%;
     animation-delay: 2s;
 }
 
 .about-cta__decoration-circle--3 {
-    width: 100px;
-    height: 100px;
+    width: clamp(75px, 15vw, 100px);
+    height: clamp(75px, 15vw, 100px);
     bottom: 20%;
     left: 20%;
     animation-delay: 4s;
@@ -1301,17 +1147,8 @@
     }
 }
 
-/* Responsive pour CTA */
-@media (max-width: 768px) {
-    .about-cta__title {
-        font-size: 2.25rem;
-    }
-
-    .about-cta__subtitle {
-        font-size: 1.125rem;
-        margin-bottom: 2rem;
-    }
-
+/* Mobile responsive pour CTA */
+@media (max-width: 425px) {
     .about-cta__buttons {
         flex-direction: column;
         align-items: center;
@@ -1320,7 +1157,68 @@
 
     .about-cta__button {
         width: 100%;
-        max-width: 300px;
+        max-width: 280px;
         justify-content: center;
+        padding: 0.875rem 1.5rem;
+        font-size: 0.9rem;
+    }
+
+    .about-cta__title {
+        font-size: 1.75rem;
+    }
+
+    .about-cta__subtitle {
+        font-size: 1rem;
+        margin-bottom: 2rem;
+    }
+}
+
+@media (max-width: 768px) and (min-width: 426px) {
+    .about-cta__buttons {
+        gap: 1.25rem;
+    }
+
+    .about-cta__button {
+        min-width: 200px;
+    }
+}
+
+/* Animation d'entrée séquentielle pour horizontal */
+.git-commit:nth-child(1) {
+    transition-delay: 0.2s;
+}
+
+.git-commit:nth-child(2) {
+    transition-delay: 0.4s;
+}
+
+.git-commit:nth-child(3) {
+    transition-delay: 0.6s;
+}
+
+.git-commit:nth-child(4) {
+    transition-delay: 0.8s;
+}
+
+/* Utilities responsive */
+@media (max-width: 425px) {
+
+    .about-hero,
+    .about-mission,
+    .about-values,
+    .about-story,
+    .about-cta {
+        padding: 3rem 0;
+    }
+}
+
+@media (max-width: 768px) and (min-width: 426px) {
+
+    .about-hero,
+    .about-mission,
+    .about-values,
+    .about-story,
+    .about-cta {
+        padding: 4rem 0;
     }
 }
