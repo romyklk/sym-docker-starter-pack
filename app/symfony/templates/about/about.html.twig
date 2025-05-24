@@ -1,0 +1,396 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}À propos - Church Manager{% endblock %}
+
+{% block stylesheets %}
+{{ parent() }}
+<link rel="stylesheet" href="{{ asset('styles/about.css') }}">
+{% endblock %}
+
+{% block body %}
+<!-- Hero Section Minimaliste avec Pattern Foncé -->
+<section class="about-hero">
+    <div class="about-hero__pattern">
+        <svg class="about-hero__pattern-svg" viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <pattern id="geometric-pattern" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse">
+                    <circle cx="50" cy="50" r="2" fill="rgba(99, 102, 241, 0.3)">
+                        <animate attributeName="r" values="2;4;2" dur="4s" repeatCount="indefinite" />
+                    </circle>
+                    <circle cx="25" cy="25" r="1" fill="rgba(99, 102, 241, 0.5)">
+                        <animate attributeName="r" values="1;3;1" dur="6s" repeatCount="indefinite" />
+                    </circle>
+                </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#geometric-pattern)" opacity="0.6" />
+            <g class="about-hero__floating-shapes">
+                <circle cx="200" cy="150" r="80" fill="rgba(99, 102, 241, 0.2)" opacity="0.3">
+                    <animateTransform attributeName="transform" type="translate" values="0,0; 20,10; 0,0" dur="8s"
+                        repeatCount="indefinite" />
+                </circle>
+            </g>
+        </svg>
+    </div>
+
+    <div class="about-hero__container">
+        <div class="about-hero__content">
+            <h1 class="about-hero__title">
+                Nous révolutionnons la <span class="about-hero__title-highlight">gestion d'église</span>
+            </h1>
+            <p class="about-hero__subtitle">
+                Church Manager simplifie l'administration de votre église pour que vous puissiez vous concentrer sur
+                votre mission : servir votre communauté.
+            </p>
+            <div class="about-hero__metrics">
+                <div class="about-hero__metric">
+                    <div class="about-hero__metric-number">500+</div>
+                    <div class="about-hero__metric-label">Églises</div>
+                </div>
+                <div class="about-hero__metric">
+                    <div class="about-hero__metric-number">50K+</div>
+                    <div class="about-hero__metric-label">Utilisateurs</div>
+                </div>
+                <div class="about-hero__metric">
+                    <div class="about-hero__metric-number">99.9%</div>
+                    <div class="about-hero__metric-label">Uptime</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="about-hero__visual">
+            <div class="about-hero__dashboard">
+                <div class="about-hero__dashboard-header">
+                    <div class="about-hero__dashboard-dots">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <div class="about-hero__dashboard-title">Church Manager</div>
+                    <div class="about-hero__dashboard-status">
+                        <span class="status-indicator"></span>
+                        <span class="status-text">En ligne</span>
+                    </div>
+                </div>
+
+                <div class="about-hero__dashboard-main">
+                    <div class="about-hero__dashboard-nav">
+                        <div class="about-hero__dashboard-nav-item active">
+                            <i class="fas fa-home"></i>
+                            <span>Dashboard</span>
+                        </div>
+                        <div class="about-hero__dashboard-nav-item">
+                            <i class="fas fa-users"></i>
+                            <span>Membres</span>
+                            <span class="nav-count">142</span>
+                        </div>
+                        <div class="about-hero__dashboard-nav-item">
+                            <i class="fas fa-calendar"></i>
+                            <span>Événements</span>
+                            <span class="nav-count">8</span>
+                        </div>
+                        <div class="about-hero__dashboard-nav-item">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Analytics</span>
+                        </div>
+                        <div class="about-hero__dashboard-nav-item">
+                            <i class="fas fa-euro-sign"></i>
+                            <span>Budget</span>
+                        </div>
+                        <div class="about-hero__dashboard-nav-item">
+                            <i class="fas fa-church"></i>
+                            <span>Culte</span>
+                        </div>
+                    </div>
+
+                    <div class="about-hero__dashboard-content">
+                        <div class="about-hero__dashboard-stats-row">
+                            <div class="about-hero__dashboard-stat-card">
+                                <div class="stat-icon members">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <div class="stat-number">142</div>
+                                    <div class="stat-label">Membres actifs</div>
+                                    <div class="stat-change positive">+12 ce mois</div>
+                                </div>
+                            </div>
+
+                            <div class="about-hero__dashboard-stat-card">
+                                <div class="stat-icon events">
+                                    <i class="fas fa-calendar-check"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <div class="stat-number">8</div>
+                                    <div class="stat-label">Événements</div>
+                                    <div class="stat-change neutral">Ce mois</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Real Chart Section -->
+                        <div class="about-hero__dashboard-chart-section">
+                            <div class="chart-header">
+                                <h4>Croissance des membres</h4>
+                                <div class="chart-period">
+                                    <span class="period-item active">7j</span>
+                                    <span class="period-item">30j</span>
+                                    <span class="period-item">6M</span>
+                                </div>
+                            </div>
+                            <div class="about-hero__dashboard-chart">
+                                <canvas id="membersChart" width="100%" height="60"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-hero__dashboard-footer">
+                    <div class="footer-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Sécurisé SSL</span>
+                    </div>
+                    <div class="footer-item">
+                        <i class="fas fa-cloud"></i>
+                        <span>Sauvegarde auto</span>
+                    </div>
+                    <div class="footer-item">
+                        <i class="fas fa-headset"></i>
+                        <span>Support 24/7</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section Mission -->
+<section class="about-mission">
+    <div class="about-mission__container">
+        <div class="about-mission__content">
+            <h2 class="about-mission__title">Notre Mission</h2>
+            <p class="about-mission__subtitle">
+                Nous révolutionnons la gestion des églises en offrant des outils modernes, intuitifs et puissants qui
+                permettent aux responsables de se concentrer sur l'essentiel : leur communauté.
+            </p>
+        </div>
+
+        <div class="about-mission__features">
+            <div class="about-mission__feature">
+                <div class="about-mission__feature-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="about-mission__feature-content">
+                    <h3>Gestion des membres</h3>
+                    <p>Un système complet pour suivre et accompagner chaque membre de votre communauté avec facilité.
+                    </p>
+                </div>
+            </div>
+
+            <div class="about-mission__feature">
+                <div class="about-mission__feature-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="about-mission__feature-content">
+                    <h3>Planification d'événements</h3>
+                    <p>Organisez et gérez tous vos événements, services et activités en toute simplicité.</p>
+                </div>
+            </div>
+
+            <div class="about-mission__feature">
+                <div class="about-mission__feature-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="about-mission__feature-content">
+                    <h3>Analyses et rapports</h3>
+                    <p>Des statistiques détaillées pour comprendre et faire grandir votre communauté.</p>
+                </div>
+            </div>
+
+            <div class="about-mission__feature">
+                <div class="about-mission__feature-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <div class="about-mission__feature-content">
+                    <h3>Accès mobile</h3>
+                    <p>Une plateforme accessible partout, à tout moment, depuis n'importe quel appareil.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section Values avec Cards Épurées -->
+<section class="about-values">
+    <div class="about-values__container">
+        <div class="about-values__header">
+            <h2 class="about-values__title">Nos valeurs</h2>
+        </div>
+        <div class="about-values__grid">
+            <div class="about-values__card">
+                <div class="about-values__card-number">01</div>
+                <h3 class="about-values__card-title">Simplicité</h3>
+                <p class="about-values__card-text">Nous créons des outils intuitifs que tout le monde peut utiliser,
+                    sans formation technique</p>
+            </div>
+            <div class="about-values__card">
+                <div class="about-values__card-number">02</div>
+                <h3 class="about-values__card-title">Fiabilité</h3>
+                <p class="about-values__card-text">Notre plateforme garantit 99.9% de disponibilité pour ne jamais vous
+                    laisser tomber</p>
+            </div>
+            <div class="about-values__card">
+                <div class="about-values__card-number">03</div>
+                <h3 class="about-values__card-title">Innovation</h3>
+                <p class="about-values__card-text">Nous intégrons constamment les dernières technologies pour rester à
+                    la pointe</p>
+            </div>
+            <div class="about-values__card">
+                <div class="about-values__card-number">04</div>
+                <h3 class="about-values__card-title">Service</h3>
+                <p class="about-values__card-text">Notre équipe support vous accompagne à chaque étape de votre parcours
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section Story avec Git Timeline Style -->
+<section class="about-story">
+    <div class="about-story__container">
+        <div class="about-story__header">
+            <h2 class="about-story__title">Notre Histoire</h2>
+            <p class="about-story__subtitle">
+                De l'idée révolutionnaire à la transformation de milliers d'églises : découvrez comment Church Manager
+                est né d'une vision et révolutionne la gestion ecclésiastique mondiale.
+            </p>
+        </div>
+
+        <!-- Git Terminal -->
+        <div class="git-terminal">
+            <div class="git-terminal__header">
+                <div class="git-terminal__dots">
+                    <div class="git-terminal__dot git-terminal__dot--red"></div>
+                    <div class="git-terminal__dot git-terminal__dot--yellow"></div>
+                    <div class="git-terminal__dot git-terminal__dot--green"></div>
+                </div>
+                <div class="git-terminal__title">church-manager </div>
+            </div>
+
+            <div class="git-content">
+                <div class="git-command">vision --historique --témoignages='%année %mission (%équipe, %impact)'</div>
+
+                <!-- Git Timeline -->
+                <div class="git-timeline">
+                    <div class="git-branch-line"></div>
+
+                    <div class="git-commits">
+                        <!-- Commit 1: 2019 - La Révélation -->
+                        <div class="git-commit">
+                            <div class="git-commit-hash">1a2b</div>
+                            <div class="git-commit-content">
+                                <div class="git-commit-meta">
+                                    <span class="git-commit-year">2019</span>
+                                    <span class="git-commit-author">Pastor Jean-Marc</span>
+                                </div>
+                                <h3 class="git-commit-title">feat: La Révélation - "Il doit y avoir une meilleure façon"
+                                </h3>
+                                <p class="git-commit-message">
+                                    🔥 Après 20h/semaine perdues dans la paperasse, un pasteur visionnaire découvre que
+                                    89% des responsables d'église passent plus de temps dans l'administration que dans
+                                    le ministère.
+                                    L'idée naît : "Et si la technologie libérait le potentiel spirituel ?"
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Commit 2: 2020 - L'Explosion -->
+                        <div class="git-commit">
+                            <div class="git-commit-hash">3c4d</div>
+                            <div class="git-commit-content">
+                                <div class="git-commit-meta">
+                                    <span class="git-commit-year">2020</span>
+                                    <span class="git-commit-author">Team ChurchTech</span>
+                                </div>
+                                <h3 class="git-commit-title">release: L'Explosion - Quand COVID accélère tout</h3>
+                                <p class="git-commit-message">
+                                    🚀 Le confinement change la donne ! Les églises DOIVENT se digitaliser. Church
+                                    Manager explose : de 50 à 1000+ églises en 6 mois.
+                                    Résultat époustouflant : 85% de réduction du temps administratif, 300%
+                                    d'amélioration de l'engagement communautaire.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Commit 3: 2022 - La Domination Mondiale -->
+                        <div class="git-commit">
+                            <div class="git-commit-hash">5e6f</div>
+                            <div class="git-commit-content">
+                                <div class="git-commit-meta">
+                                    <span class="git-commit-year">2022</span>
+                                    <span class="git-commit-author">Global Revolution Team</span>
+                                </div>
+                                <h3 class="git-commit-title">feat: Domination Mondiale - L'IA entre en jeu</h3>
+                                <p class="git-commit-message">
+                                    🌍 BOOM ! 5000+ églises dans 45 pays. L'IA prédictive révolutionne la croissance
+                                    spirituelle.
+                                    Les pasteurs récupèrent 15h/semaine, les communautés grandissent 4x plus vite.
+                                    Church Manager devient LE standard mondial de gestion ecclésiastique.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Commit 4: 2024 - Votre Moment -->
+                        <div class="git-commit">
+                            <div class="git-commit-hash">7g8h</div>
+                            <div class="git-commit-content">
+                                <div class="git-commit-meta">
+                                    <span class="git-commit-year">MAINTENANT</span>
+                                    <span class="git-commit-author">VOUS êtes le prochain !</span>
+                                </div>
+                                <h3 class="git-commit-title">feat: VOTRE RÉVOLUTION - Le moment décisif</h3>
+                                <p class="git-commit-message">
+                                    ⚡ 10,000+ communautés transformées, des millions de vies touchées, des pasteurs
+                                    libérés pour leur vraie mission !
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="git-command" style="margin-top: 2rem;">église status</div>
+                <div style="color: #10b981; margin-top: 0.5rem;">✓ Prête pour VOTRE transformation divine</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section CTA Élégante -->
+<section class="about-cta">
+    <div class="about-cta__container">
+        <h2 class="about-cta__title">Prêt à transformer votre église ?</h2>
+        <p class="about-cta__subtitle">Rejoignez plus de 5000 églises qui ont déjà choisi Church Manager pour simplifier
+            leur gestion et renforcer leur communauté.</p>
+        <div class="about-cta__content">
+            <div class="about-cta__buttons">
+                <a href="" class="about-cta__button about-cta__button--primary">
+                    Essayer gratuitement
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="{{ path('app_contact') }}" class="about-cta__button about-cta__button--secondary">
+                    Demander une démo
+                    <i class="fas fa-play"></i>
+                </a>
+            </div>
+        </div>
+        <div class="about-cta__decoration">
+            <div class="about-cta__decoration-circle about-cta__decoration-circle--1"></div>
+            <div class="about-cta__decoration-circle about-cta__decoration-circle--2"></div>
+            <div class="about-cta__decoration-circle about-cta__decoration-circle--3"></div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block javascripts %}
+{{ parent() }}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+<script src="{{ asset('js/about.js') }}"></script>
+{% endblock %}
