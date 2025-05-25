@@ -34,7 +34,7 @@ final class UserController extends AbstractController
         #[CurrentUser] ?UserInterface $user,
     ): Response {
         if ($user instanceof User) {
-            return $this->redirectToRoute('app_middle_user_profil_account', ['id' => $user->getId()]);
+            return $this->redirectToRoute('app_middle_user_profil_account');
         }
 
         $userRegister = new User();

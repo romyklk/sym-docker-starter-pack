@@ -6,6 +6,7 @@ use App\Entity\Budget;
 use App\Entity\User;
 use App\Form\BudgetType;
 use App\Manager\BudgetManager;
+use App\Security\Voter\AccessVoter;
 use App\Security\Voter\UserBudgetVoter;
 use App\Service\PdfGeneratorService;
 use Knp\Component\Pager\PaginatorInterface;
@@ -28,11 +29,15 @@ final class BudgetController extends AbstractController
     }
 
     #[Route('/', name: 'list', methods: ['GET'])]
-    public function index(Request $request): Response
+    public function index(Request $request, AccessVoter $accessVoter): Response
     {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
             throw $this->createAccessDeniedException('app_middle_member_list');
+        }
+
+        if (!$accessVoter->canViewLeadership($currentUser)) {
+            throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
         }
 
         $budget = new Budget();
@@ -69,11 +74,15 @@ final class BudgetController extends AbstractController
     }
 
     #[Route('/add', name: 'add', methods: ['GET', 'POST'])]
-    public function add(Request $request): Response
+    public function add(Request $request, AccessVoter $accessVoter): Response
     {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
             throw $this->createAccessDeniedException('app_middle_member_list');
+        }
+
+        if (!$accessVoter->canViewLeadership($currentUser)) {
+            throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
         }
 
         $budget = new Budget();
@@ -101,8 +110,17 @@ final class BudgetController extends AbstractController
 
     #[Route('/edit/{id}', name: 'edit')]
     #[IsGranted(UserBudgetVoter::ACCESS_BUDGET, 'budget')]
-    public function edit(Budget $budget, Request $request): Response
+    public function edit(Budget $budget, Request $request, AccessVoter $accessVoter): Response
     {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            throw $this->createAccessDeniedException('app_middle_member_list');
+        }
+
+        if (!$accessVoter->canViewLeadership($currentUser)) {
+            throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
+        }
+
         $form = $this->createForm(BudgetType::class, $budget);
         $form->handleRequest($request);
 
@@ -120,8 +138,17 @@ final class BudgetController extends AbstractController
 
     #[Route('/pdf/{id}', name: 'pdf')]
     #[IsGranted(UserBudgetVoter::ACCESS_BUDGET, 'budget')]
-    public function downloadExpensePdf(Budget $budget): Response
+    public function downloadExpensePdf(Budget $budget, AccessVoter $accessVoter): Response
     {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            throw $this->createAccessDeniedException('app_middle_member_list');
+        }
+
+        if (!$accessVoter->canViewLeadership($currentUser)) {
+            throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
+        }
+
         $pdf = $this->pdfGeneratorService->generatePdf(
             strtoupper($budget->getName()),
             'middle/budget/pdf.html.twig',
@@ -135,11 +162,15 @@ final class BudgetController extends AbstractController
 
     #[Route('/toggle-favorite/{id}', name: 'toggle_favorite', methods: ['POST'])]
     #[IsGranted(UserBudgetVoter::ACCESS_BUDGET, 'budget')]
-    public function toggleFavorite(Budget $budget): Response
+    public function toggleFavorite(Budget $budget, AccessVoter $accessVoter): Response
     {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
             throw $this->createAccessDeniedException('app_middle_member_list');
+        }
+
+        if (!$accessVoter->canViewLeadership($currentUser)) {
+            throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
         }
 
         if ($budget->getCreatedBy() !== $currentUser) {
@@ -153,11 +184,15 @@ final class BudgetController extends AbstractController
 
     #[Route('/details/{id}', name: 'details', methods: ['GET'])]
     #[IsGranted(UserBudgetVoter::ACCESS_BUDGET, 'budget')]
-    public function details(Budget $budget, Request $request): Response
+    public function details(Budget $budget, Request $request, AccessVoter $accessVoter): Response
     {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
             throw $this->createAccessDeniedException('app_middle_member_list');
+        }
+
+        if (!$accessVoter->canViewLeadership($currentUser)) {
+            throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
         }
 
         $sortedTransactions = $budget->getExpenses()->toArray();
@@ -181,8 +216,17 @@ final class BudgetController extends AbstractController
 
     #[Route('/details/{id}/description', name: 'description', methods: ['GET'])]
     #[IsGranted(UserBudgetVoter::ACCESS_BUDGET, 'budget')]
-    public function description(Budget $budget): Response
+    public function description(Budget $budget, AccessVoter $accessVoter): Response
     {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            return $this->redirectToRoute('app_middle_member_list');
+        }
+
+        if (!$accessVoter->canViewLeadership($currentUser)) {
+            throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
+        }
+
         return $this->render('middle/budget/description.html.twig', [
             'budget' => $budget,
         ]);

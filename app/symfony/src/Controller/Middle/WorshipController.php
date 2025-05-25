@@ -9,6 +9,7 @@ use App\Form\InviteType;
 use App\Form\WorshipType;
 use App\Manager\InviteManager;
 use App\Manager\WorshipManager;
+use App\Security\Voter\AccessVoter;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -26,16 +27,34 @@ final class WorshipController extends AbstractController
     }
 
     #[Route(name: 'index', methods: ['GET'])]
-    public function index(Request $request): Response
+    public function index(Request $request, AccessVoter $accessVoter): Response
     {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            return $this->redirectToRoute('app_middle_member_list');
+        }
+
+        if (!$accessVoter->canViewLeadership($currentUser)) {
+            throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
+        }
+
         $result = $this->worshipManager->getFilteredAndPaginatedWorships($request);
 
         return $this->render('middle/worship/index.html.twig', $result);
     }
 
     #[Route('/new', name: 'new', methods: ['GET', 'POST'])]
-    public function new(Request $request): Response
+    public function new(Request $request, AccessVoter $accessVoter): Response
     {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            return $this->redirectToRoute('app_middle_member_list');
+        }
+
+        if (!$accessVoter->canViewLeadership($currentUser)) {
+            throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
+        }
+
         $worship = new Worship();
         $worship->setEstimatedMembers(0);
 
@@ -60,11 +79,15 @@ final class WorshipController extends AbstractController
     }
 
     #[Route('/{id}/edit', name: 'edit', methods: ['GET', 'POST'])]
-    public function edit(Request $request, Worship $worship): Response
+    public function edit(Request $request, Worship $worship, AccessVoter $accessVoter): Response
     {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
             return $this->redirectToRoute('app_middle_member_list');
+        }
+
+        if (!$accessVoter->canViewLeadership($currentUser)) {
+            throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
         }
 
         $form = $this->createForm(WorshipType::class, $worship, [
@@ -101,8 +124,17 @@ final class WorshipController extends AbstractController
     }
 
     #[Route('/{id}/invite', name: 'invite_delete', methods: ['GET', 'POST'])]
-    public function invite_delete(Request $request, Invite $invite): Response
+    public function invite_delete(Request $request, Invite $invite, AccessVoter $accessVoter): Response
     {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            return $this->redirectToRoute('app_login');
+        }
+
+        if (!$accessVoter->canViewLeadership($currentUser)) {
+            throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
+        }
+
         $this->inviteManager->delete($invite);
 
         return $this->redirectToRoute(
@@ -115,11 +147,15 @@ final class WorshipController extends AbstractController
     }
 
     #[Route('/{id}/update-participants', name: 'update_participants', methods: ['POST'])]
-    public function updateParticipants(Request $request, Worship $worship): Response
+    public function updateParticipants(Request $request, Worship $worship, AccessVoter $accessVoter): Response
     {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
             return $this->redirectToRoute('app_login');
+        }
+
+        if (!$accessVoter->canViewLeadership($currentUser)) {
+            throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
         }
 
         $data = json_decode($request->getContent(), true);

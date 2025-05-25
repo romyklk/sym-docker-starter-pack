@@ -7,6 +7,7 @@ use App\Entity\User;
 use App\Entity\Worship;
 use App\Form\InviteType;
 use App\Manager\InviteManager;
+use App\Security\Voter\AccessVoter;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -23,15 +24,19 @@ final class InviteController extends AbstractController
     }
 
     #[Route(name: 'index', methods: ['GET'])]
-    public function index(Request $request): Response
+    public function index(Request $request, AccessVoter $accessVoter): Response
     {
-        if (!$this->inviteManager->checkUserAuthenticated()) {
-            return $this->redirectToRoute('app_login');
-        }
-
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
-            return $this->redirectToRoute('app_middle_invite_index');
+            throw $this->createAccessDeniedException();
+        }
+
+        if (!$accessVoter->canViewLeadership($currentUser)) {
+            throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
+        }
+
+        if (!$this->inviteManager->checkUserAuthenticated()) {
+            return $this->redirectToRoute('app_login');
         }
 
         $userEntityId = $currentUser->getEntite()->getId();
@@ -42,8 +47,17 @@ final class InviteController extends AbstractController
     }
 
     #[Route('/new/{id}', name: 'new', methods: ['GET', 'POST'])]
-    public function new(Request $request, Worship $worship): Response
+    public function new(Request $request, Worship $worship, AccessVoter $accessVoter): Response
     {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            throw $this->createAccessDeniedException();
+        }
+
+        if (!$accessVoter->canViewLeadership($currentUser)) {
+            throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
+        }
+
         if (!$this->inviteManager->checkUserAuthenticated()) {
             return $this->redirectToRoute('app_middle_invite_index');
         }
@@ -68,8 +82,17 @@ final class InviteController extends AbstractController
     }
 
     #[Route('/{id}', name: 'show', methods: ['GET'])]
-    public function show(Invite $invite): Response
+    public function show(Invite $invite, AccessVoter $accessVoter): Response
     {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            throw $this->createAccessDeniedException();
+        }
+
+        if (!$accessVoter->canViewLeadership($currentUser)) {
+            throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
+        }
+
         if (!$this->inviteManager->checkUserAuthenticated()) {
             return $this->redirectToRoute('app_middle_invite_index');
         }
@@ -84,8 +107,17 @@ final class InviteController extends AbstractController
     }
 
     #[Route('/{id}/edit', name: 'edit', methods: ['GET', 'POST'])]
-    public function edit(Request $request, Invite $invite): Response
+    public function edit(Request $request, Invite $invite, AccessVoter $accessVoter): Response
     {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            throw $this->createAccessDeniedException();
+        }
+
+        if (!$accessVoter->canViewLeadership($currentUser)) {
+            throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
+        }
+
         if (!$this->inviteManager->checkUserAuthenticated()) {
             return $this->redirectToRoute('app_middle_invite_index');
         }
@@ -110,8 +142,17 @@ final class InviteController extends AbstractController
     }
 
     #[Route('/{id}', name: 'delete', methods: ['POST'])]
-    public function delete(Request $request, Invite $invite): Response
+    public function delete(Request $request, Invite $invite, AccessVoter $accessVoter): Response
     {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            throw $this->createAccessDeniedException();
+        }
+
+        if (!$accessVoter->canViewLeadership($currentUser)) {
+            throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
+        }
+
         if (!$this->inviteManager->checkUserAuthenticated()) {
             return $this->redirectToRoute('app_middle_invite_index');
         }
