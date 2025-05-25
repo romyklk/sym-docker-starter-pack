@@ -11,6 +11,7 @@ enum RoleEnum: string implements TranslatableInterface
 {
     case ROLE_USER = 'ROLE_USER';
     case ROLE_ADMIN = 'ROLE_ADMIN';
+    case ROLE_AUDITOR = 'ROLE_AUDITOR';
     case ROLE_SUPER_ADMIN = 'ROLE_SUPER_ADMIN';
     case ROLE_LEADERSHIP = 'ROLE_LEADERSHIP';
     case ROLE_COLLABORATEUR = 'ROLE_COLLABORATEUR';
