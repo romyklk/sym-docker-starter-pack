@@ -6,7 +6,6 @@ use App\Entity\Availability;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ColorType;
 use Symfony\Component\Form\Extension\Core\Type\DateTimeType;
-use Symfony\Component\Form\Extension\Core\Type\NumberType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -56,18 +55,6 @@ class AvailabilityType extends AbstractType
                 ],
                 'required' => false,
                 'data' => '#800080', // Default color
-            ])
-            ->add('maxMeeting', NumberType::class, [
-                'label' => 'app.availability.form.label.max_meeting',
-                'attr' => [
-                    'placeholder' => 'app.availability.form.placeholder.people',
-                    'class' => 'form-control',
-                    'autocomplete' => 'max-meeting',
-                ],
-                'constraints' => [
-                    new NotBlank(['message' => 'app.availability.max_meeting.required']),
-                ],
-                'required' => true,
             ])
             ->add('description', TextareaType::class, [
                 'label' => 'app.availability.form.label.description',
