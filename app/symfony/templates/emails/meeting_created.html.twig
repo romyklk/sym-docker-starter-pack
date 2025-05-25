@@ -1,52 +1,44 @@
 {% extends 'emails/base_email.html.twig' %}
-
-{% block title %}Confirmation de votre demande de rendez-vous{% endblock %}
+    {% block header %}
+        <div class="email-header header-invitation">
+            <table class="header-logo" width="100%" border="0" cellspacing="0" cellpadding="0">
+                        {# Logo Church Manager celui-ci reste tout le temps présent #}
+                <tr>
+                    <td class="logo-left">
+                        <img src="{{ absolute_url('assets/img/logo/192X192-5B_6FY4.png') }}" alt="Logo 1">
+                    </td>
+                </tr>
+            </table>
+                <img src="{{ absolute_url('assets/img/email/rdv_attente.png') }}"/>
+                <h1>{{ 'app.email_booking.subject'|trans }}</h1>
+        </div>
+    {% endblock %}
 
 {% block content %}
-    <h1>Confirmation de votre demande de rendez-vous</h1>
+    <h3 class="hello">{{ ('app.email_greeting.' ~ greeting())|trans }} {{ name }},</h3>
+    <p>{{ 'app.email_booking.request_received'|trans }}
 
-    <p>Bonjour {{ name }},</p>
+      {% if meeting.availabilities|length > 0 %}
+        <span class="bold"> {% set availability = meeting.availabilities.first %} {{ availability.dateStart|date('d/m/Y') }}</span> à <span class="bold">{{ availability.dateStart|date('H:i') }}</span>
+        {{ 'app.email_booking.with'|trans }}<span> {{ name }} {{ 'app.email_booking.in'|trans }}</span> <span class="bold"> {{ meeting.mode.value|capitalize }}.</span>
+    </p>
+     {% endif %}
+    <p>{{ 'app.email_booking.notification'|trans }}</p>
 
-    <p>Nous avons bien reçu votre demande de rendez-vous et elle est actuellement en attente de traitement.</p>
+   <div class="security-info">
+            <p><strong>{{ 'app.email_booking.note'|trans }}</strong></p>
+            <p class="security-message">{{ 'app.email_booking.moreInfos'|trans }}</p>
+        </div>
+    <p>
+        {{ 'app.email_booking.sincerely'|trans }}<br>
+        {{ 'app.email_booking.teams'|trans }}
+        {% if meeting.entite %}
+            {{ meeting.entite.name }}
+            <img src="{{ absolute_url('assets/img/email/rdv_attente.png') }}" alt="logo eglise">
+        {% else %}
+        {{ 'app.email_bookin.not_church'|trans }}
+        {% endif %}
 
-    <div class="meeting-details">
-        <h2>Détails de votre rendez-vous</h2>
+    </p>
 
-        <table>
-            <tr>
-                <th>Sujet :</th>
-                <td>{{ meeting.subject }}</td>
-            </tr>
-            <tr>
-                <th>Type :</th>
-                <td>{{ meeting.type.value|capitalize }}</td>
-            </tr>
-            <tr>
-                <th>Mode :</th>
-                <td>{{ meeting.mode.value|capitalize }}</td>
-            </tr>
-            {% if meeting.availabilities|length > 0 %}
-                {% set availability = meeting.availabilities.first %}
-                <tr>
-                    <th>Date :</th>
-                    <td>{{ availability.dateStart|date('d/m/Y') }}</td>
-                </tr>
-                <tr>
-                    <th>Heure :</th>
-                    <td>{{ availability.dateStart|date('H:i') }}</td>
-                </tr>
-            {% endif %}
-            <tr>
-                <th>Statut :</th>
-                <td>{{ meeting.status.value|capitalize }}</td>
-            </tr>
-        </table>
-    </div>
-
-    <p>Un responsable examinera votre demande dans les plus brefs délais et vous recevrez une confirmation dès que celle-ci sera traitée.</p>
-
-    <p>Si vous avez des questions ou si vous souhaitez modifier votre rendez-vous, n'hésitez pas à nous contacter.</p>
-
-    <p>Cordialement,<br>
-    L'équipe {{ meeting.entite ? meeting.entite.name : 'ManageChurch' }}</p>
 {% endblock %}

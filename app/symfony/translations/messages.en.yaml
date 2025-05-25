@@ -88,27 +88,36 @@ app:
         password: "Your password"
 
     email_booking:
-        subject: "Appointment Booking"
-        request_received: "Your appointment request has been successfully received. It is currently pending confirmation."
-        notification: "You will receive a notification as soon as your appointment is confirmed."
-        detail: "Summary"
+        subject: "Appointment Request"
+        request_received: "Your appointment request has been successfully recorded for the date of "
+        notification: " It is currently awaiting confirmation. You will receive a notification once it has been approved."
+        detail: "Appointment Details"
         church: "Church:"
         address: "Address:"
         city: "City:"
-        type: "Appointment type:"
-        theme: "Topic:"
-        date_time: "Date and time:"
-        with: "With:"
+        type: "Type:"
+        theme: "Subject:"
+        mode: "Mode"
+        at: "at"
+        sincerely: "Sincerely"
+        teams: "The Team"
+        time: "Appointment Time: "
+        status: "Status"
+        date_time: "Appointment Date: "
+        with: "with "
+        in: "in"
+        not_church: "Church not defined"
         description: "Description:"
-        participant: "Participant:"
-        question: "If you have any questions, feel free to contact your church directly from your personal Church Manager account."
-        note: "Important note"
-        note_user: "Hello Pastor,
-            I would like to schedule an appointment regarding the preparations for my wedding.
-            Since our last meeting, which was a month ago, things have progressed and we have some new updates I would like to share with the church for proper planning.
-            During this meeting, I might be accompanied by my fiancé, but I’m not certain yet, as he is scheduled to work on the date I’m hoping to meet with you, and we’re still waiting for his leave request to be approved.
-            Kind regards"
-        caller: "Applicant:"
+        participant: "Participant(s): "
+        question: "If you have any questions, feel free to contact your church directly from your Church Manager personal space."
+        note: "Important Note"
+        for: "for"
+        moreInfos: "To view the details of your appointment, access your Church Manager personal space."
+
+    email_bookingAdmin:
+        request_received: "You have received a new appointment request from "
+        notification: "To view the details of this appointment request, access your Church Manager personal space."
+        moreInfos: "Please process appointment requests within a maximum of 24 hours. This ensures better internal organization and shows members that their request is being handled promptly."
 
     validation_booking: 
         subject: "Appointment Confirmed!"
