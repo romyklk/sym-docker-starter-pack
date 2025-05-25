@@ -22,7 +22,7 @@
 	}
 
 	.page__header-background-text {
-	    font-size: 6rem;
+	    font-size: 3rem;
 	    font-weight: 900;
 	    color: rgba(255, 255, 255, 0.05);
 	    text-transform: uppercase;
@@ -31,6 +31,7 @@
 	    width: 100%;
 	    text-align: center;
 	    overflow: hidden;
+		margin-bottom: 15px;
 	}
 
 	.page__header-title {
@@ -106,6 +107,13 @@
 
 	.page__main li {
 	    margin-bottom: 10px;
+	}
+	.page__main i{
+		font-size: 7px;
+		color: #5e35b1;
+	}
+	.non_eu_transfer i{
+		font-size: 17px;
 	}
 
 	/* Responsive */
