@@ -37,12 +37,38 @@ export default class extends Controller {
             const data = await response.json();
 
             if (data.success) {
-                this.avatarTarget.src = data.imageUrl + '?v=' + new Date().getTime();
+                // Ajouter un timestamp pour éviter le cache du navigateur
+                const newImageUrl = data.imageUrl + '?v=' + new Date().getTime();
+                
+                // Mettre à jour l'avatar dans le dashboard
+                this.avatarTarget.src = newImageUrl;
+                
+                // Mettre à jour toutes les autres images de profil dans la page
+                this.updateAllProfileImages(newImageUrl);
             }
         } catch (error) {
             console.error('Upload error:', error);
         }
 
         this.fileInputTarget.value = '';
+    }
+    
+    /**
+     * Met à jour toutes les images de profil de l'utilisateur dans la page
+     */
+    updateAllProfileImages(newImageUrl) {
+        // Mettre à jour l'image dans le header
+        const headerUserImage = document.querySelector('.user-image.rounded-circle');
+        if (headerUserImage) {
+            headerUserImage.src = newImageUrl;
+        }
+        
+        // Mettre à jour toutes les autres images potentielles
+        const allUserImages = document.querySelectorAll('img[alt="' + this.avatarTarget.alt + '"]');
+        allUserImages.forEach(img => {
+            if (img !== this.avatarTarget) { // Éviter de mettre à jour l'image déjà mise à jour
+                img.src = newImageUrl;
+            }
+        });
     }
 }
