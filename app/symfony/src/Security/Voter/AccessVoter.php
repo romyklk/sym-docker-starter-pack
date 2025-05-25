@@ -60,6 +60,9 @@ final class AccessVoter extends Voter
     {
         return $this->authChecker->isGranted('ROLE_MANAGER', $user)
             || $this->authChecker->isGranted('ROLE_ADMIN', $user)
-            || $this->authChecker->isGranted('ROLE_COLLABORATEUR', $user);
+            || $this->authChecker->isGranted('ROLE_COLLABORATEUR', $user)
+            || $this->authChecker->isGranted('ROLE_LEADERSHIP', $user)
+            || $this->authChecker->isGranted('ROLE_PASTORAL', $user)
+        ;
     }
 }

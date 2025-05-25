@@ -15,7 +15,6 @@ final class DashboardController extends AbstractController
     public function index(AccessVoter $accessVoter): Response
     {
         $currentUser = $this->getUser();
-
         if (!$currentUser instanceof User) {
             throw $this->createAccessDeniedException('app_middle_user_dashboard');
         }

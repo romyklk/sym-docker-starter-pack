@@ -8,6 +8,7 @@ use App\Entity\User;
 use App\Form\AvailabilityFilterType;
 use App\Form\AvailabilityType;
 use App\Manager\AvailabilityManager;
+use App\Security\Voter\AccessVoter;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -32,12 +33,17 @@ final class AvailabilityController extends AbstractController
     #[Route('/', name: 'index', methods: ['GET'])]
     public function index(
         Request $request,
+        AccessVoter $accessVoter,
         #[MapQueryParameter] int $page = 1,
     ): Response {
         $currentUser = $this->getUser();
 
         if (!$currentUser instanceof User) {
             return $this->redirectToRoute('app_login');
+        }
+
+        if (!$accessVoter->canViewLeadership($currentUser)) {
+            throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
         }
 
         $userEntite = $currentUser->getEntite();
@@ -82,11 +88,15 @@ final class AvailabilityController extends AbstractController
     }
 
     #[Route('/new', name: 'new', methods: ['GET', 'POST'])]
-    public function new(Request $request): Response
+    public function new(Request $request, AccessVoter $accessVoter): Response
     {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
             return $this->redirectToRoute('app_login');
+        }
+
+        if (!$accessVoter->canViewLeadership($currentUser)) {
+            throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
         }
 
         $availability = new Availability();
@@ -115,11 +125,15 @@ final class AvailabilityController extends AbstractController
     }
 
     #[Route('/{id}', name: 'show', methods: ['GET'])]
-    public function show(Request $request, Availability $availability): Response
+    public function show(Request $request, Availability $availability, AccessVoter $accessVoter): Response
     {
-        $user = $this->getUser();
-        if (!$user instanceof User || $availability->getEntite() !== $user->getEntite()) {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User || $availability->getEntite() !== $currentUser->getEntite()) {
             throw $this->createAccessDeniedException();
+        }
+
+        if (!$accessVoter->canViewLeadership($currentUser)) {
+            throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
         }
 
         return $this->render('middle/availability/show.html.twig', [
@@ -129,11 +143,15 @@ final class AvailabilityController extends AbstractController
     }
 
     #[Route('/{id}/edit', name: 'edit', methods: ['GET', 'POST'])]
-    public function edit(Request $request, Availability $availability): Response
+    public function edit(Request $request, Availability $availability, AccessVoter $accessVoter): Response
     {
-        $user = $this->getUser();
-        if (!$user instanceof User || $availability->getEntite() !== $user->getEntite()) {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User || $availability->getEntite() !== $currentUser->getEntite()) {
             throw $this->createAccessDeniedException();
+        }
+
+        if (!$accessVoter->canViewLeadership($currentUser)) {
+            throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
         }
 
         $form = $this->createForm(AvailabilityType::class, $availability, [
@@ -158,11 +176,15 @@ final class AvailabilityController extends AbstractController
     }
 
     #[Route('/{id}/delete', name: 'delete', methods: ['POST'])]
-    public function delete(Request $request, Availability $availability): Response
+    public function delete(Request $request, Availability $availability, AccessVoter $accessVoter): Response
     {
-        $user = $this->getUser();
-        if (!$user instanceof User || $availability->getEntite() !== $user->getEntite()) {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User || $availability->getEntite() !== $currentUser->getEntite()) {
             throw $this->createAccessDeniedException();
+        }
+
+        if (!$accessVoter->canViewLeadership($currentUser)) {
+            throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
         }
 
         if ($this->isCsrfTokenValid('delete'.$availability->getId(), $request->request->get('_token'))) {
@@ -173,11 +195,15 @@ final class AvailabilityController extends AbstractController
     }
 
     #[Route('/meeting/{id}/availabilities', name: 'by_meeting', methods: ['GET'])]
-    public function getByMeeting(Request $request, Meeting $meeting): Response
+    public function getByMeeting(Request $request, Meeting $meeting, AccessVoter $accessVoter): Response
     {
-        $user = $this->getUser();
-        if (!$user instanceof User || $meeting->getEntite() !== $user->getEntite()) {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User || $meeting->getEntite() !== $currentUser->getEntite()) {
             throw $this->createAccessDeniedException();
+        }
+
+        if (!$accessVoter->canViewLeadership($currentUser)) {
+            throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
         }
 
         $availabilities = $this->availabilityManager->getByMeeting($meeting->getId());
@@ -193,11 +219,16 @@ final class AvailabilityController extends AbstractController
     public function getUserAvailabilities(
         Request $request,
         #[MapEntity] User $user,
+        AccessVoter $accessVoter,
     ): Response {
         $currentUser = $this->getUser();
 
         if (!$currentUser instanceof User) {
             return $this->redirectToRoute('app_login');
+        }
+
+        if (!$accessVoter->canViewLeadership($currentUser)) {
+            throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
         }
 
         if ($user->getEntite() !== $currentUser->getEntite()) {

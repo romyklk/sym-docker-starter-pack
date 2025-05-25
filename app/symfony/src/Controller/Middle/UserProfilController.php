@@ -33,8 +33,8 @@ final class UserProfilController extends AbstractController
     ) {
     }
 
-    #[Route('/account/{id}', name: 'account', methods: ['GET', 'POST'])]
-    public function myAccount(#[MapEntity] ?User $user = null): Response
+    #[Route('/account', name: 'account', methods: ['GET', 'POST'])]
+    public function myAccount(): Response
     {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
@@ -88,7 +88,7 @@ final class UserProfilController extends AbstractController
         } catch (\Exception $e) {
             $this->addFlash('danger', 'Une erreur est survenue lors du chargement de vos réservations: '.$e->getMessage());
 
-            return $this->redirectToRoute('app_middle_user_profil_account', ['id' => $user->getId()]);
+            return $this->redirectToRoute('app_middle_user_profil_account');
         }
     }
 
@@ -127,7 +127,7 @@ final class UserProfilController extends AbstractController
 
         $this->addFlash('success', 'Votre réservation a été annulée avec succès');
 
-        return $this->redirectToRoute('app_middle_user_profil_account', ['id' => $currentUser->getId()]);
+        return $this->redirectToRoute('app_middle_user_profil_account');
     }
 
     #[Route('/account/{id}/change-password', name: 'change_password', methods: ['POST'])]
@@ -173,7 +173,7 @@ final class UserProfilController extends AbstractController
             throw new AccessDeniedException('Utilisateur non authentifié');
         }
 
-        return $this->redirectToRoute('app_middle_user_profil_account', ['id' => $user?->getId() ?? $currentUser->getId()]);
+        return $this->redirectToRoute('app_middle_user_profil_account');
     }
 
     #[Route('/account/{id}/delete', name: 'delete_account', methods: ['POST'])]
@@ -188,7 +188,7 @@ final class UserProfilController extends AbstractController
                     throw new AccessDeniedException('Utilisateur non authentifié');
                 }
 
-                return $this->redirectToRoute('app_middle_user_profil_account', ['id' => $currentUser->getId()]);
+                return $this->redirectToRoute('app_middle_user_profil_account');
             }
 
             $currentUser = $this->getUser();
@@ -219,14 +219,6 @@ final class UserProfilController extends AbstractController
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
             throw new AccessDeniedException('Utilisateur non authentifié');
-        }
-
-        if (!$user) {
-            return $this->redirectToRoute('app_middle_user_profil_account', ['id' => $currentUser->getId()]);
-        }
-
-        if ($currentUser->getId() !== $user->getId()) {
-            return $this->redirectToRoute('app_middle_user_profil_account', ['id' => $currentUser->getId()]);
         }
 
         $form = $this->createForm(AddMemberType::class, $user, [
