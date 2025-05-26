@@ -12,9 +12,9 @@ use Symfony\Component\Security\Core\Authorization\Voter\Voter;
  */
 final class AccessVoter extends Voter
 {
-    public const ACCESS_ROLE_USER = 'ROLE_USER';
-    public const ACCESS_ROLE_MEMBER = 'ROLE_MEMBER';
-    public const ACCESS_ROLE_LEADERSHIP = 'ROLE_LEADERSHIP';
+    public const ACCESS_ROLE_USER = 'ACCESS_ROLE_USER';
+    public const ACCESS_ROLE_MEMBER = 'ACCESS_ROLE_MEMBER';
+    public const ACCESS_ROLE_LEADERSHIP = 'ACCESS_ROLE_LEADERSHIP';
 
     public function __construct(private readonly AuthorizationCheckerInterface $authChecker)
     {
@@ -48,12 +48,14 @@ final class AccessVoter extends Voter
 
     public function canViewUser(User $user): bool
     {
-        return $this->authChecker->isGranted('ROLE_USER', $user);
+        return $this->authChecker->isGranted('ROLE_USER', $user)
+            || $this->authChecker->isGranted('ROLE_MEMBER', $user)
+        ;
     }
 
     public function canViewMember(User $user): bool
     {
-        return $this->authChecker->isGranted('ROLE_DEPARTEMENT', $user);
+        return $this->authChecker->isGranted('ROLE_MEMBER', $user);
     }
 
     public function canViewLeadership(User $user): bool

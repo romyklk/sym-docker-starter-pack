@@ -50,7 +50,7 @@ class UserRegisterManager extends BaseManager
 
             $user->setPassword($encodedPassword);
             $user->setEnabled(false);
-            $user->setRole(RoleEnum::ROLE_USER);
+            $user->setRole(RoleEnum::ROLE_MEMBER);
             $this->entityManager->persist($user);
             $this->entityManager->flush();
 

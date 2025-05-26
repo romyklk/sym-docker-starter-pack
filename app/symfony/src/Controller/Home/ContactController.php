@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Controller\Middle;
+namespace App\Controller\Home;
 
 use App\Form\ContactType;
 use App\Manager\ContactManager;
