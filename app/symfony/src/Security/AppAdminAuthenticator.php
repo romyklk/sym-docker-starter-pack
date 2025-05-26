@@ -2,7 +2,7 @@
 
 namespace App\Security;
 
-use App\Entity\User;
+use App\Entity\Admin;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -50,7 +50,7 @@ class AppAdminAuthenticator extends AbstractLoginFormAuthenticator
     {
         $user = $token->getUser();
 
-        if (!$user instanceof User) {
+        if (!$user instanceof Admin) {
             $request->getSession()->set(SecurityRequestAttributes::AUTHENTICATION_ERROR, 'Utilisateur introuvable.');
 
             return new RedirectResponse($this->urlGenerator->generate(self::LOGOUT_ROUTE));

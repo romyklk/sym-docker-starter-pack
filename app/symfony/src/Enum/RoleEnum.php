@@ -10,13 +10,13 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 enum RoleEnum: string implements TranslatableInterface
 {
     case ROLE_USER = 'ROLE_USER';
+    case ROLE_MEMBER = 'ROLE_MEMBER';
     case ROLE_ADMIN = 'ROLE_ADMIN';
     case ROLE_AUDITOR = 'ROLE_AUDITOR';
     case ROLE_SUPER_ADMIN = 'ROLE_SUPER_ADMIN';
     case ROLE_LEADERSHIP = 'ROLE_LEADERSHIP';
     case ROLE_COLLABORATEUR = 'ROLE_COLLABORATEUR';
     case ROLE_MANAGER = 'ROLE_MANAGER';
-    case ROLE_MEMBRE = 'ROLE_MEMBRE';
     case ROLE_PASTORAL = 'ROLE_PASTORAL';
     case ROLE_ADMIN_FINANCE = 'ROLE_ADMIN_FINANCE';
     case ROLE_LOUANGE_ADORATION = 'ROLE_LOUANGE_ADORATION';

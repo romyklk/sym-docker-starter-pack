@@ -15,13 +15,13 @@ class RoleEnumTest extends AbstractEnumTest
     {
         return [
             'ROLE_USER' => 'ROLE_USER',
+            'ROLE_MEMBER' => 'ROLE_MEMBER',
             'ROLE_ADMIN' => 'ROLE_ADMIN',
             'ROLE_AUDITOR' => 'ROLE_AUDITOR',
             'ROLE_SUPER_ADMIN' => 'ROLE_SUPER_ADMIN',
             'ROLE_LEADERSHIP' => 'ROLE_LEADERSHIP',
             'ROLE_COLLABORATEUR' => 'ROLE_COLLABORATEUR',
             'ROLE_MANAGER' => 'ROLE_MANAGER',
-            'ROLE_MEMBRE' => 'ROLE_MEMBRE',
             'ROLE_PASTORAL' => 'ROLE_PASTORAL',
             'ROLE_ADMIN_FINANCE' => 'ROLE_ADMIN_FINANCE',
             'ROLE_LOUANGE_ADORATION' => 'ROLE_LOUANGE_ADORATION',

@@ -59,7 +59,7 @@ class AppAuthenticator extends AbstractLoginFormAuthenticator
             return new RedirectResponse($this->urlGenerator->generate(self::LOGIN_ROUTE));
         }
 
-        if (false === $user->isEnabled()) {
+        if (!$user->isEnabled()) {
             $request->getSession()->set(SecurityRequestAttributes::AUTHENTICATION_ERROR, 'Votre compte n\'est pas encore activé. Vérifiez vos courriers indésirables.');
 
             return new RedirectResponse($this->urlGenerator->generate(self::LOGIN_ROUTE));
