@@ -30,6 +30,21 @@ final class AvailabilityController extends AbstractController
     ) {
     }
 
+    private function getAccessLevel(AccessVoter $accessVoter): string
+    {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            throw $this->createAccessDeniedException('Utilisateur invalide.');
+        }
+
+        return match (true) {
+            $accessVoter->canViewMember($currentUser) => 'member',
+            $accessVoter->canViewMiddle($currentUser) => 'middle',
+            $accessVoter->canViewLeadership($currentUser) => 'leadership',
+            default => '',
+        };
+    }
+
     #[Route('/', name: 'index', methods: ['GET'])]
     public function index(
         Request $request,
@@ -42,7 +57,7 @@ final class AvailabilityController extends AbstractController
             return $this->redirectToRoute('app_login');
         }
 
-        if (!$accessVoter->canViewLeadership($currentUser)) {
+        if ('' === $this->getAccessLevel($accessVoter)) {
             throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
         }
 
@@ -95,7 +110,7 @@ final class AvailabilityController extends AbstractController
             return $this->redirectToRoute('app_login');
         }
 
-        if (!$accessVoter->canViewLeadership($currentUser)) {
+        if ('' === $this->getAccessLevel($accessVoter)) {
             throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
         }
 
@@ -132,7 +147,7 @@ final class AvailabilityController extends AbstractController
             throw $this->createAccessDeniedException();
         }
 
-        if (!$accessVoter->canViewLeadership($currentUser)) {
+        if ('' === $this->getAccessLevel($accessVoter)) {
             throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
         }
 
@@ -150,7 +165,7 @@ final class AvailabilityController extends AbstractController
             throw $this->createAccessDeniedException();
         }
 
-        if (!$accessVoter->canViewLeadership($currentUser)) {
+        if ('' === $this->getAccessLevel($accessVoter)) {
             throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
         }
 
@@ -183,7 +198,7 @@ final class AvailabilityController extends AbstractController
             throw $this->createAccessDeniedException();
         }
 
-        if (!$accessVoter->canViewLeadership($currentUser)) {
+        if ('' === $this->getAccessLevel($accessVoter)) {
             throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
         }
 
@@ -202,7 +217,7 @@ final class AvailabilityController extends AbstractController
             throw $this->createAccessDeniedException();
         }
 
-        if (!$accessVoter->canViewLeadership($currentUser)) {
+        if ('' === $this->getAccessLevel($accessVoter)) {
             throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
         }
 
@@ -227,7 +242,7 @@ final class AvailabilityController extends AbstractController
             return $this->redirectToRoute('app_login');
         }
 
-        if (!$accessVoter->canViewLeadership($currentUser)) {
+        if ('' === $this->getAccessLevel($accessVoter)) {
             throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
         }
 
