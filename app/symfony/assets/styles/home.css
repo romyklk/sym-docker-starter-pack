@@ -936,9 +936,9 @@
     display: inline-flex;
     align-items: center;
     gap: 0.75rem;
-    background: linear-gradient(135deg, 
-        rgba(var(--primary-rgb), 0.15) 0%, 
-        rgba(var(--indigo-rgb), 0.1) 100%);
+    background: linear-gradient(135deg,
+            rgba(var(--primary-rgb), 0.15) 0%,
+            rgba(var(--indigo-rgb), 0.1) 100%);
     border: 2px solid rgba(var(--primary-rgb), 0.2);
     color: var(--primary);
     font-size: 0.95rem;
@@ -968,8 +968,15 @@
 }
 
 @keyframes rocketFloat {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-3px); }
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-3px);
+    }
 }
 
 /* Nouveau titre avec gradient */
@@ -1008,7 +1015,9 @@
 }
 
 @keyframes underlineGrow {
-    to { transform: scaleX(1); }
+    to {
+        transform: scaleX(1);
+    }
 }
 
 /* Nouveau texte descriptif */
@@ -1089,9 +1098,17 @@
     box-shadow: 0 12px 30px rgba(var(--primary-rgb), 0.15);
 }
 
-.about-floating-badge:nth-child(1) { animation-delay: 0.5s; }
-.about-floating-badge:nth-child(2) { animation-delay: 0.6s; }
-.about-floating-badge:nth-child(3) { animation-delay: 0.7s; }
+.about-floating-badge:nth-child(1) {
+    animation-delay: 0.5s;
+}
+
+.about-floating-badge:nth-child(2) {
+    animation-delay: 0.6s;
+}
+
+.about-floating-badge:nth-child(3) {
+    animation-delay: 0.7s;
+}
 
 /* Tooltips pour les badges */
 .about-floating-badge[data-tooltip] {
@@ -1177,9 +1194,17 @@
     transition: all 0.4s ease;
 }
 
-.about-dashboard-dot.red { background: #ff5f56; }
-.about-dashboard-dot.yellow { background: #ffbd2e; }
-.about-dashboard-dot.green { background: #27ca3f; }
+.about-dashboard-dot.red {
+    background: #ff5f56;
+}
+
+.about-dashboard-dot.yellow {
+    background: #ffbd2e;
+}
+
+.about-dashboard-dot.green {
+    background: #27ca3f;
+}
 
 .about-dashboard-frame:hover .about-dashboard-dot.red {
     box-shadow: 0 0 10px rgba(255, 95, 86, 0.4);
@@ -1234,12 +1259,15 @@
 }
 
 @keyframes pulse {
-    0%, 100% { 
-        opacity: 1; 
+
+    0%,
+    100% {
+        opacity: 1;
         transform: scale(1);
     }
-    50% { 
-        opacity: 0.6; 
+
+    50% {
+        opacity: 0.6;
         transform: scale(1.2);
     }
 }
@@ -1268,138 +1296,304 @@
         opacity: 0;
         transform: translateY(30px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
-/* Responsive design pour la nouvelle section About */
-@media(max-width: 992px) {
+/* About Section Styles */
+.home__about-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, rgba(var(--primary-rgb), 0.1) 0%, rgba(var(--indigo-rgb), 0.05) 100%);
+    border: 2px solid rgba(var(--primary-rgb), 0.2);
+    color: var(--primary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.5rem 1.25rem;
+    border-radius: 50px;
+    margin-bottom: 1.5rem;
+    backdrop-filter: blur(10px);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.home__about-badge:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(var(--primary-rgb), 0.15);
+    border-color: var(--primary);
+}
+
+.home__about-heading {
+    font-size: clamp(2rem, 4vw, 2.5rem);
+    line-height: 1.2;
+    font-weight: 800;
+    color: var(--dark);
+    margin-bottom: 1.5rem;
+}
+
+.text-gradient {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--indigo) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 800;
+}
+
+.home__about-text {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--gray);
+    margin-bottom: 2rem;
+}
+
+.home__about-cta {
+    margin-bottom: 2rem;
+}
+
+.home__about-text-wrapper {
+    margin-bottom: 3rem;
+}
+
+.home__about-image-wrapper {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.home__about-image-shape {
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    width: calc(100% + 40px);
+    height: calc(100% + 40px);
+    background: linear-gradient(45deg, var(--primary), var(--indigo));
+    border-radius: 20px;
+    z-index: -1;
+    opacity: 0.1;
+}
+
+.home__about-image {
+    position: relative;
+    z-index: 1;
+}
+
+.home__about-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    transition: transform 0.3s ease;
+}
+
+.home__about-image-wrapper:hover img {
+    transform: scale(1.05);
+}
+
+.home__about-cards-title {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.home__about-cards-title h3 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 1rem;
+}
+
+.home__about-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    height: 100%;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    border: 2px solid rgba(var(--primary-rgb), 0.05);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home__about-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 50px rgba(var(--primary-rgb), 0.15);
+    border-color: rgba(var(--primary-rgb), 0.2);
+}
+
+.home__about-card-inner {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.home__about-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--indigo) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.home__about-card:hover .home__about-icon {
+    transform: scale(1.1) rotate(10deg);
+    box-shadow: 0 10px 20px rgba(var(--primary-rgb), 0.3);
+}
+
+.home__about-card h3 {
+    color: var(--dark);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.home__about-card p {
+    color: var(--gray);
+    line-height: 1.6;
+    flex-grow: 1;
+    margin: 0;
+}
+
+.home__about-card-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg,
+            rgba(var(--primary-rgb), 0.02) 0%,
+            rgba(var(--indigo-rgb), 0.01) 100%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    z-index: 1;
+}
+
+.home__about-card:hover .home__about-card-bg {
+    opacity: 1;
+}
+
+/* Animation classes */
+.animate-fade-right {
+    opacity: 0;
+    transform: translateX(-30px);
+    animation: fadeInRight 0.6s ease-out forwards;
+}
+
+.animate-fade-left {
+    opacity: 0;
+    transform: translateX(30px);
+    animation: fadeInLeft 0.6s ease-out forwards;
+}
+
+.animate-fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.animate-delay-0 {
+    animation-delay: 0.1s;
+}
+
+.animate-delay-1 {
+    animation-delay: 0.2s;
+}
+
+.animate-delay-2 {
+    animation-delay: 0.3s;
+}
+
+@keyframes fadeInRight {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeInLeft {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive styles for About section */
+@media (max-width: 991px) {
     .home__about-section {
         padding: 4rem 0;
     }
-    
-    .about-main-heading {
-        font-size: clamp(1.8rem, 4vw, 2.2rem);
+
+    .home__about-heading {
+        font-size: 2rem;
         text-align: center;
     }
-    
-    .about-description-text {
+
+    .home__about-text {
         text-align: center;
-        max-width: 100%;
-        font-size: 1.05rem;
     }
-    
-    .about-floating-badges {
-        justify-content: center;
-        gap: 1rem;
+
+    .home__about-cta {
+        text-align: center;
     }
-    
-    .about-dashboard-frame {
-        margin-top: 3rem;
-    }
-    
-    .about-dashboard-content {
-        padding: 1.5rem;
-        min-height: 250px;
-    }
-    
-    .about-dashboard-overlay {
-        position: static;
-        flex-direction: row;
-        justify-content: center;
-        margin-top: 2rem;
+
+    .home__about-text-wrapper {
+        margin-bottom: 2rem;
     }
 }
 
-@media(max-width: 768px) {
+@media (max-width: 768px) {
     .home__about-section {
         padding: 3rem 0;
     }
-    
-    .about-modern-badge {
-        font-size: 0.85rem;
-        padding: 0.6rem 1.2rem;
-        margin-bottom: 1.5rem;
-        justify-content: center;
-    }
-    
-    .about-main-heading {
-        font-size: clamp(1.6rem, 4vw, 2rem);
-        margin-bottom: 1rem;
-    }
-    
-    .about-description-text {
-        font-size: 1rem;
-        margin-bottom: 2rem;
-    }
-    
-    .about-floating-badges {
-        flex-direction: column;
-        align-items: center;
-        gap: 1rem;
-        margin-bottom: 2rem;
-    }
-    
-    .about-floating-badge {
-        width: 100%;
-        max-width: 250px;
-        text-align: center;
-        padding: 0.8rem 1rem;
-    }
-    
-    .about-cta-modern {
-        font-size: 1rem;
-        padding: 0.9rem 1.8rem;
-        width: 100%;
-        max-width: 280px;
-        justify-content: center;
-        margin: 0 auto 2rem;
-        display: flex;
-    }
-    
-    .about-dashboard-header {
-        padding: 0.8rem 1rem;
-    }
-    
-    .about-dashboard-title {
+
+    .home__about-badge {
         font-size: 0.8rem;
+        padding: 0.4rem 1rem;
     }
-    
-    .about-dashboard-content {
-        padding: 1rem;
-        min-height: 200px;
+
+    .home__about-heading {
+        font-size: 1.8rem;
     }
-    
-    .about-dashboard-overlay {
-        gap: 0.5rem;
-        margin-top: 1rem;
+
+    .home__about-text {
+        font-size: 1rem;
     }
-    
-    .about-pulse-indicator,
-    .about-status-badge {
-        font-size: 0.75rem;
-        padding: 0.4rem 0.8rem;
+
+    .home__about-card {
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .home__about-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
     }
 }
 
-@media(max-width: 576px) {
-    .about-modern-badge {
-        flex-direction: column;
-        gap: 0.5rem;
-        padding: 1rem;
-        text-align: center;
+@media (max-width: 576px) {
+    .home__about-card {
+        padding: 1.25rem;
     }
-    
-    .about-main-heading {
+
+    .home__about-cards-title h3 {
         font-size: 1.5rem;
-        line-height: 1.3;
-    }
-    
-    .about-dashboard-overlay {
-        flex-direction: column;
-        align-items: center;
     }
 }
 
