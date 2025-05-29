@@ -19,7 +19,6 @@ final class AppController extends AbstractController
     #[Route('/{_locale}', name: 'app_home', requirements: ['_locale' => 'fr|en'], defaults: ['_locale' => 'fr'])]
     public function index(string $_locale = 'fr'): Response
     {
-        
         $waitlist = new Waitlist();
         $waitlistForm = $this->createForm(WaitlistType::class, $waitlist);
 
@@ -46,6 +45,7 @@ final class AppController extends AbstractController
                 $this->addFlash('error', $translator->trans('home.waitlist.flash.error', [], 'home'));
             }
         }
+
         return $this->render('home/_waitlist_form.html.twig', [
             'waitlistForm' => $form->createView(),
         ]);
