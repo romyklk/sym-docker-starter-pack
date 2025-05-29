@@ -24,6 +24,20 @@ final class GroupMemberController extends AbstractController
     ) {
     }
 
+    private function getAccessLevel(AccessVoter $accessVoter): string
+    {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            throw $this->createAccessDeniedException('Utilisateur invalide.');
+        }
+
+        return match (true) {
+            $accessVoter->canViewMiddle($currentUser) => 'middle',
+            $accessVoter->canViewLeadership($currentUser) => 'leadership',
+            default => '',
+        };
+    }
+
     #[Route('/list', name: 'list')]
     public function list(Request $request, AccessVoter $accessVoter): Response
     {
@@ -32,7 +46,7 @@ final class GroupMemberController extends AbstractController
             throw $this->createAccessDeniedException();
         }
 
-        if (!$accessVoter->canViewLeadership($currentUser)) {
+        if ('' === $this->getAccessLevel($accessVoter)) {
             throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
         }
 
@@ -56,7 +70,7 @@ final class GroupMemberController extends AbstractController
             throw $this->createAccessDeniedException();
         }
 
-        if (!$accessVoter->canViewLeadership($currentUser)) {
+        if ('' === $this->getAccessLevel($accessVoter)) {
             throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
         }
 
@@ -89,7 +103,7 @@ final class GroupMemberController extends AbstractController
             throw $this->createAccessDeniedException();
         }
 
-        if (!$accessVoter->canViewLeadership($currentUser)) {
+        if ('' === $this->getAccessLevel($accessVoter)) {
             throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
         }
 
@@ -122,7 +136,7 @@ final class GroupMemberController extends AbstractController
             throw $this->createAccessDeniedException();
         }
 
-        if (!$accessVoter->canViewLeadership($currentUser)) {
+        if ('' === $this->getAccessLevel($accessVoter)) {
             throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
         }
 
