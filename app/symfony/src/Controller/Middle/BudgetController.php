@@ -36,7 +36,6 @@ final class BudgetController extends AbstractController
         }
 
         return match (true) {
-            $accessVoter->canViewMember($currentUser) => 'member',
             $accessVoter->canViewMiddle($currentUser) => 'middle',
             $accessVoter->canViewLeadership($currentUser) => 'leadership',
             default => '',
