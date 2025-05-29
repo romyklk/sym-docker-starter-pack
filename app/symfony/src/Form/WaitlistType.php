@@ -9,7 +9,6 @@ use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\Email;
 use Symfony\Component\Validator\Constraints\NotBlank;
-use Karser\Recaptcha3Bundle\Form\Recaptcha3Type;
 
 class WaitlistType extends AbstractType
 {
@@ -18,6 +17,7 @@ class WaitlistType extends AbstractType
         $builder
             ->add('email', EmailType::class, [
                 'label' => 'home.waitlist.form.email.label',
+                'autocomplete' => 'email',
                 'attr' => [
                     'placeholder' => 'home.waitlist.form.email_placeholder',
                     'class' => 'waitlist-input',

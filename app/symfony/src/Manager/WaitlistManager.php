@@ -4,21 +4,16 @@ namespace App\Manager;
 
 use App\Entity\Waitlist;
 use App\Message\WaitlistMessage;
-use App\Service\FlashMessageService;
 use Doctrine\ORM\EntityManagerInterface;
-use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Messenger\MessageBusInterface;
-use Symfony\Contracts\Translation\TranslatorInterface;
 
 class WaitlistManager
 {
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
         private readonly MessageBusInterface $messageBus,
-        private readonly FlashMessageService $flashMessageService,
-        private readonly TranslatorInterface $translator,
-    ) {}
+    ) {
+    }
 
     /**
      * Process the waitlist form submission.

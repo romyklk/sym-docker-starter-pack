@@ -56,7 +56,7 @@ final class AppController extends AbstractController
     #[Route('/_sentry-test', name: 'sentry_test')]
     public function testLog(LoggerInterface $logger): \RuntimeException
     {
-        $logger->error('My custom logged error. Date: ' . date('Y-m-d H:i:s'));
+        $logger->error('My custom logged error. Date: '.date('Y-m-d H:i:s'));
 
         return throw new \RuntimeException('Example exception.');
     }

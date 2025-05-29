@@ -23,6 +23,7 @@ pricing:
       yearly: "/month (Annual)"
     button: "Get Started"
     popular: "Popular"
+    period_text: "/month"
     
     essential:
       name: "Essential"
@@ -68,6 +69,12 @@ pricing:
         attendance: "Attendance and engagement tracking"
         roles: "Role and responsibility management"
         import: "Data import/export"
+        list:
+          profiles: "Detailed profiles with contact information and history"
+          search: "Advanced search and custom filters"
+          attendance: "Attendance and engagement tracking"
+          roles: "Role and responsibility management"
+          import: "Data import/export"
     
     groups:
       title: "Groups & Ministries"
@@ -78,6 +85,12 @@ pricing:
         communication: "Internal group communication"
         planning: "Specific activity planning"
         reports: "Ministry activity reports"
+        list:
+          creation: "Custom group creation"
+          assignment: "Leader and member assignment"
+          communication: "Internal group communication"
+          planning: "Specific activity planning"
+          reports: "Ministry activity reports"
     
     budget:
       title: "Financial Management"
@@ -88,6 +101,12 @@ pricing:
         reports: "Financial report generation"
         budgeting: "Ministry budget management"
         archiving: "Receipt archiving"
+        list:
+          tracking: "Income and expense tracking"
+          categorization: "Transaction categorization"
+          reports: "Financial report generation"
+          budgeting: "Ministry budget management"
+          archiving: "Receipt archiving"
     
     worship:
       title: "Worship Organization"
@@ -98,6 +117,12 @@ pricing:
         songs: "Song and reading management"
         attendance: "Attendance tracking"
         sermons: "Sermon archiving"
+        list:
+          scheduling: "Service and worship scheduling"
+          assignments: "Participant and role assignments"
+          songs: "Song and reading management"
+          attendance: "Attendance tracking"
+          sermons: "Sermon archiving"
     
     donations:
       title: "Donation Tracking"
@@ -108,6 +133,12 @@ pricing:
         receipts: "Tax receipt generation"
         statistics: "Statistics and trends"
         privacy: "Sensitive data confidentiality"
+        list:
+          recording: "Individual donation recording"
+          categorization: "Categorization by type and destination"
+          receipts: "Tax receipt generation"
+          statistics: "Statistics and trends"
+          privacy: "Sensitive data confidentiality"
     
     invites:
       title: "Invitations & Welcome"
@@ -118,6 +149,12 @@ pricing:
         process: "Structured integration process"
         visitors: "Visitor and contact tracking"
         growth: "Growth statistics"
+        list:
+          tracking: "Invitation creation and tracking"
+          forms: "Customizable welcome forms"
+          process: "Structured integration process"
+          visitors: "Visitor and contact tracking"
+          growth: "Growth statistics"
     
     calendar:
       title: "Calendar & Availability"
@@ -128,6 +165,12 @@ pricing:
         rooms: "Room and resource booking"
         notifications: "Automatic notifications and reminders"
         sync: "Synchronization with external calendars"
+        list:
+          shared: "Shared event calendar"
+          availability: "Volunteer availability management"
+          rooms: "Room and resource booking"
+          notifications: "Automatic notifications and reminders"
+          sync: "Synchronization with external calendars"
     
     meetings:
       title: "Meeting Management"
@@ -138,6 +181,12 @@ pricing:
         participants: "Participant tracking"
         minutes: "Minutes archiving"
         decisions: "Decision and action tracking"
+        list:
+          scheduling: "Meeting scheduling"
+          agenda: "Agenda management"
+          participants: "Participant tracking"
+          minutes: "Minutes archiving"
+          decisions: "Decision and action tracking"
   
   # FAQ section
   faq:

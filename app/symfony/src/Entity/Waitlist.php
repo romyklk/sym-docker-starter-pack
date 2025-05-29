@@ -2,10 +2,10 @@
 
 namespace App\Entity;
 
-use Doctrine\ORM\Mapping as ORM;
-use App\Repository\WaitlistRepository;
 use App\Entity\Traits\TimestampableTrait;
+use App\Repository\WaitlistRepository;
 use DH\Auditor\Provider\Doctrine\Auditing\Annotation\Auditable;
+use Doctrine\ORM\Mapping as ORM;
 
 #[Auditable]
 #[ORM\Entity(repositoryClass: WaitlistRepository::class)]

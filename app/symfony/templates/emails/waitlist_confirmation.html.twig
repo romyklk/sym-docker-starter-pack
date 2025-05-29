@@ -5,9 +5,9 @@
 {% block content %}
     <div class="email-content">
         <h2>Merci de vous être inscrit(e) à notre liste d'attente !</h2>
-        
+
         <p>Nous sommes ravis de vous compter parmi les premiers à découvrir Church Manager, la solution tout-en-un pour la gestion de votre église.</p>
-        
+
         <div class="email-benefits">
             <h3>Vos avantages exclusifs</h3>
             <ul>
@@ -16,13 +16,13 @@
                 {% endfor %}
             </ul>
         </div>
-        
+
         <p>Notre équipe vous contactera très prochainement pour vous proposer une démonstration personnalisée de Church Manager.</p>
-        
+
         <div class="email-cta">
             <a href="{{ absolute_url(path('app_home')) }}" class="btn-primary">Découvrir Church Manager</a>
         </div>
-        
+
         <p class="email-footer-note">Si vous avez des questions, n'hésitez pas à nous contacter en répondant simplement à cet email.</p>
     </div>
 {% endblock %}

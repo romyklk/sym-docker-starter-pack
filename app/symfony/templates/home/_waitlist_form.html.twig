@@ -10,18 +10,18 @@
         {% endfor %}
 
         {{ form_start(waitlistForm, {
-        'action': path('app_waitlist'),
-        'attr': {
-        'class': 'waitlist-form',
-        'data-turbo-frame': 'waitlist-frame'
-        }
+        action: path('app_waitlist'),
+        attr: {
+        class: 'waitlist-form',
+        'data-turbo-frame': 'waitlist-frame',
+        },
         }) }}
         <div class="waitlist-form-group">
             {{ form_widget(waitlistForm.email, {
-            'attr': {
-            'class': 'waitlist-input',
-            'placeholder': 'home.waitlist.form.email_placeholder'|trans
-            }
+            attr: {
+            class: 'waitlist-input',
+            placeholder: 'home.waitlist.form.email_placeholder'|trans,
+            },
             }) }}
             <button type="submit" class="waitlist-button">{{ 'home.waitlist.form.button'|trans }}</button>
         </div>

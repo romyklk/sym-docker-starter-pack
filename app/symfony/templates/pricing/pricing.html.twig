@@ -89,7 +89,7 @@
                         <div class="pricing-plan__price">
                             <span class="pricing-plan__currency">€</span>
                             <span class="pricing-plan__amount" data-monthly="19" data-yearly="15" data-pricing-target="priceAmount">19</span>
-                            <span class="pricing-plan__period" data-pricing-target="pricePeriod">/mois</span>
+                            <span class="pricing-plan__period" data-pricing-target="pricePeriod">{{ 'pricing.plans.period_text'|trans }}</span>
                         </div>
                         <p class="pricing-plan__description">{{ 'pricing.plans.essential.description'|trans }}</p>
                     </div>
@@ -100,7 +100,7 @@
                         </div>
                         <div class="pricing-plan__feature">
                             <i class="fas fa-check pricing-plan__feature-icon"></i>
-                            <span>Gestion des membres</span>
+                            <span>{{ 'pricing.plans.essential.features.management'|trans }}</span>
                         </div>
                         <div class="pricing-plan__feature">
                             <i class="fas fa-check pricing-plan__feature-icon"></i>
@@ -116,7 +116,7 @@
                         </div>
                     </div>
                     <div class="pricing-plan__footer">
-                        <a href="#" class="pricing-plan__button">Commencer</a>
+                        <a href="#" class="pricing-plan__button">{{ 'pricing.plans.button'|trans }}</a>
                     </div>
                 </div>
 
@@ -128,7 +128,7 @@
                         <div class="pricing-plan__price">
                             <span class="pricing-plan__currency">€</span>
                             <span class="pricing-plan__amount" data-monthly="49" data-yearly="39" data-pricing-target="priceAmount">49</span>
-                            <span class="pricing-plan__period" data-pricing-target="pricePeriod">/mois</span>
+                            <span class="pricing-plan__period" data-pricing-target="pricePeriod">{{ 'pricing.plans.period_text'|trans }}</span>
                         </div>
                         <p class="pricing-plan__description">{{ 'pricing.plans.pro.description'|trans }}</p>
                     </div>
@@ -166,7 +166,7 @@
                         <div class="pricing-plan__price">
                             <span class="pricing-plan__currency">€</span>
                             <span class="pricing-plan__amount" data-monthly="99" data-yearly="79" data-pricing-target="priceAmount">99</span>
-                            <span class="pricing-plan__period" data-pricing-target="pricePeriod">/mois</span>
+                            <span class="pricing-plan__period" data-pricing-target="pricePeriod">{{ 'pricing.plans.period_text'|trans }}</span>
                         </div>
                         <p class="pricing-plan__description">{{ 'pricing.plans.enterprise.description'|trans }}</p>
                     </div>
@@ -193,7 +193,7 @@
                         </div>
                     </div>
                     <div class="pricing-plan__footer">
-                        <a href="#" class="pricing-plan__button">Commencer</a>
+                        <a href="#" class="pricing-plan__button">{{ 'pricing.plans.button'|trans }}</a>
                     </div>
                 </div>
             </div>
@@ -259,19 +259,19 @@
                             <ul class="pricing-features__detail-list">
                                 <li>
                                     <span class="check"></span>
-                                    Profils détaillés avec coordonnées et historique</li>
+                                    {{ 'pricing.features.members.features.list.profiles'|trans }}</li>
                                 <li>
                                     <span class="check"></span>
-                                    Recherche avancée et filtres personnalisés</li>
+                                    {{ 'pricing.features.members.features.list.search'|trans }}</li>
                                 <li>
                                     <span class="check"></span>
-                                    Suivi des présences et de l'engagement</li>
+                                    {{ 'pricing.features.members.features.list.attendance'|trans }}</li>
                                 <li>
                                     <span class="check"></span>
-                                    Gestion des rôles et responsabilités</li>
+                                    {{ 'pricing.features.members.features.list.roles'|trans }}</li>
                                 <li>
                                     <span class="check"></span>
-                                    Importation/exportation des données</li>
+                                    {{ 'pricing.features.members.features.list.import'|trans }}</li>
                             </ul>
                         </div>
                     </div>
@@ -282,26 +282,26 @@
                             <div class="pricing-features__detail-icon">
                                 <i class="fa-solid fa-people-group"></i>
                             </div>
-                            <h3>Groupes & ministères</h3>
+                            <h3>{{ 'pricing.features.groups.title'|trans }}</h3>
                         </div>
                         <div class="pricing-features__detail-content">
-                            <p>Organisez votre église en groupes et ministères pour une meilleure coordination et un suivi efficace.</p>
+                            <p>{{ 'pricing.features.groups.description'|trans }}</p>
                             <ul class="pricing-features__detail-list">
                                 <li>
                                     <span class="check"></span>
-                                    Création de groupes personnalisés</li>
+                                    {{ 'pricing.features.groups.features.list.creation'|trans }}</li>
                                 <li>
                                     <span class="check"></span>
-                                    Attribution de responsables et membres</li>
+                                    {{ 'pricing.features.groups.features.list.assignment'|trans }}</li>
                                 <li>
                                     <span class="check"></span>
-                                    Communication interne par groupe</li>
+                                    {{ 'pricing.features.groups.features.list.communication'|trans }}</li>
                                 <li>
                                     <span class="check"></span>
-                                    Planification d'activités spécifiques</li>
+                                    {{ 'pricing.features.groups.features.list.planning'|trans }}</li>
                                 <li>
                                     <span class="check"></span>
-                                    Rapports d'activité par ministère</li>
+                                    {{ 'pricing.features.groups.features.list.reports'|trans }}</li>
                             </ul>
                         </div>
                     </div>
@@ -312,26 +312,26 @@
                             <div class="pricing-features__detail-icon">
                                 <i class="fa-solid fa-euro-sign"></i>
                             </div>
-                            <h3>Gestion financière</h3>
+                            <h3>{{ 'pricing.features.budget.title'|trans }}</h3>
                         </div>
                         <div class="pricing-features__detail-content">
-                            <p>Gérez les finances de votre église avec transparence et efficacité grâce à nos outils budgétaires complets.</p>
+                            <p>{{ 'pricing.features.budget.description'|trans }}</p>
                             <ul class="pricing-features__detail-list">
                                 <li>
                                     <span class="check"></span>
-                                    Suivi des revenus et dépenses</li>
+                                    {{ 'pricing.features.budget.features.list.tracking'|trans }}</li>
                                 <li>
                                     <span class="check"></span>
-                                    Catégorisation des transactions</li>
+                                    {{ 'pricing.features.budget.features.list.categorization'|trans }}</li>
                                 <li>
                                     <span class="check"></span>
-                                    Génération de rapports financiers</li>
+                                    {{ 'pricing.features.budget.features.list.reports'|trans }}</li>
                                 <li>
                                     <span class="check"></span>
-                                    Gestion des budgets par ministère</li>
+                                    {{ 'pricing.features.budget.features.list.budgeting'|trans }}</li>
                                 <li>
                                     <span class="check"></span>
-                                    Archivage des justificatifs</li>
+                                    {{ 'pricing.features.budget.features.list.archiving'|trans }}</li>
                             </ul>
                         </div>
                     </div>
@@ -342,26 +342,26 @@
                             <div class="pricing-features__detail-icon">
                                 <i class="fas fa-church"></i>
                             </div>
-                            <h3>Organisation des cultes</h3>
+                            <h3>{{ 'pricing.features.worship.title'|trans }}</h3>
                         </div>
                         <div class="pricing-features__detail-content">
-                            <p>Planifiez et organisez vos services religieux de manière structurée pour une expérience spirituelle optimale.</p>
+                            <p>{{ 'pricing.features.worship.description'|trans }}</p>
                             <ul class="pricing-features__detail-list">
                                 <li>
                                     <span class="check"></span>
-                                    Programmation des cultes et services</li>
+                                    {{ 'pricing.features.worship.features.list.scheduling'|trans }}</li>
                                 <li>
                                     <span class="check"></span>
-                                    Assignation des participants et rôles</li>
+                                    {{ 'pricing.features.worship.features.list.assignments'|trans }}</li>
                                 <li>
                                     <span class="check"></span>
-                                    Gestion des chants et lectures</li>
+                                    {{ 'pricing.features.worship.features.list.songs'|trans }}</li>
                                 <li>
                                     <span class="check"></span>
-                                    Suivi de la fréquentation</li>
+                                    {{ 'pricing.features.worship.features.list.attendance'|trans }}</li>
                                 <li>
                                     <span class="check"></span>
-                                    Archivage des prédications</li>
+                                    {{ 'pricing.features.worship.features.list.sermons'|trans }}</li>
                             </ul>
                         </div>
                     </div>
@@ -372,26 +372,26 @@
                             <div class="pricing-features__detail-icon">
                                 <i class="fa fa-hand-holding-heart"></i>
                             </div>
-                            <h3>Suivi des dons</h3>
+                            <h3>{{ 'pricing.features.donations.title'|trans }}</h3>
                         </div>
                         <div class="pricing-features__detail-content">
-                            <p>Enregistrez et suivez les contributions de votre communauté avec précision et confidentialité.</p>
+                            <p>{{ 'pricing.features.donations.description'|trans }}</p>
                             <ul class="pricing-features__detail-list">
                                 <li>
                                     <span class="check"></span>
-                                    Enregistrement des dons individuels</li>
+                                    {{ 'pricing.features.donations.features.list.recording'|trans }}</li>
                                 <li>
                                     <span class="check"></span>
-                                    Catégorisation par type et destination</li>
+                                    {{ 'pricing.features.donations.features.list.categorization'|trans }}</li>
                                 <li>
                                     <span class="check"></span>
-                                    Génération de reçus fiscaux</li>
+                                    {{ 'pricing.features.donations.features.list.receipts'|trans }}</li>
                                 <li>
                                     <span class="check"></span>
-                                    Statistiques et tendances</li>
+                                    {{ 'pricing.features.donations.features.list.statistics'|trans }}</li>
                                 <li>
                                     <span class="check"></span>
-                                    Confidentialité des données sensibles</li>
+                                    {{ 'pricing.features.donations.features.list.privacy'|trans }}</li>
                             </ul>
                         </div>
                     </div>
@@ -402,26 +402,26 @@
                             <div class="pricing-features__detail-icon">
                                 <i class="fa-solid fa-user-plus"></i>
                             </div>
-                            <h3>Invitations & accueil</h3>
+                            <h3>{{ 'pricing.features.invites.title'|trans }}</h3>
                         </div>
                         <div class="pricing-features__detail-content">
-                            <p>Facilitez l'intégration des nouveaux venus et gérez efficacement le processus d'invitation.</p>
+                            <p>{{ 'pricing.features.invites.description'|trans }}</p>
                             <ul class="pricing-features__detail-list">
                                 <li>
                                     <span class="check"></span>
-                                    Création et suivi des invitations</li>
+                                    {{ 'pricing.features.invites.features.list.tracking'|trans }}</li>
                                 <li>
                                     <span class="check"></span>
-                                    Formulaires d'accueil personnalisables</li>
+                                    {{ 'pricing.features.invites.features.list.forms'|trans }}</li>
                                 <li>
                                     <span class="check"></span>
-                                    Processus d'intégration structuré</li>
+                                    {{ 'pricing.features.invites.features.list.process'|trans }}</li>
                                 <li>
                                     <span class="check"></span>
-                                    Suivi des visiteurs et contacts</li>
+                                    {{ 'pricing.features.invites.features.list.visitors'|trans }}</li>
                                 <li>
                                     <span class="check"></span>
-                                    Statistiques de croissance</li>
+                                    {{ 'pricing.features.invites.features.list.growth'|trans }}</li>
                             </ul>
                         </div>
                     </div>
@@ -432,26 +432,26 @@
                             <div class="pricing-features__detail-icon">
                                 <i class="fa-solid fa-calendar-days"></i>
                             </div>
-                            <h3>Calendrier & disponibilités</h3>
+                            <h3>{{ 'pricing.features.calendar.title'|trans }}</h3>
                         </div>
                         <div class="pricing-features__detail-content">
-                            <p>Coordonnez les événements et gérez les disponibilités des membres et des ressources de votre église.</p>
+                            <p>{{ 'pricing.features.calendar.description'|trans }}</p>
                             <ul class="pricing-features__detail-list">
                                 <li>
                                     <span class="check"></span>
-                                    Calendrier partagé des événements</li>
+                                    {{ 'pricing.features.calendar.features.list.shared'|trans }}</li>
                                 <li>
                                     <span class="check"></span>
-                                    Gestion des disponibilités des bénévoles</li>
+                                    {{ 'pricing.features.calendar.features.list.availability'|trans }}</li>
                                 <li>
                                     <span class="check"></span>
-                                    Réservation des salles et ressources</li>
+                                    {{ 'pricing.features.calendar.features.list.rooms'|trans }}</li>
                                 <li>
                                     <span class="check"></span>
-                                    Notifications et rappels automatiques</li>
+                                    {{ 'pricing.features.calendar.features.list.notifications'|trans }}</li>
                                 <li>
                                     <span class="check"></span>
-                                    Synchronisation avec calendriers externes</li>
+                                    {{ 'pricing.features.calendar.features.list.sync'|trans }}</li>
                             </ul>
                         </div>
                     </div>
@@ -462,26 +462,26 @@
                             <div class="pricing-features__detail-icon">
                                 <i class="fa-solid fa-clock"></i>
                             </div>
-                            <h3>Gestion des réunions</h3>
+                            <h3>{{ 'pricing.features.meetings.title'|trans }}</h3>
                         </div>
                         <div class="pricing-features__detail-content">
-                            <p>Planifiez et organisez efficacement les réunions de votre équipe pastorale et de vos différents comités.</p>
+                            <p>{{ 'pricing.features.meetings.description'|trans }}</p>
                             <ul class="pricing-features__detail-list">
                                 <li>
                                     <span class="check"></span>
-                                    Programmation des réunions</li>
+                                    {{ 'pricing.features.meetings.features.list.scheduling'|trans }}</li>
                                 <li>
                                     <span class="check"></span>
-                                    Gestion des ordres du jour</li>
+                                    {{ 'pricing.features.meetings.features.list.agenda'|trans }}</li>
                                 <li>
                                     <span class="check"></span>
-                                    Suivi des participants</li>
+                                    {{ 'pricing.features.meetings.features.list.participants'|trans }}</li>
                                 <li>
                                     <span class="check"></span>
-                                    Archivage des comptes-rendus</li>
+                                    {{ 'pricing.features.meetings.features.list.minutes'|trans }}</li>
                                 <li>
                                     <span class="check"></span>
-                                    Suivi des décisions et actions</li>
+                                    {{ 'pricing.features.meetings.features.list.decisions'|trans }}</li>
                             </ul>
                         </div>
                     </div>
@@ -589,5 +589,3 @@
     </section>
     </div>
 {% endblock %}
-
-

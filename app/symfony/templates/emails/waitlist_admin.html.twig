@@ -5,14 +5,14 @@
 {% block content %}
     <div class="email-content">
         <h2>Nouvelle inscription à la liste d'attente</h2>
-        
+
         <p>Une nouvelle personne s'est inscrite à la liste d'attente pour Church Manager.</p>
-        
+
         <div class="email-details">
             <p><strong>Email :</strong> {{ userEmail }}</p>
             <p><strong>Date d'inscription :</strong> {{ date|date('d/m/Y H:i') }}</p>
         </div>
-        
+
         <p>Vous pouvez contacter cette personne pour lui proposer une démonstration personnalisée de Church Manager.</p>
     </div>
 {% endblock %}

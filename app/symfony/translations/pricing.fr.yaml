@@ -23,6 +23,7 @@ pricing:
       yearly: "/mois (Annuel)"
     button: "Commencer"
     popular: "Populaire"
+    period_text: "/mois"
     
     essential:
       name: "Essentiel"
@@ -68,6 +69,12 @@ pricing:
         attendance: "Suivi des présences et de l'engagement"
         roles: "Gestion des rôles et responsabilités"
         import: "Importation/exportation des données"
+        list:
+          profiles: "Profils détaillés avec coordonnées et historique"
+          search: "Recherche avancée et filtres personnalisés"
+          attendance: "Suivi des présences et de l'engagement"
+          roles: "Gestion des rôles et responsabilités"
+          import: "Importation/exportation des données"
     
     groups:
       title: "Groupes & ministères"
@@ -78,6 +85,12 @@ pricing:
         communication: "Communication interne par groupe"
         planning: "Planification d'activités spécifiques"
         reports: "Rapports d'activité par ministère"
+        list:
+          creation: "Création de groupes personnalisés"
+          assignment: "Attribution de responsables et membres"
+          communication: "Communication interne par groupe"
+          planning: "Planification d'activités spécifiques"
+          reports: "Rapports d'activité par ministère"
     
     budget:
       title: "Gestion financière"
@@ -88,6 +101,12 @@ pricing:
         reports: "Génération de rapports financiers"
         budgeting: "Gestion des budgets par ministère"
         archiving: "Archivage des justificatifs"
+        list:
+          tracking: "Suivi des revenus et dépenses"
+          categorization: "Catégorisation des transactions"
+          reports: "Génération de rapports financiers"
+          budgeting: "Gestion des budgets par ministère"
+          archiving: "Archivage des justificatifs"
     
     worship:
       title: "Organisation des cultes"
@@ -98,6 +117,12 @@ pricing:
         songs: "Gestion des chants et lectures"
         attendance: "Suivi de la fréquentation"
         sermons: "Archivage des prédications"
+        list:
+          scheduling: "Programmation des cultes et services"
+          assignments: "Assignation des participants et rôles"
+          songs: "Gestion des chants et lectures"
+          attendance: "Suivi de la fréquentation"
+          sermons: "Archivage des prédications"
     
     donations:
       title: "Suivi des dons"
@@ -108,6 +133,12 @@ pricing:
         receipts: "Génération de reçus fiscaux"
         statistics: "Statistiques et tendances"
         privacy: "Confidentialité des données sensibles"
+        list:
+          recording: "Enregistrement des dons individuels"
+          categorization: "Catégorisation par type et destination"
+          receipts: "Génération de reçus fiscaux"
+          statistics: "Statistiques et tendances"
+          privacy: "Confidentialité des données sensibles"
     
     invites:
       title: "Invitations & accueil"
@@ -118,6 +149,12 @@ pricing:
         process: "Processus d'intégration structuré"
         visitors: "Suivi des visiteurs et contacts"
         growth: "Statistiques de croissance"
+        list:
+          tracking: "Création et suivi des invitations"
+          forms: "Formulaires d'accueil personnalisables"
+          process: "Processus d'intégration structuré"
+          visitors: "Suivi des visiteurs et contacts"
+          growth: "Statistiques de croissance"
     
     calendar:
       title: "Calendrier & disponibilités"
@@ -128,6 +165,12 @@ pricing:
         rooms: "Réservation des salles et ressources"
         notifications: "Notifications et rappels automatiques"
         sync: "Synchronisation avec calendriers externes"
+        list:
+          shared: "Calendrier partagé des événements"
+          availability: "Gestion des disponibilités des bénévoles"
+          rooms: "Réservation des salles et ressources"
+          notifications: "Notifications et rappels automatiques"
+          sync: "Synchronisation avec calendriers externes"
     
     meetings:
       title: "Gestion des réunions"
@@ -138,6 +181,12 @@ pricing:
         participants: "Suivi des participants"
         minutes: "Archivage des comptes-rendus"
         decisions: "Suivi des décisions et actions"
+        list:
+          scheduling: "Programmation des réunions"
+          agenda: "Gestion des ordres du jour"
+          participants: "Suivi des participants"
+          minutes: "Archivage des comptes-rendus"
+          decisions: "Suivi des décisions et actions"
   
   # FAQ section
   faq:
