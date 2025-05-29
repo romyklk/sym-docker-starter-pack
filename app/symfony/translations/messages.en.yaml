@@ -1163,7 +1163,7 @@ app:
             default: "Select an option"
     navbar:
         home: "Home"
-        about: "Our Church"
+        about: "Who we are ?"
         masses: "Masses"
         events: "Our Events"
         contact: "Contact"
@@ -1171,6 +1171,7 @@ app:
         logout: "Sign out"
         dashboard: "Dashboard"
         account: "Profile"
+        pricing: "Pricing"
     group_member:
         title: "Group Management"
         title_edit: "Edit Group Member"

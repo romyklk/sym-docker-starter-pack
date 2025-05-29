@@ -1,0 +1,172 @@
+pricing:
+  title: "Pricing - Church Manager"
+  
+  # Hero section
+  hero:
+    badge: "Transparent Pricing"
+    title:
+      first: "Plans tailored for"
+      highlight: "every church"
+    subtitle: "Choose the plan that best fits your community's needs, with no hidden fees or binding commitments."
+    scroll_button: "Discover our plans"
+  
+  # Toggle section
+  toggle:
+    monthly: "Monthly"
+    yearly: "Annual"
+    discount: "-20%"
+  
+  # Plans section
+  plans:
+    period:
+      monthly: "/month"
+      yearly: "/month (Annual)"
+    button: "Get Started"
+    popular: "Popular"
+    
+    essential:
+      name: "Essential"
+      description: "Ideal for small churches starting their digital transformation"
+      features:
+        members: "Up to 100 members"
+        management: "Member management"
+        calendar: "Event calendar"
+        reports: "Basic reports"
+        support: "Email support"
+    
+    pro:
+      name: "Pro"
+      description: "For growing churches with more advanced needs"
+      features:
+        members: "Up to 500 members"
+        essential: "All Essential features"
+        financial: "Advanced financial management"
+        mobile: "Mobile app"
+        support: "Priority support"
+    
+    enterprise:
+      name: "Enterprise"
+      description: "Complete solution for large churches and multi-sites"
+      features:
+        members: "Unlimited members"
+        pro: "All Pro features"
+        multisites: "Multi-sites"
+        api: "Custom API"
+        support: "24/7 Support"
+  
+  # Features section
+  features:
+    title: "A complete suite of tools for your church"
+    subtitle: "All our plans include these essential features specifically designed for the needs of religious communities."
+    
+    members:
+      title: "Member Management"
+      description: "Centralize all your community information in a secure and easy-to-use database."
+      features:
+        profiles: "Detailed profiles with contact information and history"
+        search: "Advanced search and custom filters"
+        attendance: "Attendance and engagement tracking"
+        roles: "Role and responsibility management"
+        import: "Data import/export"
+    
+    groups:
+      title: "Groups & Ministries"
+      description: "Organize your church into groups and ministries for better coordination and effective monitoring."
+      features:
+        creation: "Custom group creation"
+        assignment: "Leader and member assignment"
+        communication: "Internal group communication"
+        planning: "Specific activity planning"
+        reports: "Ministry activity reports"
+    
+    budget:
+      title: "Financial Management"
+      description: "Manage your church finances with transparency and efficiency using our comprehensive budgeting tools."
+      features:
+        tracking: "Income and expense tracking"
+        categorization: "Transaction categorization"
+        reports: "Financial report generation"
+        budgeting: "Ministry budget management"
+        archiving: "Receipt archiving"
+    
+    worship:
+      title: "Worship Organization"
+      description: "Plan and organize your religious services in a structured way for an optimal spiritual experience."
+      features:
+        scheduling: "Service and worship scheduling"
+        assignments: "Participant and role assignments"
+        songs: "Song and reading management"
+        attendance: "Attendance tracking"
+        sermons: "Sermon archiving"
+    
+    donations:
+      title: "Donation Tracking"
+      description: "Record and track your community's contributions with accuracy and confidentiality."
+      features:
+        recording: "Individual donation recording"
+        categorization: "Categorization by type and destination"
+        receipts: "Tax receipt generation"
+        statistics: "Statistics and trends"
+        privacy: "Sensitive data confidentiality"
+    
+    invites:
+      title: "Invitations & Welcome"
+      description: "Facilitate the integration of newcomers and efficiently manage the invitation process."
+      features:
+        tracking: "Invitation creation and tracking"
+        forms: "Customizable welcome forms"
+        process: "Structured integration process"
+        visitors: "Visitor and contact tracking"
+        growth: "Growth statistics"
+    
+    calendar:
+      title: "Calendar & Availability"
+      description: "Coordinate events and manage the availability of your church members and resources."
+      features:
+        shared: "Shared event calendar"
+        availability: "Volunteer availability management"
+        rooms: "Room and resource booking"
+        notifications: "Automatic notifications and reminders"
+        sync: "Synchronization with external calendars"
+    
+    meetings:
+      title: "Meeting Management"
+      description: "Efficiently plan and organize meetings for your pastoral team and various committees."
+      features:
+        scheduling: "Meeting scheduling"
+        agenda: "Agenda management"
+        participants: "Participant tracking"
+        minutes: "Minutes archiving"
+        decisions: "Decision and action tracking"
+  
+  # FAQ section
+  faq:
+    title: "Frequently Asked Questions"
+    subtitle: "You have questions? We have answers."
+    questions:
+      change_plan:
+        question: "Can I change my plan at any time?"
+        answer: "Yes, you can upgrade to a higher plan at any time. If you want to downgrade to a lower plan, the change will take effect at the end of your current billing period."
+      setup_fees:
+        question: "Are there any setup fees?"
+        answer: "No, there are no setup fees. You only pay the monthly or annual subscription for the plan you choose."
+      free_trial:
+        question: "Do you offer a free trial period?"
+        answer: "Yes, we offer a 14-day free trial for all our plans. No credit card is required to get started."
+      annual_billing:
+        question: "How does annual billing work?"
+        answer: "With annual billing, you pay for 12 months in advance and get a 20% discount compared to the monthly rate. It's like getting 2 months free!"
+      cancel:
+        question: "Can I cancel my subscription at any time?"
+        answer: "Yes, you can cancel your subscription at any time. If you cancel, you will still have access to your account until the end of your current billing period."
+      nonprofit:
+        question: "Do you offer discounts for non-profit organizations?"
+        answer: "Yes, we offer special discounts for non-profit organizations. Contact our sales team for more information."
+  
+  # CTA section
+  cta:
+    title: "Ready to transform your church management?"
+    subtitle: "Join over 500 churches already using Church Manager to simplify their administration."
+    button:
+      trial: "14-day free trial"
+      contact: "Contact us"

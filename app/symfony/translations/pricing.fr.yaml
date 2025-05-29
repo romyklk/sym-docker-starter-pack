@@ -1,0 +1,172 @@
+pricing:
+  title: "Tarification - Church Manager"
+  
+  # Hero section
+  hero:
+    badge: "Tarifs transparents"
+    title:
+      first: "Des forfaits adaptés à"
+      highlight: "chaque église"
+    subtitle: "Choisissez le plan qui correspond le mieux aux besoins de votre communauté, sans frais cachés ni engagement contraignant."
+    scroll_button: "Découvrir nos forfaits"
+  
+  # Toggle section
+  toggle:
+    monthly: "Mensuel"
+    yearly: "Annuel"
+    discount: "-20%"
+  
+  # Plans section
+  plans:
+    period:
+      monthly: "/mois"
+      yearly: "/mois (Annuel)"
+    button: "Commencer"
+    popular: "Populaire"
+    
+    essential:
+      name: "Essentiel"
+      description: "Idéal pour les petites églises débutant leur transformation numérique"
+      features:
+        members: "Jusqu'à 100 membres"
+        management: "Gestion des membres"
+        calendar: "Calendrier des événements"
+        reports: "Rapports de base"
+        support: "Support par email"
+    
+    pro:
+      name: "Pro"
+      description: "Pour les églises en croissance avec des besoins plus avancés"
+      features:
+        members: "Jusqu'à 500 membres"
+        essential: "Toutes les fonctionnalités Essentiel"
+        financial: "Gestion financière avancée"
+        mobile: "Application mobile"
+        support: "Support prioritaire"
+    
+    enterprise:
+      name: "Entreprise"
+      description: "Solution complète pour les grandes églises et multi-sites"
+      features:
+        members: "Membres illimités"
+        pro: "Toutes les fonctionnalités Pro"
+        multisites: "Multi-sites"
+        api: "API personnalisée"
+        support: "Support 24/7"
+  
+  # Features section
+  features:
+    title: "Une suite complète d'outils pour votre église"
+    subtitle: "Tous nos forfaits incluent ces fonctionnalités essentielles conçues spécifiquement pour les besoins des communautés religieuses."
+    
+    members:
+      title: "Gestion des membres"
+      description: "Centralisez toutes les informations de votre communauté dans une base de données sécurisée et facile à utiliser."
+      features:
+        profiles: "Profils détaillés avec coordonnées et historique"
+        search: "Recherche avancée et filtres personnalisés"
+        attendance: "Suivi des présences et de l'engagement"
+        roles: "Gestion des rôles et responsabilités"
+        import: "Importation/exportation des données"
+    
+    groups:
+      title: "Groupes & ministères"
+      description: "Organisez votre église en groupes et ministères pour une meilleure coordination et un suivi efficace."
+      features:
+        creation: "Création de groupes personnalisés"
+        assignment: "Attribution de responsables et membres"
+        communication: "Communication interne par groupe"
+        planning: "Planification d'activités spécifiques"
+        reports: "Rapports d'activité par ministère"
+    
+    budget:
+      title: "Gestion financière"
+      description: "Gérez les finances de votre église avec transparence et efficacité grâce à nos outils budgétaires complets."
+      features:
+        tracking: "Suivi des revenus et dépenses"
+        categorization: "Catégorisation des transactions"
+        reports: "Génération de rapports financiers"
+        budgeting: "Gestion des budgets par ministère"
+        archiving: "Archivage des justificatifs"
+    
+    worship:
+      title: "Organisation des cultes"
+      description: "Planifiez et organisez vos services religieux de manière structurée pour une expérience spirituelle optimale."
+      features:
+        scheduling: "Programmation des cultes et services"
+        assignments: "Assignation des participants et rôles"
+        songs: "Gestion des chants et lectures"
+        attendance: "Suivi de la fréquentation"
+        sermons: "Archivage des prédications"
+    
+    donations:
+      title: "Suivi des dons"
+      description: "Enregistrez et suivez les contributions de votre communauté avec précision et confidentialité."
+      features:
+        recording: "Enregistrement des dons individuels"
+        categorization: "Catégorisation par type et destination"
+        receipts: "Génération de reçus fiscaux"
+        statistics: "Statistiques et tendances"
+        privacy: "Confidentialité des données sensibles"
+    
+    invites:
+      title: "Invitations & accueil"
+      description: "Facilitez l'intégration des nouveaux venus et gérez efficacement le processus d'invitation."
+      features:
+        tracking: "Création et suivi des invitations"
+        forms: "Formulaires d'accueil personnalisables"
+        process: "Processus d'intégration structuré"
+        visitors: "Suivi des visiteurs et contacts"
+        growth: "Statistiques de croissance"
+    
+    calendar:
+      title: "Calendrier & disponibilités"
+      description: "Coordonnez les événements et gérez les disponibilités des membres et des ressources de votre église."
+      features:
+        shared: "Calendrier partagé des événements"
+        availability: "Gestion des disponibilités des bénévoles"
+        rooms: "Réservation des salles et ressources"
+        notifications: "Notifications et rappels automatiques"
+        sync: "Synchronisation avec calendriers externes"
+    
+    meetings:
+      title: "Gestion des réunions"
+      description: "Planifiez et organisez efficacement les réunions de votre équipe pastorale et de vos différents comités."
+      features:
+        scheduling: "Programmation des réunions"
+        agenda: "Gestion des ordres du jour"
+        participants: "Suivi des participants"
+        minutes: "Archivage des comptes-rendus"
+        decisions: "Suivi des décisions et actions"
+  
+  # FAQ section
+  faq:
+    title: "Questions fréquentes"
+    subtitle: "Vous avez des questions ? Nous avons les réponses."
+    questions:
+      change_plan:
+        question: "Puis-je changer de forfait à tout moment ?"
+        answer: "Oui, vous pouvez passer à un forfait supérieur à tout moment. Si vous souhaitez passer à un forfait inférieur, le changement sera effectif à la fin de votre période de facturation en cours."
+      setup_fees:
+        question: "Y a-t-il des frais de configuration ?"
+        answer: "Non, il n'y a aucun frais de configuration. Vous ne payez que l'abonnement mensuel ou annuel pour le forfait que vous choisissez."
+      free_trial:
+        question: "Proposez-vous une période d'essai gratuite ?"
+        answer: "Oui, nous offrons une période d'essai gratuite de 14 jours pour tous nos forfaits. Aucune carte de crédit n'est requise pour commencer."
+      annual_billing:
+        question: "Comment fonctionne la facturation annuelle ?"
+        answer: "Avec la facturation annuelle, vous payez pour 12 mois à l'avance et bénéficiez d'une réduction de 20% par rapport au tarif mensuel. C'est comme obtenir 2 mois gratuits !"
+      cancel:
+        question: "Puis-je annuler mon abonnement à tout moment ?"
+        answer: "Oui, vous pouvez annuler votre abonnement à tout moment. Si vous annulez, vous aurez toujours accès à votre compte jusqu'à la fin de votre période de facturation en cours."
+      nonprofit:
+        question: "Proposez-vous des réductions pour les organisations à but non lucratif ?"
+        answer: "Oui, nous offrons des réductions spéciales pour les organisations à but non lucratif. Contactez notre équipe commerciale pour plus d'informations."
+  
+  # CTA section
+  cta:
+    title: "Prêt à transformer la gestion de votre église ?"
+    subtitle: "Rejoignez plus de 500 églises qui utilisent déjà Church Manager pour simplifier leur administration."
+    button:
+      trial: "Essai gratuit de 14 jours"
+      contact: "Contactez-nous"

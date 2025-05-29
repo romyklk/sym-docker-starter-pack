@@ -1202,7 +1202,7 @@ app:
             default: "Sélectionnez une option"
     navbar:
         home: "Accueil"
-        about: "Notre église"
+        about: "Qui sommes-nous ?"
         masses: "Offices"
         events: "Nos événements"
         contact: "Contact"
@@ -1210,6 +1210,7 @@ app:
         logout: "Se déconnecter"
         dashboard: "Tableau de bord"
         account: "Profil"
+        pricing: "Forfaits"
     group_member:
         title: "Gestion des groupes"
         title_edit: "Modifier le membre du groupe"

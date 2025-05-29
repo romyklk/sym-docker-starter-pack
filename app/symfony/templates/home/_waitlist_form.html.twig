@@ -1,0 +1,31 @@
+<turbo-frame id="waitlist-frame">
+    <div class="waitlist-form-content">
+        <h3 class="waitlist-form-title">Réservez votre place dès maintenant</h3>
+        <p class="waitlist-form-subtitle">Plus que <span class="waitlist-counter">37</span> places disponibles pour
+            l'accès anticipé</p>
+
+        {% for message in app.flashes('error') %}
+        <div class="alert alert-danger">{{ message }}</div>
+        {% endfor %}
+
+        {{ form_start(waitlistForm, {
+        'action': path('app_waitlist'),
+        'attr': {
+        'class': 'waitlist-form',
+        'data-turbo-frame': 'waitlist-frame'
+        }
+        }) }}
+        <div class="waitlist-form-group">
+            {{ form_widget(waitlistForm.email, {
+            'attr': {
+            'class': 'waitlist-input',
+            'placeholder': 'Votre adresse email'
+            }
+            }) }}
+            <button type="submit" class="waitlist-button">Réserver</button>
+        </div>
+        <p class="waitlist-privacy">En soumettant ce formulaire, vous acceptez de recevoir des communications de notre
+            part. Nous respectons votre vie privée et ne partagerons jamais vos informations.</p>
+        {{ form_end(waitlistForm) }}
+    </div>
+</turbo-frame>

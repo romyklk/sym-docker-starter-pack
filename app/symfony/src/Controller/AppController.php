@@ -4,8 +4,12 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Entity\Waitlist;
+use App\Form\WaitlistType;
+use App\Manager\WaitlistManager;
 use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
@@ -14,15 +18,44 @@ final class AppController extends AbstractController
     #[Route('/{_locale}', name: 'app_home', requirements: ['_locale' => 'fr|en'], defaults: ['_locale' => 'fr'])]
     public function index(string $_locale = 'fr'): Response
     {
+        // Créer le formulaire de waitlist
+        $waitlist = new Waitlist();
+        $waitlistForm = $this->createForm(WaitlistType::class, $waitlist);
+
         return $this->render('home/home.html.twig', [
             'locale' => $_locale,
+            'waitlistForm' => $waitlistForm->createView(),
+        ]);
+    }
+
+    #[Route('/waitlist', name: 'app_waitlist', methods: ['POST'])]
+    public function waitlist(Request $request, WaitlistManager $waitlistManager): Response
+    {
+        $waitlist = new Waitlist();
+        $form = $this->createForm(WaitlistType::class, $waitlist);
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $success = $waitlistManager->processWaitlistForm($waitlist);
+
+            if ($success) {
+                return $this->render('home/_waitlist_success.html.twig');
+            } else {
+                $this->addFlash('error', 'Une erreur est survenue lors de l\'ajout à la liste d\'attente. Veuillez réessayer.');
+            }
+        }
+
+        // Retourner le formulaire avec les erreurs (ou flash messages)
+        return $this->render('components/_waitlist_form.html.twig', [
+            'waitlistForm' => $form->createView(),
         ]);
     }
 
     #[Route('/_sentry-test', name: 'sentry_test')]
     public function testLog(LoggerInterface $logger): \RuntimeException
     {
-        $logger->error('My custom logged error. Date: '.date('Y-m-d H:i:s'));
+        $logger->error('My custom logged error. Date: ' . date('Y-m-d H:i:s'));
 
         return throw new \RuntimeException('Example exception.');
     }
