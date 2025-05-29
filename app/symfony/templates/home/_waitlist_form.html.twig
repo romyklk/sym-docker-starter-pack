@@ -1,0 +1,31 @@
+{% trans_default_domain 'home' %}
+
+<turbo-frame id="waitlist-frame">
+    <div class="waitlist-form-content">
+        <h3 class="waitlist-form-title">{{ 'home.waitlist.form.title'|trans }}</h3>
+        <p class="waitlist-form-subtitle">{{ 'home.waitlist.form.subtitle'|trans|raw }}</p>
+
+        {% for message in app.flashes('error') %}
+        <div class="alert alert-danger">{{ message }}</div>
+        {% endfor %}
+
+        {{ form_start(waitlistForm, {
+        action: path('app_waitlist'),
+        attr: {
+        class: 'waitlist-form',
+        'data-turbo-frame': 'waitlist-frame',
+        },
+        }) }}
+        <div class="waitlist-form-group">
+            {{ form_widget(waitlistForm.email, {
+            attr: {
+            class: 'waitlist-input',
+            placeholder: 'home.waitlist.form.email_placeholder'|trans,
+            },
+            }) }}
+            <button type="submit" class="waitlist-button">{{ 'home.waitlist.form.button'|trans }}</button>
+        </div>
+        <p class="waitlist-privacy">{{ 'home.waitlist.form.privacy'|trans }}</p>
+        {{ form_end(waitlistForm) }}
+    </div>
+</turbo-frame>

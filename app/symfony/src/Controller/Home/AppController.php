@@ -4,18 +4,50 @@ declare(strict_types=1);
 
 namespace App\Controller\Home;
 
+use App\Entity\Waitlist;
+use App\Form\WaitlistType;
+use App\Manager\WaitlistManager;
 use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 final class AppController extends AbstractController
 {
     #[Route('/{_locale}', name: 'app_home', requirements: ['_locale' => 'fr|en'], defaults: ['_locale' => 'fr'])]
     public function index(string $_locale = 'fr'): Response
     {
+        $waitlist = new Waitlist();
+        $waitlistForm = $this->createForm(WaitlistType::class, $waitlist);
+
         return $this->render('home/home.html.twig', [
             'locale' => $_locale,
+            'waitlistForm' => $waitlistForm->createView(),
+        ]);
+    }
+
+    #[Route('/waitlist', name: 'app_waitlist', methods: ['POST'])]
+    public function waitlist(Request $request, WaitlistManager $waitlistManager, TranslatorInterface $translator): Response
+    {
+        $waitlist = new Waitlist();
+        $form = $this->createForm(WaitlistType::class, $waitlist);
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $success = $waitlistManager->processWaitlistForm($waitlist);
+
+            if ($success) {
+                return $this->render('home/_waitlist_success.html.twig');
+            } else {
+                $this->addFlash('error', $translator->trans('home.waitlist.flash.error', [], 'home'));
+            }
+        }
+
+        return $this->render('home/_waitlist_form.html.twig', [
+            'waitlistForm' => $form->createView(),
         ]);
     }
 

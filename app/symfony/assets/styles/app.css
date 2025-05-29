@@ -1,6 +1,6 @@
 @import url('./footer.css');
 @import url('./navbar.css');
-@import url('./home.css');
+@import url('./language-selector.css');
 @import url('./link-register.css');
 @import url('./member-list.css');
 @import url('./groups.css');
@@ -12,7 +12,6 @@
 @import url('./donation.css');
 @import url('./components/alert-modal.css');
 @import url('./new-member.css');
-@import url('./login.css');
 @import url('./group-member-form.css');
 @import url('./components/_add_button.css');
 @import url('./admin-form.css');
