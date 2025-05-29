@@ -17,15 +17,16 @@ class WaitlistType extends AbstractType
     {
         $builder
             ->add('email', EmailType::class, [
-                'label' => 'Email',
+                'label' => 'home.waitlist.form.email.label',
                 'attr' => [
-                    'placeholder' => 'Votre adresse email',
+                    'placeholder' => 'home.waitlist.form.email_placeholder',
                     'class' => 'waitlist-input',
                 ],
                 'constraints' => [
-                    new NotBlank(['message' => 'Veuillez entrer votre email']),
-                    new Email(['message' => 'Veuillez entrer une adresse email valide']),
+                    new NotBlank(['message' => 'home.waitlist.form.validation.email.not_blank']),
+                    new Email(['message' => 'home.waitlist.form.validation.email.invalid']),
                 ],
+                'translation_domain' => 'home',
             ]);
     }
 

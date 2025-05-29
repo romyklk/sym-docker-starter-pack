@@ -49,15 +49,12 @@ final class WaitlistMessageHandler
             WaitlistMessage::TEMPLATE_WAITLIST_CONFIRMATION,
             [
                 'benefits' => [
-                    '30 jours d\'essai gratuit de toutes les fonctionnalités premium',
-                    'Accompagnement personnalisé pour la mise en place',
-                    '-20% sur votre abonnement la première année',
+                    $this->translator->trans('home.waitlist.section.benefits.trial', [], 'home'),
+                    $this->translator->trans('home.waitlist.section.benefits.support', [], 'home'),
+                    $this->translator->trans('home.waitlist.section.benefits.discount', [], 'home'),
                 ],
             ]
         );
 
-        $this->logger->info('Waitlist registration emails sent successfully', [
-            'email' => $message->getEmail(),
-        ]);
     }
 }

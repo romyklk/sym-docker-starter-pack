@@ -1,8 +1,9 @@
+{% trans_default_domain 'home' %}
+
 <turbo-frame id="waitlist-frame">
     <div class="waitlist-form-content">
-        <h3 class="waitlist-form-title">Réservez votre place dès maintenant</h3>
-        <p class="waitlist-form-subtitle">Plus que <span class="waitlist-counter">37</span> places disponibles pour
-            l'accès anticipé</p>
+        <h3 class="waitlist-form-title">{{ 'home.waitlist.form.title'|trans }}</h3>
+        <p class="waitlist-form-subtitle">{{ 'home.waitlist.form.subtitle'|trans|raw }}</p>
 
         {% for message in app.flashes('error') %}
         <div class="alert alert-danger">{{ message }}</div>
@@ -19,13 +20,12 @@
             {{ form_widget(waitlistForm.email, {
             'attr': {
             'class': 'waitlist-input',
-            'placeholder': 'Votre adresse email'
+            'placeholder': 'home.waitlist.form.email_placeholder'|trans
             }
             }) }}
-            <button type="submit" class="waitlist-button">Réserver</button>
+            <button type="submit" class="waitlist-button">{{ 'home.waitlist.form.button'|trans }}</button>
         </div>
-        <p class="waitlist-privacy">En soumettant ce formulaire, vous acceptez de recevoir des communications de notre
-            part. Nous respectons votre vie privée et ne partagerons jamais vos informations.</p>
+        <p class="waitlist-privacy">{{ 'home.waitlist.form.privacy'|trans }}</p>
         {{ form_end(waitlistForm) }}
     </div>
 </turbo-frame>

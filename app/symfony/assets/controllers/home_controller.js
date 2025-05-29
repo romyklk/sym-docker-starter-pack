@@ -30,17 +30,17 @@ export default class extends Controller {
      */
     submitForm(event) {
         event.preventDefault();
-        
+
         // Validation de base de l'email
         if (!this.emailInputTarget.value || !this.isValidEmail(this.emailInputTarget.value)) {
             this.showMessage('Veuillez entrer une adresse email valide.', 'error');
             return;
         }
-        
+
         // Désactiver le bouton pendant la soumission
         this.submitButtonTarget.disabled = true;
         this.submitButtonTarget.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Envoi en cours...';
-        
+
         // Envoyer directement les données du formulaire
         this.sendFormData();
     }
@@ -52,13 +52,9 @@ export default class extends Controller {
         try {
             // Utiliser directement le formulaire pour FormData
             const formData = new FormData(this.formTarget);
-            
-            // Débogage - Afficher les données envoyées
-            console.log('Données du formulaire:');
-            for (let pair of formData.entries()) {
-                console.log(pair[0] + ': ' + pair[1]);
-            }
-            
+
+
+
             // Envoyer la requête AJAX sans en-tête Content-Type pour laisser le navigateur le définir automatiquement
             fetch('/api/waitlist', {
                 method: 'POST',
@@ -67,35 +63,35 @@ export default class extends Controller {
                 },
                 body: formData
             })
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error(`Erreur HTTP: ${response.status}`);
-                }
-                return response.json();
-            })
-            .then(data => {
-                if (data && data.success) {
-                    this.handleSuccess();
-                } else {
-                    // Erreur avec message
-                    this.showMessage((data && data.message) || 'Une erreur est survenue. Veuillez réessayer.', 'error');
-                }
-            })
-            .catch(error => {
-                console.error('Erreur lors de la soumission du formulaire:', error);
-                this.showMessage('Une erreur technique est survenue. Veuillez réessayer plus tard.', 'error');
-            })
-            .finally(() => {
-                // Réactiver le bouton
-                if (this.submitButtonTarget) {
-                    this.submitButtonTarget.innerHTML = 'Réserver';
-                    this.submitButtonTarget.disabled = false;
-                }
-            });
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`Erreur HTTP: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    if (data && data.success) {
+                        this.handleSuccess();
+                    } else {
+                        // Erreur avec message
+                        this.showMessage((data && data.message) || 'Une erreur est survenue. Veuillez réessayer.', 'error');
+                    }
+                })
+                .catch(error => {
+                    console.error('Erreur lors de la soumission du formulaire:', error);
+                    this.showMessage('Une erreur technique est survenue. Veuillez réessayer plus tard.', 'error');
+                })
+                .finally(() => {
+                    // Réactiver le bouton
+                    if (this.submitButtonTarget) {
+                        this.submitButtonTarget.innerHTML = 'Réserver';
+                        this.submitButtonTarget.disabled = false;
+                    }
+                });
         } catch (error) {
             console.error('Erreur lors de la préparation de la requête:', error);
             this.showMessage('Une erreur technique est survenue. Veuillez réessayer plus tard.', 'error');
-            
+
             // Réactiver le bouton
             if (this.submitButtonTarget) {
                 this.submitButtonTarget.innerHTML = 'Réserver';
@@ -112,12 +108,12 @@ export default class extends Controller {
             if (this.hasFormContentTarget && this.hasSuccessContentTarget) {
                 // Masquer le formulaire avec animation
                 this.formContentTarget.classList.add('hidden');
-                
+
                 // Après un court délai, afficher l'animation de succès
                 setTimeout(() => {
                     try {
                         this.successContentTarget.classList.add('show');
-                        
+
                         // Lancer l'effet de confettis
                         this.triggerConfetti();
                     } catch (error) {
@@ -134,7 +130,7 @@ export default class extends Controller {
         } catch (error) {
             console.error('Erreur lors du traitement du succès:', error);
         }
-        
+
         // Mettre à jour le compteur
         if (this.hasCounterTarget) {
             const currentCount = parseInt(this.counterTarget.textContent, 10);
@@ -154,7 +150,7 @@ export default class extends Controller {
             this.messageContainerTarget.textContent = message;
             this.messageContainerTarget.className = 'waitlist-message';
             this.messageContainerTarget.classList.add(type);
-            
+
             // Faire défiler jusqu'au message si nécessaire
             this.messageContainerTarget.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
@@ -178,13 +174,13 @@ export default class extends Controller {
             // Configurer le canvas pour les confettis
             const canvasElement = document.getElementById('confettiCanvas');
             if (!canvasElement) return;
-            
+
             // Vérifier que la fonction confetti est disponible
             if (typeof confetti !== 'function') {
                 console.error('La fonction confetti n\'est pas disponible');
                 return;
             }
-            
+
             // Effet initial - Explosion centrale
             confetti({
                 particleCount: 150,
@@ -196,7 +192,7 @@ export default class extends Controller {
         } catch (error) {
             console.error('Erreur lors du lancement des confettis:', error);
         }
-        
+
         // Après un court délai, ajouter des canons latéraux
         setTimeout(() => {
             // Canon gauche
@@ -208,7 +204,7 @@ export default class extends Controller {
                 colors: ['#9e6de0', '#4299e1', '#48bb78', '#ed8936', '#ed64a6'],
                 disableForReducedMotion: true
             });
-            
+
             // Canon droit
             confetti({
                 particleCount: 80,
@@ -219,12 +215,12 @@ export default class extends Controller {
                 disableForReducedMotion: true
             });
         }, 750);
-        
+
         // Finale - Pluie de confettis
         setTimeout(() => {
             const duration = 3000;
             const end = Date.now() + duration;
-            
+
             (function frame() {
                 confetti({
                     particleCount: 2,
@@ -234,7 +230,7 @@ export default class extends Controller {
                     colors: ['#9e6de0', '#4299e1', '#48bb78', '#ed8936', '#ed64a6'],
                     disableForReducedMotion: true
                 });
-                
+
                 confetti({
                     particleCount: 2,
                     angle: 120,
@@ -243,7 +239,7 @@ export default class extends Controller {
                     colors: ['#9e6de0', '#4299e1', '#48bb78', '#ed8936', '#ed64a6'],
                     disableForReducedMotion: true
                 });
-                
+
                 if (Date.now() < end) {
                     requestAnimationFrame(frame);
                 }

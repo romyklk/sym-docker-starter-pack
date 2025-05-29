@@ -12,6 +12,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 final class AppController extends AbstractController
 {
@@ -29,7 +30,7 @@ final class AppController extends AbstractController
     }
 
     #[Route('/waitlist', name: 'app_waitlist', methods: ['POST'])]
-    public function waitlist(Request $request, WaitlistManager $waitlistManager): Response
+    public function waitlist(Request $request, WaitlistManager $waitlistManager, TranslatorInterface $translator): Response
     {
         $waitlist = new Waitlist();
         $form = $this->createForm(WaitlistType::class, $waitlist);
@@ -42,12 +43,12 @@ final class AppController extends AbstractController
             if ($success) {
                 return $this->render('home/_waitlist_success.html.twig');
             } else {
-                $this->addFlash('error', 'Une erreur est survenue lors de l\'ajout à la liste d\'attente. Veuillez réessayer.');
+                $this->addFlash('error', $translator->trans('home.waitlist.flash.error', [], 'home'));
             }
         }
 
         // Retourner le formulaire avec les erreurs (ou flash messages)
-        return $this->render('components/_waitlist_form.html.twig', [
+        return $this->render('home/_waitlist_form.html.twig', [
             'waitlistForm' => $form->createView(),
         ]);
     }
