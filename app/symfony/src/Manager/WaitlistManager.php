@@ -21,16 +21,13 @@ class WaitlistManager
     public function processWaitlistForm(Waitlist $waitlist): bool
     {
         try {
-            // Enregistrer l'entité en base de données
             $this->entityManager->persist($waitlist);
             $this->entityManager->flush();
 
-            // Envoyer le message pour traitement asynchrone (envoi d'emails)
             $this->dispatchWaitlistMessage($waitlist->getEmail());
 
             return true;
         } catch (\Exception $e) {
-            // Log l'erreur si nécessaire
             return false;
         }
     }

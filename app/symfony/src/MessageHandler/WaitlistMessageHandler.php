@@ -29,7 +29,7 @@ final class WaitlistMessageHandler
             'email' => $message->getEmail(),
         ]);
 
-        // Envoi de l'email à l'administrateur
+   
         $this->mailerService->send(
             $this->translator->trans('waitlist.email.admin.subject', [], 'messages'),
             $emailService,
@@ -41,7 +41,7 @@ final class WaitlistMessageHandler
             ]
         );
 
-        // Envoi de l'email de confirmation à l'utilisateur
+        
         $this->mailerService->send(
             $this->translator->trans('waitlist.email.confirmation.subject', [], 'messages'),
             $emailService,
