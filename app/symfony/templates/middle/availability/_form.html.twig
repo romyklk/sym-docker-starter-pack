@@ -215,24 +215,17 @@
 
     <!-- Deuxième ligne: Max meeting et Couleur -->
     <div class="row mb-4">
-        <div class="col-md-6 d-none">
-            <div class="availability__form-group">
-                {{ form_label(form.maxMeeting, 'app.availability.form.label.max_meeting'|trans, {label_attr: {class:
-                'availability__form-label'}}) }}
-                {{ form_widget(form.maxMeeting, {attr: {class: 'availability__form-input'}}) }}
-                {{ form_errors(form.maxMeeting) }}
-            </div>
-        </div>
         <div class="col-md-6">
             <div class="availability__form-group">
-                {{ form_label(form.color, 'app.availability.form.label.color'|trans, {label_attr: {class:
-                'availability__form-label'}}) }}
+                {{ form_label(form.color, 'app.availability.form.label.color'|trans, {label_attr: {class: 'availability__form-label'}}) }}
+
                 {% if availability is defined and availability.color %}
-                {{ form_widget(form.color, {attr: {class: 'availability__form-input', value: availability.color}})
+                    {{ form_widget(form.color, {attr: {class: 'availability__form-input', value: availability.color}})
                 }}
                 {% else %}
-                {{ form_widget(form.color, {attr: {class: 'availability__form-input'}}) }}
+                    {{ form_widget(form.color, {attr: {class: 'availability__form-input'}}) }}
                 {% endif %}
+
                 {{ form_errors(form.color) }}
             </div>
         </div>
@@ -266,8 +259,7 @@
 </div>
 
 <div class="availability__actions d-grid gap-3 d-md-flex justify-content-md-end">
-    <button type="submit" class="availability__btn availability__btn-primary btn" {% if availability is defined and
-        availability.color %}style="background: {{ availability.color }} !important;" {% endif %}>
+    <button type="submit" class="availability__btn availability__btn-primary btn" {% if availability is defined and availability.color %}style="background: {{ availability.color }} !important;" {% endif %}>
         <i class="fas fa-save me-2"></i>&nbsp; {{ button_label|default('app.availability_form.button.save'|trans) }}
     </button>
     <a href="{{ path('app_middle_availability_index') }}" class="availability__btn availability__btn-secondary btn">

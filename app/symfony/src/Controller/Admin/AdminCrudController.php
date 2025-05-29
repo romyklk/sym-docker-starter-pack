@@ -24,9 +24,10 @@ class AdminCrudController extends AbstractCrudController
         return [
             IdField::new('id')->onlyOnIndex(),
             ChoiceField::new('gender')
-                ->setChoices(GenderEnum::cases())
-                ->autocomplete()
-                ->onlyWhenCreating(),
+                ->setChoices(array_combine(
+                    array_map(fn ($e) => $e->value, GenderEnum::cases()),
+                    GenderEnum::cases()
+                ))->onlyWhenCreating(),
             ChoiceField::new('role')
                 ->setChoices(RoleEnum::cases())
                 ->autocomplete()

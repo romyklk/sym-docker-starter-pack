@@ -28,15 +28,29 @@ final class BudgetController extends AbstractController
     ) {
     }
 
+    private function getAccessLevel(AccessVoter $accessVoter): string
+    {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            throw $this->createAccessDeniedException('Utilisateur invalide.');
+        }
+
+        return match (true) {
+            $accessVoter->canViewMiddle($currentUser) => 'middle',
+            $accessVoter->canViewLeadership($currentUser) => 'leadership',
+            default => '',
+        };
+    }
+
     #[Route('/', name: 'list', methods: ['GET'])]
     public function index(Request $request, AccessVoter $accessVoter): Response
     {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
-            throw $this->createAccessDeniedException('app_middle_member_list');
+            throw $this->createAccessDeniedException('Utilisateur invalide.');
         }
 
-        if (!$accessVoter->canViewLeadership($currentUser)) {
+        if ('' === $this->getAccessLevel($accessVoter)) {
             throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
         }
 
@@ -81,7 +95,7 @@ final class BudgetController extends AbstractController
             throw $this->createAccessDeniedException('app_middle_member_list');
         }
 
-        if (!$accessVoter->canViewLeadership($currentUser)) {
+        if ('' === $this->getAccessLevel($accessVoter)) {
             throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
         }
 
@@ -117,7 +131,7 @@ final class BudgetController extends AbstractController
             throw $this->createAccessDeniedException('app_middle_member_list');
         }
 
-        if (!$accessVoter->canViewLeadership($currentUser)) {
+        if ('' === $this->getAccessLevel($accessVoter)) {
             throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
         }
 
@@ -145,7 +159,7 @@ final class BudgetController extends AbstractController
             throw $this->createAccessDeniedException('app_middle_member_list');
         }
 
-        if (!$accessVoter->canViewLeadership($currentUser)) {
+        if ('' === $this->getAccessLevel($accessVoter)) {
             throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
         }
 
@@ -169,7 +183,7 @@ final class BudgetController extends AbstractController
             throw $this->createAccessDeniedException('app_middle_member_list');
         }
 
-        if (!$accessVoter->canViewLeadership($currentUser)) {
+        if ('' === $this->getAccessLevel($accessVoter)) {
             throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
         }
 
@@ -191,7 +205,7 @@ final class BudgetController extends AbstractController
             throw $this->createAccessDeniedException('app_middle_member_list');
         }
 
-        if (!$accessVoter->canViewLeadership($currentUser)) {
+        if ('' === $this->getAccessLevel($accessVoter)) {
             throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
         }
 
@@ -223,7 +237,7 @@ final class BudgetController extends AbstractController
             return $this->redirectToRoute('app_middle_member_list');
         }
 
-        if (!$accessVoter->canViewLeadership($currentUser)) {
+        if ('' === $this->getAccessLevel($accessVoter)) {
             throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
         }
 

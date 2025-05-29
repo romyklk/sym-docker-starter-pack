@@ -18,26 +18,14 @@ security:
             - ROLE_MANAGER
             - ROLE_COLLABORATEUR
             - ROLE_USER
+            - ROLE_MEMBER
             - ROLE_DEPARTEMENT
 
-        ROLE_LEADERSHIP:
-            - ROLE_MANAGER
-            - ROLE_COLLABORATEUR
-            - ROLE_USER
-            - ROLE_DEPARTEMENT
-
-        ROLE_MANAGER:
-            - ROLE_USER
-            - ROLE_DEPARTEMENT_MANAGER
-
-        ROLE_COLLABORATEUR:
-            - ROLE_USER
-            - ROLE_DEPARTEMENT_PASTORAL
-
-        ROLE_USER: []
+        ROLE_USER:
+            - ROLE_MEMBER
 
         ROLE_DEPARTEMENT:
-            - ROLE_MEMBRE
+            - ROLE_MEMBER
             - ROLE_PASTORAL
             - ROLE_ADMIN_FINANCE
             - ROLE_LOUANGE_ADORATION
@@ -62,12 +50,6 @@ security:
             - ROLE_ENFANTS
             - ROLE_INFORMATIQUE
             - ROLE_SENIORS
-
-        ROLE_DEPARTEMENT_MANAGER:
-            - ROLE_DEPARTEMENT
-
-        ROLE_DEPARTEMENT_PASTORAL:
-            - ROLE_PASTORAL
 
     firewalls:
         dev:
@@ -106,7 +88,7 @@ security:
         - { path: ^/admin_ze34xev/login$, roles: PUBLIC_ACCESS }
         - { path: ^/admin_ze34xev/logout$, roles: PUBLIC_ACCESS }
         - { path: ^/admin_ze34xev, roles: ROLE_SUPER_ADMIN }
-        - { path: ^/audit/, roles: ROLE_USER }
+        - { path: ^/audit/, roles: [ROLE_USER, ROLE_MEMBER, ROLE_MANAGER] }
         - { path: ^/middle/, roles: ROLE_USER }
         - { path: ^/api/, roles: ROLE_USER }
         - { path: ^/login$, roles: PUBLIC_ACCESS }

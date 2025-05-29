@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Controller;
+namespace App\Controller\Home;
 
 use App\Entity\Waitlist;
 use App\Form\WaitlistType;
