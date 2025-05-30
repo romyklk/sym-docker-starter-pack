@@ -6,6 +6,8 @@ app:
     on: "on"
     to: "to"
     of: "of"
+
+
     
     meeting:
         title: "Meeting Management"
@@ -1496,3 +1498,16 @@ charts:
     gender:
         men: "Men"
         women: "Women"
+
+seo:
+    meta:
+        title: "Church Manager - Complete Church Management Software"
+        description: "Church Manager - Complete solution for your church management. Simplify member management, events, donations, worship services and finances with our intuitive platform."
+        keywords: "church management, church software, church management system, member management, donation management, worship management, church events, church administration"
+        author: "Church Manager"
+        og:
+            title: "Church Manager - Complete Church Management Software"
+            description: "Simplify your church management with Church Manager. A complete solution for managing members, events, donations and more."
+            type: "website"
+        twitter:
+            card: "summary_large_image"
