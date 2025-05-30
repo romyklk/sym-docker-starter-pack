@@ -6,7 +6,7 @@
         <p class="waitlist-form-subtitle">{{ 'home.waitlist.form.subtitle'|trans|raw }}</p>
 
         {% for message in app.flashes('error') %}
-        <div class="alert alert-danger">{{ message }}</div>
+            <div class="alert alert-danger">{{ message }}</div>
         {% endfor %}
 
         {{ form_start(waitlistForm, {

@@ -21,7 +21,7 @@ class WaitlistType extends AbstractType
                 'attr' => [
                     'placeholder' => 'home.waitlist.form.email_placeholder',
                     'class' => 'waitlist-input',
-                    'data-controller' => false, 
+                    'data-controller' => false,
                 ],
                 'constraints' => [
                     new NotBlank(['message' => 'home.waitlist.form.validation.email.not_blank']),
