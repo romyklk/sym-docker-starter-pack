@@ -17,10 +17,11 @@ class WaitlistType extends AbstractType
         $builder
             ->add('email', EmailType::class, [
                 'label' => 'home.waitlist.form.email.label',
-                'autocomplete' => 'email',
+                'autocomplete' => false,
                 'attr' => [
                     'placeholder' => 'home.waitlist.form.email_placeholder',
                     'class' => 'waitlist-input',
+                    'data-controller' => false, 
                 ],
                 'constraints' => [
                     new NotBlank(['message' => 'home.waitlist.form.validation.email.not_blank']),
