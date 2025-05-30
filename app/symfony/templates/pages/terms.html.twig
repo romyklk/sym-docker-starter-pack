@@ -1,0 +1,142 @@
+{% trans_default_domain 'privacy' %}
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    {{ 'app.terms.common.title'|trans }}
+{% endblock %}
+
+{% block stylesheets %}
+{{ parent() }}
+<link rel="stylesheet" href="{{ asset('styles/pages.css') }}">
+{% endblock %}
+
+{% block body %}
+    <!-- Header Section -->
+    <header class="page__header">
+        <div class="page__header-background">
+            <div class="container">
+                <span class="page__header-background-text">{{ 'app.terms.common.title'|trans }}</span>
+            </div>
+        </div>
+        <div class="container text-center">
+            <h1 class="page__header-title">
+               {{ 'app.terms.common.title'|trans }}
+            </h1>
+        </div>
+        <div class="page__header-wave">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 1200 120" preserveaspectratio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="page__header-wave-fill"></path>
+            </svg>
+        </div>
+    </header>
+
+    <!--Page Main Content -->
+    <div class="page__content bg-white">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-10 m-auto">
+                    <div class="page__main">
+                        <span class="page__update__date"> {{ 'app.terms.common.last_update'|trans }}</span>
+                        <p>{{ 'app.terms.content.introduction'|trans }} <strong>{{ 'app.privacy.church_manager'|trans }}</strong>, {{ 'app.terms.content.introduction_next'|trans }} {{ 'app.privacy.church_manager'|trans }}. {{ 'app.terms.content.introduction_end'|trans }}</p>
+
+                        <!--1 Objet et Champ d'application -->
+                        <h5><b> {{ 'app.terms.object.title'|trans }} </b></h5>
+                        <p> {{ 'app.terms.object.description'|trans }}{{ 'app.privacy.church_manager'|trans }}{{ 'app.terms.object.description_next'|trans }} </p>
+                        <!--2 Définition-->
+                         <h5><b> {{ 'app.terms.definition.title'|trans }} </b></h5>
+                        <p>{{ 'app.terms.definition.description'|trans }}</p>
+                        <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.terms.definition.term'|trans }}: </strong>  {{ 'app.terms.definition.term_content'|trans }} </p>
+                        <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.terms.definition.owner'|trans }}: </strong>  {{ 'app.terms.definition.owner_content'|trans }} </p>
+                        <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.terms.definition.newcomer'|trans }}: </strong>  {{ 'app.terms.definition.newcomer_content'|trans }} </p>
+                        <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.terms.definition.service'|trans }}: </strong>  {{ 'app.terms.definition.service_content'|trans }} </p>
+                        <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.terms.definition.manager'|trans }}: </strong>  {{ 'app.terms.definition.manager_content'|trans }} </p>
+                        <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.definition.application'|trans }}</strong>  {{ 'app.definition.application_text'|trans }} {{ 'app.privacy.church_manager'|trans }} {{ 'app.definition.application_next'|trans }}</p>
+                        <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.definition.church'|trans }}</strong>  {{ 'app.definition.church_text'|trans }} {{ 'app.privacy.church_manager'|trans }}.  {{ 'app.definition.church_next'|trans }}</p>
+                        <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.definition.church_extend'|trans }}</strong>  {{ 'app.definition.church_extend_text'|trans }} </p>
+                        <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.definition.members'|trans }}</strong>  {{ 'app.definition.members_text'|trans }} {{ 'app.privacy.church_manager'|trans }}  {{ 'app.definition.members_next'|trans }}</p>
+                        <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.definition.fonctionnality'|trans }}</strong>  {{ 'app.definition.fonctionnality_text'|trans }} {{ 'app.privacy.church_manager'|trans }}  {{ 'app.definition.fonctionnality_next'|trans }}</p>
+                        <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.definition.user'|trans }}</strong>  {{ 'app.definition.user_text'|trans }} {{ 'app.privacy.church_manager'|trans }}. {{ 'app.definition.user_next'|trans }}</p>
+                        <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.definition.compte'|trans }}</strong>  {{ 'app.definition.compte_text'|trans }} </p>
+                        <p><i class="fa-solid fa-circle"></i><strong>{{ 'app.definition.site'|trans }}</strong>  {{ 'app.definition.site_text'|trans }} {{ 'app.privacy.church_manager'|trans }}. {{ 'app.definition.site_next'|trans }} {{ 'app.privacy.church_manager'|trans }}.</p>
+                        <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.definition.administrator'|trans }}</strong>  {{ 'app.definition.administrator_text'|trans }}</p>
+                        <!-- 3. Acceptation et opposabilité des CGU -->
+                        <h5><b> {{ 'app.terms.accepted.title'|trans }} </b></h5>
+                        <p> {{ 'app.terms.accepted.description'|trans }}  </p>
+                        <!-- 4. Conditions d’accès – Inscription -->
+                        <h5><b> {{ 'app.terms.acces.title'|trans }} </b></h5>
+                        <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.terms.acces.sin_count'|trans }}</strong>  {{ 'app.terms.acces.sin_count_content'|trans }}</p>
+                        <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.terms.acces.sin_count_user'|trans }}</strong>  {{ 'app.terms.acces.sin_count_user_content'|trans }}</p>
+                        <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.terms.acces.validation'|trans }}</strong>  {{ 'app.terms.acces.validation_content'|trans }}</p>
+                        <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.terms.acces.problem'|trans }}</strong>  {{ 'app.terms.acces.problem_content'|trans }}</p>
+                         <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.terms.acces.problem'|trans }}</strong>  {{ 'app.terms.acces.problem_content'|trans }}</p>
+
+                        <!-- 5. Fonctionnalités principales -->
+                        <h5><b> {{ 'app.terms.fonctionnality.title'|trans }} </b></h5>
+                        <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.terms.fonctionnality.availability'|trans }}</strong>  {{ 'app.terms.fonctionnality.availability_content'|trans }}</p>
+                        <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.terms.fonctionnality.link_register'|trans }}</strong>  {{ 'app.terms.fonctionnality.link_register_content'|trans }}</p>
+                        <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.terms.fonctionnality.launch'|trans }}</strong>  {{ 'app.terms.fonctionnality.launch_content'|trans }}</p>
+                         <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.terms.fonctionnality.upcoming'|trans }}</strong>  {{ 'app.terms.fonctionnality.upcoming_content'|trans }}</p>
+                         <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.terms.fonctionnality.accuracy'|trans }}</strong>  {{ 'app.terms.fonctionnality.accuracy_content'|trans }}</p>
+                        <!-- 6. Données personnelles – Accès et usages -->
+                        <h5><b> {{ 'app.terms.usage.title'|trans }} </b></h5>
+                        <p><strong>{{ 'app.terms.usage.member_view'|trans }}</strong>  {{ 'app.terms.usage.member_view_content'|trans }}</p>
+                        <p><strong>{{ 'app.terms.usage.admin_access'|trans }}</strong>  {{ 'app.terms.usage.admin_access:_content'|trans }}</p>
+                        <p>{{ 'app.terms.usage.profile_management'|trans }}</p>
+                        <p>{{ 'app.terms.usage.attendance_statistics'|trans }}</p>
+                        <p>{{ 'app.terms.usage.event_planning'|trans }}</p>
+                        <p>{{ 'app.terms.usage.email_notify'|trans }}</p>
+
+                         <!-- 7. Obligations de l’Utilisateur -->
+                        <h5><b> {{ 'app.terms.usage.user_duties'|trans }} </b></h5>
+                        <p><i class="fa-solid fa-circle"></i> {{ 'app.terms.usage.usage_finalité'|trans }} </p>
+                        <p><i class="fa-solid fa-circle"></i> {{ 'app.terms.usage.infos_exactes'|trans }} </p>
+                        <p><i class="fa-solid fa-circle"></i> {{ 'app.terms.usage.respect_loi'|trans }} </p>
+                        <p><i class="fa-solid fa-circle"></i> {{ 'app.terms.usage.acces_frauduleux'|trans }} </p>
+
+                        <!-- 8. Propriété intellectuelle -->
+                        <h5><b> {{ 'app.terms.usage.copyright'|trans }} </b></h5>
+                        <p>{{ 'app.terms.usage.database'|trans }} {{ 'app.privacy.church_manager'|trans }} {{ 'app.terms.usage.database_next'|trans }}</p>
+                        <!-- 9. Abonnements – Tarification – Support -->
+                        <h5><b> {{ 'app.terms.usage.pricing'|trans }} </b></h5>
+                        <p><strong>{{ 'app.terms.usage.flexible_plans'|trans }} </strong> {{ 'app.terms.usage.flexible_plans_next'|trans }}</p>
+                        <p><strong>{{ 'app.terms.usage.no_upgrade_obligation'|trans }} </strong> {{ 'app.terms.usage.flexible_plans_next'|trans }}</p>
+                        <p><strong>{{ 'app.terms.usage.no_upgrade_obligation_content'|trans }} </strong> {{ 'app.terms.usage.flexible_plans_next'|trans }}</p>
+                        <p><strong>{{ 'app.terms.usage.support_priority'|trans }} </strong> {{ 'app.terms.usage.support_priority_content'|trans }}</p>
+
+                        <!-- 10. Responsabilité de l’Éditeur -->
+                        <h5><b> {{ 'app.terms.usage.editor_duty'|trans }} </b></h5>
+                        <p>{{ 'app.terms.usage.limited_liability'|trans }}</p>
+                        <p><i class="fa-solid fa-circle"></i> {{ 'app.terms.usage.credential_loss'|trans }} </p>
+                        <p><i class="fa-solid fa-circle"></i> {{ 'app.terms.usage.data_misuse'|trans }} </p>
+                        <p><i class="fa-solid fa-circle"></i> {{ 'app.terms.usage.data_loss'|trans }} </p>
+                        <!-- 11. Changement d’abonnement -->
+                        <h5><b> {{ 'app.terms.usage.change_plan'|trans }} </b></h5>
+                        <p>{{ 'app.terms.usage.no_downgrade'|trans }}</p>
+
+                        <!-- 12. Résiliation – Suspension -->
+                        <h5><b> {{ 'app.terms.usage.stop_or_pause'|trans }} </b></h5>
+                        <p><i class="fa-solid fa-circle"></i> {{ 'app.terms.usage.policy_breach'|trans }}</p>
+                        <p><i class="fa-solid fa-circle"></i> {{ 'app.terms.usage.tos_violation'|trans }}</p>
+                        <p><i class="fa-solid fa-circle"></i> {{ 'app.terms.usage.illicit_usage'|trans }}</p>
+                        <p><i class="fa-solid fa-circle"></i> {{ 'app.terms.usage.court_order'|trans }}</p>
+
+                        <!-- 13. Modification des CGU -->
+                        <h5><b> {{ 'app.terms.usage.terms_update'|trans }} </b></h5>
+                        <p>{{ 'app.terms.usage.tos_updates'|trans }}</p>
+
+                         <!-- 14. Loi applicable – Juridiction" -->
+                        <h5><b> {{ 'app.terms.usage.legal_venue'|trans }} </b></h5>
+                        <p>{{ 'app.terms.usage.governing_law'|trans }}</p>
+                         <!-- 115 Contact" -->
+                        <h5><b> {{ 'app.terms.usage.contact'|trans }} </b></h5>
+                        <p>{{ 'app.terms.usage.terms_inquiry'|trans }}</p>
+                        <p>{{ 'app.privacy.address'|trans }}</p>
+                        <p>{{ 'app.privacy.email'|trans }}</p>
+                        <p>{{ 'app.privacy.phone'|trans }}</p>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
