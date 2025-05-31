@@ -10,7 +10,7 @@
     --navbar-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
     --navbar-border-radius: 50px;
     --navbar-transition: all 0.25s ease;
-    
+
     /* Couleurs des boutons */
     --navbar-login-color: #333333;
     --navbar-login-hover: var(--purple);
@@ -286,7 +286,8 @@
     visibility: hidden;
     transition: var(--navbar-transition);
     pointer-events: none;
-    display: block; /* Assurez-vous que l'élément est en display block */
+    display: block;
+    /* Assurez-vous que l'élément est en display block */
 }
 
 .navbar-float__mobile.show {
@@ -394,16 +395,16 @@
     .navbar-float {
         padding: 0 1.25rem;
     }
-    
+
     .navbar-float__nav {
         display: none;
     }
-    
+
     /* Masquer les boutons de connexion et d'inscription */
     .navbar-float__actions {
         display: none;
     }
-    
+
     /* Afficher uniquement le menu burger */
     .navbar-float__toggler {
         display: flex;
@@ -412,7 +413,7 @@
         align-items: center;
         margin-left: auto;
     }
-    
+
     .navbar-float__toggler span {
         width: 24px;
         height: 2px;
@@ -420,19 +421,19 @@
         margin: 3px 0;
         transition: all 0.3s ease;
     }
-    
+
     .navbar-float__toggler.active span:nth-child(1) {
         transform: translateY(8px) rotate(45deg);
     }
-    
+
     .navbar-float__toggler.active span:nth-child(2) {
         opacity: 0;
     }
-    
+
     .navbar-float__toggler.active span:nth-child(3) {
         transform: translateY(-8px) rotate(-45deg);
     }
-    
+
     /* Améliorer la visibilité des boutons dans le menu mobile */
     .navbar-float__mobile-login,
     .navbar-float__mobile-cta {
@@ -442,13 +443,13 @@
         text-align: center;
         border-radius: 8px;
     }
-    
+
     .navbar-float__mobile-cta {
         background-color: var(--navbar-cta-bg);
         color: var(--navbar-cta-text);
         font-weight: 500;
     }
-    
+
     .navbar-float__mobile-login {
         background-color: rgba(0, 0, 0, 0.03);
         margin-bottom: 0.5rem;
@@ -460,15 +461,15 @@
         top: 15px;
         padding: 0 15px;
     }
-    
+
     .navbar-float {
         height: 60px;
     }
-    
+
     .navbar-float__logo-img {
         height: 32px;
     }
-    
+
     .navbar-float__mobile {
         top: 80px;
     }
@@ -478,7 +479,7 @@
     .navbar-float__login {
         display: none;
     }
-    
+
     .navbar-float__profile {
         gap: 0.5rem;
     }
