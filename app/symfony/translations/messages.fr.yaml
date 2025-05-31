@@ -35,6 +35,7 @@ app:
     to: "à"
     of: "sur"
 
+
     common: 
         back: "Retour"
         cancel: "Annuler"
@@ -1534,3 +1535,16 @@ charts:
     gender:
         men: "Hommes"
         women: "Femmes"
+
+seo:
+    meta:
+        title: "Church Manager - Logiciel de gestion d'église complet"
+        description: "Church Manager - Solution complète pour la gestion de votre église. Simplifiez la gestion des membres, événements, dons, cultes et finances avec notre plateforme intuitive."
+        keywords: "gestion église, logiciel église, church management, gestion membres, gestion dons, gestion cultes, événements église, gestion église française"
+        author: "Church Manager"
+        og:
+            title: "Church Manager - Logiciel de gestion d'église complet"
+            description: "Simplifiez la gestion de votre église avec Church Manager. Une solution complète pour la gestion des membres, événements, dons et plus encore."
+            type: "website"
+        twitter:
+            card: "summary_large_image"

@@ -26,7 +26,7 @@ final class PagesController extends AbstractController
     #[Route('/terms', name: 'app_terms')]
     public function terms(): Response
     {
-        return $this->render('pages/content.html.twig', [
+        return $this->render('pages/terms.html.twig', [
             'page_title' => $this->translator->trans('app.terms.title'),
             'heading_text' => $this->translator->trans('app.terms.heading'),
             'page_content' => $this->translator->trans('app.terms.content'),
