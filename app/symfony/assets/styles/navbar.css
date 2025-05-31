@@ -1,6 +1,3 @@
-/* Navbar flottante style etail.me */
-
-/* Variables pour faciliter les modifications */
 :root {
     --navbar-height: 72px;
     --navbar-padding: 2rem;
@@ -13,10 +10,10 @@
 
     /* Couleurs des boutons */
     --navbar-login-color: #333333;
-    --navbar-login-hover: var(--purple);
-    --navbar-cta-bg: #0a1155;
+    --navbar-login-hover: var(--indigo);
+    --navbar-cta-bg: var(--indigo);
     --navbar-cta-text: white;
-    --navbar-cta-hover: #1a2265;
+    --navbar-cta-hover: var(--indigo);
 }
 
 /* Structure principale de la navbar flottante */
@@ -354,6 +351,7 @@
 
 .navbar-float__mobile-cta:hover {
     background-color: var(--navbar-cta-hover);
+    
 }
 
 .navbar-float__mobile-logout {

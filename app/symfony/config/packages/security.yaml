@@ -57,7 +57,8 @@ security:
             security: false
         main:
             lazy: true
-            pattern: ^/(login|logout|middle|api|fr/login|en/login|login/fr|login/fr)
+            # J'ai desactivé pattern pour appliquer le pare-feu à toutes les pages pour tester la navigation
+            # pattern: ^/(login|logout|middle|api|fr/login|en/login|login/fr|login/fr)
             provider: app_user_provider
             logout:
                 path: app_logout
