@@ -1,71 +1,124 @@
 <link rel="stylesheet" href="{{ asset('styles/navbar.css') }}">
 
-<!-- Navbar -->
-<nav class="navbar navbar-expand-lg fixed-top bg-white shadow-sm">
-    <div
-        class="container py-1">
-        <!-- Brand avec logo -->
-        <a href="{{ path('app_home') }}" class="navbar-brand d-flex align-items-center">
-<img src="{{ asset('img/logo/logo256X256.png') }}" alt="wrapkit" class="me-2" style="height: 40px; width: auto;">
+<!-- Navbar flottante style etail.me avec contrôleur Stimulus -->
+<div 
+    {{ stimulus_controller('navbar') }}
+    data-navbar-target="navbarContainer"
+    class="navbar-container"
+>
+    <nav class="navbar-float">
+        <!-- Logo à gauche -->
+        <a href="{{ path('app_home') }}" class="navbar-float__logo">
+            <img src="{{ asset('img/logo/logo256X256.png') }}" alt="Church Manager" class="navbar-float__logo-img">
         </a>
 
-        <!-- Toggler pour mobile -->
-        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <!-- Liens de la navbar -->
-        <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
-            <ul class="navbar-nav align-items-center">
-                <li class="nav-item mx-2">
-                    <a href="{{ path('app_about') }}" class="nav-link active fw-medium text-dark" aria-current="page">{{ 'app.navbar.about'|trans }}</a>
-                </li>
-                <li class="nav-item mx-2">
-                    <a href="{{ path('app_pricing') }}" class="nav-link active fw-medium text-dark" aria-current="page">{{ 'app.navbar.pricing'|trans }}</a>
-                </li>
-                <li class="nav-item mx-2">
-                    <a href="{{ path('app_contact') }}" class="nav-link active fw-medium text-dark" aria-current="page">{{ 'app.navbar.contact'|trans }}</a>
-                </li>
-            </ul>
+        <!-- Navigation au centre -->
+        <div class="navbar-float__nav">
+            <a href="{{ path('app_about') }}" class="navbar-float__link {% if app.request.get('_route') == 'app_about' %}navbar-float__link--active{% endif %}">
+                {{ 'app.navbar.about'|trans }}
+            </a>
+            <a href="{{ path('app_pricing') }}" class="navbar-float__link {% if app.request.get('_route') == 'app_pricing' %}navbar-float__link--active{% endif %}">
+                {{ 'app.navbar.pricing'|trans }}
+            </a>
+            <a href="{{ path('app_contact') }}" class="navbar-float__link {% if app.request.get('_route') == 'app_contact' %}navbar-float__link--active{% endif %}">
+                {{ 'app.navbar.contact'|trans }}
+            </a>
         </div>
 
-        {% if app.user %}
-            <div class="navbar-profile">
-                <button class="navbar-profile-button" id="profileDropdownBtn">
-                    <div class="navbar-profile-avatar">
-                        {% if app.user.picture %}
-                            <img src="{{ vich_uploader_asset(app.user, 'pictureFile') }}" alt="User Image">
-                        {% else %}
-                            <img src="{{ show_avatar(app.user) }}" alt="User Image">
-                        {% endif %}
-
+        <!-- Actions à droite -->
+        <div class="navbar-float__actions">
+            {% if app.user %}
+                <div 
+                    class="navbar-float__profile"
+                    data-navbar-target="profileContainer"
+                >
+                    <!-- Bouton Login -->
+                    <a href="{{ path('app_middle_user_dashboard') }}" class="navbar-float__login">Dashboard</a>
+                    
+                    <!-- Bouton principal avec avatar -->
+                    <div 
+                        class="navbar-float__user" 
+                        data-navbar-target="profileButton"
+                        data-action="click->navbar#toggleProfileDropdown"
+                    >
+                        <div class="navbar-float__avatar">
+                            {% if app.user.picture %}
+                                <img src="{{ vich_uploader_asset(app.user, 'pictureFile') }}" alt="{{ app.user.firstName }}">
+                            {% else %}
+                                <img src="{{ show_avatar(app.user) }}" alt="{{ app.user.firstName }}">
+                            {% endif %}
+                        </div>
+                        <i class="fa-solid fa-chevron-down navbar-float__chevron"></i>
                     </div>
-                    <span class="navbar-profile-name d-none d-md-inline">{{ app.user.firstName }}</span>
-                    <i class="fa-solid fa-chevron-down ux-icon"></i>
-                </button>
-                <div class="navbar-profile-dropdown" id="profileDropdownMenu">
-                    <a href="{{ path('app_middle_user_profil_account') }}" class="navbar-profile-dropdown-item">
-                        <i class="fa-regular fa-circle-user"></i>
-                        <span>{{ 'app.navbar.account'|trans }}</span>
-                    </a>
-                    <a href="{{ path('app_middle_user_dashboard') }}" class="navbar-profile-dropdown-item">
-                        <i class="fa-solid fa-gauge"></i>
-                        <span>{{ 'app.navbar.dashboard'|trans }}</span>
-                    </a>
-                    <div class="navbar-profile-dropdown-divider"></div>
-                    <a href="{{ path('app_logout') }}" class="navbar-profile-dropdown-item navbar-profile-dropdown-item--danger">
-                        <i class="fa-solid fa-right-from-bracket"></i>
-                        <span>{{ 'app.navbar.logout'|trans }}</span>
-                    </a>
+                    
+                    <!-- Menu déroulant -->
+                    <div 
+                        class="navbar-float__dropdown"
+                        data-navbar-target="profileDropdown"
+                    >
+                        <a href="{{ path('app_middle_user_profil_account') }}" class="navbar-float__dropdown-item">
+                            <i class="fa-regular fa-circle-user"></i>
+                            <span>{{ 'app.navbar.account'|trans }}</span>
+                        </a>
+                        <a href="{{ path('app_middle_user_dashboard') }}" class="navbar-float__dropdown-item">
+                            <i class="fa-solid fa-gauge"></i>
+                            <span>{{ 'app.navbar.dashboard'|trans }}</span>
+                        </a>
+                        <div class="navbar-float__dropdown-divider"></div>
+                        <a href="{{ path('app_logout') }}" class="navbar-float__dropdown-item navbar-float__dropdown-item--danger">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            <span>{{ 'app.navbar.logout'|trans }}</span>
+                        </a>
+                    </div>
                 </div>
-            </div>
-        {% else %}
-            <a class="btn btn-primary rounded-pill px-4 py-2 fw-medium d-flex align-items-center" href="{{ path('app_login') }}">
-            <i class="fa-solid fa-right-to-bracket ux-icon"></i>
-                {{ 'app.navbar.login'|trans }}
-            </a>
-        {% endif %}
-    </div>
-</nav>
+            {% else %}
+                <!-- Bouton Login -->
+                <a href="{{ path('app_login') }}" class="navbar-float__login">{{ 'app.navbar.login'|trans }}</a>
+                
+                <!-- Bouton d'action principal -->
+                <a href="" class="navbar-float__cta">{{ 'app.navbar.register'|trans }}</a>
+            {% endif %}
+        </div>
 
-<script src="{{ asset('js/navbar.js') }}"></script>
+        <!-- Toggler pour mobile -->
+        <button 
+            class="navbar-float__toggler" 
+            type="button"
+            data-navbar-target="mobileToggler"
+            data-action="click->navbar#toggleMobileMenu"
+            aria-expanded="false"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- Menu mobile -->
+    <div 
+        class="navbar-float__mobile" 
+        data-navbar-target="mobileMenu"
+    >
+    <div class="navbar-float__mobile-content">
+        <a href="{{ path('app_about') }}" class="navbar-float__mobile-link {% if app.request.get('_route') == 'app_about' %}navbar-float__mobile-link--active{% endif %}">
+            {{ 'app.navbar.about'|trans }}
+        </a>
+        <a href="{{ path('app_pricing') }}" class="navbar-float__mobile-link {% if app.request.get('_route') == 'app_pricing' %}navbar-float__mobile-link--active{% endif %}">
+            {{ 'app.navbar.pricing'|trans }}
+        </a>
+        <a href="{{ path('app_contact') }}" class="navbar-float__mobile-link {% if app.request.get('_route') == 'app_contact' %}navbar-float__mobile-link--active{% endif %}">
+            {{ 'app.navbar.contact'|trans }}
+        </a>
+        
+        <div class="navbar-float__mobile-actions">
+            {% if not app.user %}
+                <a href="{{ path('app_login') }}" class="navbar-float__mobile-login">{{ 'app.navbar.login'|trans }}</a>
+                <a href="" class="navbar-float__mobile-cta">{{ 'app.navbar.register'|trans }}</a>
+            {% else %}
+                <a href="{{ path('app_middle_user_dashboard') }}" class="navbar-float__mobile-login">Dashboard</a>
+                <a href="{{ path('app_logout') }}" class="navbar-float__mobile-logout">{{ 'app.navbar.logout'|trans }}</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+</div>
