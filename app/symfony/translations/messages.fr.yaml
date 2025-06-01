@@ -30,6 +30,46 @@ ROLE_ENFANTS: Département des Enfants
 ROLE_INFORMATIQUE: Informatique et Réseaux
 ROLE_SENIORS: Seniors / Aînés
 
+# Traductions pour les demandes de démo
+demo_request:
+    email:
+        admin:
+            subject: "Nouvelle demande de démo"
+    form:
+        success: "Votre demande a été envoyée avec succès. Nous vous contacterons prochainement."
+        error:
+            empty_phone: "Le numéro de téléphone ne peut pas être vide."
+            invalid_phone: "Le numéro de téléphone n'est pas valide."
+            general: "Une erreur s'est produite lors du traitement de votre demande. Veuillez réessayer."
+            gdpr_consent: "Vous devez accepter la politique de confidentialité pour soumettre votre demande."
+
+footer:
+    company_description: "Votre solution complète pour la gestion efficace de votre église et de votre communauté religieuse."
+    quick_links: "Liens Rapides"
+    contact_section: "Contact"
+    book_demo: "Réserver une Démo"
+    links:
+        home: "Accueil"
+        about: "À Propos"
+        services: "Services"
+        pricing: "Tarifs"
+        contact: "Contact"
+    contact_info:
+        address: "123 Rue de l'Église<br>75000 Paris, France"
+        phone: "+33 1 23 45 67 89"
+        email: "contact@churchmanager.fr"
+    demo:
+        description: "Découvrez comment Church Manager peut transformer la gestion de votre église."
+        phone_placeholder: "Votre téléphone"
+        request_button: "Demander"
+        new_request: "Faire une nouvelle demande"
+        gdpr_consent: "J'accepte que mes données soient utilisées pour être contacté au sujet d'une démo."
+    legal:
+        privacy_policy: "Politique de Confidentialité"
+        terms_of_use: "Conditions d'Utilisation"
+        legal_notice: "Mentions Légales"
+    all_rights_reserved: "Tous droits réservés."
+
 app:
     on: "de"
     to: "à"

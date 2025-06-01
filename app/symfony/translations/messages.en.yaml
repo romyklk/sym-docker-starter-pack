@@ -1,3 +1,43 @@
+# Traductions pour les demandes de démo
+demo_request:
+    email:
+        admin:
+            subject: "New Demo Request"
+    form:
+        success: "Your request has been sent successfully. We will contact you soon."
+        error:
+            empty_phone: "Phone number cannot be empty."
+            invalid_phone: "Phone number is not valid."
+            general: "An error occurred while processing your request. Please try again."
+            gdpr_consent: "You must accept the privacy policy to submit your request."
+
+footer:
+    company_description: "Your complete solution for effective management of your church and religious community."
+    quick_links: "Quick Links"
+    contact_section: "Contact"
+    book_demo: "Book a Demo"
+    links:
+        home: "Home"
+        about: "About"
+        services: "Services"
+        pricing: "Pricing"
+        contact: "Contact"
+    contact_info:
+        address: "123 Church Street<br>75000 Paris, France"
+        phone: "+33 1 23 45 67 89"
+        email: "contact@churchmanager.fr"
+    demo:
+        description: "Discover how Church Manager can transform your church management."
+        phone_placeholder: "Your phone"
+        request_button: "Request"
+        new_request: "Make a new request"
+        gdpr_consent: "I agree that my data will be used to be contacted about a demo."
+    legal:
+        privacy_policy: "Privacy Policy"
+        terms_of_use: "Terms of Use"
+        legal_notice: "Legal Notice"
+    all_rights_reserved: "All rights reserved."
+
 app:
     common: 
         back: "Back"
