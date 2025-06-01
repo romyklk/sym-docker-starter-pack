@@ -23,7 +23,7 @@ function initializeTextRough() {
     let words = [];
     if (textRoughElements[0]) {
         // Utiliser l'attribut correspondant à la langue actuelle
-        const wordsAttr = htmlLang === 'en' ? 'wordsen' : 'wordsfr';
+        const wordsAttr = htmlLang === 'en' ? 'wordsEn' : 'wordsFr';
         
         if (textRoughElements[0].dataset[wordsAttr]) {
             // Diviser la chaîne de caractères en tableau

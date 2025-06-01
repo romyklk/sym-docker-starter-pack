@@ -18,7 +18,7 @@
         rel="canonical" href="{{ app.request.schemeAndHttpHost ~ app.request.requestUri }}">
 
         <!-- Mobile Specific -->
-        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="mobile-web-app-capable" content="yes">
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
         <meta name="apple-mobile-web-app-title" content="Church Manager">
         <meta name="theme-color" content="#9e6de0">
@@ -81,46 +81,46 @@
         {% block schema_org %}
             <script type="application/ld+json">
                 {
-                                                            "@context": "https://schema.org",
-                                                            "@type": "SoftwareApplication",
-                                                            "name": "Church Manager",
-                                                            "applicationCategory": "BusinessApplication",
-                                                            "operatingSystem": "Web",
-                                                            "offers": {
-                                                                "@type": "Offer",
-                                                                "price": "0",
-                                                                "priceCurrency": "EUR",
-                                                                "availability": "https://schema.org/ComingSoon"
-                                                            },
-                                                            "description": "{{ 'seo.meta.description'|trans|escape('js') }}",
-                                                            "aggregateRating": {
-                                                                "@type": "AggregateRating",
-                                                                "ratingValue": "4.8",
-                                                                "ratingCount": "27"
-                                                            },
-                                                            "provider": {
-                                                                "@type": "Organization",
-                                                                "name": "Church Manager",
-                                                                "url": "{{ app.request.schemeAndHttpHost }}"
-                                                            }
-                                                        }
+                                                                            "@context": "https://schema.org",
+                                                                            "@type": "SoftwareApplication",
+                                                                            "name": "Church Manager",
+                                                                            "applicationCategory": "BusinessApplication",
+                                                                            "operatingSystem": "Web",
+                                                                            "offers": {
+                                                                                "@type": "Offer",
+                                                                                "price": "0",
+                                                                                "priceCurrency": "EUR",
+                                                                                "availability": "https://schema.org/ComingSoon"
+                                                                            },
+                                                                            "description": "{{ 'seo.meta.description'|trans|escape('js') }}",
+                                                                            "aggregateRating": {
+                                                                                "@type": "AggregateRating",
+                                                                                "ratingValue": "4.8",
+                                                                                "ratingCount": "27"
+                                                                            },
+                                                                            "provider": {
+                                                                                "@type": "Organization",
+                                                                                "name": "Church Manager",
+                                                                                "url": "{{ app.request.schemeAndHttpHost }}"
+                                                                            }
+                                                                        }
             </script>
 
             <script type="application/ld+json">
                 {
-                                                            "@context": "https://schema.org",
-                                                            "@type": "Organization",
-                                                            "name": "Church Manager",
-                                                            "url": "{{ app.request.schemeAndHttpHost }}",
-                                                            "logo": "{{ absolute_url(asset('img/logo/180X180.png')) }}",
-                                                            "sameAs": [
-                                                                "https://www.facebook.com/profile.php?id=61573433049439",
-                                                                "https://www.instagram.com/churchmanager.fr/",
-                                                                "https://www.tiktok.com/@church.manager?lang=fr",
-                                                                "https://www.youtube.com/@ChurchManager-17",
-                                                                "https://www.linkedin.com/in/church-manager-364959367/"
-                                                            ]
-                                                        }
+                                                                            "@context": "https://schema.org",
+                                                                            "@type": "Organization",
+                                                                            "name": "Church Manager",
+                                                                            "url": "{{ app.request.schemeAndHttpHost }}",
+                                                                            "logo": "{{ absolute_url(asset('img/logo/180X180.png')) }}",
+                                                                            "sameAs": [
+                                                                                "https://www.facebook.com/profile.php?id=61573433049439",
+                                                                                "https://www.instagram.com/churchmanager.fr/",
+                                                                                "https://www.tiktok.com/@church.manager?lang=fr",
+                                                                                "https://www.youtube.com/@ChurchManager-17",
+                                                                                "https://www.linkedin.com/in/church-manager-364959367/"
+                                                                            ]
+                                                                        }
             </script>
         {% endblock %}
     </head>
