@@ -55,20 +55,7 @@ security:
         dev:
             pattern: ^/(_(profiler|wdt)|css|images|js)/
             security: false
-        main:
-            lazy: true
-            pattern: ^/(login|logout|middle|api|fr/login|en/login|login/fr|login/fr)
-            provider: app_user_provider
-            logout:
-                path: app_logout
-            remember_me:
-                secret: '%kernel.secret%'
-                lifetime: 604800
-                path: /
-                always_remember_me: true
-            switch_user: true
-            custom_authenticator: App\Security\AppAuthenticator
-            context: user_context
+
         admin:
             lazy: true
             provider: app_admin_provider
@@ -83,6 +70,21 @@ security:
             switch_user: true
             custom_authenticator: App\Security\AppAdminAuthenticator
             context: admin_context
+
+        main:
+            lazy: true
+            pattern: ^/
+            provider: app_user_provider
+            logout:
+                path: app_logout
+            remember_me:
+                secret: '%kernel.secret%'
+                lifetime: 604800
+                path: /
+                always_remember_me: true
+            switch_user: true
+            custom_authenticator: App\Security\AppAuthenticator
+            context: user_context
 
     access_control:
         - { path: ^/admin_ze34xev/login$, roles: PUBLIC_ACCESS }
