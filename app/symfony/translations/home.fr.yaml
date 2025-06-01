@@ -73,6 +73,10 @@ home:
         trial: "30 jours d'essai gratuit de toutes les fonctionnalités premium"
         support: "Accompagnement personnalisé pour la mise en place"
         discount: "-20% sur votre abonnement la première année"
+      validation:
+        email:
+          not_blank: "Veuillez entrer votre adresse email"
+          invalid: "Veuillez entrer une adresse email valide"
 
   # Animation text-rough
   animation:
