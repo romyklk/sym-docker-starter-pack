@@ -65,6 +65,10 @@ home:
     success:
       title: "🎉 Congratulations!"
       message: "Your spot is reserved in our VIP waitlist."
+    validation:
+      email:
+        not_blank: "Please enter your email address"
+        invalid: "Please enter a valid email address"
     section:
       badge: "Early Access"
       title: "Join the waitlist and get <span class=\"text-highlight\">priority access</span>"
