@@ -26,7 +26,7 @@ class DemoRequestController extends AbstractController
         // Récupérer les données du formulaire
         $phone = $request->request->get('phone');
         $gdprConsent = $request->request->has('gdpr_consent');
-        
+
         // Vérifier le consentement RGPD
         if (!$gdprConsent) {
             // Retourner une réponse JSON avec le statut d'erreur
@@ -35,7 +35,7 @@ class DemoRequestController extends AbstractController
                 'message' => $translator->trans('demo_request.form.error.gdpr_consent')
             ]);
         }
-        
+
         // Valider le numéro de téléphone
         $errors = $validator->validate($phone, [
             new Assert\NotBlank([
@@ -46,7 +46,7 @@ class DemoRequestController extends AbstractController
                 'message' => $translator->trans('demo_request.form.error.invalid_phone')
             ])
         ]);
-        
+
         if (count($errors) > 0) {
             // Retourner une réponse JSON avec le statut d'erreur
             return $this->json([
@@ -54,7 +54,7 @@ class DemoRequestController extends AbstractController
                 'message' => $errors[0]->getMessage()
             ]);
         }
-        
+
         try {
             // Créer et envoyer le message
             $message = new DemoRequestMessage(
@@ -63,15 +63,15 @@ class DemoRequestController extends AbstractController
                 $request->headers->get('User-Agent'),
                 $request->headers->get('Referer')
             );
-            
+
             $messageBus->dispatch($message);
-            
+
             // Stocker le statut de succès dans la session
             $request->getSession()->set('demo_request_status', [
                 'status' => 'success',
                 'message' => $translator->trans('demo_request.form.success')
             ]);
-            
+
             // Retourner une réponse JSON avec le statut de succès
             return $this->json([
                 'status' => 'success',
@@ -85,13 +85,13 @@ class DemoRequestController extends AbstractController
             ]);
         }
     }
-    
+
     #[Route('/reset', name: 'reset', methods: ['POST'])]
     public function resetDemoRequestStatus(Request $request): Response
     {
         // Supprimer le statut de la demande de démo de la session
         $request->getSession()->remove('demo_request_status');
-        
+
         // Retourner une réponse JSON vide avec un statut 200
         return new Response('', Response::HTTP_OK);
     }
