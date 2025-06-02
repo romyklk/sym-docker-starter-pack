@@ -15,7 +15,7 @@ final class DemoRequestMessage
         string $phone,
         ?string $userIp = null,
         ?string $userAgent = null,
-        ?string $referrer = null
+        ?string $referrer = null,
     ) {
         $this->phone = $phone;
         $this->userIp = $userIp;

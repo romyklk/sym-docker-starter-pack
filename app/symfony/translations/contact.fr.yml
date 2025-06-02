@@ -1,0 +1,80 @@
+contact:
+  # Titre de la page et informations meta pour le SEO
+  meta:
+    title: "Contactez Church Manager App | Support Expert en Gestion d'Église"
+    description: "Entrez en contact avec nos experts en gestion d'église. Nous sommes là pour vous aider à optimiser les opérations de votre ministère et à développer votre congrégation."
+    keywords: "contact église, support ministère, aide gestion église, experts église, logiciel paroisse"
+  
+  # Section héro
+  hero:
+    title: "Échangez avec Nos Experts en Gestion d'Église"
+    subtitle: "Notre équipe dévouée est prête à répondre à vos questions et à fournir des solutions personnalisées adaptées aux besoins uniques de votre ministère. Contactez-nous dès aujourd'hui pour un accompagnement expert !"
+  
+  # Section d'informations de contact
+  info:
+    title: "Informations de Contact"
+    address:
+      label: "Notre Adresse"
+      value: "123 Rue de l'Église, 75000 Paris, France"
+    phone:
+      label: "Appelez-Nous"
+      value: "+33 (0)1 23 45 67 89"
+    email:
+      label: "Écrivez-Nous"
+      value: "contact@churchmanager.fr"
+    social:
+      facebook: "Facebook"
+      instagram: "Instagram"
+      tiktok: "TikTok"
+      linkedin: "LinkedIn"
+      youtube: "YouTube"
+  
+  # Formulaire de contact
+  form:
+    title: "Envoyez-Nous Votre Message"
+    error_message: "Le formulaire contient des erreurs. Veuillez corriger les champs indiqués ci-dessous."
+    fields:
+      first_name:
+        label: "Prénom"
+        placeholder: "Jean"
+        error:
+          blank: "Veuillez saisir votre prénom"
+          min_length: "Votre prénom doit comporter au moins {{ limit }} caractères"
+          max_length: "Votre prénom ne doit pas dépasser {{ limit }} caractères"
+      last_name:
+        label: "Nom"
+        placeholder: "DUPONT"
+        error:
+          blank: "Veuillez saisir votre nom"
+          min_length: "Votre nom doit comporter au moins {{ limit }} caractères"
+          max_length: "Votre nom ne doit pas dépasser {{ limit }} caractères"
+      email:
+        label: "Adresse Email"
+        placeholder: "jean@exemple.com"
+        error:
+          blank: "Veuillez saisir votre adresse email"
+          invalid: "Veuillez saisir une adresse email valide"
+      phone:
+        label: "Numéro de Téléphone"
+        placeholder: "06 12 34 56 78 (facultatif)"
+      service_type:
+        label: "Comment Pouvons-Nous Aider Votre Ministère ?"
+        choices:
+          church_management: "Logiciel de Gestion d'Église"
+          book_demo: "Planifier une Démo Personnalisée"
+          other: "Autre Demande"
+        error:
+          blank: "Veuillez sélectionner comment nous pouvons vous aider"
+      message:
+        label: "Votre Message"
+        placeholder: "Parlez-nous des besoins de votre ministère et comment nous pouvons vous aider..."
+        error:
+          blank: "Veuillez saisir votre message"
+          min_length: "Votre message doit comporter au moins {{ limit }} caractères pour que nous puissions mieux comprendre vos besoins"
+      privacy:
+        label: "J'accepte la <a href=\"/privacy\" target=\"_blank\">politique de confidentialité</a> et le traitement de mes données personnelles"
+        error: "Vous devez accepter notre politique de confidentialité pour continuer"
+      submit: "Envoyer le Message"
+  
+  # Message de succès
+  success: "Merci de nous avoir contactés ! Votre message a été envoyé avec succès. Notre équipe vous contactera prochainement pour discuter de la façon dont nous pouvons soutenir votre ministère."

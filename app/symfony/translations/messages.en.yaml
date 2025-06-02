@@ -28,7 +28,7 @@ footer:
         email: "contact@churchmanager.fr"
     demo:
         description: "Discover how Church Manager can transform your church management."
-        phone_placeholder: "Your phone"
+        phone_placeholder: "06 07 08 09 10"
         request_button: "Request"
         new_request: "Make a new request"
         gdpr_consent: "I agree that my data will be used to be contacted about a demo."

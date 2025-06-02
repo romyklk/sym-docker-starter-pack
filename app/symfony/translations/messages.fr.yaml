@@ -60,7 +60,7 @@ footer:
         email: "contact@churchmanager.fr"
     demo:
         description: "Découvrez comment Church Manager peut transformer la gestion de votre église."
-        phone_placeholder: "Votre téléphone"
+        phone_placeholder: "06 07 08 09 10"
         request_button: "Demander"
         new_request: "Faire une nouvelle demande"
         gdpr_consent: "J'accepte que mes données soient utilisées pour être contacté au sujet d'une démo."

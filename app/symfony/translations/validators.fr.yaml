@@ -263,3 +263,29 @@ Please enter a password: "Veuillez entrer un mot de passe"
 Your password should be at least {{ limit }} characters: "Votre mot de passe doit contenir au moins {{ limit }} caractères"
 There is already an account with this email: "Il existe déjà un compte avec cet e-mail"
 
+contact:
+  form:
+    fields:
+      first_name:
+        error:
+          blank: "Veuillez saisir votre prénom"
+          min_length: "Votre prénom doit contenir au moins {{ limit }} caractères"
+          max_length: "Votre prénom ne doit pas dépasser {{ limit }} caractères"
+      last_name:
+        error:
+          blank: "Veuillez saisir votre nom"
+          min_length: "Votre nom doit contenir au moins {{ limit }} caractères"
+          max_length: "Votre nom ne doit pas dépasser {{ limit }} caractères"
+      email:
+        error:
+          blank: "Veuillez saisir votre adresse email"
+          invalid: "Veuillez saisir une adresse email valide"
+      service_type:
+        error:
+          blank: "Veuillez sélectionner comment nous pouvons vous aider"
+      message:
+        error:
+          blank: "Veuillez saisir votre message"
+          min_length: "Votre message doit contenir au moins {{ limit }} caractères"
+contact.form.fields.privacy.error: "Vous devez accepter la politique de confidentialité pour continuer"
+

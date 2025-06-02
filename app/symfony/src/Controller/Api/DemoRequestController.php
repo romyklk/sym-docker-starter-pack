@@ -6,7 +6,6 @@ use App\Message\DemoRequestMessage;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Messenger\Exception\HandlerFailedException;
 use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -21,7 +20,7 @@ class DemoRequestController extends AbstractController
         Request $request,
         MessageBusInterface $messageBus,
         ValidatorInterface $validator,
-        TranslatorInterface $translator
+        TranslatorInterface $translator,
     ): Response {
         // Récupérer les données du formulaire
         $phone = $request->request->get('phone');
@@ -32,26 +31,26 @@ class DemoRequestController extends AbstractController
             // Retourner une réponse JSON avec le statut d'erreur
             return $this->json([
                 'status' => 'error',
-                'message' => $translator->trans('demo_request.form.error.gdpr_consent')
+                'message' => $translator->trans('demo_request.form.error.gdpr_consent'),
             ]);
         }
 
         // Valider le numéro de téléphone
         $errors = $validator->validate($phone, [
             new Assert\NotBlank([
-                'message' => $translator->trans('demo_request.form.error.empty_phone')
+                'message' => $translator->trans('demo_request.form.error.empty_phone'),
             ]),
             new Assert\Regex([
                 'pattern' => '/^[0-9\s\-\+\.]{10,15}$/',
-                'message' => $translator->trans('demo_request.form.error.invalid_phone')
-            ])
+                'message' => $translator->trans('demo_request.form.error.invalid_phone'),
+            ]),
         ]);
 
         if (count($errors) > 0) {
             // Retourner une réponse JSON avec le statut d'erreur
             return $this->json([
                 'status' => 'error',
-                'message' => $errors[0]->getMessage()
+                'message' => $errors[0]->getMessage(),
             ]);
         }
 
@@ -69,19 +68,19 @@ class DemoRequestController extends AbstractController
             // Stocker le statut de succès dans la session
             $request->getSession()->set('demo_request_status', [
                 'status' => 'success',
-                'message' => $translator->trans('demo_request.form.success')
+                'message' => $translator->trans('demo_request.form.success'),
             ]);
 
             // Retourner une réponse JSON avec le statut de succès
             return $this->json([
                 'status' => 'success',
-                'message' => $translator->trans('demo_request.form.success')
+                'message' => $translator->trans('demo_request.form.success'),
             ]);
         } catch (\Exception $e) {
             // Retourner une réponse JSON avec le statut d'erreur
             return $this->json([
                 'status' => 'error',
-                'message' => $translator->trans('demo_request.form.error.general')
+                'message' => $translator->trans('demo_request.form.error.general'),
             ]);
         }
     }

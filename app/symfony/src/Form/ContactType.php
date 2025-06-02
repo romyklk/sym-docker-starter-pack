@@ -4,6 +4,7 @@ namespace App\Form;
 
 use Karser\Recaptcha3Bundle\Form\Recaptcha3Type;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
@@ -11,6 +12,7 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\Email;
+use Symfony\Component\Validator\Constraints\IsTrue;
 use Symfony\Component\Validator\Constraints\Length;
 use Symfony\Component\Validator\Constraints\NotBlank;
 
@@ -20,63 +22,77 @@ class ContactType extends AbstractType
     {
         $builder
             ->add('firstName', TextType::class, [
-                'label' => 'First Name',
+                'label' => 'contact.form.fields.first_name.label',
+                'translation_domain' => 'contact',
                 'attr' => [
-                    'placeholder' => 'Your first name',
+                    'placeholder' => 'contact.form.fields.first_name.placeholder',
                     'class' => 'form-control contact-input',
                 ],
                 'constraints' => [
-                    new NotBlank(['message' => 'Please enter your first name']),
+                    new NotBlank([
+                        'message' => 'contact.form.fields.first_name.error.blank',
+                    ]),
                     new Length([
                         'min' => 2,
                         'max' => 100,
-                        'minMessage' => 'Your first name should be at least {{ limit }} characters',
-                        'maxMessage' => 'Your first name should not be longer than {{ limit }} characters',
+                        'minMessage' => 'contact.form.fields.first_name.error.min_length',
+                        'maxMessage' => 'contact.form.fields.first_name.error.max_length',
                     ]),
                 ],
             ])
             ->add('lastName', TextType::class, [
-                'label' => 'Last Name',
+                'label' => 'contact.form.fields.last_name.label',
+                'translation_domain' => 'contact',
                 'attr' => [
-                    'placeholder' => 'Your last name',
+                    'placeholder' => 'contact.form.fields.last_name.placeholder',
                     'class' => 'form-control contact-input',
                 ],
                 'constraints' => [
-                    new NotBlank(['message' => 'Please enter your last name']),
+                    new NotBlank([
+                        'message' => 'contact.form.fields.last_name.error.blank',
+                    ]),
                     new Length([
                         'min' => 2,
                         'max' => 150,
-                        'minMessage' => 'Your last name should be at least {{ limit }} characters',
-                        'maxMessage' => 'Your last name should not be longer than {{ limit }} characters',
+                        'minMessage' => 'contact.form.fields.last_name.error.min_length',
+                        'maxMessage' => 'contact.form.fields.last_name.error.max_length',
                     ]),
                 ],
             ])
             ->add('email', EmailType::class, [
-                'label' => 'Email',
+                'label' => 'contact.form.fields.email.label',
+                'translation_domain' => 'contact',
                 'attr' => [
-                    'placeholder' => 'Your email address',
+                    'placeholder' => 'contact.form.fields.email.placeholder',
                     'class' => 'form-control contact-input',
                 ],
                 'constraints' => [
-                    new NotBlank(['message' => 'Please enter your email']),
-                    new Email(['message' => 'Please enter a valid email address']),
+                    new NotBlank([
+                        'message' => 'contact.form.fields.email.error.blank',
+                    ]),
+                    new Email([
+                        'message' => 'contact.form.fields.email.error.invalid',
+                    ]),
                 ],
             ])
             ->add('phone', TextType::class, [
-                'label' => 'Phone',
+                'label' => 'contact.form.fields.phone.label',
+                'translation_domain' => 'contact',
                 'required' => false,
                 'attr' => [
-                    'placeholder' => 'Your phone number',
+                    'placeholder' => 'contact.form.fields.phone.placeholder',
                     'class' => 'form-control contact-input',
                 ],
             ])
             ->add('serviceType', ChoiceType::class, [
-                'label' => 'What type of service do you need?',
+                'label' => 'contact.form.fields.service_type.label',
+                'translation_domain' => 'contact',
                 'choices' => [
-                    'Church Management' => 'church_management',
-                    'Book Demo' => 'book_demo',
-                    'Other' => 'other',
+                    'contact.form.fields.service_type.choices.church_management' => 'church_management',
+                    'contact.form.fields.service_type.choices.book_demo' => 'book_demo',
+                    'contact.form.fields.service_type.choices.other' => 'other',
                 ],
+                'choice_translation_domain' => 'contact',
                 'expanded' => true,
                 'multiple' => false,
                 'required' => true,
@@ -84,21 +100,43 @@ class ContactType extends AbstractType
                     'class' => 'service-options',
                 ],
                 'constraints' => [
-                    new NotBlank(['message' => 'Please select a service type']),
+                    new NotBlank([
+                        'message' => 'contact.form.fields.service_type.error.blank',
+                    ]),
                 ],
             ])
             ->add('message', TextareaType::class, [
-                'label' => 'Message',
+                'label' => 'contact.form.fields.message.label',
+                'translation_domain' => 'contact',
                 'attr' => [
-                    'placeholder' => 'Write your message...',
+                    'placeholder' => 'contact.form.fields.message.placeholder',
                     'rows' => 5,
                     'class' => 'form-control contact-textarea',
                 ],
                 'constraints' => [
-                    new NotBlank(['message' => 'Please enter your message']),
+                    new NotBlank([
+                        'message' => 'contact.form.fields.message.error.blank',
+                    ]),
                     new Length([
                         'min' => 10,
-                        'minMessage' => 'Your message should be at least {{ limit }} characters',
+                        'minMessage' => 'contact.form.fields.message.error.min_length',
+                    ]),
+                ],
+            ])
+            ->add('privacyConsent', CheckboxType::class, [
+                'label' => 'contact.form.fields.privacy.label',
+                'translation_domain' => 'contact',
+                'label_html' => true,
+                'required' => true,
+                'attr' => [
+                    'class' => 'form-check-input gdpr-checkbox',
+                ],
+                'label_attr' => [
+                    'class' => 'form-check-label gdpr-label',
+                ],
+                'constraints' => [
+                    new IsTrue([
+                        'message' => 'contact.form.fields.privacy.error',
                     ]),
                 ],
             ])
@@ -114,6 +152,9 @@ class ContactType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => null,
+            'translation_domain' => 'contact',
+            'choice_translation_domain' => 'contact',
+            'validation_translation_domain' => 'contact',
             'csrf_protection' => true,
             'csrf_field_name' => '_token',
             'csrf_token_id' => 'contact_form',

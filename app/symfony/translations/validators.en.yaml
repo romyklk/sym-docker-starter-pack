@@ -296,3 +296,30 @@ availability:
 Please enter a password: "Please enter a password"
 Your password should be at least {{ limit }} characters: "Your password should be at least {{ limit }} characters"
 There is already an account with this email: "There is already an account with this email"
+
+contact:
+  form:
+    fields:
+      first_name:
+        error:
+          blank: "Please enter your first name"
+          min_length: "Your first name should be at least {{ limit }} characters"
+          max_length: "Your first name should not be longer than {{ limit }} characters"
+      last_name:
+        error:
+          blank: "Please enter your last name"
+          min_length: "Your last name should be at least {{ limit }} characters"
+          max_length: "Your last name should not be longer than {{ limit }} characters"
+      email:
+        error:
+          blank: "Please enter your email address"
+          invalid: "Please enter a valid email address"
+      service_type:
+        error:
+          blank: "Please select how we can help you"
+      message:
+        error:
+          blank: "Please enter your message"
+          min_length: "Your message should be at least {{ limit }} characters"
+      privacy:
+        error: "You must accept the privacy policy to continue"
