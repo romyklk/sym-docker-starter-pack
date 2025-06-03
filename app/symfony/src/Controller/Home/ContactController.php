@@ -16,7 +16,7 @@ final class ContactController extends AbstractController
     ) {
     }
 
-    #[Route('/contact', name: 'app_contact')]
+    #[Route('/contact/{_locale}', name: 'app_contact', defaults: ['_locale' => 'fr'], requirements: ['_locale' => 'en|fr'])]
     public function index(Request $request): Response
     {
         $form = $this->createForm(ContactType::class, [

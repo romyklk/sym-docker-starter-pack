@@ -5,7 +5,10 @@
      padding: 100px 0;
      color: #fff;
      margin-bottom: 80px;
+     z-index: 1;
  }
+
+
 
  .contact-hero__pattern {
      position: absolute;
@@ -60,6 +63,9 @@
      border-radius: var(--radius-lg);
      padding: 2.5rem;
      height: 100%;
+     position: relative;
+     display: flex;
+     flex-direction: column;
  }
 
  .contact-info-title {
@@ -163,10 +169,51 @@
      margin-right: 0.5rem;
  }
 
+ /* Styles RGPD */
+ .gdpr-checkbox {
+     width: 18px;
+     height: 18px;
+     margin-right: 0.5rem;
+     cursor: pointer;
+ }
+
+ .gdpr-label {
+     font-size: 0.875rem;
+     color: var(--text-dark);
+     cursor: pointer;
+ }
+
+ .gdpr-label a {
+     color: var(--purple);
+     text-decoration: underline;
+     transition: var(--transition);
+ }
+
+ .gdpr-label a:hover {
+     color: var(--purple-dark);
+ }
+
+ .form-check {
+     display: flex;
+     align-items: flex-start;
+     margin-bottom: 1rem;
+ }
+
+ .form-check:last-child {
+     margin-bottom: 1.5rem;
+ }
+
+ .gdpr-error {
+     margin-left: 1.8rem;
+     font-size: 0.85rem;
+     font-weight: 500;
+ }
+
  .social-links {
      display: flex;
      gap: 1rem;
-     margin-top: 2.5rem;
+     margin-top: auto;
+     padding-top: 2rem;
  }
 
  .social-link {
@@ -202,7 +249,7 @@
 
  @media (max-width: 991px) {
      .contact-hero {
-         padding: 70px 0;
+         padding: 90px 0 70px;
          margin-bottom: 60px;
      }
 
@@ -226,7 +273,7 @@
 
  @media (max-width: 767px) {
      .contact-hero {
-         padding: 50px 0;
+         padding: 120px 0 50px;
          margin-bottom: 40px;
      }
 

@@ -9,57 +9,60 @@
             <!-- Company Info Column -->
             <div class="col-lg-4 col-md-6 footer-col">
                 <img src="{{ asset('img/logo/logo256X256.png') }}" alt="Church Manager" class="footer-logo">
-                <p class="footer-text">Votre solution complète pour la gestion efficace de votre église et de votre communauté religieuse.</p>
+                <p class="footer-text">{{ 'footer.company_description'|trans }}</p>
 
                 <!-- Social Media Icons -->
                 <div class="footer-social">
-                    <a href="#" class="footer-social-icon" aria-label="Facebook">
+                    <a href="https://www.facebook.com/profile.php?id=61573433049439" class="footer-social-icon" aria-label="Facebook" target="_blank">
                         <i class="fab fa-facebook-f"></i>
                     </a>
-                    <a href="#" class="footer-social-icon" aria-label="Instagram">
+                    <a href="https://www.instagram.com/churchmanager.fr/" class="footer-social-icon" aria-label="Instagram" target="_blank">
                         <i class="fab fa-instagram"></i>
                     </a>
-                    <a href="#" class="footer-social-icon" aria-label="Twitter">
-                        <i class="fab fa-twitter"></i>
-                    </a>
-                    <a href="#" class="footer-social-icon" aria-label="YouTube">
+                    <a href="https://www.youtube.com/@ChurchManager-17" class="footer-social-icon" aria-label="YouTube" target="_blank">
                         <i class="fab fa-youtube"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/church-manager-364959367/" class="footer-social-icon" aria-label="LinkedIn" target="_blank">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="https://www.tiktok.com/@church.manager?lang=fr" class="footer-social-icon" aria-label="TikTok" target="_blank">
+                        <i class="fab fa-tiktok"></i>
                     </a>
                 </div>
             </div>
 
             <!-- Quick Links Column -->
             <div class="col-lg-2 col-md-6 footer-col">
-                <h3 class="footer-heading">Liens Rapides</h3>
+                <h3 class="footer-heading">{{ 'footer.quick_links'|trans }}</h3>
                 <ul class="footer-links">
                     <li>
                         <a href="{{ path('app_home') }}">
                             <i class="fas fa-chevron-right"></i>
-                            Accueil
+                            {{ 'footer.links.home'|trans }}
                         </a>
                     </li>
                     <li>
                         <a href="#">
                             <i class="fas fa-chevron-right"></i>
-                            À Propos
+                            {{ 'footer.links.about'|trans }}
                         </a>
                     </li>
                     <li>
                         <a href="#">
                             <i class="fas fa-chevron-right"></i>
-                            Services
+                            {{ 'footer.links.services'|trans }}
                         </a>
                     </li>
                     <li>
                         <a href="#">
                             <i class="fas fa-chevron-right"></i>
-                            Tarifs
+                            {{ 'footer.links.pricing'|trans }}
                         </a>
                     </li>
                     <li>
                         <a href="#">
                             <i class="fas fa-chevron-right"></i>
-                            Contact
+                            {{ 'footer.links.contact'|trans }}
                         </a>
                     </li>
                 </ul>
@@ -67,33 +70,218 @@
 
             <!-- Contact Info Column -->
             <div class="col-lg-3 col-md-6 footer-col">
-                <h3 class="footer-heading">Contact</h3>
+                <h3 class="footer-heading">{{ 'footer.contact_section'|trans }}</h3>
                 <div class="footer-contact-item">
                     <i class="fas fa-map-marker-alt footer-contact-icon"></i>
-                    <div class="footer-contact-text">123 Rue de l'Église<br>75000 Paris, France</div>
+                    <div class="footer-contact-text">{{ 'footer.contact_info.address'|trans|raw }}</div>
                 </div>
                 <div class="footer-contact-item">
                     <i class="fa-solid fa-phone footer-contact-icon"></i>
 
-                    <div class="footer-contact-text">+33 1 23 45 67 89</div>
+                    <div class="footer-contact-text">{{ 'footer.contact_info.phone'|trans }}</div>
                 </div>
                 <div class="footer-contact-item">
                     <i class="fas fa-envelope footer-contact-icon"></i>
-                    <div class="footer-contact-text">contact@churchmanager.fr</div>
+                    <div class="footer-contact-text">{{ 'footer.contact_info.email'|trans }}</div>
                 </div>
             </div>
 
             <!-- Book a Demo Column -->
             <div class="col-lg-3 col-md-6 footer-col">
-                <h3 class="footer-heading">Réserver une Démo</h3>
-                <p class="footer-text">Découvrez comment Church Manager peut transformer la gestion de votre église.</p>
+                <h3 class="footer-heading">{{ 'footer.book_demo'|trans }}</h3>
+                <p class="footer-text">{{ 'footer.demo.description'|trans }}</p>
 
-                <div class="footer-demo-form">
-                    <form class="footer-demo-inline-form">
-                        <input type="tel" class="footer-demo-input" placeholder="Votre téléphone">
-                        <button type="submit" class="footer-demo-button">Demander</button>
-                    </form>
+                <div class="footer-demo-form" id="demo-request-container">
+                    {% set demo_status = app.session.get('demo_request_status') %}
+
+                    {% if demo_status and demo_status.status == 'success' %}
+                        {# Afficher le message de confirmation #}
+                        <div class="footer-demo-message mt-2 text-success">
+                            {{ demo_status.message }}
+                        </div>
+                        <button type="button" class="btn btn-link p-0 mt-2" id="new-demo-request">{{ 'footer.demo.new_request'|trans }}</button>
+                    {% elseif demo_status and demo_status.status == 'error' %}
+                        {# Afficher le message d'erreur et le formulaire #}
+                        <div class="footer-demo-message mt-2 text-danger mb-3">
+                            {{ demo_status.message }}
+                        </div>
+                        <div id="demo-form">
+                            <div class="footer-demo-inline-form">
+                                <input type="tel" name="phone" id="demo-phone" class="footer-demo-input" placeholder="{{ 'footer.demo.phone_placeholder'|trans }}" required pattern="[0-9\s\-\+\.]{10,15}" title="{{ 'demo_request.form.error.invalid_phone'|trans }}">
+                                <button type="button" id="demo-submit" class="footer-demo-button">{{ 'footer.demo.request_button'|trans }}</button>
+                            </div>
+                            <div class="footer-demo-consent mt-2">
+                                <input type="checkbox" id="gdpr_consent" name="gdpr_consent" required>
+                                <label for="gdpr_consent" class="small text-dark">{{ 'footer.demo.gdpr_consent'|trans }}
+                                    <a href="{{ path('app_privacy') }}" class="text-primary">{{ 'footer.legal.privacy_policy'|trans }}</a>
+                                </label>
+                            </div>
+                        </div>
+                    {% else %}
+                        {# Afficher le formulaire normal #}
+                        <div id="demo-form">
+                            <div class="footer-demo-inline-form">
+                                <input type="tel" name="phone" id="demo-phone" class="footer-demo-input" placeholder="{{ 'footer.demo.phone_placeholder'|trans }}" required pattern="[0-9\s\-\+\.]{10,15}" title="{{ 'demo_request.form.error.invalid_phone'|trans }}">
+                                <button type="button" id="demo-submit" class="footer-demo-button">{{ 'footer.demo.request_button'|trans }}</button>
+                            </div>
+                            <div class="footer-demo-consent mt-2">
+                                <input type="checkbox" id="gdpr_consent" name="gdpr_consent" required>
+                                <label for="gdpr_consent" class="small text-dark">{{ 'footer.demo.gdpr_consent'|trans }}
+                                    <a href="{{ path('app_privacy') }}" class="text-primary">{{ 'footer.legal.privacy_policy'|trans }}</a>
+                                </label>
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    <script>
+                        document.addEventListener('DOMContentLoaded', function () { // Gestion du bouton "Nouvelle demande"
+const newRequestBtn = document.getElementById('new-demo-request');
+if (newRequestBtn) {
+newRequestBtn.addEventListener('click', function () { // Supprimer le statut de la session via une requête AJAX
+fetch('{{ path('demo_request_reset') }}', {method: 'POST'}).then(function (response) {
+if (response.ok) { // Remplacer le contenu par le formulaire sans recharger la page
+const container = document.getElementById('demo-request-container');
+container.innerHTML = `
+                                                <div id="demo-form">
+                                                    <div class="footer-demo-inline-form">
+                                                        <input type="tel" name="phone" id="demo-phone" class="footer-demo-input" placeholder="{{ 'footer.demo.phone_placeholder'|trans }}" required
+                                                               pattern="[0-9\s\-\+\.]{10,15}"
+                                                               title="{{ 'demo_request.form.error.invalid_phone'|trans }}">
+                                                        <button type="button" id="demo-submit" class="footer-demo-button">{{ 'footer.demo.request_button'|trans }}</button>
+                                                    </div>
+                                                    <div class="footer-demo-consent mt-2">
+                                                        <input type="checkbox" id="gdpr_consent" name="gdpr_consent" required>
+                                                        <label for="gdpr_consent" class="small text-dark">{{ 'footer.demo.gdpr_consent'|trans }} <a href="{{ path('app_privacy') }}" class="text-primary">{{ 'footer.legal.privacy_policy'|trans }}</a></label>
+                                                    </div>
+                                                </div>
+                                            `;
+// Réinitialiser les écouteurs d'événements
+initDemoFormListeners();
+}
+});
+});
+}
+
+// Initialisation des écouteurs d'événements pour le formulaire
+initDemoFormListeners();
+
+function initDemoFormListeners() {
+const submitBtn = document.getElementById('demo-submit');
+if (submitBtn) {
+submitBtn.addEventListener('click', function () {
+const phone = document.getElementById('demo-phone').value;
+const gdprConsent = document.getElementById('gdpr_consent').checked;
+
+// Validation côté client
+if (! phone) {
+showError('{{ 'demo_request.form.error.empty_phone'|trans }}');
+return;
+}
+
+if (! gdprConsent) {
+showError('{{ 'demo_request.form.error.gdpr_consent'|trans }}');
+return;
+}
+
+// Validation du format du téléphone
+const phonePattern = /^[0-9\s\-\+\.]{10,15}$/;
+if (! phonePattern.test(phone)) {
+showError('{{ 'demo_request.form.error.invalid_phone'|trans }}');
+return;
+}
+
+// Envoi de la requête AJAX
+const formData = new FormData();
+formData.append('phone', phone);
+formData.append('gdpr_consent', gdprConsent ? '1' : '');
+
+fetch('{{ path('demo_request_submit') }}', {
+method: 'POST',
+body: formData
+}).then(response => response.json()).then(data => {
+const container = document.getElementById('demo-request-container');
+
+if (data.status === 'success') {
+container.innerHTML = `
+                                                    <div class="footer-demo-message mt-2 text-success">
+                                                        ${
+data.message
+}
+                                                    </div>
+                                                    <button type="button" class="btn btn-link p-0 mt-2" id="new-demo-request">{{ 'footer.demo.new_request'|trans }}</button>
+                                                `;
+// Réinitialiser les écouteurs d'événements pour le bouton de nouvelle demande
+const newBtn = document.getElementById('new-demo-request');
+if (newBtn) {
+newBtn.addEventListener('click', function () {
+fetch('{{ path('demo_request_reset') }}', {method: 'POST'}).then(function () {
+window.location.reload();
+});
+});
+}
+} else {
+showError(data.message);
+}
+}).catch(error => {
+showError('{{ 'demo_request.form.error.general'|trans }}');
+console.error('Error:', error);
+});
+});
+}
+}
+
+function showError(message) { // Supprimer l'ancien message d'erreur s'il existe
+const oldError = document.querySelector('.footer-demo-message.text-danger');
+if (oldError) {
+oldError.remove();
+}
+
+// Créer et afficher le nouveau message d'erreur
+const errorDiv = document.createElement('div');
+errorDiv.className = 'footer-demo-message mt-2 text-danger mb-3';
+errorDiv.textContent = message;
+
+const demoForm = document.getElementById('demo-form');
+demoForm.parentNode.insertBefore(errorDiv, demoForm);
+}
+});
+                    </script>
                 </div>
+
+                <style>
+                    .footer-demo-message {
+                        font-size: 0.85rem;
+                        padding: 0.5rem;
+                        border-radius: 4px;
+                        transition: all 0.3s ease;
+                    }
+                    .footer-demo-message.text-success {
+                        background-color: rgba(0, 128, 0, 0.1);
+                        color: #28a745;
+                    }
+                    .footer-demo-message.text-danger {
+                        background-color: rgba(220, 53, 69, 0.1);
+                        color: #dc3545;
+                    }
+                    .footer-demo-consent {
+                        margin-top: 10px;
+                        display: flex;
+                        align-items: flex-start;
+                    }
+                    .footer-demo-consent input[type="checkbox"] {
+                        margin-right: 8px;
+                        margin-top: 3px;
+                    }
+                    .footer-demo-consent label {
+                        font-size: 0.75rem;
+                        line-height: 1.2;
+                        color: #f8f9fa;
+                    }
+                    .footer-demo-consent a {
+                        text-decoration: underline;
+                    }
+                </style>
+
             </div>
         </div>
 
@@ -102,13 +290,14 @@
             <div class="footer-copyright">
                 &copy;
                 {{ 'now'|date('Y') }}
-                Church Manager. Tous droits réservés.
+                Church Manager.
+                {{ 'footer.all_rights_reserved'|trans }}
             </div>
 
             <div class="footer-legal-links">
-                <a href="{{ path('app_privacy') }}">Politique de Confidentialité</a>
-                <a href="{{ path('app_terms') }}">Conditions d'Utilisation</a>
-                <a href="{{ path('app_legal') }}">Mentions Légales</a>
+                <a href="{{ path('app_privacy') }}">{{ 'footer.legal.privacy_policy'|trans }}</a>
+                <a href="{{ path('app_terms') }}">{{ 'footer.legal.terms_of_use'|trans }}</a>
+                <a href="{{ path('app_legal') }}">{{ 'footer.legal.legal_notice'|trans }}</a>
             </div>
         </div>
     </div>
