@@ -135,5 +135,37 @@
         {% block base_footer %}
             {{ include('layouts/_footer.html.twig') }}
         {% endblock %}
+        <!-- Axeptio - Gestion du consentement aux cookies -->
+        <script>
+            window.axeptioSettings = {{ axeptio_settings_json()|raw }};
+            window.axeptioSettings.locale = "{{ app.request.locale }}";
+
+            (function(d, s) {
+                var t = d.getElementsByTagName(s)[0], e = d.createElement(s);
+                e.async = true; e.src = "//static.axept.io/sdk.js";
+                t.parentNode.insertBefore(e, t);
+            })(document, "script");
+        </script>
+
+        <!-- Axeptio - Gestion des événements de consentement -->
+        <script>
+            void 0 === window._axcb && (window._axcb = []);
+            window._axcb.push(function(axeptio) {
+                axeptio.on("cookies:complete", function(choices) {
+                    // Traitement des choix utilisateur
+                    console.log("Choix utilisateur Axeptio:", choices);
+
+                    // Exemple : activer/désactiver des fonctionnalités en fonction des choix
+                    if (choices.google_analytics) {
+                        // Activer Google Analytics
+                        console.log("Google Analytics accepté");
+                    }
+
+                    // Vous pouvez émettre un événement personnalisé pour d'autres parties de l'application
+                    const event = new CustomEvent('axeptioChoicesUpdated', { detail: choices });
+                    document.dispatchEvent(event);
+                });
+            });
+        </script>
     </body>
 </html>

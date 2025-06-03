@@ -9,8 +9,6 @@ parameters:
     google_maps_api_key: '%env(GOOGLE_MAPS_API_KEY)%'
     locale: 'fr'
     app_locales: 'fr|en'
-
-
 # Paramètres pour les documents
     app.uploads_directory: '%kernel.project_dir%/public/uploads'
     app.expense_documents_directory: '%app.uploads_directory%/expense_documents'
@@ -39,3 +37,10 @@ services:
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
+    
+    # Axeptio Twig extension
+    App\Twig\AxeptioExtension:
+        arguments:
+            $axeptioClientId: '683e09c78baa2f06266a4ab6'
+            $axeptioCookiesVersion: 'church manager-fr-EU'
+        tags: ['twig.extension']
