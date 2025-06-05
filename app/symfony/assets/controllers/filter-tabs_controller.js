@@ -52,7 +52,9 @@ export default class extends Controller {
 
         // Récupérer ou créer l'élément pour le message "aucun résultat"
         let noResultsMessage = document.querySelector('.dashboard__no-results');
-        if (!noResultsMessage) {
+        const eventCardsContainer = document.querySelector('.dashboard__event-cards');
+        
+        if (!noResultsMessage && eventCardsContainer) {
             noResultsMessage = document.createElement('div');
             noResultsMessage.className = 'dashboard__no-results';
             noResultsMessage.innerHTML = `
@@ -66,14 +68,19 @@ export default class extends Controller {
                     </div>
                 </div>
             `;
-            document.querySelector('.dashboard__event-cards').after(noResultsMessage);
+            // Vérifier que eventCardsContainer existe avant d'utiliser .after()
+            if (eventCardsContainer && typeof eventCardsContainer.after === 'function') {
+                eventCardsContainer.after(noResultsMessage);
+            }
         }
 
         // Afficher ou masquer le message en fonction des résultats
-        if (visibleCards === 0 && cards.length > 0) {
-            noResultsMessage.style.display = 'block';
-        } else {
-            noResultsMessage.style.display = 'none';
+        if (noResultsMessage) {
+            if (visibleCards === 0 && cards.length > 0) {
+                noResultsMessage.style.display = 'block';
+            } else {
+                noResultsMessage.style.display = 'none';
+            }
         }
     }
 }
