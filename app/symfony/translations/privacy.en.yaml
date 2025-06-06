@@ -348,4 +348,21 @@ app:
       governing_law: "The GTU are governed by French law. Any dispute concerning their interpretation or execution falls under the exclusive jurisdiction of the courts at the Publisher’s registered office, subject to any specific jurisdiction assigned by a particular law or regulation."
       contact: "15. Contact"
       terms_inquiry: "For any questions regarding the GTU:"
+    
+  about: 
+    report: "The report"
+    report_content: "Involved in his church, Arnold notices that despite the goodwill of the teams, management relies on several scattered tools. It becomes difficult to track information over time, to find certain important data, or to have a clear overview of activities. To address this, he develops an initial internal application, PhiOne, to centralize information, reduce administrative burden, and simplify daily organization."
+    date: "May 15, 2022"
+    church: "Phila Ca Paris"
+    broader_need: "A broader need"
+    broader_need_content: "In discussions with other churches, he realizes these challenges go beyond the walls of his own community: without a single platform, tracking services and members remains approximate — for example, it’s hard to know how many members, women, men, or young people the church actually has. On the spending side, the issue isn’t management but traceability. The need for a truly centralized system then becomes obvious."
+    phione: "PhiOne"
+    shared_reality: "A shared reality"
+    trusted_solution: "A trusted solution"
+    partnership_intro: "To meet this growing demand, Arnold teams up with two IT and security experts, Jonathan and Romuald. Together, they create "
+    partnership_next: "a simple, secure, and reliable tool, designed to help churches manage their activities and sensitive data with peace of mind."
+    the_beginning: "The beginning"
+    origin_story: "From field observation to a solution designed for all: discover how "
+    origin_story_end: "was born from a lived experience and is transforming church management — simply and efficiently."
+
 
