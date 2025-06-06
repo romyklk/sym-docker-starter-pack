@@ -138,7 +138,7 @@
 
     /* Container de contenu */
     .activities-content {
- 
+
         position: relative;
         z-index: 2;
     }
@@ -538,7 +538,8 @@
 </style>
 
 <div class="activities-container" id="content-activities">
-    <div class="activities-card">
+    <div class="activities-card" data-controller="activities-sort" data-activities-sort-current-sort-column-value="name"
+        data-activities-sort-current-sort-direction-value="asc">
         <div class="activities-header">
             <div class="activities-title">
                 <div class="title-content">
@@ -555,27 +556,33 @@
             <div class="filter-group">
                 <label class="filter-label">Trier par</label>
                 <div class="sort-buttons">
-                    <button class="sort-btn active" data-sort="name" data-direction="asc">
+                    <button class="sort-btn active" data-sort="name" data-direction="asc"
+                        data-activities-sort-target="sortButton" data-action="click->activities-sort#sort">
                         <i class="fas fa-sort-alpha-down"></i>
                         <span>Nom A-Z</span>
                     </button>
-                    <button class="sort-btn" data-sort="name" data-direction="desc">
+                    <button class="sort-btn" data-sort="name" data-direction="desc"
+                        data-activities-sort-target="sortButton" data-action="click->activities-sort#sort">
                         <i class="fas fa-sort-alpha-up"></i>
                         <span>Nom Z-A</span>
                     </button>
-                    <button class="sort-btn" data-sort="slots" data-direction="desc">
+                    <button class="sort-btn" data-sort="slots" data-direction="desc"
+                        data-activities-sort-target="sortButton" data-action="click->activities-sort#sort">
                         <i class="fas fa-sort-numeric-down"></i>
                         <span>Plus de créneaux</span>
                     </button>
-                    <button class="sort-btn" data-sort="slots" data-direction="asc">
+                    <button class="sort-btn" data-sort="slots" data-direction="asc"
+                        data-activities-sort-target="sortButton" data-action="click->activities-sort#sort">
                         <i class="fas fa-sort-numeric-up"></i>
                         <span>Moins de créneaux</span>
                     </button>
-                    <button class="sort-btn" data-sort="date" data-direction="asc">
+                    <button class="sort-btn" data-sort="date" data-direction="asc"
+                        data-activities-sort-target="sortButton" data-action="click->activities-sort#sort">
                         <i class="fas fa-calendar-alt"></i>
                         <span>Plus proche</span>
                     </button>
-                    <button class="sort-btn" data-sort="date" data-direction="desc">
+                    <button class="sort-btn" data-sort="date" data-direction="desc"
+                        data-activities-sort-target="sortButton" data-action="click->activities-sort#sort">
                         <i class="fas fa-calendar-times"></i>
                         <span>Plus loin</span>
                     </button>
@@ -598,11 +605,10 @@
                             </th>
                             <th class="sortable" data-sort="date">
                                 <span>Prochaine disponibilité</span>
-
                             </th>
                         </tr>
                     </thead>
-                    <tbody id="activitiesTableBody">
+                    <tbody id="activitiesTableBody" data-activities-sort-target="tableBody">
 
                         {% for responsableName, groupData in groupedAvailabilities %}
                         {% set totalAvailableSlots = groupData.availableSlots %}
@@ -610,7 +616,8 @@
 
                         <tr class="activity-row" data-status="{{ activityStatus }}"
                             data-name="{{ responsableName|lower }}" data-slots="{{ totalAvailableSlots }}"
-                            data-date="{{ groupData.nextDate ? groupData.nextDate|date('Y-m-d') : '9999-12-31' }}">
+                            data-date="{{ groupData.nextDate ? groupData.nextDate|date('Y-m-d') : '9999-12-31' }}"
+                            data-activities-sort-target="tableRow">
 
                             <!-- Colonne Responsable -->
                             <td class="activity-name-cell">
@@ -674,180 +681,3 @@
         </div>
     </div>
 </div>
-
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        // Éléments DOM
-        const sortButtons = document.querySelectorAll('.sort-btn');
-        const tableBody = document.getElementById('activitiesTableBody');
-        const rows = tableBody ? tableBody.querySelectorAll('.activity-row') : [];
-        const sortableHeaders = document.querySelectorAll('.sortable');
-
-        let currentSortColumn = 'name';
-        let currentSortDirection = 'asc';
-
-        // Initialisation du tri
-        initializeSorting();
-        initializeSortButtons();
-
-        function initializeSorting() {
-            sortableHeaders.forEach(header => {
-                header.addEventListener('click', function () {
-                    const sortBy = this.getAttribute('data-sort');
-                    sortTable(sortBy);
-                });
-            });
-        }
-
-        function initializeSortButtons() {
-            sortButtons.forEach(button => {
-                button.addEventListener('click', function () {
-                    // Retirer la classe active de tous les boutons de tri
-                    sortButtons.forEach(btn => btn.classList.remove('active'));
-                    // Ajouter la classe active au bouton cliqué
-                    this.classList.add('active');
-
-                    const sortBy = this.getAttribute('data-sort');
-                    const direction = this.getAttribute('data-direction');
-
-                    currentSortColumn = sortBy;
-                    currentSortDirection = direction;
-
-                    sortTableByDirection(sortBy, direction);
-                });
-            });
-        }
-
-
-
-        function sortTable(sortBy) {
-            const rowsArray = Array.from(rows);
-
-            // Déterminer la direction du tri
-            if (currentSortColumn === sortBy) {
-                currentSortDirection = currentSortDirection === 'asc' ? 'desc' : 'asc';
-            } else {
-                currentSortDirection = 'asc';
-                currentSortColumn = sortBy;
-            }
-
-            // Mettre à jour les icônes de tri
-            updateSortIcons(sortBy, currentSortDirection);
-
-            // Trier les lignes
-            rowsArray.sort((a, b) => {
-                let aValue, bValue;
-
-                switch (sortBy) {
-                    case 'name':
-                        aValue = a.getAttribute('data-name') || '';
-                        bValue = b.getAttribute('data-name') || '';
-                        break;
-                    case 'slots':
-                        aValue = parseInt(a.getAttribute('data-slots')) || 0;
-                        bValue = parseInt(b.getAttribute('data-slots')) || 0;
-                        break;
-                    case 'date':
-                        aValue = a.getAttribute('data-date') || '9999-12-31';
-                        bValue = b.getAttribute('data-date') || '9999-12-31';
-                        break;
-                    default:
-                        return 0;
-                }
-
-                // Comparaison
-                if (typeof aValue === 'string') {
-                    return currentSortDirection === 'asc'
-                        ? aValue.localeCompare(bValue)
-                        : bValue.localeCompare(aValue);
-                } else {
-                    return currentSortDirection === 'asc'
-                        ? aValue - bValue
-                        : bValue - aValue;
-                }
-            });
-
-            // Réorganiser le DOM
-            rowsArray.forEach(row => {
-                tableBody.appendChild(row);
-            });
-
-            // Animation des lignes réorganisées
-            rowsArray.forEach((row, index) => {
-                setTimeout(() => {
-                    row.style.transform = 'translateX(0)';
-                }, index * 50);
-            });
-        }
-
-        function sortTableByDirection(sortBy, direction) {
-            const rowsArray = Array.from(rows);
-
-            // Trier les lignes selon le critère et la direction spécifiés
-            rowsArray.sort((a, b) => {
-                let aValue, bValue;
-
-                switch (sortBy) {
-                    case 'name':
-                        aValue = a.getAttribute('data-name') || '';
-                        bValue = b.getAttribute('data-name') || '';
-                        break;
-                    case 'slots':
-                        aValue = parseInt(a.getAttribute('data-slots')) || 0;
-                        bValue = parseInt(b.getAttribute('data-slots')) || 0;
-                        break;
-                    case 'date':
-                        aValue = a.getAttribute('data-date') || '9999-12-31';
-                        bValue = b.getAttribute('data-date') || '9999-12-31';
-                        break;
-                    default:
-                        return 0;
-                }
-
-                // Comparaison selon la direction
-                if (typeof aValue === 'string') {
-                    return direction === 'asc'
-                        ? aValue.localeCompare(bValue)
-                        : bValue.localeCompare(aValue);
-                } else {
-                    return direction === 'asc'
-                        ? aValue - bValue
-                        : bValue - aValue;
-                }
-            });
-
-            // Réorganiser le DOM
-            rowsArray.forEach(row => {
-                tableBody.appendChild(row);
-            });
-
-            // Animation des lignes réorganisées
-            rowsArray.forEach((row, index) => {
-                setTimeout(() => {
-                    row.style.transform = 'translateX(0)';
-                }, index * 50);
-            });
-        }
-
-        function updateSortIcons(activeColumn, direction) {
-            // Fonction supprimée car les icônes de tri ne sont plus utilisées dans cette version
-        }
-
-        // Animation d'entrée pour les lignes
-        function animateRowsOnLoad() {
-            rows.forEach((row, index) => {
-                row.style.opacity = '0';
-                row.style.transform = 'translateY(20px)';
-
-                setTimeout(() => {
-                    row.style.transition = 'all 0.3s ease';
-                    row.style.opacity = '1';
-                    row.style.transform = 'translateY(0)';
-                }, index * 100);
-            });
-        }
-
-        // Lancer l'animation d'entrée
-        setTimeout(animateRowsOnLoad, 100);
-    });
-</script>
