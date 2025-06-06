@@ -81,7 +81,7 @@ translations: ## Affiche les traductions manquantes sans échouer
 	-$(DOCKER_DEV) exec apache php bin/console debug:translation fr --only-missing || true
 
 phpunit: ## phpunit
-    $(DOCKER_DEV) exec apache vendor/bin/phpunit --colors=always --coverage-html reports/
+	$(DOCKER_DEV) exec apache vendor/bin/phpunit --colors=always --coverage-html reports/
 
 fixtures: ## load doctrine fixtures
 	$(DOCKER_DEV) exec apache bin/console doctrine:fixtures:load

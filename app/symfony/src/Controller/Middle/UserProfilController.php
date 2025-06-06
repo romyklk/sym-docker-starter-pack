@@ -43,8 +43,8 @@ final class UserProfilController extends AbstractController
             throw new AccessDeniedException('Utilisateur non authentifié');
         }
 
-        // Récupération des disponibilités de l'entité de l'utilisateur
-        $availabilities = $this->userProfilManager->getUserEntiteAvailabilities($currentUser);
+        // Récupération des disponibilités futures de l'entité de l'utilisateur (optimisé)
+        $availabilities = $this->userProfilManager->getUserEntiteFutureAvailabilities($currentUser);
 
         $upcomingEvents = $this->userProfilManager->getUpcomingEventsCount($currentUser);
         $upcomingEventsForMonth = $this->userProfilManager->getUpcomingEventsForCurrentMonth($currentUser);
@@ -319,8 +319,17 @@ final class UserProfilController extends AbstractController
     #[Route('/api/account/activities', name: 'activities')]
     public function activities(): Response
     {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            throw new AccessDeniedException('Utilisateur non authentifié');
+        }
+
+        // Récupérer les disponibilités futures groupées par responsable (optimisé)
+        $groupedAvailabilities = $this->userProfilManager->getUserEntiteFutureAvailabilitiesGroupedByResponsable($currentUser);
+
         return $this->render('middle/profil/account/_activities.html.twig', [
-            'member' => $this->getUser(),
+            'member' => $currentUser,
+            'groupedAvailabilities' => $groupedAvailabilities,
         ]);
     }
 

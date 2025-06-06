@@ -141,7 +141,7 @@ class UserRepository extends ServiceEntityRepository
     {
         return $this->getEntityManager()->createQueryBuilder()
             ->select('a')
-            ->from('App\Entity\Availability', 'a')
+            ->from(Availability::class, 'a')
             ->where('a.entite = :entite')
             ->setParameter('entite', $user->getEntite())
             ->orderBy('a.dateStart', 'ASC')
@@ -161,7 +161,7 @@ class UserRepository extends ServiceEntityRepository
 
         $queryBuilder = $this->getEntityManager()->createQueryBuilder();
         $queryBuilder->select('COUNT(a.id)')
-            ->from('App\Entity\Availability', 'a')
+            ->from(Availability::class, 'a')
             ->where('a.entite = :entite')
             ->andWhere('a.dateStart >= :today')
             ->setParameter('entite', $user->getEntite())
@@ -197,5 +197,23 @@ class UserRepository extends ServiceEntityRepository
             ->orderBy('a.dateStart', 'ASC');
 
         return $queryBuilder->getQuery()->getResult();
+    }
+
+    /**
+     * Récupère les disponibilités futures pour l'entité du membre connecté.
+     */
+    public function findFutureAvailabilitiesForUserEntite(User $user): Query
+    {
+        $today = new \DateTimeImmutable('today');
+
+        return $this->getEntityManager()->createQueryBuilder()
+            ->select('a')
+            ->from(Availability::class, 'a')
+            ->where('a.entite = :entite')
+            ->andWhere('a.dateStart >= :today')
+            ->setParameter('entite', $user->getEntite())
+            ->setParameter('today', $today)
+            ->orderBy('a.dateStart', 'ASC')
+            ->getQuery();
     }
 }
