@@ -1,0 +1,61 @@
+{% trans_default_domain 'meeting' %}
+{% extends 'base_app.html.twig' %}
+
+{% block title %}
+
+{{ 'app.availability.rdv.detail'|trans }}
+{% endblock %}
+
+{% block stylesheets %}
+{{ parent() }}
+<link rel="stylesheet" href="{{ asset('styles/profil.css') }}">
+<link rel="stylesheet" href="{{ asset('styles/profil-availabilities-list.css') }}">
+
+{% endblock %}
+
+{% block content %}
+
+<div class="availability-list-container">
+    <div class="availability-list-header">
+        <div class="availability-list-title">
+            <div class="icon">
+                <i class="fas fa-calendar-check"></i>
+            </div>
+            <span>{{ responsableName }}</span>
+        </div>
+        <div class="availability-list-count">
+            {{ availabilities|length }} créneaux disponibles
+        </div>
+    </div>
+
+    <div class="back-button-container">
+        <a href="{{ path('app_middle_user_profil_account') }}" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Retour
+        </a>
+    </div>
+
+    <div class="availability-items">
+        {% for availability in availabilities %}
+        <div class="availability-item" data-availability-id="{{ availability.id }}">
+            <div class="date-time">
+                <div class="date">
+                    <i class="fas fa-calendar"></i>
+                    {{ availability.dateStart|date('d/m/Y') }}
+                </div>
+                <div class="time">
+                    <i class="fas fa-clock"></i>
+                    {{ availability.dateStart|date('H:i') }} - {{ availability.dateEnd|date('H:i') }}
+                </div>
+            </div>
+
+            <div class="actions">
+                <a href="{{ path('app_middle_user_profil_event_detail', {userId: app.user.id, availabilityId: availability.id}) }}"
+                    class="book-btn">
+                    <i class="fas fa-calendar-plus"></i> Réserver
+                </a>
+            </div>
+    </div>
+    {% endfor %}
+</div>
+</div>
+{% endblock %}

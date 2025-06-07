@@ -319,8 +319,17 @@ final class UserProfilController extends AbstractController
     #[Route('/api/account/activities', name: 'activities')]
     public function activities(): Response
     {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            throw new AccessDeniedException('Utilisateur non authentifié');
+        }
+
+        // Récupérer les disponibilités futures groupées par responsable (optimisé)
+        $groupedAvailabilities = $this->userProfilManager->getUserEntiteFutureAvailabilitiesGroupedByResponsable($currentUser);
+
         return $this->render('middle/profil/account/_activities.html.twig', [
-            'member' => $this->getUser(),
+            'member' => $currentUser,
+            'groupedAvailabilities' => $groupedAvailabilities,
         ]);
     }
 
@@ -451,6 +460,40 @@ final class UserProfilController extends AbstractController
         return $this->render('middle/profil/account/worship_detail.html.twig', [
             'worship' => $worship,
             'member' => $currentUser,
+        ]);
+    }
+
+    /**
+     * Récupère les disponibilités d'un responsable spécifique.
+     */
+    #[Route('/account/responsible-availabilities/{responsableName}', name: 'responsible_availabilities', methods: ['GET'])]
+    public function responsibleAvailabilities(string $responsableName): Response
+    {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            throw new AccessDeniedException('Utilisateur non authentifié');
+        }
+
+        // Récupérer toutes les disponibilités futures de l'entité
+        $allAvailabilities = $this->userProfilManager->getUserEntiteFutureAvailabilities($currentUser);
+
+        // Filtrer les disponibilités pour ne garder que celles du responsable demandé
+        $responsableAvailabilities = [];
+        foreach ($allAvailabilities as $availability) {
+            $availResponsableName = $this->userProfilManager->getResponsableName($availability);
+            if ($availResponsableName === urldecode($responsableName)) {
+                $responsableAvailabilities[] = $availability;
+            }
+        }
+
+        if (empty($responsableAvailabilities)) {
+            throw $this->createNotFoundException('Aucune disponibilité trouvée pour ce responsable');
+        }
+
+        return $this->render('middle/profil/account/_availability_list.html.twig', [
+            'member' => $currentUser,
+            'responsableName' => urldecode($responsableName),
+            'availabilities' => $responsableAvailabilities,
         ]);
     }
 }

@@ -232,7 +232,7 @@ app:
         my_booking: "My bookings"
         dash: "Dashboard"
         not_localisation: "No location"
-        activity: "Activity"
+        activity: "Rendez-vous"
         setings: "Settings"
         next_meeting: "Your upcoming meetings"
         see_all_meeting: "See all my meetings"
