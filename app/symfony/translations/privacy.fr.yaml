@@ -345,3 +345,33 @@ app:
       governing_law: "Les CGU sont régies par le droit français. Tout litige relatif à leur interprétation ou exécution relève de la compétence exclusive des tribunaux du siège social de l’Éditeur, sous réserve d’une attribution spécifique de compétence découlant d’un texte de loi ou réglementaire particulier."
       contact: "15. Contact"
       terms_inquiry: "Pour toute question concernant les CGU :"
+  
+  about: 
+    report: "Le constat"
+    report_content: "Engagé dans son église, Arnold remarque que malgré la bonne volonté des équipes, la gestion repose sur plusieurs outils dispersés. Il devient difficile de suivre les informations dans le temps, de retrouver certaines données importantes ou d’avoir une vision claire des activités. Pour répondre à cela, il développe une première application interne, PhiOne, afin de centraliser les informations, alléger la charge administrative, et faciliter l’organisation au quotidien."
+    date: "15 Mai 2022"
+    church: "Phila Ca Paris"
+    broader_need: "Un besoin plus large"
+    broader_need_content: "En échangeant avec d’autres églises, il constate que ces défis dépassent les murs de sa communauté : sans plateforme unique, le suivi des cultes et des membres reste approximatif — difficile de savoir, par exemple, combien de fidèles, de femmes, homme ou de jeunes l'église compte réellement. Côté dépenses, le souci n’est pas la gestion mais la traçabilité. La nécessité d’un système véritablement centralisé s’impose alors comme une évidence."
+    phione: "PhiOne"
+    shared_reality: "Une réalité partagée"
+    trusted_solution: "Une solution de confiance"
+    partnership_intro: "Pour répondre à cette demande croissante, Arnold s’associe à deux experts en sécurité et développement informatique, Jonathan et Romuald. Ensemble, ils créent "
+    partnership_next: "un outil simple, sécurisé et fiable, pensé pour aider les églises à gérer leurs activités et données sensibles en toute sérénité."
+    the_beginning: "Naissance"
+    origin_story: "De l’observation sur le terrain à une solution pensée pour tous : découvrez comment "
+    origin_story_end: "est né d’une expérience vécue et transforme la gestion des églises, simplement et efficacement."
+
+
+
+
+
+
+
+
+
+
+
+
+
+
