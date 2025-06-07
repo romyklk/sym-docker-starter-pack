@@ -1,541 +1,4 @@
-<style>
-    /* Variables CSS spécifiques aux activités */
-    :root {
-        /* Gradients spécifiques */
-        --gradient-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
-
-        /* Animations spécifiques */
-        --animation-float: float 6s ease-in-out infinite;
-        --animation-shimmer: shimmer 2s linear infinite;
-        --animation-pulse: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-    }
-
-    /* Animations globales */
-    @keyframes float {
-
-        0%,
-        100% {
-            transform: translateY(0px);
-        }
-
-        50% {
-            transform: translateY(-10px);
-        }
-    }
-
-    @keyframes shimmer {
-        0% {
-            background-position: -200% 0;
-        }
-
-        100% {
-            background-position: 200% 0;
-        }
-    }
-
-    @keyframes pulse {
-
-        0%,
-        100% {
-            opacity: 1;
-        }
-
-        50% {
-            opacity: .5;
-        }
-    }
-
-    /* Container principal */
-    .activities-container {
-        padding: 0;
-        max-width: 100%;
-    }
-
-    /* Carte principale avec design glassmorphism */
-    .activities-card {
-        background: rgba(255, 255, 255, 0.95);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        border-radius: var(--radius-xl);
-        overflow: hidden;
-        position: relative;
-        box-shadow: var(--shadow-xl);
-        will-change: transform;
-        contain: layout style paint;
-    }
-
-    .activities-card::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 4px;
-        background: var(--primary-gradient);
-        z-index: 1;
-    }
-
-    /* Header moderne */
-    .activities-header {
-        padding: 2rem 2rem 1rem;
-        background: transparent;
-        border: none;
-        position: relative;
-        z-index: 2;
-    }
-
-    .activities-title {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin: 0;
-    }
-
-    .title-content {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-    }
-
-    .title-icon {
-        width: 48px;
-        height: 48px;
-        background: var(--primary-gradient);
-        border-radius: var(--radius-lg);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: white;
-        font-size: 1.25rem;
-        box-shadow: var(--shadow-md);
-        position: relative;
-        overflow: hidden;
-    }
-
-    .title-icon::before {
-        content: '';
-        position: absolute;
-        top: -50%;
-        left: -50%;
-        width: 200%;
-        height: 200%;
-        background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-        transform: rotate(45deg) translate(-100%, -100%);
-        transition: transform 0.6s ease;
-    }
-
-    .title-icon:hover::before {
-        transform: rotate(45deg) translate(100%, 100%);
-    }
-
-    .title-text {
-        color: var(--dark);
-        font-size: 1.5rem;
-        font-weight: 700;
-        letter-spacing: -0.025em;
-    }
-
-    /* Container de contenu */
-    .activities-content {
-
-        position: relative;
-        z-index: 2;
-    }
-
-    /* État vide avec design moderne */
-    .empty-state {
-        text-align: center;
-        padding: 4rem 2rem;
-        background: linear-gradient(135deg, var(--light) 0%, white 100%);
-        border-radius: var(--radius-xl);
-        border: 2px dashed var(--gray-light);
-        margin: 1rem 0;
-        position: relative;
-        overflow: hidden;
-    }
-
-    .empty-state::before {
-        content: '';
-        position: absolute;
-        top: -50%;
-        left: -50%;
-        width: 200%;
-        height: 200%;
-        background: radial-gradient(circle, rgba(158, 109, 224, 0.03) 0%, transparent 70%);
-        animation: float 6s ease-in-out infinite;
-    }
-
-    .empty-icon {
-        width: 80px;
-        height: 80px;
-        margin: 0 auto 1.5rem;
-        background: var(--light);
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: var(--gray);
-        font-size: 2rem;
-        position: relative;
-        z-index: 1;
-    }
-
-    .empty-title {
-        font-size: 1.25rem;
-        font-weight: 600;
-        color: var(--dark);
-        margin: 0 0 0.5rem 0;
-        position: relative;
-        z-index: 1;
-    }
-
-    .empty-description {
-        font-size: 1rem;
-        color: var(--gray);
-        margin: 0 0 2rem 0;
-        max-width: 400px;
-        margin-left: auto;
-        margin-right: auto;
-        line-height: 1.6;
-        position: relative;
-        z-index: 1;
-    }
-
-    /* Styles pour les filtres */
-    .activities-filters {
-        padding: 0 2rem 1rem;
-        border-bottom: 1px solid var(--gray-light);
-        background: rgba(255, 255, 255, 0.8);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        display: flex;
-        gap: 2rem;
-        align-items: flex-end;
-        flex-wrap: wrap;
-    }
-
-    .filter-group {
-        display: flex;
-        flex-direction: column;
-        gap: 0.5rem;
-        min-width: 200px;
-    }
-
-    .filter-label {
-        font-size: 0.875rem;
-        font-weight: 600;
-        color: var(--dark);
-        margin: 0;
-    }
-
-    .sort-buttons {
-        display: flex;
-        gap: 0.5rem;
-        flex-wrap: wrap;
-    }
-
-    .sort-btn {
-        padding: 0.5rem 1rem;
-        border: 1px solid var(--gray-light);
-        border-radius: var(--radius-md);
-        background: white;
-        color: var(--gray);
-        font-size: 0.875rem;
-        font-weight: 500;
-        cursor: pointer;
-        transition: var(--transition-fast);
-        display: flex;
-        align-items: center;
-        gap: 0.375rem;
-    }
-
-    .sort-btn:hover {
-        border-color: var(--primary);
-        color: var(--primary);
-        background: rgba(158, 109, 224, 0.05);
-        transform: translateY(-1px);
-    }
-
-    .sort-btn.active {
-        background: var(--primary-gradient);
-        border-color: var(--primary);
-        color: white;
-        box-shadow: var(--shadow-sm);
-    }
-
-    .sort-btn i {
-        font-size: 0.75rem;
-        opacity: 0.8;
-    }
-
-    .sort-btn span {
-        white-space: nowrap;
-    }
-
-    /* Styles pour le tableau */
-    .activities-table-container {
-        background: white;
-        overflow: hidden;
-    }
-
-    .activities-table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 0.875rem;
-    }
-
-    .activities-table thead {
-        background: linear-gradient(135deg, var(--light) 0%, var(--gray-light) 100%);
-    }
-
-    .activities-table th {
-        padding: 1rem 1.5rem;
-        text-align: left;
-        font-weight: 600;
-        color: var(--dark);
-        border-bottom: 2px solid var(--gray-light);
-        position: relative;
-        white-space: nowrap;
-    }
-
-    .activities-table th.sortable {
-        cursor: pointer;
-        user-select: none;
-        transition: var(--transition-fast);
-    }
-
-    .activities-table th.sortable:hover {
-        background-color: var(--light);
-    }
-
-    .activities-table tbody tr {
-        border-bottom: 1px solid var(--gray-light);
-        transition: var(--transition-fast);
-    }
-
-    .activities-table tbody tr:hover {
-        background-color: rgba(158, 109, 224, 0.02);
-    }
-
-    .activities-table tbody tr.hidden {
-        opacity: 0;
-        transform: translateY(-10px);
-    }
-
-    .activities-table td {
-        padding: 1rem 1.5rem;
-        vertical-align: middle;
-        text-align: left;
-    }
-
-    /* Styles pour les cellules d'activité */
-    .activity-name-cell {
-        min-width: 250px;
-    }
-
-    .activity-name-wrapper {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-    }
-
-    .activity-avatar-small {
-        width: 40px;
-        height: 40px;
-        background: var(--primary-gradient);
-        color: white;
-        border-radius: var(--radius-lg);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-weight: 600;
-        font-size: 1rem;
-        text-transform: uppercase;
-        flex-shrink: 0;
-    }
-
-    .activity-details {
-        flex: 1;
-        min-width: 0;
-    }
-
-    .activity-name {
-        font-weight: 600;
-        color: var(--dark);
-        margin-bottom: 0.25rem;
-        line-height: 1.2;
-    }
-
-    /* Styles pour les cellules de date */
-    .date-cell {
-        min-width: 160px;
-        text-align: center;
-    }
-
-    .activities-table th:nth-child(3) {
-        text-align: center;
-    }
-
-    .date-wrapper {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 0.375rem;
-        padding: 0.5rem;
-    }
-
-    .date-value {
-        font-weight: 600;
-        color: var(--dark);
-        font-size: 0.875rem;
-        display: flex;
-        align-items: center;
-        gap: 0.25rem;
-        letter-spacing: 0.025em;
-    }
-
-    .date-value::before {
-        content: '\f073';
-        font-family: 'Font Awesome 5 Free';
-        font-weight: 900;
-        font-size: 0.75rem;
-        color: var(--primary);
-    }
-
-    .time-value {
-        font-size: 0.75rem;
-        color: var(--gray);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.25rem;
-        background: rgba(59, 130, 246, 0.08);
-        padding: 0.25rem 0.5rem;
-        border-radius: var(--radius-md);
-        font-weight: 500;
-    }
-
-    .time-value i {
-        font-size: 0.625rem;
-        color: var(--primary);
-    }
-
-    .no-date {
-        font-size: 0.75rem;
-        color: var(--gray);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.375rem;
-        font-style: italic;
-        padding: 0.75rem;
-        background: linear-gradient(135deg, rgba(156, 163, 175, 0.05), rgba(107, 114, 128, 0.05));
-        border-radius: var(--radius-lg);
-        border: 1px solid rgba(156, 163, 175, 0.15);
-        font-weight: 500;
-    }
-
-    .no-date i {
-        font-size: 0.875rem;
-        color: var(--gray);
-    }
-
-    /* Styles pour les cellules de créneaux */
-    .slots-cell {
-        text-align: center;
-        min-width: 120px;
-    }
-
-    .activities-table th:nth-child(2) {
-        text-align: center;
-    }
-
-    .slots-wrapper {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.5rem;
-    }
-
-    .slots-count {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-width: 36px;
-        height: 36px;
-        border-radius: 50%;
-        font-weight: 600;
-        font-size: 0.875rem;
-    }
-
-    .slots-count.available {
-        background: linear-gradient(135deg, #10b981, #059669);
-        color: white;
-    }
-
-    .slots-count.unavailable {
-        background: linear-gradient(135deg, #ef4444, #dc2626);
-        color: white;
-    }
-
-    /* Responsive design */
-    @media (max-width: 768px) {
-        .activities-container {
-            padding: 0;
-        }
-
-        .activities-header {
-            padding: 1.5rem 1rem 1rem;
-        }
-
-
-
-        .activities-title {
-            flex-direction: column;
-            gap: 1rem;
-            align-items: flex-start;
-        }
-
-        .title-text {
-            font-size: 1.25rem;
-        }
-
-        .activities-filters {
-            padding: 1rem;
-            flex-direction: column;
-            gap: 1rem;
-            align-items: stretch;
-        }
-
-        .filter-group {
-            min-width: auto;
-        }
-
-        .activities-table-container {
-            overflow-x: auto;
-        }
-
-        .activities-table {
-            min-width: 700px;
-        }
-
-        .activities-table th,
-        .activities-table td {
-            padding: 0.75rem 1rem;
-        }
-
-        .empty-state {
-            padding: 3rem 1rem;
-        }
-
-        .empty-icon {
-            width: 64px;
-            height: 64px;
-            font-size: 1.5rem;
-        }
-    }
-</style>
+<link rel="stylesheet" href="{{ asset('styles/profil-activities-rdv.css') }}">
 
 <div class="activities-container" id="content-activities">
     <div class="activities-card" data-controller="activities-sort" data-activities-sort-current-sort-column-value="name"
@@ -621,6 +84,9 @@
 
                             <!-- Colonne Responsable -->
                             <td class="activity-name-cell">
+                                {% if totalAvailableSlots > 0 %}
+                                <a href="{{ path('app_middle_user_profil_responsible_availabilities', {responsableName: responsableName|url_encode}) }}" class="td-link">
+                                {% endif %}
                                 <div class="activity-name-wrapper">
                                     <div class="activity-avatar-small">
                                         {{ responsableName|first|upper }}
@@ -629,20 +95,32 @@
                                         <div class="activity-name">{{ responsableName }}</div>
                                     </div>
                                 </div>
+                                {% if totalAvailableSlots > 0 %}
+                                </a>
+                                {% endif %}
                             </td>
 
                             <!-- Colonne Créneaux -->
                             <td class="slots-cell">
+                                {% if totalAvailableSlots > 0 %}
+                                <a href="{{ path('app_middle_user_profil_responsible_availabilities', {responsableName: responsableName|url_encode}) }}" class="td-link">
+                                {% endif %}
                                 <div class="slots-wrapper">
                                     <div
                                         class="slots-count {{ totalAvailableSlots > 0 ? 'available' : 'unavailable' }}">
                                         {{ totalAvailableSlots }}
                                     </div>
                                 </div>
+                                {% if totalAvailableSlots > 0 %}
+                                </a>
+                                {% endif %}
                             </td>
 
                             <!-- Colonne Prochain disponible -->
                             <td class="date-cell">
+                                {% if totalAvailableSlots > 0 %}
+                                <a href="{{ path('app_middle_user_profil_responsible_availabilities', {responsableName: responsableName|url_encode}) }}" class="td-link">
+                                {% endif %}
                                 {% if groupData.nextDate and totalAvailableSlots > 0 %}
                                 <div class="date-wrapper">
                                     <div class="date-value">
@@ -659,6 +137,9 @@
                                     Aucun à venir
                                 </span>
                                 {% endif %}
+                                {% if totalAvailableSlots > 0 %}
+                                </a>
+                                {% endif %}
                             </td>
                         </tr>
                         {% endfor %}
@@ -670,10 +151,9 @@
                 <div class="empty-icon">
                     <i class="fas fa-calendar-times"></i>
                 </div>
-                <div class="empty-title">Aucune activité disponible</div>
+                <div class="empty-title">Aucun Rendez-vous disponible</div>
                 <div class="empty-description">
-                    Il n'y a actuellement aucune activité avec des créneaux disponibles. Créez une nouvelle activité
-                    pour commencer à planifier vos rendez-vous.
+                    Il n'y a actuellement aucun rendez-vous avec des créneaux disponibles.
                 </div>
 
             </div>

@@ -204,15 +204,15 @@ class UserRepository extends ServiceEntityRepository
      */
     public function findFutureAvailabilitiesForUserEntite(User $user): Query
     {
-        $today = new \DateTimeImmutable('today');
+        $now = new \DateTimeImmutable('now');
 
         return $this->getEntityManager()->createQueryBuilder()
             ->select('a')
             ->from(Availability::class, 'a')
             ->where('a.entite = :entite')
-            ->andWhere('a.dateStart >= :today')
+            ->andWhere('a.dateStart >= :now')
             ->setParameter('entite', $user->getEntite())
-            ->setParameter('today', $today)
+            ->setParameter('now', $now)
             ->orderBy('a.dateStart', 'ASC')
             ->getQuery();
     }

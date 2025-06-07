@@ -23,7 +23,8 @@ class UserProfilManager
         private readonly UserRepository $userRepository,
         private readonly TranslatorInterface $translator,
         private readonly MeetingManager $meetingManager,
-    ) {}
+    ) {
+    }
 
     public function getCurrentUser(): ?User
     {
@@ -72,14 +73,13 @@ class UserProfilManager
             $this->entityManager->flush();
             $user->setPictureFile(null);
         } catch (\Exception $e) {
-            throw new \Exception($this->translator->trans('app.userProfil.flash.error.upload_failed') . ': ' . $e->getMessage());
-            // Message de base : Erreur lors de l\'upload de l\'image: [message d'erreur]
+            throw new \Exception($this->translator->trans('app.userProfil.flash.error.upload_failed').': '.$e->getMessage());
         }
     }
 
     public function getProfilePictureUrl(Request $request, User $user): string
     {
-        return $request->getUriForPath('/uploads/members/' . $user->getPicture());
+        return $request->getUriForPath('/uploads/members/'.$user->getPicture());
     }
 
     /* availability & meeting */
@@ -145,8 +145,8 @@ class UserProfilManager
 
     /**
      * Récupère uniquement les disponibilités futures pour l'entité du membre connecté.
-     * @param User $user
-     * @return array<int, Availability> 
+     *
+     * @return array<int, Availability>
      */
     public function getUserEntiteFutureAvailabilities(User $user): array
     {
@@ -162,7 +162,6 @@ class UserProfilManager
 
     /**
      * Récupère les disponibilités futures groupées par responsable avec statistiques.
-     * @param User $user 
      *
      * @return array<string, array{
      *   responsable: string,
@@ -190,18 +189,14 @@ class UserProfilManager
             $this->addAvailabilityToGroup($grouped[$responsableName], $availability);
         }
         ksort($grouped);
+
         return $grouped;
     }
 
-    /**
-     * @param Availability $availability 
-     *
-     * @return string
-     */
-    private function getResponsableName(Availability $availability): string
+    public function getResponsableName(Availability $availability): string
     {
         if ($availability->getMember()) {
-            return trim($availability->getMember()->getFirstName() . ' ' . $availability->getMember()->getLastName());
+            return trim($availability->getMember()->getFirstName().' '.$availability->getMember()->getLastName());
         }
 
         return $availability->getName();
@@ -209,9 +204,8 @@ class UserProfilManager
 
     /**
      * Initialise la structure de données pour un groupe de responsable.
-     * @param string $responsableName 
      *
-     * @return array<string, mixed> 
+     * @return array<string, mixed>
      */
     private function initializeGroupData(string $responsableName): array
     {
@@ -225,9 +219,15 @@ class UserProfilManager
 
     /**
      * Ajoute une disponibilité à un groupe existant.
-
-     * @param array<string, mixed> $groupData 
-     * @param Availability $availability
+     *
+     * @param array<string, mixed> $groupData
+     */
+    /**
+     * Ajoute une disponibilité à un groupe et met à jour ses données.
+     *
+     * @param array<string, mixed> &$groupData
+     *
+     * @param-out array<string, mixed> $groupData
      */
     private function addAvailabilityToGroup(array &$groupData, Availability $availability): void
     {
@@ -242,8 +242,6 @@ class UserProfilManager
     /**
      * Calcule le nombre de créneaux disponibles pour une disponibilité.
      *
-     * @param Availability $availability
-     *
      * @return int Le nombre de créneaux disponibles (toujours >= 0)
      */
     private function calculateAvailableSlots(Availability $availability): int
@@ -252,17 +250,18 @@ class UserProfilManager
         $reservedSlots = $this->meetingManager->countReservedPlacesForAvailability($availability);
 
         return match ($maxSlots) {
-            null => 1, 
-            0 => 1,    
-            default => max(0, $maxSlots - $reservedSlots) // Calcul normal
+            null => 1,
+            0 => 1,
+            default => max(0, $maxSlots - $reservedSlots), // Calcul normal
         };
     }
 
     /**
      * Met à jour la prochaine date disponible pour un groupe.
-
-     * @param array<string, mixed> 
-     * @param Availability $availability 
+     *
+     * @param array<string, mixed> &$groupData Les données du groupe à mettre à jour
+     *
+     * @param-out array<string, mixed> $groupData
      */
     private function updateNextDate(array &$groupData, Availability $availability): void
     {
