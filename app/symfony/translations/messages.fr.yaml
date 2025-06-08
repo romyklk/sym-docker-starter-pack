@@ -1588,3 +1588,20 @@ seo:
             type: "website"
         twitter:
             card: "summary_large_image"
+
+label:
+    type:
+        mariage: "Mariage"
+        spirituel: "Spirituel"
+        confession: "Confession"
+        temoignage: "Témoignage"
+        dons: "Dons"
+        personnel: "Personnel"
+        familiale: "Familiale"
+        couple: "Couple"
+    
+    mode: 
+        telephone: "Téléphone"
+        presentiel: "Présentiel"
+        visio: "Visioconférence"
+       

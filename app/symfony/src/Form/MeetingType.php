@@ -57,12 +57,14 @@ class MeetingType extends AbstractType
         $resolver->setDefaults([
             'data_class' => Meeting::class,
             'available_places' => null, // Nombre de places disponibles pour l'événement
+            'show_number_of_people' => true, // Contrôle la visibilité du champ numberOfPeople
             'csrf_protection' => true,
             'csrf_field_name' => '_token',
             'csrf_token_id' => 'reservation_meeting_form',
         ]);
 
         $resolver->setAllowedTypes('available_places', ['null', 'int']);
+        $resolver->setAllowedTypes('show_number_of_people', 'bool');
     }
 
     public function buildForm(FormBuilderInterface $builder, array $options): void
@@ -169,8 +171,11 @@ class MeetingType extends AbstractType
                         'message' => 'app.availability.form.alidation.description.required',
                     ]),
                 ],
-            ])
-            ->add('numberOfPeople', NumberType::class, [
+            ]);
+
+        // Afficher le champ numberOfPeople seulement si l'option show_number_of_people est vraie
+        if ($options['show_number_of_people']) {
+            $builder->add('numberOfPeople', NumberType::class, [
                 'label' => 'app.availability.form.label.people',
                 'attr' => [
                     'placeholder' => 'app.availability.placeholder.people',
@@ -180,20 +185,22 @@ class MeetingType extends AbstractType
                     'max' => $options['available_places'] ?: null,
                 ],
                 'constraints' => $this->getNumberOfPeopleConstraints($options['available_places']),
-            ])
-            ->add('mode', ChoiceType::class, [
-                'label' => 'app.availability.form.label.mode',
-                'attr' => [
-                    'class' => 'form-control',
-                    'autocomplete' => 'mode',
-                ],
-                'choices' => MeetingModeEnum::cases(),
-                'choice_label' => fn (MeetingModeEnum $mode) => 'label.mode.'.strtolower($mode->name),
-                'choice_value' => fn (?MeetingModeEnum $mode) => $mode?->value,
-                'translation_domain' => 'messages',
-                'expanded' => false,
-                'multiple' => false,
-            ])
+            ]);
+        }
+
+        $builder->add('mode', ChoiceType::class, [
+            'label' => 'app.availability.form.label.mode',
+            'attr' => [
+                'class' => 'form-control',
+                'autocomplete' => 'mode',
+            ],
+            'choices' => MeetingModeEnum::cases(),
+            'choice_label' => fn (MeetingModeEnum $mode) => 'label.mode.'.strtolower($mode->name),
+            'choice_value' => fn (?MeetingModeEnum $mode) => $mode?->value,
+            'translation_domain' => 'messages',
+            'expanded' => false,
+            'multiple' => false,
+        ])
             ->add('type', ChoiceType::class, [
                 'label' => 'app.availability.form.label.type',
                 'attr' => [
