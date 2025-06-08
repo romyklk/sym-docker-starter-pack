@@ -217,28 +217,25 @@
     <div class="row mb-4">
         <div class="col-md-6">
             <div class="availability__form-group">
-                {{ form_label(form.color, 'app.availability.form.label.color'|trans, {label_attr: {class: 'availability__form-label'}}) }}
-
-                {% if availability is defined and availability.color %}
-                    {{ form_widget(form.color, {attr: {class: 'availability__form-input', value: availability.color}})
-                }}
-                {% else %}
-                    {{ form_widget(form.color, {attr: {class: 'availability__form-input'}}) }}
-                {% endif %}
-
-                {{ form_errors(form.color) }}
-            </div>
-        </div>
-    </div>
-
-    <!-- Troisième ligne: Nom -->
-    <div class="row mb-4">
-        <div class="col-md-12">
-            <div class="availability__form-group">
                 {{ form_label(form.name, 'app.availability.form.label.full_name'|trans, {label_attr: {class:
                 'availability__form-label'}}) }}
                 {{ form_widget(form.name, {attr: {class: 'availability__form-input'}}) }}
                 {{ form_errors(form.name) }}
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="availability__form-group">
+                {{ form_label(form.color, 'app.availability.form.label.color'|trans, {label_attr: {class:
+                'availability__form-label'}}) }}
+
+                {% if availability is defined and availability.color %}
+                {{ form_widget(form.color, {attr: {class: 'availability__form-input', value: availability.color}})
+                }}
+                {% else %}
+                {{ form_widget(form.color, {attr: {class: 'availability__form-input'}}) }}
+                {% endif %}
+
+                {{ form_errors(form.color) }}
             </div>
         </div>
     </div>

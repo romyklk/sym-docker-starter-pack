@@ -1551,3 +1551,21 @@ seo:
             type: "website"
         twitter:
             card: "summary_large_image"
+
+
+label:
+    type:
+        mariage: "Marriage"
+        spirituel: "Spiritual"
+        confession: "Confession"
+        temoignage: "Testimony"
+        dons: "Donations"
+        personnel: "Personal"
+        familiale: "Family"
+        couple: "Couple"
+    
+    mode: 
+        telephone: "Phone"
+        presentiel: "In-person"
+        visio: "Video Conference"
+       

@@ -315,6 +315,7 @@ class AvailabilityManager extends BaseManager
 
     public function create(Availability $availability): void
     {
+        $availability->setMaxMeeting(1);
         $this->entityManager->persist($availability);
         $this->entityManager->flush();
 
