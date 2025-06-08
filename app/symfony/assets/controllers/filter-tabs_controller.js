@@ -76,11 +76,7 @@ export default class extends Controller {
 
         // Afficher ou masquer le message en fonction des résultats
         if (noResultsMessage) {
-            if (visibleCards === 0 && cards.length > 0) {
-                noResultsMessage.style.display = 'block';
-            } else {
-                noResultsMessage.style.display = 'none';
-            }
+            noResultsMessage.style.display = (visibleCards === 0 && cards.length > 0) ? 'block' : 'none';
         }
     }
 }
