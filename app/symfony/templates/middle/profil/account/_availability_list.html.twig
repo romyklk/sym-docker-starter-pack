@@ -2,8 +2,7 @@
 {% extends 'base_app.html.twig' %}
 
 {% block title %}
-
-{{ 'app.availability.rdv.detail'|trans }}
+{{ 'rdv.detail.title'|trans }}
 {% endblock %}
 
 {% block stylesheets %}
@@ -24,13 +23,13 @@
             <span>{{ responsableName }}</span>
         </div>
         <div class="availability-list-count">
-            {{ availabilities|length }} créneaux disponibles
+            {{ availabilities|length }} {{ 'rdv.detail.slots_available'|trans }}
         </div>
     </div>
 
     <div class="back-button-container">
         <a href="{{ path('app_middle_user_profil_account') }}" class="back-btn">
-            <i class="fas fa-arrow-left"></i> Retour
+            <i class="fas fa-arrow-left"></i> {{ 'rdv.detail.back_button'|trans }}
         </a>
     </div>
 
@@ -51,11 +50,11 @@
             <div class="actions">
                 <a href="{{ path('app_middle_user_profil_event_detail', {userId: app.user.id, availabilityId: availability.id}) }}"
                     class="book-btn">
-                    <i class="fas fa-calendar-plus"></i> Réserver
+                    <i class="fas fa-calendar-plus"></i> {{ 'rdv.detail.book_button'|trans }}
                 </a>
             </div>
+        </div>
+        {% endfor %}
     </div>
-    {% endfor %}
-</div>
 </div>
 {% endblock %}

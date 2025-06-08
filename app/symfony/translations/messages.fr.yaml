@@ -1588,3 +1588,30 @@ seo:
             type: "website"
         twitter:
             card: "summary_large_image"
+
+profil:
+    error:
+        user_not_authenticated: "Utilisateur non authentifié"
+        user_not_connected: "Utilisateur non connecté"
+        user_not_found: "Utilisateur non trouvé"
+        no_access_to_reservations: "Vous n'avez pas accès aux réservations de cet utilisateur"
+        loading_reservations_error: "Une erreur est survenue lors du chargement de vos réservations"
+        cancel_reservation_unauthorized: "Vous n'avez pas l'autorisation d'annuler cette réservation"
+        no_access_to_reservation: "Vous n'avez pas accès à cette réservation"
+        invalid_csrf_token: "Token CSRF invalide"
+        cannot_cancel_reservation: "Cette réservation ne peut pas être annulée"
+        password_update_error: "Une erreur est survenue lors de la mise à jour du mot de passe"
+        account_deletion_error: "Une erreur est survenue lors de la suppression du compte"
+        profile_update_error: "Une erreur est survenue lors de la mise à jour du profil"
+        general_error: "Une erreur est survenue"
+        no_access_to_event: "Vous n'avez pas l'autorisation de voir cet événement"
+        event_not_found: "Événement non trouvé ou vous n'avez pas les permissions nécessaires"
+        worship_not_found: "Le culte demandé n'existe pas"
+        no_access_to_worship: "Vous n'avez pas accès à ce culte"
+        no_availabilities_for_responsible: "Aucune disponibilité trouvée pour ce responsable"
+    success:
+        reservation_cancelled: "Votre réservation a été annulée avec succès"
+        password_updated: "Mot de passe mis à jour avec succès"
+        profile_updated: "Votre profil a été mis à jour avec succès"
+        picture_updated: "Photo de profil mise à jour avec succès" 
+    

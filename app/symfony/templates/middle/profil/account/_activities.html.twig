@@ -1,3 +1,4 @@
+{% trans_default_domain 'meeting' %}
 <link rel="stylesheet" href="{{ asset('styles/profil-activities-rdv.css') }}">
 
 <div class="activities-container" id="content-activities">
@@ -9,7 +10,7 @@
                     <div class="title-icon">
                         <i class="fas fa-calendar-check"></i>
                     </div>
-                    <div class="title-text">Rendez-vous disponibles</div>
+                    <div class="title-text">{{ 'rdv.activities.title'|trans }}</div>
                 </div>
             </div>
         </div>
@@ -17,37 +18,37 @@
         <!-- Filtres -->
         <div class="activities-filters">
             <div class="filter-group">
-                <label class="filter-label">Trier par</label>
+                <label class="filter-label">{{ 'rdv.activities.filter.sort_by'|trans }}</label>
                 <div class="sort-buttons">
                     <button class="sort-btn active" data-sort="name" data-direction="asc"
                         data-activities-sort-target="sortButton" data-action="click->activities-sort#sort">
                         <i class="fas fa-sort-alpha-down"></i>
-                        <span>Nom A-Z</span>
+                        <span>{{ 'rdv.activities.filter.name_asc'|trans }}</span>
                     </button>
                     <button class="sort-btn" data-sort="name" data-direction="desc"
                         data-activities-sort-target="sortButton" data-action="click->activities-sort#sort">
                         <i class="fas fa-sort-alpha-up"></i>
-                        <span>Nom Z-A</span>
+                        <span>{{ 'rdv.activities.filter.name_desc'|trans }}</span>
                     </button>
                     <button class="sort-btn" data-sort="slots" data-direction="desc"
                         data-activities-sort-target="sortButton" data-action="click->activities-sort#sort">
                         <i class="fas fa-sort-numeric-down"></i>
-                        <span>Plus de créneaux</span>
+                        <span>{{ 'rdv.activities.filter.more_slots'|trans }}</span>
                     </button>
                     <button class="sort-btn" data-sort="slots" data-direction="asc"
                         data-activities-sort-target="sortButton" data-action="click->activities-sort#sort">
                         <i class="fas fa-sort-numeric-up"></i>
-                        <span>Moins de créneaux</span>
+                        <span>{{ 'rdv.activities.filter.less_slots'|trans }}</span>
                     </button>
                     <button class="sort-btn" data-sort="date" data-direction="asc"
                         data-activities-sort-target="sortButton" data-action="click->activities-sort#sort">
                         <i class="fas fa-calendar-alt"></i>
-                        <span>Plus proche</span>
+                        <span>{{ 'rdv.activities.filter.closest'|trans }}</span>
                     </button>
                     <button class="sort-btn" data-sort="date" data-direction="desc"
                         data-activities-sort-target="sortButton" data-action="click->activities-sort#sort">
                         <i class="fas fa-calendar-times"></i>
-                        <span>Plus loin</span>
+                        <span>{{ 'rdv.activities.filter.furthest'|trans }}</span>
                     </button>
                 </div>
             </div>
@@ -60,14 +61,14 @@
                     <thead>
                         <tr>
                             <th class="sortable" data-sort="name">
-                                <span>Responsable</span>
+                                <span>{{ 'rdv.activities.table.headers.responsible'|trans }}</span>
                             </th>
                             <th class="sortable" data-sort="slots">
-                                <span>Créneaux disponibles</span>
+                                <span>{{ 'rdv.activities.table.headers.available_slots'|trans }}</span>
 
                             </th>
                             <th class="sortable" data-sort="date">
-                                <span>Prochaine disponibilité</span>
+                                <span>{{ 'rdv.activities.table.headers.next_availability'|trans }}</span>
                             </th>
                         </tr>
                     </thead>
@@ -85,17 +86,18 @@
                             <!-- Colonne Responsable -->
                             <td class="activity-name-cell">
                                 {% if totalAvailableSlots > 0 %}
-                                <a href="{{ path('app_middle_user_profil_responsible_availabilities', {responsableName: responsableName|url_encode}) }}" class="td-link">
-                                {% endif %}
-                                <div class="activity-name-wrapper">
-                                    <div class="activity-avatar-small">
-                                        {{ responsableName|first|upper }}
+                                <a href="{{ path('app_middle_user_profil_responsible_availabilities', {responsableName: responsableName|url_encode}) }}"
+                                    class="td-link">
+                                    {% endif %}
+                                    <div class="activity-name-wrapper">
+                                        <div class="activity-avatar-small">
+                                            {{ responsableName|first|upper }}
+                                        </div>
+                                        <div class="activity-details">
+                                            <div class="activity-name">{{ responsableName }}</div>
+                                        </div>
                                     </div>
-                                    <div class="activity-details">
-                                        <div class="activity-name">{{ responsableName }}</div>
-                                    </div>
-                                </div>
-                                {% if totalAvailableSlots > 0 %}
+                                    {% if totalAvailableSlots > 0 %}
                                 </a>
                                 {% endif %}
                             </td>
@@ -103,15 +105,16 @@
                             <!-- Colonne Créneaux -->
                             <td class="slots-cell">
                                 {% if totalAvailableSlots > 0 %}
-                                <a href="{{ path('app_middle_user_profil_responsible_availabilities', {responsableName: responsableName|url_encode}) }}" class="td-link">
-                                {% endif %}
-                                <div class="slots-wrapper">
-                                    <div
-                                        class="slots-count {{ totalAvailableSlots > 0 ? 'available' : 'unavailable' }}">
-                                        {{ totalAvailableSlots }}
+                                <a href="{{ path('app_middle_user_profil_responsible_availabilities', {responsableName: responsableName|url_encode}) }}"
+                                    class="td-link">
+                                    {% endif %}
+                                    <div class="slots-wrapper">
+                                        <div
+                                            class="slots-count {{ totalAvailableSlots > 0 ? 'available' : 'unavailable' }}">
+                                            {{ totalAvailableSlots }}
+                                        </div>
                                     </div>
-                                </div>
-                                {% if totalAvailableSlots > 0 %}
+                                    {% if totalAvailableSlots > 0 %}
                                 </a>
                                 {% endif %}
                             </td>
@@ -119,25 +122,26 @@
                             <!-- Colonne Prochain disponible -->
                             <td class="date-cell">
                                 {% if totalAvailableSlots > 0 %}
-                                <a href="{{ path('app_middle_user_profil_responsible_availabilities', {responsableName: responsableName|url_encode}) }}" class="td-link">
-                                {% endif %}
-                                {% if groupData.nextDate and totalAvailableSlots > 0 %}
-                                <div class="date-wrapper">
-                                    <div class="date-value">
-                                        {{ groupData.nextDate|date('d/m/Y') }}
+                                <a href="{{ path('app_middle_user_profil_responsible_availabilities', {responsableName: responsableName|url_encode}) }}"
+                                    class="td-link">
+                                    {% endif %}
+                                    {% if groupData.nextDate and totalAvailableSlots > 0 %}
+                                    <div class="date-wrapper">
+                                        <div class="date-value">
+                                            {{ groupData.nextDate|date('d/m/Y') }}
+                                        </div>
+                                        <div class="time-value">
+                                            <i class="fas fa-clock"></i>
+                                            {{ groupData.nextDate|date('H:i') }}
+                                        </div>
                                     </div>
-                                    <div class="time-value">
-                                        <i class="fas fa-clock"></i>
-                                        {{ groupData.nextDate|date('H:i') }}
-                                    </div>
-                                </div>
-                                {% else %}
-                                <span class="no-date">
-                                    <i class="fas fa-calendar-times"></i>
-                                    Aucun à venir
-                                </span>
-                                {% endif %}
-                                {% if totalAvailableSlots > 0 %}
+                                    {% else %}
+                                    <span class="no-date">
+                                        <i class="fas fa-calendar-times"></i>
+                                        {{ 'rdv.activities.table.no_upcoming'|trans }}
+                                    </span>
+                                    {% endif %}
+                                    {% if totalAvailableSlots > 0 %}
                                 </a>
                                 {% endif %}
                             </td>
@@ -151,9 +155,9 @@
                 <div class="empty-icon">
                     <i class="fas fa-calendar-times"></i>
                 </div>
-                <div class="empty-title">Aucun Rendez-vous disponible</div>
+                <div class="empty-title">{{ 'rdv.activities.empty_state.title'|trans }}</div>
                 <div class="empty-description">
-                    Il n'y a actuellement aucun rendez-vous avec des créneaux disponibles.
+                    {{ 'rdv.activities.empty_state.description'|trans }}
                 </div>
 
             </div>

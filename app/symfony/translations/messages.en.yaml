@@ -1550,4 +1550,32 @@ seo:
             description: "Simplify your church management with Church Manager. A complete solution for managing members, events, donations and more."
             type: "website"
         twitter:
-            card: "summary_large_image"
+            card: "summary_large_image" 
+
+
+profil:
+    error:
+        user_not_authenticated: "User not authenticated"
+        user_not_connected: "User not connected"
+        user_not_found: "User not found"
+        no_access_to_reservations: "You do not have access to this user's reservations"
+        loading_reservations_error: "An error occurred while loading your reservations"
+        cancel_reservation_unauthorized: "You are not authorized to cancel this reservation"
+        no_access_to_reservation: "You do not have access to this reservation"
+        invalid_csrf_token: "Invalid CSRF token"
+        cannot_cancel_reservation: "This reservation cannot be cancelled"
+        password_update_error: "An error occurred while updating the password"
+        account_deletion_error: "An error occurred while deleting the account"
+        profile_update_error: "An error occurred while updating the profile"
+        general_error: "An error occurred"
+        no_access_to_event: "You are not authorized to view this event"
+        event_not_found: "Event not found or you do not have the necessary permissions"
+        worship_not_found: "The requested worship service does not exist"
+        no_access_to_worship: "You do not have access to this worship service"
+        no_availabilities_for_responsible: "No availabilities found for this responsible person"
+    success:
+        reservation_cancelled: "Your reservation has been cancelled successfully"
+        password_updated: "Password updated successfully"
+        profile_updated: "Your profile has been updated successfully"
+        picture_updated: "Profile picture updated successfully" 
+    

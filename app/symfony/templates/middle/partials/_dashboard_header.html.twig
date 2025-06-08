@@ -6,8 +6,13 @@
         <button id="sidebar-toggler" class="sidebar-toggle">
             <i class="fa-solid fa-bars"></i>
         </button>
-        <span class="page-title">
-            {{ page_title|default('app.dashboard.title'|trans) }}
+        <span class="page-title">{{ 'app.dashboard.title'|trans }}
+            {% if app.user.entite and app.user.entite.name %}
+            <span class="entite-name">
+                <i class="fa-solid fa-angle-right"></i>
+                {{ app.user.entite.name|capitalize }}
+            </span>
+            {% endif %}
         </span>
         <div class="navbar-right ">
             <ul class="nav navbar-nav">
