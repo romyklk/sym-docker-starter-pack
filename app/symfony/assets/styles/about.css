@@ -97,6 +97,7 @@
     min-height: 100vh;
 }
 
+
 .about-hero__content {
     flex: 1;
     max-width: var(--content-max-width);
@@ -783,6 +784,7 @@
 .git-command {
     color: #7c3aed;
     margin-bottom: 1rem;
+    text-align: center;
 }
 
 .git-command::before {
@@ -936,11 +938,6 @@
     margin-bottom: 1rem;
     font-size: clamp(0.8rem, 1.4vw, 0.85rem);
     flex: 1;
-    overflow: hidden;
-    display: -webkit-box;
-    -webkit-line-clamp: 4;
-    -webkit-box-orient: vertical;
-    text-overflow: ellipsis;
 }
 
 /* Mobile responsive pour Story */
@@ -1245,4 +1242,27 @@
     .about-cta {
         padding: 4rem 0;
     }
+}
+@media only screen and (max-width: 1139px){
+    .about-hero__container{
+        display: flex;
+        flex-direction: column;
+        padding-top: 70px; 
+    }
+}
+
+@media (max-width: 1366px) and (min-width: 1024px) {
+
+  .about-hero__container {
+        padding-top: 140px;
+    }
+}
+@media (min-width: 200px) and (max-width: 515px){
+ .about-cta__button{
+        height: 60px;
+        width: 100%;
+        padding: 0;
+        display: flex;
+        padding: 0;
+ }
 }

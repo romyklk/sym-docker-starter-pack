@@ -6,6 +6,11 @@
     {{ 'app.availability.event_details.details_title'|trans }}
 {% endblock %}
 
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/profil.css') }}">
+{% endblock %}
+
 {% block content %}
 
     <div class="container py-4">

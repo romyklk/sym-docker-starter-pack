@@ -1,91 +1,163 @@
+<link rel="stylesheet" href="{{ asset('styles/profil-activities-rdv.css') }}">
+
 <div class="activities-container" id="content-activities">
-    <div class="activities-header">
-        <h2 class="activities-title">Historique d'activités</h2>
-        <div class="activities-filter">
-            <span class="filter-label">Filtrer par:</span>
-            <select class="filter-select">
-                <option value="all">Toutes les activités</option>
-                <option value="login">Connexions</option>
-                <option value="update">Modifications</option>
-                <option value="create">Créations</option>
-            </select>
+    <div class="activities-card" data-controller="activities-sort" data-activities-sort-current-sort-column-value="name"
+        data-activities-sort-current-sort-direction-value="asc">
+        <div class="activities-header">
+            <div class="activities-title">
+                <div class="title-content">
+                    <div class="title-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="title-text">Rendez-vous disponibles</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filtres -->
+        <div class="activities-filters">
+            <div class="filter-group">
+                <label class="filter-label">Trier par</label>
+                <div class="sort-buttons">
+                    <button class="sort-btn active" data-sort="name" data-direction="asc"
+                        data-activities-sort-target="sortButton" data-action="click->activities-sort#sort">
+                        <i class="fas fa-sort-alpha-down"></i>
+                        <span>Nom A-Z</span>
+                    </button>
+                    <button class="sort-btn" data-sort="name" data-direction="desc"
+                        data-activities-sort-target="sortButton" data-action="click->activities-sort#sort">
+                        <i class="fas fa-sort-alpha-up"></i>
+                        <span>Nom Z-A</span>
+                    </button>
+                    <button class="sort-btn" data-sort="slots" data-direction="desc"
+                        data-activities-sort-target="sortButton" data-action="click->activities-sort#sort">
+                        <i class="fas fa-sort-numeric-down"></i>
+                        <span>Plus de créneaux</span>
+                    </button>
+                    <button class="sort-btn" data-sort="slots" data-direction="asc"
+                        data-activities-sort-target="sortButton" data-action="click->activities-sort#sort">
+                        <i class="fas fa-sort-numeric-up"></i>
+                        <span>Moins de créneaux</span>
+                    </button>
+                    <button class="sort-btn" data-sort="date" data-direction="asc"
+                        data-activities-sort-target="sortButton" data-action="click->activities-sort#sort">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Plus proche</span>
+                    </button>
+                    <button class="sort-btn" data-sort="date" data-direction="desc"
+                        data-activities-sort-target="sortButton" data-action="click->activities-sort#sort">
+                        <i class="fas fa-calendar-times"></i>
+                        <span>Plus loin</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="activities-content">
+            {% if groupedAvailabilities is defined and groupedAvailabilities|length > 0 %}
+            <div class="activities-table-container">
+                <table class="activities-table">
+                    <thead>
+                        <tr>
+                            <th class="sortable" data-sort="name">
+                                <span>Responsable</span>
+                            </th>
+                            <th class="sortable" data-sort="slots">
+                                <span>Créneaux disponibles</span>
+
+                            </th>
+                            <th class="sortable" data-sort="date">
+                                <span>Prochaine disponibilité</span>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody id="activitiesTableBody" data-activities-sort-target="tableBody">
+
+                        {% for responsableName, groupData in groupedAvailabilities %}
+                        {% set totalAvailableSlots = groupData.availableSlots %}
+                        {% set activityStatus = totalAvailableSlots > 0 ? 'available' : 'past' %}
+
+                        <tr class="activity-row" data-status="{{ activityStatus }}"
+                            data-name="{{ responsableName|lower }}" data-slots="{{ totalAvailableSlots }}"
+                            data-date="{{ groupData.nextDate ? groupData.nextDate|date('Y-m-d') : '9999-12-31' }}"
+                            data-activities-sort-target="tableRow">
+
+                            <!-- Colonne Responsable -->
+                            <td class="activity-name-cell">
+                                {% if totalAvailableSlots > 0 %}
+                                <a href="{{ path('app_middle_user_profil_responsible_availabilities', {responsableName: responsableName|url_encode}) }}" class="td-link">
+                                {% endif %}
+                                <div class="activity-name-wrapper">
+                                    <div class="activity-avatar-small">
+                                        {{ responsableName|first|upper }}
+                                    </div>
+                                    <div class="activity-details">
+                                        <div class="activity-name">{{ responsableName }}</div>
+                                    </div>
+                                </div>
+                                {% if totalAvailableSlots > 0 %}
+                                </a>
+                                {% endif %}
+                            </td>
+
+                            <!-- Colonne Créneaux -->
+                            <td class="slots-cell">
+                                {% if totalAvailableSlots > 0 %}
+                                <a href="{{ path('app_middle_user_profil_responsible_availabilities', {responsableName: responsableName|url_encode}) }}" class="td-link">
+                                {% endif %}
+                                <div class="slots-wrapper">
+                                    <div
+                                        class="slots-count {{ totalAvailableSlots > 0 ? 'available' : 'unavailable' }}">
+                                        {{ totalAvailableSlots }}
+                                    </div>
+                                </div>
+                                {% if totalAvailableSlots > 0 %}
+                                </a>
+                                {% endif %}
+                            </td>
+
+                            <!-- Colonne Prochain disponible -->
+                            <td class="date-cell">
+                                {% if totalAvailableSlots > 0 %}
+                                <a href="{{ path('app_middle_user_profil_responsible_availabilities', {responsableName: responsableName|url_encode}) }}" class="td-link">
+                                {% endif %}
+                                {% if groupData.nextDate and totalAvailableSlots > 0 %}
+                                <div class="date-wrapper">
+                                    <div class="date-value">
+                                        {{ groupData.nextDate|date('d/m/Y') }}
+                                    </div>
+                                    <div class="time-value">
+                                        <i class="fas fa-clock"></i>
+                                        {{ groupData.nextDate|date('H:i') }}
+                                    </div>
+                                </div>
+                                {% else %}
+                                <span class="no-date">
+                                    <i class="fas fa-calendar-times"></i>
+                                    Aucun à venir
+                                </span>
+                                {% endif %}
+                                {% if totalAvailableSlots > 0 %}
+                                </a>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <div class="empty-icon">
+                    <i class="fas fa-calendar-times"></i>
+                </div>
+                <div class="empty-title">Aucun Rendez-vous disponible</div>
+                <div class="empty-description">
+                    Il n'y a actuellement aucun rendez-vous avec des créneaux disponibles.
+                </div>
+
+            </div>
+            {% endif %}
         </div>
     </div>
-
-    <ul class="activities-list">
-        <li class="activity-item">
-            <div class="activity-header">
-                <div class="activity-type">
-                    <div class="activity-icon icon-login">
-                        <i class="fa-solid fa-right-to-bracket"></i>
-                    </div>
-                    <div class="activity-info">
-                        <h3 class="activity-title">Connexion réussie</h3>
-                        <p class="activity-details">Connection depuis l'application web</p>
-                    </div>
-                </div>
-                <div class="activity-meta">
-                    <span class="activity-time">Aujourd'hui à 09:45</span>
-                    <div class="activity-location">
-                        <i class="fa-solid fa-location-dot"></i>
-                        <span>Paris, France</span>
-                    </div>
-                </div>
-            </div>
-            <div class="activity-footer">
-                <span class="activity-status status-success">Succès</span>
-            </div>
-        </li>
-
-        <li class="activity-item">
-            <div class="activity-header">
-                <div class="activity-type">
-                    <div class="activity-icon icon-update">
-                        <i class="fa-solid fa-pen"></i>
-                    </div>
-                    <div class="activity-info">
-                        <h3 class="activity-title">Profil mis à jour</h3>
-                        <p class="activity-details">Modification des informations personnelles</p>
-                    </div>
-                </div>
-                <div class="activity-meta">
-                    <span class="activity-time">Hier à 16:23</span>
-                    <div class="activity-location">
-                        <i class="fa-solid fa-location-dot"></i>
-                        <span>Paris, France</span>
-                    </div>
-                </div>
-            </div>
-            <div class="activity-content">
-                <p class="activity-message">Vous avez mis à jour votre numéro de téléphone et votre adresse.</p>
-            </div>
-            <div class="activity-footer">
-                <span class="activity-status status-info">Modification</span>
-            </div>
-        </li>
-
-        <li class="activity-item">
-            <div class="activity-header">
-                <div class="activity-type">
-                    <div class="activity-icon icon-login">
-                        <i class="fa-solid fa-right-to-bracket"></i>
-                    </div>
-                    <div class="activity-info">
-                        <h3 class="activity-title">Connexion réussie</h3>
-                        <p class="activity-details">Connection depuis l'application mobile</p>
-                    </div>
-                </div>
-                <div class="activity-meta">
-                    <span class="activity-time">16/06/2023 à 10:12</span>
-                    <div class="activity-location">
-                        <i class="fa-solid fa-location-dot"></i>
-                        <span>Lyon, France</span>
-                    </div>
-                </div>
-            </div>
-            <div class="activity-footer">
-                <span class="activity-status status-success">Succès</span>
-            </div>
-        </li>
-    </ul>
 </div>
