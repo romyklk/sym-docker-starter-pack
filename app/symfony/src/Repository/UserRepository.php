@@ -4,6 +4,7 @@ namespace App\Repository;
 
 use App\Entity\Availability;
 use App\Entity\GroupMemberList;
+use App\Entity\Meeting;
 use App\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\Query;
@@ -201,6 +202,7 @@ class UserRepository extends ServiceEntityRepository
 
     /**
      * Récupère les disponibilités futures pour l'entité du membre connecté.
+     * Exclut les disponibilités qui ont des meetings confirmés.
      */
     public function findFutureAvailabilitiesForUserEntite(User $user): Query
     {
@@ -209,10 +211,13 @@ class UserRepository extends ServiceEntityRepository
         return $this->getEntityManager()->createQueryBuilder()
             ->select('a')
             ->from(Availability::class, 'a')
+            ->leftJoin(Meeting::class, 'm', 'WITH', 'a MEMBER OF m.availabilities AND m.status = :confirmedStatus')
             ->where('a.entite = :entite')
             ->andWhere('a.dateStart >= :now')
+            ->andWhere('m.id IS NULL')
             ->setParameter('entite', $user->getEntite())
             ->setParameter('now', $now)
+            ->setParameter('confirmedStatus', 'confirmed')
             ->orderBy('a.dateStart', 'ASC')
             ->getQuery();
     }
