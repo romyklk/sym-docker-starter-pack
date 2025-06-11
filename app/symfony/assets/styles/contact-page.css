@@ -148,6 +148,57 @@
      color: var(--text-dark);
  }
 
+    /* Style input Rafio custom*/
+        .modern-radio {
+        display: inline-flex;
+        align-items: center;
+        margin: 0.3rem 0.8rem 0.3rem 0;
+        }
+
+    .modern-radio input[type="radio"] {
+    opacity: 0;
+    position: absolute;
+    }
+
+    .modern-radio label {
+    position: relative;
+    padding-left: 1.8rem;
+    cursor: pointer;
+    font-size: 0.95rem;
+    color: #333;
+    user-select: none;
+    }
+    .modern-radio label::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 1rem;
+    width: 1rem;
+    border: 2px solid var(--purple);
+    border-radius: 50%;
+    background-color: white;
+    transition: all 0.2s ease-in-out;
+    }
+    .modern-radio input[type="radio"]:checked + label::after {
+    content: "";
+    position: absolute;
+    left: 0.32rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0.5rem;
+    height: 0.5rem;
+    background-color: var(--purple);
+    border-radius: 50%;
+    transition: all 0.2s ease-in-out;
+    }
+
+    .modern-radio label:hover::before {
+    background-color: rgba(128, 0, 128, 0.05);
+    }
+
+
  .contact-submit-btn {
      background: var(--budget-gradient-primary);
      color: white;
