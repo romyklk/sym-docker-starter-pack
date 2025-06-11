@@ -7,7 +7,7 @@ contact:
   
   # Section héro
   hero:
-    title: "Échangez avec Nos Experts en Gestion d'Église"
+    title: "Échangez avec nos experts en Gestion d'Église"
     subtitle: "Notre équipe dévouée est prête à répondre à vos questions et à fournir des solutions personnalisées adaptées aux besoins uniques de votre ministère. Contactez-nous dès aujourd'hui pour un accompagnement expert !"
   
   # Section d'informations de contact
@@ -31,7 +31,7 @@ contact:
   
   # Formulaire de contact
   form:
-    title: "Envoyez-Nous Votre Message"
+    title: "Envoyez-nous votre message"
     error_message: "Le formulaire contient des erreurs. Veuillez corriger les champs indiqués ci-dessous."
     fields:
       first_name:
@@ -58,11 +58,11 @@ contact:
         label: "Numéro de Téléphone"
         placeholder: "06 12 34 56 78 (facultatif)"
       service_type:
-        label: "Comment Pouvons-Nous Aider Votre Ministère ?"
+        label: "Comment pouvons-nous vous aider ?"
         choices:
-          church_management: "Logiciel de Gestion d'Église"
+          church_management: "Logiciel de gestion d'Église"
           book_demo: "Planifier une Démo Personnalisée"
-          other: "Autre Demande"
+          other: "Autre demande"
         error:
           blank: "Veuillez sélectionner comment nous pouvons vous aider"
       message:
