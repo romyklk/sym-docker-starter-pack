@@ -1,7 +1,6 @@
 {% extends 'emails/base_email_waitlis.html.twig' %}
 
-
-{% block title %} {{'waitlist.contact.title'|trans}} {% endblock %}
+{% block title %} {{ 'waitlist.contact.title'|trans }} {% endblock %}
 
 {% block content %}
 
@@ -9,23 +8,23 @@
       <div class="logo-wrapper">
         <img src="{{ absolute_url('assets/img/logo/192X192-5B_6FY4.png') }}" alt="Logo ChurchManager">
       </div>
-      <h1>{{'waitlist.contact.receive'|trans}} </h1>
-      <p>{{'waitlist.contact.message'|trans}} </p>
+      <h1>{{ 'waitlist.contact.receive'|trans }} </h1>
+      <p>{{ 'waitlist.contact.message'|trans }} </p>
   </div>
 
     <div class="content">
             <h3 class="hello">{{ ('app.email_greeting.' ~ greeting())|trans }} {{ firstName }} {{ lastName }}</h3>
-            <p>{{'waitlist.contact.content'|trans}} <strong class="servicesType"> {{ serviceType }} </strong> <br>  {{'waitlist.contact.thank_contact'|trans}}</p>
-            <p> {{'waitlist.contact.team_response_time'|trans}}</p>
-            
+            <p>{{ 'waitlist.contact.content'|trans }} <strong class="servicesType"> {{ serviceType }} </strong> <br>  {{ 'waitlist.contact.thank_contact'|trans }}</p>
+            <p> {{ 'waitlist.contact.team_response_time'|trans }}</p>
+
         <div class="advantages">
-            <h3> {{'waitlist.contact.features_title'|trans}} </h3>
+            <h3> {{ 'waitlist.contact.features_title'|trans }} </h3>
             <ul>
-                <li> {{'waitlist.contact.features_info'|trans}} </li>
+                <li> {{ 'waitlist.contact.features_info'|trans }} </li>
                 <div style="text-align: center;">
                     <a href="{{ demoLink|default('#') }}" class="button">Aller sur le site</a>
                 </div>
-                <div class="icone-media"> 
+                <div class="icone-media">
                     <a href="https://www.instagram.com/churchmanager.fr/"><i class="fa-brands fa-instagram"></i> </a>
                     <a href="https://www.tiktok.com/@church.manager?_t=ZN-8xAVpxWy4fO&_r=1"><i class="fa-brands fa-tiktok"></i> </a>
                     <a href="https://www.youtube.com/@ChurchManager-17"><i class="fa-brands fa-youtube"></i> </a>
@@ -33,16 +32,16 @@
                     <a href="https://www.linkedin.com/in/church-manager-364959367/"><i class="fa-brands fa-linkedin"></i> </a>
                 </div>
                 <p class="copyright">
-              © {{ 'now'|date('Y') }} {{ 'app.reset_password.copyright'|trans }} {{'waitlist.church_manager'|trans}}
+              © {{ 'now'|date('Y') }} {{ 'app.reset_password.copyright'|trans }} {{ 'waitlist.church_manager'|trans }}
             </p>
             </ul>
       </div>
 
-      <p>{{'waitlist.see_you'|trans}}<br/>{{'waitlist.team'|trans}}<strong> {{'waitlist.church_manager'|trans}}</strong></p>
+      <p>{{ 'waitlist.see_you'|trans }}<br/>{{ 'waitlist.team'|trans }}<strong> {{ 'waitlist.church_manager'|trans }}</strong></p>
     </div>
 
 {% endblock %}
 
-{% block footer  %}
+{% block footer %}
 
 {% endblock %}

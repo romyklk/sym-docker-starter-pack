@@ -1,6 +1,6 @@
 {% extends 'emails/base_email_waitlis.html.twig' %}
 
-{% block title %} {{'waitlist.contact.title'|trans}} {% endblock %}
+{% block title %} {{ 'waitlist.contact.title'|trans }} {% endblock %}
 
 {% block content %}
 
@@ -8,21 +8,21 @@
         <div class="logo-wrapper">
             <img src="{{ absolute_url('assets/img/logo/192X192-5B_6FY4.png') }}" alt="Logo ChurchManager">
         </div>
-            <h1>{{'waitlist.contact.sub_title'|trans}}</h1>
-            <p>{{'waitlist.contact.you_receive'|trans}}</p>
+            <h1>{{ 'waitlist.contact.sub_title'|trans }}</h1>
+            <p>{{ 'waitlist.contact.you_receive'|trans }}</p>
     </div>
 
-    <div class="content"> 
-        <p> {{'waitlist.contact.new_contact_request'|trans}}</p>
+    <div class="content">
+        <p> {{ 'waitlist.contact.new_contact_request'|trans }}</p>
 
         <div class="advantages">
-            <h3>{{'waitlist.contact.request'|trans}}</h3>
+            <h3>{{ 'waitlist.contact.request'|trans }}</h3>
             <ul>
-                <li><b>{{'waitlist.contact.name'|trans}} :</b> <div>{{ firstName }} {{ lastName }} </div></li>
-                <li><b>{{'waitlist.contact.email'|trans}} :</b> <div> {{ userEmail }} </div></li>
-                <li><b>{{'waitlist.contact.phone'|trans}} :</b> <div> {{ phone }}  </div></li>
-                <li><b>{{'waitlist.contact.service'|trans}} :</b> <div>  {{ serviceType }}  </div></li>
-                 <h3>{{'waitlist.contact.message_title'|trans}}</h3>
+                <li><b>{{ 'waitlist.contact.name'|trans }} :</b> <div>{{ firstName }} {{ lastName }} </div></li>
+                <li><b>{{ 'waitlist.contact.email'|trans }} :</b> <div> {{ userEmail }} </div></li>
+                <li><b>{{ 'waitlist.contact.phone'|trans }} :</b> <div> {{ phone }}  </div></li>
+                <li><b>{{ 'waitlist.contact.service'|trans }} :</b> <div>  {{ serviceType }}  </div></li>
+                 <h3>{{ 'waitlist.contact.message_title'|trans }}</h3>
                 <p class="custom-message-box"> {{ message|nl2br }} </p>
             </ul>
         </div>
