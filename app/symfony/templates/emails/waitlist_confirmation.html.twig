@@ -1,28 +1,43 @@
-{% extends 'emails/base_email.html.twig' %}
+{% extends 'emails/base_email_waitlis.html.twig' %}
 
-{% block title %}Bienvenue sur la liste d'attente de Church Manager{% endblock %}
+
+{% block title %} {{'waitlist.welcom'|trans}} {{'waitlist.church_manager'|trans}}  {% endblock %}
 
 {% block content %}
-    <div class="email-content">
-        <h2>Merci de vous être inscrit(e) à notre liste d'attente !</h2>
 
-        <p>Nous sommes ravis de vous compter parmi les premiers à découvrir Church Manager, la solution tout-en-un pour la gestion de votre église.</p>
+  <div class="header">
+      <div class="logo-wrapper">
+        <img src="{{ absolute_url('assets/img/logo/192X192-5B_6FY4.png') }}" alt="Logo ChurchManager">
+      </div>
+      <h1>{{'waitlist.welcom_to'|trans}} {{'waitlist.church_manager'|trans}}</h1>
+      <p>{{'waitlist.slogan'|trans}}</p>
+  </div>
 
-        <div class="email-benefits">
-            <h3>Vos avantages exclusifs</h3>
-            <ul>
-                {% for benefit in benefits %}
-                    <li>{{ benefit }}</li>
-                {% endfor %}
-            </ul>
-        </div>
+    <div class="content">
+        <h3 class="hello">{{ ('app.email_greeting.' ~ greeting())|trans }} {{ firstName|default('à vous') }},</h3>
+        <p>{{'waitlist.thank'|trans}} {{'waitlist.joint'|trans}}<strong>{{'waitlist.list'|trans}}</strong> {{'waitlist.testing'|trans}} <strong>{{'waitlist.church_manager'|trans}}</strong>.</p
+        <div class="coming-benefits">
+            <h3> {{'waitlist.coming_benefits_title'|trans}}</h3>
+            <div class="benefit-card"><span><i class="fa-solid fa-check"></i></span><div>{{'waitlist.early_demo'|trans}}</div></div>
+            <div class="benefit-card"><span><i class="fa-solid fa-check"></i></span><div>{{'waitlist.feedback'|trans}}</div></div>
+            <div class="benefit-card"><span><i class="fa-solid fa-check"></i></span><div>{{'waitlist.offer'|trans}}</div></div>
+      </div>
 
-        <p>Notre équipe vous contactera très prochainement pour vous proposer une démonstration personnalisée de Church Manager.</p>
+      <div class="advantages">
+        <h3>{{'waitlist.avantages'|trans}}</h3>
+        <ul>
+            <li><span>🎯</span> <div><strong>{{'waitlist.essai'|trans}}</strong> {{'waitlist.premium'|trans}}</div></li>
+            <li><span>🧑‍💼</span> <div><strong>{{'waitlist.support'|trans}}</strong> {{'waitlist.setup'|trans}}</div></li>
+            <li><span>💸</span> <div><strong>{{'waitlist.discount_percent'|trans}}</strong> {{'waitlist.discount'|trans}}</div></li>
+            <li><span>📞</span> <div><strong>{{'waitlist.team_contact'|trans}}</strong> {{'waitlist.demo_soon'|trans}}</div></li>
+        </ul>
+      </div>
 
-        <div class="email-cta">
-            <a href="{{ absolute_url(path('app_home')) }}" class="btn-primary">Découvrir Church Manager</a>
-        </div>
+      <div style="text-align: center;">
+        <a href="{{ demoLink|default('#') }}" class="button">{{'waitlist.see_offers'|trans}}</a>
+      </div>
 
-        <p class="email-footer-note">Si vous avez des questions, n'hésitez pas à nous contacter en répondant simplement à cet email.</p>
+      <p>{{'waitlist.see_you'|trans}}<br/>{{'waitlist.team'|trans}}<strong> {{'waitlist.church_manager'|trans}}</strong></p>
     </div>
+
 {% endblock %}

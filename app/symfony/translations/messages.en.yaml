@@ -1568,4 +1568,39 @@ label:
         telephone: "Phone"
         presentiel: "In-person"
         visio: "Video Conference"
-       
+# Translations for email template waitlist_confirmation.html.twig
+
+waitlist: 
+  welcom: "Welcome to the waitlist of"
+  church_manager: "Church Manager"
+  welcom_to: "Welcome to"
+  for_you: "for you"
+  slogan: "Simplify your church management. Centralize. Organize. Master it."
+  thank: "Thank you for signing up"
+  joint: "! You have officially joined the"
+  list: "waitlist"
+  testing: "to test it exclusively before launch"
+  coming_benefits_title: "What’s coming your way"
+  early_demo: "Early access to the interactive demo"
+  feedback: "Opportunity to share your feedback with us"
+  offer: "1 free month on the plan of your choice"
+  avantages: "Your exclusive benefits"
+  essai: "30-day free trial"
+  premium: "with all premium features"
+  support: "Personalized support"
+  setup: "for onboarding and setup"
+  discount: "On your subscription for the first year"
+  discount_percent: "-20%"
+  demo_soon: "very soon for a personalized demo"
+  team_contact: "Our team will contact you"
+  see_offers: "See all our plans"
+  see_you: "See you very soon,"
+  team: "The team"
+
+  admin: 
+    title: "New waitlist registration"
+    good_news: "Good news"
+    waitlist_news: "A new person has joined the waitlist for"
+    details: "Registrant’s details"
+    message: "You can contact this person to offer them a personalized demonstration"
+
