@@ -1,18 +1,27 @@
-{% extends 'emails/base_email.html.twig' %}
+{% extends 'emails/base_email_waitlis.html.twig' %}
 
-{% block title %}Nouvelle inscription à la liste d'attente{% endblock %}
+{% block title %}{% endblock %}
 
 {% block content %}
-    <div class="email-content">
-        <h2>Nouvelle inscription à la liste d'attente</h2>
-
-        <p>Une nouvelle personne s'est inscrite à la liste d'attente pour Church Manager.</p>
-
-        <div class="email-details">
-            <p><strong>Email :</strong> {{ userEmail }}</p>
-            <p><strong>Date d'inscription :</strong> {{ date|date('d/m/Y H:i') }}</p>
+  <div class="header header-admin">
+            <div class="logo-wrapper">
+              <img src="{{ absolute_url('assets/img/logo/192X192-5B_6FY4.png') }}" alt="Logo ChurchManager">
+            </div>
+            <h1>{{'waitlist.admin.good_news'|trans}}</h1>
         </div>
 
-        <p>Vous pouvez contacter cette personne pour lui proposer une démonstration personnalisée de Church Manager.</p>
+
+    <div class="content">
+        <h2 class="waitlist-new-title">{{'waitlist.admin.title'|trans}}</h2>
+
+        <p>{{'waitlist.admin.waitlist_news'|trans}} {{'waitlist.church_manager'|trans}}</p>
+
+        <div class="coming-benefits">
+            <h3 class="text-align">{{'waitlist.admin.details'|trans}}</h3>
+            <div class="benefit-card"><span>📧 </span><div> <strong> {{ userEmail }} </strong></div></div>
+            <div class="benefit-card"><span>🗓️ </span><div> <strong>{{ date|date('d/m/Y H:i') }}</strong> </div></div>
+        </div>
+
+        <p>{{'waitlist.admin.message'|trans}}</p>
     </div>
 {% endblock %}
