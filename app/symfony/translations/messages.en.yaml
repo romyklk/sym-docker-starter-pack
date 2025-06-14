@@ -1583,7 +1583,7 @@ profil:
         password_updated: "Password updated successfully"
         profile_updated: "Your profile has been updated successfully"
         picture_updated: "Profile picture updated successfully"
-        card: "summary_large_image"
+
 
 
 label:

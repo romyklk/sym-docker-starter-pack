@@ -17,6 +17,7 @@ use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\Email;
 use Symfony\Component\Validator\Constraints\NotBlank;
+use Symfony\Component\Validator\Constraints\Positive;
 use Symfony\Component\Validator\Constraints\Regex;
 
 class MeetingType extends AbstractType
@@ -25,16 +26,12 @@ class MeetingType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => Meeting::class,
-            'available_places' => 1, // Toujours 1 dans le système simplifié
-            'available_places' => null, // Nombre de places disponibles pour l'événement
             'show_number_of_people' => true, // Contrôle la visibilité du champ numberOfPeople
             'csrf_protection' => true,
             'csrf_field_name' => '_token',
             'csrf_token_id' => 'reservation_meeting_form',
         ]);
 
-        $resolver->setAllowedTypes('available_places', ['int']);
-        $resolver->setAllowedTypes('available_places', ['null', 'int']);
         $resolver->setAllowedTypes('show_number_of_people', 'bool');
     }
 
@@ -48,8 +45,8 @@ class MeetingType extends AbstractType
                     'autocomplete' => 'sex',
                 ],
                 'choices' => GenderEnum::cases(),
-                'choice_label' => fn (GenderEnum $gender) => 'label.gender.'.strtolower($gender->name),
-                'choice_value' => fn (?GenderEnum $gender) => $gender?->value,
+                'choice_label' => fn(GenderEnum $gender) => 'label.gender.' . strtolower($gender->name),
+                'choice_value' => fn(?GenderEnum $gender) => $gender?->value,
                 'translation_domain' => 'messages',
                 'expanded' => false,
                 'multiple' => false,
@@ -139,7 +136,7 @@ class MeetingType extends AbstractType
                 ],
                 'constraints' => [
                     new NotBlank([
-                        'message' => 'app.availability.form.alidation.description.required',
+                        'message' => 'app.availability.form.validation.description.required',
                     ]),
                 ],
             ]);
@@ -153,9 +150,15 @@ class MeetingType extends AbstractType
                     'class' => 'form-control',
                     'autocomplete' => 'number-of-people',
                     'min' => 1,
-                    'max' => $options['available_places'] ?: null,
                 ],
-                'constraints' => $this->getNumberOfPeopleConstraints($options['available_places']),
+                'constraints' => [
+                    new NotBlank([
+                        'message' => 'app.availability.form.validation.people.required',
+                    ]),
+                    new Positive([
+                        'message' => 'app.availability.form.validation.people.positive',
+                    ]),
+                ],
             ]);
         }
 
@@ -166,8 +169,8 @@ class MeetingType extends AbstractType
                 'autocomplete' => 'mode',
             ],
             'choices' => MeetingModeEnum::cases(),
-            'choice_label' => fn (MeetingModeEnum $mode) => 'label.mode.'.strtolower($mode->name),
-            'choice_value' => fn (?MeetingModeEnum $mode) => $mode?->value,
+            'choice_label' => fn(MeetingModeEnum $mode) => 'label.mode.' . strtolower($mode->name),
+            'choice_value' => fn(?MeetingModeEnum $mode) => $mode?->value,
             'translation_domain' => 'messages',
             'expanded' => false,
             'multiple' => false,
@@ -179,8 +182,8 @@ class MeetingType extends AbstractType
                     'autocomplete' => 'type',
                 ],
                 'choices' => MeetingTypeEnum::cases(),
-                'choice_label' => fn (MeetingTypeEnum $type) => 'label.type.'.strtolower($type->name),
-                'choice_value' => fn (?MeetingTypeEnum $type) => $type?->value,
+                'choice_label' => fn(MeetingTypeEnum $type) => 'label.type.' . strtolower($type->name),
+                'choice_value' => fn(?MeetingTypeEnum $type) => $type?->value,
                 'translation_domain' => 'messages',
                 'expanded' => false,
                 'multiple' => false,

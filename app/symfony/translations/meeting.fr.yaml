@@ -277,3 +277,11 @@ rdv:
     pending: "En attente"
     cancelled: "Annulé"
     archived: "Archivé"
+    
+    share:
+      link_copied: "Lien copié dans le presse-papiers !"
+      copy_error: "Erreur lors de la copie du lien"
+      facebook_title: "Partager sur Facebook"
+      twitter_title: "Partager sur Twitter"  
+      email_title: "Partager par email"
+      copy_link_title: "Copier le lien"

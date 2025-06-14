@@ -35,8 +35,7 @@ final class UserMeetingsController extends AbstractController
         private readonly ExceptionHandler $exceptionHandler,
         private readonly EntityManagerInterface $entityManager,
         private readonly TranslatorInterface $translator,
-    ) {
-    }
+    ) {}
 
     /**
      * Affiche les réservations de l'utilisateur.
@@ -106,7 +105,7 @@ final class UserMeetingsController extends AbstractController
 
         // Valider le token CSRF
         $this->csrfValidator->validateToken(
-            'cancel_meeting_'.$meeting->getId(),
+            'cancel_meeting_' . $meeting->getId(),
             $request->request->get('_token'),
             'profil.error.invalid_csrf_token'
         );
@@ -186,7 +185,7 @@ final class UserMeetingsController extends AbstractController
             $meeting = $this->meetingManager->initializeMeetingFromUser($meeting, $currentUser);
 
             $form = $this->createForm(MeetingType::class, $meeting, [
-                'available_places' => $availablePlaces,
+                'show_number_of_people' => false,
                 'csrf_protection' => true,
                 'csrf_field_name' => '_token',
                 'csrf_token_id' => 'reservation_meeting_form',
