@@ -16,53 +16,22 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\Email;
-use Symfony\Component\Validator\Constraints\LessThanOrEqual;
 use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\Validator\Constraints\Regex;
 
 class MeetingType extends AbstractType
 {
-    /**
-     * Génère les contraintes de validation pour le champ numberOfPeople
-     * en fonction du nombre de places disponibles.
-     *
-     * @return array<int, \Symfony\Component\Validator\Constraint>
-     */
-    private function getNumberOfPeopleConstraints(?int $availablePlaces): array
-    {
-        $constraints = [
-            new NotBlank([
-                'message' => 'app.availability.form.validation.people.required',
-            ]),
-        ];
-
-        // Ajouter la contrainte de validation pour le nombre maximum de personnes
-        // seulement si des places sont disponibles
-        if (null !== $availablePlaces && $availablePlaces > 0) {
-            $messageStart = 'app.availability.form.validation.place.max_limit_start';
-            $messageEnd = 'app.availability.form.validation.place.max_limit_end';
-            $messageNumber = '{{ compared_value }}';
-
-            $constraints[] = new LessThanOrEqual([
-                'value' => $availablePlaces,
-                'message' => $messageStart.' '.$messageNumber.' '.$messageEnd,
-            ]);
-        }
-
-        return $constraints;
-    }
-
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
             'data_class' => Meeting::class,
-            'available_places' => null, // Nombre de places disponibles pour l'événement
+            'available_places' => 1, // Toujours 1 dans le système simplifié
             'csrf_protection' => true,
             'csrf_field_name' => '_token',
             'csrf_token_id' => 'reservation_meeting_form',
         ]);
 
-        $resolver->setAllowedTypes('available_places', ['null', 'int']);
+        $resolver->setAllowedTypes('available_places', ['int']);
     }
 
     public function buildForm(FormBuilderInterface $builder, array $options): void
@@ -176,10 +145,15 @@ class MeetingType extends AbstractType
                     'placeholder' => 'app.availability.placeholder.people',
                     'class' => 'form-control',
                     'autocomplete' => 'number-of-people',
-                    'min' => 1,
-                    'max' => $options['available_places'] ?: null,
+                    'value' => 1, // Toujours 1 dans le système simplifié
+                    'readonly' => true, // Ne peut pas être modifié
                 ],
-                'constraints' => $this->getNumberOfPeopleConstraints($options['available_places']),
+                'data' => 1, // Valeur par défaut : 1 personne
+                'constraints' => [
+                    new NotBlank([
+                        'message' => 'app.availability.form.validation.people.required',
+                    ]),
+                ],
             ])
             ->add('mode', ChoiceType::class, [
                 'label' => 'app.availability.form.label.mode',

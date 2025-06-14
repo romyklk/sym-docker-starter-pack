@@ -271,3 +271,9 @@ rdv:
     slots_available: "créneaux disponibles"
     back_button: "Retour"
     book_button: "Réserver"
+    view_details: "Voir les détails"
+  status:
+    confirmed: "Confirmé"
+    pending: "En attente"
+    cancelled: "Annulé"
+    archived: "Archivé"

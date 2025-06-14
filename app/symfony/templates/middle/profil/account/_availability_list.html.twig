@@ -48,10 +48,35 @@
             </div>
 
             <div class="actions">
-                <a href="{{ path('app_middle_user_profil_event_detail', {userId: app.user.id, availabilityId: availability.id}) }}"
+                {% set userMeeting = userMeetingsIndex[availability.id] ?? null %}
+
+                {% if userMeeting %}
+                <a href="{{ path('app_middle_user_profil_account', {id: app.user.id, _fragment: 'meetings'}) }}"
+                    class="booking-status booking-status--{{ userMeeting.status.value|lower }}">
+                    <i class="fas
+                            {%- if userMeeting.status.value == 'confirmed' -%} fa-check-circle
+                            {%- elseif userMeeting.status.value == 'pending' -%} fa-clock
+                            {%- elseif userMeeting.status.value == 'cancelled' -%} fa-times-circle
+                            {%- else -%} fa-info-circle
+                            {%- endif -%}
+                        "></i>
+                    {% if userMeeting.status.value == 'confirmed' %}
+                    {{ 'rdv.status.confirmed'|trans }}
+                    {% elseif userMeeting.status.value == 'pending' %}
+                    {{ 'rdv.status.pending'|trans }}
+                    {% elseif userMeeting.status.value == 'cancelled' %}
+                    {{ 'rdv.status.cancelled'|trans }}
+                    {% else %}
+                    {{ ('rdv.status.' ~ userMeeting.status.value)|trans }}
+                    {% endif %}
+                </a>
+                {% else %}
+                {# L'utilisateur n'a pas de réservation pour cet événement #}
+                <a href="{{ path('app_middle_user_meetings_event_detail', {userId: app.user.id, availabilityId: availability.id}) }}"
                     class="book-btn">
                     <i class="fas fa-calendar-plus"></i> {{ 'rdv.detail.book_button'|trans }}
                 </a>
+                {% endif %}
             </div>
         </div>
         {% endfor %}

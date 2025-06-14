@@ -85,6 +85,11 @@ app:
         time: "Heure"
         location: "Lieu"
         agenda: "Ordre du jour"
+        form:
+            message:
+                reservation_exists: "Vous avez déjà une réservation pour cet événement."
+                event_full: "Cet événement est complet. Aucune place n'est disponible."
+                slot_taken: "Ce créneau est déjà réservé."
 
     email_greeting:
         morning: "Bonjour"
@@ -1613,5 +1618,5 @@ profil:
         reservation_cancelled: "Votre réservation a été annulée avec succès"
         password_updated: "Mot de passe mis à jour avec succès"
         profile_updated: "Votre profil a été mis à jour avec succès"
-        picture_updated: "Photo de profil mise à jour avec succès" 
-    
+        picture_updated: "Photo de profil mise à jour avec succès"
+

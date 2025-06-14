@@ -1,28 +1,28 @@
 <?php
 
-namespace App\Controller\Middle;
+namespace App\Controller\Middle\UserProfil;
 
-use App\Entity\User;
 use App\Entity\Meeting;
+use App\Entity\User;
 use App\Entity\Worship;
-use App\Form\MeetingType;
 use App\Form\AddMemberType;
-use App\Manager\MeetingManager;
+use App\Form\MeetingType;
 use App\Form\ProfilePasswordType;
+use App\Manager\MeetingManager;
 use App\Manager\UserProfilManager;
 use App\Repository\WorshipRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bridge\Doctrine\Attribute\MapEntity;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\FormInterface;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Bridge\Doctrine\Attribute\MapEntity;
-use Symfony\Component\HttpFoundation\JsonResponse;
-use Symfony\Contracts\Translation\TranslatorInterface;
-use Symfony\Component\Security\Http\Attribute\IsGranted;
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
+use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Core\Exception\AccessDeniedException;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 #[Route('middle/user/profil/{_locale}', name: 'app_middle_user_profil_', requirements: ['_locale' => 'fr|en'], defaults: ['_locale' => 'fr'])]
 #[IsGranted('VIEW_ENTITE')]
@@ -56,7 +56,7 @@ final class UserProfilController extends AbstractController
     /**
      * Vérifie que l'utilisateur connecté a le droit d'accéder aux données d'un autre utilisateur.
      *
-     * @throws AccessDeniedException 
+     * @throws AccessDeniedException
      */
     private function checkUserAccess(User $currentUser, int $userId, string $errorMessage): void
     {
@@ -104,7 +104,7 @@ final class UserProfilController extends AbstractController
 
     /**
      * Valide un token CSRF et gère l'erreur de manière centralisée.
-     * 
+     *
      * @throws AccessDeniedException Si le token CSRF est invalide
      */
     private function validateCsrfToken(string $tokenId, string $tokenValue, string $errorMessage): void
@@ -130,7 +130,7 @@ final class UserProfilController extends AbstractController
     private function handleException(\Exception $e, string $userFriendlyMessage, string $redirectRoute = 'app_middle_user_profil_account'): Response
     {
         $this->addFlash('error', $this->translator->trans($userFriendlyMessage));
-        
+
         return $this->redirectToRoute($redirectRoute);
     }
 
@@ -139,8 +139,7 @@ final class UserProfilController extends AbstractController
      */
     private function handleError(\Exception $e, string $userFriendlyMessage): void
     {
-
-        $this->addFlash('error', $this->translator->trans($userFriendlyMessage) . ': ' . $e->getMessage());
+        $this->addFlash('error', $this->translator->trans($userFriendlyMessage).': '.$e->getMessage());
     }
 
     #[Route('/account', name: 'account', methods: ['GET', 'POST'])]
@@ -177,7 +176,7 @@ final class UserProfilController extends AbstractController
     public function userMeetings(#[MapEntity] ?User $user = null): Response
     {
         $currentUser = $this->getAuthenticatedUser();
-        
+
         $this->checkUserEntityAccess($currentUser, $user, 'profil.error.no_access_to_reservations');
 
         try {
@@ -262,7 +261,7 @@ final class UserProfilController extends AbstractController
             }
 
             $currentUser = $this->getAuthenticatedUser();
-            
+
             // Vérifier que l'utilisateur ne peut supprimer que son propre compte
             $this->checkUserEntityAccess($currentUser, $user, 'profil.error.unauthorized_account_deletion');
 
@@ -434,7 +433,7 @@ final class UserProfilController extends AbstractController
         $meeting = $this->meetingManager->initializeMeetingFromUser($meeting, $currentUser);
 
         $form = $this->createForm(MeetingType::class, $meeting, [
-            'available_places' => $availablePlaces,
+            'available_places' => 1, // Toujours 1 dans le nouveau système simplifié
             'csrf_protection' => true,
             'csrf_field_name' => '_token',
             'csrf_token_id' => 'reservation_meeting_form',
@@ -508,12 +507,15 @@ final class UserProfilController extends AbstractController
         // Récupérer toutes les disponibilités futures de l'entité
         $allAvailabilities = $this->userProfilManager->getUserEntiteFutureAvailabilities($currentUser);
 
-        // Filtrer les disponibilités pour ne garder que celles du responsable demandé
+        // Filtrer les disponibilités pour ne garder que celles du responsable demandé ET qui sont disponibles
         $responsableAvailabilities = [];
         foreach ($allAvailabilities as $availability) {
             $availResponsableName = $this->userProfilManager->getResponsableName($availability);
             if ($availResponsableName === urldecode($responsableName)) {
-                $responsableAvailabilities[] = $availability;
+                // Dans le nouveau système : vérifier que le créneau est libre (pas de rendez-vous actif)
+                if ($this->meetingManager->isSlotAvailable($availability)) {
+                    $responsableAvailabilities[] = $availability;
+                }
             }
         }
 
@@ -525,6 +527,7 @@ final class UserProfilController extends AbstractController
             'member' => $currentUser,
             'responsableName' => urldecode($responsableName),
             'availabilities' => $responsableAvailabilities,
+            'userMeetingsIndex' => $this->meetingManager->getUserMeetingsIndexedByAvailabilityId($currentUser),
         ]);
     }
 }

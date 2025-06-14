@@ -270,3 +270,9 @@ rdv:
     slots_available: "available slots"
     back_button: "Back"
     book_button: "Book"
+    view_details: "View details"
+  status:
+    confirmed: "Confirmed"
+    pending: "Pending"
+    cancelled: "Cancelled"
+    archived: "Archived"

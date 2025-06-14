@@ -55,6 +55,11 @@ app:
         time: "Time"
         location: "Location"
         agenda: "Agenda"
+        form:
+            message:
+                reservation_exists: "You already have a reservation for this event."
+                event_full: "This event is full. No places are available."
+                slot_taken: "This slot is already booked."
 
 
     email_greeting:
@@ -1577,5 +1582,4 @@ profil:
         reservation_cancelled: "Your reservation has been cancelled successfully"
         password_updated: "Password updated successfully"
         profile_updated: "Your profile has been updated successfully"
-        picture_updated: "Profile picture updated successfully" 
-    
+        picture_updated: "Profile picture updated successfully"

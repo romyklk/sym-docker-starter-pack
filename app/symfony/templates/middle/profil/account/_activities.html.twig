@@ -76,7 +76,7 @@
 
                         {% for responsableName, groupData in groupedAvailabilities %}
                         {% set totalAvailableSlots = groupData.availableSlots %}
-                        {% set activityStatus = totalAvailableSlots > 0 ? 'available' : 'past' %}
+                        {% set activityStatus = 'available' %}
 
                         <tr class="activity-row" data-status="{{ activityStatus }}"
                             data-name="{{ responsableName|lower }}" data-slots="{{ totalAvailableSlots }}"
@@ -85,10 +85,8 @@
 
                             <!-- Colonne Responsable -->
                             <td class="activity-name-cell">
-                                {% if totalAvailableSlots > 0 %}
                                 <a href="{{ path('app_middle_user_profil_responsible_availabilities', {responsableName: responsableName|url_encode}) }}"
                                     class="td-link">
-                                    {% endif %}
                                     <div class="activity-name-wrapper">
                                         <div class="activity-avatar-small">
                                             {{ responsableName|first|upper }}
@@ -97,35 +95,26 @@
                                             <div class="activity-name">{{ responsableName }}</div>
                                         </div>
                                     </div>
-                                    {% if totalAvailableSlots > 0 %}
                                 </a>
-                                {% endif %}
                             </td>
 
                             <!-- Colonne Créneaux -->
                             <td class="slots-cell">
-                                {% if totalAvailableSlots > 0 %}
                                 <a href="{{ path('app_middle_user_profil_responsible_availabilities', {responsableName: responsableName|url_encode}) }}"
                                     class="td-link">
-                                    {% endif %}
                                     <div class="slots-wrapper">
-                                        <div
-                                            class="slots-count {{ totalAvailableSlots > 0 ? 'available' : 'unavailable' }}">
+                                        <div class="slots-count available">
                                             {{ totalAvailableSlots }}
                                         </div>
                                     </div>
-                                    {% if totalAvailableSlots > 0 %}
                                 </a>
-                                {% endif %}
                             </td>
 
                             <!-- Colonne Prochain disponible -->
                             <td class="date-cell">
-                                {% if totalAvailableSlots > 0 %}
                                 <a href="{{ path('app_middle_user_profil_responsible_availabilities', {responsableName: responsableName|url_encode}) }}"
                                     class="td-link">
-                                    {% endif %}
-                                    {% if groupData.nextDate and totalAvailableSlots > 0 %}
+                                    {% if groupData.nextDate %}
                                     <div class="date-wrapper">
                                         <div class="date-value">
                                             {{ groupData.nextDate|date('d/m/Y') }}
@@ -141,9 +130,7 @@
                                         {{ 'rdv.activities.table.no_upcoming'|trans }}
                                     </span>
                                     {% endif %}
-                                    {% if totalAvailableSlots > 0 %}
                                 </a>
-                                {% endif %}
                             </td>
                         </tr>
                         {% endfor %}

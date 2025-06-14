@@ -132,6 +132,7 @@ class MeetingManager extends BaseManager
 
     /**
      * Calcule le nombre de places réservées pour un événement.
+     * Dans le nouveau système : retourne 1 si le créneau est occupé, 0 sinon.
      */
     public function countReservedPlacesForAvailability(Availability $availability): int
     {
@@ -139,36 +140,37 @@ class MeetingManager extends BaseManager
     }
 
     /**
-     * Calcule le nombre de places disponibles pour un événement.
+     * Vérifie si un créneau est disponible pour une nouvelle réservation.
+     * Logique simplifiée : 1 créneau = 1 rendez-vous maximum.
      */
-    public function calculateAvailablePlaces(Availability $availability): ?int
+    public function isSlotAvailable(Availability $availability): bool
     {
-        $maxPlaces = $availability->getMaxMeeting();
+        // Un créneau est disponible s'il n'y a aucun rendez-vous actif (confirmé ou en attente)
+        return 0 === $this->countReservedPlacesForAvailability($availability);
+    }
 
-        if (null === $maxPlaces) {
-            return null;
-        }
-        $reservedPlaces = $this->countReservedPlacesForAvailability($availability);
-
-        if ($reservedPlaces > $maxPlaces) {
-            $reservedPlaces = $maxPlaces;
-        }
-
-        return max(0, $maxPlaces - $reservedPlaces);
+    /**
+     * Calcule le nombre de places disponibles pour un événement.
+     * Logique simplifiée : retourne 1 si disponible, 0 si occupé.
+     */
+    public function calculateAvailablePlaces(Availability $availability): int
+    {
+        return $this->isSlotAvailable($availability) ? 1 : 0;
     }
 
     /**
      * Détermine si le formulaire de réservation doit être affiché.
+     * Logique simplifiée : 1 créneau = 1 rendez-vous maximum.
      */
     public function shouldShowReservationForm(User $user, Availability $availability): bool
     {
+        // Si l'utilisateur a déjà une réservation active, ne pas afficher le formulaire
         if ($this->hasUserReservationForAvailability($user, $availability)) {
             return false;
         }
 
-        $availablePlaces = $this->calculateAvailablePlaces($availability);
-
-        return null === $availablePlaces || $availablePlaces > 0;
+        // Si le créneau est libre, afficher le formulaire
+        return $this->isSlotAvailable($availability);
     }
 
     /**
@@ -186,15 +188,12 @@ class MeetingManager extends BaseManager
             ];
         }
 
-        // Calculer le nombre de places disponibles
-        $availablePlaces = $this->calculateAvailablePlaces($availability);
-
-        // Afficher un message si l'événement est complet
-        if (null !== $availablePlaces && $availablePlaces <= 0) {
+        // Vérifier si le créneau est occupé
+        if (!$this->isSlotAvailable($availability)) {
             return [
                 'type' => 'danger',
-                'content' => 'app.meeting.form.message.event_full',
-                // Message de base : Cet événement est complet. Aucune place n\'est disponible.
+                'content' => 'app.meeting.form.message.slot_taken',
+                // Message de base : Ce créneau est déjà réservé.
             ];
         }
 
@@ -224,27 +223,33 @@ class MeetingManager extends BaseManager
     }
 
     /**
-     * Annule une réservation.
-     * Si l'événement n'est pas encore terminé, met à jour le nombre de places disponibles.
+     * Crée un index des meetings de l'utilisateur indexés par availability ID.
+     * Optimise l'affichage en évitant les double boucles dans les templates.
+     *
+     * @return array<int, Meeting> Index des meetings par availability ID
      */
-    public function cancelMeeting(Meeting $meeting): void
+    public function getUserMeetingsIndexedByAvailabilityId(User $user): array
     {
-        $numberOfPeople = $meeting->getNumberOfPeople() ?: 0;
+        $userMeetings = $this->getUserMeetings($user);
+        $index = [];
 
-        $meeting->setStatus(MeetingStatusEnum::CANCELED);
-        $this->entityManager->persist($meeting);
-
-        $now = new \DateTimeImmutable();
-        foreach ($meeting->getAvailabilities() as $availability) {
-            if ($availability->getDateEnd() > $now) {
-                $currentMaxMeeting = $availability->getMaxMeeting();
-                if (null !== $currentMaxMeeting) {
-                    $availability->setMaxMeeting($currentMaxMeeting + $numberOfPeople);
-                    $this->entityManager->persist($availability);
-                }
+        foreach ($userMeetings as $meeting) {
+            foreach ($meeting->getAvailabilities() as $availability) {
+                $index[$availability->getId()] = $meeting;
             }
         }
 
+        return $index;
+    }
+
+    /**
+     * Annule une réservation.
+     * Logique simplifiée : pas besoin de gérer le nombre de places car 1 créneau = 1 rendez-vous.
+     */
+    public function cancelMeeting(Meeting $meeting): void
+    {
+        $meeting->setStatus(MeetingStatusEnum::CANCELED);
+        $this->entityManager->persist($meeting);
         $this->entityManager->flush();
 
         // Dispatch du message pour l'envoi d'email
@@ -252,7 +257,7 @@ class MeetingManager extends BaseManager
         $this->messageBus->dispatch($meetingMessage);
 
         $this->flashMessageService->addFlashMessage('success', 'app.meeting.flashMessage.cancelledByUser');
-        // Votre réservation a été annulée avec succès. Les places ont été libérées pour d\'autres participants.
+        // Votre réservation a été annulée avec succès. Le créneau est maintenant disponible pour d'autres participants.
     }
 
     /**

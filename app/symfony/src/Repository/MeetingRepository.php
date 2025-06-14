@@ -108,7 +108,9 @@ class MeetingRepository extends ServiceEntityRepository
     }
 
     /**
-     * Compte le nombre de personnes inscrites à un événement (availability).
+     * Compte le nombre de rendez-vous actifs pour un événement (availability).
+     * Dans le système simplifié : retourne 1 si occupé, 0 si libre.
+     * Ne compte que les meetings confirmés uniquement.
      */
     public function countPeopleByAvailability(Availability $availability): int
     {
@@ -117,30 +119,22 @@ class MeetingRepository extends ServiceEntityRepository
                 ->select('COUNT(m.id)')
                 ->innerJoin('m.availabilities', 'av')
                 ->where('av.id = :availabilityId')
+                ->andWhere('m.status = :confirmedStatus')
                 ->setParameter('availabilityId', $availability->getId())
+                ->setParameter('confirmedStatus', MeetingStatusEnum::CONFIRMED)
                 ->getQuery()
                 ->getSingleScalarResult();
 
-            if (0 == $count) {
-                return 0;
-            }
-
-            $sum = $this->createQueryBuilder('m')
-                ->select('SUM(m.numberOfPeople)')
-                ->innerJoin('m.availabilities', 'av')
-                ->where('av.id = :availabilityId')
-                ->setParameter('availabilityId', $availability->getId())
-                ->getQuery()
-                ->getSingleScalarResult();
-
-            return $sum ? (int) $sum : 0;
+            // Dans le système simplifié : retourne 1 si il y a au moins un rendez-vous confirmé, 0 sinon
+            return $count > 0 ? 1 : 0;
         } catch (\Exception $e) {
             return 0;
         }
     }
 
     /**
-     * Vérifie si un utilisateur a déjà une réservation pour un événement spécifique.
+     * Vérifie si un utilisateur a déjà une réservation active pour un événement spécifique.
+     * Considère les réservations confirmées ET en attente pour éviter les doublons.
      */
     public function hasUserReservationForAvailability(User $user, Availability $availability): bool
     {
@@ -150,8 +144,10 @@ class MeetingRepository extends ServiceEntityRepository
                 ->innerJoin('m.availabilities', 'a')
                 ->where('a.id = :availabilityId')
                 ->andWhere('m.member = :userId')
+                ->andWhere('m.status IN (:validStatuses)')
                 ->setParameter('availabilityId', $availability->getId())
                 ->setParameter('userId', $user->getId())
+                ->setParameter('validStatuses', [MeetingStatusEnum::CONFIRMED, MeetingStatusEnum::PENDING])
                 ->getQuery()
                 ->getSingleScalarResult();
 
@@ -162,7 +158,8 @@ class MeetingRepository extends ServiceEntityRepository
     }
 
     /**
-     * Récupère le meeting d'un utilisateur pour une disponibilité spécifique.
+     * Récupère le meeting actif d'un utilisateur pour une disponibilité spécifique.
+     * Retourne les meetings confirmés et en attente pour gestion utilisateur.
      */
     public function getUserMeetingForAvailability(User $user, Availability $availability): ?Meeting
     {
@@ -170,8 +167,10 @@ class MeetingRepository extends ServiceEntityRepository
             ->innerJoin('m.availabilities', 'a')
             ->where('a.id = :availabilityId')
             ->andWhere('m.member = :userId')
+            ->andWhere('m.status IN (:validStatuses)')
             ->setParameter('availabilityId', $availability->getId())
             ->setParameter('userId', $user->getId())
+            ->setParameter('validStatuses', [MeetingStatusEnum::CONFIRMED, MeetingStatusEnum::PENDING])
             ->getQuery()
             ->getOneOrNullResult();
     }
