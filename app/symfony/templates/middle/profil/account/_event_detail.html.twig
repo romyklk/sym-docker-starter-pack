@@ -217,7 +217,7 @@
 
                     {# Cas 4: Si la date de début est antérieure à aujourd'hui mais la date de fin est postérieure #}
                     {% elseif availability.dateStart and availability.dateStart < date() and availability.dateEnd and
-                        availability.dateEnd> date() %}
+                        availability.dateEnd > date() %}
                         <a href="#reservation-section"
                             class="btn dashboard__profil-event__btn dashboard__profil-event__btn--warning"
                             style="background-color: {{ availability.color }}; color: white;">
@@ -488,11 +488,11 @@
             }
 
             // Afficher une confirmation
-            showToast('{{ "app.availability.share.link_copied"|trans }}', 'success');
+            showToast('{{ 'app.availability.share.link_copied'|trans }}', 'success');
 
         } catch (err) {
             console.error('Erreur lors de la copie:', err);
-            showToast('{{ "app.availability.share.copy_error"|trans }}', 'error');
+            showToast('{{ 'app.availability.share.copy_error'|trans }}', 'error');
         }
     }
 

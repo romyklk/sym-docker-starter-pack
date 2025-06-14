@@ -35,7 +35,8 @@ final class UserProfilController extends AbstractController
         private readonly MeetingManager $meetingManager,
         private readonly WorshipRepository $worshipRepository,
         private readonly TranslatorInterface $translator,
-    ) {}
+    ) {
+    }
 
     /**
      * Récupère l'utilisateur authentifié et vérifie qu'il s'agit bien d'une instance User.
@@ -138,7 +139,7 @@ final class UserProfilController extends AbstractController
      */
     private function handleError(\Exception $e, string $userFriendlyMessage): void
     {
-        $this->addFlash('error', $this->translator->trans($userFriendlyMessage) . ': ' . $e->getMessage());
+        $this->addFlash('error', $this->translator->trans($userFriendlyMessage).': '.$e->getMessage());
     }
 
     #[Route('/account', name: 'account', methods: ['GET', 'POST'])]
@@ -204,7 +205,7 @@ final class UserProfilController extends AbstractController
             throw new AccessDeniedException($this->translator->trans('profil.error.no_access_to_reservation'));
         }
 
-        $this->validateCsrfToken('cancel_meeting_' . $meeting->getId(), $request->request->get('_token'), 'profil.error.invalid_csrf_token');
+        $this->validateCsrfToken('cancel_meeting_'.$meeting->getId(), $request->request->get('_token'), 'profil.error.invalid_csrf_token');
 
         if (!$this->meetingManager->canCancelMeeting($meeting)) {
             $this->addFlash('danger', $this->translator->trans('profil.error.cannot_cancel_reservation'));
@@ -343,7 +344,7 @@ final class UserProfilController extends AbstractController
                 'imageUrl' => $imageUrl,
             ]);
         } catch (\Exception $e) {
-            $this->addFlash('error', $this->translator->trans('profil.error.general_error') . ': ' . $e->getMessage());
+            $this->addFlash('error', $this->translator->trans('profil.error.general_error').': '.$e->getMessage());
 
             return new JsonResponse([
                 'success' => false,

@@ -26,7 +26,7 @@ class ShareExtension extends AbstractExtension
             $params['quote'] = $title;
         }
 
-        return 'https://www.facebook.com/sharer/sharer.php?' . http_build_query($params);
+        return 'https://www.facebook.com/sharer/sharer.php?'.http_build_query($params);
     }
 
     public function shareTwitterUrl(string $url, string $text = ''): string
@@ -39,7 +39,7 @@ class ShareExtension extends AbstractExtension
             $params['text'] = $text;
         }
 
-        return 'https://twitter.com/intent/tweet?' . http_build_query($params);
+        return 'https://twitter.com/intent/tweet?'.http_build_query($params);
     }
 
     public function shareEmailUrl(string $subject, string $body): string
@@ -49,6 +49,6 @@ class ShareExtension extends AbstractExtension
             'body' => $body,
         ];
 
-        return 'mailto:?' . http_build_query($params);
+        return 'mailto:?'.http_build_query($params);
     }
 }
