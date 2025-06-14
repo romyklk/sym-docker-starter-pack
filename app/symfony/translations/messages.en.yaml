@@ -1555,7 +1555,7 @@ seo:
             description: "Simplify your church management with Church Manager. A complete solution for managing members, events, donations and more."
             type: "website"
         twitter:
-            card: "summary_large_image" 
+            card: "summary_large_image"
 
 
 profil:
@@ -1583,7 +1583,6 @@ profil:
         password_updated: "Password updated successfully"
         profile_updated: "Your profile has been updated successfully"
         picture_updated: "Profile picture updated successfully"
-
 
 
 label:

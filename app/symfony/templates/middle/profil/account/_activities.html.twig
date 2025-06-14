@@ -96,8 +96,7 @@
 
                             <!-- Colonne Responsable -->
                             <td class="activity-name-cell">
-                                <a href="{{ path('app_middle_user_profil_responsible_availabilities', {responsableName: responsableName|url_encode}) }}"
-                                    class="td-link">
+                                <a href="{{ path('app_middle_user_profil_responsible_availabilities', {responsableName: responsableName|url_encode}) }}" class="td-link">
                                     <div class="activity-name-wrapper">
                                         <div class="activity-avatar-small">
                                             {{ responsableName|first|upper }}
@@ -111,8 +110,7 @@
 
                             <!-- Colonne Créneaux -->
                             <td class="slots-cell">
-                                <a href="{{ path('app_middle_user_profil_responsible_availabilities', {responsableName: responsableName|url_encode}) }}"
-                                    class="td-link">
+                                <a href="{{ path('app_middle_user_profil_responsible_availabilities', {responsableName: responsableName|url_encode}) }}" class="td-link">
                                     <div class="slots-wrapper">
                                         <div class="slots-count available">
                                             {{ totalAvailableSlots }}
@@ -123,8 +121,7 @@
 
                             <!-- Colonne Prochain disponible -->
                             <td class="date-cell">
-                                <a href="{{ path('app_middle_user_profil_responsible_availabilities', {responsableName: responsableName|url_encode}) }}"
-                                    class="td-link">
+                                <a href="{{ path('app_middle_user_profil_responsible_availabilities', {responsableName: responsableName|url_encode}) }}" class="td-link">
                                     {% if groupData.nextDate %}
                                     <div class="date-wrapper">
                                         <div class="date-value">
@@ -169,7 +166,6 @@
                 <div class="empty-description">
                     {{ 'rdv.activities.empty_state.description'|trans }}
                 </div>
-
             </div>
             {% endif %}
         </div>
