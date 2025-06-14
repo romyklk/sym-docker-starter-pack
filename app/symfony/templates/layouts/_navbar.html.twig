@@ -63,7 +63,7 @@ rel="stylesheet" href="{{ asset('styles/navbar.css') }}">
                 <!-- Bouton Login -->
 
                 <!-- Bouton d'action principal -->
-                    <a href="{{ path('app_login') }}" class="navbar-float__cta"> <i class="fas fa-sign-in-alt"></i>
+                    <a href="{{ path('app_login') }}" class="navbar-float__cta d-none"> <i class="fas fa-sign-in-alt"></i>
                     {{ 'app.navbar.login'|trans }}</a>
 
             {% endif %}
@@ -90,7 +90,7 @@ rel="stylesheet" href="{{ asset('styles/navbar.css') }}">
                 {{ 'app.navbar.contact'|trans }}
             </a>
 
-            <div class="navbar-float__mobile-actions">
+            <div class="navbar-float__mobile-actions d-none">
                 {% if not app.user %}
 
                     <a href="{{ path('app_login') }}" class="navbar-float__mobile-cta"><i class="fas fa-sign-in-alt"></i> {{ 'app.navbar.login'|trans }}</a>
