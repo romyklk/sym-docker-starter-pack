@@ -170,6 +170,16 @@
         font-size: 0.95rem;
     }
 }
+@media screen and (max-width: 489px){
+        .home__hero-cta .btn-primary, .home__hero-cta .btn-primary, .home__hero-cta .btn-outline-primary{
+            height: 50px;
+            width: 90%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+    }
 
 .text-rough-wrapper {
     position: relative;
@@ -953,6 +963,7 @@
         font-size: 0.8rem;
     }
 }
+
 
 
 /* ABOUT SECTION - REFACTORED HERO COMPACT MINIMALISTE */
@@ -2501,6 +2512,43 @@
     transition: all 0.3s ease;
     padding: 0.5rem;
 }
+    .service-member{
+        background-color: rgba(170, 0, 255, 0.233);
+    }
+    .service-member i{
+        color: rgb(170, 0, 255);
+    }
+    .service-events{
+        background-color: rgba(25, 0, 255, 0.233);
+    }
+    .service-events i{
+        color: rgb(25, 0, 255);
+    }
+    .service-money{
+        background-color: rgba(3, 194, 9, 0.292);
+    }
+    .service-money i{
+        color: rgb(3, 194, 9);
+    }
+    .service-ia{
+        background-color: rgba(1, 216, 249, 0.292);
+    }
+    .service-ia i{
+        color: rgb(1, 216, 249);
+    }
+    .service-analyze{
+        background-color: rgba(249, 79, 1, 0.292);
+    }
+    .service-analyze i{
+        color: rgb(249, 79, 1);
+    }
+     .service-communication{
+        background-color: rgba(249, 199, 1, 0.292);
+    }
+    .service-communication i{
+        color: rgb(249, 199, 1);
+    }
+    
 
 @media (max-width: 768px) {
     .home__services-card {
@@ -2545,7 +2593,7 @@
 }
 
 .service-icon {
-    font-size: 2.5rem;
+    font-size: 1.5rem;
     color: white;
     transition: transform 0.3s ease;
 }

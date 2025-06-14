@@ -725,7 +725,7 @@
 }
 
 /* Git Terminal responsive */
-.git-terminal {
+.timeline-terminal {
     background: rgba(255, 255, 255, 0.95);
     border: 1px solid rgba(148, 163, 184, 0.3);
     border-radius: 12px;
@@ -734,7 +734,7 @@
     backdrop-filter: blur(20px);
 }
 
-.git-terminal__header {
+.timeline-terminal__header {
     background: rgba(248, 250, 252, 0.9);
     padding: clamp(0.8rem, 2vw, 1rem) clamp(1rem, 2.5vw, 1.5rem);
     display: flex;
@@ -743,30 +743,30 @@
     border-bottom: 1px solid rgba(148, 163, 184, 0.2);
 }
 
-.git-terminal__dots {
+.timeline-terminal__dots {
     display: flex;
     gap: 0.5rem;
 }
 
-.git-terminal__dot {
+.timeline-terminal__dot {
     width: 12px;
     height: 12px;
     border-radius: 50%;
 }
 
-.git-terminal__dot--red {
+.timeline-terminal__dot--red {
     background: #ff5f56;
 }
 
-.git-terminal__dot--yellow {
+.timeline-terminal__dot--yellow {
     background: #ffbd2e;
 }
 
-.git-terminal__dot--green {
+.timeline-terminal__dot--green {
     background: #27ca3f;
 }
 
-.git-terminal__title {
+.timeline-terminal__title {
     color: #475569;
     font-family: 'Monaco', 'Menlo', monospace;
     font-size: clamp(0.75rem, 1.4vw, 0.85rem);
@@ -774,26 +774,26 @@
 }
 
 /* Git Content responsive */
-.git-content {
+.timeline-content {
     padding: clamp(1rem, 3vw, 2rem);
     font-family: 'Monaco', 'Menlo', monospace;
     font-size: clamp(0.75rem, 1.4vw, 0.85rem);
     line-height: 1.6;
 }
 
-.git-command {
+.timeline-command {
     color: #7c3aed;
     margin-bottom: 1rem;
     text-align: center;
 }
 
-.git-command::before {
+.timeline-command::before {
     content: '$ ';
     color: #10b981;
 }
 
 /* Git commits responsive */
-.git-commits {
+.timeline-commits {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: var(--spacing-gap-medium);
@@ -802,7 +802,7 @@
     padding: 0 var(--spacing-container-padding);
 }
 
-.git-commit {
+.timeline-commit {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -812,12 +812,12 @@
     transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.git-commit.animate-in {
+.timeline-commit.animate-in {
     opacity: 1;
     transform: translateY(0);
 }
 
-.git-commit-hash {
+.timeline-commit-hash {
     width: clamp(40px, 8vw, 50px);
     height: clamp(40px, 8vw, 50px);
     border-radius: 50%;
@@ -833,7 +833,7 @@
     overflow: hidden;
 }
 
-.git-commit-hash::before {
+.timeline-commit-hash::before {
     content: '';
     position: absolute;
     top: -50%;
@@ -845,36 +845,36 @@
     transition: transform 0.8s ease;
 }
 
-.git-commit.animate-in .git-commit-hash::before {
+.timeline-commit.animate-in .timeline-commit-hash::before {
     transform: translateX(100%) rotate(45deg);
 }
 
-.git-commit:nth-child(1) .git-commit-hash {
+.timeline-commit:nth-child(1) .timeline-commit-hash {
     background: #7c3aed;
     color: white;
     box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.3);
 }
 
-.git-commit:nth-child(2) .git-commit-hash {
+.timeline-commit:nth-child(2) .timeline-commit-hash {
     background: #06b6d4;
     color: white;
     box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.3);
 }
 
-.git-commit:nth-child(3) .git-commit-hash {
+.timeline-commit:nth-child(3) .timeline-commit-hash {
     background: #10b981;
     color: white;
     box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.3);
 }
 
-.git-commit:nth-child(4) .git-commit-hash {
+.timeline-commit:nth-child(4) .timeline-commit-hash {
     background: #f59e0b;
     color: #0d1117;
     box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.3);
     animation: pulse-current 2s ease-in-out infinite;
 }
 
-.git-commit-content {
+.timeline-commit-content {
     background: rgba(255, 255, 255, 0.95);
     border: 1px solid rgba(148, 163, 184, 0.25);
     border-radius: 16px;
@@ -888,13 +888,13 @@
     backdrop-filter: blur(10px);
 }
 
-.git-commit-content:hover {
+.timeline-commit-content:hover {
     border-color: #6366f1;
     transform: translateY(-8px);
     box-shadow: 0 12px 35px rgba(99, 102, 241, 0.15);
 }
 
-.git-commit-meta {
+.timeline-commit-meta {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -905,7 +905,7 @@
     gap: 0.5rem;
 }
 
-.git-commit-year {
+.timeline-commit-year {
     background: linear-gradient(135deg, #7c3aed, #06b6d4);
     color: white;
     padding: 0.25rem 0.75rem;
@@ -915,14 +915,14 @@
     text-transform: uppercase;
 }
 
-.git-commit-author {
+.timeline-commit-author {
     color: #64748b;
     font-size: clamp(0.65rem, 1.1vw, 0.7rem);
 }
 
 
 
-.git-commit-title {
+.timeline-commit-title {
     color: #1e293b;
     font-size: clamp(0.9rem, 1.6vw, 1rem);
     font-weight: 700;
@@ -932,7 +932,7 @@
     flex-shrink: 0;
 }
 
-.git-commit-message {
+.timeline-commit-message {
     color: #64748b;
     line-height: 1.5;
     margin-bottom: 1rem;
@@ -942,45 +942,45 @@
 
 /* Mobile responsive pour Story */
 @media (max-width: 425px) {
-    .git-commits {
+    .timeline-commits {
         grid-template-columns: 1fr;
         gap: 1.5rem;
         padding: 0 1rem;
     }
 
-    .git-commit-hash {
+    .timeline-commit-hash {
         width: 40px;
         height: 40px;
         font-size: 0.75rem;
         margin-bottom: 1rem;
     }
 
-    .git-commit-content {
+    .timeline-commit-content {
         height: auto;
         min-height: 300px;
         padding: 1.25rem;
     }
 
-    .git-commit-title {
+    .timeline-commit-title {
         font-size: 0.9rem;
         line-height: 1.2;
     }
 
-    .git-commit-message {
+    .timeline-commit-message {
         font-size: 0.8rem;
         -webkit-line-clamp: 3;
     }
 
-    .git-commit-year {
+    .timeline-commit-year {
         font-size: 0.65rem;
         padding: 0.2rem 0.5rem;
     }
 
-    .git-commit-author {
+    .timeline-commit-author {
         font-size: 0.65rem;
     }
 
-    .git-commit-meta {
+    .timeline-commit-meta {
         flex-direction: column;
         align-items: flex-start;
         gap: 0.75rem;
@@ -988,12 +988,12 @@
 }
 
 @media (max-width: 768px) and (min-width: 426px) {
-    .git-commits {
+    .timeline-commits {
         grid-template-columns: repeat(2, 1fr);
         gap: 1.75rem;
     }
 
-    .git-commit-content {
+    .timeline-commit-content {
         height: auto;
         min-height: 350px;
     }
@@ -1205,19 +1205,19 @@
 }
 
 /* Animation d'entrée séquentielle pour horizontal */
-.git-commit:nth-child(1) {
+.timeline-commit:nth-child(1) {
     transition-delay: 0.2s;
 }
 
-.git-commit:nth-child(2) {
+.timeline-commit:nth-child(2) {
     transition-delay: 0.4s;
 }
 
-.git-commit:nth-child(3) {
+.timeline-commit:nth-child(3) {
     transition-delay: 0.6s;
 }
 
-.git-commit:nth-child(4) {
+.timeline-commit:nth-child(4) {
     transition-delay: 0.8s;
 }
 

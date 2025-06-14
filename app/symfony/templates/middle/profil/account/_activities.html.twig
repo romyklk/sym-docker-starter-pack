@@ -56,6 +56,15 @@
 
         <div class="activities-content">
             {% if groupedAvailabilities is defined and groupedAvailabilities|length > 0 %}
+            {# Compter les responsables avec des créneaux disponibles #}
+            {% set availableCount = 0 %}
+            {% for responsableName, groupData in groupedAvailabilities %}
+                {% if groupData.availableSlots > 0 %}
+                    {% set availableCount = availableCount + 1 %}
+                {% endif %}
+            {% endfor %}
+
+            {% if availableCount > 0 %}
             <div class="activities-table-container">
                 <table class="activities-table">
                     <thead>
@@ -78,6 +87,8 @@
                         {% set totalAvailableSlots = groupData.availableSlots %}
                         {% set activityStatus = 'available' %}
 
+                        {# Afficher seulement les lignes avec des créneaux disponibles #}
+                        {% if totalAvailableSlots > 0 %}
                         <tr class="activity-row" data-status="{{ activityStatus }}"
                             data-name="{{ responsableName|lower }}" data-slots="{{ totalAvailableSlots }}"
                             data-date="{{ groupData.nextDate ? groupData.nextDate|date('Y-m-d') : '9999-12-31' }}"
@@ -133,10 +144,22 @@
                                 </a>
                             </td>
                         </tr>
+                        {% endif %}
                         {% endfor %}
                     </tbody>
                 </table>
             </div>
+            {% else %}
+            <div class="empty-state">
+                <div class="empty-icon">
+                    <i class="fas fa-calendar-times"></i>
+                </div>
+                <div class="empty-title">{{ 'rdv.activities.empty_state.title'|trans }}</div>
+                <div class="empty-description">
+                    {{ 'rdv.activities.empty_state.description'|trans }}
+                </div>
+            </div>
+            {% endif %}
             {% else %}
             <div class="empty-state">
                 <div class="empty-icon">

@@ -813,3 +813,6 @@ DASHBOARD
 .form-control{
     padding: 0 1rem !important;
 }
+#waitlist_email{
+    padding: 13px !important;
+}

@@ -87,7 +87,7 @@ class MeetingManager extends BaseManager
     public function create(Meeting $meeting): void
     {
         $meeting->setStatus(MeetingStatusEnum::PENDING);
-
+        $meeting->setNumberOfPeople(1); // Par défaut, on initialise à 1 personne
         $this->entityManager->persist($meeting);
         $this->entityManager->flush();
 

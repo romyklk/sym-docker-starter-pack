@@ -434,6 +434,7 @@ final class UserProfilController extends AbstractController
 
         $form = $this->createForm(MeetingType::class, $meeting, [
             'available_places' => 1, // Toujours 1 dans le nouveau système simplifié
+            'show_number_of_people' => false,
             'csrf_protection' => true,
             'csrf_field_name' => '_token',
             'csrf_token_id' => 'reservation_meeting_form',

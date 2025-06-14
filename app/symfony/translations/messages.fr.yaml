@@ -1594,29 +1594,70 @@ seo:
         twitter:
             card: "summary_large_image"
 
-profil:
-    error:
-        user_not_authenticated: "Utilisateur non authentifié"
-        user_not_connected: "Utilisateur non connecté"
-        user_not_found: "Utilisateur non trouvé"
-        no_access_to_reservations: "Vous n'avez pas accès aux réservations de cet utilisateur"
-        loading_reservations_error: "Une erreur est survenue lors du chargement de vos réservations"
-        cancel_reservation_unauthorized: "Vous n'avez pas l'autorisation d'annuler cette réservation"
-        no_access_to_reservation: "Vous n'avez pas accès à cette réservation"
-        invalid_csrf_token: "Token CSRF invalide"
-        cannot_cancel_reservation: "Cette réservation ne peut pas être annulée"
-        password_update_error: "Une erreur est survenue lors de la mise à jour du mot de passe"
-        account_deletion_error: "Une erreur est survenue lors de la suppression du compte"
-        profile_update_error: "Une erreur est survenue lors de la mise à jour du profil"
-        general_error: "Une erreur est survenue"
-        no_access_to_event: "Vous n'avez pas l'autorisation de voir cet événement"
-        event_not_found: "Événement non trouvé ou vous n'avez pas les permissions nécessaires"
-        worship_not_found: "Le culte demandé n'existe pas"
-        no_access_to_worship: "Vous n'avez pas accès à ce culte"
-        no_availabilities_for_responsible: "Aucune disponibilité trouvée pour ce responsable"
-    success:
-        reservation_cancelled: "Votre réservation a été annulée avec succès"
-        password_updated: "Mot de passe mis à jour avec succès"
-        profile_updated: "Votre profil a été mis à jour avec succès"
-        picture_updated: "Photo de profil mise à jour avec succès"
+label:
+    type:
+        mariage: "Mariage"
+        spirituel: "Spirituel"
+        confession: "Confession"
+        temoignage: "Témoignage"
+        dons: "Dons"
+        personnel: "Personnel"
+        familiale: "Familiale"
+        couple: "Couple"
+    
+    mode: 
+        telephone: "Téléphone"
+        presentiel: "Présentiel"
+        visio: "Visioconférence"
 
+# Traductions pour template email waitlist_confirmation.html.twig
+
+waitlist: 
+    welcom: "Bienvenue sur la liste d'attente de"
+    church_manager: "Church Manager"
+    welcom_to: "Bienvenue sur"
+    for_you: "à vous"
+    slogan: "Simplifiez la gestion de votre église. Centralisez. Organisez. Maîtrisez."
+    thank: "Merci pour votre inscription "
+    joint: "!  Vous avez officiellement rejoint la "
+    list: "liste d’attente"
+    testing: "pour tester en avant-première"
+    coming_benefits_title: "Ce qui vous attend"
+    early_demo: "Accès anticipé à la démo interactive"
+    feedback: "Possibilité de nous partager vos retours"
+    offer: "1 mois offert sur la formule de votre choix"
+    avantages: "Vos avantages exclusifs"
+    essai: "30 jours d’essai gratuit"
+    premium: "avec toutes les fonctionnalités premium"
+    support: "Accompagnement personnalisé"
+    setup: "pour la mise en place"
+    discount: "Sur votre abonnement la première année"
+    discount_percent: "-20%"
+    demo_soon: "très prochainement pour une démonstration personnalisée"
+    team_contact: "Notre équipe vous contactera"
+    see_offers: "Voir toutes nos offres"
+    see_you: "À très bientôt,"
+    team: "L’équipe"
+
+    admin: 
+        title: "Nouvelle inscription à la liste d'attente"
+        good_news: "Bonne nouvelle"
+        waitlist_news: "Une nouvelle personne s'est inscrite à la liste d'attente pour "
+        details: "Détails de l'inscrit"
+        message: "Vous pouvez contacter cette personne pour lui proposer une démonstration personnalisée"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+       
