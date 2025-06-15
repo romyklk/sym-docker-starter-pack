@@ -2,6 +2,7 @@
 
 namespace App\Form;
 
+use App\Entity\Contact;
 use Karser\Recaptcha3Bundle\Form\Recaptcha3Type;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
@@ -18,6 +19,23 @@ use Symfony\Component\Validator\Constraints\NotBlank;
 
 class ContactType extends AbstractType
 {
+    public function configureOptions(OptionsResolver $resolver): void
+    {
+        $resolver->setDefaults([
+            'data_class' => Contact::class,
+            'translation_domain' => 'contact',
+            'choice_translation_domain' => 'contact',
+            'validation_translation_domain' => 'contact',
+            'csrf_protection' => true,
+            'csrf_field_name' => '_token',
+            'csrf_token_id' => 'contact_form',
+            'attr' => [
+                'class' => 'contact-form',
+                'novalidate' => 'novalidate',
+            ],
+        ]);
+    }
+
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
@@ -75,7 +93,7 @@ class ContactType extends AbstractType
                     ]),
                 ],
             ])
-            ->add('phone', TextType::class, [
+            ->add('number', TextType::class, [
                 'label' => 'contact.form.fields.phone.label',
                 'translation_domain' => 'contact',
                 'required' => false,
@@ -123,7 +141,7 @@ class ContactType extends AbstractType
                     ]),
                 ],
             ])
-            ->add('privacyConsent', CheckboxType::class, [
+            ->add('privacyAccepted', CheckboxType::class, [
                 'label' => 'contact.form.fields.privacy.label',
                 'translation_domain' => 'contact',
                 'label_html' => true,
@@ -146,22 +164,5 @@ class ContactType extends AbstractType
                 'mapped' => false,
             ])
         ;
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'data_class' => null,
-            'translation_domain' => 'contact',
-            'choice_translation_domain' => 'contact',
-            'validation_translation_domain' => 'contact',
-            'csrf_protection' => true,
-            'csrf_field_name' => '_token',
-            'csrf_token_id' => 'contact_form',
-            'attr' => [
-                'class' => 'contact-form',
-                'novalidate' => 'novalidate',
-            ],
-        ]);
     }
 }

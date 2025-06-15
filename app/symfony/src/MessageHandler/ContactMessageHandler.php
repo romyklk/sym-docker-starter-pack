@@ -40,7 +40,7 @@ final class ContactMessageHandler
                 'firstName' => $message->getFirstName(),
                 'lastName' => $message->getLastName(),
                 'userEmail' => $message->getEmail(),
-                'phone' => $message->getPhone(),
+                'phone' => $message->getNumber(),
                 'serviceType' => $message->getServiceType(),
                 'message' => $message->getMessage(),
             ]
