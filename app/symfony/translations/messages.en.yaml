@@ -1634,6 +1634,28 @@ waitlist:
   see_you: "See you very soon,"
   team: "The team"
 
+  contact: 
+    title: "New Contact Request"
+    sub_title: "New Message"
+    message: "We are carefully reviewing your request."
+    message_reason_received: "We have received your message regarding the following reason:"
+    thank_contact: "Thank you for contacting us."
+    team_response_time: "Our team will review your request and get back to you as soon as possible, usually within 24 business hours."
+    features_title: "In the meantime"
+    features_info: "If you'd like to explore our features, feel free to visit our website or check out our documentation. You can also reach us via our social media channels below and stay informed of our latest updates."
+    go_site: "Visit the Website"
+    new_contact_request: "A new contact request has been submitted via the website's contact form."
+    new_messge: "New Message!"
+    you_receive: "You have received a new message"
+    request: "Request Details"
+    service: "Service"
+    phone: "Phone"
+    message_title: "Message"
+    email: "Email"
+    name: "Name"
+    receive: "Message successfully received!"
+    content: "We have received your message regarding the following reason:"
+
   admin: 
     title: "New waitlist registration"
     good_news: "Good news"

@@ -1645,6 +1645,28 @@ waitlist:
     see_you: "À très bientôt,"
     team: "L’équipe"
 
+    contact: 
+        title: "Nouvelle demande de contact"
+        sub_title: "Nouveau message"
+        message: "Nous examinons attentivement votre demande."
+        message_reason_received: "Nous avons bien reçu votre message concernant le motif suivant: "
+        thank_contact: "Nous vous remercions de nous avoir contactés."
+        team_response_time: "Notre équipe va étudier votre demande et vous répondra dans les plus brefs délais, généralement sous 24 heures ouvrées."
+        features_title: "En attendant"
+        features_info: "Si vous souhaitez découvrir nos fonctionnalités, n’hésitez pas à visiter notre site ou à consulter notre documentation. Vous pouvez également nous joindre via nos réseaux sociaux ci-dessous et rester informé(e) de nos actualités."
+        go_site: "Aller sur le site"
+        new_contact_request: "Une nouvelle demande de contact a été soumise via le formulaire de contact du site web."
+        new_messge: "Nouveau message !"
+        you_receive: "Vous avez reçu un nouveau message"
+        request: " Détails de la demande"
+        service: "Service"
+        phone: "Téléphone"
+        message_title: "Message"
+        email: "Email"
+        name: "Nom"
+        receive: "Message bien reçu !"
+        content: "Nous avons bien reçu votre message concernant le motif suivant:"
+
     admin: 
         title: "Nouvelle inscription à la liste d'attente"
         good_news: "Bonne nouvelle"

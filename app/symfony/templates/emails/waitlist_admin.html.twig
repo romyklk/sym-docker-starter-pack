@@ -4,22 +4,23 @@
 
 {% block content %}
   <div class="header header-admin">
-            <div class="logo-wrapper">
-              <img src="{{ absolute_url('assets/img/logo/192X192-5B_6FY4.png') }}" alt="Logo ChurchManager">
-            </div>
+        <div class="logo-wrapper">
+             <img src="{{ absolute_url('assets/img/logo/192X192-5B_6FY4.png') }}" alt="Logo ChurchManager">
+         </div>
             <h1>{{ 'waitlist.admin.good_news'|trans }}</h1>
-        </div>
+    </div>
 
-    <div class="content">
-        <h2 class="waitlist-new-title">{{ 'waitlist.admin.title'|trans }}</h2>
+        <div class="content">
+            <h2 class="waitlist-new-title">{{ 'waitlist.admin.title'|trans }}</h2>
 
-        <p>{{ 'waitlist.admin.waitlist_news'|trans }} {{ 'waitlist.church_manager'|trans }}</p>
+            <p>{{ 'waitlist.admin.waitlist_news'|trans }} {{ 'waitlist.church_manager'|trans }}</p>
 
-        <div class="coming-benefits">
-            <h3 class="text-align">{{ 'waitlist.admin.details'|trans }}</h3>
-            <div class="benefit-card"><span>📧 </span><div> <strong> {{ userEmail }} </strong></div></div>
-            <div class="benefit-card"><span>🗓️ </span><div> <strong>{{ date|date('d/m/Y H:i') }}</strong> </div></div>
-        </div>
+            <div class="coming-benefits">
+                <h3 class="text-align">{{ 'waitlist.admin.details'|trans }}</h3>
+                <div class="benefit-card"><span>📧 </span><div> <strong> {{ userEmail }} </strong></div></div>
+                <div class="benefit-card"><span>🗓️ </span><div> <strong>{{ date|date('d/m/Y H:i') }}</strong> </div></div>
+            </div>
+
 
         <p>{{ 'waitlist.admin.message'|trans }}</p>
     </div>
