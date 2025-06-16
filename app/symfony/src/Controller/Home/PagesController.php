@@ -13,7 +13,7 @@ final class PagesController extends AbstractController
     {
     }
 
-    #[Route('/privacy', name: 'app_privacy')]
+    #[Route('/privacy/{_locale}', name: 'app_privacy')]
     public function privacy(): Response
     {
         return $this->render('pages/content.html.twig', [
@@ -23,7 +23,7 @@ final class PagesController extends AbstractController
         ]);
     }
 
-    #[Route('/terms', name: 'app_terms')]
+    #[Route('/terms/{_locale}', name: 'app_terms')]
     public function terms(): Response
     {
         return $this->render('pages/terms.html.twig', [
@@ -33,7 +33,7 @@ final class PagesController extends AbstractController
         ]);
     }
 
-    #[Route('/legal', name: 'app_legal')]
+    #[Route('/legal/{_locale}', name: 'app_legal')]
     public function legal(): Response
     {
         return $this->render('pages/legal_notice.html.twig', [
@@ -43,7 +43,7 @@ final class PagesController extends AbstractController
         ]);
     }
 
-    #[Route('/about', name: 'app_about')]
+    #[Route('/about/{_locale}', name: 'app_about')]
     public function about(): Response
     {
         return $this->render('about/about.html.twig');

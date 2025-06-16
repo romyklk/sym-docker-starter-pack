@@ -164,15 +164,15 @@
                                     </div>
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            {{ form_label(form.phone, 'contact.form.fields.phone.label'|trans, {label_attr: {class: 'form-label'}})
+                                            {{ form_label(form.number, 'contact.form.fields.phone.label'|trans, {label_attr: {class: 'form-label'}})
                                                                                                                                                                                                                                                             }}
-                                            {{ form_widget(form.phone, {attr: {
-                                     class: 'form-control' ~ (not form.phone.vars.valid ? ' is-invalid' : ''),
+                                            {{ form_widget(form.number, {attr: {
+                                     class: 'form-control' ~ (not form.number.vars.valid ? ' is-invalid' : ''),
                                      placeholder: 'contact.form.fields.phone.placeholder'|trans,
                                      }}) }}
-                                            {% if not form.phone.vars.valid %}
+                                            {% if not form.number.vars.valid %}
                                                 <div class="invalid-feedback d-block">
-                                                    {{ form_errors(form.phone) }}
+                                                    {{ form_errors(form.number) }}
                                                 </div>
                                             {% endif %}
                                         </div>
@@ -214,12 +214,12 @@
 
                                 <!-- Case à cocher RGPD -->
                                 <div class="form-check mt-3 mb-1">
-                                    {{ form_widget(form.privacyConsent, {attr: {class: 'gdpr-checkbox' ~ (not form.privacyConsent.vars.valid ? ' is-invalid' : '')}}) }}
-                                    {{ form_label(form.privacyConsent, 'contact.form.fields.privacy.label'|trans|raw, {label_attr: {class: 'gdpr-label'}}) }}
+                                    {{ form_widget(form.privacyAccepted, {attr: {class: 'gdpr-checkbox' ~ (not form.privacyAccepted.vars.valid ? ' is-invalid' : '')}}) }}
+                                    {{ form_label(form.privacyAccepted, 'contact.form.fields.privacy.label'|trans|raw, {label_attr: {class: 'gdpr-label'}}) }}
                                 </div>
-                                {% if not form.privacyConsent.vars.valid %}
+                                {% if not form.privacyAccepted.vars.valid %}
                                     <div class="invalid-feedback d-block mb-3 text-danger gdpr-error">
-                                        {{ form_errors(form.privacyConsent) }}
+                                        {{ form_errors(form.privacyAccepted) }}
                                     </div>
                                 {% endif %}
 

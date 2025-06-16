@@ -3,10 +3,6 @@
 
 {% block title %}{{ 'app.availability.tab_component.title_meeting'|trans }}{% endblock %}
 
-{#
-    NB:
-    Ce sera la nouvelle façon de gérer les styles  afin de limiter les casses dans le app. et permettre que le style soit chargé uniquement quand on sera sur la page . Je ferai pareil pour les autres pages.
-#}
 {% block stylesheets %}
 {{ parent() }}
 <link rel="stylesheet" href="{{ asset('styles/meeting-list.css') }}">
@@ -22,23 +18,23 @@
             <div class="meetings-dashboard__filter">
                 <div class="meetings-dashboard__filter-pills">
                     <a href="{{ path('app_middle_meeting_list', {status: 'all'}) }}"
-                       class="meetings-dashboard__filter-pill {{ currentFilter == 'all' ? 'active' : '' }}">
+                        class="meetings-dashboard__filter-pill {{ currentFilter == 'all' ? 'active' : '' }}">
                         {{ 'app.availability.filter.all'|trans }}
                     </a>
                     <a href="{{ path('app_middle_meeting_list', {status: 'confirmed'}) }}"
-                       class="meetings-dashboard__filter-pill {{ currentFilter == 'confirmed' ? 'active' : '' }}">
+                        class="meetings-dashboard__filter-pill {{ currentFilter == 'confirmed' ? 'active' : '' }}">
                         {{ 'app.availability.meeting_content.button.meeting_confirmed'|trans }}
                     </a>
                     <a href="{{ path('app_middle_meeting_list', {status: 'pending'}) }}"
-                       class="meetings-dashboard__filter-pill {{ currentFilter == 'pending' ? 'active' : '' }}">
+                        class="meetings-dashboard__filter-pill {{ currentFilter == 'pending' ? 'active' : '' }}">
                         {{ 'app.availability.meeting_content.button.pending'|trans }}
                     </a>
                     <a href="{{ path('app_middle_meeting_list', {status: 'archived'}) }}"
-                       class="meetings-dashboard__filter-pill {{ currentFilter == 'archived' ? 'active' : '' }}">
+                        class="meetings-dashboard__filter-pill {{ currentFilter == 'archived' ? 'active' : '' }}">
                         {{ 'app.availability.meeting_content.button.meeting_archived'|trans }}
                     </a>
                     <a href="{{ path('app_middle_meeting_list', {status: 'canceled'}) }}"
-                       class="meetings-dashboard__filter-pill {{ currentFilter == 'canceled' ? 'active' : '' }}">
+                        class="meetings-dashboard__filter-pill {{ currentFilter == 'canceled' ? 'active' : '' }}">
                         {{ 'app.availability.meeting_content.button.meeting_canceled'|trans }}
                     </a>
                 </div>
@@ -80,7 +76,7 @@
                 <div class="meeting-card__info">
                     <div class="meeting-card__info-item">
                         <i class="fas fa-users"></i>
-                        <span>{{ meeting.numberOfPeople }} {{ 'app.availability.common.participants'|trans }}</span>
+                        <span>1 {{ 'app.availability.common.participants'|trans }}</span>
                     </div>
                     <div class="meeting-card__info-item">
                         <i class="fas fa-clock"></i>

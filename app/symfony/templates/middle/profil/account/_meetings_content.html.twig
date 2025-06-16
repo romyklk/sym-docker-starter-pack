@@ -4,15 +4,15 @@
         <div class="d-flex justify-content-between align-items-center flex-wrap mb-3">
             <div class="dashboard__filter-pills" data-controller="filter-tabs">
                 <button class="dashboard__filter-pill active" data-filter="all" data-action="filter-tabs#filter">
-                {{ 'app.availability.meeting_content.button.all'|trans }}</button>
+                    {{ 'app.availability.meeting_content.button.all'|trans }}</button>
                 <button class="dashboard__filter-pill" data-filter="pending" data-action="filter-tabs#filter">
-                {{ 'app.availability.meeting_content.button.pending'|trans }}</button>
+                    {{ 'app.availability.meeting_content.button.pending'|trans }}</button>
                 <button class="dashboard__filter-pill" data-filter="confirmed" data-action="filter-tabs#filter">
-                {{ 'app.availability.meeting_content.button.confirmed'|trans }}</button>
+                    {{ 'app.availability.meeting_content.button.confirmed'|trans }}</button>
                 <button class="dashboard__filter-pill" data-filter="archived" data-action="filter-tabs#filter">
-                {{ 'app.availability.meeting_content.button.archived'|trans }}</button>
+                    {{ 'app.availability.meeting_content.button.archived'|trans }}</button>
                 <button class="dashboard__filter-pill" data-filter="canceled" data-action="filter-tabs#filter">
-               {{ 'app.availability.meeting_content.button.canceled'|trans }}</button>
+                    {{ 'app.availability.meeting_content.button.canceled'|trans }}</button>
             </div>
         </div>
     </div>
@@ -196,9 +196,8 @@
                         {% endif %}
 
                         <div class="dashboard__meeting-popover-row">
-                            <i class="fas fa-users"></i>
-                            {{ meeting.numberOfPeople }}
-                            {{ 'meeting.people'|trans }}
+                            <i class="fas fa-calendar"></i>
+                            1 créneau réservé
                         </div>
 
                         {% if meeting.availabilities|length > 0 %}

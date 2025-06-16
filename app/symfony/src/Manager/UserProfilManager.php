@@ -162,6 +162,7 @@ class UserProfilManager
 
     /**
      * Récupère les disponibilités futures groupées par responsable avec statistiques.
+     * Filtre automatiquement les responsables qui n'ont aucun créneau disponible.
      *
      * @return array<string, array{
      *   responsable: string,
@@ -188,9 +189,15 @@ class UserProfilManager
 
             $this->addAvailabilityToGroup($grouped[$responsableName], $availability);
         }
-        ksort($grouped);
 
-        return $grouped;
+        // Filtrer les responsables qui n'ont aucun créneau disponible
+        $filtered = array_filter($grouped, function ($groupData) {
+            return $groupData['availableSlots'] > 0;
+        });
+
+        ksort($filtered);
+
+        return $filtered;
     }
 
     public function getResponsableName(Availability $availability): string
@@ -241,19 +248,17 @@ class UserProfilManager
 
     /**
      * Calcule le nombre de créneaux disponibles pour une disponibilité.
+     * Logique simplifiée : 1 créneau = 1 rendez-vous maximum.
      *
-     * @return int Le nombre de créneaux disponibles (toujours >= 0)
+     * @return int Le nombre de créneaux disponibles (0 ou 1)
      */
     private function calculateAvailableSlots(Availability $availability): int
     {
-        $maxSlots = $availability->getMaxMeeting();
-        $reservedSlots = $this->meetingManager->countReservedPlacesForAvailability($availability);
+        // Vérifier s'il y a déjà un rendez-vous actif (confirmé ou en attente) pour ce créneau
+        $hasActiveAppointment = $this->meetingManager->countReservedPlacesForAvailability($availability) > 0;
 
-        return match ($maxSlots) {
-            null => 1,
-            0 => 1,
-            default => max(0, $maxSlots - $reservedSlots), // Calcul normal
-        };
+        // 1 créneau = 1 rendez-vous maximum
+        return $hasActiveAppointment ? 0 : 1;
     }
 
     /**

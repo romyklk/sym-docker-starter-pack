@@ -13,7 +13,7 @@
     background-image:
         radial-gradient(rgba(158, 109, 224, 0.1) 2px, transparent 2px);
     background-size: 30px 30px;
-    opacity: 0.6;
+    opacity: 1;
     z-index: 0;
 }
 
@@ -864,6 +864,7 @@
 @media(max-width: 991px) {
     .home__hero-section {
         padding: 4rem 0 6rem;
+        margin-top: 80px;
     }
 
     .home__hero-content {
@@ -897,6 +898,7 @@
 @media(max-width: 768px) {
     .home__hero-section {
         padding: 3rem 0 5rem;
+        margin-top: 90px; 
     }
 
     .home__hero-visual {
@@ -929,6 +931,11 @@
 }
 
 @media(max-width: 576px) {
+    .home__hero-section {
+        margin-top: 100px; 
+        padding: 2.5rem 0 4rem;
+    }
+
     .home__hero-tech {
         height: 350px;
     }

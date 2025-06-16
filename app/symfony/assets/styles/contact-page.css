@@ -238,28 +238,53 @@
  }
 
  /* Styles RGPD */
- .gdpr-checkbox {
-     width: 18px;
-     height: 18px;
-     margin-right: 0.5rem;
-     cursor: pointer;
- }
+        .gdpr-checkbox {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            margin-right: 0.5rem;
+            border: 2px solid var(--purple);
+            border-radius: 4px;
+            background-color: white;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s ease-in-out;
+            bottom: 3px
+        }
 
- .gdpr-label {
-     font-size: 0.875rem;
-     color: var(--text-dark);
-     cursor: pointer;
- }
+        .gdpr-checkbox:checked {
+            background-color: var(--purple);
+            border-color: var(--purple);
+        }
 
- .gdpr-label a {
-     color: var(--purple);
-     text-decoration: underline;
-     transition: var(--transition);
- }
+        .gdpr-checkbox:checked::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -52%);
+            font-size: 12px;
+            color: white;
+            font-weight: bold;
+        }
 
- .gdpr-label a:hover {
-     color: var(--purple-dark);
- }
+
+        .gdpr-label {
+            font-size: 0.875rem;
+            color: var(--text-dark);
+            cursor: pointer;
+        }
+
+        .gdpr-label a {
+            color: var(--purple);
+            text-decoration: underline;
+            transition: var(--transition);
+        }
+
+        .gdpr-label a:hover {
+            color: var(--purple-dark);
+        }
 
  .form-check {
      display: flex;

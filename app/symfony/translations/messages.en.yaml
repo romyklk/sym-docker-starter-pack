@@ -37,6 +37,11 @@ footer:
         terms_of_use: "Terms of Use"
         legal_notice: "Legal Notice"
     all_rights_reserved: "All rights reserved."
+    support:
+        title: "Support"
+        faq: "FAQ"
+        contact: "Contact"
+        documentation: "Documentation"
 
 app:
     common: 
@@ -55,6 +60,11 @@ app:
         time: "Time"
         location: "Location"
         agenda: "Agenda"
+        form:
+            message:
+                reservation_exists: "You already have a reservation for this event."
+                event_full: "This event is full. No places are available."
+                slot_taken: "This slot is already booked."
 
 
     email_greeting:
@@ -1553,6 +1563,33 @@ seo:
             card: "summary_large_image"
 
 
+profil:
+    error:
+        user_not_authenticated: "User not authenticated"
+        user_not_connected: "User not connected"
+        user_not_found: "User not found"
+        no_access_to_reservations: "You do not have access to this user's reservations"
+        loading_reservations_error: "An error occurred while loading your reservations"
+        cancel_reservation_unauthorized: "You are not authorized to cancel this reservation"
+        no_access_to_reservation: "You do not have access to this reservation"
+        invalid_csrf_token: "Invalid CSRF token"
+        cannot_cancel_reservation: "This reservation cannot be cancelled"
+        password_update_error: "An error occurred while updating the password"
+        account_deletion_error: "An error occurred while deleting the account"
+        profile_update_error: "An error occurred while updating the profile"
+        general_error: "An error occurred"
+        no_access_to_event: "You are not authorized to view this event"
+        event_not_found: "Event not found or you do not have the necessary permissions"
+        worship_not_found: "The requested worship service does not exist"
+        no_access_to_worship: "You do not have access to this worship service"
+        no_availabilities_for_responsible: "No availabilities found for this responsible person"
+    success:
+        reservation_cancelled: "Your reservation has been cancelled successfully"
+        password_updated: "Password updated successfully"
+        profile_updated: "Your profile has been updated successfully"
+        picture_updated: "Profile picture updated successfully"
+
+
 label:
     type:
         mariage: "Marriage"
@@ -1596,6 +1633,28 @@ waitlist:
   see_offers: "See all our plans"
   see_you: "See you very soon,"
   team: "The team"
+
+  contact: 
+    title: "New Contact Request"
+    sub_title: "New Message"
+    message: "We are carefully reviewing your request."
+    message_reason_received: "We have received your message regarding the following reason:"
+    thank_contact: "Thank you for contacting us."
+    team_response_time: "Our team will review your request and get back to you as soon as possible, usually within 24 business hours."
+    features_title: "In the meantime"
+    features_info: "If you'd like to explore our features, feel free to visit our website or check out our documentation. You can also reach us via our social media channels below and stay informed of our latest updates."
+    go_site: "Visit the Website"
+    new_contact_request: "A new contact request has been submitted via the website's contact form."
+    new_messge: "New Message!"
+    you_receive: "You have received a new message"
+    request: "Request Details"
+    service: "Service"
+    phone: "Phone"
+    message_title: "Message"
+    email: "Email"
+    name: "Name"
+    receive: "Message successfully received!"
+    content: "We have received your message regarding the following reason:"
 
   admin: 
     title: "New waitlist registration"
