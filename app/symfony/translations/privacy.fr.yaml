@@ -243,7 +243,7 @@ app:
     email: "- Adresse e-mail de contact principale"
     referent: "- Personne(s) de contact / administrateur principal"
     capacuty: "- Nombre approximatif de membres"
-    church_extend: - Église principale ou église d’extension"
+    church_extend: "- Église principale ou église d’extension"
     general_condition: "- Acceptation des conditions d’utilisation et politique de confidentialité"
     another: "« Nous pouvons également collecter d'autres informations pertinentes auprès des églises, lorsque cela est nécessaire pour améliorer nos services, personnaliser l'expérience utilisateur, et faciliter la gestion des membres, des activités et des structures internes. Ces informations sont toujours demandées dans un cadre transparent et proportionné, dans le seul but de mieux répondre aux besoins spécifiques de chaque église. »"
   

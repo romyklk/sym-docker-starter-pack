@@ -16,54 +16,22 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\Email;
-use Symfony\Component\Validator\Constraints\LessThanOrEqual;
 use Symfony\Component\Validator\Constraints\NotBlank;
+use Symfony\Component\Validator\Constraints\Positive;
 use Symfony\Component\Validator\Constraints\Regex;
 
 class MeetingType extends AbstractType
 {
-    /**
-     * Génère les contraintes de validation pour le champ numberOfPeople
-     * en fonction du nombre de places disponibles.
-     *
-     * @return array<int, \Symfony\Component\Validator\Constraint>
-     */
-    private function getNumberOfPeopleConstraints(?int $availablePlaces): array
-    {
-        $constraints = [
-            new NotBlank([
-                'message' => 'app.availability.form.validation.people.required',
-            ]),
-        ];
-
-        // Ajouter la contrainte de validation pour le nombre maximum de personnes
-        // seulement si des places sont disponibles
-        if (null !== $availablePlaces && $availablePlaces > 0) {
-            $messageStart = 'app.availability.form.validation.place.max_limit_start';
-            $messageEnd = 'app.availability.form.validation.place.max_limit_end';
-            $messageNumber = '{{ compared_value }}';
-
-            $constraints[] = new LessThanOrEqual([
-                'value' => $availablePlaces,
-                'message' => $messageStart.' '.$messageNumber.' '.$messageEnd,
-            ]);
-        }
-
-        return $constraints;
-    }
-
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
             'data_class' => Meeting::class,
-            'available_places' => null, // Nombre de places disponibles pour l'événement
             'show_number_of_people' => true, // Contrôle la visibilité du champ numberOfPeople
             'csrf_protection' => true,
             'csrf_field_name' => '_token',
             'csrf_token_id' => 'reservation_meeting_form',
         ]);
 
-        $resolver->setAllowedTypes('available_places', ['null', 'int']);
         $resolver->setAllowedTypes('show_number_of_people', 'bool');
     }
 
@@ -168,7 +136,7 @@ class MeetingType extends AbstractType
                 ],
                 'constraints' => [
                     new NotBlank([
-                        'message' => 'app.availability.form.alidation.description.required',
+                        'message' => 'app.availability.form.validation.description.required',
                     ]),
                 ],
             ]);
@@ -182,9 +150,15 @@ class MeetingType extends AbstractType
                     'class' => 'form-control',
                     'autocomplete' => 'number-of-people',
                     'min' => 1,
-                    'max' => $options['available_places'] ?: null,
                 ],
-                'constraints' => $this->getNumberOfPeopleConstraints($options['available_places']),
+                'constraints' => [
+                    new NotBlank([
+                        'message' => 'app.availability.form.validation.people.required',
+                    ]),
+                    new Positive([
+                        'message' => 'app.availability.form.validation.people.positive',
+                    ]),
+                ],
             ]);
         }
 

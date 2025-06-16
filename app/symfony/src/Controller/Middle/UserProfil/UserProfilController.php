@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Controller\Middle;
+namespace App\Controller\Middle\UserProfil;
 
 use App\Entity\Meeting;
 use App\Entity\User;
@@ -14,6 +14,7 @@ use App\Repository\WorshipRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -21,6 +22,7 @@ use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 #[Route('middle/user/profil/{_locale}', name: 'app_middle_user_profil_', requirements: ['_locale' => 'fr|en'], defaults: ['_locale' => 'fr'])]
 #[IsGranted('VIEW_ENTITE')]
@@ -32,16 +34,118 @@ final class UserProfilController extends AbstractController
         private readonly UserProfilManager $userProfilManager,
         private readonly MeetingManager $meetingManager,
         private readonly WorshipRepository $worshipRepository,
+        private readonly TranslatorInterface $translator,
     ) {
+    }
+
+    /**
+     * Récupère l'utilisateur authentifié et vérifie qu'il s'agit bien d'une instance User.
+     *
+     * @throws AccessDeniedException
+     */
+    private function getAuthenticatedUser(): User
+    {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            throw new AccessDeniedException($this->translator->trans('profil.error.user_not_authenticated'));
+        }
+
+        return $currentUser;
+    }
+
+    /**
+     * Vérifie que l'utilisateur connecté a le droit d'accéder aux données d'un autre utilisateur.
+     *
+     * @throws AccessDeniedException
+     */
+    private function checkUserAccess(User $currentUser, int $userId, string $errorMessage): void
+    {
+        if ($userId !== $currentUser->getId()) {
+            throw new AccessDeniedException($this->translator->trans($errorMessage));
+        }
+    }
+
+    /**
+     * Vérifie que l'utilisateur connecté a le droit d'accéder aux données d'un autre utilisateur via l'entité User.
+     *
+     * @throws AccessDeniedException
+     */
+    private function checkUserEntityAccess(User $currentUser, User $targetUser, string $errorMessage): void
+    {
+        if ($targetUser->getId() !== $currentUser->getId()) {
+            throw new AccessDeniedException($this->translator->trans($errorMessage));
+        }
+    }
+
+    /**
+     * Crée un formulaire de changement de mot de passe avec la configuration commune.
+     */
+    private function createPasswordForm(): FormInterface
+    {
+        return $this->createForm(ProfilePasswordType::class, null, [
+            'csrf_protection' => true,
+            'csrf_field_name' => '_token',
+            'csrf_token_id' => 'change_user_password',
+        ]);
+    }
+
+    /**
+     * Crée un formulaire d'édition de profil avec la configuration commune.
+     */
+    private function createProfileEditForm(User $user): FormInterface
+    {
+        return $this->createForm(AddMemberType::class, $user, [
+            'show_picture_field' => true,
+            'csrf_protection' => true,
+            'csrf_field_name' => '_token',
+            'csrf_token_id' => 'edit_user_profile',
+        ]);
+    }
+
+    /**
+     * Valide un token CSRF et gère l'erreur de manière centralisée.
+     *
+     * @throws AccessDeniedException Si le token CSRF est invalide
+     */
+    private function validateCsrfToken(string $tokenId, string $tokenValue, string $errorMessage): void
+    {
+        if (!$this->isCsrfTokenValid($tokenId, $tokenValue)) {
+            throw new AccessDeniedException($this->translator->trans($errorMessage));
+        }
+    }
+
+    /**
+     * Gère les erreurs de formulaire de manière centralisée.
+     */
+    private function handleFormErrors(FormInterface $form): void
+    {
+        foreach ($form->getErrors(true) as $error) {
+            $this->addFlash('error', $error->getMessage());
+        }
+    }
+
+    /**
+     * Gère les exceptions de manière centralisée avec logging et messages utilisateur appropriés.
+     */
+    private function handleException(\Exception $e, string $userFriendlyMessage, string $redirectRoute = 'app_middle_user_profil_account'): Response
+    {
+        $this->addFlash('error', $this->translator->trans($userFriendlyMessage));
+
+        return $this->redirectToRoute($redirectRoute);
+    }
+
+    /**
+     * Gère les erreurs sans redirection pour les cas de gestion d'erreurs internes.
+     */
+    private function handleError(\Exception $e, string $userFriendlyMessage): void
+    {
+        $this->addFlash('error', $this->translator->trans($userFriendlyMessage).': '.$e->getMessage());
     }
 
     #[Route('/account', name: 'account', methods: ['GET', 'POST'])]
     public function myAccount(): Response
     {
-        $currentUser = $this->getUser();
-        if (!$currentUser instanceof User) {
-            throw new AccessDeniedException('Utilisateur non authentifié');
-        }
+        $currentUser = $this->getAuthenticatedUser();
 
         // Récupération des disponibilités de l'entité de l'utilisateur
         $availabilities = $this->userProfilManager->getUserEntiteAvailabilities($currentUser);
@@ -71,14 +175,9 @@ final class UserProfilController extends AbstractController
     #[Route('/account/{id}/meetings', name: 'meetings', methods: ['GET'])]
     public function userMeetings(#[MapEntity] ?User $user = null): Response
     {
-        $currentUser = $this->getUser();
-        if (!$currentUser instanceof User) {
-            throw new AccessDeniedException('Utilisateur non authentifié');
-        }
+        $currentUser = $this->getAuthenticatedUser();
 
-        if ($user->getId() !== $currentUser->getId()) {
-            throw new AccessDeniedException('Vous n\'avez pas accès aux réservations de cet utilisateur');
-        }
+        $this->checkUserEntityAccess($currentUser, $user, 'profil.error.no_access_to_reservations');
 
         try {
             $userMeetings = $this->meetingManager->getUserMeetings($currentUser);
@@ -88,9 +187,7 @@ final class UserProfilController extends AbstractController
                 'userMeetings' => $userMeetings,
             ]);
         } catch (\Exception $e) {
-            $this->addFlash('danger', 'Une erreur est survenue lors du chargement de vos réservations: '.$e->getMessage());
-
-            return $this->redirectToRoute('app_middle_user_profil_account');
+            return $this->handleException($e, 'profil.error.loading_reservations_error');
         }
     }
 
@@ -100,34 +197,25 @@ final class UserProfilController extends AbstractController
     #[Route('/account/{userId}/meeting/{id}/cancel', name: 'cancel_meeting', methods: ['POST'])]
     public function cancelMeeting(Request $request, Meeting $meeting, int $userId): Response
     {
-        $currentUser = $this->getUser();
-        if (!$currentUser instanceof User) {
-            throw new AccessDeniedException('Utilisateur non authentifié');
-        }
+        $currentUser = $this->getAuthenticatedUser();
 
-        if ($userId !== $currentUser->getId()) {
-            throw new AccessDeniedException('Vous n\'avez pas l\'autorisation d\'annuler cette réservation');
-        }
+        $this->checkUserAccess($currentUser, $userId, 'profil.error.cancel_reservation_unauthorized');
 
         if ($meeting->getMember() !== $currentUser) {
-            throw new AccessDeniedException('Vous n\'avez pas accès à cette réservation');
+            throw new AccessDeniedException($this->translator->trans('profil.error.no_access_to_reservation'));
         }
 
-        if (!$this->isCsrfTokenValid('cancel_meeting_'.$meeting->getId(), $request->request->get('_token'))) {
-            $this->addFlash('danger', 'Token CSRF invalide');
-
-            return $this->redirectToRoute('app_middle_user_profil_meetings', ['id' => $currentUser->getId()]);
-        }
+        $this->validateCsrfToken('cancel_meeting_'.$meeting->getId(), $request->request->get('_token'), 'profil.error.invalid_csrf_token');
 
         if (!$this->meetingManager->canCancelMeeting($meeting)) {
-            $this->addFlash('danger', 'Cette réservation ne peut pas être annulée');
+            $this->addFlash('danger', $this->translator->trans('profil.error.cannot_cancel_reservation'));
 
             return $this->redirectToRoute('app_middle_user_profil_meetings', ['id' => $currentUser->getId()]);
         }
 
         $this->meetingManager->cancelMeeting($meeting);
 
-        $this->addFlash('success', 'Votre réservation a été annulée avec succès');
+        $this->addFlash('success', $this->translator->trans('profil.success.reservation_cancelled'));
 
         return $this->redirectToRoute('app_middle_user_profil_account');
     }
@@ -137,20 +225,13 @@ final class UserProfilController extends AbstractController
         Request $request,
         #[MapEntity] ?User $user = null,
     ): Response {
-        $form = $this->createForm(ProfilePasswordType::class, null, [
-            'csrf_protection' => true,
-            'csrf_field_name' => '_token',
-            'csrf_token_id' => 'change_user_password',
-        ]);
+        $form = $this->createPasswordForm();
 
         $form->handleRequest($request);
 
         try {
             if ($form->isSubmitted() && $form->isValid()) {
-                $currentUser = $this->getUser();
-                if (!$currentUser instanceof User) {
-                    throw new AccessDeniedException('Utilisateur non connecté');
-                }
+                $currentUser = $this->getAuthenticatedUser();
                 $user = $user ?? $currentUser;
 
                 $newPassword = $form->get('newPassword')->getData();
@@ -158,21 +239,12 @@ final class UserProfilController extends AbstractController
                 $user->setPassword($hashedPassword);
 
                 $this->entityManager->flush();
-                $this->addFlash('success', 'Mot de passe mis à jour avec succès');
+                $this->addFlash('success', $this->translator->trans('profil.success.password_updated'));
             } elseif ($form->isSubmitted()) {
-                $errors = [];
-                foreach ($form->getErrors(true) as $error) {
-                    $errors[] = $error->getMessage();
-                    $this->addFlash('error', $error->getMessage());
-                }
+                $this->handleFormErrors($form);
             }
         } catch (\Exception $e) {
-            $this->addFlash('error', 'Une erreur est survenue lors de la mise à jour du mot de passe');
-        }
-
-        $currentUser = $this->getUser();
-        if (!$currentUser instanceof User) {
-            throw new AccessDeniedException('Utilisateur non authentifié');
+            return $this->handleException($e, 'profil.error.password_update_error');
         }
 
         return $this->redirectToRoute('app_middle_user_profil_account');
@@ -185,18 +257,13 @@ final class UserProfilController extends AbstractController
     ): Response {
         try {
             if (!$user) {
-                $currentUser = $this->getUser();
-                if (!$currentUser instanceof User) {
-                    throw new AccessDeniedException('Utilisateur non authentifié');
-                }
-
                 return $this->redirectToRoute('app_middle_user_profil_account');
             }
 
-            $currentUser = $this->getUser();
-            if (!$currentUser instanceof User) {
-                return $this->redirectToRoute('app_login');
-            }
+            $currentUser = $this->getAuthenticatedUser();
+
+            // Vérifier que l'utilisateur ne peut supprimer que son propre compte
+            $this->checkUserEntityAccess($currentUser, $user, 'profil.error.unauthorized_account_deletion');
 
             $this->entityManager->remove($user);
             $this->entityManager->flush();
@@ -207,9 +274,7 @@ final class UserProfilController extends AbstractController
 
             return $this->redirectToRoute('app_login');
         } catch (\Exception $e) {
-            $this->addFlash('error', 'Une erreur est survenue lors de la suppression du compte');
-
-            return $this->redirectToRoute('app_login');
+            return $this->handleException($e, 'profil.error.account_deletion_error', 'app_login');
         }
     }
 
@@ -218,35 +283,26 @@ final class UserProfilController extends AbstractController
         Request $request,
         #[MapEntity] ?User $user = null,
     ): Response {
-        $currentUser = $this->getUser();
-        if (!$currentUser instanceof User) {
-            throw new AccessDeniedException('Utilisateur non authentifié');
-        }
+        $currentUser = $this->getAuthenticatedUser();
 
-        $form = $this->createForm(AddMemberType::class, $user, [
-            'show_picture_field' => true,
-            'csrf_protection' => true,
-            'csrf_field_name' => '_token',
-            'csrf_token_id' => 'edit_user_profile',
-        ]);
+        // Vérifier que l'utilisateur ne peut modifier que son propre profil
+        $this->checkUserEntityAccess($currentUser, $user, 'profil.error.unauthorized_profile_edit');
+
+        $form = $this->createProfileEditForm($user);
 
         $form->handleRequest($request);
         if ($form->isSubmitted()) {
             if (!$form->isValid()) {
-                $errors = [];
-                foreach ($form->getErrors(true) as $error) {
-                    $errors[] = $error->getMessage();
-                    $this->addFlash('error', $error->getMessage());
-                }
+                $this->handleFormErrors($form);
             } else {
                 try {
                     $user->setPictureFile(null);
 
                     $this->entityManager->persist($user);
                     $this->entityManager->flush();
-                    $this->addFlash('success', 'Votre profil a été mis à jour avec succès');
+                    $this->addFlash('success', $this->translator->trans('profil.success.profile_updated'));
                 } catch (\Exception $e) {
-                    $this->addFlash('error', 'Une erreur est survenue lors de la mise à jour du profil: '.$e->getMessage());
+                    $this->handleError($e, 'profil.error.profile_update_error');
                 }
             }
         }
@@ -263,7 +319,7 @@ final class UserProfilController extends AbstractController
     ): JsonResponse {
         try {
             if (!$user) {
-                throw new \Exception('Utilisateur non trouvé');
+                throw new \Exception($this->translator->trans('profil.error.user_not_found'));
             }
 
             try {
@@ -280,7 +336,7 @@ final class UserProfilController extends AbstractController
                 throw $e;
             }
 
-            $this->addFlash('success', 'Photo de profil mise à jour avec succès');
+            $this->addFlash('success', $this->translator->trans('profil.success.picture_updated'));
             $imageUrl = $this->userProfilManager->getProfilePictureUrl($request, $user);
 
             return new JsonResponse([
@@ -288,7 +344,7 @@ final class UserProfilController extends AbstractController
                 'imageUrl' => $imageUrl,
             ]);
         } catch (\Exception $e) {
-            $this->addFlash('error', 'Une erreur est survenue: '.$e->getMessage());
+            $this->addFlash('error', $this->translator->trans('profil.error.general_error').': '.$e->getMessage());
 
             return new JsonResponse([
                 'success' => false,
@@ -303,10 +359,7 @@ final class UserProfilController extends AbstractController
     #[Route('/api/account/meetings', name: 'meetings_api')]
     public function meetingsApi(): Response
     {
-        $currentUser = $this->getUser();
-        if (!$currentUser instanceof User) {
-            throw new AccessDeniedException('Utilisateur non authentifié');
-        }
+        $currentUser = $this->getAuthenticatedUser();
 
         $userMeetings = $this->meetingManager->getUserMeetings($currentUser);
 
@@ -319,10 +372,7 @@ final class UserProfilController extends AbstractController
     #[Route('/api/account/activities', name: 'activities')]
     public function activities(): Response
     {
-        $currentUser = $this->getUser();
-        if (!$currentUser instanceof User) {
-            throw new AccessDeniedException('Utilisateur non authentifié');
-        }
+        $currentUser = $this->getAuthenticatedUser();
 
         // Récupérer les disponibilités futures groupées par responsable (optimisé)
         $groupedAvailabilities = $this->userProfilManager->getUserEntiteFutureAvailabilitiesGroupedByResponsable($currentUser);
@@ -336,19 +386,9 @@ final class UserProfilController extends AbstractController
     #[Route('/api/account/settings', name: 'settings')]
     public function settings(): Response
     {
-        $user = $this->getUser();
-        $passwordForm = $this->createForm(ProfilePasswordType::class, null, [
-            'csrf_protection' => true,
-            'csrf_field_name' => '_token',
-            'csrf_token_id' => 'change_user_password',
-        ]);
-
-        $editForm = $this->createForm(AddMemberType::class, $user, [
-            'show_picture_field' => true,
-            'csrf_protection' => true,
-            'csrf_field_name' => '_token',
-            'csrf_token_id' => 'edit_user_profile',
-        ]);
+        $user = $this->getAuthenticatedUser();
+        $passwordForm = $this->createPasswordForm();
+        $editForm = $this->createProfileEditForm($user);
 
         return $this->render('middle/profil/account/_settings.html.twig', [
             'member' => $user,
@@ -362,7 +402,6 @@ final class UserProfilController extends AbstractController
      */
     /**
      * Route pour les détails d'un événement.
-     * J'ai choisi de définir deux routes pour la même action pour assurer la compatibilité avec les liens existants.Simplifier les URLs générées par des composants externes comme FullCalendar.
      */
     #[Route('/account/{userId}/eventdetail/{availabilityId}', name: 'event_detail', methods: ['GET', 'POST'])]
     #[Route('/account/eventdetail/{availabilityId}', name: 'event_detail_legacy', methods: ['GET', 'POST'])]
@@ -371,19 +410,16 @@ final class UserProfilController extends AbstractController
         Request $request,
         ?int $userId = null,
     ): Response {
-        $currentUser = $this->getUser();
-        if (!$currentUser instanceof User) {
-            throw new AccessDeniedException('Utilisateur non authentifié');
-        }
+        $currentUser = $this->getAuthenticatedUser();
 
         if (null !== $userId && $userId !== $currentUser->getId()) {
-            throw new AccessDeniedException('Vous n\'avez pas l\'autorisation de voir cet événement');
+            throw new AccessDeniedException($this->translator->trans('profil.error.no_access_to_event'));
         }
 
         $availability = $this->userProfilManager->getAvailabilityDetails($currentUser, $availabilityId);
 
         if (!$availability) {
-            throw $this->createNotFoundException('Événement non trouvé ou vous n\'avez pas les permissions nécessaires');
+            throw $this->createNotFoundException($this->translator->trans('profil.error.event_not_found'));
         }
 
         $availablePlaces = $this->meetingManager->calculateAvailablePlaces($availability);
@@ -397,7 +433,6 @@ final class UserProfilController extends AbstractController
         $meeting = $this->meetingManager->initializeMeetingFromUser($meeting, $currentUser);
 
         $form = $this->createForm(MeetingType::class, $meeting, [
-            'available_places' => $availablePlaces,
             'show_number_of_people' => false,
             'csrf_protection' => true,
             'csrf_field_name' => '_token',
@@ -441,21 +476,18 @@ final class UserProfilController extends AbstractController
     #[Route('/account/worshipdetail/{worshipId}', name: 'worship_detail', methods: ['GET'])]
     public function worshipDetail(int $worshipId): Response
     {
-        $currentUser = $this->getUser();
-        if (!$currentUser instanceof User) {
-            throw new AccessDeniedException('Utilisateur non authentifié');
-        }
+        $currentUser = $this->getAuthenticatedUser();
 
         // Récupérer le culte
         $worship = $this->entityManager->getRepository(Worship::class)->find($worshipId);
 
         if (!$worship) {
-            throw $this->createNotFoundException('Le culte demandé n\'existe pas');
+            throw $this->createNotFoundException($this->translator->trans('profil.error.worship_not_found'));
         }
 
         // Vérifier que le culte appartient à l'entité de l'utilisateur
         if ($worship->getEntity() !== $currentUser->getEntite()) {
-            throw new AccessDeniedException('Vous n\'avez pas accès à ce culte');
+            throw new AccessDeniedException($this->translator->trans('profil.error.no_access_to_worship'));
         }
 
         return $this->render('middle/profil/account/worship_detail.html.twig', [
@@ -470,31 +502,32 @@ final class UserProfilController extends AbstractController
     #[Route('/account/responsible-availabilities/{responsableName}', name: 'responsible_availabilities', methods: ['GET'])]
     public function responsibleAvailabilities(string $responsableName): Response
     {
-        $currentUser = $this->getUser();
-        if (!$currentUser instanceof User) {
-            throw new AccessDeniedException('Utilisateur non authentifié');
-        }
+        $currentUser = $this->getAuthenticatedUser();
 
         // Récupérer toutes les disponibilités futures de l'entité
         $allAvailabilities = $this->userProfilManager->getUserEntiteFutureAvailabilities($currentUser);
 
-        // Filtrer les disponibilités pour ne garder que celles du responsable demandé
+        // Filtrer les disponibilités pour ne garder que celles du responsable demandé ET qui sont disponibles
         $responsableAvailabilities = [];
         foreach ($allAvailabilities as $availability) {
             $availResponsableName = $this->userProfilManager->getResponsableName($availability);
             if ($availResponsableName === urldecode($responsableName)) {
-                $responsableAvailabilities[] = $availability;
+                // Dans le nouveau système : vérifier que le créneau est libre (pas de rendez-vous actif)
+                if ($this->meetingManager->isSlotAvailable($availability)) {
+                    $responsableAvailabilities[] = $availability;
+                }
             }
         }
 
         if (empty($responsableAvailabilities)) {
-            throw $this->createNotFoundException('Aucune disponibilité trouvée pour ce responsable');
+            throw $this->createNotFoundException($this->translator->trans('profil.error.no_availabilities_for_responsible'));
         }
 
         return $this->render('middle/profil/account/_availability_list.html.twig', [
             'member' => $currentUser,
             'responsableName' => urldecode($responsableName),
             'availabilities' => $responsableAvailabilities,
+            'userMeetingsIndex' => $this->meetingManager->getUserMeetingsIndexedByAvailabilityId($currentUser),
         ]);
     }
 }

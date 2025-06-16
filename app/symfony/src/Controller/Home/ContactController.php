@@ -2,6 +2,7 @@
 
 namespace App\Controller\Home;
 
+use App\Entity\Contact;
 use App\Form\ContactType;
 use App\Manager\ContactManager;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -17,15 +18,15 @@ final class ContactController extends AbstractController
     }
 
     #[Route('/contact/{_locale}', name: 'app_contact', defaults: ['_locale' => 'fr'], requirements: ['_locale' => 'en|fr'])]
-    public function index(Request $request): Response
+    public function contact(Request $request): Response
     {
-        $form = $this->createForm(ContactType::class, [
+        $contact = new Contact();
+        $form = $this->createForm(ContactType::class, $contact, [
             'csrf_protection' => true,
             'csrf_field_name' => '_token',
             'csrf_token_id' => 'contact_form',
         ]);
 
-        // Utiliser le manager pour traiter le formulaire de contact
         $response = $this->contactManager->processContactForm($form, $request);
         if ($response) {
             return $response;

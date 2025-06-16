@@ -1,0 +1,104 @@
+about:
+  page_title: "About - Church Manager"
+  
+  hero:
+    title: "We're revolutionizing"
+    title_highlight: "church management"
+    subtitle: "Church Manager simplifies your church administration so you can focus on your mission: serving your community."
+    metrics:
+      churches: "Churches"
+      users: "Users"
+      uptime: "Uptime"
+    dashboard:
+      status_online: "Online"
+      nav:
+        dashboard: "Dashboard"
+        members: "Members"
+        worship: "Worship"
+        baptism: "Baptism"
+        drive: "Drive"
+        budget: "Budget"
+        appointments: "Appointments"
+        departments: "Departments"
+        tasks: "Task List"
+        churches: "My Churches"
+        programs: "Programs"
+      stats:
+        active_members: "Active members"
+        participants: "Participants"
+        newcomers: "New visitors"
+        donations: "Donations & offerings"
+        expenses: "expenses"
+        events: "Events"
+        this_month: "This month"
+        stable: "stable"
+        last_worship: "Last worship: Sunday June 02"
+        worship_title: "Spiritual foundations"
+        growth_members: "Member growth"
+    footer:
+      ssl_secured: "SSL Secured"
+      auto_backup: "Auto backup"
+      support_24_7: "24/7 Support"
+  
+  mission:
+    title: "Our Mission"
+    subtitle: "We revolutionize church management by offering modern, intuitive and powerful tools that allow leaders to focus on the essential: their community."
+    features:
+      member_management:
+        title: "Member Management"
+        description: "A complete system to track and support each member of your community with ease."
+      event_planning:
+        title: "Event Planning"
+        description: "Organize and manage all your events, services and activities with simplicity."
+      analytics:
+        title: "Analytics & Reports"
+        description: "Detailed statistics to understand and grow your community."
+      mobile_access:
+        title: "Mobile Access"
+        description: "A platform accessible everywhere, anytime, from any device."
+  
+  values:
+    title: "Our Values"
+    cards:
+      simplicity:
+        title: "Simplicity"
+        description: "We create intuitive tools that anyone can use, without technical training"
+      reliability:
+        title: "Reliability"
+        description: "Our platform guarantees 99.9% uptime to never let you down"
+      innovation:
+        title: "Innovation"
+        description: "We constantly integrate the latest technologies to stay at the forefront"
+      service:
+        title: "Service"
+        description: "Our support team accompanies you at every step of your journey"
+  
+  story:
+    title: "Our Story"
+    git_terminal_title: "church-manager"
+  
+  cta:
+    title: "Ready to transform your church?"
+    subtitle: "Join over 5000 churches that have already chosen Church Manager to simplify their management and strengthen their community."
+    button_try_free: "Try for free"
+    button_demo: "Request a demo"
+
+  app_name: "Church Manager"
+
+storytelling:
+  origin_story: "From field observation to a solution designed for all: discover how "
+  origin_story_end: "was born from a lived experience and is transforming church management — simply and efficiently."
+  date: "May 15, 2022"
+  church: "Phila Ca Paris"
+  report: "The report"
+  report_content: "Involved in his church, Arnold notices that despite the goodwill of the teams, management relies on several scattered tools. It becomes difficult to track information over time, to find certain important data, or to have a clear overview of activities. To address this, he develops an initial internal application, PhiOne, to centralize information, reduce administrative burden, and simplify daily organization."
+  phione: "PhiOne"
+  shared_reality: "A shared reality"
+  broader_need: "A broader need"
+  broader_need_content: "In discussions with other churches, he realizes these challenges go beyond the walls of his own community: without a single platform, tracking services and members remains approximate — for example, it's hard to know how many members, women, men, or young people the church actually has. On the spending side, the issue isn't management but traceability. The need for a truly centralized system then becomes obvious."
+  the_beginning: "The beginning"
+  church_manager: "Church Manager"
+  trusted_solution: "A trusted solution"
+  partnership_intro: "To meet this growing demand, Arnold teams up with two IT and security experts, Jonathan and Romuald. Together, they create "
+  partnership_next: "a simple, secure, and reliable tool, designed to help churches manage their activities and sensitive data with peace of mind."
+  

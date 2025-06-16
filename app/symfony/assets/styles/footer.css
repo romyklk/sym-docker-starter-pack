@@ -3,11 +3,13 @@
     background-color: #f8f9fa;
     color: #495057;
     border-top: 1px solid #e9ecef;
-    padding: 4rem 0 3rem;
+    padding: 0;
     position: relative;
     z-index: 10;
     width: 100%;
     max-width: 100%;
+    display: flex;
+    flex-direction: column;
 }
 
 .footer::before {
@@ -146,6 +148,28 @@
     font-size: 0.9rem;
 }
 
+/* Copyright section - takes full height of footer */
+.copyright {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem 1.5rem;
+    min-height: 60px;
+}
+
+.copyright p {
+    margin: 0;
+    font-weight: 500;
+    color: #495057;
+}
+
+@media (min-width: 992px) {
+    .copyright {
+        padding: 2.5rem 1.875rem 2rem;
+    }
+}
+
 .footer-legal-links {
     display: flex;
     gap: 1.5rem;
@@ -188,7 +212,8 @@
     outline: none;
     transition: border-color 0.2s ease;
     height: 42px;
-    min-width: 0; /* Empêche l'input de déborder */
+    min-width: 0;
+    /* Empêche l'input de déborder */
 }
 
 .footer-demo-input:focus {
@@ -208,7 +233,8 @@
     white-space: nowrap;
     height: 42px;
     min-width: 90px;
-    flex-shrink: 0; /* Empêche le bouton de rétrécir */
+    flex-shrink: 0;
+    /* Empêche le bouton de rétrécir */
 }
 
 .footer-demo-button:hover {
@@ -221,13 +247,13 @@
     .footer {
         padding: 3rem 0 2rem;
     }
-    
+
     .footer-bottom {
         flex-direction: column;
         align-items: center;
         text-align: center;
     }
-    
+
     .footer-legal-links {
         justify-content: center;
     }
@@ -237,7 +263,7 @@
     .footer-newsletter-form {
         flex-direction: column;
     }
-    
+
     .footer-col {
         margin-bottom: 2rem;
     }

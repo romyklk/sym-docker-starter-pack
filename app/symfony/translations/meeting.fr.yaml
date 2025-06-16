@@ -246,3 +246,42 @@ app:
         event_title: "Événements"
 
 
+rdv:
+  activities:
+    title: "Rendez-vous disponibles"
+    filter:
+      sort_by: "Trier par"
+      name_asc: "Nom A-Z"
+      name_desc: "Nom Z-A"
+      more_slots: "Plus de créneaux"
+      less_slots: "Moins de créneaux"
+      closest: "Plus proche"
+      furthest: "Plus loin"
+    table:
+      headers:
+        responsible: "Responsable"
+        available_slots: "Créneaux disponibles"
+        next_availability: "Prochaine disponibilité"
+      no_upcoming: "Aucun à venir"
+    empty_state:
+      title: "Aucun Rendez-vous disponible"
+      description: "Il n'y a actuellement aucun rendez-vous avec des créneaux disponibles."
+  detail:
+    title: "Détail des créneaux"
+    slots_available: "créneaux disponibles"
+    back_button: "Retour"
+    book_button: "Réserver"
+    view_details: "Voir les détails"
+  status:
+    confirmed: "Confirmé"
+    pending: "En attente"
+    cancelled: "Annulé"
+    archived: "Archivé"
+    
+    share:
+      link_copied: "Lien copié dans le presse-papiers !"
+      copy_error: "Erreur lors de la copie du lien"
+      facebook_title: "Partager sur Facebook"
+      twitter_title: "Partager sur Twitter"  
+      email_title: "Partager par email"
+      copy_link_title: "Copier le lien"

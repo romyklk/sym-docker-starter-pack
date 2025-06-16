@@ -244,3 +244,35 @@ app:
         not_event_month: "No events scheduled this month"
       calendar: 
         event_title: "Events"
+
+rdv:
+  activities:
+    title: "Available appointments"
+    filter:
+      sort_by: "Sort by"
+      name_asc: "Name A-Z"
+      name_desc: "Name Z-A"
+      more_slots: "More slots"
+      less_slots: "Fewer slots"
+      closest: "Closest"
+      furthest: "Furthest"
+    table:
+      headers:
+        responsible: "Responsible"
+        available_slots: "Available slots"
+        next_availability: "Next availability"
+      no_upcoming: "None upcoming"
+    empty_state:
+      title: "No appointments available"
+      description: "There are currently no appointments with available slots."
+  detail:
+    title: "Slot details"
+    slots_available: "available slots"
+    back_button: "Back"
+    book_button: "Book"
+    view_details: "View details"
+  status:
+    confirmed: "Confirmed"
+    pending: "Pending"
+    cancelled: "Cancelled"
+    archived: "Archived"

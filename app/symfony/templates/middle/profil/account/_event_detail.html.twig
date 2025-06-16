@@ -281,18 +281,32 @@
             </div>
             <div class="dashboard__profil-event__card-body">
                 <div class="d-flex justify-content-around">
-                    <a href="#" class="btn btn-light rounded-circle p-2" title="Partager sur Facebook">
+                    {% set current_url = url('app_middle_user_profil_event_detail', {userId: user.id, availabilityId:
+                    availability.id}) %}
+                    {% set share_title = availability.name %}
+                    {% set share_description = availability.description ? (availability.description|length > 100 ?
+                    availability.description|slice(0, 100) ~ '...' : availability.description) : share_title %}
+
+                    <a href="{{ share_facebook_url(current_url, share_title) }}" target="_blank"
+                        class="btn btn-light rounded-circle p-2"
+                        title="{{ 'app.availability.share.facebook_title'|trans }}" data-bs-toggle="tooltip">
                         <i class="fab fa-facebook-f" style="color: #3b5998;"></i>
                     </a>
-                    <a href="#" class="btn btn-light rounded-circle p-2" title="Partager sur Twitter">
+                    <a href="{{ share_twitter_url(current_url, share_title ~ ' - ' ~ share_description) }}"
+                        target="_blank" class="btn btn-light rounded-circle p-2"
+                        title="{{ 'app.availability.share.twitter_title'|trans }}" data-bs-toggle="tooltip">
                         <i class="fab fa-twitter" style="color: #1da1f2;"></i>
                     </a>
-                    <a href="#" class="btn btn-light rounded-circle p-2" title="Partager par email">
+                    <a href="{{ share_email_url(share_title, 'Découvrez cet événement : ' ~ share_title ~ ' - ' ~ current_url) }}"
+                        class="btn btn-light rounded-circle p-2"
+                        title="{{ 'app.availability.share.email_title'|trans }}" data-bs-toggle="tooltip">
                         <i class="fas fa-envelope" style="color: #ea4335;"></i>
                     </a>
-                    <a href="#" class="btn btn-light rounded-circle p-2" title="Copier le lien">
+                    <button type="button" class="btn btn-light rounded-circle p-2"
+                        title="{{ 'app.availability.share.copy_link_title'|trans }}" data-bs-toggle="tooltip"
+                        onclick="copyToClipboard('{{ current_url }}')">
                         <i class="fas fa-link" style="color: #333;"></i>
-                    </a>
+                    </button>
                 </div>
             </div>
         </div>
@@ -422,17 +436,6 @@
                                 {{ form_errors(form.subject) }}
                             </div>
                         </div>
-                        {% if form.numberOfPeople is defined %}
-                        <div class="col-md-6 mb-3">
-                            <div class="dashboard__profil-event__form-group">
-                                {{ form_label(form.numberOfPeople, null, {label_attr: {class:
-                                'dashboard__profil-event__form-label'}}) }}
-                                {{ form_widget(form.numberOfPeople, {attr: {class: 'dashboard__profil-event__input',
-                                min: '1'}}) }}
-                                {{ form_errors(form.numberOfPeople) }}
-                            </div>
-                        </div>
-                        {% endif %}
                         <div class="col-12 mb-3">
                             <div class="dashboard__profil-event__form-group">
                                 {{ form_label(form.description, null, {label_attr: {class:
@@ -459,4 +462,93 @@
         </div>
     </div>
 </div>
+{% endblock %}
+
+{% block javascripts %}
+{{ parent() }}
+<script>
+    // Fonction pour copier le lien dans le presse-papiers
+    async function copyToClipboard(url) {
+        try {
+            if (navigator.clipboard && window.isSecureContext) {
+                // Utiliser l'API Clipboard moderne si disponible
+                await navigator.clipboard.writeText(url);
+            } else {
+                // Fallback pour les navigateurs plus anciens
+                const textArea = document.createElement('textarea');
+                textArea.value = url;
+                textArea.style.position = 'fixed';
+                textArea.style.left = '-999999px';
+                textArea.style.top = '-999999px';
+                document.body.appendChild(textArea);
+                textArea.focus();
+                textArea.select();
+                document.execCommand('copy');
+                textArea.remove();
+            }
+
+            // Afficher une confirmation
+            showToast('{{ 'app.availability.share.link_copied'|trans }}', 'success');
+
+        } catch (err) {
+            console.error('Erreur lors de la copie:', err);
+            showToast('{{ 'app.availability.share.copy_error'|trans }}', 'error');
+        }
+    }
+
+    // Fonction pour afficher un toast de confirmation
+    function showToast(message, type = 'info') {
+        // Créer l'élément toast
+        const toast = document.createElement('div');
+        toast.className = `alert alert-${type === 'success' ? 'success' : 'danger'} position-fixed`;
+        toast.style.cssText = `
+        top: 20px;
+        right: 20px;
+        z-index: 9999;
+        min-width: 300px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        border: none;
+        opacity: 0;
+        transform: translateX(100%);
+        transition: all 0.3s ease;
+    `;
+
+        toast.innerHTML = `
+        <div class="d-flex align-items-center">
+            <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'} me-2"></i>
+            <span>${message}</span>
+        </div>
+    `;
+
+        // Ajouter au DOM
+        document.body.appendChild(toast);
+
+        // Animer l'apparition
+        setTimeout(() => {
+            toast.style.opacity = '1';
+            toast.style.transform = 'translateX(0)';
+        }, 100);
+
+        // Supprimer après 3 secondes
+        setTimeout(() => {
+            toast.style.opacity = '0';
+            toast.style.transform = 'translateX(100%)';
+            setTimeout(() => {
+                if (toast.parentNode) {
+                    toast.parentNode.removeChild(toast);
+                }
+            }, 300);
+        }, 3000);
+    }
+
+    // Initialiser les tooltips Bootstrap si disponible
+    document.addEventListener('DOMContentLoaded', function () {
+        if (typeof bootstrap !== 'undefined' && bootstrap.Tooltip) {
+            const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            const tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+        }
+    });
+</script>
 {% endblock %}
