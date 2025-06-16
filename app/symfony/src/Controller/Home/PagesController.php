@@ -36,7 +36,7 @@ final class PagesController extends AbstractController
     #[Route('/legal', name: 'app_legal')]
     public function legal(): Response
     {
-        return $this->render('pages/content.html.twig', [
+        return $this->render('pages/legal_notice.html.twig', [
             'page_title' => $this->translator->trans('app.legal.title'),
             'heading_text' => $this->translator->trans('app.legal.heading'),
             'page_content' => $this->translator->trans('app.legal.content'),

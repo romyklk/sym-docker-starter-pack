@@ -34,11 +34,10 @@
                 <div
                     class="row">
                     <!-- Contact Information -->
-                    <div class="col-lg-4 mb-4 mb-lg-0 order-2 order-lg-1">
+                    <div class="col-lg-4 mb-4 mb-lg-0 order-2 order-lg-1 contact-infos-container">
                         <div class="contact-info-wrapper">
                             <h3 class="contact-info-title">{{ 'contact.info.title'|trans }}</h3>
-
-                            <div class="contact-info-item">
+                            <div class="contact-info-item address">
                                 <div class="contact-info-icon">
                                     <i class="fas fa-map-marker-alt"></i>
                                 </div>
@@ -187,17 +186,15 @@
                                    {% for key, choice in form.serviceType.vars.choices %}
                                 <div class="form-check modern-radio">
                                     <input type="radio"
-                                        id="{{ form.serviceType.vars.id ~ '_' ~ key }}"
-                                        name="{{ form.serviceType.vars.full_name }}"
-                                        value="{{ choice.value }}"
-                                        class="form-check-input"
-                                        {% if choice.value == form.serviceType.vars.value or loop.first and not form.serviceType.vars.value %}
-                                            checked="checked"
-                                        {% endif %}>
+                                            id="{{ form.serviceType.vars.id ~ '_' ~ key }}"
+                                            name="{{ form.serviceType.vars.full_name }}"
+                                            value="{{ choice.value }}"
+                                            class="form-check-input">
                                     <label class="form-check-label" for="{{ form.serviceType.vars.id ~ '_' ~ key }}">
-                                    {{ choice.label|trans }}
+                                        {{ choice.label|trans }}
                                     </label>
                                 </div>
+
                                 {% endfor %}
 
                                 </div>
@@ -230,7 +227,7 @@
                                     {{ form_widget(form._token) }}
                                 </div>
 
-                                <div class="text-end">
+                                <div class="text-end submit-container">
                                     <button type="submit" class="contact-submit-btn">
                                         <i class="fas fa-paper-plane"></i>
                                         {{ 'contact.form.fields.submit'|trans }}

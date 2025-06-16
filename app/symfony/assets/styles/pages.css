@@ -75,6 +75,10 @@
 	.page__main {
 	    padding-top: 50px;
 	}
+	.page__main h5{
+	    margin-top: 40px;
+    	margin-bottom: 5px;
+	}
 
 	.page__main h2 {
 	    color: #5e35b1;
