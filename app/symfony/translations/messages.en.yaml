@@ -37,6 +37,11 @@ footer:
         terms_of_use: "Terms of Use"
         legal_notice: "Legal Notice"
     all_rights_reserved: "All rights reserved."
+    support:
+        title: "Support"
+        faq: "FAQ"
+        contact: "Contact"
+        documentation: "Documentation"
 
 app:
     common: 

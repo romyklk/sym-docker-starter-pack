@@ -69,6 +69,12 @@ footer:
         terms_of_use: "Conditions d'Utilisation"
         legal_notice: "Mentions Légales"
     all_rights_reserved: "Tous droits réservés."
+    support:
+        title: "Support"
+        faq: "FAQ"
+        contact: "Contact"
+        documentation: "Documentation"
+        
 
 app:
     on: "de"
