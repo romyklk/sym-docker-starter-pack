@@ -171,6 +171,30 @@
     {{ include('layouts/_footer.html.twig') }}
     {% endblock %}
 
+    <script>
+	    // Définissez dataLayer et la fonction gtag.
+	    window.dataLayer = window.dataLayer || [];
+	    function gtag(){dataLayer.push(arguments);}
+	    // Définissez le consentement par défaut pour des régions spécifiques selon vos besoins
+	    gtag('consent', 'default', {
+		    'ad_storage': 'denied',
+		    'ad_user_data': 'denied',
+		    'ad_personalization': 'denied',
+		    'analytics_storage': 'denied',
+		    'regions':['fr', 'en']
+	    });
+
+	    // Définissez le consentement par défaut pour toutes les autres régions selon vos besoins
+	    gtag('consent', 'default', {
+		    'ad_storage': 'denied',
+		    'ad_user_data': 'denied',
+		    'ad_personalization': 'denied',
+		    'analytics_storage': 'denied'
+	    });
+    </script>
+
+    <!--Script de la bannière ici !-->
+
     <!-- Axeptio - Gestion du consentement aux cookies -->
     <script>
         window.axeptioSettings = {{ axeptio_settings_json()|raw }};
