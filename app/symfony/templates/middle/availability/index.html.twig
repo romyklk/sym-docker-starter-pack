@@ -1,9 +1,13 @@
-
 {% trans_default_domain 'meeting' %}
 {% extends 'base_app.html.twig' %}
 
 {% block title %}
 {{ 'app.availability.page_title.list'|trans }}
+{% endblock %}
+
+{% block stylesheets %}
+{{ parent() }}
+<link rel="stylesheet" href="{{ asset('styles/availability.css') }}">
 {% endblock %}
 
 {% block content %}
@@ -31,7 +35,8 @@ storageKey: 'availabilityTabsNavigation',
                     <div class="col-md-12">
                         <div class="input-group">
                             <input type="text" name="search" class="form-control availability__list-search-input"
-                                placeholder="{{ 'app.availability.filter.search'|trans }}" value="{{ app.request.query.get('search') }}">
+                                placeholder="{{ 'app.availability.filter.search'|trans }}"
+                                value="{{ app.request.query.get('search') }}">
                             {% if app.request.query.get('status') %}
                             <input type="hidden" name="status" value="{{ app.request.query.get('status') }}">
                             {% endif %}
@@ -71,7 +76,8 @@ storageKey: 'availabilityTabsNavigation',
                     <div class="filter-row">
                         <div class="filter-item">
                             <div class="form-group">
-                                <label for="status" class="form-label">{{ 'app.availability.filter.status'|trans }}</label>
+                                <label for="status" class="form-label">{{ 'app.availability.filter.status'|trans
+                                    }}</label>
                                 <select name="status" id="status" class="form-select" onchange="this.form.submit()">
                                     <option value="all" {{ queryParams.status is not defined or
                                         queryParams.status == 'all' ? 'selected' : '' }}>
@@ -95,7 +101,8 @@ storageKey: 'availabilityTabsNavigation',
 
                         <div class="filter-item">
                             <div class="form-group">
-                                <label for="filterBy" class="form-label">{{ 'app.availability.filter.filter_by'|trans }}</label>
+                                <label for="filterBy" class="form-label">{{ 'app.availability.filter.filter_by'|trans
+                                    }}</label>
                                 <select name="filterBy" id="filterBy" class="form-select" onchange="this.form.submit()">
                                     <option value="" {{ queryParams.filterBy is not defined or queryParams.filterBy == ''
                                         ? 'selected' : '' }}>
@@ -188,45 +195,100 @@ storageKey: 'availabilityTabsNavigation',
                 </div>
             </div>
             {% else %}
-            <div class="table-responsive">
-                <table class="availability__list-table table">
+            <div class="availability__table-wrapper">
+                <table class="availability__table">
+
                     <thead>
                         <tr>
-                            <th>{{ 'app.availability.common.title'|trans }}</th>
-                            <th>{{ 'app.availability.common.period'|trans }}</th>
-                            <th class="text-center">{{ 'app.availability.common.meeting_number'|trans }}</th>
+                            <th class="availability__table-header">
+                                <i class="fas fa-tag me-2"></i>
+                                {{ 'app.availability.common.title'|trans }}
+                            </th>
+                            <th class="availability__table-header">
+                                <i class="fas fa-calendar-alt me-2"></i>
+                                {{ 'app.availability.common.period'|trans }}
+                            </th>
+                            <th class="availability__table-header">
+                                <i class="fas fa-info-circle me-2"></i>
+                                État
+                            </th>
+                            <th class="availability__table-header">
+                                <i class="fas fa-clock me-2"></i>
+                                Durée
+                            </th>
                         </tr>
                     </thead>
+
                     <tbody>
                         {% for availability in availabilities %}
-                        <tr>
-                            <td>
-                                <a href="{{ path('app_middle_availability_show', {id: availability.id}) }}"
-                                    class="availability__list-row">
-                                    <div class="d-flex align-items-center">
-                                        <span class="availability__list-color-dot"
-                                            style="background-color: {{ availability.color }};"></span>
-                                        <span class="availability__list-name">{{ availability.name }}</span>
-                                    </div>
-                                </a>
+                        <tr class="availability__table-row"
+                            onclick="window.location.href='{{ path('app_middle_availability_show', {id: availability.id}) }}'">
+                            <td class="availability__table-cell availability__table-cell--title">
+                                <div class="availability__title-wrapper">
+                                    <div class="availability__color-indicator"
+                                        style="background-color: {{ availability.color }};"></div>
+                                    <span class="availability__title-text">{{ availability.name }}</span>
+                                </div>
                             </td>
-
-                            <td>
-                                <a href="{{ path('app_middle_availability_show', {id: availability.id}) }}"
-                                    class="availability__list-row">
-                                    <div class="availability__list-date">
-                                        {{ availability.dateStart ? availability.dateStart|date('d/m/Y H:i') : '' }}
-                                        <span class="availability__list-date-separator">→</span>
-                                        {{ availability.dateEnd ? availability.dateEnd|date('d/m/Y H:i') : '' }}
+                            <td class="availability__table-cell availability__table-cell--dates">
+                                <div class="availability__dates-wrapper">
+                                    <div class="availability__date-item">
+                                        <span class="availability__date-main">{{ availability.dateStart ?
+                                            availability.dateStart|date('d/m/Y') : '-' }}</span>
+                                        <span class="availability__date-time">{{ availability.dateStart ?
+                                            availability.dateStart|date('H:i') : '' }}</span>
                                     </div>
-                                </a>
+                                    <span class="availability__date-arrow">→</span>
+                                    <div class="availability__date-item">
+                                        <span class="availability__date-main">{{ availability.dateEnd ?
+                                            availability.dateEnd|date('d/m/Y') : '-' }}</span>
+                                        <span class="availability__date-time">{{ availability.dateEnd ?
+                                            availability.dateEnd|date('H:i') : '' }}</span>
+                                    </div>
+                                </div>
                             </td>
-                            <td class="text-center">
-                                <a href="{{ path('app_middle_availability_show', {id: availability.id}) }}"
-                                    class="availability__list-row">
-                                    <span class="badge bg-indigo">{{ availability.maxMeeting ?? '∞'
-                                        }}</span>
-                                </a>
+                            <td class="availability__table-cell availability__table-cell--state">
+                                {% set now = date() %}
+                                {% set isActive = availability.dateStart and availability.dateEnd and
+                                availability.dateStart <= now and availability.dateEnd >= now %}
+                                    {% set isUpcoming = availability.dateStart and availability.dateStart > now %}
+                                    {% set isPast = availability.dateEnd and availability.dateEnd < now %} {% if
+                                        isActive %} <span class="availability__state availability__state--active">
+                                        <i class="fas fa-clock"></i>
+                                        En cours
+                                        </span>
+                                        {% elseif isUpcoming %}
+                                        <span class="availability__state availability__state--upcoming">
+                                            <i class="fas fa-calendar-plus"></i>
+                                            À venir
+                                        </span>
+                                        {% elseif isPast %}
+                                        <span class="availability__state availability__state--past">
+                                            <i class="fas fa-history"></i>
+                                            Terminé
+                                        </span>
+                                        {% else %}
+                                        <span class="availability__state availability__state--undefined">
+                                            <i class="fas fa-question-circle"></i>
+                                            Non défini
+                                        </span>
+                                        {% endif %}
+                            </td>
+                            <td class="availability__table-cell availability__table-cell--duration">
+                                {% if availability.dateStart and availability.dateEnd %}
+                                {% set duration = availability.dateEnd.diff(availability.dateStart) %}
+                                <span class="availability__duration">
+                                    {% if duration.days > 0 %}
+                                    {{ duration.days }} jour{{ duration.days > 1 ? 's' : '' }}
+                                    {% else %}
+                                    {{ duration.h }}h{{ duration.i > 0 ? (' ' ~ duration.i ~ 'min') : '' }}
+                                    {% endif %}
+                                </span>
+                                {% else %}
+                                <span class="availability__duration availability__duration--undefined">
+                                    -
+                                </span>
+                                {% endif %}
                             </td>
                         </tr>
                         {% endfor %}

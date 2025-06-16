@@ -91,6 +91,11 @@ app:
         time: "Heure"
         location: "Lieu"
         agenda: "Ordre du jour"
+        form:
+            message:
+                reservation_exists: "Vous avez déjà une réservation pour cet événement."
+                event_full: "Cet événement est complet. Aucune place n'est disponible."
+                slot_taken: "Ce créneau est déjà réservé."
 
     email_greeting:
         morning: "Bonjour"
