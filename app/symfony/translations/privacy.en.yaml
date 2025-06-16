@@ -365,4 +365,45 @@ app:
     origin_story: "From field observation to a solution designed for all: discover how "
     origin_story_end: "was born from a lived experience and is transforming church management — simply and efficiently."
 
+legal_notice:
+  title: "LEGAL NOTICE"
+  introduction: "In accordance with the provisions of Law No. 2004-575 of June 21, 2004 for confidence in the digital economy, users of the site "
+  introduction_end: "are informed of the identity of the various parties involved in its design, maintenance, and public availability."
+
+  site_editing:
+    title: "Site Editing"
+    editing_intro: "This website, accessible at the URL"
+    editing_end: "(hereinafter referred to as the “Site”), is published by:"
+    legal_info_company: "a simplified joint-stock company (SAS) with a share capital of 1,000 euros, currently in the process of registration. The registered office, pending administrative determination, will be communicated once the registration formalities are completed."
+    legal_representative: "The company is represented by Arnold Mayoko, in his capacity as President, duly authorized for this purpose."
+    legal_disclaimer: "In accordance with Article 6 III-1 of Law No. 2004-575 of June 21, 2004 for confidence in the digital economy, this information is provided based on the elements available to date, pending the complete finalization of administrative and legal formalities."
+
+  hosting: 
+    title: "Hosting"
+    hosting_provider: "The Site is hosted by the company:"
+    society: "OVH SAS,"
+    hosting_address: "whose registered office is located at 2 rue Kellermann, 59100 Roubaix, France, reachable by phone at 1007 (free number from a landline in France) or via the official website"
+    ovh: "www.ovh.com"
+    hosting_guarantee: "The hosting of the site is provided in compliance with professional standards for security, service continuity, and regulatory compliance, according to current standards for online digital infrastructures."
+    publication_director: "Publication Director"
+    publication_info: "The publication director of the site is Mr. Kouassi Jonathan KABLAN, in his capacity as partner of the publishing company."
+    editorial_responsibility: "He is responsible for the editorial content published on the Site, including elements under development or update as part of the currently online demonstration version. He ensures that the information disseminated complies with applicable laws and regulations, respecting the ethical and professional commitments of the company."
+    contact_use: "Contact Us"
+    contact_info: "For any questions, complaints, or requests for information concerning the Site or its content, you can contact us by e-mail at the following address:"
+    response_commitment: "We make every effort to respond to requests within a reasonable timeframe and in compliance with the legal and contractual obligations incumbent upon us."
+    personal_data: "Personal Data"
+    data_processing_intro: "The processing of personal data collected on the Site is governed by our"
+    data_protection_info: "accessible in the section dedicated to personal data protection, and compliant with the provisions of the General Data Protection Regulation (GDPR) No. 2016/679 of April 27, 2016."
+    users_policy_advice: "Users are invited to consult this policy to become aware of their rights as well as the modalities of processing their personal information."
+    intellectual_property: "Intellectual Property"
+    intellectual_property_notice: "All elements present on the Site, whether texts, images, graphics, logos, icons, sounds, software, databases, or any other content, are the exclusive property of the publishing company, unless otherwise expressly stated."
+    intellectual_property_restriction: "Any reproduction, representation, modification, publication, adaptation of all or part of the site elements, regardless of the means or process used, is prohibited unless prior written authorization from the publishing company is obtained."
+    intellectual_property_warning: "Any unauthorized use of the site or any of the elements it contains may be prosecuted in accordance with the provisions of Articles L.335-2 and following of the Intellectual Property Code."
+    cookies: "Cookies"
+    cookies_usage: "The Site may use cookies and other trackers to improve user experience, measure audience, or enable certain functionalities."
+    cookies_consent: "Upon their first visit, users will be invited to accept or refuse cookies via an information banner compliant with current legislation. At any time, the user can modify their preferences via their browser settings or through the privacy settings interface."
+    disclaimer_clause: "Disclaimer Clause"
+    disclaimer_liability: "The publishing company makes every effort to ensure the accuracy and updating of information published on the Site. However, it cannot be held liable in case of error, omission, or temporary unavailability of the service."
+    user_responsibility: "In particular, the user acknowledges using the Site under their sole responsibility. The publishing company cannot be held liable for any direct or indirect damage resulting from access to or use of the Site or any information contained therein."
+
 
