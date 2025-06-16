@@ -2,6 +2,7 @@
 
 namespace App\Manager;
 
+use App\Entity\Contact;
 use App\Message\ContactMessage;
 use App\Service\FlashMessageService;
 use Doctrine\ORM\EntityManagerInterface;
@@ -33,10 +34,12 @@ class ContactManager extends BaseManager
 
         if ($form->isSubmitted() && $form->isValid()) {
             try {
-                $data = $form->getData();
-                unset($data['captcha']);
-
-                $this->dispatchContactMessage($data);
+                $contact = $form->getData();
+                // Set the privacy acceptance
+                $this->entityManager->persist($contact);
+                $this->entityManager->flush();
+                // Dispatch the contact message to the message bus
+                $this->dispatchContactMessage($contact);
                 $this->flashMessageService->addFlashMessage('success', 'contact.form.success');
 
                 return $this->createRedirectResponse();
@@ -50,25 +53,16 @@ class ContactManager extends BaseManager
 
     /**
      * Dispatch the contact message to the message bus.
-     *
-     * @param array{
-     *     firstName: string,
-     *     lastName: string,
-     *     email: string,
-     *     phone: string|null,
-     *     serviceType: string,
-     *     message: string
-     * } $data Form data
      */
-    private function dispatchContactMessage(array $data): void
+    private function dispatchContactMessage(Contact $contact): void
     {
         $this->messageBus->dispatch(new ContactMessage(
-            $data['firstName'],
-            $data['lastName'],
-            $data['email'],
-            $data['phone'] ?? null,
-            $data['serviceType'],
-            $data['message']
+            $contact->getFirstName() ?? '',
+            $contact->getLastName() ?? '',
+            $contact->getEmail() ?? '',
+            $contact->getNumber() ?? '',
+            $contact->getServiceType() ?? '',
+            $contact->getMessage() ?? '',
         ));
     }
 
