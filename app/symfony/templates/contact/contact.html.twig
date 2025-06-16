@@ -3,227 +3,249 @@
 {% extends 'base.html.twig' %}
 
 {% block title %}
-    {{ 'contact.page.title'|trans }}
+{{ 'contact.page.title'|trans }}
 {% endblock %}
 
 {% block stylesheets %}
-    {{ parent() }}
-    <link rel="stylesheet" href="{{ asset('styles/contact-page.css') }}">
+{{ parent() }}
+<link rel="stylesheet" href="{{ asset('styles/contact-page.css') }}">
 {% endblock %}
 
 {% block body %}
-    <div
-        class="contact-page">
-        <!-- Hero Section -->
-        <section class="contact-hero">
-            <div class="contact-hero__pattern"></div>
-            <div class="container">
-                <div class="contact-hero__content">
-                    <h1 class="contact-hero__title">{{ 'contact.hero.title'|trans }}</h1>
-                    <p class="contact-hero__subtitle">
-                        {{ 'contact.hero.subtitle'|trans }}
-                    </p>
-                </div>
+<div class="contact-page">
+    <!-- Hero Section -->
+    <section class="contact-hero">
+        <div class="contact-hero__pattern"></div>
+        <div class="container">
+            <div class="contact-hero__content">
+                <h1 class="contact-hero__title">{{ 'contact.hero.title'|trans }}</h1>
+                <p class="contact-hero__subtitle">
+                    {{ 'contact.hero.subtitle'|trans }}
+                </p>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <div
-            class="container">
-            <!-- Contact Form and Info Section -->
-            <section class="contact-section">
-                <div
-                    class="row">
-                    <!-- Contact Information -->
-                    <div class="col-lg-4 mb-4 mb-lg-0 order-2 order-lg-1">
-                        <div class="contact-info-wrapper">
+    <div class="container">
+        <!-- Contact Form and Info Section -->
+        <section class="contact-section">
+            <div class="row">
+                <!-- Contact Information -->
+                <div class="col-lg-4 mb-4 mb-lg-0 order-2 order-lg-1">
+                    <div class="contact-info-wrapper">
+                        <div class="contact-info-pattern"></div>
+                        <div class="contact-info-content-wrapper">
                             <h3 class="contact-info-title">{{ 'contact.info.title'|trans }}</h3>
 
-                            <div class="contact-info-item">
-                                <div class="contact-info-icon">
-                                    <i class="fas fa-map-marker-alt"></i>
+                            <div class="contact-info-items">
+                                <div class="contact-info-item">
+                                    <div class="contact-info-icon">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                    </div>
+                                    <div class="contact-info-content">
+                                        <h4>{{ 'contact.info.address.label'|trans }}</h4>
+                                        <p>{{ 'contact.info.address.value'|trans }}</p>
+                                    </div>
                                 </div>
-                                <div class="contact-info-content">
-                                    <h4>{{ 'contact.info.address.label'|trans }}</h4>
-                                    <p>{{ 'contact.info.address.value'|trans }}</p>
+
+                                <div class="contact-info-item">
+                                    <div class="contact-info-icon">
+                                        <i class="fas fa-phone-alt"></i>
+                                    </div>
+                                    <div class="contact-info-content">
+                                        <h4>{{ 'contact.info.phone.label'|trans }}</h4>
+                                        <p>{{ 'contact.info.phone.value'|trans }}</p>
+                                    </div>
+                                </div>
+
+                                <div class="contact-info-item">
+                                    <div class="contact-info-icon">
+                                        <i class="fas fa-envelope"></i>
+                                    </div>
+                                    <div class="contact-info-content">
+                                        <h4>{{ 'contact.info.email.label'|trans }}</h4>
+                                        <p>{{ 'contact.info.email.value'|trans }}</p>
+                                    </div>
                                 </div>
                             </div>
 
-                            <div class="contact-info-item">
-                                <div class="contact-info-icon">
-                                    <i class="fas fa-phone-alt"></i>
+                            <div class="contact-info-additional">
+                                <div class="contact-separator"></div>
+                                <div class="contact-cta">
+                                    <h4>Restons connectés</h4>
+                                    <p>Suivez-nous sur nos réseaux sociaux pour ne rien manquer de nos actualités et
+                                        événements.</p>
                                 </div>
-                                <div class="contact-info-content">
-                                    <h4>{{ 'contact.info.phone.label'|trans }}</h4>
-                                    <p>{{ 'contact.info.phone.value'|trans }}</p>
-                                </div>
-                            </div>
-
-                            <div class="contact-info-item">
-                                <div class="contact-info-icon">
-                                    <i class="fas fa-envelope"></i>
-                                </div>
-                                <div class="contact-info-content">
-                                    <h4>{{ 'contact.info.email.label'|trans }}</h4>
-                                    <p>{{ 'contact.info.email.value'|trans }}</p>
-                                </div>
-                            </div>
-
-                            <div class="social-links">
-                                <a href="https://www.facebook.com/profile.php?id=61573433049439" target="_blank" class="social-link" title="{{ 'contact.info.social.facebook'|trans }}">
-                                    <i class="fab fa-facebook-f"></i>
-                                </a>
-                                <a href="https://www.instagram.com/churchmanager.fr/" target="_blank" class="social-link" title="{{ 'contact.info.social.instagram'|trans }}">
-                                    <i class="fab fa-instagram"></i>
-                                </a>
-                                <a href="https://www.tiktok.com/@church.manager?lang=fr" target="_blank" class="social-link" title="{{ 'contact.info.social.tiktok'|trans }}">
-                                    <i class="fab fa-tiktok"></i>
-                                </a>
-                                <a href="https://www.linkedin.com/in/church-manager-364959367/" target="_blank" class="social-link" title="{{ 'contact.info.social.linkedin'|trans }}">
-                                    <i class="fab fa-linkedin-in"></i>
-                                </a>
-                                <a href="https://www.youtube.com/@ChurchManager-17" target="_blank" class="social-link" title="{{ 'contact.info.social.youtube'|trans }}">
-                                    <i class="fab fa-youtube"></i>
-                                </a>
                             </div>
                         </div>
+
+                        <div class="social-links">
+                            <a href="https://www.facebook.com/profile.php?id=61573433049439" target="_blank"
+                                class="social-link" title="{{ 'contact.info.social.facebook'|trans }}">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="https://www.instagram.com/churchmanager.fr/" target="_blank" class="social-link"
+                                title="{{ 'contact.info.social.instagram'|trans }}">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="https://www.tiktok.com/@church.manager?lang=fr" target="_blank" class="social-link"
+                                title="{{ 'contact.info.social.tiktok'|trans }}">
+                                <i class="fab fa-tiktok"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/in/church-manager-364959367/" target="_blank"
+                                class="social-link" title="{{ 'contact.info.social.linkedin'|trans }}">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="https://www.youtube.com/@ChurchManager-17" target="_blank" class="social-link"
+                                title="{{ 'contact.info.social.youtube'|trans }}">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                        </div>
                     </div>
+                </div>
 
-                    <!-- Contact Form -->
-                    <div class="col-lg-8 order-1 order-lg-2">
-                        <div class="contact-card">
-                            <div class="contact-form-wrapper">
-                                <h3 class="contact-form-title">{{ 'contact.form.title'|trans }}</h3>
+                <!-- Contact Form -->
+                <div class="col-lg-8 order-1 order-lg-2">
+                    <div class="contact-card">
+                        <div class="contact-form-wrapper">
+                            <h3 class="contact-form-title">{{ 'contact.form.title'|trans }}</h3>
 
-                                {{ form_start(form, {
-                        attr: {
-                        class: 'contact-form',
-                        'data-turbo': 'false',
-                        },
-                        }) }}
-                                {% if form.vars.errors|length > 0 %}
-                                    <div class="alert alert-danger">
-                                        <p>
-                                            <strong>{{ 'contact.form.error_message'|trans }}</strong>
-                                        </p>
-                                        {% for error in form.vars.errors %}
-                                            <p class="mb-0">{{ error.message }}</p>
-                                        {% endfor %}
-                                    </div>
-                                {% endif %}
-
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <div class="form-group">
-                                            {{ form_label(form.firstName, 'contact.form.fields.first_name.label'|trans, {label_attr: {class: 'form-label'}})
-                                                                                                                                                                                                                                                            }}
-                                            {{ form_widget(form.firstName, {
-                                     attr: {
-                                     class: 'form-control' ~ (not form.firstName.vars.valid ? ' is-invalid' : ''),
-                                     placeholder: 'contact.form.fields.first_name.placeholder'|trans,
-                                     },
-                                     }) }}
-                                            {% if not form.firstName.vars.valid %}
-                                                <div class="invalid-feedback d-block">
-                                                    {{ form_errors(form.firstName) }}
-                                                </div>
-                                            {% endif %}
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="form-group">
-                                            {{ form_label(form.lastName, 'contact.form.fields.last_name.label'|trans, {label_attr: {class: 'form-label'}})
-                                                                                                                                                                                                                                                            }}
-                                            {{ form_widget(form.lastName, {
-                                     attr: {
-                                     class: 'form-control' ~ (not form.lastName.vars.valid ? ' is-invalid' : ''),
-                                     placeholder: 'contact.form.fields.last_name.placeholder'|trans,
-                                     },
-                                     }) }}
-                                            {% if not form.lastName.vars.valid %}
-                                                <div class="invalid-feedback d-block">
-                                                    {{ form_errors(form.lastName) }}
-                                                </div>
-                                            {% endif %}
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <div class="form-group">
-                                            {{ form_label(form.email, 'contact.form.fields.email.label'|trans, {label_attr: {class: 'form-label'}}) }}
-                                            {{ form_widget(form.email, {attr: {
-                                     class: 'form-control' ~ (not form.email.vars.valid ? ' is-invalid' : ''),
-                                     placeholder: 'contact.form.fields.email.placeholder'|trans,
-                                     }}) }}
-                                            {% if not form.email.vars.valid %}
-                                                <div class="invalid-feedback d-block">
-                                                    {{ form_errors(form.email) }}
-                                                </div>
-                                            {% endif %}
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="form-group">
-                                            {{ form_label(form.number, 'contact.form.fields.phone.label'|trans, {label_attr: {class: 'form-label'}})
-                                                                                                                                                                                                                                                            }}
-                                            {{ form_widget(form.number, {attr: {
-                                     class: 'form-control' ~ (not form.number.vars.valid ? ' is-invalid' : ''),
-                                     placeholder: 'contact.form.fields.phone.placeholder'|trans,
-                                     }}) }}
-                                            {% if not form.number.vars.valid %}
-                                                <div class="invalid-feedback d-block">
-                                                    {{ form_errors(form.number) }}
-                                                </div>
-                                            {% endif %}
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="form-group">
-                                    {{ form_label(form.serviceType, 'contact.form.fields.service_type.label'|trans, {label_attr:
-                             {class: 'form-label'}}) }}
-                                    <div class="d-flex flex-wrap">
-                                   {% for key, choice in form.serviceType.vars.choices %}
-                                <div class="form-check modern-radio">
-                                    <input type="radio"
-                                        id="{{ form.serviceType.vars.id ~ '_' ~ key }}"
-                                        name="{{ form.serviceType.vars.full_name }}"
-                                        value="{{ choice.value }}"
-                                        class="form-check-input"
-                                        {% if choice.value == form.serviceType.vars.value or loop.first and not form.serviceType.vars.value %}
-                                            checked="checked"
-                                        {% endif %}>
-                                    <label class="form-check-label" for="{{ form.serviceType.vars.id ~ '_' ~ key }}">
-                                    {{ choice.label|trans }}
-                                    </label>
-                                </div>
+                            {{ form_start(form, {
+                            attr: {
+                            class: 'contact-form',
+                            'data-turbo': 'false',
+                            },
+                            }) }}
+                            {% if form.vars.errors|length > 0 %}
+                            <div class="alert alert-danger">
+                                <p>
+                                    <strong>{{ 'contact.form.error_message'|trans }}</strong>
+                                </p>
+                                {% for error in form.vars.errors %}
+                                <p class="mb-0">{{ error.message }}</p>
                                 {% endfor %}
+                            </div>
+                            {% endif %}
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        {{ form_label(form.firstName, 'contact.form.fields.first_name.label'|trans,
+                                        {label_attr: {class: 'form-label'}})
+                                        }}
+                                        {{ form_widget(form.firstName, {
+                                        attr: {
+                                        class: 'form-control' ~ (not form.firstName.vars.valid ? ' is-invalid' : ''),
+                                        placeholder: 'contact.form.fields.first_name.placeholder'|trans,
+                                        },
+                                        }) }}
+                                        {% if not form.firstName.vars.valid %}
+                                        <div class="invalid-feedback d-block">
+                                            {{ form_errors(form.firstName) }}
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        {{ form_label(form.lastName, 'contact.form.fields.last_name.label'|trans,
+                                        {label_attr: {class: 'form-label'}})
+                                        }}
+                                        {{ form_widget(form.lastName, {
+                                        attr: {
+                                        class: 'form-control' ~ (not form.lastName.vars.valid ? ' is-invalid' : ''),
+                                        placeholder: 'contact.form.fields.last_name.placeholder'|trans,
+                                        },
+                                        }) }}
+                                        {% if not form.lastName.vars.valid %}
+                                        <div class="invalid-feedback d-block">
+                                            {{ form_errors(form.lastName) }}
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        {{ form_label(form.email, 'contact.form.fields.email.label'|trans, {label_attr:
+                                        {class: 'form-label'}}) }}
+                                        {{ form_widget(form.email, {attr: {
+                                        class: 'form-control' ~ (not form.email.vars.valid ? ' is-invalid' : ''),
+                                        placeholder: 'contact.form.fields.email.placeholder'|trans,
+                                        }}) }}
+                                        {% if not form.email.vars.valid %}
+                                        <div class="invalid-feedback d-block">
+                                            {{ form_errors(form.email) }}
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        {{ form_label(form.number, 'contact.form.fields.phone.label'|trans, {label_attr:
+                                        {class: 'form-label'}})
+                                        }}
+                                        {{ form_widget(form.number, {attr: {
+                                        class: 'form-control' ~ (not form.number.vars.valid ? ' is-invalid' : ''),
+                                        placeholder: 'contact.form.fields.phone.placeholder'|trans,
+                                        }}) }}
+                                        {% if not form.number.vars.valid %}
+                                        <div class="invalid-feedback d-block">
+                                            {{ form_errors(form.number) }}
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                {{ form_label(form.serviceType, 'contact.form.fields.service_type.label'|trans,
+                                {label_attr:
+                                {class: 'form-label'}}) }}
+                                <div class="d-flex flex-wrap">
+                                    {% for key, choice in form.serviceType.vars.choices %}
+                                    <div class="form-check modern-radio">
+                                        <input type="radio" id="{{ form.serviceType.vars.id ~ '_' ~ key }}"
+                                            name="{{ form.serviceType.vars.full_name }}" value="{{ choice.value }}"
+                                            class="form-check-input" {% if choice.value == form.serviceType.vars.value or
+                                            loop.first and not form.serviceType.vars.value %} checked="checked" {% endif
+                                            %}>
+                                        <label class="form-check-label"
+                                            for="{{ form.serviceType.vars.id ~ '_' ~ key }}">
+                                            {{ choice.label|trans }}
+                                        </label>
+                                    </div>
+                                    {% endfor %}
 
                                 </div>
 
                                 <div class="form-group">
-                                    {{ form_label(form.message, 'contact.form.fields.message.label'|trans, {label_attr: {class: 'form-label'}}) }}
+                                    {{ form_label(form.message, 'contact.form.fields.message.label'|trans, {label_attr:
+                                    {class: 'form-label'}}) }}
                                     {{ form_widget(form.message, {attr: {
-                            class: 'form-control' ~ (not form.message.vars.valid ? ' is-invalid' : ''),
-                            placeholder: 'contact.form.fields.message.placeholder'|trans,
-                            rows: '5'}}) }}
+                                    class: 'form-control' ~ (not form.message.vars.valid ? ' is-invalid' : ''),
+                                    placeholder: 'contact.form.fields.message.placeholder'|trans,
+                                    rows: '5'}}) }}
                                     {% if not form.message.vars.valid %}
-                                        <div class="invalid-feedback d-block">
-                                            {{ form_errors(form.message) }}
-                                        </div>
+                                    <div class="invalid-feedback d-block">
+                                        {{ form_errors(form.message) }}
+                                    </div>
                                     {% endif %}
                                 </div>
 
                                 <!-- Case à cocher RGPD -->
                                 <div class="form-check mt-3 mb-1">
-                                    {{ form_widget(form.privacyAccepted, {attr: {class: 'gdpr-checkbox' ~ (not form.privacyAccepted.vars.valid ? ' is-invalid' : '')}}) }}
-                                    {{ form_label(form.privacyAccepted, 'contact.form.fields.privacy.label'|trans|raw, {label_attr: {class: 'gdpr-label'}}) }}
+                                    {{ form_widget(form.privacyAccepted, {attr: {class: 'gdpr-checkbox' ~ (not
+                                    form.privacyAccepted.vars.valid ? ' is-invalid' : '')}}) }}
+                                    {{ form_label(form.privacyAccepted, 'contact.form.fields.privacy.label'|trans|raw,
+                                    {label_attr: {class: 'gdpr-label'}}) }}
                                 </div>
                                 {% if not form.privacyAccepted.vars.valid %}
-                                    <div class="invalid-feedback d-block mb-3 text-danger gdpr-error">
-                                        {{ form_errors(form.privacyAccepted) }}
-                                    </div>
+                                <div class="invalid-feedback d-block mb-3 text-danger gdpr-error">
+                                    {{ form_errors(form.privacyAccepted) }}
+                                </div>
                                 {% endif %}
 
                                 <div class="form-group">
@@ -241,6 +263,6 @@
                         </div>
                     </div>
                 </div>
-            </section>
-        </div>
+        </section>
+    </div>
     {% endblock %}
