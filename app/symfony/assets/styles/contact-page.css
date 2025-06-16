@@ -66,6 +66,59 @@
      position: relative;
      display: flex;
      flex-direction: column;
+     overflow: hidden;
+ }
+
+ .contact-info-pattern {
+     position: absolute;
+     top: 0;
+     left: 0;
+     width: 100%;
+     height: 100%;
+     background-image:
+         radial-gradient(circle at center, rgba(255, 255, 255, 0.15) 2px, transparent 2px);
+     background-size: 25px 25px;
+     background-position: 0 0;
+     opacity: 0.8;
+     z-index: 1;
+     pointer-events: none;
+ }
+
+ .contact-info-content-wrapper {
+     flex-grow: 1;
+     display: flex;
+     flex-direction: column;
+     position: relative;
+     z-index: 2;
+ }
+
+ .contact-info-items {
+     flex-grow: 1;
+ }
+
+ .contact-info-additional {
+     margin-top: 1.5rem;
+     margin-bottom: 1rem;
+ }
+
+ .contact-separator {
+     height: 1px;
+     background: rgba(255, 255, 255, 0.2);
+     margin: 1.5rem 0;
+ }
+
+ .contact-cta h4 {
+     font-size: 1.1rem;
+     font-weight: 600;
+     margin-bottom: 0.5rem;
+     color: var(--white);
+ }
+
+ .contact-cta p {
+     font-size: 0.9rem;
+     opacity: 0.8;
+     margin: 0;
+     line-height: 1.4;
  }
 
  .contact-info-title {
@@ -148,68 +201,70 @@
      color: var(--text-dark);
  }
 
-    /* Style input Rafio custom*/
-    .modern-radio {
-        display: inline-flex;
-        align-items: center;
-        margin: 0.3rem 0.8rem 0.3rem 0;
-    }
+ /* Style input Rafio custom*/
+ .modern-radio {
+     display: inline-flex;
+     align-items: center;
+     margin: 0.3rem 0.8rem 0.3rem 0;
+ }
 
-    .modern-radio input[type="radio"] {
-        opacity: 0;
-        position: absolute;
-    }
+ .modern-radio input[type="radio"] {
+     opacity: 0;
+     position: absolute;
+ }
 
-    .modern-radio label {
-        position: relative;
-        padding-left: 1.2rem;
-        cursor: pointer;
-        font-size: 0.95rem;
-        color: #333;
-        user-select: none;
-        font-weight: 400;
-    }
-    .modern-radio label::before {
-        content: "";
-        position: absolute;
-        left: 0;
-        top: 50%;
-        transform: translateY(-50%);
-        height: 1rem;
-        width: 1rem;
-        border: 2px solid var(--purple);
-        border-radius: 50%;
-        background-color: white;
-        transition: all 0.2s ease-in-out;
-    }
-    .modern-radio input[type="radio"]:checked + label::after {
-        content: "";
-        position: absolute;
-        left: 0.25rem;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 0.5rem;
-        height: 0.5rem;
-        background-color: var(--purple);
-        border-radius: 50%;
-        transition: all 0.2s ease-in-out;
-    }
+ .modern-radio label {
+     position: relative;
+     padding-left: 1.2rem;
+     cursor: pointer;
+     font-size: 0.95rem;
+     color: #333;
+     user-select: none;
+     font-weight: 400;
+ }
 
-    .modern-radio label:hover::before {
-        background-color: rgba(128, 0, 128, 0.05);
-    }
+ .modern-radio label::before {
+     content: "";
+     position: absolute;
+     left: 0;
+     top: 50%;
+     transform: translateY(-50%);
+     height: 1rem;
+     width: 1rem;
+     border: 2px solid var(--purple);
+     border-radius: 50%;
+     background-color: white;
+     transition: all 0.2s ease-in-out;
+ }
+
+ .modern-radio input[type="radio"]:checked+label::after {
+     content: "";
+     position: absolute;
+     left: 0.25rem;
+     top: 50%;
+     transform: translateY(-50%);
+     width: 0.5rem;
+     height: 0.5rem;
+     background-color: var(--purple);
+     border-radius: 50%;
+     transition: all 0.2s ease-in-out;
+ }
+
+ .modern-radio label:hover::before {
+     background-color: rgba(128, 0, 128, 0.05);
+ }
 
 
  .contact-submit-btn {
-        background: var(--budget-gradient-primary);
-        color: white;
-        border: none;
-        border-radius: var(--radius-md);
-        padding: 0.75rem 2rem;
-        font-weight: 500;
-        transition: var(--transition);
-        display: inline-flex;
-        align-items: center;
+     background: var(--budget-gradient-primary);
+     color: white;
+     border: none;
+     border-radius: var(--radius-md);
+     padding: 0.75rem 2rem;
+     font-weight: 500;
+     transition: var(--transition);
+     display: inline-flex;
+     align-items: center;
  }
 
  .contact-submit-btn:hover {
@@ -397,52 +452,57 @@
      box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
  }
 
- @media only screen and (max-width:991px){
+ @media only screen and (max-width:991px) {
 
-.d-flex{
-    display: flex;
-    flex-direction: column;
-}
-.modern-radio {
-  display: inline-block;
-  margin: 6px;
-  position: relative;
-}
+     .d-flex {
+         display: flex;
+         flex-direction: column;
+     }
 
-.modern-radio input[type="radio"] {
-  display: none !important;
-}
+     .modern-radio {
+         display: inline-block;
+         margin: 6px;
+         position: relative;
+     }
 
-.modern-radio label {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 50px;
-  width: 100%;
-  border: 2px solid var(--purple);
-  border-radius: 7px; /* bien arrondi */
-  background-color: white;
-  color: var(--purple);
-  cursor: pointer;
-  font-weight: 500;
-  transition: all 0.3s ease;
-  padding-left: 0 !important;
-}
+     .modern-radio input[type="radio"] {
+         display: none !important;
+     }
 
-.modern-radio input[type="radio"]:checked + label {
-  background-color: var(--purple);
-  color: white;
-  box-shadow: 0 0 0 4px rgba(128, 0, 128, 0.1); /* halo doux */
-}
+     .modern-radio label {
+         display: flex;
+         justify-content: center;
+         align-items: center;
+         height: 50px;
+         width: 100%;
+         border: 2px solid var(--purple);
+         border-radius: 7px;
+         /* bien arrondi */
+         background-color: white;
+         color: var(--purple);
+         cursor: pointer;
+         font-weight: 500;
+         transition: all 0.3s ease;
+         padding-left: 0 !important;
+     }
 
-.modern-radio label:hover {
-        background-color: rgba(128, 0, 128, 0.05);
-}
-.modern-radio label::before {
-        content: none;
-    }
-      .modern-radio input[type="radio"]:checked + label::after {
-        content: none;
-    }
+     .modern-radio input[type="radio"]:checked+label {
+         background-color: var(--purple);
+         color: white;
+         box-shadow: 0 0 0 4px rgba(128, 0, 128, 0.1);
+         /* halo doux */
+     }
+
+     .modern-radio label:hover {
+         background-color: rgba(128, 0, 128, 0.05);
+     }
+
+     .modern-radio label::before {
+         content: none;
+     }
+
+     .modern-radio input[type="radio"]:checked+label::after {
+         content: none;
+     }
 
  }
