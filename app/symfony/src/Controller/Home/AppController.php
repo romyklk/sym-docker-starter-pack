@@ -52,10 +52,10 @@ final class AppController extends AbstractController
     }
 
     #[Route('/_sentry-test', name: 'sentry_test')]
-    public function testLog(LoggerInterface $logger): \RuntimeException
+    public function testLog(LoggerInterface $logger): void
     {
         $logger->error('My custom logged error. Date: '.date('Y-m-d H:i:s'));
 
-        return throw new \RuntimeException('Example exception.');
+        throw new \RuntimeException('Example exception.');
     }
 }
