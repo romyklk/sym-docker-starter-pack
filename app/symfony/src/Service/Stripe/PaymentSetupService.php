@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Service\Stripe;
+
+use App\Service\Stripe\Interface\PaymentSetupInterface;
+
+class PaymentSetupService implements PaymentSetupInterface
+{
+    public function __construct(private readonly string $secretKey)
+    {
+    }
+
+    /**
+     * @throws \Stripe\Exception\ApiErrorException
+     */
+    public function createSetupIntent(string $stripeCustomerId): string
+    {
+        $stripe = StripeClientSingleton::getInstance($this->secretKey);
+
+        $setupIntent = $stripe->setupIntents->create([
+            'customer' => $stripeCustomerId,
+        ]);
+
+        if (!$setupIntent->client_secret) {
+            throw new \RuntimeException('Stripe SetupIntent did not return a client_secret.');
+        }
+
+        return $setupIntent->client_secret;
+    }
+}
