@@ -80,18 +80,18 @@ storageKey: 'availabilityTabsNavigation',
                                     }}</label>
                                 <select name="status" id="status" class="form-select" onchange="this.form.submit()">
                                     <option value="all" {{ queryParams.status is not defined or
-                                        queryParams.status == 'all' ? 'selected' : '' }}>
+                                        queryParams.status=='all' ? 'selected' : '' }}>
                                         {{ 'app.availability.filter.all'|trans }}
                                     </option>
                                     <option value="active" {{ queryParams.status is defined and
-                                        queryParams.status == 'active' ? 'selected' : '' }}>
+                                        queryParams.status=='active' ? 'selected' : '' }}>
                                         {{ 'app.availability.filter.active'|trans }}
                                     </option>
                                     <option value="upcoming" {{ queryParams.status is defined and
-                                        queryParams.status == 'upcoming' ? 'selected' : '' }}>
+                                        queryParams.status=='upcoming' ? 'selected' : '' }}>
                                         {{ 'app.availability.filter.futur'|trans }}
                                     </option>
-                                    <option value="past" {{ queryParams.status is defined and queryParams.status == 'past'
+                                    <option value="past" {{ queryParams.status is defined and queryParams.status=='past'
                                         ? 'selected' : '' }}>
                                         {{ 'app.availability.filter.past'|trans }}
                                     </option>
@@ -104,32 +104,32 @@ storageKey: 'availabilityTabsNavigation',
                                 <label for="filterBy" class="form-label">{{ 'app.availability.filter.filter_by'|trans
                                     }}</label>
                                 <select name="filterBy" id="filterBy" class="form-select" onchange="this.form.submit()">
-                                    <option value="" {{ queryParams.filterBy is not defined or queryParams.filterBy == ''
+                                    <option value="" {{ queryParams.filterBy is not defined or queryParams.filterBy==''
                                         ? 'selected' : '' }}>
                                         {{ 'app.availability.filter.all'|trans }}
                                     </option>
                                     <option value="name_asc" {{ queryParams.filterBy is defined and
-                                        queryParams.filterBy == 'name_asc' ? 'selected' : '' }}>
+                                        queryParams.filterBy=='name_asc' ? 'selected' : '' }}>
                                         {{ 'app.availability.filter.name_asc'|trans }}
                                     </option>
                                     <option value="name_desc" {{ queryParams.filterBy is defined and
-                                        queryParams.filterBy == 'name_desc' ? 'selected' : '' }}>
+                                        queryParams.filterBy=='name_desc' ? 'selected' : '' }}>
                                         {{ 'app.availability.filter.name_desc'|trans }}
                                     </option>
                                     <option value="dateStart_asc" {{ queryParams.filterBy is defined and
-                                        queryParams.filterBy == 'dateStart_asc' ? 'selected' : '' }}>
+                                        queryParams.filterBy=='dateStart_asc' ? 'selected' : '' }}>
                                         {{ 'app.availability.filter.older'|trans }}
                                     </option>
                                     <option value="dateStart_desc" {{ queryParams.filterBy is defined and
-                                        queryParams.filterBy == 'dateStart_desc' ? 'selected' : '' }}>
+                                        queryParams.filterBy=='dateStart_desc' ? 'selected' : '' }}>
                                         {{ 'app.availability.filter.most_recent'|trans }}
                                     </option>
                                     <option value="maxMeeting_asc" {{ queryParams.filterBy is defined and
-                                        queryParams.filterBy == 'maxMeeting_asc' ? 'selected' : '' }}>
+                                        queryParams.filterBy=='maxMeeting_asc' ? 'selected' : '' }}>
                                         {{ 'app.availability.filter.croissant'|trans }}
                                     </option>
                                     <option value="maxMeeting_desc" {{ queryParams.filterBy is defined and
-                                        queryParams.filterBy == 'maxMeeting_desc' ? 'selected' : '' }}>
+                                        queryParams.filterBy=='maxMeeting_desc' ? 'selected' : '' }}>
                                         {{ 'app.availability.filter.decreasing'|trans }}
                                     </option>
                                 </select>
@@ -216,6 +216,10 @@ storageKey: 'availabilityTabsNavigation',
                                 <i class="fas fa-clock me-2"></i>
                                 Durée
                             </th>
+                            <th class="availability__table-header">
+                                <i class="fas fa-cogs me-2"></i>
+                                Actions
+                            </th>
                         </tr>
                     </thead>
 
@@ -250,7 +254,7 @@ storageKey: 'availabilityTabsNavigation',
                             <td class="availability__table-cell availability__table-cell--state">
                                 {% set now = date() %}
                                 {% set isActive = availability.dateStart and availability.dateEnd and
-                                availability.dateStart <= now and availability.dateEnd >= now %}
+                                availability.dateStart <= now and availability.dateEnd>= now %}
                                     {% set isUpcoming = availability.dateStart and availability.dateStart > now %}
                                     {% set isPast = availability.dateEnd and availability.dateEnd < now %} {% if
                                         isActive %} <span class="availability__state availability__state--active">
@@ -281,7 +285,8 @@ storageKey: 'availabilityTabsNavigation',
                                     {% if duration.days > 0 %}
                                     {{ duration.days }} jour{{ duration.days > 1 ? 's' : '' }}
                                     {% else %}
-                                    {{ duration.h }}h{{ duration.i > 0 ? (' ' ~ duration.i ~ 'min') : '' }}
+                                    {% set totalHours = duration.h + (duration.i / 60) %}
+                                    {{ totalHours|number_format(1, ',', ' ') }}h
                                     {% endif %}
                                 </span>
                                 {% else %}
@@ -289,6 +294,26 @@ storageKey: 'availabilityTabsNavigation',
                                     -
                                 </span>
                                 {% endif %}
+                            </td>
+                            <td class="availability__table-cell availability__table-cell--actions"
+                                onclick="event.stopPropagation();">
+                                <div class="availability__actions">
+                                    <a href="{{ path('app_middle_availability_duplicate', {id: availability.id}) }}"
+                                        class="availability__action-btn availability__action-btn--duplicate"
+                                        title="Dupliquer cette disponibilité">
+                                        <i class="fas fa-copy"></i>
+                                    </a>
+                                    <a href="{{ path('app_middle_availability_show', {id: availability.id}) }}"
+                                        class="availability__action-btn availability__action-btn--view"
+                                        title="Voir les détails">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a href="{{ path('app_middle_availability_edit', {id: availability.id}) }}"
+                                        class="availability__action-btn availability__action-btn--edit"
+                                        title="Modifier">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                </div>
                             </td>
                         </tr>
                         {% endfor %}

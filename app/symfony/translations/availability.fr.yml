@@ -1,0 +1,156 @@
+availability:
+  # Actions générales
+  duplicate:
+    title: "Dupliquer une disponibilité"
+    subtitle: "Créer de nouvelles disponibilités basées sur cette disponibilité"
+    button: "Dupliquer les disponibilités"
+    cancel: "Annuler"
+    submit: "Dupliquer les disponibilités"
+    reference_model: "Modèle de référence"
+    
+  # Informations originales
+  original:
+    name_label: "Nom"
+    start_date_label: "Date de début"
+    end_date_label: "Date de fin"
+    no_name: "Sans nom"
+    not_defined: "Non définie"
+    
+  # Modes de sélection
+  selection_mode:
+    title: "Mode de sélection"
+    description: "Choisissez comment vous souhaitez sélectionner les dates de duplication"
+    manual:
+      label: "Sélection manuelle de dates"
+      description: "Choisissez manuellement les dates sur le calendrier"
+      title: "Sélection manuelle"
+      instruction: "Cliquez sur les dates dans le calendrier"
+    recurrence:
+      label: "Récurrence automatique"
+      description: "Générez automatiquement des dates selon une récurrence"
+      title: "Récurrence automatique"
+      instruction: "Définir une règle de répétition"
+      
+  # Sélection manuelle
+  manual_selection:
+    title: "Sélection des dates"
+    calendar_title: "Calendrier interactif"
+    calendar_description: "Cliquez sur les dates pour les sélectionner ou les désélectionner"
+    instruction: "Cliquez sur les dates du calendrier pour les sélectionner"
+    selected_dates: "Dates sélectionnées"
+    no_dates_selected: "Aucune date sélectionnée"
+    remove_date: "Supprimer cette date"
+    
+  # Récurrence
+  recurrence:
+    title: "Configuration de récurrence"
+    description: "Définissez une règle de répétition automatique"
+    type:
+      label: "Type de récurrence"
+      placeholder: "Choisir un type"
+      weekly: "Chaque semaine"
+      biweekly: "Toutes les 2 semaines"
+      monthly: "Chaque mois"
+    day:
+      label: "Jour de la semaine"
+      placeholder: "Choisir un jour"
+      monday: "Lundi"
+      tuesday: "Mardi"
+      wednesday: "Mercredi"
+      thursday: "Jeudi"
+      friday: "Vendredi"
+      saturday: "Samedi"
+      sunday: "Dimanche"
+    dates:
+      start_label: "Date de début"
+      end_label: "Date de fin"
+      
+  # Types de récurrence (pour enum)
+  recurrence_type:
+    weekly:
+      label: "Chaque semaine"
+      description: "Répète chaque semaine à la même date"
+    biweekly:
+      label: "Toutes les 2 semaines"
+      description: "Répète toutes les deux semaines"
+    monthly:
+      label: "Chaque mois"
+      description: "Répète chaque mois au même jour de la semaine"
+      
+  # Jours de la semaine (pour enum)
+  weekday:
+    monday: "Lundi"
+    tuesday: "Mardi"
+    wednesday: "Mercredi"
+    thursday: "Jeudi"
+    friday: "Vendredi"
+    saturday: "Samedi"
+    sunday: "Dimanche"
+      
+  # Configuration des horaires
+  time_configuration:
+    title: "Configuration des horaires"
+    description: "Définissez les horaires pour les nouvelles disponibilités"
+    keep_original: "Conserver les horaires originaux"
+    change_times: "Modifier les horaires"
+    new_start_time: "Nouvelle heure de début"
+    new_end_time: "Nouvelle heure de fin"
+    
+  # Messages de validation
+  validation:
+    select_dates: "Veuillez sélectionner au moins une date."
+    missing_fields: "Veuillez renseigner : %fields%"
+    recurrence_type_required: "le type de récurrence"
+    recurrence_day_required: "le jour de la semaine"
+    start_date_required: "la date de début"
+    end_date_required: "la date de fin"
+    end_after_start: "La date de fin doit être postérieure à la date de début."
+    future_limit: "Les dates ne peuvent pas dépasser %months% mois dans le futur."
+    times_required: "Veuillez renseigner les nouvelles heures de début et de fin."
+    end_time_after_start: "L'heure de fin doit être postérieure à l'heure de début."
+    
+  # Messages de succès et erreur
+  messages:
+    success: 
+      duplicated: "%count% disponibilité(s) dupliquée(s) avec succès."
+    error:
+      duplication_failed: "Erreur lors de la duplication : %message%"
+      validation_failed: "Échec de la validation des données de duplication"
+      recurrence_failed: "Échec de la génération des dates de récurrence : %reason%"
+      invalid_selection_mode: "Mode de sélection invalide"
+      invalid_recurrence_type: "Type de récurrence invalide : %type%"
+      invalid_weekday: "Jour de la semaine invalide : %day%"
+      too_many_duplications: "Vous ne pouvez pas dupliquer plus de 50 disponibilités à la fois"
+      missing_original_dates: "L'availability originale doit avoir des dates de début et fin"
+      past_date_ignored: "Date %date% ignorée : les dates passées ne sont pas autorisées"
+      future_date_limit: "Date %date% ignorée : maximum 6 mois dans le futur"
+      duplicate_exists: "Date %date% ignorée : une disponibilité existe déjà aux mêmes horaires"
+      
+  # Types d'alertes
+  alerts:
+    success: "Succès"
+    error: "Erreur"
+    warning: "Attention"
+    info: "Information"
+      
+  # Calendrier
+  calendar:
+    prev_month: "Mois précédent"
+    next_month: "Mois suivant"
+    today: "Aujourd'hui"
+    previous: "Précédent"
+    next: "Suivant"
+    
+  # États
+  state:
+    all: "Tous"
+    active: "En cours"
+    upcoming: "À venir"
+    past: "Terminé"
+    undefined: "Non défini"
+    
+  # Tableau
+  table:
+    duration: "Durée"
+    actions: "Actions"
+  

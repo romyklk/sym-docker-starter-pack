@@ -81,6 +81,9 @@ app:
     to: "à"
     of: "sur"
 
+    error:
+        invalid_user: "Utilisateur invalide."
+        access_denied: "Vous n'avez pas accès à ce contenu."
 
     common: 
         back: "Retour"
@@ -1440,6 +1443,7 @@ app:
         availability_new:
             title_add: "Ajouter disponibilités"
             button_label: "Créer"
+       
 
 form:
     gender:
@@ -1688,4 +1692,3 @@ waitlist:
 
 
 
-       

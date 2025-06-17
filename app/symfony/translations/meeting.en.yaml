@@ -5,6 +5,7 @@ app:
       add: "Add || Availability"
       manage: "Manage || Availabilities"
       edit: "Edit || Availability"
+      duplicate: "Duplicate Availability"
 
     common: 
       date: "Date"
@@ -67,6 +68,9 @@ app:
       subject: "Subject"
       cancel_booking: "Cancel booking"
       booking_confirmed: "Booking confirmed"
+      duplicate: "Duplicate"
+      duplicate_title: "Duplicate this availability"
+      search_help: "Try adjusting your search or filter to find what you are looking for."
 
     tab_component:
       title: "Availabilities"

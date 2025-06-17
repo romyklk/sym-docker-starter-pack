@@ -52,6 +52,10 @@ app:
     to: "to"
     of: "of"
 
+    error:
+        invalid_user: "Invalid user."
+        access_denied: "You do not have access to this content."
+
 
     
     meeting:

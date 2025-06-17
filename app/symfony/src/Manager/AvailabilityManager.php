@@ -2,18 +2,23 @@
 
 namespace App\Manager;
 
-use App\Entity\Availability;
-use App\Entity\Entite;
+use Exception;
 use App\Entity\User;
-use App\Repository\AvailabilityRepository;
+use App\Entity\Entite;
+use DateTimeImmutable;
+use DateTimeInterface;
+use App\Entity\Availability;
+use App\Manager\BaseManager;
+use InvalidArgumentException;
+use Doctrine\ORM\QueryBuilder;
 use App\Service\FlashMessageService;
 use Doctrine\ORM\EntityManagerInterface;
-use Doctrine\ORM\QueryBuilder;
-use Knp\Component\Pager\Pagination\PaginationInterface;
+use App\Repository\AvailabilityRepository;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
+use Knp\Component\Pager\Pagination\PaginationInterface;
 
 class AvailabilityManager extends BaseManager
 {
@@ -38,10 +43,10 @@ class AvailabilityManager extends BaseManager
      * Statuts disponibles pour le filtrage.
      */
     private const STATUS_FILTERS = [
-        'all' => 'Tous',
-        'active' => 'Actif',
-        'upcoming' => 'À venir',
-        'past' => 'Passé',
+        'all' => 'availability.state.all',
+        'active' => 'availability.state.active',
+        'upcoming' => 'availability.state.upcoming',
+        'past' => 'availability.state.past',
     ];
 
     public function __construct(
@@ -173,7 +178,7 @@ class AvailabilityManager extends BaseManager
 
         // Appliquer le filtre de statut
         if (!empty($filters['status']) && 'all' !== $filters['status']) {
-            $now = new \DateTimeImmutable();
+            $now = new DateTimeImmutable();
 
             switch ($filters['status']) {
                 case 'active':
@@ -205,7 +210,7 @@ class AvailabilityManager extends BaseManager
         // Appliquer les filtres de date
         if (!empty($filters['dateFrom'])) {
             try {
-                $startDate = new \DateTimeImmutable($filters['dateFrom']);
+                $startDate = new DateTimeImmutable($filters['dateFrom']);
                 $queryBuilder->andWhere('a.dateStart >= :dateFrom')
                     ->setParameter('dateFrom', $startDate->setTime(0, 0, 0));
             } catch (\Exception $e) {
@@ -215,7 +220,7 @@ class AvailabilityManager extends BaseManager
 
         if (!empty($filters['dateTo'])) {
             try {
-                $endDate = new \DateTimeImmutable($filters['dateTo']);
+                $endDate = new DateTimeImmutable($filters['dateTo']);
                 $queryBuilder->andWhere('a.dateStart <= :dateTo')
                     ->setParameter('dateTo', $endDate->setTime(23, 59, 59));
             } catch (\Exception $e) {
@@ -344,5 +349,190 @@ class AvailabilityManager extends BaseManager
     public function getUserAvailabilities(User $user): array
     {
         return $this->availabilityRepository->findBy(['member' => $user], ['dateStart' => 'ASC']);
+    }
+
+    /**
+     * Duplique une availability sur plusieurs dates sélectionnées.
+     *
+     * @param Availability            $originalAvailability L'availability à dupliquer
+     * @param string                  $selectedDatesJson    JSON des dates sélectionnées
+     * @param bool                    $keepOriginalTimes    Garder les horaires originaux
+     * @param DateTimeInterface|null $newStartTime         Nouvelle heure de début
+     * @param DateTimeInterface|null $newEndTime           Nouvelle heure de fin
+     *
+     * @return array{success: int, errors: string[]} Résultat de la duplication avec succès et erreurs
+     */
+    public function duplicateAvailability(
+        Availability $originalAvailability,
+        string $selectedDatesJson,
+        bool $keepOriginalTimes = true,
+        ?DateTimeInterface $newStartTime = null,
+        ?DateTimeInterface $newEndTime = null,
+    ): array {
+        $result = [
+            'success' => 0,
+            'errors' => [],
+        ];
+
+        try {
+            // Décoder les dates sélectionnées
+            $selectedDates = json_decode($selectedDatesJson, true);
+            if (!is_array($selectedDates)) {
+                throw new InvalidArgumentException('Format de dates invalide');
+            }
+
+            // Limiter le nombre de duplications simultanées
+            if (count($selectedDates) > 50) {
+                throw new InvalidArgumentException(
+                    $this->translator->trans('availability.messages.error.too_many_duplications', [], 'availability')
+                );
+            }
+
+            // Obtenir les horaires originaux
+            $originalStart = $originalAvailability->getDateStart();
+            $originalEnd = $originalAvailability->getDateEnd();
+
+            if (!$originalStart || !$originalEnd) {
+                throw new InvalidArgumentException(
+                    $this->translator->trans('availability.messages.error.missing_original_dates', [], 'availability')
+                );
+            }
+
+            // Démarrer une transaction
+            $this->entityManager->beginTransaction();
+
+            foreach ($selectedDates as $dateString) {
+                try {
+                    $targetDate = new DateTimeImmutable($dateString);
+
+                    // Vérifier que la date n'est pas dans le passé
+                    if ($targetDate < new DateTimeImmutable('today')) {
+                        $result['errors'][] = $this->translator->trans(
+                            'availability.messages.error.past_date_ignored',
+                            ['%date%' => $targetDate->format('d/m/Y')],
+                            'availability'
+                        );
+                        continue;
+                    }
+
+                    // Vérifier que la date n'est pas trop loin (max 6 mois)
+                    if ($targetDate > new DateTimeImmutable('+6 months')) {
+                        $result['errors'][] = $this->translator->trans(
+                            'availability.messages.error.future_date_limit',
+                            ['%date%' => $targetDate->format('d/m/Y')],
+                            'availability'
+                        );
+                        continue;
+                    }
+
+                    // Calculer les nouvelles dates/heures
+                    if ($keepOriginalTimes) {
+                        $newDateStart = $targetDate->setTime(
+                            (int) $originalStart->format('H'),
+                            (int) $originalStart->format('i'),
+                            (int) $originalStart->format('s')
+                        );
+                        $newDateEnd = $targetDate->setTime(
+                            (int) $originalEnd->format('H'),
+                            (int) $originalEnd->format('i'),
+                            (int) $originalEnd->format('s')
+                        );
+                    } else {
+                        if (!$newStartTime || !$newEndTime) {
+                            throw new InvalidArgumentException('Les nouvelles heures sont requises');
+                        }
+
+                        $newDateStart = $targetDate->setTime(
+                            (int) $newStartTime->format('H'),
+                            (int) $newStartTime->format('i'),
+                            0  // Reset des secondes pour cohérence
+                        );
+                        $newDateEnd = $targetDate->setTime(
+                            (int) $newEndTime->format('H'),
+                            (int) $newEndTime->format('i'),
+                            0  // Reset des secondes pour cohérence
+                        );
+                    }
+
+                    // Vérifier s'il existe déjà une availability avec les mêmes horaires
+                    if ($this->hasConflictingAvailability($originalAvailability, $newDateStart, $newDateEnd)) {
+                        $result['errors'][] = $this->translator->trans(
+                            'availability.messages.error.duplicate_exists',
+                            ['%date%' => $targetDate->format('d/m/Y')],
+                            'availability'
+                        );
+                        continue;
+                    }
+
+                    // Créer la nouvelle availability
+                    $newAvailability = $this->cloneAvailability($originalAvailability, $newDateStart, $newDateEnd);
+                    $this->entityManager->persist($newAvailability);
+
+                    ++$result['success'];
+                } catch (Exception $e) {
+                    $result['errors'][] = sprintf(
+                        'Erreur pour la date %s : %s',
+                        $dateString,
+                        $e->getMessage()
+                    );
+                }
+            }
+
+            // Valider la transaction
+            $this->entityManager->flush();
+            $this->entityManager->commit();
+        } catch (Exception $e) {
+            $this->entityManager->rollback();
+            throw $e;
+        }
+
+        return $result;
+    }
+
+    /**
+     * Vérifie s'il existe une availability conflictuelle.
+     */
+    private function hasConflictingAvailability(
+        Availability $originalAvailability,
+        DateTimeImmutable $newDateStart,
+        DateTimeImmutable $newDateEnd,
+    ): bool {
+        return null !== $this->availabilityRepository->createQueryBuilder('a')
+            ->where('a.entite = :entite')
+            ->andWhere('a.member = :member')
+            ->andWhere('a.dateStart = :dateStart')
+            ->andWhere('a.dateEnd = :dateEnd')
+            ->setParameter('entite', $originalAvailability->getEntite())
+            ->setParameter('member', $originalAvailability->getMember())
+            ->setParameter('dateStart', $newDateStart)
+            ->setParameter('dateEnd', $newDateEnd)
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
+
+    /**
+     * Clone une availability avec de nouvelles dates.
+     */
+    private function cloneAvailability(
+        Availability $original,
+        DateTimeImmutable $newDateStart,
+        DateTimeImmutable $newDateEnd,
+    ): Availability {
+        $clone = new Availability();
+
+        // Copier tous les champs sauf les dates
+        $clone->setName($original->getName());
+        $clone->setColor($original->getColor());
+        $clone->setMaxMeeting($original->getMaxMeeting());
+        $clone->setDescription($original->getDescription());
+        $clone->setEntite($original->getEntite());
+        $clone->setCreatedBy($original->getCreatedBy());
+        $clone->setMember($original->getMember());
+
+        // Définir les nouvelles dates
+        $clone->setDateStart($newDateStart);
+        $clone->setDateEnd($newDateEnd);
+
+        return $clone;
     }
 }
