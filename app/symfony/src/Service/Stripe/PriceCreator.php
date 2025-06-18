@@ -7,6 +7,12 @@ use App\Service\Stripe\Interface\PriceCreatorInterface;
 
 class PriceCreator implements PriceCreatorInterface
 {
+    /**
+     * Conversion factor from Euro to cents.
+     * Stripe requires amounts in the smallest currency unit (cents for Euro).
+     */
+    private const EURO_TO_CENTS = 100;
+
     public function __construct(private readonly string $secretKey)
     {
     }
@@ -19,7 +25,7 @@ class PriceCreator implements PriceCreatorInterface
         $stripe = StripeClientSingleton::getInstance($this->secretKey);
 
         $price = $stripe->prices->create([
-            'unit_amount' => (int) round($packaging->getPrice() * 100), // Stripe requires the amount in cents
+            'unit_amount' => (int) round($packaging->getPrice() * self::EURO_TO_CENTS),
             'currency' => 'eur',
             'recurring' => ['interval' => 'month'],
             'product' => $productId,

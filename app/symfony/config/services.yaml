@@ -53,6 +53,10 @@ services:
         arguments:
             $secretKey: '%app.stripe.apiKey.secret%'
 
+    App\Service\Stripe\PaymentMethod:
+        arguments:
+            $secretKey: '%app.stripe.apiKey.secret%'
+
     App\Service\Stripe\PriceCreator:
         arguments:
             $secretKey: '%app.stripe.apiKey.secret%'

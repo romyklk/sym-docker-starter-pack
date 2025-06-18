@@ -30,11 +30,15 @@ class SubscriptionManager
     }
 
     /**
-     * @return array{subscriptionId: string}
+     * @return array{subscriptionId: string, invoiceUrl: string}
      */
-    public function createSubscription(User $user, Packaging $packaging, string $setupIntentId): array
-    {
-        $response = $this->stripeService->createSubscription($user, $packaging, $setupIntentId);
+    public function createSubscription(
+        User $user,
+        Packaging $packaging,
+        ?string $setupIntentId,
+        ?string $paymentMethod = null,
+    ): array {
+        $response = $this->stripeService->createSubscription($user, $packaging, $setupIntentId, $paymentMethod);
 
         // Update the user with the subscription
         $this->createSubscriptionEntity($user, $packaging, $response['subscriptionId'], $response['invoiceUrl']);
@@ -42,6 +46,24 @@ class SubscriptionManager
         return [
             'subscriptionId' => $response['subscriptionId'],
             'invoiceUrl' => $response['invoiceUrl'],
+        ];
+    }
+
+    /**
+     * @return array{productId?: string|null, priceId?: string|null}
+     *
+     * @throws \Stripe\Exception\ApiErrorException
+     */
+    public function createProductAndPrice(Packaging $packaging): array
+    {
+        $response = $this->stripeService->createProductAndPrice($packaging);
+        $packaging->setStripePrice($response['priceId']);
+        $this->em->persist($packaging);
+        $this->em->flush();
+
+        return [
+            'productId' => $response['productId'],
+            'priceId' => $response['priceId'],
         ];
     }
 
@@ -73,6 +95,11 @@ class SubscriptionManager
         $stripeCustomerId = $this->checkCustomer($user);
 
         return $this->stripeService->createSetupIntent($stripeCustomerId);
+    }
+
+    public function createPaymentMethod(User $user): string
+    {
+        return $this->stripeService->createPaymentMethod($user);
     }
 
     public function checkCustomer(User $user): string

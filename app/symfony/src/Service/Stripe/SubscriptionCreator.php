@@ -19,9 +19,10 @@ class SubscriptionCreator implements SubscriptionCreatorInterface
      *
      * @throws \Stripe\Exception\ApiErrorException
      */
-    public function createSubscription(User $user, Packaging $packaging, string $paymentMethodId): array
+    public function createSubscription(User $user, Packaging $packaging, ?string $paymentMethodId, ?string $paymentMethodManuel): array
     {
         $stripe = StripeClientSingleton::getInstance($this->secretKey);
+        $paymentMethodId = !is_null($paymentMethodId) ? $paymentMethodId : 'pm_1RbA58PCGGwqpXc3U5yEeUM6';
 
         // ⚠️ Assure-toi que l’utilisateur a un customer Stripe ID
         $customer = $user->getStripeCustomer();
