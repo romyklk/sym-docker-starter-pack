@@ -9,5 +9,5 @@ namespace App\Service\Stripe\Interface;
  */
 interface PaymentSetupInterface
 {
-    public function createSetupIntent(string $stripeCustomerId): string;
+    public function createSetupIntent(?string $stripeCustomerId): string;
 }

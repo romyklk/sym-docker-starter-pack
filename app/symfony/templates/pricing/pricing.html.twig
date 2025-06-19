@@ -2,8 +2,7 @@
 
 {% extends 'base.html.twig' %}
 
-{% block title %}{{ 'pricing.title'|trans }}
-{% endblock %}
+{% block title %}{{ 'pricing.title'|trans }}{% endblock %}
 
 {% block stylesheets %}
     {{ parent() }}
@@ -65,7 +64,7 @@
     </section>
 
     <!-- Plans Section -->
-    <section class="pricing-plans" style="display: none;">
+    <section class="pricing-plans">
         <div class="container">
             <div class="pricing-plans__header">
                 <div class="pricing-plans__toggle">
@@ -80,47 +79,47 @@
                 </div>
             </div>
 
-            <div
-                class="pricing-plans__grid">
-                <!-- Plan Essentiel -->
-                <div class="pricing-plan">
-                    <div class="pricing-plan__header">
-                        <h3 class="pricing-plan__name">{{ 'pricing.plans.essential.name'|trans }}</h3>
-                        <div class="pricing-plan__price">
-                            <span class="pricing-plan__currency">€</span>
-                            <span class="pricing-plan__amount" data-monthly="19" data-yearly="15" data-pricing-target="priceAmount">19</span>
-                            <span class="pricing-plan__period" data-pricing-target="pricePeriod">{{ 'pricing.plans.period_text'|trans }}</span>
+            <div class="pricing-plans__grid">
+                {% for packaging in packagings %}
+                    <div class="pricing-plan">
+                        <div class="pricing-plan__header">
+                            <h3 class="pricing-plan__name">{{ packaging.name }}</h3>
+                            <div class="pricing-plan__price">
+                                <span class="pricing-plan__currency">{{ packaging.price|format_currency('EUR') }}</span>
+                                <span class="pricing-plan__amount">{{ packaging.delailByMounth }}</span>
+                                <span class="pricing-plan__period">{{ 'pricing.plans.period_text'|trans }}</span>
+                            </div>
+                            <p class="pricing-plan__description">{{ 'pricing.plans.essential.description'|trans }}</p>
                         </div>
-                        <p class="pricing-plan__description">{{ 'pricing.plans.essential.description'|trans }}</p>
+                        <div class="pricing-plan__features">
+                            <div class="pricing-plan__feature">
+                                <i class="fas fa-check pricing-plan__feature-icon"></i>
+                                <span>{{ 'pricing.plans.essential.features.members'|trans }}</span>
+                            </div>
+                            <div class="pricing-plan__feature">
+                                <i class="fas fa-check pricing-plan__feature-icon"></i>
+                                <span>{{ 'pricing.plans.essential.features.management'|trans }}</span>
+                            </div>
+                            <div class="pricing-plan__feature">
+                                <i class="fas fa-check pricing-plan__feature-icon"></i>
+                                <span>{{ 'pricing.plans.essential.features.calendar'|trans }}</span>
+                            </div>
+                            <div class="pricing-plan__feature">
+                                <i class="fas fa-check pricing-plan__feature-icon"></i>
+                                <span>{{ 'pricing.plans.essential.features.reports'|trans }}</span>
+                            </div>
+                            <div class="pricing-plan__feature">
+                                <i class="fas fa-check pricing-plan__feature-icon"></i>
+                                <span>{{ 'pricing.plans.essential.features.support'|trans }}</span>
+                            </div>
+                        </div>
+                        <div class="pricing-plan__footer">
+                            <a href="{{ path('app_process_subscription_create', {id: packaging.id}) }}" class="pricing-plan__button">{{ 'pricing.plans.button'|trans }}</a>
+                        </div>
                     </div>
-                    <div class="pricing-plan__features">
-                        <div class="pricing-plan__feature">
-                            <i class="fas fa-check pricing-plan__feature-icon"></i>
-                            <span>{{ 'pricing.plans.essential.features.members'|trans }}</span>
-                        </div>
-                        <div class="pricing-plan__feature">
-                            <i class="fas fa-check pricing-plan__feature-icon"></i>
-                            <span>{{ 'pricing.plans.essential.features.management'|trans }}</span>
-                        </div>
-                        <div class="pricing-plan__feature">
-                            <i class="fas fa-check pricing-plan__feature-icon"></i>
-                            <span>{{ 'pricing.plans.essential.features.calendar'|trans }}</span>
-                        </div>
-                        <div class="pricing-plan__feature">
-                            <i class="fas fa-check pricing-plan__feature-icon"></i>
-                            <span>{{ 'pricing.plans.essential.features.reports'|trans }}</span>
-                        </div>
-                        <div class="pricing-plan__feature">
-                            <i class="fas fa-check pricing-plan__feature-icon"></i>
-                            <span>{{ 'pricing.plans.essential.features.support'|trans }}</span>
-                        </div>
-                    </div>
-                    <div class="pricing-plan__footer">
-                        <a href="#" class="pricing-plan__button">{{ 'pricing.plans.button'|trans }}</a>
-                    </div>
-                </div>
+                {% endfor %}
 
-                <!-- Plan Pro -->
+                <!-- Plan Pro
                 <div class="pricing-plan pricing-plan--popular">
                     <div class="pricing-plan__popular-badge">{{ 'pricing.plans.popular'|trans }}</div>
                     <div class="pricing-plan__header">
@@ -157,9 +156,9 @@
                     <div class="pricing-plan__footer">
                         <a href="#" class="pricing-plan__button pricing-plan__button--primary">{{ 'pricing.plans.button'|trans }}</a>
                     </div>
-                </div>
+                </div> -->
 
-                <!-- Plan Entreprise -->
+                <!-- Plan Entreprise
                 <div class="pricing-plan">
                     <div class="pricing-plan__header">
                         <h3 class="pricing-plan__name">{{ 'pricing.plans.enterprise.name'|trans }}</h3>
@@ -195,7 +194,7 @@
                     <div class="pricing-plan__footer">
                         <a href="#" class="pricing-plan__button">{{ 'pricing.plans.button'|trans }}</a>
                     </div>
-                </div>
+                </div> -->
             </div>
         </div>
     </section>
