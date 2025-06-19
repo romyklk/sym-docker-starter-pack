@@ -16,6 +16,7 @@ use App\Service\Availability\QuotaManagerService;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\Form\FormError;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -36,8 +37,7 @@ final class AvailabilityController extends AbstractController
         private readonly DuplicateOrchestratorService $duplicateOrchestrator,
         private readonly QuotaManagerService $quotaManager,
         private readonly TranslatorInterface $translator,
-    ) {
-    }
+    ) {}
 
     private function getAccessLevel(AccessVoter $accessVoter): string
     {
@@ -90,7 +90,7 @@ final class AvailabilityController extends AbstractController
             $page,
             self::ITEMS_PER_PAGE,
             [
-                'defaultSortFieldName' => 'a.'.($filters['sort'] ?? 'dateStart'),
+                'defaultSortFieldName' => 'a.' . ($filters['sort'] ?? 'dateStart'),
                 'defaultSortDirection' => strtoupper($filters['direction'] ?? 'desc'),
                 'sortDirectionParameterName' => 'direction',
                 'sortFieldParameterName' => 'sort',
@@ -210,7 +210,7 @@ final class AvailabilityController extends AbstractController
             throw $this->createAccessDeniedException($this->translator->trans('app.error.access_denied', [], 'messages'));
         }
 
-        if ($this->isCsrfTokenValid('delete'.$availability->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('delete' . $availability->getId(), $request->request->get('_token'))) {
             $this->availabilityManager->delete($availability);
         }
 
@@ -291,60 +291,68 @@ final class AvailabilityController extends AbstractController
         ]);
         $form->handleRequest($request);
 
-        if ($form->isSubmitted() && $form->isValid()) {
+        if ($form->isSubmitted()) {
             $formData = $form->getData();
 
-            // Calculer le nombre estimé de duplications
-            $estimatedDuplications = $this->duplicateOrchestrator->estimateDuplicationCount($availability, $formData);            // Vérifier le quota avant duplication
-            if (!$this->quotaManager->canDuplicate($entite, $estimatedDuplications)) {
-                $maxDuplicatable = $this->quotaManager->getMaxDuplicatable($entite, $estimatedDuplications);
+            // Validation personnalisée des champs de récurrence
+            $this->validateRecurrenceFields($form, $formData);
 
-                if (0 === $maxDuplicatable) {
-                    $this->addFlash('error', $this->translator->trans(
-                        'availability.quota.exhausted',
-                        ['%remaining%' => $quotaInfo['remaining']],
-                        'availability'
-                    ));
+            // Si le formulaire est valide après nos validations personnalisées
+            if ($form->isValid()) {
+                // Calculer le nombre estimé de duplications
+                $estimatedDuplications = $this->duplicateOrchestrator->estimateDuplicationCount($availability, $formData);
 
-                    return $this->render('middle/availability/duplicate.html.twig', [
-                        'availability' => $availability,
-                        'form' => $form,
-                        'quotaInfo' => $quotaInfo,
-                        'canDuplicate' => false,
-                    ]);
-                } else {
-                    // ARRÊTER ICI : ne pas faire de duplication partielle pour éviter la confusion
-                    $this->addFlash('error', $this->translator->trans(
-                        'availability.quota.limited',
-                        ['%requested%' => $estimatedDuplications, '%allowed%' => $maxDuplicatable],
-                        'availability'
-                    ));
+                // Vérifier le quota avant duplication
+                if (!$this->quotaManager->canDuplicate($entite, $estimatedDuplications)) {
+                    $maxDuplicatable = $this->quotaManager->getMaxDuplicatable($entite, $estimatedDuplications);
 
-                    return $this->render('middle/availability/duplicate.html.twig', [
-                        'availability' => $availability,
-                        'form' => $form,
-                        'quotaInfo' => $quotaInfo,
-                        'canDuplicate' => false,
-                    ]);
+                    if (0 === $maxDuplicatable) {
+                        $this->addFlash('error', $this->translator->trans(
+                            'availability.quota.exhausted',
+                            ['%remaining%' => $quotaInfo['remaining']],
+                            'availability'
+                        ));
+
+                        return $this->render('middle/availability/duplicate.html.twig', [
+                            'availability' => $availability,
+                            'form' => $form,
+                            'quotaInfo' => $quotaInfo,
+                            'canDuplicate' => false,
+                        ]);
+                    } else {
+                        // ARRÊTER ICI : ne pas faire de duplication partielle pour éviter la confusion
+                        $this->addFlash('error', $this->translator->trans(
+                            'availability.quota.limited',
+                            ['%requested%' => $estimatedDuplications, '%allowed%' => $maxDuplicatable],
+                            'availability'
+                        ));
+
+                        return $this->render('middle/availability/duplicate.html.twig', [
+                            'availability' => $availability,
+                            'form' => $form,
+                            'quotaInfo' => $quotaInfo,
+                            'canDuplicate' => false,
+                        ]);
+                    }
                 }
-            }
 
-            $result = $this->duplicateOrchestrator->processDuplication($availability, $formData);
+                $result = $this->duplicateOrchestrator->processDuplication($availability, $formData);
 
-            // Si duplication réussie, consommer le quota
-            if ($result->isSuccessful()) {
-                $actualDuplications = $result->getSuccessCount();
-                $this->quotaManager->consumeQuota($entite, $actualDuplications);
-            }
+                // Si duplication réussie, consommer le quota
+                if ($result->isSuccessful()) {
+                    $actualDuplications = $result->getSuccessCount();
+                    $this->quotaManager->consumeQuota($entite, $actualDuplications);
+                }
 
-            $response = $this->handleDuplicationResult($result, $availability, $form);
-            if (null !== $response) {
-                return $response;
-            }
+                $response = $this->handleDuplicationResult($result, $availability, $form);
+                if (null !== $response) {
+                    return $response;
+                }
 
-            // Redirection seulement si pas d'erreurs
-            if ($result->isSuccessful() && empty($result->getErrors())) {
-                return $this->redirectToRoute('app_middle_availability_index');
+                // Redirection seulement si pas d'erreurs
+                if ($result->isSuccessful() && empty($result->getErrors())) {
+                    return $this->redirectToRoute('app_middle_availability_index');
+                }
             }
         }
 
@@ -397,5 +405,51 @@ final class AvailabilityController extends AbstractController
         }
 
         return null;
+    }
+
+    /**
+     * Valide les champs de récurrence et ajoute les erreurs aux champs concernés.
+     */
+    private function validateRecurrenceFields(FormInterface $form, array $formData): void
+    {
+        $selectionMode = $formData['selectionMode'] ?? null;
+
+        if ('recurrence' === $selectionMode) {
+            // Validation du type de récurrence - vérifier que ce n'est pas vide ou placeholder
+            if (empty($formData['recurrenceType']) || $formData['recurrenceType'] === '' || $formData['recurrenceType'] === null) {
+                $form->get('recurrenceType')->addError(new FormError(
+                    $this->translator->trans('availability.messages.error.missing_recurrence_type', [], 'availability')
+                ));
+            }
+
+            // Validation du jour de la semaine - vérifier que c'est un entier valide (0-6)
+            $recurrenceDay = $formData['recurrenceDay'] ?? null;
+            if ($recurrenceDay === null || $recurrenceDay === '' || !is_numeric($recurrenceDay) || $recurrenceDay < 0 || $recurrenceDay > 6) {
+                $form->get('recurrenceDay')->addError(new FormError(
+                    $this->translator->trans('availability.messages.error.missing_recurrence_day', [], 'availability')
+                ));
+            }
+
+            // Validation de la date de début
+            if (!isset($formData['recurrenceStartDate']) || !$formData['recurrenceStartDate'] instanceof \DateTimeInterface) {
+                $form->get('recurrenceStartDate')->addError(new FormError(
+                    $this->translator->trans('availability.messages.error.missing_start_date', [], 'availability')
+                ));
+            }
+
+            // Validation de la date de fin
+            if (!isset($formData['recurrenceEndDate']) || !$formData['recurrenceEndDate'] instanceof \DateTimeInterface) {
+                $form->get('recurrenceEndDate')->addError(new FormError(
+                    $this->translator->trans('availability.messages.error.missing_end_date', [], 'availability')
+                ));
+            }
+        } elseif ('manual' === $selectionMode) {
+            // Validation pour la sélection manuelle
+            if (empty($formData['selectedDates'])) {
+                $form->get('selectedDates')->addError(new FormError(
+                    $this->translator->trans('availability.messages.error.no_dates_selected', [], 'availability')
+                ));
+            }
+        }
     }
 }

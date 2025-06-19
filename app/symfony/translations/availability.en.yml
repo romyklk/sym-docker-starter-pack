@@ -6,7 +6,6 @@ availability:
     button: "Duplicate Availabilities"
     cancel: "Cancel"
     submit: "Duplicate Availabilities"
-    back_to_list: "Back to list"
     reference_model: "Reference Model"
     
   # Original information
@@ -113,20 +112,24 @@ availability:
   # Success and error messages
   messages:
     success: 
-      duplicated: "%count% availability(ies) successfully duplicated"
+      duplicated: "%count% availability(s) duplicated successfully."
     error:
-      validation_failed: "Data validation failed"
-      recurrence_failed: "Recurrence generation error: %reason%"
-      duplication_failed: "Duplication error: %message%"
-      too_many_duplications: "Too many duplications requested (maximum: %max%)"
-      missing_original_dates: "Original dates are missing"
-      past_date_not_allowed: "Date %date% is in the past and cannot be used"
-      future_date_limit: "Date %date% is too far in the future (maximum %months% months)"
-      invalid_date_format: "Invalid date format: %date%"
-      duplicate_exists: "An availability already exists for date %date%"
+      duplication_failed: "Error during duplication: %message%"
+      validation_failed: "Duplication data validation failed"
+      recurrence_failed: "Recurrence date generation failed: %reason%"
       invalid_selection_mode: "Invalid selection mode"
       invalid_recurrence_type: "Invalid recurrence type: %type%"
       invalid_weekday: "Invalid weekday: %day%"
+      missing_recurrence_type: "Recurrence type is required"
+      missing_recurrence_day: "Day of the week is required"
+      missing_start_date: "Start date is required"
+      missing_end_date: "End date is required"
+      no_dates_selected: "No dates have been selected"
+      too_many_duplications: "You cannot duplicate more than 50 availabilities at once"
+      missing_original_dates: "The original availability must have start and end dates"
+      past_date_ignored: "Date %date% ignored: past dates are not allowed"
+      future_date_limit: "Date %date% ignored: maximum 6 months in the future"
+      duplicate_exists: "Date %date% ignored: an availability already exists at the same times"
       
   # Alert types
   alerts:
@@ -155,15 +158,4 @@ availability:
   table:
     duration: "Duration"
     actions: "Actions"
-    
-  # Quota management
-  quota:
-    title: "Duplication Quota"
-    info: "Monthly quota: %used%/%max% used"
-    remaining: "You have %remaining% duplications left this month"
-    exhausted: "Quota exhausted! You have used all your %remaining% duplications this month."
-    exhausted_title: "Duplication Quota Exhausted"
-    exhausted_message: "You have reached the maximum limit of duplications for this month. You can no longer create new event duplications."
-    exhausted_info: "Your quota will automatically renew on the first day of next month."
-    limited: "Insufficient quota! You requested %requested% duplications but only have %allowed% remaining."
-    warning: "Warning: you only have %remaining% duplications left this month"
+  

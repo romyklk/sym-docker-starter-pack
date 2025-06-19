@@ -202,6 +202,7 @@ storageKey: 'availabilityTabsNavigation',
                         'data-availability-duplicate-target': 'selectedDatesInput',
                         },
                         }) }}
+                        {{ form_errors(form.selectedDates) }}
                     </div>
                 </div>
 
@@ -223,12 +224,14 @@ storageKey: 'availabilityTabsNavigation',
                                 'availability__duplicate-form-label'}}) }}
                                 {{ form_widget(form.recurrenceType, {attr: {class:
                                 'availability__duplicate-form-control'}}) }}
+                                {{ form_errors(form.recurrenceType) }}
                             </div>
                             <div class="availability__duplicate-form-group">
                                 {{ form_label(form.recurrenceDay, null, {attr: {class:
                                 'availability__duplicate-form-label'}}) }}
                                 {{ form_widget(form.recurrenceDay, {attr: {class:
                                 'availability__duplicate-form-control'}}) }}
+                                {{ form_errors(form.recurrenceDay) }}
                             </div>
                         </div>
                         <div class="col-md-6">
@@ -237,12 +240,14 @@ storageKey: 'availabilityTabsNavigation',
                                 'availability__duplicate-form-label'}}) }}
                                 {{ form_widget(form.recurrenceStartDate, {attr: {class:
                                 'availability__duplicate-form-control'}}) }}
+                                {{ form_errors(form.recurrenceStartDate) }}
                             </div>
                             <div class="availability__duplicate-form-group">
                                 {{ form_label(form.recurrenceEndDate, null, {attr: {class:
                                 'availability__duplicate-form-label'}}) }}
                                 {{ form_widget(form.recurrenceEndDate, {attr: {class:
                                 'availability__duplicate-form-control'}}) }}
+                                {{ form_errors(form.recurrenceEndDate) }}
                             </div>
                         </div>
                     </div>

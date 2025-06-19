@@ -1,11 +1,4 @@
 availability:
-  # Types d'alertes pour l'interface
-  alerts:
-    success: "Succès"
-    error: "Erreur"
-    warning: "Attention"
-    info: "Information"
-    
   # Actions générales
   duplicate:
     title: "Dupliquer une disponibilité"
@@ -13,7 +6,6 @@ availability:
     button: "Dupliquer les disponibilités"
     cancel: "Annuler"
     submit: "Dupliquer les disponibilités"
-    back_to_list: "Retour à la liste"
     reference_model: "Modèle de référence"
     
   # Informations originales
@@ -120,22 +112,32 @@ availability:
   # Messages de succès et erreur
   messages:
     success: 
-      duplicated: "%count% disponibilité(s) dupliquée(s) avec succès"
+      duplicated: "%count% disponibilité(s) dupliquée(s) avec succès."
     error:
-      validation_failed: "La validation des données a échoué"
-      recurrence_failed: "Erreur de génération de récurrence : %reason%"
-      duplication_failed: "Erreur de duplication : %message%"
-      too_many_duplications: "Trop de duplications demandées (maximum : %max%)"
-      missing_original_dates: "Les dates originales sont manquantes"
-      past_date_not_allowed: "La date %date% est dans le passé et ne peut pas être utilisée"
-      future_date_limit: "La date %date% est trop éloignée (maximum %months% mois dans le futur)"
-      invalid_date_format: "Format de date invalide : %date%"
-      duplicate_exists: "Une disponibilité existe déjà pour la date %date%"
-      same_as_original: "Impossible de dupliquer à la même date et heure que l'original (%date%)"
+      duplication_failed: "Erreur lors de la duplication : %message%"
+      validation_failed: "Échec de la validation des données de duplication"
+      recurrence_failed: "Échec de la génération des dates de récurrence : %reason%"
       invalid_selection_mode: "Mode de sélection invalide"
       invalid_recurrence_type: "Type de récurrence invalide : %type%"
-      invalid_weekday: "Jour de semaine invalide : %day%"
-    
+      invalid_weekday: "Jour de la semaine invalide : %day%"
+      missing_recurrence_type: "Le type de récurrence est obligatoire"
+      missing_recurrence_day: "Le jour de la semaine est obligatoire"
+      missing_start_date: "La date de début est obligatoire"
+      missing_end_date: "La date de fin est obligatoire"
+      no_dates_selected: "Aucune date n'a été sélectionnée"
+      too_many_duplications: "Vous ne pouvez pas dupliquer plus de 50 disponibilités à la fois"
+      missing_original_dates: "L'availability originale doit avoir des dates de début et fin"
+      past_date_ignored: "Date %date% ignorée : les dates passées ne sont pas autorisées"
+      future_date_limit: "Date %date% ignorée : maximum 6 mois dans le futur"
+      duplicate_exists: "Date %date% ignorée : une disponibilité existe déjà aux mêmes horaires"
+      
+  # Types d'alertes
+  alerts:
+    success: "Succès"
+    error: "Erreur"
+    warning: "Attention"
+    info: "Information"
+      
   # Calendrier
   calendar:
     prev_month: "Mois précédent"
@@ -156,15 +158,4 @@ availability:
   table:
     duration: "Durée"
     actions: "Actions"
-    
-  # Gestion des quotas
-  quota:
-    title: "Quota de duplication"
-    info: "Quota du mois : %used%/%max% utilisés"
-    remaining: "Il vous reste %remaining% duplications ce mois-ci"
-    exhausted: "Quota épuisé ! Vous avez utilisé toutes vos %remaining% duplications ce mois-ci."
-    exhausted_title: "Quota de duplication épuisé"
-    exhausted_message: "Vous avez atteint la limite maximale de duplications pour ce mois. Vous ne pouvez plus créer de nouvelles duplications d'événements."
-    exhausted_info: "Votre quota se renouvellera automatiquement le premier jour du mois prochain."
-    limited: "Quota insuffisant ! Vous demandez %requested% duplications mais il ne vous en reste que %allowed%."
-    warning: "Attention : il ne vous reste que %remaining% duplications ce mois-ci"
+  
