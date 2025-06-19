@@ -19,7 +19,8 @@ class DuplicateOrchestratorService
         private readonly RecurrenceGeneratorInterface $recurrenceGenerator,
         private readonly AvailabilityManager $availabilityManager,
         private readonly TranslatorInterface $translator,
-    ) {}
+    ) {
+    }
 
     /**
      * Orchestre le processus complet de duplication.

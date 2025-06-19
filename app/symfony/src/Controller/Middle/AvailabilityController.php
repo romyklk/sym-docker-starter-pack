@@ -36,7 +36,8 @@ final class AvailabilityController extends AbstractController
         private readonly DuplicateOrchestratorService $duplicateOrchestrator,
         private readonly QuotaManagerService $quotaManager,
         private readonly TranslatorInterface $translator,
-    ) {}
+    ) {
+    }
 
     private function getAccessLevel(AccessVoter $accessVoter): string
     {
@@ -89,7 +90,7 @@ final class AvailabilityController extends AbstractController
             $page,
             self::ITEMS_PER_PAGE,
             [
-                'defaultSortFieldName' => 'a.' . ($filters['sort'] ?? 'dateStart'),
+                'defaultSortFieldName' => 'a.'.($filters['sort'] ?? 'dateStart'),
                 'defaultSortDirection' => strtoupper($filters['direction'] ?? 'desc'),
                 'sortDirectionParameterName' => 'direction',
                 'sortFieldParameterName' => 'sort',
@@ -209,7 +210,7 @@ final class AvailabilityController extends AbstractController
             throw $this->createAccessDeniedException($this->translator->trans('app.error.access_denied', [], 'messages'));
         }
 
-        if ($this->isCsrfTokenValid('delete' . $availability->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('delete'.$availability->getId(), $request->request->get('_token'))) {
             $this->availabilityManager->delete($availability);
         }
 

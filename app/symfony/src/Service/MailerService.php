@@ -13,6 +13,8 @@ use Symfony\Component\Mime\Email;
 
 class MailerService
 {
+    public const NAME_APPLICATION = 'ChurchManager';
+
     public function __construct(
         private readonly MailerInterface $mailer,
     ) {
@@ -24,7 +26,7 @@ class MailerService
     public function send(string $subject, string $mailFrom, string $mailTo, string $template, array $parameters): void
     {
         $email = (new TemplatedEmail())
-            ->from(new Address($mailFrom, 'Audit'))
+            ->from(new Address($mailFrom, self::NAME_APPLICATION))
             ->to($mailTo)
             ->priority(Email::PRIORITY_HIGH)
             ->subject($subject)

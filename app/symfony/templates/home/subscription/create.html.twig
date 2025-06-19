@@ -1,0 +1,170 @@
+{% trans_default_domain 'pricing' %}
+
+{% extends 'base.html.twig' %}
+
+{% block title %}ChurchManager - Abonnement{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/pricing.css') }}">
+{% endblock %}
+
+{% block body %}
+    <div class="subscription-created">
+        <!-- Hero Section Amélioré -->
+        <section class="pricing-hero">
+            <div class="pricing-hero__pattern">
+                <svg class="pricing-hero__pattern-svg" viewbox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <pattern id="pricing-pattern" x="0" y="0" width="100" height="100" patternunits="userSpaceOnUse">
+                            <circle cx="50" cy="50" r="2" fill="rgba(99, 102, 241, 0.3)">
+                                <animate attributename="r" values="2;4;2" dur="4s" repeatcount="indefinite"/>
+                            </circle>
+                            <circle cx="25" cy="25" r="1" fill="rgba(99, 102, 241, 0.5)">
+                                <animate attributename="r" values="1;3;1" dur="6s" repeatcount="indefinite"/>
+                            </circle>
+                        </pattern>
+                    </defs>
+                    <rect width="100%" height="100%" fill="url(#pricing-pattern)" opacity="0.6"/>
+                    <g class="pricing-hero__floating-shapes">
+                        <circle cx="200" cy="150" r="80" fill="rgba(99, 102, 241, 0.2)" opacity="0.3">
+                            <animateTransform attributename="transform" type="translate" values="0,0; 20,10; 0,0" dur="8s" repeatcount="indefinite"/>
+                        </circle>
+                        <circle cx="800" cy="300" r="60" fill="rgba(168, 85, 247, 0.2)" opacity="0.3">
+                            <animateTransform attributename="transform" type="translate" values="0,0; -15,15; 0,0" dur="9s" repeatcount="indefinite"/>
+                        </circle>
+                        <path d="M600,200 L650,250 L600,300 L550,250 Z" fill="rgba(99, 102, 241, 0.2)" opacity="0.3">
+                            <animateTransform attributename="transform" type="rotate" values="0 600 250; 360 600 250" dur="20s" repeatcount="indefinite"/>
+                        </path>
+                    </g>
+                </svg>
+            </div>
+            <div class="container">
+                <div class="pricing-hero__content animated" data-pricing-target="animateElement">
+                    <div class="pricing-hero__badge">
+                        <div class="pricing-hero__badge-star">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="pricing-hero__badge-text">{{ 'pricing.hero.badge'|trans }}</span>
+                    </div>
+                    <h1 class="pricing-hero__title">
+                        {{ 'pricing.hero.title.first'|trans }}
+                        <span class="pricing-hero__title-highlight">{{ 'pricing.hero.title.highlight'|trans }}</span>
+                    </h1>
+                    <p class="pricing-hero__subtitle">
+                        {{ 'pricing.hero.subtitle'|trans }}
+                    </p>
+                </div>
+            </div>
+            <div class="pricing-hero__scroll-indicator" data-pricing-target="scrollIndicator" data-action="click->pricing#scrollToPlans">
+                <div class="pricing-hero__scroll-button">
+                    <span>{{ 'pricing.hero.scroll_button'|trans }}</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="text-center rounded p-4">
+            <div class="d-flex align-items-center justify-content-between mb-4">
+                <h6 class="mb-0"></h6>
+                <a href=""></a>
+            </div>
+            <div class="table-responsive">
+                <h2>Souscription à l’offre {{ packaging.name }} - {{ packaging.price|format_currency('EUR') }} / mois</h2>
+
+                <form id="subscription-form" class="p-4 border rounded shadow-sm bg-light" style="max-width: 500px; margin: auto;">
+                    <h4 class="mb-3 text-center">Paiement sécurisé</h4>
+
+                    <div class="mb-3">
+                        <label for="firstname" class="form-label">Prénom</label>
+                        <input type="text" id="firstname" name="firstname" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="lastname" class="form-label">Nom</label>
+                        <input type="text" id="lastname" name="lastname" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="organisation" class="form-label">Organisation</label>
+                        <input type="text" id="organisation" name="organisation" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Adresse email</label>
+                        <input type="email" id="email" name="email" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="card-element" class="form-label">Informations de carte bancaire</label>
+                        <div id="card-element" class="form-control py-2"><!-- Stripe injecte ici --></div>
+                        <div id="card-errors" class="text-danger mt-2" role="alert"></div>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" id="submit" class="btn btn-primary btn-lg">
+                            Souscrire à l'abonnement {{ packaging.price|format_currency('EUR') }}
+                        </button>
+                    </div>
+                </form>
+
+                <script src="https://js.stripe.com/v3/"></script>
+                <script>
+                    // Stripe.js pour le paiement
+                    document.addEventListener('DOMContentLoaded', function () {
+                        const stripe = Stripe('{{ stripePublicKey }}');
+                        const api_route_subscription_valide = '{{ path('app_process_subscription_valide') }}';
+                        const api_route_subscription_success = '{{ path('app_process_subscription_success') }}';
+                        const elements = stripe.elements();
+                        const card = elements.create('card');
+                        card.mount('#card-element');
+
+                        const form = document.getElementById('subscription-form');
+                        form.addEventListener('submit', async (e) => {
+                            e.preventDefault();
+
+                            const firstname = form.firstname.value;
+                            const lastname = form.lastname.value;
+                            const email = form.email.value;
+                            const organisation = form.organisation.value;
+
+                            const {setupIntent, error} = await stripe.confirmCardSetup(
+                                '{{ clientSecret }}',
+                                {
+                                    payment_method: {
+                                        card: card,
+                                        billing_details: {
+                                            name: firstname + ' ' + lastname,
+                                            email: email,
+                                            address: {
+                                                country: 'FR',
+                                            },
+                                        },
+                                    },
+                                }
+                            );
+
+                            if (error) {
+                                alert(error.message);
+                            } else {
+                                // Ensuite envoyer le setupIntent à ton contrôleur Symfony
+                                fetch(api_route_subscription_valide, {
+                                    method: 'POST',
+                                    headers: {'Content-Type': 'application/json'},
+                                    body: JSON.stringify({
+                                        setupIntentId: setupIntent.id,
+                                        paymentMethodId: setupIntent.payment_method,
+                                        packagingId: '{{ packaging.id }}',
+                                        firstname,
+                                        lastname,
+                                        email,
+                                        organisation,
+                                    })
+                                }).then((data) => console.log(data)); // location.href = api_route_subscription_success
+                            }
+                        });
+                    });
+                </script>
+            </div>
+        </div>
+    </div>
+{% endblock %}

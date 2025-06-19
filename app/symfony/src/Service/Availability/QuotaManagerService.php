@@ -16,7 +16,8 @@ class QuotaManagerService
     public function __construct(
         private EntityManagerInterface $entityManager,
         private EntiteDuplicationQuotaRepository $quotaRepository,
-    ) {}
+    ) {
+    }
 
     /**
      * Récupère ou crée le quota pour le mois courant d'une entité.

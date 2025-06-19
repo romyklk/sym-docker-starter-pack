@@ -20,7 +20,7 @@ interface SubscriptionCreatorInterface
      *
      * Creates a subscription for the given user and packaging
      */
-    public function createSubscription(User $user, Packaging $packaging, string $paymentMethodId): array;
+    public function createSubscription(User $user, Packaging $packaging, ?string $paymentMethodId, ?string $paymentMethodManuel): array;
 
     /**
      * @throws \Stripe\Exception\ApiErrorException

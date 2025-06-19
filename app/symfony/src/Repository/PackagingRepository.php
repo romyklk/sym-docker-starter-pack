@@ -24,6 +24,8 @@ class PackagingRepository extends ServiceEntityRepository
     public function getAllPackagings(): array
     {
         return $this->createQueryBuilder(self::ALIAS)
+            ->where(self::ALIAS.'.state = :state')
+            ->setParameter('state', 'active')
             ->getQuery()
             ->getResult();
     }
