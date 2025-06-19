@@ -131,6 +131,11 @@
     padding-left: 30px;
     padding-right: 30px;
 }
+@media (min-width:992px){
+    .footer .container {
+    padding-top: 30px;  
+    }
+}
 
 .footer-bottom {
     border-top: 1px solid #e9ecef;

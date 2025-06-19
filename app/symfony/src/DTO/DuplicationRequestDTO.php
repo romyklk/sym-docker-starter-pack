@@ -2,28 +2,17 @@
 
 namespace App\DTO;
 
-use App\Enum\SelectModeEnum;
 use App\Enum\RecurrenceTypeEnum;
+use App\Enum\SelectModeEnum;
 
 /**
  * Data Transfer Object pour les données de duplication.
- * 
+ *
  * Principe SRP : Responsable uniquement du transport des données.
  * Principe Immutability : Les données ne peuvent pas être modifiées après création.
  */
 readonly class DuplicationRequestDTO
 {
-    /**
-     * @param SelectionMode               $selectionMode
-     * @param string                       $selectedDates
-     * @param string|null                  $recurrenceType
-     * @param int|null                     $recurrenceDay
-     * @param \DateTimeInterface|null      $recurrenceStartDate
-     * @param \DateTimeInterface|null      $recurrenceEndDate
-     * @param bool                         $keepOriginalTimes
-     * @param \DateTimeInterface|null      $newStartTime
-     * @param \DateTimeInterface|null      $newEndTime
-     */
     public function __construct(
         public SelectModeEnum $selectionMode,
         public string $selectedDates,
@@ -33,8 +22,9 @@ readonly class DuplicationRequestDTO
         public ?\DateTimeInterface $recurrenceEndDate = null,
         public bool $keepOriginalTimes = true,
         public ?\DateTimeInterface $newStartTime = null,
-        public ?\DateTimeInterface $newEndTime = null
-    ) {}
+        public ?\DateTimeInterface $newEndTime = null,
+    ) {
+    }
 
     /**
      * Crée un DTO à partir des données de formulaire.
@@ -78,11 +68,11 @@ readonly class DuplicationRequestDTO
 
     public function isManualMode(): bool
     {
-        return $this->selectionMode === SelectModeEnum::MANUAL;
+        return SelectModeEnum::MANUAL === $this->selectionMode;
     }
 
     public function isRecurrenceMode(): bool
     {
-        return $this->selectionMode === SelectModeEnum::RECURRENCE;
+        return SelectModeEnum::RECURRENCE === $this->selectionMode;
     }
 }

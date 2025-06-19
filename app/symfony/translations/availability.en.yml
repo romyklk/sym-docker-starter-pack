@@ -112,19 +112,20 @@ availability:
   # Success and error messages
   messages:
     success: 
-      duplicated: "%count% availability(s) duplicated successfully."
+      duplicated: "%count% availability(ies) successfully duplicated"
     error:
-      duplication_failed: "Error during duplication: %message%"
-      validation_failed: "Duplication data validation failed"
-      recurrence_failed: "Recurrence date generation failed: %reason%"
+      validation_failed: "Data validation failed"
+      recurrence_failed: "Recurrence generation error: %reason%"
+      duplication_failed: "Duplication error: %message%"
+      too_many_duplications: "Too many duplications requested (maximum: %max%)"
+      missing_original_dates: "Original dates are missing"
+      past_date_not_allowed: "Date %date% is in the past and cannot be used"
+      future_date_limit: "Date %date% is too far in the future (maximum %months% months)"
+      invalid_date_format: "Invalid date format: %date%"
+      duplicate_exists: "An availability already exists for date %date%"
       invalid_selection_mode: "Invalid selection mode"
       invalid_recurrence_type: "Invalid recurrence type: %type%"
       invalid_weekday: "Invalid weekday: %day%"
-      too_many_duplications: "You cannot duplicate more than 50 availabilities at once"
-      missing_original_dates: "The original availability must have start and end dates"
-      past_date_ignored: "Date %date% ignored: past dates are not allowed"
-      future_date_limit: "Date %date% ignored: maximum 6 months in the future"
-      duplicate_exists: "Date %date% ignored: an availability already exists at the same times"
       
   # Alert types
   alerts:
@@ -153,4 +154,3 @@ availability:
   table:
     duration: "Duration"
     actions: "Actions"
-  

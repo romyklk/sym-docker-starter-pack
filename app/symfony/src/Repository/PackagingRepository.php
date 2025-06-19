@@ -17,4 +17,14 @@ class PackagingRepository extends ServiceEntityRepository
     {
         parent::__construct($registry, Packaging::class);
     }
+
+    /**
+     * @return Packaging[]
+     */
+    public function getAllPackagings(): array
+    {
+        return $this->createQueryBuilder(self::ALIAS)
+            ->getQuery()
+            ->getResult();
+    }
 }

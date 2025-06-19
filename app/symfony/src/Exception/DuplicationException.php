@@ -6,7 +6,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * Exception spécifique aux erreurs de duplication d'availabilities.
- * 
+ *
  * Principe OCP : Extensible pour différents types d'erreurs de duplication.
  * Principe SRP : Responsable uniquement des erreurs de duplication.
  */
@@ -19,7 +19,7 @@ class DuplicationException extends \Exception
         string $message,
         private readonly array $errors = [],
         int $code = 0,
-        ?\Throwable $previous = null
+        ?\Throwable $previous = null,
     ) {
         parent::__construct($message, $code, $previous);
     }
@@ -45,7 +45,7 @@ class DuplicationException extends \Exception
     {
         $message = $translator
             ? $translator->trans('availability.messages.error.recurrence_failed', ['%reason%' => $reason], 'availability')
-            : 'Recurrence date generation failed: ' . $reason;
+            : 'Recurrence date generation failed: '.$reason;
 
         return new self($message, [$reason]);
     }
@@ -57,7 +57,7 @@ class DuplicationException extends \Exception
     {
         $message = $translator
             ? $translator->trans('availability.messages.error.duplication_failed', ['%message%' => $reason], 'availability')
-            : 'Duplication failed: ' . $reason;
+            : 'Duplication failed: '.$reason;
 
         return new self($message, [$reason]);
     }

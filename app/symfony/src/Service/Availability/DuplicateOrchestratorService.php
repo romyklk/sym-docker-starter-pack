@@ -8,7 +8,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * Service d'orchestration pour la duplication d'availabilities.
- * 
+ *
  * Principe SRP : Responsable de l'orchestration du processus de duplication.
  * Principe DIP : Dépend d'abstractions (interfaces) plutôt que d'implémentations concrètes.
  */
@@ -19,19 +19,17 @@ class DuplicateOrchestratorService
         private readonly RecurrenceGeneratorInterface $recurrenceGenerator,
         private readonly AvailabilityManager $availabilityManager,
         private readonly TranslatorInterface $translator,
-    ) {}
+    ) {
+    }
 
     /**
      * Orchestre le processus complet de duplication.
      *
-     * @param Availability         $originalAvailability
      * @param array<string, mixed> $formData
-     *
-     * @return DuplicationResult
      */
     public function processDuplication(
         Availability $originalAvailability,
-        array $formData
+        array $formData,
     ): DuplicationResult {
         // 1. Validation des données
         $validationErrors = $this->validationService->validateDuplicationData($formData);
@@ -59,12 +57,15 @@ class DuplicateOrchestratorService
                 ['%message%' => $e->getMessage()],
                 'availability'
             );
+
             return DuplicationResult::createError([$errorMessage]);
         }
     }
 
     /**
      * Prépare les dates sélectionnées selon le mode choisi.
+     *
+     * @param array<string, mixed> $formData
      */
     private function prepareSelectedDates(array $formData): string
     {
@@ -83,8 +84,6 @@ class DuplicateOrchestratorService
             return json_encode($dates);
         }
 
-        throw new \InvalidArgumentException(
-            $this->translator->trans('availability.messages.error.invalid_selection_mode', [], 'availability')
-        );
+        throw new \InvalidArgumentException($this->translator->trans('availability.messages.error.invalid_selection_mode', [], 'availability'));
     }
 }

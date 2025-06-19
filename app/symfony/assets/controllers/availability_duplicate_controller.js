@@ -113,22 +113,30 @@ export default class extends Controller {
 
         // Générer 42 jours (6 semaines)
         for (let i = 0; i < 42; i++) {
-            const cellDate = new Date(startDate)
-            cellDate.setDate(startDate.getDate() + i)
+            // FIX: Créer la date correctement pour éviter les problèmes de fuseau horaire
+            const cellDate = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate() + i)
 
             const cell = document.createElement('div')
             cell.className = 'availability__duplicate-calendar-day'
             cell.textContent = cellDate.getDate()
 
             const today = new Date()
+            today.setHours(0, 0, 0, 0) // Réinitialiser les heures pour comparaison
+
+            // LIMITE: 6 mois maximum à partir d'AUJOURD'HUI (pas du mois courant)
             const maxDate = new Date()
-            maxDate.setMonth(maxDate.getMonth() + 6)
+            maxDate.setMonth(today.getMonth() + 6)
+            maxDate.setDate(today.getDate()) // Même jour que aujourd'hui, 6 mois plus tard
+            maxDate.setHours(23, 59, 59, 999) // Fin de journée pour comparaison
+
+            // Normaliser cellDate pour comparaison
+            const normalizedCellDate = new Date(cellDate.getFullYear(), cellDate.getMonth(), cellDate.getDate())
 
             // Vérifier les conditions
             const isCurrentMonth = cellDate.getMonth() === this.currentDate.getMonth()
-            const isPast = cellDate < today
-            const isTooFar = cellDate > maxDate
-            const isSelected = this.selectedDates.includes(cellDate.toISOString().split('T')[0])
+            const isPast = normalizedCellDate < today
+            const isTooFar = normalizedCellDate > maxDate
+            const isSelected = this.selectedDates.includes(this.formatDateToString(cellDate))
 
             if (!isCurrentMonth) {
                 cell.classList.add('availability__duplicate-calendar-day--other-month')
@@ -138,8 +146,9 @@ export default class extends Controller {
                 cell.classList.add('availability__duplicate-calendar-day--disabled')
             } else {
                 cell.addEventListener('click', () => {
-                    console.log("Date clicked:", cellDate.toISOString().split('T')[0])
-                    this.toggleDate(cellDate.toISOString().split('T')[0])
+                    const dateString = this.formatDateToString(cellDate)
+                    console.log("Date clicked:", dateString)
+                    this.toggleDate(dateString)
                 })
                 cell.style.cursor = 'pointer'
             }
@@ -264,5 +273,15 @@ export default class extends Controller {
         }
 
         return true
+    }
+
+    /**
+     * Formate une date en string YYYY-MM-DD sans problème de fuseau horaire
+     */
+    formatDateToString(date) {
+        const year = date.getFullYear()
+        const month = String(date.getMonth() + 1).padStart(2, '0')
+        const day = String(date.getDate()).padStart(2, '0')
+        return `${year}-${month}-${day}`
     }
 }

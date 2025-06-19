@@ -24,6 +24,10 @@ activeTab: 'details',
 storageKey: 'availabilityTabsNavigation',
 }) }}
 
+<div class="row">
+    {{ include('layouts/_flash_messages.html.twig') }}
+</div>
+
 <div class="availability__show-container">
     <div class="availability__show-header" style="background-color: {{ availability.color }};">
         <div class="availability__show-title-container">

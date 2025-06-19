@@ -6,7 +6,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * Enum pour les types de récurrence.
- * 
+ *
  * Principe type safety : Évite les magic strings pour les types de récurrence.
  */
 enum RecurrenceTypeEnum: string
@@ -86,7 +86,7 @@ enum RecurrenceTypeEnum: string
      */
     public static function fromString(?string $value): ?self
     {
-        if ($value === null) {
+        if (null === $value) {
             return null;
         }
 

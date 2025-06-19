@@ -6,7 +6,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * Enum pour les jours de la semaine.
- * 
+ *
  * Principe type safety : Évite les magic numbers et garantit des valeurs valides.
  */
 enum WeekDayEnum: int
@@ -82,7 +82,7 @@ enum WeekDayEnum: int
      */
     public static function fromInt(?int $value): ?self
     {
-        if ($value === null) {
+        if (null === $value) {
             return null;
         }
 
@@ -94,7 +94,7 @@ enum WeekDayEnum: int
      */
     public function isWeekend(): bool
     {
-        return $this === self::SATURDAY || $this === self::SUNDAY;
+        return self::SATURDAY === $this || self::SUNDAY === $this;
     }
 
     /**

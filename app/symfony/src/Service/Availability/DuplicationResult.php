@@ -4,21 +4,21 @@ namespace App\Service\Availability;
 
 /**
  * Valeur-objet représentant le résultat d'une duplication.
- * 
+ *
  * Principe Value Object : Immutable et représente une valeur métier.
  */
 readonly class DuplicationResult
 {
     /**
      * @param array<string> $validationErrors
-     * @param int $successCount
      * @param array<string> $errors
      */
     private function __construct(
         private array $validationErrors,
         private int $successCount,
-        private array $errors
-    ) {}
+        private array $errors,
+    ) {
+    }
 
     /**
      * Crée un résultat à partir d'erreurs de validation.

@@ -7,7 +7,7 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
 
     {% block meta_description %}
-    <meta name="description" content="{{ 'seo.meta.description'|trans }}">
+        <meta name="description" content="{{ 'seo.meta.description'|trans }}">
     {% endblock %}
 
     <meta name="keywords" content="{{ 'seo.meta.keywords'|trans }}">
@@ -53,17 +53,45 @@
     <link rel="alternate" hreflang="fr"
         href="{{ app.request.schemeAndHttpHost ~ path(app.request.attributes.get('_route'), app.request.attributes.get('_route_params')|merge({_locale: 'fr'})) }}">
     {% endif %}
+
     <link rel="alternate" hreflang="x-default"
         href="{{ app.request.schemeAndHttpHost ~ path(app.request.attributes.get('_route'), app.request.attributes.get('_route_params')|merge({_locale: 'fr'})) }}">
     <meta name="geo.region" content="FR">
     <meta name="geo.position" content="46.603354;1.888334">
     <meta name="ICBM" content="46.603354, 1.888334">
 
-    <title>
-        {% block title %}
-        {{ 'seo.meta.title'|trans }}
-        {% endblock %}
-    </title>
+    <!-- Tag Google search console -->
+    <meta name="google-site-verification" content="ymtOoOirJAfBvzHmgg0liRqPHCkzCPslxBXOYhokjtc" />
+    <!-- Hotjar Tracking Code -->
+    <script>
+        (function(h,o,t,j,a,r){
+            h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
+            h._hjSettings={hjid:6423232,hjsv:6};
+            a=o.getElementsByTagName('head')[0];
+            r=o.createElement('script');r.async=1;
+            r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
+            a.appendChild(r);
+        })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
+    </script>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+                new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer','GTM-WZJHMVMD');</script>
+    <!-- End Google Tag Manager -->
+
+    <!-- Google Analitycs tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2F3QHKMV5R"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-2F3QHKMV5R');
+    </script>
+
+    <title>{% block title %}{{ 'seo.meta.title'|trans }}{% endblock %}</title>
 
     <link rel="icon" href="{{ asset('img/logo/32X32.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('img/logo/180X180.png') }}">
@@ -77,62 +105,64 @@
     {% endblock %}
 
     {% block javascripts %}
-    {% block importmap %}
-    {{ importmap('app') }}
-    {% endblock %}
+        {% block importmap %}
+            {{ importmap('app') }}
+        {% endblock %}
     {% endblock %}
 
     {% block schema_org %}
-    <script type="application/ld+json">
-                {
-                                                                            "@context": "https://schema.org",
-                                                                            "@type": "SoftwareApplication",
-                                                                            "name": "Church Manager",
-                                                                            "applicationCategory": "BusinessApplication",
-                                                                            "operatingSystem": "Web",
-                                                                            "offers": {
-                                                                                "@type": "Offer",
-                                                                                "price": "0",
-                                                                                "priceCurrency": "EUR",
-                                                                                "availability": "https://schema.org/ComingSoon"
-                                                                            },
-                                                                            "description": "{{ 'seo.meta.description'|trans|escape('js') }}",
-                                                                            "aggregateRating": {
-                                                                                "@type": "AggregateRating",
-                                                                                "ratingValue": "4.8",
-                                                                                "ratingCount": "27"
-                                                                            },
-                                                                            "provider": {
-                                                                                "@type": "Organization",
-                                                                                "name": "Church Manager",
-                                                                                "url": "{{ app.request.schemeAndHttpHost }}"
-                                                                            }
-                                                                        }
-            </script>
-
-    <script type="application/ld+json">
-                {
-                                                                            "@context": "https://schema.org",
-                                                                            "@type": "Organization",
-                                                                            "name": "Church Manager",
-                                                                            "url": "{{ app.request.schemeAndHttpHost }}",
-                                                                            "logo": "{{ absolute_url(asset('img/logo/180X180.png')) }}",
-                                                                            "sameAs": [
-                                                                                "https://www.facebook.com/profile.php?id=61573433049439",
-                                                                                "https://www.instagram.com/churchmanager.fr/",
-                                                                                "https://www.tiktok.com/@church.manager?lang=fr",
-                                                                                "https://www.youtube.com/@ChurchManager-17",
-                                                                                "https://www.linkedin.com/in/church-manager-364959367/"
-                                                                            ]
-                                                                        }
-            </script>
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "SoftwareApplication",
+                "name": "Church Manager",
+                "applicationCategory": "BusinessApplication",
+                "operatingSystem": "Web",
+                "offers": {
+                    "@type": "Offer",
+                    "price": "0",
+                    "priceCurrency": "EUR",
+                    "availability": "https://schema.org/ComingSoon"
+                },
+                "description": "{{ 'seo.meta.description'|trans|escape('js') }}",
+                "aggregateRating": {
+                    "@type": "AggregateRating",
+                    "ratingValue": "4.8",
+                    "ratingCount": "27"
+                },
+                "provider": {
+                    "@type": "Organization",
+                    "name": "Church Manager",
+                    "url": "{{ app.request.schemeAndHttpHost }}"
+                }
+            }
+        </script>
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "Organization",
+                "name": "Church Manager",
+                "url": "{{ app.request.schemeAndHttpHost }}",
+                "logo": "{{ absolute_url(asset('img/logo/180X180.png')) }}",
+                "sameAs": [
+                    "https://www.facebook.com/profile.php?id=61573433049439",
+                    "https://www.instagram.com/churchmanager.fr/",
+                    "https://www.tiktok.com/@church.manager?lang=fr",
+                    "https://www.youtube.com/@ChurchManager-17",
+                    "https://www.linkedin.com/in/church-manager-364959367/"
+                ]
+            }
+        </script>
     {% endblock %}
 </head>
 
 <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WZJHMVMD" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
     {{ include('layouts/_navbar.html.twig') }}
     {{ include('layouts/_flash_messages.html.twig') }}
-    <!-- Language Selector -->
     {{ include('layouts/_language_selector.html.twig') }}
 
     {% block body %}{% endblock %}
@@ -140,6 +170,31 @@
     {% block base_footer %}
     {{ include('layouts/_footer.html.twig') }}
     {% endblock %}
+
+    <script>
+        // Définissez dataLayer et la fonction gtag.
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        // Définissez le consentement par défaut pour des régions spécifiques selon vos besoins
+        gtag('consent', 'default', {
+            'ad_storage': 'denied',
+            'ad_user_data': 'denied',
+            'ad_personalization': 'denied',
+            'analytics_storage': 'denied',
+            'regions':['fr', 'en']
+        });
+
+        // Définissez le consentement par défaut pour toutes les autres régions selon vos besoins
+        gtag('consent', 'default', {
+            'ad_storage': 'denied',
+            'ad_user_data': 'denied',
+            'ad_personalization': 'denied',
+            'analytics_storage': 'denied'
+        });
+    </script>
+
+    <!--Script de la bannière ici !-->
+
     <!-- Axeptio - Gestion du consentement aux cookies -->
     <script>
         window.axeptioSettings = {{ axeptio_settings_json()|raw }};
@@ -173,5 +228,4 @@
         });
     </script>
 </body>
-
 </html>

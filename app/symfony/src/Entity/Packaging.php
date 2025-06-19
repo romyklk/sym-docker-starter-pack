@@ -41,6 +41,9 @@ class Packaging
     #[ORM\Column(nullable: true)]
     private ?int $delailByMounth = null;
 
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $stripePrice = null;
+
     /**
      * @var Collection<int, Subscription>
      */
@@ -167,6 +170,18 @@ class Packaging
                 $subscription->setPackaging(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getStripePrice(): ?string
+    {
+        return $this->stripePrice;
+    }
+
+    public function setStripePrice(?string $stripePrice): static
+    {
+        $this->stripePrice = $stripePrice;
 
         return $this;
     }

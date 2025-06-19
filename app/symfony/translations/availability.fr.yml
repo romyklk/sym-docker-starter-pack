@@ -1,4 +1,11 @@
 availability:
+  # Types d'alertes pour l'interface
+  alerts:
+    success: "Succès"
+    error: "Erreur"
+    warning: "Attention"
+    info: "Information"
+    
   # Actions générales
   duplicate:
     title: "Dupliquer une disponibilité"
@@ -112,27 +119,22 @@ availability:
   # Messages de succès et erreur
   messages:
     success: 
-      duplicated: "%count% disponibilité(s) dupliquée(s) avec succès."
+      duplicated: "%count% disponibilité(s) dupliquée(s) avec succès"
     error:
-      duplication_failed: "Erreur lors de la duplication : %message%"
-      validation_failed: "Échec de la validation des données de duplication"
-      recurrence_failed: "Échec de la génération des dates de récurrence : %reason%"
+      validation_failed: "La validation des données a échoué"
+      recurrence_failed: "Erreur de génération de récurrence : %reason%"
+      duplication_failed: "Erreur de duplication : %message%"
+      too_many_duplications: "Trop de duplications demandées (maximum : %max%)"
+      missing_original_dates: "Les dates originales sont manquantes"
+      past_date_not_allowed: "La date %date% est dans le passé et ne peut pas être utilisée"
+      future_date_limit: "La date %date% est trop éloignée (maximum %months% mois dans le futur)"
+      invalid_date_format: "Format de date invalide : %date%"
+      duplicate_exists: "Une disponibilité existe déjà pour la date %date%"
+      same_as_original: "Impossible de dupliquer à la même date et heure que l'original (%date%)"
       invalid_selection_mode: "Mode de sélection invalide"
       invalid_recurrence_type: "Type de récurrence invalide : %type%"
-      invalid_weekday: "Jour de la semaine invalide : %day%"
-      too_many_duplications: "Vous ne pouvez pas dupliquer plus de 50 disponibilités à la fois"
-      missing_original_dates: "L'availability originale doit avoir des dates de début et fin"
-      past_date_ignored: "Date %date% ignorée : les dates passées ne sont pas autorisées"
-      future_date_limit: "Date %date% ignorée : maximum 6 mois dans le futur"
-      duplicate_exists: "Date %date% ignorée : une disponibilité existe déjà aux mêmes horaires"
-      
-  # Types d'alertes
-  alerts:
-    success: "Succès"
-    error: "Erreur"
-    warning: "Attention"
-    info: "Information"
-      
+      invalid_weekday: "Jour de semaine invalide : %day%"
+    
   # Calendrier
   calendar:
     prev_month: "Mois précédent"
@@ -153,4 +155,3 @@ availability:
   table:
     duration: "Durée"
     actions: "Actions"
-  

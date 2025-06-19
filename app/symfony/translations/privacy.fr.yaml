@@ -4,6 +4,8 @@ app:
     last_update: "Dernière mise à jour: 24 Mai 2025"
     mention: " (« nous », « notre », « l’Application ») accorde une grande importance à la protection de la vie privée de ses utilisateurs. Cette Politique de Confidentialité décrit comment nous collectons, utilisons, partageons et protégeons les informations personnelles dans le cadre de notre application de gestion des églises."
     church_manager: "Church Manager"
+    church_manager_site: "churchmanager.fr"
+    domaine: "www.churchmanager.fr"
     address: "10 rue de Ponthièvre 75008 Paris"
     phone: "+33 (0)1 69 45 37 89"
     email: support@churchmanager.fr
@@ -362,7 +364,46 @@ app:
     origin_story: "De l’observation sur le terrain à une solution pensée pour tous : découvrez comment "
     origin_story_end: "est né d’une expérience vécue et transforme la gestion des églises, simplement et efficacement."
 
-
+legal_notice:
+  title: "MENTIONS LÉGALES"
+  introduction: "Conformément aux dispositions de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique, les utilisateurs du site  "
+  introduction_end: "sont informés de l'identité des différents intervenants dans le cadre de sa conception, de sa maintenance et de sa mise à disposition au public."
+  
+  site_editing:
+    title: "Édition du site"
+    editing_intro: "Le présent site internet, accessible à l’URL"
+    editing_end: "(ci-après désigné « le Site »), est édité par :"
+    legal_info_company: " société par actions simplifiée (SAS) au capital social de 1 000 euros, actuellement en cours d’immatriculation. Le siège social, en cours de détermination administrative, sera communiqué une fois les démarches d’enregistrement finalisées."
+    legal_representative: "La société est représentée par Arnold Mayoko, en sa qualité de Président, dûment habilité à cet effet."
+    legal_disclaimer: "Conformément à l’article 6 III-1 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l’économie numérique, ces informations sont fournies dans la mesure des éléments disponibles à ce jour, dans l’attente de la finalisation complète des formalités administratives et juridiques."
+    
+  hosting: 
+    title: "Hébergement"
+    hosting_provider: "Le Site est hébergé par la société :"
+    society: "OVH SAS,"
+    hosting_address: "dont le siège social est situé au 2 rue Kellermann, 59100 Roubaix, France, joignable par téléphone au 1007 (numéro gratuit depuis un poste fixe en France) ou via le site officiel"
+    ovh: "www.ovh.com"
+    hosting_guarantee: "L’hébergement du site est assuré dans le respect des normes professionnelles de sécurité, de continuité de service et de conformité réglementaire, conformément aux standards en vigueur pour les infrastructures numériques en ligne."
+    publication_director: "Directeur de publication"
+    publication_info: "Le directeur de la publication du site est Monsieur Kouassi Jonathan KABLAN, en sa qualité d’associé de la société éditrice."
+    editorial_responsibility: "Il est responsable du contenu éditorial publié sur le Site, y compris les éléments en cours de développement ou de mise à jour dans le cadre de la version de démonstration actuellement en ligne. Il veille à ce que les informations diffusées soient conformes aux lois et règlements en vigueur, dans le respect des engagements éthiques et professionnels de la société."
+    contact_use: "Nous contacter"
+    contact_info: "Pour toute question, réclamation ou demande d'information concernant le Site ou ses contenus, vous pouvez nous contacter par e-mail à l’adresse suivante :"
+    response_commitment: "Nous mettons tout en œuvre pour répondre aux demandes dans des délais raisonnables et dans le respect des obligations légales et contractuelles qui nous incombent."
+    personal_data: "Données personnelles"
+    data_processing_intro: "Le traitement des données à caractère personnel collectées sur le Site est régi par notre"
+    data_protection_info: "accessible dans la section dédiée à la protection des données personnelles, et conforme aux dispositions du Règlement Général sur la Protection des Données (RGPD) n°2016/679 du 27 avril 2016."
+    users_policy_advice: "Les utilisateurs sont invités à consulter cette politique afin de prendre connaissance de leurs droits ainsi que des modalités de traitement de leurs informations personnelles."
+    intellectual_property: "Propriété intellectuelle"
+    intellectual_property_notice: "L’ensemble des éléments présents sur le Site, qu’il s’agisse des textes, images, graphismes, logos, icônes, sons, logiciels, bases de données ou tout autre contenu, est la propriété exclusive de la société éditrice, sauf mention contraire expresse."
+    intellectual_property_restriction: "Toute reproduction, représentation, modification, publication, adaptation de tout ou partie des éléments du site, quel que soit le moyen ou le procédé utilisé, est interdite, sauf autorisation écrite préalable de la société éditrice."
+    intellectual_property_warning: "Toute exploitation non autorisée du site ou de l’un quelconque des éléments qu’il contient pourra être poursuivie conformément aux dispositions des articles L.335-2 et suivants du Code de la propriété intellectuelle."
+    cookies: "Cookies"
+    cookies_usage: "Le Site peut être amené à utiliser des cookies et autres traceurs afin d’améliorer l’expérience utilisateur, mesurer l’audience ou permettre certaines fonctionnalités."
+    cookies_consent: "Lors de leur première visite, les utilisateurs seront invités à accepter ou refuser les cookies via un bandeau d’information conforme à la législation en vigueur. À tout moment, l’utilisateur peut modifier ses préférences via les paramètres de son navigateur ou depuis l’interface dédiée aux paramètres de confidentialité."
+    disclaimer_clause: "Clause de responsabilité"
+    disclaimer_liability: "La société éditrice met tout en œuvre pour assurer l’exactitude et la mise à jour des informations diffusées sur le Site. Toutefois, elle ne saurait être tenue responsable en cas d'erreur, d'omission ou d’indisponibilité temporaire du service."
+    user_responsibility: "En particulier, l’utilisateur reconnaît utiliser le Site sous sa responsabilité exclusive. La société éditrice ne pourra être tenue responsable d’un dommage, direct ou indirect, résultant de l'accès ou de l'utilisation du Site ou de toute information y figurant."
 
 
 

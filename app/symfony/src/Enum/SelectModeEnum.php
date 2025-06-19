@@ -6,7 +6,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * Énumération des modes de sélection pour la duplication.
- * 
+ *
  * Principe Type Safety : Évite les magic strings et offre une validation à la compilation.
  */
 enum SelectModeEnum: string
@@ -68,7 +68,7 @@ enum SelectModeEnum: string
      */
     public static function fromString(?string $value): self
     {
-        if ($value === null) {
+        if (null === $value) {
             return self::MANUAL; // Valeur par défaut
         }
 

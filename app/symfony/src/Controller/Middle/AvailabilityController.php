@@ -9,16 +9,16 @@ use App\Form\AvailabilityFilterType;
 use App\Form\AvailabilityType;
 use App\Form\DuplicateAvailabilityType;
 use App\Manager\AvailabilityManager;
+use App\Security\Voter\AccessVoter;
 use App\Service\Availability\DuplicateOrchestratorService;
 use App\Service\Availability\DuplicationResult;
-use App\Security\Voter\AccessVoter;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
-use Symfony\Component\Form\FormInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -34,15 +34,14 @@ final class AvailabilityController extends AbstractController
         private readonly PaginatorInterface $paginator,
         private readonly DuplicateOrchestratorService $duplicateOrchestrator,
         private readonly TranslatorInterface $translator,
-    ) {}
+    ) {
+    }
 
     private function getAccessLevel(AccessVoter $accessVoter): string
     {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
-            throw $this->createAccessDeniedException(
-                $this->translator->trans('app.error.invalid_user', [], 'messages')
-            );
+            throw $this->createAccessDeniedException($this->translator->trans('app.error.invalid_user', [], 'messages'));
         }
 
         return match (true) {
@@ -65,9 +64,7 @@ final class AvailabilityController extends AbstractController
         }
 
         if ('' === $this->getAccessLevel($accessVoter)) {
-            throw $this->createAccessDeniedException(
-                $this->translator->trans('app.error.access_denied', [], 'messages')
-            );
+            throw $this->createAccessDeniedException($this->translator->trans('app.error.access_denied', [], 'messages'));
         }
 
         $userEntite = $currentUser->getEntite();
@@ -91,7 +88,7 @@ final class AvailabilityController extends AbstractController
             $page,
             self::ITEMS_PER_PAGE,
             [
-                'defaultSortFieldName' => 'a.' . ($filters['sort'] ?? 'dateStart'),
+                'defaultSortFieldName' => 'a.'.($filters['sort'] ?? 'dateStart'),
                 'defaultSortDirection' => strtoupper($filters['direction'] ?? 'desc'),
                 'sortDirectionParameterName' => 'direction',
                 'sortFieldParameterName' => 'sort',
@@ -120,9 +117,7 @@ final class AvailabilityController extends AbstractController
         }
 
         if ('' === $this->getAccessLevel($accessVoter)) {
-            throw $this->createAccessDeniedException(
-                $this->translator->trans('app.error.access_denied', [], 'messages')
-            );
+            throw $this->createAccessDeniedException($this->translator->trans('app.error.access_denied', [], 'messages'));
         }
 
         $availability = new Availability();
@@ -159,9 +154,7 @@ final class AvailabilityController extends AbstractController
         }
 
         if ('' === $this->getAccessLevel($accessVoter)) {
-            throw $this->createAccessDeniedException(
-                $this->translator->trans('app.error.access_denied', [], 'messages')
-            );
+            throw $this->createAccessDeniedException($this->translator->trans('app.error.access_denied', [], 'messages'));
         }
 
         return $this->render('middle/availability/show.html.twig', [
@@ -179,9 +172,7 @@ final class AvailabilityController extends AbstractController
         }
 
         if ('' === $this->getAccessLevel($accessVoter)) {
-            throw $this->createAccessDeniedException(
-                $this->translator->trans('app.error.access_denied', [], 'messages')
-            );
+            throw $this->createAccessDeniedException($this->translator->trans('app.error.access_denied', [], 'messages'));
         }
 
         $form = $this->createForm(AvailabilityType::class, $availability, [
@@ -214,12 +205,10 @@ final class AvailabilityController extends AbstractController
         }
 
         if ('' === $this->getAccessLevel($accessVoter)) {
-            throw $this->createAccessDeniedException(
-                $this->translator->trans('app.error.access_denied', [], 'messages')
-            );
+            throw $this->createAccessDeniedException($this->translator->trans('app.error.access_denied', [], 'messages'));
         }
 
-        if ($this->isCsrfTokenValid('delete' . $availability->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('delete'.$availability->getId(), $request->request->get('_token'))) {
             $this->availabilityManager->delete($availability);
         }
 
@@ -235,9 +224,7 @@ final class AvailabilityController extends AbstractController
         }
 
         if ('' === $this->getAccessLevel($accessVoter)) {
-            throw $this->createAccessDeniedException(
-                $this->translator->trans('app.error.access_denied', [], 'messages')
-            );
+            throw $this->createAccessDeniedException($this->translator->trans('app.error.access_denied', [], 'messages'));
         }
 
         $availabilities = $this->availabilityManager->getByMeeting($meeting->getId());
@@ -262,9 +249,7 @@ final class AvailabilityController extends AbstractController
         }
 
         if ('' === $this->getAccessLevel($accessVoter)) {
-            throw $this->createAccessDeniedException(
-                $this->translator->trans('app.error.access_denied', [], 'messages')
-            );
+            throw $this->createAccessDeniedException($this->translator->trans('app.error.access_denied', [], 'messages'));
         }
 
         if ($user->getEntite() !== $currentUser->getEntite()) {
@@ -289,9 +274,7 @@ final class AvailabilityController extends AbstractController
         }
 
         if ('' === $this->getAccessLevel($accessVoter)) {
-            throw $this->createAccessDeniedException(
-                $this->translator->trans('app.error.access_denied', [], 'messages')
-            );
+            throw $this->createAccessDeniedException($this->translator->trans('app.error.access_denied', [], 'messages'));
         }
 
         $form = $this->createForm(DuplicateAvailabilityType::class, null, [
@@ -301,11 +284,16 @@ final class AvailabilityController extends AbstractController
         ]);
         $form->handleRequest($request);
 
+        // Debug : Ajouter un message de test pour vérifier que les flash messages fonctionnent
+        if ($request->isMethod('POST')) {
+            $this->addFlash('info', 'Formulaire soumis - Test de message flash');
+        }
+
         if ($form->isSubmitted() && $form->isValid()) {
             $result = $this->duplicateOrchestrator->processDuplication($availability, $form->getData());
 
             $response = $this->handleDuplicationResult($result, $availability, $form);
-            if ($response !== null) {
+            if (null !== $response) {
                 return $response;
             }
 
@@ -324,7 +312,6 @@ final class AvailabilityController extends AbstractController
     /**
      * Gère le résultat de la duplication et ajoute les messages flash appropriés.
      */
-
     private function handleDuplicationResult(DuplicationResult $result, Availability $availability, FormInterface $form): ?Response
     {
         // Gestion des erreurs de validation
@@ -332,6 +319,7 @@ final class AvailabilityController extends AbstractController
             foreach ($result->getValidationErrors() as $error) {
                 $this->addFlash('error', $error);
             }
+
             return $this->render('middle/availability/duplicate.html.twig', [
                 'availability' => $availability,
                 'form' => $form,

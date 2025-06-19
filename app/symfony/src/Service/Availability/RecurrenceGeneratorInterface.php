@@ -4,7 +4,7 @@ namespace App\Service\Availability;
 
 /**
  * Interface pour les générateurs de récurrence.
- * 
+ *
  * Principe DIP : Dépendre d'abstractions, pas d'implémentations concrètes.
  * Principe ISP : Interface spécifique à un besoin précis.
  */
@@ -26,6 +26,6 @@ interface RecurrenceGeneratorInterface
         string $recurrenceType,
         int $recurrenceDay,
         \DateTimeInterface $startDate,
-        \DateTimeInterface $endDate
+        \DateTimeInterface $endDate,
     ): array;
 }

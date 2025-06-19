@@ -37,54 +37,73 @@
                 <div class="col-md-10 m-auto">
                     <div class="page__main">
                         <span class="page__update__date"> {{ 'app.privacy.last_update'|trans }}</span>
-                        <p>{{ 'app.privacy.church_manager'|trans }} {{ 'app.privacy.mention'|trans }} </p>
+                        <p class="">{{ 'app.privacy.church_manager'|trans }} {{ 'app.privacy.mention'|trans }} </p>
 
                         <!--Aticle 1 Définition -->
                         <h5><b> {{ 'app.definition.title'|trans }} </b></h5>
                         <p> {{ 'app.definition.sub_title'|trans }} </p>
-                        <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.privacy.church_manager'|trans }}: </strong>  {{ 'app.definition.church_manager'|trans }} </p>
-                        <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.definition.application'|trans }}</strong>  {{ 'app.definition.application_text'|trans }} {{ 'app.privacy.church_manager'|trans }} {{ 'app.definition.application_next'|trans }}</p>
-                        <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.definition.church'|trans }}</strong>  {{ 'app.definition.church_text'|trans }} {{ 'app.privacy.church_manager'|trans }}.  {{ 'app.definition.church_next'|trans }}</p>
-                        <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.definition.church_extend'|trans }}</strong>  {{ 'app.definition.church_extend_text'|trans }} </p>
-                        <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.definition.members'|trans }}</strong>  {{ 'app.definition.members_text'|trans }} {{ 'app.privacy.church_manager'|trans }}  {{ 'app.definition.members_next'|trans }}</p>
-                        <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.definition.fonctionnality'|trans }}</strong>  {{ 'app.definition.fonctionnality_text'|trans }} {{ 'app.privacy.church_manager'|trans }}  {{ 'app.definition.fonctionnality_next'|trans }}</p>
+                        <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.privacy.church_manager'|trans }}: </strong>  {{ 'app.definition.church_manager'|trans }} <br>
+                        <i class="fa-solid fa-circle"></i> <strong>{{ 'app.definition.application'|trans }}</strong>  {{ 'app.definition.application_text'|trans }} {{ 'app.privacy.church_manager'|trans }} {{ 'app.definition.application_next'|trans }} <br>
+                        <i class="fa-solid fa-circle"></i> <strong>{{ 'app.definition.church'|trans }}</strong>  {{ 'app.definition.church_text'|trans }} {{ 'app.privacy.church_manager'|trans }}.  {{ 'app.definition.church_next'|trans }} <br>
+                        </p>
+
+                         <p>
+                        <i class="fa-solid fa-circle"></i> <strong>{{ 'app.definition.church_extend'|trans }}</strong>  {{ 'app.definition.church_extend_text'|trans }}  <br>
+                        <i class="fa-solid fa-circle"></i> <strong>{{ 'app.definition.members'|trans }}</strong>  {{ 'app.definition.members_text'|trans }} {{ 'app.privacy.church_manager'|trans }}  {{ 'app.definition.members_next'|trans }} <br>
+                        <i class="fa-solid fa-circle"></i> <strong>{{ 'app.definition.fonctionnality'|trans }}</strong>  {{ 'app.definition.fonctionnality_text'|trans }} {{ 'app.privacy.church_manager'|trans }}  {{ 'app.definition.fonctionnality_next'|trans }} <br>
+                        </p>
+
                         <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.definition.user'|trans }}</strong>  {{ 'app.definition.user_text'|trans }} {{ 'app.privacy.church_manager'|trans }}. {{ 'app.definition.user_next'|trans }}</p>
-                        <p>{{ 'app.user.members'|trans }}</p>
-                        <p>{{ 'app.user.administrator'|trans }}</p>
-                        <p>{{ 'app.user.manager'|trans }}</p>
-                        <p>{{ 'app.user.new_member'|trans }}</p>
-                        <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.definition.compte'|trans }}</strong>  {{ 'app.definition.compte_text'|trans }} </p>
-                        <p><i class="fa-solid fa-circle"></i><strong>{{ 'app.definition.site'|trans }}</strong>  {{ 'app.definition.site_text'|trans }} {{ 'app.privacy.church_manager'|trans }}. {{ 'app.definition.site_next'|trans }} {{ 'app.privacy.church_manager'|trans }}.</p>
-                        <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.definition.administrator'|trans }}</strong>  {{ 'app.definition.administrator_text'|trans }}</p>
-                        <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.definition.link_register'|trans }}</strong>  {{ 'app.definition.link_text'|trans }}</p>
-                        <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.definition.departement'|trans }}</strong>  {{ 'app.definition.departement_text'|trans }}</p>
-                        <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.definition.dashboard'|trans }}</strong>  {{ 'app.definition.dashboard_text'|trans }}</p>
+                        <p>{{ 'app.user.members'|trans }} <br>
+                           {{ 'app.user.administrator'|trans }}  <br>
+                        </p>
+
+                        <p>
+                          {{ 'app.user.manager'|trans }}  <br>
+                          {{ 'app.user.new_member'|trans }}
+                        </p>
+
+                        <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.definition.compte'|trans }}</strong>  {{ 'app.definition.compte_text'|trans }} <br>
+                            <i class="fa-solid fa-circle"></i><strong>{{ 'app.definition.site'|trans }}</strong>  {{ 'app.definition.site_text'|trans }} {{ 'app.privacy.church_manager'|trans }}. {{ 'app.definition.site_next'|trans }} {{ 'app.privacy.church_manager'|trans }}. <br>
+                            <i class="fa-solid fa-circle"></i> <strong>{{ 'app.definition.administrator'|trans }}</strong>  {{ 'app.definition.administrator_text'|trans }}
+                        </p>
+
+                        <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.definition.link_register'|trans }}</strong>  {{ 'app.definition.link_text'|trans }} <br>
+                        <i class="fa-solid fa-circle"></i> <strong>{{ 'app.definition.departement'|trans }}</strong>  {{ 'app.definition.departement_text'|trans }}
+                        <i class="fa-solid fa-circle"></i> <strong>{{ 'app.definition.dashboard'|trans }}</strong>  {{ 'app.definition.dashboard_text'|trans }}
+                        </p>
+
                         <!--Aticle 2  Informations collectées -->
                         <h5><b> {{ 'app.collected.title'|trans }} </b></h5>
                         <p> {{ 'app.collected.sub_title'|trans }}  </p>
                         <!-- 2.1 Données des membres d’églises -->
                         <p><strong>{{ 'app.collected.data_member'|trans }}</strong></p>
-                        <p>{{ 'app.collected.name'|trans }}</p>
-                        <p>{{ 'app.collected.email'|trans }}</p>
-                        <p>{{ 'app.collected.phone'|trans }}</p>
-                        <p>{{ 'app.collected.adress'|trans }}</p>
-                        <p>{{ 'app.collected.departement'|trans }}</p>
-                        <p>{{ 'app.collected.baptism'|trans }}</p>
-                        <p>{{ 'app.collected.stat'|trans }}</p>
-                        <p>{{ 'app.collected.availability'|trans }}</p>
-                        <p>{{ 'app.collected.another'|trans }}</p>
+                        <p>{{ 'app.collected.name'|trans }} <br>
+                        {{ 'app.collected.email'|trans }} <br>
+                        {{ 'app.collected.phone'|trans }} <br>
+                        {{ 'app.collected.adress'|trans }} <br>
+                        {{ 'app.collected.departement'|trans }} <br>
+                        {{ 'app.collected.baptism'|trans }} <br>
+                        {{ 'app.collected.stat'|trans }} <br>
+                        {{ 'app.collected.availability'|trans }} <br>
+                        {{ 'app.collected.another'|trans }}
+                        </p>
+
                         <!-- 2.2 Données de l'église -->
                         <p><strong>{{ 'app.collected_church.title'|trans }} </strong></p>
-                        <p> {{ 'app.collected_church.sub_title'|trans }} </p>
-                        <p> {{ 'app.collected_church.name'|trans }} </p>
-                        <p> {{ 'app.collected_church.email'|trans }} </p>
-                        <p> {{ 'app.collected_church.phone'|trans }} </p>
-                        <p> {{ 'app.collected_church.adress'|trans }} </p>
-                        <p> {{ 'app.collected_church.referent'|trans }} </p>
-                        <p> {{ 'app.collected_church.capacity'|trans }} </p>
-                        <p> {{ 'app.collected_church.church_extend'|trans }} </p>
-                        <p> {{ 'app.collected_church.general_condition'|trans }} </p>
-                        <p> {{ 'app.collected_church.another'|trans }} </p>
+                        <p> {{ 'app.collected_church.sub_title'|trans }} <br>
+
+                        {{ 'app.collected_church.name'|trans }} <br>
+                        {{ 'app.collected_church.email'|trans }} <br>
+                        {{ 'app.collected_church.phone'|trans }} <br>
+                        {{ 'app.collected_church.adress'|trans }} <br>
+                        {{ 'app.collected_church.referent'|trans }}  <br>
+                        {{ 'app.collected_church.capacity'|trans }}<br>
+                        {{ 'app.collected_church.church_extend'|trans }} <br>
+                        {{ 'app.collected_church.general_condition'|trans }} <br>
+                        {{ 'app.collected_church.another'|trans }}
+                        </p>
+
                         <!-- 2.3 Méthodes de collecte -->
                         <p><strong>{{ 'app.collected.method'|trans }} </strong></p>
                         <p> {{ 'app.privacy.church_manager'|trans }} {{ 'app.collected.method_title'|trans }} </p>
@@ -106,21 +125,27 @@
                         <p> {{ 'app.privacy.church_manager'|trans }} {{ 'app.destination.sub_title'|trans }} </p>
                         <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.destination.with_admin'|trans }}</strong>  {{ 'app.destination.with_admin_text'|trans }}</p>
                         <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.destination.with_we'|trans }} {{ 'app.privacy.church_manager'|trans }}:</strong>  {{ 'app.destination.with_we_text'|trans }}</p>
-                        <p> {{ 'app.destination.maintenance'|trans }}</p>
-                        <p> {{ 'app.destination.assistance'|trans }}</p>
-                        <p> {{ 'app.destination.security'|trans }}</p>
-                        <p> {{ 'app.destination.acces'|trans }}</p>
+                        <p> {{ 'app.destination.maintenance'|trans }} <br>
+                            {{ 'app.destination.assistance'|trans }} <br>
+                            {{ 'app.destination.security'|trans }} <br>
+                            {{ 'app.destination.acces'|trans }}
+                        </p>
+
                         <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.destination.with_partenaire'|trans }}</strong>  {{ 'app.destination.with_partenaire_text'|trans }}</p>
-                        <p><strong>{{ 'app.destination.accommodation'|trans }}</strong>  {{ 'app.destination.accommodation_text'|trans }}</p>
-                        <p><strong>{{ 'app.destination.send_email'|trans }}</strong>  {{ 'app.destination.send_email_text'|trans }}</p>
-                        <p><strong>{{ 'app.destination.save_data'|trans }}</strong>  {{ 'app.destination.save_data_text'|trans }}</p>
-                        <p>{{ 'app.destination.instruction'|trans }} {{ 'app.privacy.church_manager'|trans }}</p>
-                        <p>{{ 'app.destination.data_restriction'|trans }}</p>
+                        <p><strong>{{ 'app.destination.accommodation'|trans }}</strong>  {{ 'app.destination.accommodation_text'|trans }} <br>
+                           <strong>{{ 'app.destination.send_email'|trans }}</strong>  {{ 'app.destination.send_email_text'|trans }} <br>
+                           <strong>{{ 'app.destination.save_data'|trans }}</strong>  {{ 'app.destination.save_data_text'|trans }} <br>
+                            {{ 'app.destination.instruction'|trans }} {{ 'app.privacy.church_manager'|trans }} <br>
+                            {{ 'app.destination.data_restriction'|trans }}
+                        </p>
+
                         <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.destination.with_advisors'|trans }}</strong>  {{ 'app.destination.with_adversor_sub_title'|trans }} {{ 'app.privacy.church_manager'|trans }} {{ 'app.destination.with_adversor_sub_title_next'|trans }}</p>
-                        <p>{{ 'app.destination.lawyers'|trans }}</p>
-                        <p>{{ 'app.destination.accountants'|trans }}</p>
-                        <p>{{ 'app.destination.auditors'|trans }}</p>
-                        <p>{{ 'app.destination.limited_disclosure'|trans }}</p>
+                        <p>{{ 'app.destination.lawyers'|trans }} <br>
+                            {{ 'app.destination.accountants'|trans }} <br>
+                            {{ 'app.destination.auditors'|trans }} <br>
+                            {{ 'app.destination.limited_disclosure'|trans }} <br>
+                        </p>
+
                         <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.destination.legal_disclosure'|trans }}</strong>  {{ 'app.destination.legal_disclosure_start'|trans }} {{ 'app.privacy.church_manager'|trans }} {{ 'app.destination.legal_disclosure_text'|trans }}</p>
                         <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.destination.aggregated_data'|trans }}</strong>  {{ 'app.destination.anonymous_analytics'|trans }}</p>
                         <p class="non_eu_transfer"><i class="fa-solid fa-triangle-exclamation"></i> <strong>{{ 'app.destination.non_eu_transfer'|trans }}</strong></p>
@@ -131,13 +156,16 @@
                         <h5><b> {{ 'app.data_retention.title'|trans }} </b></h5>
                         <!-- 3.1 Durée de conservation adaptée aux finalités-->
                         <p>{{ 'app.privacy.church_manager'|trans }} {{ 'app.data_retention.responsible_data_storage'|trans }}</p>
-                        <p><strong>{{ 'app.data_retention.retention_period_purpose_fit'|trans }}</strong></p>
-                        <p>{{ 'app.data_retention.data_retention_duration'|trans }}</p>
-                        <p>{{ 'app.data_retention.service_execution'|trans }}</p>
-                        <p>{{ 'app.data_retention.compliance_obligations'|trans }}</p>
-                        <p>{{ 'app.data_retention.activity_tracking'|trans }}</p>
-                        <p>{{ 'app.data_retention.church_continuity'|trans }}</p>
-                        <p>{{ 'app.data_retention.variable_retention'|trans }}</p>
+                        <p><strong>{{ 'app.data_retention.retention_period_purpose_fit'|trans }}</strong> <br>
+                            {{ 'app.data_retention.data_retention_duration'|trans }} <br>
+                            {{ 'app.data_retention.service_execution'|trans }} <br>
+                            {{ 'app.data_retention.compliance_obligations'|trans }} <br>
+                            {{ 'app.data_retention.activity_tracking'|trans }} <br>
+                            {{ 'app.data_retention.church_continuity'|trans }} <br>
+                            {{ 'app.data_retention.variable_retention'|trans }}
+
+                        </p>
+
                         <!-- 3.2 Exemples de durées de conservation -->
                         <p><strong>{{ 'app.data_retention.examples_of_retention'|trans }}</strong></p>
                         <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.data_retention.member_data'|trans }} </strong> {{ 'app.data_retention.member_data_retention'|trans }}</p>
@@ -146,11 +174,13 @@
                         <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.data_retention.activity_logs'|trans }} </strong> {{ 'app.data_retention.security_retention'|trans }}</p>
                         <!-- 3.3 Suppression ou anonymisation des données -->
                         <p><strong>{{ 'app.data_retention.data_removal'|trans }}</strong></p>
-                        <p>{{ 'app.privacy.church_manager'|trans }} {{ 'app.data_retention.data_handling_commitment'|trans }}</p>
-                        <p>{{ 'app.data_retention.data_retention_limit'|trans }}</p>
-                        <p>{{ 'app.data_retention.deletion_on_request'|trans }}</p>
-                        <p>{{ 'app.data_retention.deletion_after_inactivity'|trans }}</p>
-                        <p>{{ 'app.data_retention.final_data_removal'|trans }}</p>
+                        <p>{{ 'app.privacy.church_manager'|trans }} {{ 'app.data_retention.data_handling_commitment'|trans }} <br>
+                            {{ 'app.data_retention.data_retention_limit'|trans }} <br>
+                            {{ 'app.data_retention.deletion_on_request'|trans }}<br>
+                            {{ 'app.data_retention.deletion_after_inactivity'|trans }}<br>
+                            {{ 'app.data_retention.final_data_removal'|trans }}
+                        </p>
+
                         <!-- 3.4 Respect des obligations légales-->
                         <p><strong>{{ 'app.data_retention.legal_compliance'|trans }}</strong></p>
                         <p>{{ 'app.data_retention.extended_retention'|trans }}{{ 'app.privacy.church_manager'|trans }} {{ 'app.data_retention.extended_retention_next'|trans }}</p>
@@ -199,10 +229,15 @@
                         <!-- 6.1 Types de cookies utilisés-->
                         <p><strong>{{ 'app.data_security.cookie_types'|trans }}</strong></p>
                         <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.data_security.functional_cookies'|trans }}</strong> {{ 'app.data_security.essential_cookies'|trans }}</p>
-                        <p>{{ 'app.data_security.security_stability'|trans }}</p>
-                        <p>{{ 'app.data_security.session_preferences'|trans }}</p>
-                        <p>{{ 'app.data_security.feature_access'|trans }}</p>
-                        <p>{{ 'app.data_security.no_consent_required'|trans }}</p>
+                        <p>{{ 'app.data_security.security_stability'|trans }} <br>
+                            {{ 'app.data_security.session_preferences'|trans }}  <br>
+                            {{ 'app.data_security.feature_access'|trans }}  <br>
+                            {{ 'app.data_security.no_consent_required'|trans }}
+                        </p>
+
+                        <p></p>
+                        <p></p>
+                        <p></p>
                         <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.data_security.analytics_cookies'|trans }}</strong> {{ 'app.data_security.analytics_cookies_consent'|trans }}</p>
                         <p><i class="fa-solid fa-circle"></i> <strong>{{ 'app.data_security.no_profiling_cookies'|trans }}</strong> {{ 'app.privacy.church_manager'|trans }}  {{ 'app.data_security.privacy_respect_cookies'|trans }}</p>
                         <!-- 6.2 Gestion et refus des cookies-->
@@ -214,8 +249,9 @@
                         <p>{{ 'app.privacy.church_manager'|trans }}  {{ 'app.privacy_policy_updates.policy_update_right'|trans }} </p>
                         <!-- Article 7.1 Notification des changements-->
                         <p><strong>{{ 'app.privacy_policy_updates.change_notification'|trans }}</strong></p>
-                        <p>{{ 'app.privacy_policy_updates.email_notification'|trans }}</p>
-                        <p>{{ 'app.privacy_policy_updates.in_app_notification'|trans }}</p>
+                        <p>{{ 'app.privacy_policy_updates.email_notification'|trans }} <br>
+                        {{ 'app.privacy_policy_updates.in_app_notification'|trans }}
+                        </p>
                         <!-- 7.2 Consultation de la politique actualisée-->
                         <p><strong>{{ 'app.privacy_policy_updates.updated_policy_access'|trans }}</strong></p>
                         <p>{{ 'app.privacy_policy_updates.policy_acknowledgment'|trans }} {{ 'app.privacy.church_manager'|trans }} {{ 'app.privacy_policy_updates.policy_acknowledgment_next'|trans }}</p>
