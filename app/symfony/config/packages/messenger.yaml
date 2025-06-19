@@ -25,3 +25,4 @@ framework:
             Symfony\Component\Notifier\Message\SmsMessage: sync
             App\Message\BudgetMessage: sync
             App\Message\DemoRequestMessage: sync
+            App\Message\NewAccountSubscriptionMessage: sync

@@ -13,13 +13,18 @@ class PaymentSetupService implements PaymentSetupInterface
     /**
      * @throws \Stripe\Exception\ApiErrorException
      */
-    public function createSetupIntent(string $stripeCustomerId): string
+    public function createSetupIntent(?string $stripeCustomerId = null): string
     {
+        $dataOptions = ['usage' => 'off_session'];
         $stripe = StripeClientSingleton::getInstance($this->secretKey);
 
-        $setupIntent = $stripe->setupIntents->create([
-            'customer' => $stripeCustomerId,
-        ]);
+        if ($stripeCustomerId) {
+            $dataOptions = [
+                'customer' => $stripeCustomerId,
+            ];
+        }
+
+        $setupIntent = $stripe->setupIntents->create($dataOptions);
 
         if (!$setupIntent->client_secret) {
             throw new \RuntimeException('Stripe SetupIntent did not return a client_secret.');

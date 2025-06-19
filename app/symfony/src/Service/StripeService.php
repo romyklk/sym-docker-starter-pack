@@ -61,16 +61,10 @@ class StripeService
         ];
     }
 
-    /**
-     * @return string
-     *                Creates a setup intent for the given Stripe customer ID
-     */
-    public function createSetupIntent(string $stripeCustomerId): string
+    public function createSetupIntent(?string $stripeCustomerId = null): string
     {
         // Create the setup intent in Stripe
-        $setupIntent = $this->paymentSetup->createSetupIntent($stripeCustomerId);
-
-        return $setupIntent;
+        return $this->paymentSetup->createSetupIntent($stripeCustomerId);
     }
 
     public function createCustomer(User $user): string

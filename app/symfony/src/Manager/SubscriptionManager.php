@@ -4,13 +4,21 @@ declare(strict_types=1);
 
 namespace App\Manager;
 
+use App\Entity\Address;
+use App\Entity\Entite;
+use App\Entity\Organization;
 use App\Entity\Packaging;
 use App\Entity\Subscription;
 use App\Entity\User;
+use App\Enum\GenderEnum;
+use App\Enum\RoleEnum;
 use App\Enum\StateSubscriptionEnum;
+use App\Message\NewAccountSubscriptionMessage;
 use App\Repository\SubscriptionRepository;
 use App\Service\StripeService;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\Messenger\MessageBusInterface;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 class SubscriptionManager
 {
@@ -18,7 +26,67 @@ class SubscriptionManager
         private readonly StripeService $stripeService,
         private readonly EntityManagerInterface $em,
         private readonly SubscriptionRepository $subscriptionRepository,
+        private readonly MessageBusInterface $messageBus,
+        private readonly UserPasswordHasherInterface $userPasswordHasher,
     ) {
+    }
+
+    /**
+     * Creates a new organization by account.
+     *
+     * @param array{organizationName: string, firstName: string, lastName: string, email: string} $data
+     *
+     * @return array{user: User|null}
+     */
+    public function createNewOrganizationByAccount(array $data): array
+    {
+        $organization = new Organization();
+        $organization->setName((string) $data['organizationName']);
+        $organization->setDescription('Mettez ici la description de votre organisation.');
+
+        $address = new Address();
+        $address->setStreet('Default Street');
+
+        $entite = new Entite();
+        $entite->setName('Default Entity');
+        $entite->setOrganization($organization);
+        $entite->setAddress($address);
+
+        $user = new User();
+        $user->setEnabled(true);
+        $user->setGender(GenderEnum::MAN);
+        $user->setEntite($entite);
+        $user->setOrganization($organization);
+        $user->setUsername((string) $data['email']);
+        $user->setEmail((string) $data['email']);
+        $user->setFirstName((string) $data['firstName']);
+        $user->setLastName((string) $data['lastName']);
+        $plainPassword = $this->generatePassword();
+        $encodedPassword = $this->userPasswordHasher->hashPassword($user, $plainPassword);
+        $user->setPassword($encodedPassword);
+        $user->setRole(RoleEnum::ROLE_ADMIN);
+
+        $this->em->persist($organization);
+        $this->em->persist($address);
+        $this->em->persist($entite);
+        $this->em->persist($user);
+        $this->em->flush();
+
+        // Send email to the user with the password
+        $this->messageBus->dispatch(new NewAccountSubscriptionMessage(
+            $user,
+            $plainPassword,
+            $organization->getName()
+        ));
+
+        return [
+            'user' => $user,
+        ];
+    }
+
+    public function generatePassword(int $length = 6): string
+    {
+        return bin2hex(random_bytes($length / 2));
     }
 
     /**
@@ -90,9 +158,9 @@ class SubscriptionManager
         return $this->stripeService->getPublicKey();
     }
 
-    public function createSetupIntent(User $user): string
+    public function createSetupIntent(?User $user): string
     {
-        $stripeCustomerId = $this->checkCustomer($user);
+        $stripeCustomerId = $user ? $this->checkCustomer($user) : null;
 
         return $this->stripeService->createSetupIntent($stripeCustomerId);
     }
