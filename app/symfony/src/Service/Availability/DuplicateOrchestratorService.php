@@ -19,8 +19,7 @@ class DuplicateOrchestratorService
         private readonly RecurrenceGeneratorInterface $recurrenceGenerator,
         private readonly AvailabilityManager $availabilityManager,
         private readonly TranslatorInterface $translator,
-    ) {
-    }
+    ) {}
 
     /**
      * Orchestre le processus complet de duplication.
@@ -69,21 +68,54 @@ class DuplicateOrchestratorService
      */
     private function prepareSelectedDates(array $formData): string
     {
+        $dates = $this->getSelectedDatesArray($formData);
+
+        return json_encode($dates);
+    }
+
+    /**
+     * Récupère les dates sélectionnées sous forme d'array.
+     *
+     * @param array<string, mixed> $formData
+     *
+     * @return array<string>
+     */
+    private function getSelectedDatesArray(array $formData): array
+    {
         if ('manual' === $formData['selectionMode']) {
-            return $formData['selectedDates'];
+            // Les dates manuelles arrivent déjà en JSON du contrôleur Stimulus
+            $selectedDatesJson = $formData['selectedDates'] ?? '[]';
+            $dates = json_decode($selectedDatesJson, true);
+
+            return is_array($dates) ? $dates : [];
         }
 
         if ('recurrence' === $formData['selectionMode']) {
-            $dates = $this->recurrenceGenerator->generateRecurrenceDates(
+            return $this->recurrenceGenerator->generateRecurrenceDates(
                 $formData['recurrenceType'],
                 $formData['recurrenceDay'],
                 $formData['recurrenceStartDate'],
                 $formData['recurrenceEndDate']
             );
-
-            return json_encode($dates);
         }
 
         throw new \InvalidArgumentException($this->translator->trans('availability.messages.error.invalid_selection_mode', [], 'availability'));
+    }
+
+    /**
+     * Estime le nombre de duplications qui seraient créées avec les données fournies.
+     *
+     * @param array<string, mixed> $formData
+     */
+    public function estimateDuplicationCount(Availability $originalAvailability, array $formData): int
+    {
+        try {
+            $selectedDates = $this->getSelectedDatesArray($formData);
+
+            return count($selectedDates);
+        } catch (\Exception) {
+            // En cas d'erreur dans la préparation, retourner 0 pour éviter les problèmes
+            return 0;
+        }
     }
 }

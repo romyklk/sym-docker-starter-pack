@@ -12,6 +12,7 @@ use App\Manager\AvailabilityManager;
 use App\Security\Voter\AccessVoter;
 use App\Service\Availability\DuplicateOrchestratorService;
 use App\Service\Availability\DuplicationResult;
+use App\Service\Availability\QuotaManagerService;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -33,9 +34,9 @@ final class AvailabilityController extends AbstractController
         private readonly AvailabilityManager $availabilityManager,
         private readonly PaginatorInterface $paginator,
         private readonly DuplicateOrchestratorService $duplicateOrchestrator,
+        private readonly QuotaManagerService $quotaManager,
         private readonly TranslatorInterface $translator,
-    ) {
-    }
+    ) {}
 
     private function getAccessLevel(AccessVoter $accessVoter): string
     {
@@ -88,7 +89,7 @@ final class AvailabilityController extends AbstractController
             $page,
             self::ITEMS_PER_PAGE,
             [
-                'defaultSortFieldName' => 'a.'.($filters['sort'] ?? 'dateStart'),
+                'defaultSortFieldName' => 'a.' . ($filters['sort'] ?? 'dateStart'),
                 'defaultSortDirection' => strtoupper($filters['direction'] ?? 'desc'),
                 'sortDirectionParameterName' => 'direction',
                 'sortFieldParameterName' => 'sort',
@@ -208,7 +209,7 @@ final class AvailabilityController extends AbstractController
             throw $this->createAccessDeniedException($this->translator->trans('app.error.access_denied', [], 'messages'));
         }
 
-        if ($this->isCsrfTokenValid('delete'.$availability->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('delete' . $availability->getId(), $request->request->get('_token'))) {
             $this->availabilityManager->delete($availability);
         }
 
@@ -277,6 +278,11 @@ final class AvailabilityController extends AbstractController
             throw $this->createAccessDeniedException($this->translator->trans('app.error.access_denied', [], 'messages'));
         }
 
+        $entite = $availability->getEntite();
+
+        // Récupérer les informations de quota
+        $quotaInfo = $this->quotaManager->getQuotaInfo($entite);
+
         $form = $this->createForm(DuplicateAvailabilityType::class, null, [
             'csrf_protection' => true,
             'csrf_field_name' => '_token',
@@ -284,13 +290,51 @@ final class AvailabilityController extends AbstractController
         ]);
         $form->handleRequest($request);
 
-        // Debug : Ajouter un message de test pour vérifier que les flash messages fonctionnent
-        if ($request->isMethod('POST')) {
-            $this->addFlash('info', 'Formulaire soumis - Test de message flash');
-        }
-
         if ($form->isSubmitted() && $form->isValid()) {
-            $result = $this->duplicateOrchestrator->processDuplication($availability, $form->getData());
+            $formData = $form->getData();
+
+            // Calculer le nombre estimé de duplications
+            $estimatedDuplications = $this->duplicateOrchestrator->estimateDuplicationCount($availability, $formData);            // Vérifier le quota avant duplication
+            if (!$this->quotaManager->canDuplicate($entite, $estimatedDuplications)) {
+                $maxDuplicatable = $this->quotaManager->getMaxDuplicatable($entite, $estimatedDuplications);
+
+                if (0 === $maxDuplicatable) {
+                    $this->addFlash('error', $this->translator->trans(
+                        'availability.quota.exhausted',
+                        ['%remaining%' => $quotaInfo['remaining']],
+                        'availability'
+                    ));
+
+                    return $this->render('middle/availability/duplicate.html.twig', [
+                        'availability' => $availability,
+                        'form' => $form,
+                        'quotaInfo' => $quotaInfo,
+                        'canDuplicate' => false,
+                    ]);
+                } else {
+                    // ARRÊTER ICI : ne pas faire de duplication partielle pour éviter la confusion
+                    $this->addFlash('error', $this->translator->trans(
+                        'availability.quota.limited',
+                        ['%requested%' => $estimatedDuplications, '%allowed%' => $maxDuplicatable],
+                        'availability'
+                    ));
+
+                    return $this->render('middle/availability/duplicate.html.twig', [
+                        'availability' => $availability,
+                        'form' => $form,
+                        'quotaInfo' => $quotaInfo,
+                        'canDuplicate' => false,
+                    ]);
+                }
+            }
+
+            $result = $this->duplicateOrchestrator->processDuplication($availability, $formData);
+
+            // Si duplication réussie, consommer le quota
+            if ($result->isSuccessful()) {
+                $actualDuplications = $result->getSuccessCount();
+                $this->quotaManager->consumeQuota($entite, $actualDuplications);
+            }
 
             $response = $this->handleDuplicationResult($result, $availability, $form);
             if (null !== $response) {
@@ -306,6 +350,8 @@ final class AvailabilityController extends AbstractController
         return $this->render('middle/availability/duplicate.html.twig', [
             'availability' => $availability,
             'form' => $form,
+            'quotaInfo' => $quotaInfo,
+            'canDuplicate' => $quotaInfo['remaining'] > 0,
         ]);
     }
 

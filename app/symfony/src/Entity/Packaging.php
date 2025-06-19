@@ -50,6 +50,9 @@ class Packaging
     #[ORM\OneToMany(targetEntity: Subscription::class, mappedBy: 'packaging')]
     private Collection $subscriptions;
 
+    #[ORM\Column(nullable: true)]
+    private ?int $maxDuplicationsPerMonth = null;
+
     public function __construct()
     {
         $this->subscriptions = new ArrayCollection();
@@ -182,6 +185,18 @@ class Packaging
     public function setStripePrice(?string $stripePrice): static
     {
         $this->stripePrice = $stripePrice;
+
+        return $this;
+    }
+
+    public function getMaxDuplicationsPerMonth(): ?int
+    {
+        return $this->maxDuplicationsPerMonth;
+    }
+
+    public function setMaxDuplicationsPerMonth(?int $maxDuplicationsPerMonth): static
+    {
+        $this->maxDuplicationsPerMonth = $maxDuplicationsPerMonth;
 
         return $this;
     }

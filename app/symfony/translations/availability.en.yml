@@ -6,6 +6,7 @@ availability:
     button: "Duplicate Availabilities"
     cancel: "Cancel"
     submit: "Duplicate Availabilities"
+    back_to_list: "Back to list"
     reference_model: "Reference Model"
     
   # Original information
@@ -154,3 +155,15 @@ availability:
   table:
     duration: "Duration"
     actions: "Actions"
+    
+  # Quota management
+  quota:
+    title: "Duplication Quota"
+    info: "Monthly quota: %used%/%max% used"
+    remaining: "You have %remaining% duplications left this month"
+    exhausted: "Quota exhausted! You have used all your %remaining% duplications this month."
+    exhausted_title: "Duplication Quota Exhausted"
+    exhausted_message: "You have reached the maximum limit of duplications for this month. You can no longer create new event duplications."
+    exhausted_info: "Your quota will automatically renew on the first day of next month."
+    limited: "Insufficient quota! You requested %requested% duplications but only have %allowed% remaining."
+    warning: "Warning: you only have %remaining% duplications left this month"

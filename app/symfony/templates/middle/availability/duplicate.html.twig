@@ -39,6 +39,40 @@ storageKey: 'availabilityTabsNavigation',
         </div>
 
         <div class="availability__duplicate-card">
+            <!-- Informations de quota -->
+            {% if quotaInfo is defined %}
+            <div class="availability__duplicate-quota">
+                <div class="availability__duplicate-quota-header">
+                    <h3><i class="fas fa-chart-pie"></i> {{ 'availability.quota.title'|trans }}</h3>
+                </div>
+                <div class="availability__duplicate-quota-info">
+                    <div class="availability__duplicate-quota-bar">
+                        <div class="availability__duplicate-quota-progress"
+                            style="width: {{ quotaInfo.max > 0 ? (quotaInfo.used / quotaInfo.max * 100)|round : 0 }}%">
+                        </div>
+                    </div>
+                    <div class="availability__duplicate-quota-text">
+                        <span class="availability__duplicate-quota-current">{{ quotaInfo.used }}</span>
+                        <span class="availability__duplicate-quota-separator">/</span>
+                        <span class="availability__duplicate-quota-max">{{ quotaInfo.max }}</span>
+                        <span class="availability__duplicate-quota-label">{{ 'availability.quota.info'|trans({'%used%':
+                            quotaInfo.used, '%max%': quotaInfo.max}) }}</span>
+                    </div>
+                    {% if quotaInfo.remaining > 0 %}
+                    <div class="availability__duplicate-quota-remaining success">
+                        <i class="fas fa-check-circle"></i>
+                        {{ 'availability.quota.remaining'|trans({'%remaining%': quotaInfo.remaining}) }}
+                    </div>
+                    {% else %}
+                    <div class="availability__duplicate-quota-remaining error">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        {{ 'availability.quota.exhausted'|trans({'%remaining%': quotaInfo.remaining}) }}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+
             <!-- Informations de l'availability originale -->
             <div class="availability__duplicate-original">
                 <div class="availability__duplicate-original-info">
@@ -70,6 +104,7 @@ storageKey: 'availabilityTabsNavigation',
                 </div>
             </div>
 
+            {% if quotaInfo is defined and quotaInfo.remaining > 0 %}
             {{ form_start(form, {
             attr: {
             id: 'availability__duplicate-form',
@@ -261,8 +296,29 @@ storageKey: 'availabilityTabsNavigation',
                     </div>
                 </div>
             </div>
+            {% else %}
+            <!-- Message d'information quand le quota est épuisé -->
+            <div class="availability__duplicate-section">
+                <div class="availability__duplicate-quota-exhausted">
+                    <div class="availability__duplicate-quota-exhausted-icon">
+                        <i class="fas fa-ban"></i>
+                    </div>
+                    <h3 class="availability__duplicate-quota-exhausted-title">
+                        {{ 'availability.quota.exhausted_title'|trans }}
+                    </h3>
+                    <p class="availability__duplicate-quota-exhausted-message">
+                        {{ 'availability.quota.exhausted_message'|trans }}
+                    </p>
+                    <div class="availability__duplicate-quota-exhausted-info">
+                        <i class="fas fa-info-circle"></i>
+                        {{ 'availability.quota.exhausted_info'|trans }}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
 
             <!-- Boutons d'action -->
+            {% if quotaInfo is defined and quotaInfo.remaining > 0 %}
             <div class="availability__duplicate-actions">
                 <a href="{{ path('app_middle_availability_index') }}"
                     class="availability__duplicate-btn availability__duplicate-btn--cancel">
@@ -275,8 +331,20 @@ storageKey: 'availabilityTabsNavigation',
                 },
                 }) }}
             </div>
+            {% else %}
+            <!-- Bouton retour quand quota épuisé -->
+            <div class="availability__duplicate-actions">
+                <a href="{{ path('app_middle_availability_index') }}"
+                    class="availability__duplicate-btn availability__duplicate-btn--primary">
+                    <i class="fas fa-arrow-left"></i>
+                    {{ 'availability.duplicate.back_to_list'|trans }}
+                </a>
+            </div>
+            {% endif %}
 
+            {% if quotaInfo is defined and quotaInfo.remaining > 0 %}
             {{ form_end(form) }}
+            {% endif %}
         </div>
 
     </div>
