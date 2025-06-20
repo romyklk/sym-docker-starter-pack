@@ -850,6 +850,10 @@ app:
             fonction: "Fonction"
             entite: "Entité"
             organization: "Organisation"
+            contact: "Contact"
+            payment: "Paiement"
+            subscription: "Abonnement"
+            waitlist: "Liste d'attente"
     link-register:
         title: "Gestion des liens d'inscription"
         flash:

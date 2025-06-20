@@ -196,9 +196,6 @@ app:
         organizer: "Church"
         lead_pastor: "Lead pastor :"
         event: "Event"
-
-
-
     alert_modal:
         title: ""
         message: ""
@@ -640,8 +637,6 @@ app:
                 max: "The description cannot exceed 255 characters"
             document:
                 invalid: "The document must be a PDF, JPG, or PNG file(not exceed 5MB)"
-        
-
     pdf_print:
         title: "Budget Statement"
         print_date: "Generated on"
@@ -814,6 +809,10 @@ app:
             fonction: "Function"
             entite: "Entity"
             organization: "Organisation"
+            contact: "Contact"
+            payment: "Payment"
+            subscription: "Subscription"
+            waitlist: "Waitlist"
     link-register:
         title: "Registration Link Management"
         flash:
