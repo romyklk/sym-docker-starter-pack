@@ -104,6 +104,10 @@
                         <button type="submit" id="submit" class="btn btn-primary btn-lg">
                             Souscrire à l'abonnement {{ packaging.price|format_currency('EUR') }}
                         </button>
+                        <div id="loading-spinner" class="text-center mt-3" style="display: none;">
+                            <img src="{{ asset('img/loading.gif') }}" alt="Chargement..." style="height: 60px;">
+                            <p>Veuillez patienter, traitement en cours...</p>
+                        </div>
                     </div>
                 </form>
 
@@ -121,6 +125,9 @@
                         const form = document.getElementById('subscription-form');
                         form.addEventListener('submit', async (e) => {
                             e.preventDefault();
+
+                            document.getElementById('loading-spinner').style.display = 'block';
+                            document.getElementById('submit').style.display = 'none';
 
                             const firstname = form.firstname.value;
                             const lastname = form.lastname.value;
@@ -159,7 +166,7 @@
                                         email,
                                         organisation,
                                     })
-                                }).then((data) => console.log(data)); // location.href = api_route_subscription_success
+                                }).then((data) => location.href = api_route_subscription_success);
                             }
                         });
                     });

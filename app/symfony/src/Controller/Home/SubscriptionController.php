@@ -53,6 +53,10 @@ final class SubscriptionController extends AbstractController
 
         $response = $this->subscriptionManager->createNewOrganizationByAccount($data);
 
+        if (!isset($response['user'])) {
+            return new JsonResponse(['error' => 'User creation failed.'], Response::HTTP_INTERNAL_SERVER_ERROR);
+        }
+
         $this->subscriptionManager->createSubscription($response['user'], $packaging, $paymentMethodId);
 
         return new JsonResponse([

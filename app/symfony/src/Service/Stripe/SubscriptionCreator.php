@@ -24,9 +24,10 @@ class SubscriptionCreator implements SubscriptionCreatorInterface
         $stripe = StripeClientSingleton::getInstance($this->secretKey);
         $paymentMethodId = !is_null($paymentMethodId) ? $paymentMethodId : 'pm_1RbA58PCGGwqpXc3U5yEeUM6';
 
-        // ⚠️ Assure-toi que l’utilisateur a un customer Stripe ID
+        // Assure-toi que l’utilisateur a un customer Stripe ID
         $customer = $user->getStripeCustomer();
 
+        // 1. Créer un customer Stripe si l'utilisateur n'en a pas
         if (!$customer) {
             $email = $user->getEmail();
             $name = $user->getUserIdentifier();
@@ -46,6 +47,13 @@ class SubscriptionCreator implements SubscriptionCreatorInterface
             $user->setStripeCustomer($customer);
         }
 
+        // 2. Attacher le payment method au customer
+        $stripe->paymentMethods->attach(
+            $paymentMethodId,
+            ['customer' => $customer]
+        );
+
+        // 3. Mettre à jour le customer avec le payment method par défaut
         $stripe->customers->update($customer, [
             'invoice_settings' => [
                 'default_payment_method' => $paymentMethodId,
@@ -57,6 +65,7 @@ class SubscriptionCreator implements SubscriptionCreatorInterface
             throw new \InvalidArgumentException('Stripe price ID must not be null.');
         }
 
+        // 4. Créer la subscription
         $subscription = $stripe->subscriptions->create([
             'customer' => $customer,
             'items' => [[

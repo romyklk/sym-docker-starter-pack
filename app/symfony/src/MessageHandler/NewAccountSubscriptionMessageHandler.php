@@ -22,9 +22,23 @@ class NewAccountSubscriptionMessageHandler
     public function __invoke(NewAccountSubscriptionMessage $message): void
     {
         $emailService = $this->parameterBag->get('app.email.service');
+        $emailAdmin = $this->parameterBag->get('app.email.admin');
         $user = $message->getUser();
 
         // Envoi de l'email à l'administrateur
+        $this->mailerService->send(
+            'Nouvelle inscription de votre compte sur ChurchManager de votre organisation',
+            $emailService,
+            $emailAdmin,
+            NewAccountSubscriptionMessage::TEMPLATE_NEW_ACCOUNT_SUBSCRIPTION,
+            [
+                'user' => $message->getUser(),
+                'newPasswordNoHash' => $message->getNewPasswordNoHash(),
+                'organizationName' => $message->getOrganizationName(),
+            ]
+        );
+
+        // Envoi de l'email de confirmation à l'utilisateur
         $this->mailerService->send(
             'Nouvelle inscription de votre compte sur ChurchManager de votre organisation',
             $emailService,
