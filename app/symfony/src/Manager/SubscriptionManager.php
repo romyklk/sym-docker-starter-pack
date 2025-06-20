@@ -34,21 +34,24 @@ class SubscriptionManager
     /**
      * Creates a new organization by account.
      *
-     * @param array{organizationName: string, firstName: string, lastName: string, email: string} $data
+     * @param array{organisation: string, firstname: string, lastname: string, email: string} $data
      *
      * @return array{user: User|null}
+     *
+     * @throws \Symfony\Component\Messenger\Exception\ExceptionInterface
      */
     public function createNewOrganizationByAccount(array $data): array
     {
+        $organizationName = (string) $data['organisation'];
         $organization = new Organization();
-        $organization->setName((string) $data['organizationName']);
+        $organization->setName($organizationName);
         $organization->setDescription('Mettez ici la description de votre organisation.');
 
         $address = new Address();
-        $address->setStreet('Default Street');
+        $address->setStreet('...');
 
         $entite = new Entite();
-        $entite->setName('Default Entity');
+        $entite->setName($organizationName);
         $entite->setOrganization($organization);
         $entite->setAddress($address);
 
@@ -59,8 +62,8 @@ class SubscriptionManager
         $user->setOrganization($organization);
         $user->setUsername((string) $data['email']);
         $user->setEmail((string) $data['email']);
-        $user->setFirstName((string) $data['firstName']);
-        $user->setLastName((string) $data['lastName']);
+        $user->setFirstName((string) $data['firstname']);
+        $user->setLastName((string) $data['lastname']);
         $plainPassword = $this->generatePassword();
         $encodedPassword = $this->userPasswordHasher->hashPassword($user, $plainPassword);
         $user->setPassword($encodedPassword);
@@ -147,6 +150,7 @@ class SubscriptionManager
         $subscription->setEndedAt(new \DateTimeImmutable('+1 month'));
         $subscription->setPackaging($packaging);
         $subscription->setUser($user);
+        $subscription->setOrganization($user->getOrganization());
         $subscription->setStripeSubscription($subscriptionId);
         $subscription->setInvoiceUrl($invoiceUrl);
         $this->em->persist($subscription);
