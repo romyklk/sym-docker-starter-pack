@@ -1,7 +1,7 @@
 app:
   privacy:
     title: "Politique de confidentialité"
-    last_update: "Dernière mise à jour: 24 Mai 2025"
+    last_update: "Dernière mise à jour: 19 Juin 2025"
     mention: " (« nous », « notre », « l’Application ») accorde une grande importance à la protection de la vie privée de ses utilisateurs. Cette Politique de Confidentialité décrit comment nous collectons, utilisons, partageons et protégeons les informations personnelles dans le cadre de notre application de gestion des églises."
     church_manager: "Church Manager"
     church_manager_site: "churchmanager.fr"
@@ -206,7 +206,7 @@ app:
     policy_acknowledgment: "Nous vous invitons à consulter régulièrement cette politique afin de prendre connaissance des éventuelles mises à jour. L’utilisation continue de "
     policy_acknowledgment_next: "après publication des modifications constitue une acceptation tacite de celles-ci."
     contact: "Article 8. Contact"
-    privacy_contact_info: "Pour toute question, demande d’information, exercice de vos droits ou réclamation relative à la présente Politique de Confidentialité, vous pouvez nous contacter par les moyens suivants :"
+    privacy_contact_info: "Pour toute question, demande d’information, exercice de vos droits ou réclamation relative à la présente Politique de Confidentialité, vous pouvez nous contacter par le moyen suivant :"
     email_adress: "contact@churchmanager.fr"
     conclusion: "Article 9. Conclusion"
     privacy_commitment: " accorde une importance fondamentale à la protection de la vie privée et à la confidentialité des données personnelles de ses utilisateurs. À travers cette politique, nous nous engageons à une gestion transparente, sécurisée et conforme à la réglementation en vigueur. Notre objectif est de permettre aux églises et à leurs membres de bénéficier d’une application fiable, respectueuse des droits de chacun et pleinement dédiée à l’amélioration de la gestion ecclésiale. Nous vous remercions de votre confiance et restons disponibles pour toute question ou précision complémentaire."
@@ -252,7 +252,7 @@ app:
   terms: 
     common: 
       title: "Condition générale d'utilisation"
-      last_update: "Dernière mise à jour: 30 mai 2025"
+      last_update: "Dernière mise à jour: 20 Juin 2025"
     content: 
       introduction: "Bienvenue sur "
       introduction_next: "la solution numérique conçue pour accompagner les Églises dans la gestion moderne, fluide et sécurisée de leurs membres, cultes, groupes, budgets, rendez-vous et bien plus. Les présentes Conditions Générales d’Utilisation (CGU) constituent un contrat juridiquement contraignant entre vous (utilisateur, Église, administrateur ou membre) et l'Éditeur de l’application "

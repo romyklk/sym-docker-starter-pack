@@ -515,6 +515,12 @@
         margin-top: 0 !important;
     }
  }
+ @media (max-width: 550px){
+    .gdpr-checkbox {
+    width: 25px;
+    height: 18px;
+}
+ }
 
  /* Styles pour les icônes des réseaux sociaux */
  .social-link i {
@@ -570,4 +576,6 @@
      box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
  }
 
- 
+  .address, .phone{
+    visibility: hidden;
+ }
