@@ -32,7 +32,7 @@ final class ContactMessageHandler
 
         // Envoi de l'email à l'administrateur
         $this->mailerService->send(
-            $this->translator->trans('contact.email.admin.subject', [], 'messages'),
+            $this->translator->trans('waitlist.contact.you_receive', [], 'waitlist'),
             $emailService,
             $emailAdmin,
             ContactMessage::TEMPLATE_CONTACT_ADMIN,
@@ -48,7 +48,7 @@ final class ContactMessageHandler
 
         // Envoi de l'email de confirmation à l'utilisateur
         $this->mailerService->send(
-            $this->translator->trans('contact.email.confirmation.subject', [], 'messages'),
+            $this->translator->trans('waitlist.contact.email.confirmation.subject', [], 'waitlist'),
             $emailService,
             $message->getEmail(),
             ContactMessage::TEMPLATE_CONTACT_CONFIRMATION,
