@@ -1,0 +1,391 @@
+{% trans_default_domain 'availability' %}
+
+{% extends 'base_app.html.twig' %}
+
+{% block title %}{{ 'availability.duplicate.title'|trans }}{% endblock %}
+
+{% block stylesheets %}
+{{ parent() }}
+<link rel="stylesheet" href="{{ asset('styles/availability-duplicate.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<!-- Tab Navigation -->
+{{ component('tab_component', {
+tabs: [
+{id: 'list', title: 'app.availability.tab_component.title'|trans({}, 'meeting'), icon: 'fa-solid fa-list-ol',
+redirectUrl:
+path('app_middle_availability_index')},
+{id: 'add', title: 'app.availability.tab_component.title_add'|trans({}, 'meeting'), icon: 'fa-solid fa-plus',
+redirectUrl:
+path('app_middle_availability_new')},
+{id: 'duplicate', title: 'availability.duplicate.button'|trans, icon: 'fa-solid fa-copy', redirectUrl:
+path('app_middle_availability_index')},
+],
+activeTab: 'duplicate',
+storageKey: 'availabilityTabsNavigation',
+}) }}
+
+<div class="row">
+    {{ include('layouts/_flash_messages.html.twig') }}
+</div>
+<div class="availability__duplicate-container">
+    <div class="availability__duplicate-wrapper">
+        <!-- Header moderne -->
+        <div class="availability__duplicate-header">
+            <h1 class="availability__duplicate-title">{{ 'availability.duplicate.title'|trans }}</h1>
+            <p class="availability__duplicate-subtitle">{{ 'availability.duplicate.subtitle'|trans }}</p>
+        </div>
+
+        <div class="availability__duplicate-card">
+            <!-- Informations de quota -->
+            {% if quotaInfo is defined %}
+            <div class="availability__duplicate-quota">
+                <div class="availability__duplicate-quota-header">
+                    <h3>
+                        <i class="fas fa-chart-pie"></i> {{ 'availability.quota.title'|trans }}
+                        <span class="availability__duplicate-quota-current">{{ quotaInfo.used }}</span>
+                        <span class="availability__duplicate-quota-separator">/</span>
+                        <span class="availability__duplicate-quota-max">{{ quotaInfo.max }}</span>
+                    </h3>
+                </div>
+                <div class="availability__duplicate-quota-info">
+                    <div class="availability__duplicate-quota-bar">
+                        <div class="availability__duplicate-quota-progress"
+                            style="width: {{ quotaInfo.max > 0 ? (quotaInfo.used / quotaInfo.max * 100)|round : 0 }}%">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            {% if quotaInfo is defined and quotaInfo.remaining > 0 %}
+            <!-- Informations de l'availability originale -->
+            <div class="availability__duplicate-original">
+                <div class="availability__duplicate-original-header">
+                    {% if availability.dateEnd and availability.dateEnd < date() %} <span
+                        class="availability__duplicate-original-status availability__duplicate-original-status--expired">
+                        <i class="fas fa-clock"></i> {{ 'Événement expiré (utilisé comme modèle)'|trans }}
+                        </span>
+                        {% elseif availability.dateStart and availability.dateStart > date() %}
+                        <span
+                            class="availability__duplicate-original-status availability__duplicate-original-status--future">
+                            <i class="fas fa-calendar-plus"></i> {{ 'Événement futur'|trans }}
+                        </span>
+                        {% else %}
+                        <span
+                            class="availability__duplicate-original-status availability__duplicate-original-status--current">
+                            <i class="fas fa-calendar-check"></i> {{ 'Événement en cours'|trans }}
+                        </span>
+                        {% endif %}
+                </div>
+                <div class="availability__duplicate-original-info">
+
+                    <div class="availability__duplicate-original-item">
+                        <div class="availability__duplicate-original-label">
+                            <i class="fas fa-tag"></i> {{ 'availability.original.name_label'|trans }}
+                        </div>
+                        <div class="availability__duplicate-original-value">{{ availability.name ??
+                            'availability.original.no_name'|trans }}</div>
+                    </div>
+                    <div class="availability__duplicate-original-item">
+                        <div class="availability__duplicate-original-label">
+                            <i class="fas fa-play-circle"></i> {{ 'availability.original.start_date_label'|trans }}
+                        </div>
+                        <div class="availability__duplicate-original-value">
+                            {{ availability.dateStart ? availability.dateStart|date('d/m/Y à H:i') :
+                            'availability.original.not_defined'|trans }}
+                        </div>
+                    </div>
+                    <div class="availability__duplicate-original-item">
+                        <div class="availability__duplicate-original-label">
+                            <i class="fas fa-stop-circle"></i> {{ 'availability.original.end_date_label'|trans }}
+                        </div>
+                        <div class="availability__duplicate-original-value">
+                            {{ availability.dateEnd ? availability.dateEnd|date('d/m/Y à H:i') :
+                            'availability.original.not_defined'|trans }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {{ form_start(form, {
+            attr: {
+            id: 'availability__duplicate-form',
+            'data-controller': 'availability-duplicate',
+            'data-turbo': 'false',
+            'data-availability-duplicate-month-names-value': [
+            'availability.calendar.months.january'|trans,
+            'availability.calendar.months.february'|trans,
+            'availability.calendar.months.march'|trans,
+            'availability.calendar.months.april'|trans,
+            'availability.calendar.months.may'|trans,
+            'availability.calendar.months.june'|trans,
+            'availability.calendar.months.july'|trans,
+            'availability.calendar.months.august'|trans,
+            'availability.calendar.months.september'|trans,
+            'availability.calendar.months.october'|trans,
+            'availability.calendar.months.november'|trans,
+            'availability.calendar.months.december'|trans,
+            ]|json_encode,
+            'data-availability-duplicate-day-names-value': [
+            'availability.calendar.days.monday'|trans,
+            'availability.calendar.days.tuesday'|trans,
+            'availability.calendar.days.wednesday'|trans,
+            'availability.calendar.days.thursday'|trans,
+            'availability.calendar.days.friday'|trans,
+            'availability.calendar.days.saturday'|trans,
+            'availability.calendar.days.sunday'|trans,
+            ]|json_encode,
+            'data-availability-duplicate-no-dates-message-value':
+            'availability.calendar.js_messages.no_dates_selected'|trans,
+            'data-availability-duplicate-select-one-message-value':
+            'availability.calendar.js_messages.select_at_least_one'|trans,
+            'data-availability-duplicate-locale-value': app.request.locale,
+            },
+            }) }}
+
+            <div class="availability__duplicate-form-container">
+                <!-- Section 1: Mode de sélection -->
+                <div class="availability__duplicate-section">
+                    <h2 class="availability__duplicate-section-title">
+                        <i class="fas fa-route"></i>
+                        {{ 'availability.selection_mode.title'|trans }}
+                    </h2>
+                    <p class="availability__duplicate-section-description">{{
+                        'availability.selection_mode.description'|trans }}</p>
+
+                    <div class="availability__duplicate-modes">
+                        <label class="availability__duplicate-mode-option availability__duplicate-mode-option--active">
+                            {{ form_widget(form.selectionMode.0, {
+                            attr: {
+                            'data-availability-duplicate-target': 'selectionMode',
+                            },
+                            }) }}
+                            <i class="fas fa-mouse-pointer availability__duplicate-mode-icon"></i>
+                            <div class="availability__duplicate-mode-title">{{
+                                'availability.selection_mode.manual.title'|trans }}
+                            </div>
+                            <div class="availability__duplicate-mode-description">{{
+                                'availability.selection_mode.manual.instruction'|trans }}</div>
+                        </label>
+
+                        <label class="availability__duplicate-mode-option">
+                            {{ form_widget(form.selectionMode.1, {
+                            attr: {
+                            'data-availability-duplicate-target': 'selectionMode',
+                            },
+                            }) }}
+                            <i class="fas fa-repeat availability__duplicate-mode-icon"></i>
+                            <div class="availability__duplicate-mode-title">{{
+                                'availability.selection_mode.recurrence.title'|trans
+                                }}</div>
+                            <div class="availability__duplicate-mode-description">{{
+                                'availability.selection_mode.recurrence.instruction'|trans }}</div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Section 2: Sélection manuelle -->
+                <div class="availability__duplicate-section availability__duplicate-section--manual"
+                    id="availability__duplicate-manual-section" data-availability-duplicate-target="manualSection">
+                    <h2 class="availability__duplicate-section-title">
+                        <i class="fas fa-calendar-check"></i>
+                        {{ 'availability.manual_selection.calendar_title'|trans }}
+                    </h2>
+                    <p class="availability__duplicate-section-description">{{
+                        'availability.manual_selection.calendar_description'|trans }}</p>
+
+                    <div class="availability__duplicate-calendar">
+                        <div class="availability__duplicate-calendar-nav">
+                            <button type="button" class="availability__duplicate-nav-btn"
+                                data-action="click->availability-duplicate#prevMonth">
+                                <i class="fas fa-chevron-left"></i>
+                                {{ 'availability.calendar.previous'|trans }}
+                            </button>
+                            <span class="availability__duplicate-current-month"
+                                data-availability-duplicate-target="currentMonth"></span>
+                            <button type="button" class="availability__duplicate-nav-btn"
+                                data-action="click->availability-duplicate#nextMonth">
+                                {{ 'availability.calendar.next'|trans }}
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+
+                        <div class="availability__duplicate-calendar-grid"
+                            data-availability-duplicate-target="calendarGrid">
+                            <!-- Le calendrier sera généré par Stimulus -->
+                        </div>
+                    </div>
+
+                    <div class="availability__duplicate-selected-dates">
+                        <div class="availability__duplicate-selected-title">
+                            <i class="fas fa-check-circle"></i>
+                            {{ 'availability.manual_selection.selected_dates'|trans }}
+                        </div>
+                        <div data-availability-duplicate-target="selectedDatesContainer">
+                            <em class="text-muted">{{ 'availability.manual_selection.no_dates_selected'|trans }}</em>
+                        </div>
+                    </div>
+
+                    <div style="display: none;">
+                        {{ form_widget(form.selectedDates, {
+                        attr: {
+                        'data-availability-duplicate-target': 'selectedDatesInput',
+                        },
+                        }) }}
+                        {{ form_errors(form.selectedDates) }}
+                    </div>
+                </div>
+
+                <!-- Section 3: Récurrence -->
+                <div class="availability__duplicate-section availability__duplicate-section--recurrence"
+                    id="availability__duplicate-recurrence-section"
+                    data-availability-duplicate-target="recurrenceSection">
+                    <h2 class="availability__duplicate-section-title">
+                        <i class="fas fa-sync-alt"></i>
+                        {{ 'availability.recurrence.title'|trans }}
+                    </h2>
+                    <p class="availability__duplicate-section-description">{{
+                        'availability.recurrence.description'|trans }}</p>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="availability__duplicate-form-group">
+                                {{ form_label(form.recurrenceType, null, {attr: {class:
+                                'availability__duplicate-form-label'}}) }}
+                                {{ form_widget(form.recurrenceType, {attr: {class:
+                                'availability__duplicate-form-control'}}) }}
+                                {{ form_errors(form.recurrenceType) }}
+                            </div>
+                            <div class="availability__duplicate-form-group">
+                                {{ form_label(form.recurrenceDay, null, {attr: {class:
+                                'availability__duplicate-form-label'}}) }}
+                                {{ form_widget(form.recurrenceDay, {attr: {class:
+                                'availability__duplicate-form-control'}}) }}
+                                {{ form_errors(form.recurrenceDay) }}
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="availability__duplicate-form-group">
+                                {{ form_label(form.recurrenceStartDate, null, {attr: {class:
+                                'availability__duplicate-form-label'}}) }}
+                                {{ form_widget(form.recurrenceStartDate, {attr: {class:
+                                'availability__duplicate-form-control'}}) }}
+                                {{ form_errors(form.recurrenceStartDate) }}
+                            </div>
+                            <div class="availability__duplicate-form-group">
+                                {{ form_label(form.recurrenceEndDate, null, {attr: {class:
+                                'availability__duplicate-form-label'}}) }}
+                                {{ form_widget(form.recurrenceEndDate, {attr: {class:
+                                'availability__duplicate-form-control'}}) }}
+                                {{ form_errors(form.recurrenceEndDate) }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 4: Gestion des horaires -->
+                <div class="availability__duplicate-section">
+                    <h2 class="availability__duplicate-section-title">
+                        <i class="fas fa-clock"></i>
+                        {{ 'availability.time_configuration.title'|trans }}
+                    </h2>
+                    <p class="availability__duplicate-section-description">{{
+                        'availability.time_configuration.description'|trans }}
+                    </p>
+
+                    <div class="availability__duplicate-form-check">
+                        {{ form_widget(form.keepOriginalTimes, {
+                        attr: {
+                        'data-availability-duplicate-target': 'keepOriginalTimes',
+                        class: 'availability__duplicate-form-check-input',
+                        },
+                        }) }}
+                        {{ form_label(form.keepOriginalTimes, null, {attr: {class:
+                        'availability__duplicate-form-check-label'}}) }}
+                    </div>
+
+                    <div class="availability__duplicate-time-fields" id="availability__duplicate-time-fields"
+                        data-availability-duplicate-target="timeFields">
+                        <div class="availability__duplicate-time-options">
+                            <div class="availability__duplicate-time-field">
+                                {{ form_label(form.newStartTime, null, {attr: {class:
+                                'availability__duplicate-form-label'}}) }}
+                                {{ form_widget(form.newStartTime, {
+                                attr: {
+                                'data-availability-duplicate-target': 'newStartTime',
+                                class: 'availability__duplicate-form-control',
+                                },
+                                }) }}
+                            </div>
+                            <div class="availability__duplicate-time-field">
+                                {{ form_label(form.newEndTime, null, {attr: {class:
+                                'availability__duplicate-form-label'}}) }}
+                                {{ form_widget(form.newEndTime, {
+                                attr: {
+                                'data-availability-duplicate-target': 'newEndTime',
+                                class: 'availability__duplicate-form-control',
+                                },
+                                }) }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <!-- Message d'information quand le quota est épuisé -->
+            <div class="availability__duplicate-section">
+                <div class="availability__duplicate-quota-exhausted">
+                    <div class="availability__duplicate-quota-exhausted-icon">
+                        <i class="fas fa-ban"></i>
+                    </div>
+                    <h3 class="availability__duplicate-quota-exhausted-title">
+                        {{ 'availability.quota.exhausted_title'|trans }}
+                    </h3>
+                    <p class="availability__duplicate-quota-exhausted-message">
+                        {{ 'availability.quota.exhausted_message'|trans }}
+                    </p>
+                    <div class="availability__duplicate-quota-exhausted-info">
+                        <i class="fas fa-info-circle"></i>
+                        {{ 'availability.quota.exhausted_info'|trans }}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Boutons d'action -->
+            {% if quotaInfo is defined and quotaInfo.remaining > 0 %}
+            <div class="availability__duplicate-actions">
+                <a href="{{ path('app_middle_availability_index') }}"
+                    class="availability__duplicate-btn availability__duplicate-btn--cancel">
+                    <i class="fas fa-times"></i>
+                    {{ 'availability.duplicate.cancel'|trans }}
+                </a>
+                {{ form_widget(form.duplicate, {
+                attr: {
+                class: 'availability__duplicate-btn availability__duplicate-btn--primary',
+                },
+                }) }}
+            </div>
+            {% else %}
+            <!-- Bouton retour quand quota épuisé -->
+            <div class="availability__duplicate-actions">
+                <a href="{{ path('app_middle_availability_index') }}"
+                    class="availability__duplicate-btn availability__duplicate-btn--primary">
+                    <i class="fas fa-arrow-left"></i>
+                    {{ 'availability.duplicate.back_to_list'|trans }}
+                </a>
+            </div>
+            {% endif %}
+
+            {% if quotaInfo is defined and quotaInfo.remaining > 0 %}
+            {{ form_end(form) }}
+            {% endif %}
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

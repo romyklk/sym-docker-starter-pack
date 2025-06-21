@@ -114,6 +114,30 @@
     color: var(--white);
 }
 
+/* Styles pour le bouton de duplication dans show.html.twig */
+.availability__show-action-btn-duplicate {
+    background-color: #17a2b8;
+    color: white;
+    border: none;
+    padding: 0.5rem;
+    border-radius: 6px;
+    margin-right: 0.5rem;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+}
+
+.availability__show-action-btn-duplicate:hover {
+    background-color: #138496;
+    color: white;
+    transform: translateY(-1px);
+    text-decoration: none;
+}
+
 .availability__show-card-body {
     padding: 1.5rem;
 }
@@ -273,4 +297,77 @@
 
 .availability__show-name-content {
     font-weight: bold;
+}
+
+/* Styles pour les actions dans l'index */
+.availability__table-cell--actions {
+    width: 120px;
+    text-align: center;
+    padding: 0.5rem !important;
+}
+
+.availability__actions {
+    display: flex;
+    gap: 0.25rem;
+    justify-content: center;
+    align-items: center;
+}
+
+.availability__action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    font-size: 0.875rem;
+}
+
+.availability__action-btn--duplicate {
+    background-color: #17a2b8;
+    color: white;
+}
+
+.availability__action-btn--duplicate:hover {
+    background-color: #138496;
+    color: white;
+    transform: scale(1.1);
+}
+
+.availability__action-btn--view {
+    background-color: #6f42c1;
+    color: white;
+}
+
+.availability__action-btn--view:hover {
+    background-color: #5a2d91;
+    color: white;
+    transform: scale(1.1);
+}
+
+.availability__action-btn--edit {
+    background-color: #ffc107;
+    color: #212529;
+}
+
+.availability__action-btn--edit:hover {
+    background-color: #e0a800;
+    color: #212529;
+    transform: scale(1.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .availability__actions {
+        flex-direction: column;
+        gap: 0.125rem;
+    }
+
+    .availability__action-btn {
+        width: 28px;
+        height: 28px;
+        font-size: 0.75rem;
+    }
 }

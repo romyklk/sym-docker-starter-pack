@@ -89,6 +89,17 @@ fixtures: ## load doctrine fixtures
 archive: ## archive expired meetings
 	$(DOCKER_DEV) exec apache php bin/console app:meetings:archive-expired
 
+## ----- Quota Management -----
+quota-reset: ## reset monthly quotas manually (for testing)
+	$(DOCKER_DEV) exec apache php bin/console app:reset-monthly-quotas
+
+quota-cron: ## display cron command for monthly quota reset
+	@echo "Add this line to your crontab for automatic monthly quota reset:"
+	@echo "0 0 1 * * docker exec church_manager_apache php bin/console app:reset-monthly-quotas >> /var/log/quota-reset.log 2>&1"
+	@echo ""
+	@echo "To add it to crontab, run: crontab -e"
+	@echo "Then add the line above to execute the reset on the 1st of every month at midnight"
+
 ## ----- Help -----
 help: ## Display this help
 	@grep -E '(^[a-zA-Z0-9_-]+:.*?##.*$$)|(^##)' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}{printf "\033[32m%-30s\033[0m %s\n", $$1, $$2}' | sed -e 's/\[32m##/[33m/'

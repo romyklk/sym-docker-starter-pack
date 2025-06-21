@@ -26,6 +26,10 @@ activeTab: 'list',
 storageKey: 'availabilityTabsNavigation',
 }) }}
 
+<div class="row">
+    {{ include('layouts/_flash_messages.html.twig') }}
+</div>
+
 <div class="availability__list-container">
     <!-- Search form -->
     <div class="availability__list-card card">
@@ -216,6 +220,10 @@ storageKey: 'availabilityTabsNavigation',
                                 <i class="fas fa-clock me-2"></i>
                                 Durée
                             </th>
+                            <th class="availability__table-header">
+                                <i class="fas fa-cogs me-2"></i>
+                                Actions
+                            </th>
                         </tr>
                     </thead>
 
@@ -281,7 +289,8 @@ storageKey: 'availabilityTabsNavigation',
                                     {% if duration.days > 0 %}
                                     {{ duration.days }} jour{{ duration.days > 1 ? 's' : '' }}
                                     {% else %}
-                                    {{ duration.h }}h{{ duration.i > 0 ? (' ' ~ duration.i ~ 'min') : '' }}
+                                    {% set totalHours = duration.h + (duration.i / 60) %}
+                                    {{ totalHours|number_format(1, ',', ' ') }}h
                                     {% endif %}
                                 </span>
                                 {% else %}
@@ -289,6 +298,26 @@ storageKey: 'availabilityTabsNavigation',
                                     -
                                 </span>
                                 {% endif %}
+                            </td>
+                            <td class="availability__table-cell availability__table-cell--actions"
+                                onclick="event.stopPropagation();">
+                                <div class="availability__actions">
+                                    <a href="{{ path('app_middle_availability_duplicate', {id: availability.id}) }}"
+                                        class="availability__action-btn availability__action-btn--duplicate"
+                                        title="Dupliquer cette disponibilité">
+                                        <i class="fas fa-copy"></i>
+                                    </a>
+                                    <a href="{{ path('app_middle_availability_show', {id: availability.id}) }}"
+                                        class="availability__action-btn availability__action-btn--view"
+                                        title="Voir les détails">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a href="{{ path('app_middle_availability_edit', {id: availability.id}) }}"
+                                        class="availability__action-btn availability__action-btn--edit"
+                                        title="Modifier">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                </div>
                             </td>
                         </tr>
                         {% endfor %}

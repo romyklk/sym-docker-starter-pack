@@ -5,6 +5,7 @@ app:
       add: "Ajouter || Disponibilité"
       manage: "Gestion || Disponibilités"
       edit: "Éditer || Disponibilité"
+      duplicate: "Dupliquer une disponibilité"
 
     common: 
       date: "Date"
@@ -67,6 +68,9 @@ app:
       subject: "Sujet"
       cancel_booking: "Annuler la réservation"
       booking_confirmed: "Réservation confirmée"
+      duplicate: "Dupliquer"
+      duplicate_title: "Dupliquer cette disponibilité"
+      search_help: "Essayez d'ajuster votre recherche ou filtre pour trouver ce que vous cherchez."
 
 
     tab_component:

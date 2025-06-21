@@ -3,6 +3,9 @@
 {% block title %}{{ 'availability.title'|trans }} - {{ user.firstName }} {{ user.lastName }}{% endblock %}
 
 {% block content %}
+<div class="row">
+    {{ include('layouts/_flash_messages.html.twig') }}
+</div>
 <div class="container-xl">
     <div class="page-header d-print-none">
         <div class="row align-items-center">

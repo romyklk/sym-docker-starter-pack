@@ -6,6 +6,7 @@ use App\Entity\Availability;
 use App\Entity\Entite;
 use App\Entity\User;
 use App\Repository\AvailabilityRepository;
+use App\Service\Availability\AvailabilityDuplicationService;
 use App\Service\FlashMessageService;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\QueryBuilder;
@@ -38,10 +39,10 @@ class AvailabilityManager extends BaseManager
      * Statuts disponibles pour le filtrage.
      */
     private const STATUS_FILTERS = [
-        'all' => 'Tous',
-        'active' => 'Actif',
-        'upcoming' => 'À venir',
-        'past' => 'Passé',
+        'all' => 'availability.state.all',
+        'active' => 'availability.state.active',
+        'upcoming' => 'availability.state.upcoming',
+        'past' => 'availability.state.past',
     ];
 
     public function __construct(
@@ -51,6 +52,7 @@ class AvailabilityManager extends BaseManager
         MessageBusInterface $messageBus,
         private readonly AvailabilityRepository $availabilityRepository,
         private readonly PaginatorInterface $paginator,
+        private readonly AvailabilityDuplicationService $duplicationService,
     ) {
         parent::__construct(
             $entityManager,
@@ -295,10 +297,7 @@ class AvailabilityManager extends BaseManager
      */
     public function getAvailabilities(?Entite $entite = null, array $filters = []): array
     {
-        // Correction: Utiliser createFilteredQueryBuilder au lieu de createCompleteQueryBuilder
-        $queryBuilder = $this->createFilteredQueryBuilder($entite, $filters);
-
-        return $queryBuilder->getQuery()->getResult();
+        return $this->availabilityRepository->findByFiltersArray($entite, $filters);
     }
 
     /**
@@ -344,5 +343,32 @@ class AvailabilityManager extends BaseManager
     public function getUserAvailabilities(User $user): array
     {
         return $this->availabilityRepository->findBy(['member' => $user], ['dateStart' => 'ASC']);
+    }
+
+    /**
+     * Duplique une availability sur plusieurs dates sélectionnées.
+     *
+     * @param Availability            $originalAvailability L'availability à dupliquer
+     * @param string                  $selectedDatesJson    JSON des dates sélectionnées
+     * @param bool                    $keepOriginalTimes    Garder les horaires originaux
+     * @param \DateTimeInterface|null $newStartTime         Nouvelle heure de début
+     * @param \DateTimeInterface|null $newEndTime           Nouvelle heure de fin
+     *
+     * @return array{success: int, errors: string[]} Résultat de la duplication avec succès et erreurs
+     */
+    public function duplicateAvailability(
+        Availability $originalAvailability,
+        string $selectedDatesJson,
+        bool $keepOriginalTimes = true,
+        ?\DateTimeInterface $newStartTime = null,
+        ?\DateTimeInterface $newEndTime = null,
+    ): array {
+        return $this->duplicationService->duplicate(
+            $originalAvailability,
+            $selectedDatesJson,
+            $keepOriginalTimes,
+            $newStartTime,
+            $newEndTime
+        );
     }
 }

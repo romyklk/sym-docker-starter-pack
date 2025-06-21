@@ -1,0 +1,204 @@
+availability:
+  # General actions
+  duplicate:
+    title: "Duplicate Availability"
+    subtitle: "Create new availabilities based on this availability"
+    button: "Duplicate Availabilities"
+    cancel: "Cancel"
+    submit: "Duplicate Availabilities"
+    back_to_list: "Back to list"
+    reference_model: "Reference Model"
+    
+  # Original information
+  original:
+    name_label: "Name"
+    start_date_label: "Start date"
+    end_date_label: "End date"
+    no_name: "No name"
+    not_defined: "Not defined"
+    
+  # Selection modes
+  selection_mode:
+    title: "Selection Mode"
+    description: "Choose how you want to select duplication dates"
+    manual:
+      label: "Manual Date Selection"
+      description: "Manually choose dates on the calendar"
+      title: "Manual Selection"
+      instruction: "Click on dates in the calendar"
+    recurrence:
+      label: "Automatic Recurrence"
+      description: "Automatically generate dates according to a recurrence"
+      title: "Automatic Recurrence"
+      instruction: "Define a repetition rule"
+      
+  # Manual selection
+  manual_selection:
+    title: "Date Selection"
+    calendar_title: "Interactive Calendar"
+    calendar_description: "Click on dates to select or deselect them"
+    instruction: "Click on calendar dates to select them"
+    selected_dates: "Selected Dates"
+    no_dates_selected: "No dates selected"
+    remove_date: "Remove this date"
+    
+  # Recurrence
+  recurrence:
+    title: "Recurrence Configuration"
+    description: "Define an automatic repetition rule"
+    type:
+      label: "Recurrence Type"
+      placeholder: "Choose a type"
+      weekly: "Every week"
+      biweekly: "Every 2 weeks"
+      monthly: "Every month"
+    day:
+      label: "Day of the week"
+      placeholder: "Choose a day"
+      monday: "Monday"
+      tuesday: "Tuesday"
+      wednesday: "Wednesday"
+      thursday: "Thursday"
+      friday: "Friday"
+      saturday: "Saturday"
+      sunday: "Sunday"
+    dates:
+      start_label: "Start date"
+      end_label: "End date"
+      
+  # Recurrence types (for enum)
+  recurrence_type:
+    weekly:
+      label: "Every week"
+      description: "Repeats every week on the same date"
+    biweekly:
+      label: "Every 2 weeks"
+      description: "Repeats every two weeks"
+    monthly:
+      label: "Every month"
+      description: "Repeats every month on the same weekday"
+      
+  # Days of the week (for enum)
+  weekday:
+    monday: "Monday"
+    tuesday: "Tuesday"
+    wednesday: "Wednesday"
+    thursday: "Thursday"
+    friday: "Friday"
+    saturday: "Saturday"
+    sunday: "Sunday"
+      
+  # Time configuration
+  time_configuration:
+    title: "Time Configuration"
+    description: "Define the times for new availabilities"
+    keep_original: "Keep original times"
+    change_times: "Change times"
+    new_start_time: "New start time"
+    new_end_time: "New end time"
+    
+  # Validation messages
+  validation:
+    select_dates: "Please select at least one date."
+    missing_fields: "Please fill in: %fields%"
+    recurrence_type_required: "recurrence type"
+    recurrence_day_required: "day of the week"
+    start_date_required: "start date"
+    end_date_required: "end date"
+    end_after_start: "End date must be after start date."
+    future_limit: "Dates cannot exceed %months% months in the future."
+    times_required: "Please fill in new start and end times."
+    end_time_after_start: "End time must be after start time."
+    
+  # Success and error messages
+  messages:
+    success: 
+      duplicated: "%count% availability(s) duplicated successfully."
+    error:
+      duplication_failed: "Error during duplication: %message%"
+      validation_failed: "Duplication data validation failed"
+      recurrence_failed: "Recurrence date generation failed: %reason%"
+      invalid_selection_mode: "Invalid selection mode"
+      invalid_recurrence_type: "Invalid recurrence type: %type%"
+      invalid_weekday: "Invalid weekday: %day%"
+      missing_recurrence_type: "Recurrence type is required"
+      missing_recurrence_day: "Day of the week is required"
+      missing_start_date: "Start date is required"
+      missing_end_date: "End date is required"
+      no_dates_selected: "No dates have been selected"
+      too_many_duplications: "You cannot duplicate more than 50 availabilities at once"
+      missing_original_dates: "The original availability must have start and end dates"
+      past_date_ignored: "Date %date% ignored: past dates are not allowed"
+      future_date_limit: "Date %date% ignored: maximum 6 months in the future"
+      duplicate_exists: "Date %date% ignored: an availability already exists at the same times"
+      
+  # Alert types
+  alerts:
+    success: "Success"
+    error: "Error"
+    warning: "Warning"
+    info: "Information"
+      
+  # Calendar
+  calendar:
+    prev_month: "Previous month"
+    next_month: "Next month"
+    today: "Today"
+    previous: "Previous"
+    next: "Next"
+    
+    # Month names
+    months:
+      january: "January"
+      february: "February"
+      march: "March"
+      april: "April"
+      may: "May"
+      june: "June"
+      july: "July"
+      august: "August"
+      september: "September"
+      october: "October"
+      november: "November"
+      december: "December"
+      
+    # Day names (short version)
+    days:
+      monday: "Mon"
+      tuesday: "Tue"
+      wednesday: "Wed"
+      thursday: "Thu"
+      friday: "Fri"
+      saturday: "Sat"
+      sunday: "Sun"
+      
+    # JavaScript messages
+    js_messages:
+      no_dates_selected: "No dates selected"
+      select_at_least_one: "Please select at least one date."
+    
+  # States
+  state:
+    all: "All"
+    active: "Active"
+    upcoming: "Upcoming"
+    past: "Past"
+    undefined: "Undefined"
+    
+  # Table
+  table:
+    duration: "Duration"
+    actions: "Actions"
+    
+  # Quota management
+  quota:
+    title: "Duplication Quota"
+    info: "Monthly quota: %used%/%max% used"
+    remaining: "You have %remaining% duplications remaining this month"
+    exhausted: "Quota exhausted! You have used all your %max% duplications this month."
+    exhausted_title: "Duplication quota exhausted"
+    exhausted_message: "You have reached the maximum limit of duplications for this month. You can no longer create new event duplications."
+    exhausted_info: "Your quota will automatically renew on the first day of next month."
+    limited: "Insufficient quota! You requested %requested% duplications but only have %allowed% remaining."
+    warning: "Warning: you only have %remaining% duplications left this month"
+  

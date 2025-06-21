@@ -24,6 +24,10 @@ activeTab: 'details',
 storageKey: 'availabilityTabsNavigation',
 }) }}
 
+<div class="row">
+    {{ include('layouts/_flash_messages.html.twig') }}
+</div>
+
 <div class="availability__show-container">
     <div class="availability__show-header" style="background-color: {{ availability.color }};">
         <div class="availability__show-title-container">
@@ -40,6 +44,12 @@ storageKey: 'availabilityTabsNavigation',
         <div class="availability__show-card-header">
             <h3 class="availability__show-card-title">{{ 'app.availability.common.details'|trans }}</h3>
             <div class="availability__show-card-actions">
+                <a href="{{ path('app_middle_availability_duplicate', {id: availability.id}) }}"
+                    class="availability__show-action-btn availability__show-action-btn-duplicate"
+                    title="Dupliquer cette disponibilité">
+                    <i class="fas fa-copy"></i>
+                </a>
+
                 {{ component('SuccessAlertModal', {
                 title: 'app.availability.edit.edit_modal.title'|trans,
                 message: 'app.availability.edit.edit_modal.message'|trans,
