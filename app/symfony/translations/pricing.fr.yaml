@@ -1,5 +1,7 @@
 pricing:
   title: "Tarification - Church Manager"
+  church_manager: "Church Manager"
+  email: "contact@churchmanager.fr"
   
   # Hero section
   hero:
@@ -8,7 +10,7 @@ pricing:
       first: "Des forfaits adaptés à"
       highlight: "chaque église"
     subtitle: "Choisissez le plan qui correspond le mieux aux besoins de votre communauté, sans frais cachés ni engagement contraignant."
-    scroll_button: "Découvrir nos forfaits"
+    scroll_button: "Bientôt disponible"
   
   # Toggle section
   toggle:
@@ -192,30 +194,34 @@ pricing:
   faq:
     title: "Questions fréquentes"
     subtitle: "Vous avez des questions ? Nous avons les réponses."
-    questions:
-      change_plan:
-        question: "Puis-je changer de forfait à tout moment ?"
-        answer: "Oui, vous pouvez passer à un forfait supérieur à tout moment. Si vous souhaitez passer à un forfait inférieur, le changement sera effectif à la fin de votre période de facturation en cours."
-      setup_fees:
-        question: "Y a-t-il des frais de configuration ?"
-        answer: "Non, il n'y a aucun frais de configuration. Vous ne payez que l'abonnement mensuel ou annuel pour le forfait que vous choisissez."
-      free_trial:
-        question: "Proposez-vous une période d'essai gratuite ?"
-        answer: "Oui, nous offrons une période d'essai gratuite de 14 jours pour tous nos forfaits. Aucune carte de crédit n'est requise pour commencer."
-      annual_billing:
-        question: "Comment fonctionne la facturation annuelle ?"
-        answer: "Avec la facturation annuelle, vous payez pour 12 mois à l'avance et bénéficiez d'une réduction de 20% par rapport au tarif mensuel. C'est comme obtenir 2 mois gratuits !"
-      cancel:
-        question: "Puis-je annuler mon abonnement à tout moment ?"
-        answer: "Oui, vous pouvez annuler votre abonnement à tout moment. Si vous annulez, vous aurez toujours accès à votre compte jusqu'à la fin de votre période de facturation en cours."
-      nonprofit:
-        question: "Proposez-vous des réductions pour les organisations à but non lucratif ?"
-        answer: "Oui, nous offrons des réductions spéciales pour les organisations à but non lucratif. Contactez notre équipe commerciale pour plus d'informations."
-  
+    featurs:
+      question: "Que permet concrètement "
+      answer: "centralise la gestion de votre église en un seul outil intelligent. Vous pouvez gérer vos membres avec un classement automatique par département, organiser vos cultes, suivre vos budgets et dépenses (avec attribution des responsables), programmer des rendez-vous en ligne avec les pasteurs, envoyer des notifications automatisées, et utiliser un calendrier intégré interactif. Chaque membre dispose de son espace personnel avec un accès ciblé à son département. Simple, structuré et pensé pour les besoins réels des églises."
+    data: 
+      question: "Qui peut voir nos données ?"
+      answer: "Seule votre église a accès à ses propres données, qui sont cryptées et sécurisées. Aucune autre organisation ni personne extérieure ne peut y accéder. À l’intérieur de votre église, chaque utilisateur voit uniquement ce que son rôle lui permet de voir. Les données sensibles (comme les budgets ou les finances) sont réservées aux administrateurs. Les membres, eux, accèdent uniquement à leur profil, aux programmes, et aux éléments qui les concernent directement."
+    tool: 
+      question: "Est-ce que l’outil est adapté à toutes les tailles d’église ?"
+      answer: "Oui. Que votre église compte 50 membres ou plus de 5000, "
+      answer_end: "s’adapte à votre structure. Nos fonctionnalités sont pensées pour rester simples, efficaces et évolutives, quelle que soit la taille de votre assemblée. Nos formules d’abonnement sont ajustées pour convenir à tous les profils d’églises — les détails sur nos différentes formules d'abonnement seront dévoilés très bientôt."
+    demo: 
+      question: "Comment accéder à la démo ?"
+      answer: "Il vous suffit de vous inscrire via le formulaire sur notre site en laissant votre adresse e-mail. La démo est 100% gratuite et se fait sur demande. Une fois inscrit(e), notre équipe vous contactera pour planifier une démonstration personnalisée avec un accompagnement personnalisé"
+    contact: 
+      question: "Comment contacter l’équipe en cas de souci ?"
+      answer: "Pour l’instant, notre équipe est très réactive par e-mail à l’adresse : "
+      answer_end: "Vous pouvez aussi nous joindre via nos réseaux sociaux, où nous sommes également très actifs. Très bientôt, un numéro de téléphone français et une adresse postale officielle seront disponibles pour vous offrir encore plus de moyens de nous contacter."
+    vision: 
+      question: "Quelle est votre vision ?"
+      answer: "Notre ambition est de créer un outil complet et intégré, à l’image d’un Google ou Microsoft, mais spécialement conçu pour les églises. Un écosystème de logiciels qui communiquent entre eux pour simplifier la gestion d’église, avec l’intégration future de l’intelligence artificielle et de nombreuses fonctionnalités innovantes. Après la première version, nous souhaitons révolutionner la manière dont les églises travaillent en numérisant et automatisant leur gestion administrative à l’échelle internationale, tout en restant accessibles, flexibles et à l’écoute des besoins des communautés."
+    church:
+      question: "Les églises avec plusieurs extensions peuvent-elles communiquer entre elles ?"
+      answer: "Oui, dans une prochaine mise à jour, l’église principale pourra connecter ses sous-églises directement via son tableau de bord. En un clic, elle aura accès aux activités et données de ses extensions, selon les droits d’accès définis par chaque église. Cette fonctionnalité, ainsi que bien d’autres, seront déployées progressivement pour faciliter la gestion multi-sites."
+
   # CTA section
   cta:
     title: "Prêt à transformer la gestion de votre église ?"
-    subtitle: "Rejoignez plus de 500 églises qui utilisent déjà Church Manager pour simplifier leur administration."
+    subtitle: "Soyez parmi les églises pionnières de cette révolution numérique. Demain, vous direz : ‘Nous étions là dès le début.’"
     button:
       trial: "Essai gratuit de 30 jours"
       contact: "Contactez-nous"
