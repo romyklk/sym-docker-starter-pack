@@ -29,13 +29,13 @@ class AvailabilityRepository extends ServiceEntityRepository
     public function findByAdminAndPeriod(User $admin, \DateTimeInterface $start, \DateTimeInterface $end): array
     {
         return $this->createQueryBuilder(self::ALIAS)
-            ->where(self::ALIAS.'.admin = :admin')
-            ->andWhere(self::ALIAS.'.startAt >= :start')
-            ->andWhere(self::ALIAS.'.endAt <= :end')
+            ->where(self::ALIAS . '.admin = :admin')
+            ->andWhere(self::ALIAS . '.startAt >= :start')
+            ->andWhere(self::ALIAS . '.endAt <= :end')
             ->setParameter('admin', $admin)
             ->setParameter('start', $start)
             ->setParameter('end', $end)
-            ->orderBy(self::ALIAS.'.startAt', 'ASC')
+            ->orderBy(self::ALIAS . '.startAt', 'ASC')
             ->getQuery()
             ->getResult();
     }
@@ -53,12 +53,12 @@ class AvailabilityRepository extends ServiceEntityRepository
         $end = (new \DateTimeImmutable($date->format('Y-m-d')))->setTime(23, 59);
 
         return $this->createQueryBuilder(self::ALIAS)
-            ->where(self::ALIAS.'.admin = :admin')
-            ->andWhere(self::ALIAS.'.startAt BETWEEN :start AND :end')
+            ->where(self::ALIAS . '.admin = :admin')
+            ->andWhere(self::ALIAS . '.startAt BETWEEN :start AND :end')
             ->setParameter('admin', $admin)
             ->setParameter('start', $start)
             ->setParameter('end', $end)
-            ->orderBy(self::ALIAS.'.startAt', 'ASC')
+            ->orderBy(self::ALIAS . '.startAt', 'ASC')
             ->getQuery()
             ->getResult();
     }
@@ -72,9 +72,9 @@ class AvailabilityRepository extends ServiceEntityRepository
         $end = (new \DateTimeImmutable($day->format('Y-m-d')))->setTime(23, 59);
 
         return $this->createQueryBuilder(self::ALIAS)
-            ->select('COUNT('.self::ALIAS.'.id)')
-            ->where(self::ALIAS.'.admin = :admin')
-            ->andWhere(self::ALIAS.'.startAt BETWEEN :start AND :end')
+            ->select('COUNT(' . self::ALIAS . '.id)')
+            ->where(self::ALIAS . '.admin = :admin')
+            ->andWhere(self::ALIAS . '.startAt BETWEEN :start AND :end')
             ->setParameter('admin', $admin)
             ->setParameter('start', $start)
             ->setParameter('end', $end)
@@ -104,18 +104,18 @@ class AvailabilityRepository extends ServiceEntityRepository
         ?string $meetingId = null,
     ): QueryBuilder {
         $queryBuilder = $this->createQueryBuilder(self::ALIAS)
-            ->where(self::ALIAS.'.entite = :entite')
+            ->where(self::ALIAS . '.entite = :entite')
             ->setParameter('entite', $entite);
 
         if ($searchTerm) {
             $queryBuilder
-                ->andWhere(self::ALIAS.'.name LIKE :search OR '.self::ALIAS.'.description LIKE :search')
-                ->setParameter('search', '%'.$searchTerm.'%');
+                ->andWhere(self::ALIAS . '.name LIKE :search OR ' . self::ALIAS . '.description LIKE :search')
+                ->setParameter('search', '%' . $searchTerm . '%');
         }
 
         if ($meetingId) {
             $queryBuilder
-                ->andWhere(self::ALIAS.'.meeting = :meetingId')
+                ->andWhere(self::ALIAS . '.meeting = :meetingId')
                 ->setParameter('meetingId', $meetingId);
         }
 
@@ -129,16 +129,16 @@ class AvailabilityRepository extends ServiceEntityRepository
     {
         // Tri par défaut sur created_at DESC si aucun tri n'est spécifié
         if (!$sortField) {
-            return $queryBuilder->orderBy(self::ALIAS.'.createdAt', 'DESC');
+            return $queryBuilder->orderBy(self::ALIAS . '.createdAt', 'DESC');
         }
 
         // Mapping des champs de tri disponibles
         $sortMapping = [
-            'name' => self::ALIAS.'.name',
-            'dateStart' => self::ALIAS.'.dateStart',
-            'dateEnd' => self::ALIAS.'.dateEnd',
-            'maxMeeting' => self::ALIAS.'.maxMeeting',
-            'created' => self::ALIAS.'.createdAt',
+            'name' => self::ALIAS . '.name',
+            'dateStart' => self::ALIAS . '.dateStart',
+            'dateEnd' => self::ALIAS . '.dateEnd',
+            'maxMeeting' => self::ALIAS . '.maxMeeting',
+            'created' => self::ALIAS . '.createdAt',
             'member' => 'CASE WHEN m.firstName IS NULL THEN \'\' ELSE CONCAT(m.firstName, \' \', m.lastName) END',
         ];
 
@@ -146,14 +146,14 @@ class AvailabilityRepository extends ServiceEntityRepository
         if (isset($sortMapping[$sortField])) {
             // Si le champ est membre, on doit faire un left join
             if ('member' === $sortField && !$queryBuilder->getDQLPart('join')) {
-                $queryBuilder->leftJoin(self::ALIAS.'.member', 'm');
+                $queryBuilder->leftJoin(self::ALIAS . '.member', 'm');
             }
 
             $direction = in_array(strtoupper($sortDirection), ['ASC', 'DESC']) ? strtoupper($sortDirection) : 'ASC';
             $queryBuilder->orderBy($sortMapping[$sortField], $direction);
         } else {
             // Tri par défaut
-            $queryBuilder->orderBy(self::ALIAS.'.createdAt', 'DESC');
+            $queryBuilder->orderBy(self::ALIAS . '.createdAt', 'DESC');
         }
 
         return $queryBuilder;
@@ -191,9 +191,91 @@ class AvailabilityRepository extends ServiceEntityRepository
 
         if ($search) {
             $qb->andWhere('a.name LIKE :search OR a.description LIKE :search')
-                ->setParameter('search', '%'.$search.'%');
+                ->setParameter('search', '%' . $search . '%');
         }
 
         return $qb;
+    }
+
+    /**
+     * Vérifie s'il existe une availability conflictuelle.
+     */
+    public function findConflictingAvailability(
+        Availability $originalAvailability,
+        \DateTimeImmutable $newDateStart,
+        \DateTimeImmutable $newDateEnd,
+    ): ?Availability {
+        return $this->createQueryBuilder('a')
+            ->where('a.entite = :entite')
+            ->andWhere('a.member = :member')
+            ->andWhere('a.dateStart = :dateStart')
+            ->andWhere('a.dateEnd = :dateEnd')
+            ->andWhere('a.id != :originalId') // Exclure l'availability originale elle-même
+            ->setParameter('entite', $originalAvailability->getEntite())
+            ->setParameter('member', $originalAvailability->getMember())
+            ->setParameter('dateStart', $newDateStart)
+            ->setParameter('dateEnd', $newDateEnd)
+            ->setParameter('originalId', $originalAvailability->getId())
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
+
+    /**
+     * Trouve les availabilities selon des filtres avec un QueryBuilder personnalisé.
+     *
+     * @param Entite|null          $entite  Entité à filtrer
+     * @param array<string, mixed> $filters Filtres à appliquer
+     *
+     * @return array<int, Availability> Liste des availabilities
+     */
+    public function findByFiltersArray(?Entite $entite = null, array $filters = []): array
+    {
+        $queryBuilder = $this->createQueryBuilder('a');
+
+        // Filtrage par entité
+        if (null !== $entite) {
+            $queryBuilder->andWhere('a.entite = :entite')
+                ->setParameter('entite', $entite);
+        }
+
+        // Filtrage par statut
+        if (!empty($filters['status']) && 'all' !== $filters['status']) {
+            $now = new \DateTimeImmutable();
+            switch ($filters['status']) {
+                case 'active':
+                    $queryBuilder->andWhere('a.dateStart <= :now')
+                        ->andWhere('a.dateEnd >= :now')
+                        ->setParameter('now', $now);
+                    break;
+                case 'upcoming':
+                    $queryBuilder->andWhere('a.dateStart > :now')
+                        ->setParameter('now', $now);
+                    break;
+                case 'past':
+                    $queryBuilder->andWhere('a.dateEnd < :now')
+                        ->setParameter('now', $now);
+                    break;
+            }
+        }
+
+        // Filtrage par recherche
+        if (!empty($filters['search'])) {
+            $queryBuilder->andWhere('a.name LIKE :search')
+                ->setParameter('search', '%' . $filters['search'] . '%');
+        }
+
+        // Filtrage par date de début
+        if (!empty($filters['dateStart'])) {
+            $queryBuilder->andWhere('a.dateStart >= :dateStart')
+                ->setParameter('dateStart', $filters['dateStart']);
+        }
+
+        // Filtrage par date de fin
+        if (!empty($filters['dateEnd'])) {
+            $queryBuilder->andWhere('a.dateEnd <= :dateEnd')
+                ->setParameter('dateEnd', $filters['dateEnd']);
+        }
+
+        return $queryBuilder->getQuery()->getResult();
     }
 }

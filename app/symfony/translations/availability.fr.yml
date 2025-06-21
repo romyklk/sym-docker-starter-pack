@@ -147,6 +147,36 @@ availability:
     previous: "Précédent"
     next: "Suivant"
     
+    # Noms des mois
+    months:
+      january: "Janvier"
+      february: "Février"
+      march: "Mars"
+      april: "Avril"
+      may: "Mai"
+      june: "Juin"
+      july: "Juillet"
+      august: "Août"
+      september: "Septembre"
+      october: "Octobre"
+      november: "Novembre"
+      december: "Décembre"
+      
+    # Noms des jours (version courte)
+    days:
+      monday: "Lun"
+      tuesday: "Mar"
+      wednesday: "Mer"
+      thursday: "Jeu"
+      friday: "Ven"
+      saturday: "Sam"
+      sunday: "Dim"
+      
+    # Messages JavaScript
+    js_messages:
+      no_dates_selected: "Aucune date sélectionnée"
+      select_at_least_one: "Veuillez sélectionner au moins une date."
+    
   # États
   state:
     all: "Tous"

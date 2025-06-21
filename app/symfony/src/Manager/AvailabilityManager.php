@@ -9,6 +9,7 @@ use App\Repository\AvailabilityRepository;
 use App\Service\FlashMessageService;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\QueryBuilder;
+use App\Service\Availability\AvailabilityDuplicationService;
 use Knp\Component\Pager\Pagination\PaginationInterface;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Component\HttpFoundation\Request;
@@ -44,13 +45,6 @@ class AvailabilityManager extends BaseManager
         'past' => 'availability.state.past',
     ];
 
-    /**
-     * Constantes pour les limites de sécurité et optimisations.
-     */
-    private const MAX_DUPLICATIONS_PER_REQUEST = 50;
-    private const MAX_FUTURE_MONTHS = 6;
-    private const BATCH_SIZE = 20;
-
     public function __construct(
         EntityManagerInterface $entityManager,
         TranslatorInterface $translator,
@@ -58,6 +52,7 @@ class AvailabilityManager extends BaseManager
         MessageBusInterface $messageBus,
         private readonly AvailabilityRepository $availabilityRepository,
         private readonly PaginatorInterface $paginator,
+        private readonly AvailabilityDuplicationService $duplicationService,
     ) {
         parent::__construct(
             $entityManager,
@@ -302,10 +297,7 @@ class AvailabilityManager extends BaseManager
      */
     public function getAvailabilities(?Entite $entite = null, array $filters = []): array
     {
-        // Correction: Utiliser createFilteredQueryBuilder au lieu de createCompleteQueryBuilder
-        $queryBuilder = $this->createFilteredQueryBuilder($entite, $filters);
-
-        return $queryBuilder->getQuery()->getResult();
+        return $this->availabilityRepository->findByFiltersArray($entite, $filters);
     }
 
     /**
@@ -359,8 +351,8 @@ class AvailabilityManager extends BaseManager
      * @param Availability            $originalAvailability L'availability à dupliquer
      * @param string                  $selectedDatesJson    JSON des dates sélectionnées
      * @param bool                    $keepOriginalTimes    Garder les horaires originaux
-     * @param \DateTimeInterface|null $newStartTime         Nouvelle heure de début
-     * @param \DateTimeInterface|null $newEndTime           Nouvelle heure de fin
+     * @param DateTimeInterface|null $newStartTime         Nouvelle heure de début
+     * @param DateTimeInterface|null $newEndTime           Nouvelle heure de fin
      *
      * @return array{success: int, errors: string[]} Résultat de la duplication avec succès et erreurs
      */
@@ -368,381 +360,15 @@ class AvailabilityManager extends BaseManager
         Availability $originalAvailability,
         string $selectedDatesJson,
         bool $keepOriginalTimes = true,
-        ?\DateTimeInterface $newStartTime = null,
-        ?\DateTimeInterface $newEndTime = null,
+        ?DateTimeInterface $newStartTime = null,
+        ?DateTimeInterface $newEndTime = null,
     ): array {
-        $result = [
-            'success' => 0,
-            'errors' => [],
-        ];
-
-        try {
-            // Décoder les dates sélectionnées
-            $selectedDates = json_decode($selectedDatesJson, true);
-            if (!is_array($selectedDates)) {
-                throw new \InvalidArgumentException('Format de dates invalide');
-            }
-
-            // Valider les limites de duplication
-            $validationErrors = $this->validateDuplicationLimits($selectedDates);
-            if (!empty($validationErrors)) {
-                $result['errors'] = array_merge($result['errors'], $validationErrors);
-
-                return $result;
-            }
-
-            // Obtenir les horaires originaux
-            $originalStart = $originalAvailability->getDateStart();
-            $originalEnd = $originalAvailability->getDateEnd();
-
-            if (!$originalStart || !$originalEnd) {
-                throw new \InvalidArgumentException($this->translator->trans('availability.messages.error.missing_original_dates', [], 'availability'));
-            }
-
-            // Préparer les plages de dates
-            $dateRanges = $this->prepareDateRanges(
-                $selectedDates,
-                $originalStart,
-                $originalEnd,
-                $keepOriginalTimes,
-                $newStartTime,
-                $newEndTime
-            );
-
-            // Vérifier les disponibilités conflictuelles
-            $conflictingDates = $this->getConflictingAvailabilities($originalAvailability, $dateRanges);
-
-            // Traiter la duplication par chunks
-            $result = $this->processDuplicationInChunks($originalAvailability, $dateRanges, $conflictingDates);
-        } catch (\Exception $e) {
-            $result['errors'][] = $e->getMessage();
-        }
-
-        return $result;
-    }
-
-    /**
-     * Valide les limites de sécurité pour la duplication.
-     *
-     * @param array<string> $selectedDates
-     *
-     * @return array<string> Liste des erreurs de validation
-     */
-    private function validateDuplicationLimits(array $selectedDates): array
-    {
-        $errors = [];
-
-        // Limite du nombre de duplications
-        if (count($selectedDates) > self::MAX_DUPLICATIONS_PER_REQUEST) {
-            $errors[] = $this->translator->trans(
-                'availability.messages.error.too_many_duplications',
-                ['%max%' => self::MAX_DUPLICATIONS_PER_REQUEST],
-                'availability'
-            );
-        }
-
-        // Vérification des dates trop éloignées
-        $maxDate = new \DateTimeImmutable('+'.self::MAX_FUTURE_MONTHS.' months');
-        $today = new \DateTimeImmutable('today');
-
-        foreach ($selectedDates as $dateString) {
-            try {
-                $date = new \DateTimeImmutable($dateString);
-
-                // Vérifier que la date n'est pas dans le passé
-                if ($date < $today) {
-                    $errors[] = $this->translator->trans(
-                        'availability.messages.error.past_date_not_allowed',
-                        ['%date%' => $date->format('d/m/Y')],
-                        'availability'
-                    );
-                }
-
-                // Vérifier que la date n'est pas trop loin (max 6 mois)
-                if ($date > $maxDate) {
-                    $errors[] = $this->translator->trans(
-                        'availability.messages.error.future_date_limit',
-                        ['%date%' => $date->format('d/m/Y'), '%months%' => self::MAX_FUTURE_MONTHS],
-                        'availability'
-                    );
-                    break; // Arrêter après la première date trop loin
-                }
-            } catch (\Exception $e) {
-                $errors[] = $this->translator->trans(
-                    'availability.messages.error.invalid_date_format',
-                    ['%date%' => $dateString],
-                    'availability'
-                );
-            }
-        }
-
-        return $errors;
-    }
-
-    /**
-     * Prépare les plages de dates avec les heures calculées.
-     *
-     * @param array<string> $selectedDates
-     *
-     * @return array<array{dateString: string, start: \DateTimeImmutable, end: \DateTimeImmutable}>
-     */
-    private function prepareDateRanges(
-        array $selectedDates,
-        \DateTimeInterface $originalStart,
-        \DateTimeInterface $originalEnd,
-        bool $keepOriginalTimes,
-        ?\DateTimeInterface $newStartTime = null,
-        ?\DateTimeInterface $newEndTime = null,
-    ): array {
-        $dateRanges = [];
-
-        foreach ($selectedDates as $dateString) {
-            try {
-                $targetDate = new \DateTimeImmutable($dateString);
-
-                // Calculer les nouvelles dates/heures
-                if ($keepOriginalTimes) {
-                    $newDateStart = $targetDate->setTime(
-                        (int) $originalStart->format('H'),
-                        (int) $originalStart->format('i'),
-                        (int) $originalStart->format('s')
-                    );
-                    $newDateEnd = $targetDate->setTime(
-                        (int) $originalEnd->format('H'),
-                        (int) $originalEnd->format('i'),
-                        (int) $originalEnd->format('s')
-                    );
-                } else {
-                    if (!$newStartTime || !$newEndTime) {
-                        continue; // Skip cette date si les heures ne sont pas définies
-                    }
-
-                    $newDateStart = $targetDate->setTime(
-                        (int) $newStartTime->format('H'),
-                        (int) $newStartTime->format('i'),
-                        0
-                    );
-                    $newDateEnd = $targetDate->setTime(
-                        (int) $newEndTime->format('H'),
-                        (int) $newEndTime->format('i'),
-                        0
-                    );
-                }
-
-                $dateRanges[] = [
-                    'dateString' => $dateString,
-                    'start' => $newDateStart,
-                    'end' => $newDateEnd,
-                ];
-            } catch (\Exception $e) {
-                // Log l'erreur mais continue avec les autres dates
-                continue;
-            }
-        }
-
-        return $dateRanges;
-    }
-
-    /**
-     * Récupère toutes les availabilities conflictuelles en une seule requête (FIX N+1).
-     *
-     * @param array<array{dateString: string, start: \DateTimeImmutable, end: \DateTimeImmutable}> $dateRanges
-     *
-     * @return array<string> Liste des dates en conflit
-     */
-    private function getConflictingAvailabilities(Availability $originalAvailability, array $dateRanges): array
-    {
-        if (empty($dateRanges)) {
-            return [];
-        }
-
-        $qb = $this->availabilityRepository->createQueryBuilder('a');
-
-        // Construire les conditions OR pour toutes les dates
-        $orConditions = [];
-        foreach ($dateRanges as $i => $range) {
-            $orConditions[] = $qb->expr()->andX(
-                $qb->expr()->eq('a.dateStart', ":start_{$i}"),
-                $qb->expr()->eq('a.dateEnd', ":end_{$i}")
-            );
-            $qb->setParameter("start_{$i}", $range['start']);
-            $qb->setParameter("end_{$i}", $range['end']);
-        }
-
-        $conflictingAvailabilities = $qb
-            ->where($qb->expr()->orX(...$orConditions))
-            ->andWhere('a.entite = :entite')
-            ->andWhere('a.member = :member')
-            ->andWhere('a.id != :originalId')  // EXCLURE l'availability originale
-            ->setParameter('entite', $originalAvailability->getEntite())
-            ->setParameter('member', $originalAvailability->getMember())
-            ->setParameter('originalId', $originalAvailability->getId())
-            ->getQuery()
-            ->getResult();
-
-        // Extraire les dates en conflit avec une vérification plus robuste
-        $conflictingDates = [];
-        foreach ($conflictingAvailabilities as $conflicting) {
-            foreach ($dateRanges as $range) {
-                // Comparaison précise des timestamps
-                if (
-                    $conflicting->getDateStart()->getTimestamp() === $range['start']->getTimestamp()
-                    && $conflicting->getDateEnd()->getTimestamp() === $range['end']->getTimestamp()
-                ) {
-                    $conflictingDates[] = $range['dateString'];
-                    break;
-                }
-            }
-        }
-
-        return $conflictingDates;
-    }
-
-    /**
-     * Traite la duplication par chunks pour éviter les transactions trop longues.
-     *
-     * @param array<array{dateString: string, start: \DateTimeImmutable, end: \DateTimeImmutable}> $dateRanges
-     * @param array<string>                                                                        $conflictingDates
-     *
-     * @return array{success: int, errors: string[]}
-     */
-    private function processDuplicationInChunks(
-        Availability $originalAvailability,
-        array $dateRanges,
-        array $conflictingDates,
-    ): array {
-        $result = ['success' => 0, 'errors' => []];
-
-        // Ajouter les erreurs pour les dates en conflit
-        foreach ($conflictingDates as $conflictDate) {
-            $result['errors'][] = $this->translator->trans(
-                'availability.messages.error.duplicate_exists',
-                ['%date%' => (new \DateTimeImmutable($conflictDate))->format('d/m/Y')],
-                'availability'
-            );
-        }
-
-        // Filtrer les dates valides (sans conflit)
-        $validDateRanges = array_filter($dateRanges, function ($range) use ($conflictingDates) {
-            return !in_array($range['dateString'], $conflictingDates);
-        });
-
-        // Si aucune date valide, retourner le résultat avec les erreurs
-        if (empty($validDateRanges)) {
-            return $result;
-        }
-
-        // Traiter par chunks
-        $chunks = array_chunk($validDateRanges, self::BATCH_SIZE);
-
-        foreach ($chunks as $chunk) {
-            $this->entityManager->beginTransaction();
-            try {
-                foreach ($chunk as $range) {
-                    // VÉRIFICATION 1 : Empêcher la duplication aux mêmes date/heure que l'originale
-                    if (
-                        $range['start']->getTimestamp() === $originalAvailability->getDateStart()->getTimestamp()
-                        && $range['end']->getTimestamp() === $originalAvailability->getDateEnd()->getTimestamp()
-                    ) {
-                        $result['errors'][] = $this->translator->trans(
-                            'availability.messages.error.same_as_original',
-                            ['%date%' => $range['start']->format('d/m/Y à H:i')],
-                            'availability'
-                        );
-                        continue;
-                    }
-
-                    // VÉRIFICATION 2 : Vérifier les conflits avec d'autres availabilities
-                    $hasConflict = $this->hasConflictingAvailability($originalAvailability, $range['start'], $range['end']);
-
-                    // DEBUG: Log pour comprendre le problème
-                    error_log(sprintf(
-                        'DEBUG: Vérification conflit pour %s - %s | Original: %s - %s | Conflit: %s',
-                        $range['start']->format('Y-m-d H:i:s'),
-                        $range['end']->format('Y-m-d H:i:s'),
-                        $originalAvailability->getDateStart()->format('Y-m-d H:i:s'),
-                        $originalAvailability->getDateEnd()->format('Y-m-d H:i:s'),
-                        $hasConflict ? 'OUI' : 'NON'
-                    ));
-
-                    if ($hasConflict) {
-                        $result['errors'][] = $this->translator->trans(
-                            'availability.messages.error.duplicate_exists',
-                            ['%date%' => $range['start']->format('d/m/Y')],
-                            'availability'
-                        );
-                        continue;
-                    }
-
-                    $newAvailability = $this->cloneAvailability(
-                        $originalAvailability,
-                        $range['start'],
-                        $range['end']
-                    );
-                    $this->entityManager->persist($newAvailability);
-                    ++$result['success'];
-                }
-
-                $this->entityManager->flush();
-                $this->entityManager->commit();
-            } catch (\Exception $e) {
-                $this->entityManager->rollback();
-                $result['errors'][] = sprintf(
-                    'Erreur lors du traitement du chunk: %s',
-                    $e->getMessage()
-                );
-            }
-        }
-
-        return $result;
-    }
-
-    /**
-     * Vérifie s'il existe une availability conflictuelle.
-     */
-    private function hasConflictingAvailability(
-        Availability $originalAvailability,
-        \DateTimeImmutable $newDateStart,
-        \DateTimeImmutable $newDateEnd,
-    ): bool {
-        return null !== $this->availabilityRepository->createQueryBuilder('a')
-            ->where('a.entite = :entite')
-            ->andWhere('a.member = :member')
-            ->andWhere('a.dateStart = :dateStart')
-            ->andWhere('a.dateEnd = :dateEnd')
-            ->andWhere('a.id != :originalId')  // EXCLURE l'availability originale
-            ->setParameter('entite', $originalAvailability->getEntite())
-            ->setParameter('member', $originalAvailability->getMember())
-            ->setParameter('dateStart', $newDateStart)
-            ->setParameter('dateEnd', $newDateEnd)
-            ->setParameter('originalId', $originalAvailability->getId())
-            ->getQuery()
-            ->getOneOrNullResult();
-    }
-
-    /**
-     * Clone une availability avec de nouvelles dates.
-     */
-    private function cloneAvailability(
-        Availability $original,
-        \DateTimeImmutable $newDateStart,
-        \DateTimeImmutable $newDateEnd,
-    ): Availability {
-        $clone = new Availability();
-
-        // Copier tous les champs sauf les dates
-        $clone->setName($original->getName());
-        $clone->setColor($original->getColor());
-        $clone->setMaxMeeting($original->getMaxMeeting());
-        $clone->setDescription($original->getDescription());
-        $clone->setEntite($original->getEntite());
-        $clone->setCreatedBy($original->getCreatedBy());
-        $clone->setMember($original->getMember());
-
-        // Définir les nouvelles dates
-        $clone->setDateStart($newDateStart);
-        $clone->setDateEnd($newDateEnd);
-
-        return $clone;
+        return $this->duplicationService->duplicate(
+            $originalAvailability,
+            $selectedDatesJson,
+            $keepOriginalTimes,
+            $newStartTime,
+            $newEndTime
+        );
     }
 }

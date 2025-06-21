@@ -19,7 +19,8 @@ class DuplicateOrchestratorService
         private readonly RecurrenceGeneratorInterface $recurrenceGenerator,
         private readonly AvailabilityManager $availabilityManager,
         private readonly TranslatorInterface $translator,
-    ) {}
+    ) {
+    }
 
     /**
      * Orchestre le processus complet de duplication.
@@ -82,6 +83,7 @@ class DuplicateOrchestratorService
 
         try {
             $selectedDatesArray = $this->getSelectedDatesArray($formData);
+
             return count($selectedDatesArray);
         } catch (\Exception $e) {
             return 0; // En cas d'erreur, aucune duplication estimée
@@ -92,6 +94,7 @@ class DuplicateOrchestratorService
      * Valide les données du formulaire avant traitement.
      *
      * @param array<string, mixed> $formData
+     *
      * @return array<string> Tableau des erreurs de validation
      */
     private function validateFormData(array $formData): array
@@ -101,18 +104,20 @@ class DuplicateOrchestratorService
         $selectionMode = $formData['selectionMode'] ?? null;
         if (empty($selectionMode)) {
             $errors[] = $this->translator->trans('availability.messages.error.invalid_selection_mode', [], 'availability');
+
             return $errors; // Pas la peine de continuer si le mode n'est pas défini
         }
 
         if ('recurrence' === $selectionMode) {
             // Validation du type de récurrence
-            if (empty($formData['recurrenceType']) || $formData['recurrenceType'] === '' || $formData['recurrenceType'] === null) {
+            $recurrenceType = $formData['recurrenceType'] ?? null;
+            if (empty($recurrenceType)) {
                 $errors[] = $this->translator->trans('availability.messages.error.missing_recurrence_type', [], 'availability');
             }
 
             // Validation du jour de la semaine - vérifier que c'est un entier valide (0-6)
             $recurrenceDay = $formData['recurrenceDay'] ?? null;
-            if ($recurrenceDay === null || $recurrenceDay === '' || !is_numeric($recurrenceDay) || $recurrenceDay < 0 || $recurrenceDay > 6) {
+            if (null === $recurrenceDay || '' === $recurrenceDay || !is_numeric($recurrenceDay) || $recurrenceDay < 0 || $recurrenceDay > 6) {
                 $errors[] = $this->translator->trans('availability.messages.error.missing_recurrence_day', [], 'availability');
             }
 
@@ -165,6 +170,8 @@ class DuplicateOrchestratorService
 
     /**
      * Prépare les dates sélectionnées selon le mode choisi.
+     *
+     * @param array<string, mixed> $formData
      */
     private function prepareSelectedDates(array $formData): string
     {
@@ -174,6 +181,7 @@ class DuplicateOrchestratorService
 
         if ('recurrence' === $formData['selectionMode']) {
             $dates = $this->getSelectedDatesArray($formData);
+
             return json_encode($dates);
         }
 

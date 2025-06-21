@@ -147,6 +147,36 @@ availability:
     previous: "Previous"
     next: "Next"
     
+    # Month names
+    months:
+      january: "January"
+      february: "February"
+      march: "March"
+      april: "April"
+      may: "May"
+      june: "June"
+      july: "July"
+      august: "August"
+      september: "September"
+      october: "October"
+      november: "November"
+      december: "December"
+      
+    # Day names (short version)
+    days:
+      monday: "Mon"
+      tuesday: "Tue"
+      wednesday: "Wed"
+      thursday: "Thu"
+      friday: "Fri"
+      saturday: "Sat"
+      sunday: "Sun"
+      
+    # JavaScript messages
+    js_messages:
+      no_dates_selected: "No dates selected"
+      select_at_least_one: "Please select at least one date."
+    
   # States
   state:
     all: "All"

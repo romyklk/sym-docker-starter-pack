@@ -37,7 +37,8 @@ final class AvailabilityController extends AbstractController
         private readonly DuplicateOrchestratorService $duplicateOrchestrator,
         private readonly QuotaManagerService $quotaManager,
         private readonly TranslatorInterface $translator,
-    ) {}
+    ) {
+    }
 
     private function getAccessLevel(AccessVoter $accessVoter): string
     {
@@ -90,7 +91,7 @@ final class AvailabilityController extends AbstractController
             $page,
             self::ITEMS_PER_PAGE,
             [
-                'defaultSortFieldName' => 'a.' . ($filters['sort'] ?? 'dateStart'),
+                'defaultSortFieldName' => 'a.'.($filters['sort'] ?? 'dateStart'),
                 'defaultSortDirection' => strtoupper($filters['direction'] ?? 'desc'),
                 'sortDirectionParameterName' => 'direction',
                 'sortFieldParameterName' => 'sort',
@@ -210,7 +211,7 @@ final class AvailabilityController extends AbstractController
             throw $this->createAccessDeniedException($this->translator->trans('app.error.access_denied', [], 'messages'));
         }
 
-        if ($this->isCsrfTokenValid('delete' . $availability->getId(), $request->request->get('_token'))) {
+        if ($this->isCsrfTokenValid('delete'.$availability->getId(), $request->request->get('_token'))) {
             $this->availabilityManager->delete($availability);
         }
 
@@ -320,7 +321,6 @@ final class AvailabilityController extends AbstractController
                             'canDuplicate' => false,
                         ]);
                     } else {
-                        // ARRÊTER ICI : ne pas faire de duplication partielle pour éviter la confusion
                         $this->addFlash('error', $this->translator->trans(
                             'availability.quota.limited',
                             ['%requested%' => $estimatedDuplications, '%allowed%' => $maxDuplicatable],
@@ -369,6 +369,9 @@ final class AvailabilityController extends AbstractController
      */
     private function handleDuplicationResult(DuplicationResult $result, Availability $availability, FormInterface $form): ?Response
     {
+        $entite = $availability->getEntite();
+        $quotaInfo = $this->quotaManager->getQuotaInfo($entite);
+
         // Gestion des erreurs de validation
         if (!empty($result->getValidationErrors())) {
             foreach ($result->getValidationErrors() as $error) {
@@ -378,17 +381,9 @@ final class AvailabilityController extends AbstractController
             return $this->render('middle/availability/duplicate.html.twig', [
                 'availability' => $availability,
                 'form' => $form,
+                'quotaInfo' => $quotaInfo,
+                'canDuplicate' => $quotaInfo['remaining'] > 0,
             ]);
-        }
-
-        // Gestion des messages de succès
-        if ($result->getSuccessCount() > 0) {
-            $message = $this->translator->trans(
-                'availability.messages.success.duplicated',
-                ['%count%' => $result->getSuccessCount()],
-                'availability'
-            );
-            $this->addFlash('success', $message);
         }
 
         // Gestion des erreurs de duplication
@@ -401,7 +396,19 @@ final class AvailabilityController extends AbstractController
             return $this->render('middle/availability/duplicate.html.twig', [
                 'availability' => $availability,
                 'form' => $form,
+                'quotaInfo' => $quotaInfo,
+                'canDuplicate' => $quotaInfo['remaining'] > 0,
             ]);
+        }
+
+        // Gestion des messages de succès (seulement s'il n'y a pas d'erreurs)
+        if ($result->getSuccessCount() > 0) {
+            $message = $this->translator->trans(
+                'availability.messages.success.duplicated',
+                ['%count%' => $result->getSuccessCount()],
+                'availability'
+            );
+            $this->addFlash('success', $message);
         }
 
         return null;
@@ -409,6 +416,8 @@ final class AvailabilityController extends AbstractController
 
     /**
      * Valide les champs de récurrence et ajoute les erreurs aux champs concernés.
+     *
+     * @param array<string, mixed> $formData
      */
     private function validateRecurrenceFields(FormInterface $form, array $formData): void
     {
@@ -416,7 +425,8 @@ final class AvailabilityController extends AbstractController
 
         if ('recurrence' === $selectionMode) {
             // Validation du type de récurrence - vérifier que ce n'est pas vide ou placeholder
-            if (empty($formData['recurrenceType']) || $formData['recurrenceType'] === '' || $formData['recurrenceType'] === null) {
+            $recurrenceType = $formData['recurrenceType'] ?? null;
+            if (empty($recurrenceType)) {
                 $form->get('recurrenceType')->addError(new FormError(
                     $this->translator->trans('availability.messages.error.missing_recurrence_type', [], 'availability')
                 ));
@@ -424,7 +434,7 @@ final class AvailabilityController extends AbstractController
 
             // Validation du jour de la semaine - vérifier que c'est un entier valide (0-6)
             $recurrenceDay = $formData['recurrenceDay'] ?? null;
-            if ($recurrenceDay === null || $recurrenceDay === '' || !is_numeric($recurrenceDay) || $recurrenceDay < 0 || $recurrenceDay > 6) {
+            if (null === $recurrenceDay || '' === $recurrenceDay || !is_numeric($recurrenceDay) || $recurrenceDay < 0 || $recurrenceDay > 6) {
                 $form->get('recurrenceDay')->addError(new FormError(
                     $this->translator->trans('availability.messages.error.missing_recurrence_day', [], 'availability')
                 ));

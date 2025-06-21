@@ -43,7 +43,12 @@ storageKey: 'availabilityTabsNavigation',
             {% if quotaInfo is defined %}
             <div class="availability__duplicate-quota">
                 <div class="availability__duplicate-quota-header">
-                    <h3><i class="fas fa-chart-pie"></i> {{ 'availability.quota.title'|trans }}</h3>
+                    <h3>
+                        <i class="fas fa-chart-pie"></i> {{ 'availability.quota.title'|trans }}
+                        <span class="availability__duplicate-quota-current">{{ quotaInfo.used }}</span>
+                        <span class="availability__duplicate-quota-separator">/</span>
+                        <span class="availability__duplicate-quota-max">{{ quotaInfo.max }}</span>
+                    </h3>
                 </div>
                 <div class="availability__duplicate-quota-info">
                     <div class="availability__duplicate-quota-bar">
@@ -51,31 +56,30 @@ storageKey: 'availabilityTabsNavigation',
                             style="width: {{ quotaInfo.max > 0 ? (quotaInfo.used / quotaInfo.max * 100)|round : 0 }}%">
                         </div>
                     </div>
-                    <div class="availability__duplicate-quota-text">
-                        <span class="availability__duplicate-quota-current">{{ quotaInfo.used }}</span>
-                        <span class="availability__duplicate-quota-separator">/</span>
-                        <span class="availability__duplicate-quota-max">{{ quotaInfo.max }}</span>
-                        <span class="availability__duplicate-quota-label">{{ 'availability.quota.info'|trans({'%used%':
-                            quotaInfo.used, '%max%': quotaInfo.max}) }}</span>
-                    </div>
-                    {% if quotaInfo.remaining > 0 %}
-                    <div class="availability__duplicate-quota-remaining success">
-                        <i class="fas fa-check-circle"></i>
-                        {{ 'availability.quota.remaining'|trans({'%remaining%': quotaInfo.remaining}) }}
-                    </div>
-                    {% else %}
-                    <div class="availability__duplicate-quota-remaining error">
-                        <i class="fas fa-exclamation-triangle"></i>
-                        {{ 'availability.quota.exhausted'|trans({'%remaining%': quotaInfo.remaining}) }}
-                    </div>
-                    {% endif %}
                 </div>
             </div>
             {% endif %}
 
+            {% if quotaInfo is defined and quotaInfo.remaining > 0 %}
             <!-- Informations de l'availability originale -->
             <div class="availability__duplicate-original">
+                <div class="availability__duplicate-original-header">
+                    {% if availability.dateEnd and availability.dateEnd < date() %}
+                        <span class="availability__duplicate-original-status availability__duplicate-original-status--expired">
+                            <i class="fas fa-clock"></i> {{ 'Événement expiré (utilisé comme modèle)'|trans }}
+                        </span>
+                    {% elseif availability.dateStart and availability.dateStart > date() %}
+                        <span class="availability__duplicate-original-status availability__duplicate-original-status--future">
+                            <i class="fas fa-calendar-plus"></i> {{ 'Événement futur'|trans }}
+                        </span>
+                    {% else %}
+                        <span class="availability__duplicate-original-status availability__duplicate-original-status--current">
+                            <i class="fas fa-calendar-check"></i> {{ 'Événement en cours'|trans }}
+                        </span>
+                    {% endif %}
+                </div>
                 <div class="availability__duplicate-original-info">
+
                     <div class="availability__duplicate-original-item">
                         <div class="availability__duplicate-original-label">
                             <i class="fas fa-tag"></i> {{ 'availability.original.name_label'|trans }}
@@ -104,12 +108,39 @@ storageKey: 'availabilityTabsNavigation',
                 </div>
             </div>
 
-            {% if quotaInfo is defined and quotaInfo.remaining > 0 %}
             {{ form_start(form, {
             attr: {
             id: 'availability__duplicate-form',
             'data-controller': 'availability-duplicate',
             'data-turbo': 'false',
+            'data-availability-duplicate-month-names-value': [
+            'availability.calendar.months.january'|trans,
+            'availability.calendar.months.february'|trans,
+            'availability.calendar.months.march'|trans,
+            'availability.calendar.months.april'|trans,
+            'availability.calendar.months.may'|trans,
+            'availability.calendar.months.june'|trans,
+            'availability.calendar.months.july'|trans,
+            'availability.calendar.months.august'|trans,
+            'availability.calendar.months.september'|trans,
+            'availability.calendar.months.october'|trans,
+            'availability.calendar.months.november'|trans,
+            'availability.calendar.months.december'|trans,
+            ]|json_encode,
+            'data-availability-duplicate-day-names-value': [
+            'availability.calendar.days.monday'|trans,
+            'availability.calendar.days.tuesday'|trans,
+            'availability.calendar.days.wednesday'|trans,
+            'availability.calendar.days.thursday'|trans,
+            'availability.calendar.days.friday'|trans,
+            'availability.calendar.days.saturday'|trans,
+            'availability.calendar.days.sunday'|trans,
+            ]|json_encode,
+            'data-availability-duplicate-no-dates-message-value':
+            'availability.calendar.js_messages.no_dates_selected'|trans,
+            'data-availability-duplicate-select-one-message-value':
+            'availability.calendar.js_messages.select_at_least_one'|trans,
+            'data-availability-duplicate-locale-value': app.request.locale,
             },
             }) }}
 
