@@ -228,6 +228,7 @@ class AvailabilityRepository extends ServiceEntityRepository
         return $qb->getQuery()->getOneOrNullResult();
     }
 
+    
     /**
      * Vérifie s'il existe une availability conflictuelle avec une requête fresh (non cachée).
      * Utile après des modifications récentes en base de données.
