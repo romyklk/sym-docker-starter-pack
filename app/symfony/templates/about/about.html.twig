@@ -210,7 +210,7 @@
                         </div>
 
                         <!-- Real Chart Section -->
-                        <div class="about-hero__dashboard-chart-section">
+                        <div class="about-hero__dashboard-chart-section chart-section-desktop">
                             <div class="chart-header">
                                 <h4>{{ 'about.hero.dashboard.stats.growth_members'|trans }}</h4>
                                 <div class="chart-period">
@@ -224,7 +224,22 @@
                             </div>
                         </div>
                     </div>
+
                 </div>
+
+                        <div class="about-hero__dashboard-chart-section chart-section-mobile">
+                            <div class="chart-header">
+                                <h4>{{ 'about.hero.dashboard.stats.growth_members'|trans }}</h4>
+                                <div class="chart-period">
+                                    <span class="period-item active">7j</span>
+                                    <span class="period-item">30j</span>
+                                    <span class="period-item">6M</span>
+                                </div>
+                            </div>
+                            <div class="about-hero__dashboard-chart">
+                                <canvas id="membersChart" width="100%" height="60"></canvas>
+                            </div>
+                        </div>
 
                 <div class="about-hero__dashboard-footer">
                     <div class="footer-item">
@@ -338,7 +353,7 @@
         <div class="about-story__header">
             <h2 class="about-story__title">{{ 'about.story.title'|trans }}</h2>
             <p class="about-story__subtitle">
-                {{ 'app.about.origin_story'|trans }} {{ 'app.privacy.church_manager'|trans }} {{ 'app.about.origin_story_end'|trans }}
+                {{ 'about.storytelling.origin_story'|trans }} {{ 'about.church_manager'|trans }} {{ 'about.storytelling.origin_story_end'|trans }}
             </p>
         </div>
 
@@ -350,7 +365,7 @@
                     <div class="timeline-terminal__dot timeline-terminal__dot--yellow"></div>
                     <div class="timeline-terminal__dot timeline-terminal__dot--green"></div>
                 </div>
-                <div class="timeline-terminal__title">church-manager </div>
+                <div class="timeline-terminal__title"> {{ 'about.church_manager'|trans }} </div>
             </div>
 
             <div class="timeline-content">
@@ -364,13 +379,13 @@
                             <div class="timeline-commit-hash">1</div>
                             <div class="timeline-commit-content">
                                 <div class="timeline-commit-meta">
-                                    <span class="timeline-commit-year"> {{ 'app.about.date'|trans }} </span>
-                                    <span class="timeline-commit-author"> {{ 'app.about.church'|trans }} </span>
+                                    <span class="timeline-commit-year"> {{ 'about.storytelling.date'|trans }} </span>
+                                    <span class="timeline-commit-author"> {{ 'about.storytelling.church'|trans }} </span>
                                 </div>
-                                <h3 class="timeline-commit-title"> {{ 'app.about.report'|trans }}
+                                <h3 class="timeline-commit-title"> {{ 'about.storytelling.report'|trans }}
                                 </h3>
                                 <p class="timeline-commit-message">
-                                  {{ 'app.about.report_content'|trans }}
+                                  {{ 'about.storytelling.report_content'|trans }}
                                 </p>
                             </div>
                         </div>
@@ -380,12 +395,12 @@
                             <div class="timeline-commit-hash">2</div>
                             <div class="timeline-commit-content">
                                 <div class="timeline-commit-meta">
-                                    <span class="timeline-commit-year"> {{ 'app.about.phione'|trans }} </span>
-                                    <span class="timeline-commit-author"> {{ 'app.about.shared_reality'|trans }}  </span>
+                                    <span class="timeline-commit-year"> {{ 'about.storytelling.case_study'|trans }} </span>
+                                    <span class="timeline-commit-author"> {{ 'about.storytelling.shared_reality'|trans }}  </span>
                                 </div>
-                                <h3 class="timeline-commit-title">{{ 'app.about.broader_need'|trans }}</h3>
+                                <h3 class="timeline-commit-title">{{ 'about.storytelling.broader_need'|trans }}</h3>
                                 <p class="timeline-commit-message">
-                                   {{ 'app.about.broader_need_content'|trans }}
+                                   {{ 'about.storytelling.broader_need_content'|trans }}
                                 </p>
                             </div>
                         </div>
@@ -395,12 +410,12 @@
                             <div class="timeline-commit-hash">3</div>
                             <div class="timeline-commit-content">
                                 <div class="timeline-commit-meta">
-                                    <span class="timeline-commit-year"> {{ 'app.about.the_beginning'|trans }} </span>
-                                    <span class="timeline-commit-author"> {{ 'app.privacy.church_manager'|trans }} </span>
+                                    <span class="timeline-commit-year"> {{ 'about.storytelling.the_beginning'|trans }} </span>
+                                    <span class="timeline-commit-author"> {{ 'about.church_manager'|trans }} </span>
                                 </div>
-                                <h3 class="timeline-commit-title"> {{ 'app.about.trusted_solution'|trans }} </h3>
+                                <h3 class="timeline-commit-title"> {{ 'about.storytelling.trusted_solution'|trans }} </h3>
                                 <p class="timeline-commit-message">
-                                  {{ 'app.about.partnership_intro'|trans }} {{ 'app.privacy.church_manager'|trans }} {{ 'app.about.partnership_next'|trans }}
+                                  {{ 'about.storytelling.partnership_intro'|trans }} {{ 'about.church_manager'|trans }} {{ 'about.storytelling.partnership_next'|trans }}
                                 </p>
                             </div>
                         </div>

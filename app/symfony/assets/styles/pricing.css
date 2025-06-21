@@ -235,6 +235,7 @@
 .pricing-plans {
     padding: var(--spacing-section-padding) 0;
     background-color: #fff;
+    display: none;
 }
 
 .pricing-plans__header {
@@ -1042,5 +1043,15 @@
 
     .pricing-faq__question h3 {
         font-size: 1rem;
+    }
+}
+@media (max-width:1540px){
+    .pricing-features__interactive {
+    max-width: 1000px;
+    }
+}
+@media (max-width:1357px){
+    .pricing-features__interactive {
+    max-width: 900px;
     }
 }
