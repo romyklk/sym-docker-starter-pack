@@ -30,7 +30,7 @@ final class WaitlistMessageHandler
         ]);
 
         $this->mailerService->send(
-            $this->translator->trans('waitlist.email.admin.subject', [], 'messages'),
+            $this->translator->trans('waitlist.email.subject_admin', [], 'waitlist'),
             $emailService,
             $emailAdmin,
             WaitlistMessage::TEMPLATE_WAITLIST_ADMIN,
@@ -41,7 +41,7 @@ final class WaitlistMessageHandler
         );
 
         $this->mailerService->send(
-            $this->translator->trans('waitlist.email.confirmation.subject', [], 'messages'),
+            $this->translator->trans('waitlist.email.subject_user', [], 'waitlist'),
             $emailService,
             $message->getEmail(),
             WaitlistMessage::TEMPLATE_WAITLIST_CONFIRMATION,
