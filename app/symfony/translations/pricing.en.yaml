@@ -8,7 +8,7 @@ pricing:
       first: "Plans tailored for"
       highlight: "every church"
     subtitle: "Choose the plan that best fits your community's needs, with no hidden fees or binding commitments."
-    scroll_button: "Discover our plans"
+    scroll_button: "Coming soon"
   
   # Toggle section
   toggle:
@@ -191,31 +191,36 @@ pricing:
   # FAQ section
   faq:
     title: "Frequently Asked Questions"
-    subtitle: "You have questions? We have answers."
-    questions:
-      change_plan:
-        question: "Can I change my plan at any time?"
-        answer: "Yes, you can upgrade to a higher plan at any time. If you want to downgrade to a lower plan, the change will take effect at the end of your current billing period."
-      setup_fees:
-        question: "Are there any setup fees?"
-        answer: "No, there are no setup fees. You only pay the monthly or annual subscription for the plan you choose."
-      free_trial:
-        question: "Do you offer a free trial period?"
-        answer: "Yes, we offer a 14-day free trial for all our plans. No credit card is required to get started."
-      annual_billing:
-        question: "How does annual billing work?"
-        answer: "With annual billing, you pay for 12 months in advance and get a 20% discount compared to the monthly rate. It's like getting 2 months free!"
-      cancel:
-        question: "Can I cancel my subscription at any time?"
-        answer: "Yes, you can cancel your subscription at any time. If you cancel, you will still have access to your account until the end of your current billing period."
-      nonprofit:
-        question: "Do you offer discounts for non-profit organizations?"
-        answer: "Yes, we offer special discounts for non-profit organizations. Contact our sales team for more information."
+    subtitle: "Have questions? We have answers."
+    featurs:
+      question: "What exactly does "
+      answer: "centralize the management of your church in a single smart tool. You can manage your members with automatic sorting by department, organize your services, track your budgets and expenses (with assigned managers), schedule online appointments with pastors, send automated notifications, and use an integrated interactive calendar. Each member has a personal space with targeted access to their department. Simple, structured, and designed for the real needs of churches."
+    data:
+      question: "Who can see our data?"
+      answer: "Only your church has access to its own data, which is encrypted and secured. No other organization or external person can access it. Inside your church, each user only sees what their role allows. Sensitive data (such as budgets or finances) is reserved for administrators. Members only access their profile, programs, and items that concern them directly."
+    tool:
+      question: "Is the tool suitable for churches of all sizes?"
+      answer: "Yes. Whether your church has 50 members or more than 5000, "
+      answer_end: "adapts to your structure. Our features are designed to remain simple, efficient, and scalable, regardless of your congregation’s size. Our subscription plans are tailored to fit all types of churches — details on our different subscription options will be revealed very soon."
+    demo:
+      question: "How can I access the demo?"
+      answer: "Simply register via the form on our website by leaving your email address. The demo is 100% free and available on request. Once registered, our team will contact you to schedule a personalized demonstration with dedicated support."
+    contact:
+      question: "How to contact the team in case of issues?"
+      answer: "For now, our team is very responsive by email at: "
+      answer_end: "You can also reach us through our social media channels, where we are very active as well. Very soon, a French phone number and an official postal address will be available to provide you with even more ways to contact us."
+    vision:
+      question: "What is your vision?"
+      answer: "Our ambition is to create a comprehensive and integrated tool, like Google or Microsoft, but specially designed for churches. An ecosystem of software communicating with each other to simplify church management, with future integration of artificial intelligence and many innovative features. After the first version, we aim to revolutionize how churches operate by digitizing and automating their administrative management internationally, while remaining accessible, flexible, and attentive to community needs."
+    church:
+      question: "Can churches with multiple branches communicate with each other?"
+      answer: "Yes, in an upcoming update, the main church will be able to connect its sub-churches directly through its dashboard. With one click, it will have access to the activities and data of its branches, according to access rights defined by each church. This feature, along with many others, will be gradually rolled out to facilitate multi-site management."
+
   
   # CTA section
   cta:
     title: "Ready to transform your church management?"
     subtitle: "Join over 500 churches already using Church Manager to simplify their administration."
     button:
-      trial: "14-day free trial"
+      trial: 30-day free trial"
       contact: "Contact us"
