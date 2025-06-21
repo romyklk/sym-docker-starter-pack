@@ -9,7 +9,7 @@ use Doctrine\DBAL\Schema\Schema;
 use Doctrine\Migrations\AbstractMigration;
 
 /**
- * Migration pour initialiser les quotas de duplication dans les packagings existants
+ * Migration pour initialiser les quotas de duplication dans les packagings existants.
  */
 final class Version20250619190818 extends AbstractMigration
 {

@@ -11,8 +11,7 @@ class AvailabilityDateValidator
 {
     public function __construct(
         private readonly TranslatorInterface $translator,
-    ) {
-    }
+    ) {}
 
     /**
      * Valide une liste de dates pour la duplication.
