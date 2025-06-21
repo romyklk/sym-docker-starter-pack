@@ -29,6 +29,36 @@ class AvailabilityConflictChecker
         DateTimeImmutable $newDateStart,
         DateTimeImmutable $newDateEnd
     ): ?string {
+        return $this->checkConflictInternal($originalAvailability, $newDateStart, $newDateEnd, false);
+    }
+
+    /**
+     * Vérifie s'il y a un conflit avec une requête fresh (non cachée).
+     * Utile après des modifications récentes en base de données.
+     *
+     * @return string|null Message d'erreur ou null si pas de conflit
+     */
+    public function checkConflictFresh(
+        Availability $originalAvailability,
+        DateTimeImmutable $newDateStart,
+        DateTimeImmutable $newDateEnd
+    ): ?string {
+        return $this->checkConflictInternal($originalAvailability, $newDateStart, $newDateEnd, true);
+    }
+
+    /**
+     * Méthode interne pour vérifier les conflits.
+     *
+     * @param bool $useFreshQuery Si true, utilise une requête fresh (non cachée)
+     *
+     * @return string|null Message d'erreur ou null si pas de conflit
+     */
+    private function checkConflictInternal(
+        Availability $originalAvailability,
+        DateTimeImmutable $newDateStart,
+        DateTimeImmutable $newDateEnd,
+        bool $useFreshQuery = false
+    ): ?string {
         // Vérifier d'abord si on essaie de dupliquer à la même date que l'original
         if ($this->isSameDateAsOriginal($originalAvailability, $newDateStart, $newDateEnd)) {
             return $this->translator->trans(
@@ -39,11 +69,17 @@ class AvailabilityConflictChecker
         }
 
         // Vérifier s'il existe déjà une autre availability avec les mêmes horaires
-        $conflictingAvailability = $this->availabilityRepository->findConflictingAvailability(
-            $originalAvailability,
-            $newDateStart,
-            $newDateEnd
-        );
+        $conflictingAvailability = $useFreshQuery
+            ? $this->availabilityRepository->findConflictingAvailabilityFresh(
+                $originalAvailability,
+                $newDateStart,
+                $newDateEnd
+            )
+            : $this->availabilityRepository->findConflictingAvailability(
+                $originalAvailability,
+                $newDateStart,
+                $newDateEnd
+            );
 
         if (null !== $conflictingAvailability) {
             return $this->translator->trans(

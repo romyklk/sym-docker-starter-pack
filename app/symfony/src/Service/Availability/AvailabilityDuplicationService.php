@@ -206,6 +206,10 @@ class AvailabilityDuplicationService
 
             $this->entityManager->flush();
             $this->entityManager->commit();
+
+            // Vider le cache de l'EntityManager pour que les nouvelles availabilities 
+            // soient visibles lors des prochaines vérifications de conflits
+            $this->entityManager->clear();
         } catch (\Exception $e) {
             $this->entityManager->rollback();
             throw $e;

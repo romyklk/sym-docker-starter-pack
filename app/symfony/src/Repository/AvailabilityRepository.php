@@ -22,20 +22,20 @@ class AvailabilityRepository extends ServiceEntityRepository
     }
 
     /**
-     * Retourne les créneaux d’un admin pour une période donnée.
+     * Retourne les créneaux d'un admin pour une période donnée.
      *
      * @return Availability[]
      */
     public function findByAdminAndPeriod(User $admin, \DateTimeInterface $start, \DateTimeInterface $end): array
     {
         return $this->createQueryBuilder(self::ALIAS)
-            ->where(self::ALIAS . '.admin = :admin')
-            ->andWhere(self::ALIAS . '.startAt >= :start')
-            ->andWhere(self::ALIAS . '.endAt <= :end')
+            ->where(self::ALIAS . '.member = :admin')
+            ->andWhere(self::ALIAS . '.dateStart >= :start')
+            ->andWhere(self::ALIAS . '.dateEnd <= :end')
             ->setParameter('admin', $admin)
             ->setParameter('start', $start)
             ->setParameter('end', $end)
-            ->orderBy(self::ALIAS . '.startAt', 'ASC')
+            ->orderBy(self::ALIAS . '.dateStart', 'ASC')
             ->getQuery()
             ->getResult();
     }
@@ -53,18 +53,18 @@ class AvailabilityRepository extends ServiceEntityRepository
         $end = (new \DateTimeImmutable($date->format('Y-m-d')))->setTime(23, 59);
 
         return $this->createQueryBuilder(self::ALIAS)
-            ->where(self::ALIAS . '.admin = :admin')
-            ->andWhere(self::ALIAS . '.startAt BETWEEN :start AND :end')
+            ->where(self::ALIAS . '.member = :admin')
+            ->andWhere(self::ALIAS . '.dateStart BETWEEN :start AND :end')
             ->setParameter('admin', $admin)
             ->setParameter('start', $start)
             ->setParameter('end', $end)
-            ->orderBy(self::ALIAS . '.startAt', 'ASC')
+            ->orderBy(self::ALIAS . '.dateStart', 'ASC')
             ->getQuery()
             ->getResult();
     }
 
     /**
-     * Retourne les disponibilités d’un jour donné pour limiter le nombre de RDV/jour.
+     * Retourne les disponibilités d'un jour donné pour limiter le nombre de RDV/jour.
      */
     public function countSlotsForDay(User $admin, \DateTimeInterface $day): int
     {
@@ -73,8 +73,8 @@ class AvailabilityRepository extends ServiceEntityRepository
 
         return $this->createQueryBuilder(self::ALIAS)
             ->select('COUNT(' . self::ALIAS . '.id)')
-            ->where(self::ALIAS . '.admin = :admin')
-            ->andWhere(self::ALIAS . '.startAt BETWEEN :start AND :end')
+            ->where(self::ALIAS . '.member = :admin')
+            ->andWhere(self::ALIAS . '.dateStart BETWEEN :start AND :end')
             ->setParameter('admin', $admin)
             ->setParameter('start', $start)
             ->setParameter('end', $end)
@@ -83,7 +83,7 @@ class AvailabilityRepository extends ServiceEntityRepository
     }
 
     /**
-     * Récupère tous les créneaux d’un mois donné pour duplication.
+     * Récupère tous les créneaux d'un mois donné pour duplication.
      *
      * @return Availability[]
      */
@@ -199,24 +199,70 @@ class AvailabilityRepository extends ServiceEntityRepository
 
     /**
      * Vérifie s'il existe une availability conflictuelle.
+     * CORRECTION : Vérification basée sur le champ 'name' (nom de la personne) 
+     * au lieu du champ 'member' qui peut être NULL.
      */
     public function findConflictingAvailability(
         Availability $originalAvailability,
         \DateTimeImmutable $newDateStart,
         \DateTimeImmutable $newDateEnd,
     ): ?Availability {
-        return $this->createQueryBuilder('a')
+        $qb = $this->createQueryBuilder('a')
             ->where('a.entite = :entite')
-            ->andWhere('a.member = :member')
             ->andWhere('a.dateStart = :dateStart')
             ->andWhere('a.dateEnd = :dateEnd')
             ->andWhere('a.id != :originalId') // Exclure l'availability originale elle-même
             ->setParameter('entite', $originalAvailability->getEntite())
-            ->setParameter('member', $originalAvailability->getMember())
             ->setParameter('dateStart', $newDateStart)
             ->setParameter('dateEnd', $newDateEnd)
-            ->setParameter('originalId', $originalAvailability->getId())
-            ->getQuery()
+            ->setParameter('originalId', $originalAvailability->getId());
+
+        // CORRECTION : Vérifier les conflits basés sur le NAME (nom de la personne)
+        // au lieu du member qui peut être NULL
+        $originalName = $originalAvailability->getName();
+        if (null === $originalName || '' === trim($originalName)) {
+            // Si le nom original est vide, chercher les availabilities sans nom
+            $qb->andWhere('(a.name IS NULL OR a.name = \'\')');
+        } else {
+            // Si le nom original existe, chercher les availabilities avec le même nom
+            $qb->andWhere('a.name = :name')
+                ->setParameter('name', $originalName);
+        }
+
+        return $qb->getQuery()->getOneOrNullResult();
+    }
+
+    /**
+     * Vérifie s'il existe une availability conflictuelle avec une requête fresh (non cachée).
+     * Utile après des modifications récentes en base de données.
+     */
+    public function findConflictingAvailabilityFresh(
+        Availability $originalAvailability,
+        \DateTimeImmutable $newDateStart,
+        \DateTimeImmutable $newDateEnd,
+    ): ?Availability {
+        $qb = $this->createQueryBuilder('a')
+            ->where('a.entite = :entite')
+            ->andWhere('a.dateStart = :dateStart')
+            ->andWhere('a.dateEnd = :dateEnd')
+            ->andWhere('a.id != :originalId')
+            ->setParameter('entite', $originalAvailability->getEntite())
+            ->setParameter('dateStart', $newDateStart)
+            ->setParameter('dateEnd', $newDateEnd)
+            ->setParameter('originalId', $originalAvailability->getId());
+
+        // CORRECTION : Vérifier les conflits basés sur le NAME (nom de la personne)
+        $originalName = $originalAvailability->getName();
+        if (null === $originalName || '' === trim($originalName)) {
+            $qb->andWhere('(a.name IS NULL OR a.name = \'\')');
+        } else {
+            $qb->andWhere('a.name = :name')
+                ->setParameter('name', $originalName);
+        }
+
+        return $qb->getQuery()
+            ->useQueryCache(false)  // Désactiver le cache de requête
+            ->useResultCache(false) // Désactiver le cache de résultat
             ->getOneOrNullResult();
     }
 
