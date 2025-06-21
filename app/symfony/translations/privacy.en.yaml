@@ -1,7 +1,7 @@
 app:
   privacy:
     title: "Privacy Policy"
-    last_update: "Last update: May 24, 2025"
+    last_update: "Last update: June 19, 2025"
     mention: "(“we”, “our”, “the Application”) places great importance on protecting its users’ privacy. This Privacy Policy describes how we collect, use, share, and protect personal information within the framework of our church management application."
     church_manager: "Church Manager"
     address: "10 rue de Ponthièvre 75008 Paris"
@@ -252,7 +252,7 @@ app:
   terms: 
     common: 
       title: "General Terms of Use"
-      last_update: "Last updated: May 30, 2025"
+      last_update: "Last updated: June 20, 2025"
     content: 
       introduction: "Welcome to "
       introduction_next: "the digital solution designed to support Churches in the modern, seamless, and secure management of their members, services, groups, budgets, appointments, and more. These General Terms of Use (GTU) constitute a legally binding agreement between you (user, Church, administrator, or member) and the Publisher of the application "
