@@ -3,16 +3,11 @@
 namespace App\Service\Availability;
 
 use App\Entity\Availability;
-use DateTimeInterface;
 use Doctrine\ORM\EntityManagerInterface;
-use InvalidArgumentException;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * Service principal orchestrant la duplication d'availabilities.
- * 
- * Respecte le principe de composition et délègue les responsabilités spécifiques
- * aux services appropriés (SRP, DIP).
  */
 class AvailabilityDuplicationService
 {
@@ -21,8 +16,9 @@ class AvailabilityDuplicationService
         private readonly TranslatorInterface $translator,
         private readonly AvailabilityDateValidator $dateValidator,
         private readonly AvailabilityConflictChecker $conflictChecker,
-        private readonly AvailabilityCloner $cloner
-    ) {}
+        private readonly AvailabilityCloner $cloner,
+    ) {
+    }
 
     /**
      * Duplique une availability sur plusieurs dates sélectionnées.
@@ -30,8 +26,8 @@ class AvailabilityDuplicationService
      * @param Availability            $originalAvailability L'availability à dupliquer
      * @param string                  $selectedDatesJson    JSON des dates sélectionnées
      * @param bool                    $keepOriginalTimes    Garder les horaires originaux
-     * @param DateTimeInterface|null $newStartTime         Nouvelle heure de début
-     * @param DateTimeInterface|null $newEndTime           Nouvelle heure de fin
+     * @param \DateTimeInterface|null $newStartTime         Nouvelle heure de début
+     * @param \DateTimeInterface|null $newEndTime           Nouvelle heure de fin
      *
      * @return array{success: int, errors: string[]} Résultat de la duplication
      */
@@ -39,8 +35,8 @@ class AvailabilityDuplicationService
         Availability $originalAvailability,
         string $selectedDatesJson,
         bool $keepOriginalTimes = true,
-        ?DateTimeInterface $newStartTime = null,
-        ?DateTimeInterface $newEndTime = null,
+        ?\DateTimeInterface $newStartTime = null,
+        ?\DateTimeInterface $newEndTime = null,
     ): array {
         $result = [
             'success' => 0,
@@ -94,7 +90,7 @@ class AvailabilityDuplicationService
     {
         $selectedDates = json_decode($selectedDatesJson, true);
         if (!is_array($selectedDates)) {
-            throw new InvalidArgumentException('Format de dates invalide');
+            throw new \InvalidArgumentException('Format de dates invalide');
         }
 
         return $selectedDates;
@@ -109,13 +105,7 @@ class AvailabilityDuplicationService
         $originalEnd = $originalAvailability->getDateEnd();
 
         if (!$originalStart || !$originalEnd) {
-            throw new InvalidArgumentException(
-                $this->translator->trans(
-                    'availability.messages.error.missing_original_dates',
-                    [],
-                    'availability'
-                )
-            );
+            throw new \InvalidArgumentException($this->translator->trans('availability.messages.error.missing_original_dates', [], 'availability'));
         }
     }
 
@@ -123,7 +113,7 @@ class AvailabilityDuplicationService
      * Valide toutes les duplications possibles et retourne celles qui sont valides.
      *
      * @param array<\DateTimeImmutable> $validDates
-     * @param array<string> $errors (passé par référence)
+     * @param array<string>             $errors     (passé par référence)
      *
      * @return array<array{targetDate: \DateTimeImmutable, newDateStart: \DateTimeImmutable, newDateEnd: \DateTimeImmutable, dateString: string}>
      */
@@ -131,9 +121,9 @@ class AvailabilityDuplicationService
         Availability $originalAvailability,
         array $validDates,
         bool $keepOriginalTimes,
-        ?DateTimeInterface $newStartTime,
-        ?DateTimeInterface $newEndTime,
-        array &$errors
+        ?\DateTimeInterface $newStartTime,
+        ?\DateTimeInterface $newEndTime,
+        array &$errors,
     ): array {
         $validDuplications = [];
         $originalStart = $originalAvailability->getDateStart();
@@ -168,7 +158,7 @@ class AvailabilityDuplicationService
                     'targetDate' => $targetDate,
                     'newDateStart' => $newDates['start'],
                     'newDateEnd' => $newDates['end'],
-                    'dateString' => $targetDate->format('Y-m-d')
+                    'dateString' => $targetDate->format('Y-m-d'),
                 ];
             } catch (\Exception $e) {
                 $errors[] = sprintf(
@@ -186,7 +176,7 @@ class AvailabilityDuplicationService
      * Effectue les duplications dans une transaction.
      *
      * @param array<array{targetDate: \DateTimeImmutable, newDateStart: \DateTimeImmutable, newDateEnd: \DateTimeImmutable, dateString: string}> $validDuplications
-     * @param array{success: int, errors: array<string>} $result (passé par référence)
+     * @param array{success: int, errors: array<string>}                                                                                         $result            (passé par référence)
      */
     private function performDuplications(Availability $originalAvailability, array $validDuplications, array &$result): void
     {
@@ -207,7 +197,7 @@ class AvailabilityDuplicationService
             $this->entityManager->flush();
             $this->entityManager->commit();
 
-            // Vider le cache de l'EntityManager pour que les nouvelles availabilities 
+            // Vider le cache de l'EntityManager pour que les nouvelles availabilities
             // soient visibles lors des prochaines vérifications de conflits
             $this->entityManager->clear();
         } catch (\Exception $e) {

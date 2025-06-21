@@ -6,9 +6,6 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * Exception spécifique aux erreurs de duplication d'availabilities.
- *
- * Principe OCP : Extensible pour différents types d'erreurs de duplication.
- * Principe SRP : Responsable uniquement des erreurs de duplication.
  */
 class DuplicationException extends \Exception
 {

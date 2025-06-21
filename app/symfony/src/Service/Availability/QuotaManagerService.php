@@ -59,7 +59,7 @@ class QuotaManagerService
     }
 
     /**
-     * MÉTHODE CRITIQUE: Consomme le quota en s'assurant de ne jamais dépasser la limite.
+     * Consomme le quota en s'assurant de ne jamais dépasser la limite.
      */
     public function consumeQuota(Entite $entite, int $consumedCount): void
     {

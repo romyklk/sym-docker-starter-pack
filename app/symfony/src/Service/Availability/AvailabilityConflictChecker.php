@@ -4,20 +4,18 @@ namespace App\Service\Availability;
 
 use App\Entity\Availability;
 use App\Repository\AvailabilityRepository;
-use DateTimeImmutable;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * Service responsable de la vérification des conflits entre availabilities.
- * 
- * Respecte le principe SRP en se concentrant uniquement sur la détection de conflits.
  */
 class AvailabilityConflictChecker
 {
     public function __construct(
         private readonly AvailabilityRepository $availabilityRepository,
-        private readonly TranslatorInterface $translator
-    ) {}
+        private readonly TranslatorInterface $translator,
+    ) {
+    }
 
     /**
      * Vérifie s'il y a un conflit avec une availability existante.
@@ -26,8 +24,8 @@ class AvailabilityConflictChecker
      */
     public function checkConflict(
         Availability $originalAvailability,
-        DateTimeImmutable $newDateStart,
-        DateTimeImmutable $newDateEnd
+        \DateTimeImmutable $newDateStart,
+        \DateTimeImmutable $newDateEnd,
     ): ?string {
         return $this->checkConflictInternal($originalAvailability, $newDateStart, $newDateEnd, false);
     }
@@ -40,8 +38,8 @@ class AvailabilityConflictChecker
      */
     public function checkConflictFresh(
         Availability $originalAvailability,
-        DateTimeImmutable $newDateStart,
-        DateTimeImmutable $newDateEnd
+        \DateTimeImmutable $newDateStart,
+        \DateTimeImmutable $newDateEnd,
     ): ?string {
         return $this->checkConflictInternal($originalAvailability, $newDateStart, $newDateEnd, true);
     }
@@ -55,9 +53,9 @@ class AvailabilityConflictChecker
      */
     private function checkConflictInternal(
         Availability $originalAvailability,
-        DateTimeImmutable $newDateStart,
-        DateTimeImmutable $newDateEnd,
-        bool $useFreshQuery = false
+        \DateTimeImmutable $newDateStart,
+        \DateTimeImmutable $newDateEnd,
+        bool $useFreshQuery = false,
     ): ?string {
         // Vérifier d'abord si on essaie de dupliquer à la même date que l'original
         if ($this->isSameDateAsOriginal($originalAvailability, $newDateStart, $newDateEnd)) {
@@ -97,10 +95,10 @@ class AvailabilityConflictChecker
      */
     private function isSameDateAsOriginal(
         Availability $originalAvailability,
-        DateTimeImmutable $newDateStart,
-        DateTimeImmutable $newDateEnd
+        \DateTimeImmutable $newDateStart,
+        \DateTimeImmutable $newDateEnd,
     ): bool {
-        return $newDateStart == $originalAvailability->getDateStart() &&
-            $newDateEnd == $originalAvailability->getDateEnd();
+        return $newDateStart == $originalAvailability->getDateStart()
+            && $newDateEnd == $originalAvailability->getDateEnd();
     }
 }

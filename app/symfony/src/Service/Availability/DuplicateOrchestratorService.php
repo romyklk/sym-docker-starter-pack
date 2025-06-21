@@ -8,9 +8,6 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * Service d'orchestration pour la duplication d'availabilities.
- *
- * Principe SRP : Responsable de l'orchestration du processus de duplication.
- * Principe DIP : Dépend d'abstractions (interfaces) plutôt que d'implémentations concrètes.
  */
 class DuplicateOrchestratorService
 {

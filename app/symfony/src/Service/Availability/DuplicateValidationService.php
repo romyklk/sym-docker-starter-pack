@@ -7,9 +7,6 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * Service de validation pour la duplication d'availabilities.
- *
- * Principe SRP (Single Responsibility Principle) :
- * Ce service a une seule responsabilité : valider les données de duplication.
  */
 class DuplicateValidationService implements DuplicateValidationInterface
 {

@@ -2,11 +2,6 @@
 
 namespace App\Service\Availability;
 
-/**
- * Valeur-objet représentant le résultat d'une duplication.
- *
- * Principe Value Object : Immutable et représente une valeur métier.
- */
 readonly class DuplicationResult
 {
     /**

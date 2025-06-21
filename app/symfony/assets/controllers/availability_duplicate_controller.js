@@ -10,18 +10,14 @@ export default class extends Controller {
         "selectedDatesInput",
         "selectedDatesContainer",
         "calendarGrid",
-        "currentMonth"
+        "currentMonth",
+        "modeOption",
+        "selectionModeRadio",
+        "alertsContainer"
     ]
 
-    static values = {
-        monthNames: Array,
-        dayNames: Array,
-        noDatesMessage: String,
-        selectOneMessage: String,
-        locale: String
-    }
-
     connect() {
+        console.log("Availability duplicate controller connected!")
         this.selectedDates = []
         this.currentDate = new Date()
         this.currentDate.setDate(1) // Premier jour du mois
@@ -30,22 +26,29 @@ export default class extends Controller {
         this.generateCalendar()
         this.updateSelectionMode()
         this.updateTimeFields()
+        this.initializeModeOptions()
+        this.scrollToAlertsIfNeeded()
     }
 
     initializeEventListeners() {
+        console.log("Initializing event listeners...")
 
         // Gestion du mode de sélection
         const selectionModeInputs = this.element.querySelectorAll('input[name="duplicate_availability[selectionMode]"]')
+        console.log("Found selection mode inputs:", selectionModeInputs.length)
         selectionModeInputs.forEach(radio => {
             radio.addEventListener('change', () => {
+                console.log("Selection mode changed:", radio.value)
                 this.updateSelectionMode()
             })
         })
 
         // Gestion des horaires
         const keepOriginalTimesInput = this.element.querySelector('input[name="duplicate_availability[keepOriginalTimes]"]')
+        console.log("Found keep original times input:", !!keepOriginalTimesInput)
         if (keepOriginalTimesInput) {
             keepOriginalTimesInput.addEventListener('change', () => {
+                console.log("Keep original times changed:", keepOriginalTimesInput.checked)
                 this.updateTimeFields()
             })
         }
@@ -53,6 +56,7 @@ export default class extends Controller {
 
     updateSelectionMode() {
         const selectedMode = this.element.querySelector('input[name="duplicate_availability[selectionMode]"]:checked')?.value
+        console.log("Current selection mode:", selectedMode)
 
         const manualSection = this.element.querySelector('.availability__duplicate-section--manual')
         const recurrenceSection = this.element.querySelector('.availability__duplicate-section--recurrence')
@@ -82,22 +86,24 @@ export default class extends Controller {
     }
 
     generateCalendar() {
+        console.log("Generating calendar...")
         if (!this.hasCalendarGridTarget) {
             console.error("Calendar grid target not found!")
             return
         }
 
+        // Effacer le calendrier existant
         this.calendarGridTarget.innerHTML = ''
 
-        // Afficher le mois/année actuel avec les traductions
-        const monthNames = this.monthNamesValue || ['January', 'February', 'March', 'April', 'May', 'June',
-            'July', 'August', 'September', 'October', 'November', 'December']
+        // Afficher le mois/année actuel
+        const monthNames = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin',
+            'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre']
         if (this.hasCurrentMonthTarget) {
             this.currentMonthTarget.textContent = monthNames[this.currentDate.getMonth()] + ' ' + this.currentDate.getFullYear()
         }
 
-        // En-têtes des jours avec les traductions
-        const dayHeaders = this.dayNamesValue || ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+        // En-têtes des jours
+        const dayHeaders = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim']
         dayHeaders.forEach(day => {
             const header = document.createElement('div')
             header.className = 'availability__duplicate-calendar-header'
@@ -112,27 +118,22 @@ export default class extends Controller {
 
         // Générer 42 jours (6 semaines)
         for (let i = 0; i < 42; i++) {
-            const cellDate = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate() + i)
+            const cellDate = new Date(startDate)
+            cellDate.setDate(startDate.getDate() + i)
 
             const cell = document.createElement('div')
             cell.className = 'availability__duplicate-calendar-day'
             cell.textContent = cellDate.getDate()
 
             const today = new Date()
-            today.setHours(0, 0, 0, 0)
-
             const maxDate = new Date()
-            maxDate.setMonth(today.getMonth() + 6)
-            maxDate.setDate(today.getDate())
-            maxDate.setHours(23, 59, 59, 999)
+            maxDate.setMonth(maxDate.getMonth() + 6)
 
-            // Normaliser cellDate pour comparaison
-            const normalizedCellDate = new Date(cellDate.getFullYear(), cellDate.getMonth(), cellDate.getDate())
-
+            // Vérifier les conditions
             const isCurrentMonth = cellDate.getMonth() === this.currentDate.getMonth()
-            const isPast = normalizedCellDate < today
-            const isTooFar = normalizedCellDate > maxDate
-            const isSelected = this.selectedDates.includes(this.formatDateToString(cellDate))
+            const isPast = cellDate < today
+            const isTooFar = cellDate > maxDate
+            const isSelected = this.selectedDates.includes(cellDate.toISOString().split('T')[0])
 
             if (!isCurrentMonth) {
                 cell.classList.add('availability__duplicate-calendar-day--other-month')
@@ -142,9 +143,8 @@ export default class extends Controller {
                 cell.classList.add('availability__duplicate-calendar-day--disabled')
             } else {
                 cell.addEventListener('click', () => {
-                    const dateString = this.formatDateToString(cellDate)
-                    console.log("Date clicked:", dateString)
-                    this.toggleDate(dateString)
+                    console.log("Date clicked:", cellDate.toISOString().split('T')[0])
+                    this.toggleDate(cellDate.toISOString().split('T')[0])
                 })
                 cell.style.cursor = 'pointer'
             }
@@ -155,16 +155,22 @@ export default class extends Controller {
 
             this.calendarGridTarget.appendChild(cell)
         }
+
+        console.log("Calendar generated with", this.calendarGridTarget.children.length, "cells")
     }
 
     toggleDate(dateString) {
+        console.log("Toggling date:", dateString)
         const index = this.selectedDates.indexOf(dateString)
         if (index > -1) {
             this.selectedDates.splice(index, 1)
+            console.log("Date removed")
         } else {
             this.selectedDates.push(dateString)
+            console.log("Date added")
         }
 
+        console.log("Selected dates:", this.selectedDates)
         this.updateSelectedDatesDisplay()
         this.updateSelectedDatesInput()
         this.generateCalendar() // Regenerate to update selected state
@@ -172,6 +178,7 @@ export default class extends Controller {
 
     removeDate(event) {
         const dateString = event.params.date
+        console.log("Removing date:", dateString)
         const index = this.selectedDates.indexOf(dateString)
         if (index > -1) {
             this.selectedDates.splice(index, 1)
@@ -188,15 +195,12 @@ export default class extends Controller {
         }
 
         if (this.selectedDates.length === 0) {
-            const noDatesMessage = this.noDatesMessageValue || 'No dates selected'
-            this.selectedDatesContainerTarget.innerHTML = `<em class="text-muted">${noDatesMessage}</em>`
+            this.selectedDatesContainerTarget.innerHTML = '<em class="text-muted">Aucune date sélectionnée</em>'
         } else {
-            const locale = this.localeValue === 'en' ? 'en-US' : 'fr-FR'
-
             this.selectedDatesContainerTarget.innerHTML = this.selectedDates
                 .sort()
                 .map(date => {
-                    const formattedDate = new Date(date).toLocaleDateString(locale)
+                    const formattedDate = new Date(date).toLocaleDateString('fr-FR')
                     return `<span class="availability__duplicate-selected-tag">
                         ${formattedDate}
                         <span class="availability__duplicate-selected-tag-remove" data-action="click->availability-duplicate#removeDate" data-availability-duplicate-date-param="${date}">×</span>
@@ -209,17 +213,20 @@ export default class extends Controller {
     updateSelectedDatesInput() {
         if (this.hasSelectedDatesInputTarget) {
             this.selectedDatesInputTarget.value = JSON.stringify(this.selectedDates)
+            console.log("Updated input value:", this.selectedDatesInputTarget.value)
         } else {
             console.error("Selected dates input target not found!")
         }
     }
 
     prevMonth() {
+        console.log("Previous month clicked")
         this.currentDate.setMonth(this.currentDate.getMonth() - 1)
         this.generateCalendar()
     }
 
     nextMonth() {
+        console.log("Next month clicked")
         const maxDate = new Date()
         maxDate.setMonth(maxDate.getMonth() + 6)
 
@@ -230,6 +237,7 @@ export default class extends Controller {
     }
 
     submitForm(event) {
+        console.log("Form submitted")
         // Validation côté client avant soumission
         const selectedMode = this.element.querySelector('input[name="duplicate_availability[selectionMode]"]:checked')?.value
 
@@ -237,14 +245,16 @@ export default class extends Controller {
             if (this.selectedDates.length === 0) {
                 event.preventDefault()
 
-                const selectOneMessage = this.selectOneMessageValue || 'Please select at least one date.'
+                // Afficher une alerte plus élégante
                 const alertDiv = document.createElement('div')
                 alertDiv.className = 'alert alert-danger mt-3'
-                alertDiv.innerHTML = `<i class="fas fa-exclamation-triangle"></i> ${selectOneMessage}`
+                alertDiv.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Veuillez sélectionner au moins une date.'
 
+                // Insérer l'alerte au début du formulaire
                 const form = this.element
                 form.insertBefore(alertDiv, form.firstChild)
 
+                // Supprimer l'alerte après 5 secondes
                 setTimeout(() => {
                     if (alertDiv.parentNode) {
                         alertDiv.parentNode.removeChild(alertDiv)
@@ -261,13 +271,50 @@ export default class extends Controller {
         return true
     }
 
-    /**
-     * Formate une date en string YYYY-MM-DD sans problème de fuseau horaire
-     */
-    formatDateToString(date) {
-        const year = date.getFullYear()
-        const month = String(date.getMonth() + 1).padStart(2, '0')
-        const day = String(date.getDate()).padStart(2, '0')
-        return `${year}-${month}-${day}`
+    initializeModeOptions() {
+        console.log("Initializing mode options...")
+
+        // Gestion des modes de sélection visuels
+        const modeOptions = this.element.querySelectorAll('.availability__duplicate-mode-option')
+        const radioInputs = this.element.querySelectorAll('input[name="duplicate_availability[selectionMode]"]')
+
+        // Initialiser l'état visuel
+        radioInputs.forEach((radio, index) => {
+            if (radio.checked) {
+                modeOptions[index].classList.add('availability__duplicate-mode-option--active')
+            }
+
+            radio.addEventListener('change', () => {
+                // Retirer la classe active de toutes les options
+                modeOptions.forEach(option => option.classList.remove('availability__duplicate-mode-option--active'))
+
+                // Ajouter la classe active à l'option sélectionnée
+                if (radio.checked) {
+                    modeOptions[index].classList.add('availability__duplicate-mode-option--active')
+                }
+            })
+        })
+
+        // Permettre le clic sur toute la card pour sélectionner
+        modeOptions.forEach((option, index) => {
+            option.addEventListener('click', () => {
+                radioInputs[index].checked = true
+                radioInputs[index].dispatchEvent(new Event('change'))
+            })
+        })
+    }
+
+    scrollToAlertsIfNeeded() {
+        // Faire défiler vers les messages d'alerte s'ils existent
+        const alertsContainer = this.element.querySelector('.availability__duplicate-alerts')
+        if (alertsContainer) {
+            setTimeout(() => {
+                alertsContainer.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start',
+                    inline: 'nearest'
+                })
+            }, 300)
+        }
     }
 }

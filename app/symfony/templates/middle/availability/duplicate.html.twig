@@ -64,19 +64,21 @@ storageKey: 'availabilityTabsNavigation',
             <!-- Informations de l'availability originale -->
             <div class="availability__duplicate-original">
                 <div class="availability__duplicate-original-header">
-                    {% if availability.dateEnd and availability.dateEnd < date() %}
-                        <span class="availability__duplicate-original-status availability__duplicate-original-status--expired">
-                            <i class="fas fa-clock"></i> {{ 'Événement expiré (utilisé comme modèle)'|trans }}
+                    {% if availability.dateEnd and availability.dateEnd < date() %} <span
+                        class="availability__duplicate-original-status availability__duplicate-original-status--expired">
+                        <i class="fas fa-clock"></i> {{ 'Événement expiré (utilisé comme modèle)'|trans }}
                         </span>
-                    {% elseif availability.dateStart and availability.dateStart > date() %}
-                        <span class="availability__duplicate-original-status availability__duplicate-original-status--future">
+                        {% elseif availability.dateStart and availability.dateStart > date() %}
+                        <span
+                            class="availability__duplicate-original-status availability__duplicate-original-status--future">
                             <i class="fas fa-calendar-plus"></i> {{ 'Événement futur'|trans }}
                         </span>
-                    {% else %}
-                        <span class="availability__duplicate-original-status availability__duplicate-original-status--current">
+                        {% else %}
+                        <span
+                            class="availability__duplicate-original-status availability__duplicate-original-status--current">
                             <i class="fas fa-calendar-check"></i> {{ 'Événement en cours'|trans }}
                         </span>
-                    {% endif %}
+                        {% endif %}
                 </div>
                 <div class="availability__duplicate-original-info">
 
@@ -386,48 +388,4 @@ storageKey: 'availabilityTabsNavigation',
     </div>
 </div>
 
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        // Gestion des modes de sélection visuels
-        const modeOptions = document.querySelectorAll('.availability__duplicate-mode-option');
-        const radioInputs = document.querySelectorAll('input[name="duplicate_availability[selectionMode]"]');
-
-        // Initialiser l'état visuel
-        radioInputs.forEach((radio, index) => {
-            if (radio.checked) {
-                modeOptions[index].classList.add('availability__duplicate-mode-option--active');
-            }
-
-            radio.addEventListener('change', function () {
-                // Retirer la classe active de toutes les options
-                modeOptions.forEach(option => option.classList.remove('availability__duplicate-mode-option--active'));
-
-                // Ajouter la classe active à l'option sélectionnée
-                if (this.checked) {
-                    modeOptions[index].classList.add('availability__duplicate-mode-option--active');
-                }
-            });
-        });
-
-        // Permettre le clic sur toute la card pour sélectionner
-        modeOptions.forEach((option, index) => {
-            option.addEventListener('click', function () {
-                radioInputs[index].checked = true;
-                radioInputs[index].dispatchEvent(new Event('change'));
-            });
-        });
-
-        // Faire défiler vers les messages d'alerte s'ils existent
-        const alertsContainer = document.querySelector('.availability__duplicate-alerts');
-        if (alertsContainer) {
-            setTimeout(() => {
-                alertsContainer.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start',
-                    inline: 'nearest'
-                });
-            }, 300);
-        }
-    });
-</script>
 {% endblock %}

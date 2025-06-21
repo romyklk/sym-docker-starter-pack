@@ -7,9 +7,6 @@ use App\Enum\SelectModeEnum;
 
 /**
  * Data Transfer Object pour les données de duplication.
- *
- * Principe SRP : Responsable uniquement du transport des données.
- * Principe Immutability : Les données ne peuvent pas être modifiées après création.
  */
 readonly class DuplicationRequestDTO
 {

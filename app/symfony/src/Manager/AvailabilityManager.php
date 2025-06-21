@@ -6,10 +6,10 @@ use App\Entity\Availability;
 use App\Entity\Entite;
 use App\Entity\User;
 use App\Repository\AvailabilityRepository;
+use App\Service\Availability\AvailabilityDuplicationService;
 use App\Service\FlashMessageService;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\QueryBuilder;
-use App\Service\Availability\AvailabilityDuplicationService;
 use Knp\Component\Pager\Pagination\PaginationInterface;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Component\HttpFoundation\Request;
@@ -351,8 +351,8 @@ class AvailabilityManager extends BaseManager
      * @param Availability            $originalAvailability L'availability à dupliquer
      * @param string                  $selectedDatesJson    JSON des dates sélectionnées
      * @param bool                    $keepOriginalTimes    Garder les horaires originaux
-     * @param DateTimeInterface|null $newStartTime         Nouvelle heure de début
-     * @param DateTimeInterface|null $newEndTime           Nouvelle heure de fin
+     * @param \DateTimeInterface|null $newStartTime         Nouvelle heure de début
+     * @param \DateTimeInterface|null $newEndTime           Nouvelle heure de fin
      *
      * @return array{success: int, errors: string[]} Résultat de la duplication avec succès et erreurs
      */
@@ -360,8 +360,8 @@ class AvailabilityManager extends BaseManager
         Availability $originalAvailability,
         string $selectedDatesJson,
         bool $keepOriginalTimes = true,
-        ?DateTimeInterface $newStartTime = null,
-        ?DateTimeInterface $newEndTime = null,
+        ?\DateTimeInterface $newStartTime = null,
+        ?\DateTimeInterface $newEndTime = null,
     ): array {
         return $this->duplicationService->duplicate(
             $originalAvailability,

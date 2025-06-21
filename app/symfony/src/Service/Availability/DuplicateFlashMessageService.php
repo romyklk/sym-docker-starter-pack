@@ -7,8 +7,6 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * Service pour gérer les messages flash de duplication.
- *
- * Principe SRP : Responsable uniquement de la gestion des messages utilisateur.
  */
 class DuplicateFlashMessageService
 {

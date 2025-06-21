@@ -3,13 +3,9 @@
 namespace App\Service\Availability;
 
 use App\Entity\Availability;
-use DateTimeImmutable;
-use DateTimeInterface;
 
 /**
  * Service responsable du clonage d'availabilities.
- * 
- * Respecte le principe SRP en se concentrant uniquement sur la création de nouvelles instances.
  */
 class AvailabilityCloner
 {
@@ -18,8 +14,8 @@ class AvailabilityCloner
      */
     public function clone(
         Availability $original,
-        DateTimeImmutable $newDateStart,
-        DateTimeImmutable $newDateEnd
+        \DateTimeImmutable $newDateStart,
+        \DateTimeImmutable $newDateEnd,
     ): Availability {
         $clone = new Availability();
 
@@ -42,15 +38,15 @@ class AvailabilityCloner
     /**
      * Calcule les nouvelles dates basées sur une date cible et les horaires.
      *
-     * @return array{start: DateTimeImmutable, end: DateTimeImmutable}
+     * @return array{start: \DateTimeImmutable, end: \DateTimeImmutable}
      */
     public function calculateNewDates(
-        DateTimeImmutable $targetDate,
+        \DateTimeImmutable $targetDate,
         bool $keepOriginalTimes,
-        DateTimeInterface $originalStart,
-        DateTimeInterface $originalEnd,
-        ?DateTimeInterface $newStartTime = null,
-        ?DateTimeInterface $newEndTime = null
+        \DateTimeInterface $originalStart,
+        \DateTimeInterface $originalEnd,
+        ?\DateTimeInterface $newStartTime = null,
+        ?\DateTimeInterface $newEndTime = null,
     ): array {
         if ($keepOriginalTimes) {
             $newDateStart = $targetDate->setTime(
@@ -82,7 +78,7 @@ class AvailabilityCloner
 
         return [
             'start' => $newDateStart,
-            'end' => $newDateEnd
+            'end' => $newDateEnd,
         ];
     }
 }

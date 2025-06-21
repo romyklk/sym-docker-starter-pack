@@ -6,9 +6,6 @@ use App\DTO\DuplicationRequestDTO;
 
 /**
  * Interface pour les services de validation de duplication.
- *
- * Principe DIP : Dépendre d'abstractions, pas d'implémentations.
- * Principe ISP : Interface spécifique au domaine de validation.
  */
 interface DuplicateValidationInterface
 {

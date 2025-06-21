@@ -6,8 +6,6 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * Enum pour les jours de la semaine.
- *
- * Principe type safety : Évite les magic numbers et garantit des valeurs valides.
  */
 enum WeekDayEnum: int
 {
