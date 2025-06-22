@@ -77,6 +77,8 @@ home:
         email:
           not_blank: "Veuillez entrer votre adresse email"
           invalid: "Veuillez entrer une adresse email valide"
+    emergency: 
+      content: " Venez explorer notre solution pensée pour simplifier la gestion de votre église."
 
   # Animation text-rough
   animation:

@@ -3,7 +3,8 @@
 <turbo-frame id="waitlist-frame">
     <div class="waitlist-form-content">
         <h3 class="waitlist-form-title">{{ 'home.waitlist.form.title'|trans }}</h3>
-        <p class="waitlist-form-subtitle">{{ 'home.waitlist.form.subtitle'|trans|raw }}</p>
+         <p class="waitlist-emergency">{{ 'home.waitlist.emergency.content'|trans }}</p>
+        <p class="waitlist-form-subtitle"> </p>
 
         {% for message in app.flashes('error') %}
             <div class="alert alert-danger">{{ message }}</div>
