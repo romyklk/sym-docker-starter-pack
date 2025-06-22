@@ -78,7 +78,7 @@ home:
           not_blank: "Veuillez entrer votre adresse email"
           invalid: "Veuillez entrer une adresse email valide"
     emergency: 
-      content: "La version démo est réservée aux membres de notre liste d’attente exclusive, ne manquez pas votre chance. "
+      content: " Venez explorer notre solution pensée pour simplifier la gestion de votre église."
 
   # Animation text-rough
   animation:

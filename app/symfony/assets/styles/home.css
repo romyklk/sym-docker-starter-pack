@@ -2011,23 +2011,7 @@
     margin-bottom: 1.5rem;
     text-align: center;
 }
-.countdown {
-    font-size: 1.5rem;
-    font-weight: bold;
-    color: green;
-    transition: color 0.5s ease;
-  }
 
-  .countdown.warning {
-    color: red;
-    animation: pulse 1s ease-in-out infinite;
-  }
-
-  @keyframes pulse {
-    0%   { opacity: 1; }
-    50%  { opacity: 0.4; }
-    100% { opacity: 1; }
-  }
 .waitlist-counter {
     font-weight: 700;
     color: var(--primary);
@@ -2080,7 +2064,7 @@
     box-shadow: 0 10px 25px rgba(var(--primary-rgb), 0.3);
 }
 
-.waitlist-privacy, .waitlist-emergency {
+.waitlist-privacy {
     font-size: 0.875rem;
     color: #64748b;
     text-align: center;
