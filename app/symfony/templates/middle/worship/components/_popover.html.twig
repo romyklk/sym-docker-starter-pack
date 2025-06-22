@@ -7,7 +7,7 @@
                 {{ include('middle/worship/_worship_badge.html.twig', {worship: worship}) }}
                 <h2 class="worship-popover__title">{{ worship.name|upper }}</h2>
                 {% if worship.subtitle %}
-                    <div class="worship-popover__subtitle">{{ worship.subtitle }}</div>
+                <div class="worship-popover__subtitle">{{ worship.subtitle }}</div>
                 {% endif %}
             </div>
             <button type="button" class="worship-popover__close" popovertarget="worship-popover-{{ worship.id }}">
@@ -16,20 +16,20 @@
 
             <div class="worship-popover__dates">
                 {% if worship.startDate %}
-                    <div class="worship-popover__date-item">
-                        <i class="fa fa-calendar"></i>
-                        <span class="date-bold">{{ worship.startDate|date('d/m/Y') }}</span>
-                        <i class="fa fa-clock ml-1"></i>
-                        <span class="date-bold">{{ worship.startDate|date('H:i') }}</span>
-                    </div>
+                <div class="worship-popover__date-item">
+                    <i class="fa fa-calendar"></i>
+                    <span class="date-bold">{{ worship.startDate|date('d/m/Y') }}</span>
+                    <i class="fa fa-clock ml-1"></i>
+                    <span class="date-bold">{{ worship.startDate|date('H:i') }}</span>
+                </div>
                 {% endif %}
                 {% if worship.endDate %}
-                    <div class="worship-popover__date-item">
-                        <i class="fa fa-calendar"></i>
-                        <span class="date-bold">{{ worship.endDate|date('d/m/Y') }}</span>
-                        <i class="fa fa-clock ml-1"></i>
-                        <span class="date-bold">{{ worship.endDate|date('H:i') }}</span>
-                    </div>
+                <div class="worship-popover__date-item">
+                    <i class="fa fa-calendar"></i>
+                    <span class="date-bold">{{ worship.endDate|date('d/m/Y') }}</span>
+                    <i class="fa fa-clock ml-1"></i>
+                    <span class="date-bold">{{ worship.endDate|date('H:i') }}</span>
+                </div>
                 {% endif %}
             </div>
         </div>
@@ -37,26 +37,32 @@
         <div class="worship-popover__content">
             <div class="worship-popover__people">
                 <div class="worship-popover__person">
-                    <div class="worship-popover__person-photo speaker" {% if worship.speakerPhoto %} style="background-image: url('{{ asset('uploads/worship/' ~ worship.speakerPhoto) }}')" {% endif %}>
+                    <div class="worship-popover__person-photo speaker" {% if worship.speakerPhoto %}
+                        style="background-image: url('{{ asset('uploads/worship/' ~ worship.speakerPhoto) }}')" {% endif
+                        %}>
                         {% if not worship.speakerPhoto %}
-                            <i class="fa fa-microphone"></i>
+                        <i class="fa fa-microphone"></i>
                         {% endif %}
                     </div>
                     <div class="worship-popover__person-info">
                         <span class="worship-popover__person-role">{{ 'app.worship.card.speaker'|trans }}</span>
-                        <span class="worship-popover__person-name">{{ worship.speaker ?: 'app.worship.card.not_specified'|trans }}</span>
+                        <span class="worship-popover__person-name">{{ worship.speaker ?:
+                            'app.worship.card.not_specified'|trans }}</span>
                     </div>
                 </div>
 
                 <div class="worship-popover__person">
-                    <div class="worship-popover__person-photo leader" {% if worship.leaderPhoto %} style="background-image: url('{{ asset('uploads/worship/' ~ worship.leaderPhoto) }}')" {% endif %}>
+                    <div class="worship-popover__person-photo leader" {% if worship.leaderPhoto %}
+                        style="background-image: url('{{ asset('uploads/worship/' ~ worship.leaderPhoto) }}')" {% endif
+                        %}>
                         {% if not worship.leaderPhoto %}
-                            <i class="fa fa-user"></i>
+                        <i class="fa fa-user"></i>
                         {% endif %}
                     </div>
                     <div class="worship-popover__person-info">
                         <span class="worship-popover__person-role">{{ 'app.worship.card.leader'|trans }}</span>
-                        <span class="worship-popover__person-name">{{ worship.leader ?: 'app.worship.card.not_specified'|trans }}</span>
+                        <span class="worship-popover__person-name">{{ worship.leader ?:
+                            'app.worship.card.not_specified'|trans }}</span>
                     </div>
                 </div>
             </div>
@@ -64,130 +70,139 @@
             <section class="worship-popover__details-section">
 
                 {% if worship.theme or worship.subtheme or worship.description %}
-                    <input type="checkbox" id="details-toggle-{{ worship.id }}" class="worship-popover__details-checkbox">
-                    <label for="details-toggle-{{ worship.id }}" class="worship-popover__details-header">
-                        <div class="worship-popover__details-title">
-                            <i class="fa fa-info-circle"></i>
-                            <span>{{ 'app.worship.popover.details'|trans }}</span>
-                        </div>
-                        <div class="worship-popover__details-toggle">
-                            <i class="fa fa-chevron-down"></i>
-                        </div>
-                    </label>
-                    <div class="worship-popover__details">
-                        {% if worship.theme %}
-                            <div class="worship-popover__detail-item">
-                                <div class="worship-popover__detail-title theme-color">
-                                    <i class="fa fa-bookmark"></i>
-                                    <span class="theme-color">{{ 'app.worship.popover.theme'|trans }}</span>
-                                </div>
-                                <div class="worship-popover__detail-content">{{ worship.theme }}</div>
-                            </div>
-                        {% endif %}
-
-                        {% if worship.subtheme %}
-                            <div class="worship-popover__detail-item">
-                                <div class="worship-popover__detail-title subtheme-color">
-                                    <i class="fa fa-tag"></i>
-                                    <span class="subtheme-color">{{ 'app.worship.popover.subtheme'|trans }}</span>
-                                </div>
-                                <div class="worship-popover__detail-content">{{ worship.subtheme }}</div>
-                            </div>
-                        {% endif %}
-
-                        {% if worship.description %}
-                            <div class="worship-popover__detail-item">
-                                <div class="worship-popover__detail-title description-color">
-                                    <i class="fa fa-align-left"></i>
-                                    <span class="description-color">{{ 'app.worship.popover.description'|trans }}</span>
-                                </div>
-                                <div class="worship-popover__detail-content">{{ worship.description }}</div>
-                            </div>
-                        {% endif %}
+                <input type="checkbox" id="details-toggle-{{ worship.id }}" class="worship-popover__details-checkbox">
+                <label for="details-toggle-{{ worship.id }}" class="worship-popover__details-header">
+                    <div class="worship-popover__details-title">
+                        <i class="fa fa-info-circle"></i>
+                        <span>{{ 'app.worship.popover.details'|trans }}</span>
                     </div>
+                    <div class="worship-popover__details-toggle">
+                        <i class="fa fa-chevron-down"></i>
+                    </div>
+                </label>
+                <div class="worship-popover__details">
+                    {% if worship.theme %}
+                    <div class="worship-popover__detail-item">
+                        <div class="worship-popover__detail-title theme-color">
+                            <i class="fa fa-bookmark"></i>
+                            <span class="theme-color">{{ 'app.worship.popover.theme'|trans }}</span>
+                        </div>
+                        <div class="worship-popover__detail-content">{{ worship.theme }}</div>
+                    </div>
+                    {% endif %}
+
+                    {% if worship.subtheme %}
+                    <div class="worship-popover__detail-item">
+                        <div class="worship-popover__detail-title subtheme-color">
+                            <i class="fa fa-tag"></i>
+                            <span class="subtheme-color">{{ 'app.worship.popover.subtheme'|trans }}</span>
+                        </div>
+                        <div class="worship-popover__detail-content">{{ worship.subtheme }}</div>
+                    </div>
+                    {% endif %}
+
+                    {% if worship.description %}
+                    <div class="worship-popover__detail-item">
+                        <div class="worship-popover__detail-title description-color">
+                            <i class="fa fa-align-left"></i>
+                            <span class="description-color">{{ 'app.worship.popover.description'|trans }}</span>
+                        </div>
+                        <div class="worship-popover__detail-content">{{ worship.description }}</div>
+                    </div>
+                    {% endif %}
+                </div>
                 {% endif %}
 
                 {% set now = 'now'|date('U') %}
                 {% if worship.endDate and now > worship.endDate|date('U') %}
-                    <div class="worship-popover__participants">
-                        {% if worship.estimatedMembers <= 0 %}
-                            <div class="worship-popover__detail-title participants-color">
-                                <i class="fa fa-users"></i>
-                                <span class="participants-color">{{ 'app.worship.popover.participants'|trans }}</span>
-                            </div>
-                        {% endif %}
+                <div class="worship-popover__participants">
+                    {% if worship.estimatedMembers <= 0 %} <div
+                        class="worship-popover__detail-title participants-color">
+                        <i class="fa fa-users"></i>
+                        <span class="participants-color">{{ 'app.worship.popover.participants'|trans }}</span>
+                </div>
+                {% endif %}
 
-                        <div class="worship-popover__detail-content">
-                            {% if worship.estimatedMembers > 0 %}
-                                <div class="worship-popover__detail-title participants-color">
-                                    <i class="fa fa-users"></i>
-                                    <span class="participants-color">{{ worship.estimatedMembers }}
-                                        {{ 'app.worship.popover.participants'|trans }}</span>
-                                </div>
-                            {% else %}
-                                <div class="worship-popover__participants-form">
-                                    <input type="checkbox" id="participants-toggle-{{ worship.id }}" class="worship-popover__participants-toggle">
-                                    <label for="participants-toggle-{{ worship.id }}" class="worship-popover__add-participants-btn">
-                                        <i class="fa fa-plus-circle"></i>
-                                        {{ 'app.worship.popover.add_participants'|trans }}
-                                    </label>
-                                    <div class="worship-popover__participants-input-container">
-                                        <div class="worship-popover__participants-form-group">
-                                            <input type="number" class="worship-popover__participants-input" id="participantsCount-{{ worship.id }}" placeholder="{{ 'app.worship.popover.number_placeholder'|trans }}" min="1" max="9999" required>
-                                            <button type="button" class="worship-popover__participants-submit" data-worship-id="{{ worship.id }}">
-                                                <i class="fa fa-check"></i>
-                                            </button>
-                                        </div>
-                                        <div class="worship-popover__participants-error" id="participantsError-{{ worship.id }}"></div>
-                                    </div>
-                                </div>
-                            {% endif %}
+                <div class="worship-popover__detail-content">
+                    {% if worship.estimatedMembers > 0 %}
+                    <div class="worship-popover__detail-title participants-color">
+                        <i class="fa fa-users"></i>
+                        <span class="participants-color">{{ worship.estimatedMembers }}
+                            {{ 'app.worship.popover.participants'|trans }}</span>
+                    </div>
+                    {% else %}
+                    <div class="worship-popover__participants-form">
+                        <input type="checkbox" id="participants-toggle-{{ worship.id }}"
+                            class="worship-popover__participants-toggle">
+                        <label for="participants-toggle-{{ worship.id }}" class="worship-popover__add-participants-btn">
+                            <i class="fa fa-plus-circle"></i>
+                            {{ 'app.worship.popover.add_participants'|trans }}
+                        </label>
+                        <div class="worship-popover__participants-input-container">
+                            <div class="worship-popover__participants-form-group">
+                                <input type="number" class="worship-popover__participants-input"
+                                    id="participantsCount-{{ worship.id }}"
+                                    placeholder="{{ 'app.worship.popover.number_placeholder'|trans }}" min="1"
+                                    max="9999" required>
+                                <button type="button" class="worship-popover__participants-submit"
+                                    data-worship-id="{{ worship.id }}">
+                                    <i class="fa fa-check"></i>
+                                </button>
+                            </div>
+                            <div class="worship-popover__participants-error" id="participantsError-{{ worship.id }}">
+                            </div>
                         </div>
                     </div>
-                {% endif %}
-            </section>
-
-            <section class="worship-popover__actions-section worship-popover__actions-section-desktop">
-                <div class="worship-popover__actions">
-                    <a href="{{ path('app_middle_new-member_list', {id: worship.id}) }}" class="worship-popover__btn worship-popover__btn--members">
-                        <i class="fa fa-user-plus"></i>
-                        <span>{{ 'app.btn.new-members'|trans }}</span>
-                    </a>
-
-                    <a href="{{ path('app_middle_donation_add_worship', {id: worship.id}) }}" class="worship-popover__btn worship-popover__btn--donation">
-                        <i class="fa fa-hand-holding-usd"></i>
-                        <span>{{ 'app.worship.popover.donation'|trans }}</span>
-                    </a>
-
-                    <a href="{{ path('app_middle_worship_edit', {id: worship.id}) }}" class="worship-popover__btn worship-popover__btn--edit">
-                        <i class="fa fa-edit"></i>
-                        <span>{{ 'app.worship.popover.edit'|trans }}</span>
-                    </a>
-
-                    <a href="{{ path('app_middle_invite_new', {id: worship.id}) }}" class="worship-popover__btn worship-popover__btn--invite">
-                        <i class="fa fa-envelope"></i>
-                        <span>{{ 'app.worship.popover.invite'|trans }}</span>
-                    </a>
+                    {% endif %}
                 </div>
-            </section>
-
-            <section class="worship-popover__actions-section worship-popover__actions-section-mobile">
-                <div class="worship-popover__actions-mobile">
-                    <a href="{{ path('app_middle_new-member_list', {id: worship.id}) }}" class="worship-popover__btn-mobile worship-popover__btn--members">
-                        <i class="fa fa-user-plus"></i>
-                    </a>
-                    <a href="{{ path('app_middle_donation_add_worship', {id: worship.id}) }}" class="worship-popover__btn-mobile worship-popover__btn--donation">
-                        <i class="fa fa-hand-holding-usd"></i>
-                    </a>
-                    <a href="{{ path('app_middle_worship_edit', {id: worship.id}) }}" class="worship-popover__btn-mobile worship-popover__btn--edit">
-                        <i class="fa fa-edit"></i>
-                    </a>
-                    <a href="{{ path('app_middle_invite_new', {id: worship.id}) }}" class="worship-popover__btn-mobile worship-popover__btn--invite">
-                        <i class="fa fa-envelope"></i>
-                    </a>
-                </div>
-            </section>
-
         </div>
+        {% endif %}
+        </section>
+
+        <section class="worship-popover__actions-section">
+            <div class="worship-popover__actions-grid">
+                <a href="{{ path('app_middle_new-member_list', {id: worship.id}) }}"
+                    class="worship-popover__action-btn worship-popover__btn--members">
+                    <div class="worship-popover__btn-icon">
+                        <i class="fa fa-user-plus"></i>
+                    </div>
+                    <span class="worship-popover__btn-text">{{ 'app.btn.new-members'|trans }}</span>
+                </a>
+
+                <a href="{{ path('app_middle_donation_add_worship', {id: worship.id}) }}"
+                    class="worship-popover__action-btn worship-popover__btn--donation">
+                    <div class="worship-popover__btn-icon">
+                        <i class="fa fa-hand-holding-usd"></i>
+                    </div>
+                    <span class="worship-popover__btn-text">{{ 'app.worship.popover.donation'|trans }}</span>
+                </a>
+
+                <a href="{{ path('app_middle_worship_duplicate', {id: worship.id}) }}"
+                    class="worship-popover__action-btn worship-popover__btn--duplicate">
+                    <div class="worship-popover__btn-icon">
+                        <i class="fa fa-copy"></i>
+                    </div>
+                    <span class="worship-popover__btn-text">{{ 'duplicate.button'|trans({}, 'worship') }}</span>
+                </a>
+
+                <a href="{{ path('app_middle_worship_edit', {id: worship.id}) }}"
+                    class="worship-popover__action-btn worship-popover__btn--edit">
+                    <div class="worship-popover__btn-icon">
+                        <i class="fa fa-edit"></i>
+                    </div>
+                    <span class="worship-popover__btn-text">{{ 'app.worship.popover.edit'|trans }}</span>
+                </a>
+
+                <a href="{{ path('app_middle_invite_new', {id: worship.id}) }}"
+                    class="worship-popover__action-btn worship-popover__btn--invite">
+                    <div class="worship-popover__btn-icon">
+                        <i class="fa fa-envelope"></i>
+                    </div>
+                    <span class="worship-popover__btn-text">{{ 'app.worship.popover.invite'|trans }}</span>
+                </a>
+            </div>
+        </section>
+
     </div>
+</div>
 </div>

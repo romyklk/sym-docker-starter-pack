@@ -71,7 +71,7 @@ class WorshipRepository extends ServiceEntityRepository
                 $qb->expr()->like('w.theme', ':search'),
                 $qb->expr()->like('w.description', ':search')
             ))
-                ->setParameter('search', '%'.$filters['search'].'%');
+                ->setParameter('search', '%' . $filters['search'] . '%');
         }
 
         return $qb;
@@ -94,5 +94,18 @@ class WorshipRepository extends ServiceEntityRepository
             ->orderBy('w.startDate', 'ASC')
             ->getQuery()
             ->getResult();
+    }
+
+    /**
+     * Compte le nombre de worships pour une entité donnée.
+     */
+    public function countByEntite(Entite $entite): int
+    {
+        return $this->createQueryBuilder('w')
+            ->select('COUNT(w.id)')
+            ->where('w.entity = :entity')
+            ->setParameter('entity', $entite)
+            ->getQuery()
+            ->getSingleScalarResult();
     }
 }

@@ -1,0 +1,466 @@
+{% trans_default_domain 'worship' %}
+
+{% extends 'base_app.html.twig' %}
+
+{% block title %}{{ 'worship.duplicate.title'|trans }}{% endblock %}
+
+{% block stylesheets %}
+{{ parent() }}
+<link rel="stylesheet" href="{{ asset('styles/worship-duplicate.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<!-- Tab Navigation -->
+{{ component('tab_component', {
+tabs: [
+{id: 'list', title: 'app.worship.tab_component.title'|trans({}, 'meeting'), icon: 'fa-solid fa-list-ol',
+redirectUrl:
+path('app_middle_worship_index')},
+{id: 'add', title: 'app.worship.tab_component.title_add'|trans({}, 'meeting'), icon: 'fa-solid fa-plus',
+redirectUrl:
+path('app_middle_worship_new')},
+{id: 'duplicate', title: 'worship.duplicate.button'|trans, icon: 'fa-solid fa-copy', redirectUrl:
+path('app_middle_worship_index')},
+],
+activeTab: 'duplicate',
+storageKey: 'worshipTabsNavigation',
+}) }}
+
+<div class="row">
+    {{ include('layouts/_flash_messages.html.twig') }}
+</div>
+<div class="worship__duplicate-container">
+    <div class="worship__duplicate-wrapper">
+        <!-- Header moderne -->
+        <div class="worship__duplicate-header">
+            <h1 class="worship__duplicate-title">{{ 'worship.duplicate.title'|trans }}</h1>
+            <p class="worship__duplicate-subtitle">{{ 'worship.duplicate.subtitle'|trans }}</p>
+        </div>
+
+        <div class="worship__duplicate-card">
+            <!-- Informations de quota -->
+            {% if quotaInfo is defined %}
+            <div class="worship__duplicate-quota">
+                <div class="worship__duplicate-quota-header">
+                    <h3>
+                        <i class="fas fa-chart-pie"></i> {{ 'availability.quota.title'|trans({}, 'availability') }}
+                        <span class="worship__duplicate-quota-current">{{ quotaInfo.used }}</span>
+                        <span class="worship__duplicate-quota-separator">/</span>
+                        <span class="worship__duplicate-quota-max">{{ quotaInfo.max }}</span>
+                    </h3>
+                </div>
+                <div class="worship__duplicate-quota-info">
+                    <div class="worship__duplicate-quota-bar">
+                        <div class="worship__duplicate-quota-progress"
+                            style="width: {{ quotaInfo.max > 0 ? (quotaInfo.used / quotaInfo.max * 100)|round : 0 }}%;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            {% if quotaInfo is defined and quotaInfo.remaining > 0 %}
+            <!-- Informations du worship original -->
+            <div class="worship__duplicate-original">
+                <div class="worship__duplicate-original-header">
+                    {% if worship.endDate and worship.endDate < date() %} <span
+                        class="worship__duplicate-original-status worship__duplicate-original-status--expired">
+                        <i class="fas fa-clock"></i> {{ 'Événement expiré (utilisé comme modèle)'|trans }}
+                        </span>
+                        {% elseif worship.startDate and worship.startDate > date() %}
+                        <span class="worship__duplicate-original-status worship__duplicate-original-status--future">
+                            <i class="fas fa-calendar-plus"></i> {{ 'Événement futur'|trans }}
+                        </span>
+                        {% else %}
+                        <span class="worship__duplicate-original-status worship__duplicate-original-status--current">
+                            <i class="fas fa-calendar-check"></i> {{ 'Événement en cours'|trans }}
+                        </span>
+                        {% endif %}
+                </div>
+                <div class="worship__duplicate-original-info">
+
+                    <div class="worship__duplicate-original-item">
+                        <div class="worship__duplicate-original-label">
+                            <i class="fas fa-tag"></i> {{ 'worship.original.name_label'|trans }}
+                        </div>
+                        <div class="worship__duplicate-original-value">{{ worship.name ??
+                            'worship.original.no_name'|trans }}</div>
+                    </div>
+                    <div class="worship__duplicate-original-item">
+                        <div class="worship__duplicate-original-label">
+                            <i class="fas fa-play-circle"></i> {{ 'worship.original.start_date_label'|trans }}
+                        </div>
+                        <div class="worship__duplicate-original-value">
+                            {{ worship.startDate ? worship.startDate|date('d/m/Y à H:i') :
+                            'worship.original.not_defined'|trans }}
+                        </div>
+                    </div>
+                    <div class="worship__duplicate-original-item">
+                        <div class="worship__duplicate-original-label">
+                            <i class="fas fa-stop-circle"></i> {{ 'worship.original.end_date_label'|trans }}
+                        </div>
+                        <div class="worship__duplicate-original-value">
+                            {{ worship.endDate ? worship.endDate|date('d/m/Y à H:i') :
+                            'worship.original.not_defined'|trans }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {{ form_start(form, {
+            attr: {
+            id: 'worship__duplicate-form',
+            'data-controller': 'worship-duplicate',
+            'data-turbo': 'false',
+            'data-worship-duplicate-month-names-value': [
+            'worship.calendar.months.january'|trans,
+            'worship.calendar.months.february'|trans,
+            'worship.calendar.months.march'|trans,
+            'worship.calendar.months.april'|trans,
+            'worship.calendar.months.may'|trans,
+            'worship.calendar.months.june'|trans,
+            'worship.calendar.months.july'|trans,
+            'worship.calendar.months.august'|trans,
+            'worship.calendar.months.september'|trans,
+            'worship.calendar.months.october'|trans,
+            'worship.calendar.months.november'|trans,
+            'worship.calendar.months.december'|trans,
+            ]|json_encode,
+            'data-worship-duplicate-day-names-value': [
+            'worship.calendar.days.monday'|trans,
+            'worship.calendar.days.tuesday'|trans,
+            'worship.calendar.days.wednesday'|trans,
+            'worship.calendar.days.thursday'|trans,
+            'worship.calendar.days.friday'|trans,
+            'worship.calendar.days.saturday'|trans,
+            'worship.calendar.days.sunday'|trans,
+            ]|json_encode,
+            'data-worship-duplicate-no-dates-message-value':
+            'worship.calendar.js_messages.no_dates_selected'|trans,
+            'data-worship-duplicate-select-one-message-value':
+            'worship.calendar.js_messages.select_at_least_one'|trans,
+            'data-worship-duplicate-locale-value': app.request.locale,
+            },
+            }) }}
+
+            <div class="worship__duplicate-form-container">
+                <!-- Section 1: Mode de sélection -->
+                <div class="worship__duplicate-section">
+                    <h2 class="worship__duplicate-section-title">
+                        <i class="fas fa-route"></i>
+                        {{ 'worship.selection_mode.title'|trans }}
+                    </h2>
+                    <p class="worship__duplicate-section-description">{{
+                        'worship.selection_mode.description'|trans }}</p>
+
+                    <div class="worship__duplicate-modes">
+                        <label class="worship__duplicate-mode-option worship__duplicate-mode-option--active">
+                            {{ form_widget(form.selectionMode.0, {
+                            attr: {
+                            'data-worship-duplicate-target': 'selectionModeRadio',
+                            },
+                            }) }}
+                            <i class="fas fa-mouse-pointer worship__duplicate-mode-icon"></i>
+                            <div class="worship__duplicate-mode-title">{{
+                                'worship.selection_mode.manual.title'|trans }}
+                            </div>
+                            <div class="worship__duplicate-mode-description">{{
+                                'worship.selection_mode.manual.instruction'|trans }}</div>
+                        </label>
+
+                        <label class="worship__duplicate-mode-option">
+                            {{ form_widget(form.selectionMode.1, {
+                            attr: {
+                            'data-worship-duplicate-target': 'selectionModeRadio',
+                            },
+                            }) }}
+                            <i class="fas fa-repeat worship__duplicate-mode-icon"></i>
+                            <div class="worship__duplicate-mode-title">{{
+                                'worship.selection_mode.recurrence.title'|trans
+                                }}</div>
+                            <div class="worship__duplicate-mode-description">{{
+                                'worship.selection_mode.recurrence.instruction'|trans }}</div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Section 2: Sélection manuelle -->
+                <div class="worship__duplicate-section worship__duplicate-section--manual"
+                    id="worship__duplicate-manual-section" data-worship-duplicate-target="manualSection">
+                    <h2 class="worship__duplicate-section-title">
+                        <i class="fas fa-calendar-check"></i>
+                        {{ 'worship.manual_selection.calendar_title'|trans }}
+                    </h2>
+                    <p class="worship__duplicate-section-description">{{
+                        'worship.manual_selection.calendar_description'|trans }}</p>
+
+                    <div class="worship__duplicate-calendar">
+                        <div class="worship__duplicate-calendar-nav">
+                            <button type="button" class="worship__duplicate-nav-btn"
+                                data-action="click->worship-duplicate#prevMonth">
+                                <i class="fas fa-chevron-left"></i>
+                                {{ 'worship.calendar.previous'|trans }}
+                            </button>
+                            <span class="worship__duplicate-current-month"
+                                data-worship-duplicate-target="currentMonth"></span>
+                            <button type="button" class="worship__duplicate-nav-btn"
+                                data-action="click->worship-duplicate#nextMonth">
+                                {{ 'worship.calendar.next'|trans }}
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+
+                        <div class="worship__duplicate-calendar-grid" data-worship-duplicate-target="calendarGrid">
+                            <!-- Le calendrier sera généré par Stimulus -->
+                        </div>
+                    </div>
+
+                    <div class="worship__duplicate-selected-dates">
+                        <div class="worship__duplicate-selected-title">
+                            <i class="fas fa-check-circle"></i>
+                            {{ 'worship.manual_selection.selected_dates'|trans }}
+                        </div>
+                        <div data-worship-duplicate-target="selectedDatesContainer">
+                            <em class="text-muted">{{ 'worship.manual_selection.no_dates_selected'|trans }}</em>
+                        </div>
+                    </div>
+
+                    <div style="display: none;">
+                        {{ form_widget(form.selectedDates, {
+                        attr: {
+                        'data-worship-duplicate-target': 'selectedDatesInput',
+                        },
+                        }) }}
+                        {{ form_errors(form.selectedDates) }}
+                    </div>
+                </div>
+
+                <!-- Section 3: Récurrence -->
+                <div class="worship__duplicate-section worship__duplicate-section--recurrence"
+                    id="worship__duplicate-recurrence-section" data-worship-duplicate-target="recurrenceSection">
+                    <h2 class="worship__duplicate-section-title">
+                        <i class="fas fa-sync-alt"></i>
+                        {{ 'worship.recurrence.title'|trans }}
+                    </h2>
+                    <p class="worship__duplicate-section-description">{{
+                        'worship.recurrence.description'|trans }}</p>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="worship__duplicate-form-group">
+                                {{ form_label(form.recurrenceType, null, {attr: {class:
+                                'worship__duplicate-form-label'}}) }}
+                                {{ form_widget(form.recurrenceType, {attr: {class:
+                                'worship__duplicate-form-control'}}) }}
+                                {{ form_errors(form.recurrenceType) }}
+                            </div>
+                            <div class="worship__duplicate-form-group">
+                                {{ form_label(form.recurrenceDay, null, {attr: {class:
+                                'worship__duplicate-form-label'}}) }}
+                                {{ form_widget(form.recurrenceDay, {attr: {class:
+                                'worship__duplicate-form-control'}}) }}
+                                {{ form_errors(form.recurrenceDay) }}
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="worship__duplicate-form-group">
+                                {{ form_label(form.recurrenceStartDate, null, {attr: {class:
+                                'worship__duplicate-form-label'}}) }}
+                                {{ form_widget(form.recurrenceStartDate, {attr: {class:
+                                'worship__duplicate-form-control'}}) }}
+                                {{ form_errors(form.recurrenceStartDate) }}
+                            </div>
+                            <div class="worship__duplicate-form-group">
+                                {{ form_label(form.recurrenceEndDate, null, {attr: {class:
+                                'worship__duplicate-form-label'}}) }}
+                                {{ form_widget(form.recurrenceEndDate, {attr: {class:
+                                'worship__duplicate-form-control'}}) }}
+                                {{ form_errors(form.recurrenceEndDate) }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 4: Gestion des horaires -->
+                <div class="worship__duplicate-section">
+                    <h2 class="worship__duplicate-section-title">
+                        <i class="fas fa-clock"></i>
+                        {{ 'worship.time_configuration.title'|trans }}
+                    </h2>
+                    <p class="worship__duplicate-section-description">{{
+                        'worship.time_configuration.description'|trans }}
+                    </p>
+
+                    <div class="worship__duplicate-form-check">
+                        {{ form_widget(form.keepOriginalTimes, {
+                        attr: {
+                        'data-worship-duplicate-target': 'keepOriginalTimes',
+                        class: 'worship__duplicate-form-check-input',
+                        },
+                        }) }}
+                        {{ form_label(form.keepOriginalTimes, null, {attr: {class:
+                        'worship__duplicate-form-check-label'}}) }}
+                    </div>
+
+                    <div class="worship__duplicate-time-fields" id="worship__duplicate-time-fields"
+                        data-worship-duplicate-target="timeFields">
+                        <div class="worship__duplicate-time-options">
+                            <div class="worship__duplicate-time-field">
+                                {{ form_label(form.newStartTime, null, {attr: {class:
+                                'worship__duplicate-form-label'}}) }}
+                                {{ form_widget(form.newStartTime, {
+                                attr: {
+                                'data-worship-duplicate-target': 'newStartTime',
+                                class: 'worship__duplicate-form-control',
+                                },
+                                }) }}
+                            </div>
+                            <div class="worship__duplicate-time-field">
+                                {{ form_label(form.newEndTime, null, {attr: {class:
+                                'worship__duplicate-form-label'}}) }}
+                                {{ form_widget(form.newEndTime, {
+                                attr: {
+                                'data-worship-duplicate-target': 'newEndTime',
+                                class: 'worship__duplicate-form-control',
+                                },
+                                }) }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 5: Options de duplication -->
+                <div class="worship__duplicate-section">
+                    <h2 class="worship__duplicate-section-title">
+                        <i class="fas fa-cog"></i>
+                        {{ 'worship.duplicate_options.title'|trans }}
+                    </h2>
+                    <p class="worship__duplicate-section-description">{{
+                        'worship.duplicate_options.description'|trans }}
+                    </p>
+
+                    <div class="worship__duplicate-options">
+                        <div class="worship__duplicate-options-row">
+                            <div class="worship__duplicate-form-check">
+                                {{ form_widget(form.duplicateInvites, {
+                                attr: {
+                                class: 'worship__duplicate-form-check-input',
+                                },
+                                }) }}
+                                {{ form_label(form.duplicateInvites, null, {attr: {class:
+                                'worship__duplicate-form-check-label'}}) }}
+                            </div>
+
+                            <div class="worship__duplicate-form-check">
+                                {{ form_widget(form.duplicatePhotos, {
+                                attr: {
+                                class: 'worship__duplicate-form-check-input',
+                                },
+                                }) }}
+                                {{ form_label(form.duplicatePhotos, null, {attr: {class:
+                                'worship__duplicate-form-check-label'}}) }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Aperçu des photos quand la duplication est cochée -->
+                    <div class="worship__duplicate-photos-preview hidden" data-worship-duplicate-target="photosPreview">
+                        <div class="worship__duplicate-photos-grid">
+                            {% if worship.speakerPhoto %}
+                            <div class="worship__duplicate-photo-item">
+                                <div class="worship__duplicate-photo-container">
+                                    <img src="{{ vich_uploader_asset(worship, 'speakerPhotoFile') }}"
+                                        alt="{{ 'app.worship.photo_message.main_host'|trans }}"
+                                        class="worship__duplicate-photo-img">
+                                </div>
+                                <div class="worship__duplicate-photo-info">
+                                    <span class="worship__duplicate-photo-label">{{
+                                        'app.worship.photo_message.main_host'|trans }}</span>
+                                    <span class="worship__duplicate-photo-name">{{ worship.speaker ??
+                                        'app.worship.common.undefined'|trans }}</span>
+                                </div>
+                            </div>
+                            {% endif %}
+
+                            {% if worship.leaderPhoto %}
+                            <div class="worship__duplicate-photo-item">
+                                <div class="worship__duplicate-photo-container">
+                                    <img src="{{ vich_uploader_asset(worship, 'leaderPhotoFile') }}"
+                                        alt="{{ 'app.worship.photo_message.driver'|trans }}"
+                                        class="worship__duplicate-photo-img">
+                                </div>
+                                <div class="worship__duplicate-photo-info">
+                                    <span class="worship__duplicate-photo-label">{{
+                                        'app.worship.photo_message.driver'|trans }}</span>
+                                    <span class="worship__duplicate-photo-name">{{ worship.leader ??
+                                        'app.worship.common.undefined'|trans }}</span>
+                                </div>
+                            </div>
+                            {% endif %}
+
+                            {% if not worship.speakerPhoto and not worship.leaderPhoto %}
+                            <div class="worship__duplicate-no-photos">
+                                <i class="fas fa-image"></i>
+                                <span>{{ 'worship.duplicate_options.no_photos'|trans }}</span>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <!-- Message d'information quand le quota est épuisé -->
+            <div class="worship__duplicate-section">
+                <div class="worship__duplicate-quota-exhausted">
+                    <div class="worship__duplicate-quota-exhausted-icon">
+                        <i class="fas fa-ban"></i>
+                    </div>
+                    <h3 class="worship__duplicate-quota-exhausted-title">
+                        {{ 'worship.quota.exhausted_title'|trans }}
+                    </h3>
+                    <p class="worship__duplicate-quota-exhausted-message">
+                        {{ 'worship.quota.exhausted_message'|trans }}
+                    </p>
+                    <div class="worship__duplicate-quota-exhausted-info">
+                        <i class="fas fa-info-circle"></i>
+                        {{ 'worship.quota.exhausted_info'|trans }}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Boutons d'action -->
+            {% if quotaInfo is defined and quotaInfo.remaining > 0 %}
+            <div class="worship__duplicate-actions">
+                <a href="{{ path('app_middle_worship_index') }}"
+                    class="worship__duplicate-btn worship__duplicate-btn--cancel">
+                    <i class="fas fa-times"></i>
+                    {{ 'worship.duplicate.cancel'|trans }}
+                </a>
+                {{ form_widget(form.duplicate, {
+                attr: {
+                class: 'worship__duplicate-btn worship__duplicate-btn--primary',
+                },
+                }) }}
+            </div>
+            {% else %}
+            <!-- Bouton retour quand quota épuisé -->
+            <div class="worship__duplicate-actions">
+                <a href="{{ path('app_middle_worship_index') }}"
+                    class="worship__duplicate-btn worship__duplicate-btn--primary">
+                    <i class="fas fa-arrow-left"></i>
+                    {{ 'worship.duplicate.back_to_list'|trans }}
+                </a>
+            </div>
+            {% endif %}
+
+            {% if quotaInfo is defined and quotaInfo.remaining > 0 %}
+            {{ form_end(form) }}
+            {% endif %}
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

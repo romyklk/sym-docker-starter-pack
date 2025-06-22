@@ -4,8 +4,10 @@ namespace App\Manager;
 
 use App\Entity\User;
 use App\Entity\Worship;
+use App\Entity\Invite;
 use App\Repository\WorshipRepository;
 use App\Service\FlashMessageService;
+use App\Service\Worship\DuplicationResult;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\QueryBuilder;
 use Knp\Component\Pager\Pagination\PaginationInterface;
@@ -237,5 +239,241 @@ class WorshipManager extends BaseManager
         }
 
         return $queryBuilder;
+    }
+
+    /**
+     * Duplique un worship sur plusieurs dates.
+     *
+     * @param array<\DateTime> $selectedDates
+     */
+    public function duplicateWorship(
+        Worship $originalWorship,
+        array $selectedDates,
+        bool $keepOriginalTimes = true,
+        ?\DateTime $newStartTime = null,
+        ?\DateTime $newEndTime = null,
+        bool $duplicateInvites = true,
+        bool $duplicatePhotos = true
+    ): DuplicationResult {
+        $duplicatedWorships = [];
+        $errors = [];
+        $warnings = [];
+        $successCount = 0;
+
+        $this->entityManager->beginTransaction();
+
+        try {
+            foreach ($selectedDates as $date) {
+                try {
+                    $duplicatedWorship = $this->createWorshipDuplicate(
+                        $originalWorship,
+                        $date,
+                        $keepOriginalTimes,
+                        $newStartTime,
+                        $newEndTime
+                    );
+
+                    $this->entityManager->persist($duplicatedWorship);
+                    $this->entityManager->flush();
+
+                    // Dupliquer les invites si demandé
+                    if ($duplicateInvites) {
+                        $this->duplicateWorshipInvites($originalWorship, $duplicatedWorship);
+                    }
+
+                    // Dupliquer les photos si demandé
+                    if ($duplicatePhotos) {
+                        $photoWarnings = $this->duplicateWorshipPhotos($originalWorship, $duplicatedWorship);
+                        $warnings = array_merge($warnings, $photoWarnings);
+                    }
+
+                    $duplicatedWorships[] = $duplicatedWorship;
+                    $successCount++;
+                } catch (\Exception $e) {
+                    $errors[] = $this->translator->trans(
+                        'worship.duplication.error.single_worship',
+                        [
+                            '%date%' => $date->format('d/m/Y'),
+                            '%error%' => $e->getMessage()
+                        ],
+                        'worship'
+                    );
+                }
+            }
+
+            $this->entityManager->commit();
+
+            if ($successCount > 0) {
+                return DuplicationResult::createPartial(
+                    $successCount,
+                    count($errors),
+                    $duplicatedWorships,
+                    $errors,
+                    $warnings
+                );
+            }
+
+            return DuplicationResult::createError($errors);
+        } catch (\Exception $e) {
+            $this->entityManager->rollback();
+            return DuplicationResult::createError([
+                $this->translator->trans(
+                    'worship.duplication.error.transaction_failed',
+                    ['%error%' => $e->getMessage()],
+                    'worship'
+                )
+            ]);
+        }
+    }
+
+    /**
+     * Crée une copie d'un worship pour une date donnée.
+     */
+    private function createWorshipDuplicate(
+        Worship $original,
+        \DateTime $date,
+        bool $keepOriginalTimes,
+        ?\DateTime $newStartTime,
+        ?\DateTime $newEndTime
+    ): Worship {
+        $duplicate = new Worship();
+
+        // Copier les propriétés de base
+        $duplicate->setName($original->getName() . ' (Copie)');
+        $duplicate->setSubtitle($original->getSubtitle());
+        $duplicate->setDescription($original->getDescription());
+        $duplicate->setSpeaker($original->getSpeaker());
+        $duplicate->setLeader($original->getLeader());
+        $duplicate->setEstimatedMembers($original->getEstimatedMembers());
+
+        // Définir les dates
+        if ($keepOriginalTimes && $original->getStartDate()) {
+            $startDateTime = clone $date;
+            $originalStart = $original->getStartDate();
+            $startDateTime->setTime(
+                (int)$originalStart->format('H'),
+                (int)$originalStart->format('i'),
+                (int)$originalStart->format('s')
+            );
+            $duplicate->setStartDate(\DateTimeImmutable::createFromMutable($startDateTime));
+
+            if ($original->getEndDate()) {
+                $endDateTime = clone $date;
+                $originalEnd = $original->getEndDate();
+                $endDateTime->setTime(
+                    (int)$originalEnd->format('H'),
+                    (int)$originalEnd->format('i'),
+                    (int)$originalEnd->format('s')
+                );
+                $duplicate->setEndDate(\DateTimeImmutable::createFromMutable($endDateTime));
+            }
+        } else {
+            if ($newStartTime) {
+                $startDateTime = clone $date;
+                $startDateTime->setTime(
+                    (int)$newStartTime->format('H'),
+                    (int)$newStartTime->format('i')
+                );
+                $duplicate->setStartDate(\DateTimeImmutable::createFromMutable($startDateTime));
+            }
+
+            if ($newEndTime) {
+                $endDateTime = clone $date;
+                $endDateTime->setTime(
+                    (int)$newEndTime->format('H'),
+                    (int)$newEndTime->format('i')
+                );
+                $duplicate->setEndDate(\DateTimeImmutable::createFromMutable($endDateTime));
+            }
+        }
+
+        // Définir l'utilisateur et l'entité
+        $user = $this->security->getUser();
+        if ($user instanceof User) {
+            $duplicate->setCreatedBy($user);
+            $duplicate->setEntity($user->getEntite());
+        }
+
+        return $duplicate;
+    }
+
+    /**
+     * Duplique les invites d'un worship.
+     */
+    private function duplicateWorshipInvites(Worship $original, Worship $duplicate): void
+    {
+        foreach ($original->getInvites() as $originalInvite) {
+            $duplicateInvite = new Invite();
+            $duplicateInvite->setWorship($duplicate);
+            $duplicateInvite->setUser($originalInvite->getUser());
+            $duplicateInvite->setStatus($originalInvite->getStatus());
+
+            $this->entityManager->persist($duplicateInvite);
+            $duplicate->addInvite($duplicateInvite);
+        }
+    }
+
+    /**
+     * Duplique les photos d'un worship.
+     * 
+     * @return array<string> Warnings
+     */
+    private function duplicateWorshipPhotos(Worship $original, Worship $duplicate): array
+    {
+        $warnings = [];
+
+        // Dupliquer worship_photo
+        if ($original->getWorshipPhoto()) {
+            try {
+                $newPhotoPath = $this->duplicateFile($original->getWorshipPhoto());
+                $duplicate->setWorshipPhoto($newPhotoPath);
+            } catch (\Exception $e) {
+                $warnings[] = $this->translator->trans(
+                    'worship.duplication.warning.photo_failed',
+                    ['%type%' => 'photo principale'],
+                    'worship'
+                );
+            }
+        }
+
+        // Dupliquer worship_photos (array)
+        if ($original->getWorshipPhotos()) {
+            $duplicatedPhotos = [];
+            foreach ($original->getWorshipPhotos() as $photo) {
+                try {
+                    $newPhotoPath = $this->duplicateFile($photo);
+                    $duplicatedPhotos[] = $newPhotoPath;
+                } catch (\Exception $e) {
+                    $warnings[] = $this->translator->trans(
+                        'worship.duplication.warning.photo_failed',
+                        ['%type%' => 'galerie'],
+                        'worship'
+                    );
+                }
+            }
+            if (!empty($duplicatedPhotos)) {
+                $duplicate->setWorshipPhotos($duplicatedPhotos);
+            }
+        }
+
+        return $warnings;
+    }
+
+    /**
+     * Duplique un fichier physique.
+     */
+    private function duplicateFile(string $originalPath): string
+    {
+        // Logique de duplication de fichier
+        // À implémenter selon votre système de fichiers
+        $pathInfo = pathinfo($originalPath);
+        $newFileName = $pathInfo['filename'] . '_' . uniqid() . '.' . $pathInfo['extension'];
+        $newPath = $pathInfo['dirname'] . '/' . $newFileName;
+
+        if (file_exists($originalPath) && copy($originalPath, $newPath)) {
+            return $newPath;
+        }
+
+        throw new \Exception('Impossible de dupliquer le fichier: ' . $originalPath);
     }
 }

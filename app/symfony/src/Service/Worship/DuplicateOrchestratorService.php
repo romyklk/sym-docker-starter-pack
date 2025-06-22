@@ -1,0 +1,184 @@
+<?php
+
+namespace App\Service\Worship;
+
+use App\Entity\Worship;
+use App\Manager\WorshipManager;
+use Symfony\Contracts\Translation\TranslatorInterface;
+
+/**
+ * Service d'orchestration pour la duplication de worships.
+ */
+class DuplicateOrchestratorService implements DuplicateOrchestratorInterface
+{
+    public function __construct(
+        private readonly DuplicateValidationInterface $validationService,
+        private readonly RecurrenceGeneratorInterface $recurrenceGenerator,
+        private readonly WorshipManager $worshipManager,
+        private readonly TranslatorInterface $translator,
+    ) {}
+
+    /**
+     * Orchestre le processus complet de duplication.
+     *
+     * @param array<string, mixed> $formData
+     */
+    public function processDuplication(
+        Worship $originalWorship,
+        array $formData,
+    ): DuplicationResult {
+        // 1. Validation des données de formulaire
+        $validationErrors = $this->validateFormData($formData);
+        if (!empty($validationErrors)) {
+            return DuplicationResult::createFromValidationErrors($validationErrors);
+        }
+
+        // 2. Validation métier des données
+        $validationErrors = $this->validationService->validateDuplicationData($formData);
+        if (!empty($validationErrors)) {
+            return DuplicationResult::createFromValidationErrors($validationErrors);
+        }
+
+        try {
+            // 3. Préparation des dates à dupliquer
+            $selectedDates = $this->prepareSelectedDates($formData);
+
+            // 4. Exécution de la duplication
+            $result = $this->worshipManager->duplicateWorship(
+                $originalWorship,
+                $selectedDates,
+                $formData['keepOriginalTimes'] ?? true,
+                $formData['newStartTime'] ?? null,
+                $formData['newEndTime'] ?? null,
+                $formData['duplicateInvites'] ?? true,
+                $formData['duplicatePhotos'] ?? true
+            );
+
+            return DuplicationResult::createFromManagerResult($result);
+        } catch (\Exception $e) {
+            $errorMessage = $this->translator->trans(
+                'worship.messages.error.duplication_failed',
+                ['%message%' => $e->getMessage()],
+                'worship'
+            );
+
+            return DuplicationResult::createError([$errorMessage]);
+        }
+    }
+
+    /**
+     * Estime le nombre de duplications qui seraient créées avec les données fournies.
+     *
+     * @param array<string, mixed> $formData
+     */
+    public function estimateDuplicationCount(Worship $worship, array $formData): int
+    {
+        // Validation des données avant estimation
+        $validationErrors = $this->validateFormData($formData);
+        if (!empty($validationErrors)) {
+            return 0; // Aucune duplication possible si les données sont invalides
+        }
+
+        try {
+            $selectedDates = $this->prepareSelectedDates($formData);
+            return count($selectedDates);
+        } catch (\Exception) {
+            return 0;
+        }
+    }
+
+    /**
+     * Valide les données de base du formulaire.
+     *
+     * @param array<string, mixed> $formData
+     * @return array<string>
+     */
+    private function validateFormData(array $formData): array
+    {
+        $errors = [];
+
+        if (!isset($formData['selectionMode'])) {
+            $errors[] = $this->translator->trans(
+                'worship.validation.selection_mode_required',
+                [],
+                'worship'
+            );
+        }
+
+        return $errors;
+    }
+
+    /**
+     * Prépare la liste des dates sélectionnées selon le mode choisi.
+     *
+     * @param array<string, mixed> $formData
+     * @return array<\DateTime>
+     */
+    private function prepareSelectedDates(array $formData): array
+    {
+        $selectionMode = $formData['selectionMode'] ?? 'manual';
+
+        if ('manual' === $selectionMode) {
+            return $this->prepareManualDates($formData);
+        }
+
+        return $this->prepareRecurrenceDates($formData);
+    }
+
+    /**
+     * Prépare les dates sélectionnées manuellement.
+     *
+     * @param array<string, mixed> $formData
+     * @return array<\DateTime>
+     */
+    private function prepareManualDates(array $formData): array
+    {
+        $selectedDatesString = $formData['selectedDates'] ?? '';
+        if (empty($selectedDatesString)) {
+            return [];
+        }
+
+        $dates = [];
+        $dateStrings = explode(',', $selectedDatesString);
+
+        foreach ($dateStrings as $dateString) {
+            $dateString = trim($dateString);
+            if (empty($dateString)) {
+                continue;
+            }
+
+            try {
+                $dates[] = new \DateTime($dateString);
+            } catch (\Exception) {
+                // Ignore les dates invalides
+            }
+        }
+
+        return $dates;
+    }
+
+    /**
+     * Prépare les dates selon la récurrence configurée.
+     *
+     * @param array<string, mixed> $formData
+     * @return array<\DateTime>
+     */
+    private function prepareRecurrenceDates(array $formData): array
+    {
+        $recurrenceType = $formData['recurrenceType'] ?? null;
+        $recurrenceDay = $formData['recurrenceDay'] ?? null;
+        $startDate = $formData['recurrenceStartDate'] ?? null;
+        $endDate = $formData['recurrenceEndDate'] ?? null;
+
+        if (!$recurrenceType || !$recurrenceDay || !$startDate || !$endDate) {
+            return [];
+        }
+
+        return $this->recurrenceGenerator->generateDates(
+            $recurrenceType,
+            $recurrenceDay,
+            $startDate,
+            $endDate
+        );
+    }
+}
