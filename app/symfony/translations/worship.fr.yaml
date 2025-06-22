@@ -48,10 +48,10 @@ worship:
     description: "Définissez une règle de répétition automatique"
     type:
       label: "Type de récurrence"
-      placeholder: "Choisir un type"
-      weekly: "Chaque semaine"
-      biweekly: "Toutes les 2 semaines"
-      monthly: "Chaque mois"
+      placeholder: "Choisissez un type de récurrence"
+      weekly: "Hebdomadaire"
+      biweekly: "Toutes les deux semaines"
+      monthly: "Mensuel"
     day:
       label: "Jour de la semaine"
       placeholder: "Choisir un jour"
@@ -119,6 +119,7 @@ worship:
     future_limit: "Les dates ne peuvent pas dépasser %months% mois dans le futur."
     times_required: "Veuillez renseigner les nouvelles heures de début et de fin."
     end_time_after_start: "L'heure de fin doit être postérieure à l'heure de début."
+    invalid_date_format: "Format de date invalide. Veuillez utiliser le format AAAA-MM-JJ."
     
   # Messages de succès et erreur
   messages:

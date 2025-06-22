@@ -422,37 +422,31 @@ class WorshipManager extends BaseManager
     {
         $warnings = [];
 
-        // Dupliquer worship_photo
-        if ($original->getWorshipPhoto()) {
+        // Dupliquer speaker_photo
+        if ($original->getSpeakerPhoto()) {
             try {
-                $newPhotoPath = $this->duplicateFile($original->getWorshipPhoto());
-                $duplicate->setWorshipPhoto($newPhotoPath);
+                $newPhotoPath = $this->duplicateFile($original->getSpeakerPhoto());
+                $duplicate->setSpeakerPhoto($newPhotoPath);
             } catch (\Exception $e) {
                 $warnings[] = $this->translator->trans(
                     'worship.duplication.warning.photo_failed',
-                    ['%type%' => 'photo principale'],
+                    ['%type%' => 'photo orateur'],
                     'worship'
                 );
             }
         }
 
-        // Dupliquer worship_photos (array)
-        if ($original->getWorshipPhotos()) {
-            $duplicatedPhotos = [];
-            foreach ($original->getWorshipPhotos() as $photo) {
-                try {
-                    $newPhotoPath = $this->duplicateFile($photo);
-                    $duplicatedPhotos[] = $newPhotoPath;
-                } catch (\Exception $e) {
-                    $warnings[] = $this->translator->trans(
-                        'worship.duplication.warning.photo_failed',
-                        ['%type%' => 'galerie'],
-                        'worship'
-                    );
-                }
-            }
-            if (!empty($duplicatedPhotos)) {
-                $duplicate->setWorshipPhotos($duplicatedPhotos);
+        // Dupliquer leader_photo
+        if ($original->getLeaderPhoto()) {
+            try {
+                $newPhotoPath = $this->duplicateFile($original->getLeaderPhoto());
+                $duplicate->setLeaderPhoto($newPhotoPath);
+            } catch (\Exception $e) {
+                $warnings[] = $this->translator->trans(
+                    'worship.duplication.warning.photo_failed',
+                    ['%type%' => 'photo leader'],
+                    'worship'
+                );
             }
         }
 

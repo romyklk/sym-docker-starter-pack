@@ -56,7 +56,27 @@ class DuplicateValidationService implements DuplicateValidationInterface
         }
 
         // Valider chaque date sélectionnée
-        $dateStrings = explode(',', $selectedDates);
+        $dateStrings = [];
+
+        // Tenter de décoder JSON d'abord, sinon utiliser explode comme fallback
+        $decodedDates = json_decode($selectedDates, true);
+        if (json_last_error() === JSON_ERROR_NONE && is_array($decodedDates)) {
+            $dateStrings = $decodedDates;
+        } else {
+            // Fallback pour le format CSV
+            $dateStrings = explode(',', $selectedDates);
+        }
+
+        // Vérifier qu'il y a au moins une date après décodage
+        if (empty($dateStrings) || (count($dateStrings) === 1 && empty(trim($dateStrings[0])))) {
+            $errors[] = $this->translator->trans(
+                'worship.validation.manual_dates_required',
+                [],
+                'worship'
+            );
+            return $errors;
+        }
+
         $validDates = [];
 
         foreach ($dateStrings as $dateString) {

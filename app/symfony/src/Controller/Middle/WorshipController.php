@@ -244,7 +244,9 @@ final class WorshipController extends AbstractController
                     }
                 }
 
+                $this->addFlash('info', 'DEBUG: Démarrage de la duplication');
                 $result = $this->duplicateOrchestrator->processDuplication($worship, $formData);
+                $this->addFlash('info', 'DEBUG: Duplication terminée, résultat: ' . ($result->isSuccessful() ? 'succès' : 'échec'));
 
                 // Si duplication réussie, consommer le quota
                 if ($result->isSuccessful()) {

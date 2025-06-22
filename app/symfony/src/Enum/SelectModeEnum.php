@@ -20,8 +20,8 @@ enum SelectModeEnum: string
     public function getLabel(): string
     {
         return match ($this) {
-            self::MANUAL => 'availability.selection_mode.manual.label',
-            self::RECURRENCE => 'availability.selection_mode.recurrence.label',
+            self::MANUAL => 'selection_mode.manual.label',
+            self::RECURRENCE => 'selection_mode.recurrence.label',
         };
     }
 
@@ -30,7 +30,7 @@ enum SelectModeEnum: string
      */
     public function trans(TranslatorInterface $translator, ?string $locale = null): string
     {
-        return $translator->trans($this->getLabel(), [], 'availability', $locale);
+        return $translator->trans($this->getLabel(), [], 'worship', $locale);
     }
 
     /**
@@ -39,8 +39,8 @@ enum SelectModeEnum: string
     public function getDescription(): string
     {
         return match ($this) {
-            self::MANUAL => 'availability.selection_mode.manual.description',
-            self::RECURRENCE => 'availability.selection_mode.recurrence.description',
+            self::MANUAL => 'selection_mode.manual.description',
+            self::RECURRENCE => 'selection_mode.recurrence.description',
         };
     }
 
@@ -49,7 +49,7 @@ enum SelectModeEnum: string
      */
     public function transDescription(TranslatorInterface $translator, ?string $locale = null): string
     {
-        return $translator->trans($this->getDescription(), [], 'availability', $locale);
+        return $translator->trans($this->getDescription(), [], 'worship', $locale);
     }
 
     /**

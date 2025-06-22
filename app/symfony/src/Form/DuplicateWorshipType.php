@@ -72,6 +72,8 @@ class DuplicateWorshipType extends AbstractType
             ->add('recurrenceStartDate', DateType::class, [
                 'label' => 'worship.recurrence.dates.start_label',
                 'widget' => 'single_text',
+                'format' => 'yyyy-MM-dd',
+                'html5' => true,
                 'required' => false,
                 'attr' => [
                     'class' => 'recurrence-field',
@@ -83,6 +85,8 @@ class DuplicateWorshipType extends AbstractType
             ->add('recurrenceEndDate', DateType::class, [
                 'label' => 'worship.recurrence.dates.end_label',
                 'widget' => 'single_text',
+                'format' => 'yyyy-MM-dd',
+                'html5' => true,
                 'required' => false,
                 'attr' => [
                     'class' => 'recurrence-field',
@@ -140,13 +144,13 @@ class DuplicateWorshipType extends AbstractType
                 ],
             ])
 
-            // Boutons d'action
-            ->add('duplicate', SubmitType::class, [
+            // Boutons d'action - commenté temporairement pour debug
+            /*->add('duplicate', SubmitType::class, [
                 'label' => 'worship.duplicate.button',
                 'attr' => [
                     'class' => 'btn btn-primary',
                 ],
-            ]);
+            ])*/;
     }
 
     public function configureOptions(OptionsResolver $resolver): void

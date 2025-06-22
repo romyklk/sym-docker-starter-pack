@@ -48,10 +48,10 @@ worship:
     description: "Define an automatic repetition rule"
     type:
       label: "Recurrence Type"
-      placeholder: "Choose a type"
-      weekly: "Every week"
-      biweekly: "Every 2 weeks"
-      monthly: "Every month"
+      placeholder: "Choose a recurrence type"
+      weekly: "Weekly"
+      biweekly: "Every two weeks"
+      monthly: "Monthly"
     day:
       label: "Day of the week"
       placeholder: "Choose a day"
@@ -119,6 +119,7 @@ worship:
     future_limit: "Dates cannot exceed %months% months in the future."
     times_required: "Please fill in new start and end times."
     end_time_after_start: "End time must be after start time."
+    invalid_date_format: "Invalid date format. Please use YYYY-MM-DD format."
     
   # Success and error messages
   messages:

@@ -113,6 +113,7 @@ storageKey: 'worshipTabsNavigation',
             id: 'worship__duplicate-form',
             'data-controller': 'worship-duplicate',
             'data-turbo': 'false',
+            'novalidate': 'novalidate',
             'data-worship-duplicate-month-names-value': [
             'worship.calendar.months.january'|trans,
             'worship.calendar.months.february'|trans,
@@ -226,10 +227,12 @@ storageKey: 'worshipTabsNavigation',
                         </div>
                     </div>
 
-                    <div style="display: none;">
+                    <div style="display: block; border: 2px solid red; padding: 10px; margin: 10px 0;">
+                        <strong>DEBUG - Valeur du champ selectedDates:</strong>
                         {{ form_widget(form.selectedDates, {
                         attr: {
                         'data-worship-duplicate-target': 'selectedDatesInput',
+                        'style': 'width: 100%; background: yellow;',
                         },
                         }) }}
                         {{ form_errors(form.selectedDates) }}
@@ -438,11 +441,17 @@ storageKey: 'worshipTabsNavigation',
                     <i class="fas fa-times"></i>
                     {{ 'worship.duplicate.cancel'|trans }}
                 </a>
-                {{ form_widget(form.duplicate, {
-                attr: {
-                class: 'worship__duplicate-btn worship__duplicate-btn--primary',
-                },
-                }) }}
+                <!-- Bouton HTML simple au lieu du widget Symfony -->
+                <button type="submit" class="worship__duplicate-btn worship__duplicate-btn--primary">
+                    <i class="fas fa-copy"></i>
+                    {{ 'worship.duplicate.button'|trans }}
+                </button>
+
+                <!-- DEBUG: Bouton de soumission forcée -->
+                <button type="submit" style="background: red; color: white; padding: 10px; margin: 10px;"
+                    onclick="console.log('DEBUG SUBMIT clicked'); return true;">
+                    DEBUG SUBMIT
+                </button>
             </div>
             {% else %}
             <!-- Bouton retour quand quota épuisé -->

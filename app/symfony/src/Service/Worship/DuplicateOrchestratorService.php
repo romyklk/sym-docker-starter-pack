@@ -139,7 +139,15 @@ class DuplicateOrchestratorService implements DuplicateOrchestratorInterface
         }
 
         $dates = [];
-        $dateStrings = explode(',', $selectedDatesString);
+
+        // Tenter de décoder JSON d'abord, sinon utiliser explode comme fallback
+        $decodedDates = json_decode($selectedDatesString, true);
+        if (json_last_error() === JSON_ERROR_NONE && is_array($decodedDates)) {
+            $dateStrings = $decodedDates;
+        } else {
+            // Fallback pour le format CSV
+            $dateStrings = explode(',', $selectedDatesString);
+        }
 
         foreach ($dateStrings as $dateString) {
             $dateString = trim($dateString);

@@ -30,6 +30,12 @@ export default class extends Controller {
         this.updateTimeFields()
         this.initializeModeOptions()
         this.scrollToAlertsIfNeeded()
+
+        // Debug: Ajouter un listener pour la soumission du formulaire
+        this.element.addEventListener('submit', (e) => {
+            console.log("Formulaire en cours de soumission...", e)
+            console.log("Données du formulaire:", new FormData(this.element))
+        })
     }
 
     initializeEventListeners() {
@@ -45,53 +51,51 @@ export default class extends Controller {
             })
         })
 
-        // Gestion des horaires
-        const keepOriginalTimesInput = this.element.querySelector('input[name="duplicate_worship[keepOriginalTimes]"]')
-        console.log("Found keep original times input:", !!keepOriginalTimesInput)
-        if (keepOriginalTimesInput) {
-            keepOriginalTimesInput.addEventListener('change', () => {
-                console.log("Keep original times changed:", keepOriginalTimesInput.checked)
-                this.updateTimeFields()
+        // Gestion des photos
+        if (this.hasDuplicatePhotosCheckboxTarget) {
+            this.duplicatePhotosCheckboxTarget.addEventListener('change', () => {
+                this.updatePhotosPreview()
             })
         }
 
-        // Gestion de la checkbox photos
-        const duplicatePhotosInput = this.element.querySelector('input[name="duplicate_worship[duplicatePhotos]"]')
-        if (duplicatePhotosInput) {
-            duplicatePhotosInput.addEventListener('change', () => {
-                this.togglePhotosPreview()
+        // Gestion des nouveaux horaires
+        const timeInputs = this.element.querySelectorAll('input[name*="newStartTime"], input[name*="newEndTime"]')
+        timeInputs.forEach(input => {
+            input.addEventListener('change', () => {
+                this.updateTimeFields()
             })
-        }
+        })
     }
 
     updateSelectionMode() {
+        console.log("Updating selection mode...")
         const selectedMode = this.element.querySelector('input[name="duplicate_worship[selectionMode]"]:checked')?.value
-        console.log("Current selection mode:", selectedMode)
+        console.log("Selected mode:", selectedMode)
 
-        const manualSection = this.element.querySelector('.worship__duplicate-section--manual')
-        const recurrenceSection = this.element.querySelector('.worship__duplicate-section--recurrence')
+        if (this.hasManualSectionTarget) {
+            this.manualSectionTarget.style.display = selectedMode === 'manual' ? 'block' : 'none'
+        }
 
-        if (selectedMode === 'manual') {
-            if (manualSection) manualSection.classList.remove('hidden')
-            if (recurrenceSection) recurrenceSection.classList.remove('active')
-        } else {
-            if (manualSection) manualSection.classList.add('hidden')
-            if (recurrenceSection) recurrenceSection.classList.add('active')
+        if (this.hasRecurrenceSectionTarget) {
+            this.recurrenceSectionTarget.style.display = selectedMode === 'recurrence' ? 'block' : 'none'
         }
     }
 
     updateTimeFields() {
-        const keepOriginalTimesInput = this.element.querySelector('input[name="duplicate_worship[keepOriginalTimes]"]')
-        const timeFields = this.element.querySelector('.worship__duplicate-time-fields')
+        console.log("Updating time fields...")
+        const useNewTime = this.element.querySelector('input[name="duplicate_worship[useNewTime]"]')?.checked || false
+        console.log("Use new time:", useNewTime)
 
-        if (keepOriginalTimesInput && keepOriginalTimesInput.checked) {
-            if (timeFields) timeFields.classList.remove('active')
-            if (this.hasNewStartTimeTarget) this.newStartTimeTarget.disabled = true
-            if (this.hasNewEndTimeTarget) this.newEndTimeTarget.disabled = true
-        } else {
-            if (timeFields) timeFields.classList.add('active')
+        if (this.hasTimeFieldsTarget) {
+            this.timeFieldsTarget.style.display = useNewTime ? 'block' : 'none'
+        }
+
+        if (useNewTime) {
             if (this.hasNewStartTimeTarget) this.newStartTimeTarget.disabled = false
             if (this.hasNewEndTimeTarget) this.newEndTimeTarget.disabled = false
+        } else {
+            if (this.hasNewStartTimeTarget) this.newStartTimeTarget.disabled = true
+            if (this.hasNewEndTimeTarget) this.newEndTimeTarget.disabled = true
         }
     }
 
@@ -130,20 +134,28 @@ export default class extends Controller {
         for (let i = 0; i < 42; i++) {
             const cellDate = new Date(startDate)
             cellDate.setDate(startDate.getDate() + i)
+            // Ensure we're working with local date components
+            cellDate.setHours(12, 0, 0, 0) // Set to noon to avoid timezone issues
 
             const cell = document.createElement('div')
             cell.className = 'worship__duplicate-calendar-day'
             cell.textContent = cellDate.getDate()
 
             const today = new Date()
+            today.setHours(0, 0, 0, 0) // Set to start of day for accurate comparison
             const maxDate = new Date()
             maxDate.setMonth(maxDate.getMonth() + 6)
+            maxDate.setHours(23, 59, 59, 999) // Set to end of day
 
             // Vérifier les conditions
             const isCurrentMonth = cellDate.getMonth() === this.currentDate.getMonth()
             const isPast = cellDate < today
             const isTooFar = cellDate > maxDate
-            const isSelected = this.selectedDates.includes(cellDate.toISOString().split('T')[0])
+            // Fix timezone issue: use local date components instead of ISO string
+            const dateString = cellDate.getFullYear() + '-' +
+                String(cellDate.getMonth() + 1).padStart(2, '0') + '-' +
+                String(cellDate.getDate()).padStart(2, '0')
+            const isSelected = this.selectedDates.includes(dateString)
 
             if (!isCurrentMonth) {
                 cell.classList.add('worship__duplicate-calendar-day--other-month')
@@ -153,8 +165,8 @@ export default class extends Controller {
                 cell.classList.add('worship__duplicate-calendar-day--disabled')
             } else {
                 cell.addEventListener('click', () => {
-                    console.log("Date clicked:", cellDate.toISOString().split('T')[0])
-                    this.toggleDate(cellDate.toISOString().split('T')[0])
+                    console.log("Date clicked:", dateString)
+                    this.toggleDate(dateString)
                 })
                 cell.style.cursor = 'pointer'
             }
@@ -210,7 +222,10 @@ export default class extends Controller {
             this.selectedDatesContainerTarget.innerHTML = this.selectedDates
                 .sort()
                 .map(date => {
-                    const formattedDate = new Date(date).toLocaleDateString('fr-FR')
+                    // Parse date string properly to avoid timezone issues
+                    const [year, month, day] = date.split('-').map(Number)
+                    const parsedDate = new Date(year, month - 1, day) // month is 0-indexed
+                    const formattedDate = parsedDate.toLocaleDateString('fr-FR')
                     return `<span class="worship__duplicate-selected-tag">
                         ${formattedDate}
                         <span class="worship__duplicate-selected-tag-remove" data-action="click->worship-duplicate#removeDate" data-worship-duplicate-date-param="${date}">×</span>
@@ -223,9 +238,6 @@ export default class extends Controller {
     updateSelectedDatesInput() {
         if (this.hasSelectedDatesInputTarget) {
             this.selectedDatesInputTarget.value = JSON.stringify(this.selectedDates)
-            console.log("Updated input value:", this.selectedDatesInputTarget.value)
-        } else {
-            console.error("Selected dates input target not found!")
         }
     }
 
@@ -246,111 +258,97 @@ export default class extends Controller {
         }
     }
 
-    submitForm(event) {
-        console.log("Form submitted")
-        // Validation côté client avant soumission
-        const selectedMode = this.element.querySelector('input[name="duplicate_worship[selectionMode]"]:checked')?.value
+    initializeModeOptions() {
+        console.log("Initializing mode options...")
+        const modeInputs = this.element.querySelectorAll('input[type="radio"][name*="recurrenceType"]')
+        console.log("Found mode inputs:", modeInputs.length)
 
-        if (selectedMode === 'manual') {
-            if (this.selectedDates.length === 0) {
-                event.preventDefault()
+        if (this.hasModeOptionTarget && modeInputs.length > 0) {
+            modeInputs.forEach(input => {
+                input.addEventListener('change', () => {
+                    console.log("Mode option changed:", input.value)
+                })
+            })
+        }
+    }
 
-                // Afficher une alerte plus élégante
-                const alertDiv = document.createElement('div')
-                alertDiv.className = 'alert alert-danger mt-3'
-                alertDiv.innerHTML = `
-                    <div class="d-flex align-items-center">
-                        <i class="fas fa-exclamation-triangle me-2"></i>
-                        <span>Vous devez sélectionner au moins une date pour dupliquer le worship.</span>
-                    </div>
-                `
+    updatePhotosPreview() {
+        console.log("Updating photos preview...")
+        if (!this.hasPhotosPreviewTarget || !this.hasDuplicatePhotosCheckboxTarget) {
+            return
+        }
 
-                // Supprimer les anciennes alertes
-                const existingAlerts = this.element.querySelectorAll('.alert')
-                existingAlerts.forEach(alert => alert.remove())
+        const isChecked = this.duplicatePhotosCheckboxTarget.checked
+        const previewItems = this.photosPreviewTarget.querySelectorAll('.worship__duplicate-photo-preview-item')
 
-                // Ajouter la nouvelle alerte
-                if (this.hasAlertsContainerTarget) {
-                    this.alertsContainerTarget.appendChild(alertDiv)
-                } else {
-                    // Fallback si pas de container d'alertes
-                    const formContent = this.element.querySelector('.worship__duplicate-form-content')
-                    if (formContent) {
-                        formContent.insertBefore(alertDiv, formContent.firstChild)
-                    }
-                }
+        previewItems.forEach(item => {
+            if (isChecked) {
+                item.classList.remove('worship__duplicate-photo-preview-item--disabled')
+                item.setAttribute('title', 'Cette photo sera dupliquée')
+            } else {
+                item.classList.add('worship__duplicate-photo-preview-item--disabled')
+                item.setAttribute('title', 'Cette photo ne sera pas dupliquée')
+            }
+        })
+    }
 
-                // Scroller vers l'alerte
-                alertDiv.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    clearSelection() {
+        console.log("Clearing selection...")
+        this.selectedDates = []
+        this.updateSelectedDatesDisplay()
+        this.updateSelectedDatesInput()
+        this.generateCalendar()
+    }
 
-                return false
+    selectAllVisible() {
+        console.log("Selecting all visible dates...")
+        const today = new Date()
+        today.setHours(0, 0, 0, 0)
+        const maxDate = new Date()
+        maxDate.setMonth(maxDate.getMonth() + 6)
+
+        // Clear current selection
+        this.selectedDates = []
+
+        // Add all valid dates of current month
+        const year = this.currentDate.getFullYear()
+        const month = this.currentDate.getMonth()
+        const daysInMonth = new Date(year, month + 1, 0).getDate()
+
+        for (let day = 1; day <= daysInMonth; day++) {
+            const date = new Date(year, month, day)
+            if (date >= today && date <= maxDate) {
+                const dateString = date.getFullYear() + '-' +
+                    String(date.getMonth() + 1).padStart(2, '0') + '-' +
+                    String(date.getDate()).padStart(2, '0')
+                this.selectedDates.push(dateString)
             }
         }
 
-        // Réinitialiser les alertes si validation réussie
-        const existingAlerts = this.element.querySelectorAll('.alert')
-        existingAlerts.forEach(alert => alert.remove())
-    }
-
-    initializeModeOptions() {
-        console.log("Initializing mode options...")
-
-        // Gestion des modes de sélection visuels
-        const modeOptions = this.element.querySelectorAll('.worship__duplicate-mode-option')
-        const radioInputs = this.element.querySelectorAll('input[name="duplicate_worship[selectionMode]"]')
-
-        // Initialiser l'état visuel
-        radioInputs.forEach((radio, index) => {
-            if (radio.checked) {
-                modeOptions[index].classList.add('worship__duplicate-mode-option--active')
-            }
-
-            radio.addEventListener('change', () => {
-                // Retirer la classe active de toutes les options
-                modeOptions.forEach(option => option.classList.remove('worship__duplicate-mode-option--active'))
-
-                // Ajouter la classe active à l'option sélectionnée
-                if (radio.checked) {
-                    modeOptions[index].classList.add('worship__duplicate-mode-option--active')
-                }
-            })
-        })
-
-        // Permettre le clic sur toute la card pour sélectionner
-        modeOptions.forEach((option, index) => {
-            option.addEventListener('click', () => {
-                radioInputs[index].checked = true
-                radioInputs[index].dispatchEvent(new Event('change'))
-            })
-        })
+        this.updateSelectedDatesDisplay()
+        this.updateSelectedDatesInput()
+        this.generateCalendar()
     }
 
     scrollToAlertsIfNeeded() {
-        // Faire défiler vers les messages d'alerte s'ils existent
-        const alertsContainer = this.element.querySelector('.worship__duplicate-alerts')
-        if (alertsContainer) {
+        if (this.hasAlertsContainerTarget && this.alertsContainerTarget.children.length > 0) {
             setTimeout(() => {
-                alertsContainer.scrollIntoView({
+                this.alertsContainerTarget.scrollIntoView({
                     behavior: 'smooth',
-                    block: 'start',
-                    inline: 'nearest'
+                    block: 'start'
                 })
-            }, 300)
+            }, 100)
         }
     }
 
-    togglePhotosPreview() {
-        const duplicatePhotosInput = this.element.querySelector('input[name="duplicate_worship[duplicatePhotos]"]')
-        const photosPreview = this.element.querySelector('.worship__duplicate-photos-preview')
+    submitForm() {
+        console.log("Submit form triggered")
+        console.log("Selected dates:", this.selectedDates)
 
-        if (duplicatePhotosInput && photosPreview) {
-            if (duplicatePhotosInput.checked) {
-                photosPreview.classList.add('visible')
-                photosPreview.classList.remove('hidden')
-            } else {
-                photosPreview.classList.add('hidden')
-                photosPreview.classList.remove('visible')
-            }
-        }
+        // Mettre à jour le champ caché avec les dates sélectionnées
+        this.updateSelectedDatesInput()
+
+        // Soumettre le formulaire
+        this.element.submit()
     }
 }
