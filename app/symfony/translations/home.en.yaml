@@ -77,6 +77,8 @@ home:
         trial: "30-day free trial of all premium features"
         support: "Personalized setup assistance"
         discount: "20% off your subscription for the first year"
+    emergency:
+      content: "The demo version is reserved for members of our exclusive waitlist, don't miss your chance."
 
   # Text-rough animation
   animation:

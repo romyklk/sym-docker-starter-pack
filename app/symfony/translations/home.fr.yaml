@@ -77,6 +77,8 @@ home:
         email:
           not_blank: "Veuillez entrer votre adresse email"
           invalid: "Veuillez entrer une adresse email valide"
+    emergency: 
+      content: "La version démo est réservée aux membres de notre liste d’attente exclusive, ne manquez pas votre chance. "
 
   # Animation text-rough
   animation:
