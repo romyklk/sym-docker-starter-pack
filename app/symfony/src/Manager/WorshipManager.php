@@ -22,6 +22,7 @@ class WorshipManager extends BaseManager
     private WorshipRepository $worshipRepository;
     private PaginatorInterface $paginator;
     private Security $security;
+    private string $projectDir;
 
     public function __construct(
         EntityManagerInterface $entityManager,
@@ -31,11 +32,13 @@ class WorshipManager extends BaseManager
         WorshipRepository $worshipRepository,
         PaginatorInterface $paginator,
         Security $security,
+        string $projectDir
     ) {
         parent::__construct($entityManager, $flashMessageService, $messageBus, $translator);
         $this->worshipRepository = $worshipRepository;
         $this->paginator = $paginator;
         $this->security = $security;
+        $this->projectDir = $projectDir;
     }
 
     public function create(Worship $worship): void
@@ -339,9 +342,11 @@ class WorshipManager extends BaseManager
         $duplicate = new Worship();
 
         // Copier les propriétés de base
-        $duplicate->setName($original->getName() . ' (Copie)');
+        $duplicate->setName($original->getName()); // Supprimer le suffixe (Copie)
         $duplicate->setSubtitle($original->getSubtitle());
         $duplicate->setDescription($original->getDescription());
+        $duplicate->setTheme($original->getTheme());
+        $duplicate->setSubtheme($original->getSubtheme());
         $duplicate->setSpeaker($original->getSpeaker());
         $duplicate->setLeader($original->getLeader());
         $duplicate->setEstimatedMembers($original->getEstimatedMembers());
@@ -458,16 +463,25 @@ class WorshipManager extends BaseManager
      */
     private function duplicateFile(string $originalPath): string
     {
-        // Logique de duplication de fichier
-        // À implémenter selon votre système de fichiers
-        $pathInfo = pathinfo($originalPath);
-        $newFileName = $pathInfo['filename'] . '_' . uniqid() . '.' . $pathInfo['extension'];
-        $newPath = $pathInfo['dirname'] . '/' . $newFileName;
+        // Construire le chemin complet vers le fichier original
+        $uploadsDir = $this->projectDir . '/public/uploads/worship';
+        $fullOriginalPath = $uploadsDir . '/' . $originalPath;
 
-        if (file_exists($originalPath) && copy($originalPath, $newPath)) {
-            return $newPath;
+        // Vérifier que le fichier original existe
+        if (!file_exists($fullOriginalPath)) {
+            throw new \Exception('Fichier original non trouvé: ' . $fullOriginalPath);
         }
 
-        throw new \Exception('Impossible de dupliquer le fichier: ' . $originalPath);
+        // Générer un nouveau nom de fichier unique
+        $pathInfo = pathinfo($originalPath);
+        $newFileName = $pathInfo['filename'] . '_' . uniqid() . '.' . $pathInfo['extension'];
+        $fullNewPath = $uploadsDir . '/' . $newFileName;
+
+        // Copier le fichier
+        if (copy($fullOriginalPath, $fullNewPath)) {
+            return $newFileName; // Retourner seulement le nom du fichier, pas le chemin complet
+        }
+
+        throw new \Exception('Impossible de copier le fichier de ' . $fullOriginalPath . ' vers ' . $fullNewPath);
     }
 }

@@ -48,6 +48,11 @@ services:
             $axeptioCookiesVersion: 'church manager-fr-EU'
         tags: ['twig.extension']
 
+    # WorshipManager configuration
+    App\Manager\WorshipManager:
+        arguments:
+            $projectDir: '%kernel.project_dir%'
+
     # Service
     App\Service\Stripe\ProductCreator:
         arguments:

@@ -143,6 +143,11 @@ worship:
       future_date_limit: "Date %date% ignored: maximum 6 months in the future"
       duplicate_exists: "Date %date% ignored: a worship service already exists at the same times"
       
+  # Duplication warnings
+  duplication:
+    warning:
+      photo_failed: "Could not duplicate the %type%"
+      
   # Alert types
   alerts:
     success: "Success"

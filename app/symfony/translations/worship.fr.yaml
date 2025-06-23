@@ -143,6 +143,11 @@ worship:
       future_date_limit: "Date %date% ignorée : maximum 6 mois dans le futur"
       duplicate_exists: "Date %date% ignorée : un culte existe déjà aux mêmes horaires"
       
+  # Avertissements de duplication
+  duplication:
+    warning:
+      photo_failed: "Impossible de dupliquer la %type%"
+      
   # Types d'alertes
   alerts:
     success: "Succès"
