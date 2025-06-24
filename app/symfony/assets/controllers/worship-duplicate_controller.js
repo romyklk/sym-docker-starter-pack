@@ -19,7 +19,6 @@ export default class extends Controller {
     ]
 
     connect() {
-        console.log("Worship duplicate controller connected!")
         this.selectedDates = []
         this.currentDate = new Date()
         this.currentDate.setDate(1) // Premier jour du mois
@@ -29,24 +28,15 @@ export default class extends Controller {
         this.updateSelectionMode()
         this.updateTimeFields()
         this.initializeModeOptions()
+        this.updatePhotosPreview() // Initialiser l'état de l'aperçu des photos
         this.scrollToAlertsIfNeeded()
-
-        // Debug: Ajouter un listener pour la soumission du formulaire
-        this.element.addEventListener('submit', (e) => {
-            console.log("Formulaire en cours de soumission...", e)
-            console.log("Données du formulaire:", new FormData(this.element))
-        })
     }
 
     initializeEventListeners() {
-        console.log("Initializing event listeners...")
-
         // Gestion du mode de sélection
         const selectionModeInputs = this.element.querySelectorAll('input[name="duplicate_worship[selectionMode]"]')
-        console.log("Found selection mode inputs:", selectionModeInputs.length)
         selectionModeInputs.forEach(radio => {
             radio.addEventListener('change', () => {
-                console.log("Selection mode changed:", radio.value)
                 this.updateSelectionMode()
             })
         })
@@ -68,9 +58,7 @@ export default class extends Controller {
     }
 
     updateSelectionMode() {
-        console.log("Updating selection mode...")
         const selectedMode = this.element.querySelector('input[name="duplicate_worship[selectionMode]"]:checked')?.value
-        console.log("Selected mode:", selectedMode)
 
         if (this.hasManualSectionTarget) {
             this.manualSectionTarget.style.display = selectedMode === 'manual' ? 'block' : 'none'
@@ -82,9 +70,7 @@ export default class extends Controller {
     }
 
     updateTimeFields() {
-        console.log("Updating time fields...")
         const useNewTime = this.element.querySelector('input[name="duplicate_worship[useNewTime]"]')?.checked || false
-        console.log("Use new time:", useNewTime)
 
         if (this.hasTimeFieldsTarget) {
             this.timeFieldsTarget.style.display = useNewTime ? 'block' : 'none'
@@ -100,9 +86,7 @@ export default class extends Controller {
     }
 
     generateCalendar() {
-        console.log("Generating calendar...")
         if (!this.hasCalendarGridTarget) {
-            console.error("Calendar grid target not found!")
             return
         }
 
@@ -165,7 +149,6 @@ export default class extends Controller {
                 cell.classList.add('worship__duplicate-calendar-day--disabled')
             } else {
                 cell.addEventListener('click', () => {
-                    console.log("Date clicked:", dateString)
                     this.toggleDate(dateString)
                 })
                 cell.style.cursor = 'pointer'
@@ -177,22 +160,16 @@ export default class extends Controller {
 
             this.calendarGridTarget.appendChild(cell)
         }
-
-        console.log("Calendar generated with", this.calendarGridTarget.children.length, "cells")
     }
 
     toggleDate(dateString) {
-        console.log("Toggling date:", dateString)
         const index = this.selectedDates.indexOf(dateString)
         if (index > -1) {
             this.selectedDates.splice(index, 1)
-            console.log("Date removed")
         } else {
             this.selectedDates.push(dateString)
-            console.log("Date added")
         }
 
-        console.log("Selected dates:", this.selectedDates)
         this.updateSelectedDatesDisplay()
         this.updateSelectedDatesInput()
         this.generateCalendar() // Regenerate to update selected state
@@ -200,7 +177,6 @@ export default class extends Controller {
 
     removeDate(event) {
         const dateString = event.params.date
-        console.log("Removing date:", dateString)
         const index = this.selectedDates.indexOf(dateString)
         if (index > -1) {
             this.selectedDates.splice(index, 1)
@@ -212,7 +188,6 @@ export default class extends Controller {
 
     updateSelectedDatesDisplay() {
         if (!this.hasSelectedDatesContainerTarget) {
-            console.error("Selected dates container target not found!")
             return
         }
 
@@ -242,13 +217,11 @@ export default class extends Controller {
     }
 
     prevMonth() {
-        console.log("Previous month clicked")
         this.currentDate.setMonth(this.currentDate.getMonth() - 1)
         this.generateCalendar()
     }
 
     nextMonth() {
-        console.log("Next month clicked")
         const maxDate = new Date()
         maxDate.setMonth(maxDate.getMonth() + 6)
 
@@ -259,28 +232,44 @@ export default class extends Controller {
     }
 
     initializeModeOptions() {
-        console.log("Initializing mode options...")
         const modeInputs = this.element.querySelectorAll('input[type="radio"][name*="recurrenceType"]')
-        console.log("Found mode inputs:", modeInputs.length)
 
         if (this.hasModeOptionTarget && modeInputs.length > 0) {
             modeInputs.forEach(input => {
                 input.addEventListener('change', () => {
-                    console.log("Mode option changed:", input.value)
+                    // Mode option changed
                 })
             })
         }
     }
 
     updatePhotosPreview() {
-        console.log("Updating photos preview...")
+        console.log("DEBUG: updatePhotosPreview called")
+        console.log("DEBUG: hasPhotosPreviewTarget =", this.hasPhotosPreviewTarget)
+        console.log("DEBUG: hasDuplicatePhotosCheckboxTarget =", this.hasDuplicatePhotosCheckboxTarget)
+
         if (!this.hasPhotosPreviewTarget || !this.hasDuplicatePhotosCheckboxTarget) {
+            console.log("DEBUG: Missing targets, exiting")
             return
         }
 
         const isChecked = this.duplicatePhotosCheckboxTarget.checked
-        const previewItems = this.photosPreviewTarget.querySelectorAll('.worship__duplicate-photo-preview-item')
+        console.log("DEBUG: isChecked =", isChecked)
 
+        // Afficher/masquer la section de preview des photos
+        if (isChecked) {
+            console.log("DEBUG: Removing hidden class")
+            this.photosPreviewTarget.classList.remove('hidden')
+            this.photosPreviewTarget.style.display = 'block' // Force l'affichage
+        } else {
+            console.log("DEBUG: Adding hidden class")
+            this.photosPreviewTarget.classList.add('hidden')
+            this.photosPreviewTarget.style.display = 'none' // Force le masquage
+        }
+
+        // Mettre à jour l'état visuel des éléments de preview
+        const previewItems = this.photosPreviewTarget.querySelectorAll('.worship__duplicate-photo-preview-item')
+        console.log("DEBUG: Found", previewItems.length, "preview items")
         previewItems.forEach(item => {
             if (isChecked) {
                 item.classList.remove('worship__duplicate-photo-preview-item--disabled')
@@ -339,12 +328,7 @@ export default class extends Controller {
                 })
             }, 100)
         }
-    }
-
-    submitForm() {
-        console.log("Submit form triggered")
-        console.log("Selected dates:", this.selectedDates)
-
+    } submitForm() {
         // Mettre à jour le champ caché avec les dates sélectionnées
         this.updateSelectedDatesInput()
 

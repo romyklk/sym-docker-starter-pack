@@ -203,6 +203,10 @@ final class WorshipController extends AbstractController
         if ($form->isSubmitted()) {
             $formData = $form->getData();
 
+            // Debug temporaire
+            $this->addFlash('info', 'DEBUG: duplicatePhotos = ' . ($formData['duplicatePhotos'] ? 'true' : 'false'));
+            $this->addFlash('info', 'DEBUG: duplicateInvites = ' . ($formData['duplicateInvites'] ? 'true' : 'false'));
+
             // Validation personnalisée des champs de récurrence
             $this->validateRecurrenceFields($form, $formData);
 

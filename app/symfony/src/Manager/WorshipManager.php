@@ -286,8 +286,11 @@ class WorshipManager extends BaseManager
 
                     // Dupliquer les photos si demandé
                     if ($duplicatePhotos) {
+                        error_log("DEBUG: duplicatePhotos=true, appel de duplicateWorshipPhotos");
                         $photoWarnings = $this->duplicateWorshipPhotos($originalWorship, $duplicatedWorship);
                         $warnings = array_merge($warnings, $photoWarnings);
+                    } else {
+                        error_log("DEBUG: duplicatePhotos=false, pas de duplication des photos");
                     }
 
                     $duplicatedWorships[] = $duplicatedWorship;
@@ -427,12 +430,20 @@ class WorshipManager extends BaseManager
     {
         $warnings = [];
 
+        // Debug temporaire
+        error_log("DEBUG: Début de duplicateWorshipPhotos");
+        error_log("DEBUG: Speaker photo: " . ($original->getSpeakerPhoto() ?? 'null'));
+        error_log("DEBUG: Leader photo: " . ($original->getLeaderPhoto() ?? 'null'));
+
         // Dupliquer speaker_photo
         if ($original->getSpeakerPhoto()) {
             try {
+                error_log("DEBUG: Tentative de duplication speaker photo: " . $original->getSpeakerPhoto());
                 $newPhotoPath = $this->duplicateFile($original->getSpeakerPhoto());
                 $duplicate->setSpeakerPhoto($newPhotoPath);
+                error_log("DEBUG: Speaker photo dupliquée avec succès: " . $newPhotoPath);
             } catch (\Exception $e) {
+                error_log("DEBUG: Erreur duplication speaker photo: " . $e->getMessage());
                 $warnings[] = $this->translator->trans(
                     'worship.duplication.warning.photo_failed',
                     ['%type%' => 'photo orateur'],
@@ -444,9 +455,12 @@ class WorshipManager extends BaseManager
         // Dupliquer leader_photo
         if ($original->getLeaderPhoto()) {
             try {
+                error_log("DEBUG: Tentative de duplication leader photo: " . $original->getLeaderPhoto());
                 $newPhotoPath = $this->duplicateFile($original->getLeaderPhoto());
                 $duplicate->setLeaderPhoto($newPhotoPath);
+                error_log("DEBUG: Leader photo dupliquée avec succès: " . $newPhotoPath);
             } catch (\Exception $e) {
+                error_log("DEBUG: Erreur duplication leader photo: " . $e->getMessage());
                 $warnings[] = $this->translator->trans(
                     'worship.duplication.warning.photo_failed',
                     ['%type%' => 'photo leader'],
@@ -455,20 +469,25 @@ class WorshipManager extends BaseManager
             }
         }
 
+        error_log("DEBUG: Fin de duplicateWorshipPhotos, warnings: " . json_encode($warnings));
         return $warnings;
     }
 
     /**
      * Duplique un fichier physique.
-     */
-    private function duplicateFile(string $originalPath): string
+     */    private function duplicateFile(string $originalPath): string
     {
         // Construire le chemin complet vers le fichier original
         $uploadsDir = $this->projectDir . '/public/uploads/worship';
         $fullOriginalPath = $uploadsDir . '/' . $originalPath;
 
+        error_log("DEBUG duplicateFile: originalPath = " . $originalPath);
+        error_log("DEBUG duplicateFile: uploadsDir = " . $uploadsDir);
+        error_log("DEBUG duplicateFile: fullOriginalPath = " . $fullOriginalPath);
+
         // Vérifier que le fichier original existe
         if (!file_exists($fullOriginalPath)) {
+            error_log("DEBUG duplicateFile: Fichier original non trouvé: " . $fullOriginalPath);
             throw new \Exception('Fichier original non trouvé: ' . $fullOriginalPath);
         }
 
@@ -477,11 +496,16 @@ class WorshipManager extends BaseManager
         $newFileName = $pathInfo['filename'] . '_' . uniqid() . '.' . $pathInfo['extension'];
         $fullNewPath = $uploadsDir . '/' . $newFileName;
 
+        error_log("DEBUG duplicateFile: newFileName = " . $newFileName);
+        error_log("DEBUG duplicateFile: fullNewPath = " . $fullNewPath);
+
         // Copier le fichier
         if (copy($fullOriginalPath, $fullNewPath)) {
+            error_log("DEBUG duplicateFile: Copie réussie");
             return $newFileName; // Retourner seulement le nom du fichier, pas le chemin complet
         }
 
+        error_log("DEBUG duplicateFile: Échec de la copie");
         throw new \Exception('Impossible de copier le fichier de ' . $fullOriginalPath . ' vers ' . $fullNewPath);
     }
 }

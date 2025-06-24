@@ -201,4 +201,17 @@ availability:
     exhausted_info: "Your quota will automatically renew on the first day of next month."
     limited: "Insufficient quota! You requested %requested% duplications but only have %allowed% remaining."
     warning: "Warning: you only have %remaining% duplications left this month"
-  
+
+recurrence_type: 
+  weekly: 
+    label: "Every week"
+  biweekly: 
+    label: "Every 2 weeks"
+  monthly: 
+    label: "Every month"
+
+selection_mode:
+  manual:
+    label: "Manual Date Selection"
+  recurrence:
+    label: "Automatic Recurrence"

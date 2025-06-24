@@ -201,4 +201,18 @@ availability:
     exhausted_info: "Votre quota se renouvellera automatiquement le premier jour du mois prochain."
     limited: "Quota insuffisant ! Vous demandez %requested% duplications mais il ne vous en reste que %allowed%."
     warning: "Attention : il ne vous reste que %remaining% duplications ce mois-ci"
-  
+
+
+recurrence_type:
+  weekly:
+    label: "Chaque semaine"
+  biweekly:
+    label: "Toutes les deux semaines"
+  monthly:
+    label: "Chaque mois"
+
+selection_mode:
+  manual:
+    label: "Sélection manuelle"
+  recurrence:
+    label: "Récurrence automatique"

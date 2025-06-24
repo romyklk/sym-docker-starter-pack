@@ -50,8 +50,8 @@ class DuplicateOrchestratorService implements DuplicateOrchestratorInterface
                 $formData['keepOriginalTimes'] ?? true,
                 $formData['newStartTime'] ?? null,
                 $formData['newEndTime'] ?? null,
-                $formData['duplicateInvites'] ?? true,
-                $formData['duplicatePhotos'] ?? true
+                $formData['duplicateInvites'] ?? false,
+                $formData['duplicatePhotos'] ?? false // Utiliser false par défaut comme dans le formulaire
             );
 
             return DuplicationResult::createFromManagerResult($result);

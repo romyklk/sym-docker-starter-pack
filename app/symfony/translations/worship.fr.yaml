@@ -218,6 +218,24 @@ worship:
     limited: "Quota insuffisant ! Vous avez demandé %requested% duplications mais il ne vous reste que %allowed%."
     warning: "Attention : il ne vous reste que %remaining% duplications ce mois-ci"
 
+
+recurrence_type:
+  weekly:
+    label: "Chaque semaine"
+  biweekly:
+    label: "Toutes les deux semaines"
+  monthly:
+    label: "Chaque mois"
+
+
+selection_mode:
+  manual:
+    label: "Sélection manuelle"
+  recurrence:
+    label: "Récurrence automatique"
+
+
+
 app:
   worship: 
     common:
