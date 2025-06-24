@@ -32,7 +32,14 @@ class RecurrenceGeneratorService implements RecurrenceGeneratorInterface
         }
 
         $dates = [];
-        $currentDate = $startDate;
+        
+        // Pour la récurrence hebdomadaire, on trouve la première occurrence du jour spécifié
+        if ('weekly' === $pattern && isset($options['dayOfWeek'])) {
+            $targetDayOfWeek = (int) $options['dayOfWeek'];
+            $currentDate = $this->findFirstOccurrence($startDate, $targetDayOfWeek);
+        } else {
+            $currentDate = $startDate;
+        }
 
         while ($currentDate <= $endDate) {
             $dates[] = $currentDate->format('Y-m-d');
@@ -40,6 +47,28 @@ class RecurrenceGeneratorService implements RecurrenceGeneratorInterface
         }
 
         return $dates;
+    }
+
+    /**
+     * Trouve la première occurrence du jour de la semaine spécifié à partir de la date de début.
+     */
+    private function findFirstOccurrence(\DateTimeImmutable $startDate, int $targetDayOfWeek): \DateTimeImmutable
+    {
+        // Les jours de la semaine en PHP : 0=dimanche, 1=lundi, ..., 6=samedi
+        // Notre formulaire utilise : 0=dimanche, 1=lundi, ..., 6=samedi
+        $currentDayOfWeek = (int) $startDate->format('w');
+        
+        if ($currentDayOfWeek === $targetDayOfWeek) {
+            return $startDate;
+        }
+        
+        // Calculer le nombre de jours à ajouter pour atteindre le jour cible
+        $daysToAdd = ($targetDayOfWeek - $currentDayOfWeek + 7) % 7;
+        if ($daysToAdd === 0) {
+            $daysToAdd = 7; // Aller à la semaine suivante si c'est le même jour
+        }
+        
+        return $startDate->modify("+{$daysToAdd} days");
     }
 
     /**

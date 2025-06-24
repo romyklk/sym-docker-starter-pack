@@ -178,15 +178,44 @@ class DuplicateOrchestratorService implements DuplicateOrchestratorInterface
         $startDate = $formData['recurrenceStartDate'] ?? null;
         $endDate = $formData['recurrenceEndDate'] ?? null;
 
-        if (!$recurrenceType || !$recurrenceDay || !$startDate || !$endDate) {
+        // Debug temporaire
+        error_log("DEBUG RecurrenceData: type={$recurrenceType}, day={$recurrenceDay}, start=" . ($startDate ? $startDate->format('Y-m-d') : 'null') . ", end=" . ($endDate ? $endDate->format('Y-m-d') : 'null'));
+
+        if (!$recurrenceType || $recurrenceDay === null || !$startDate || !$endDate) {
+            error_log("DEBUG: Missing recurrence data, returning empty array");
             return [];
         }
 
-        return $this->recurrenceGenerator->generateDates(
-            $recurrenceType,
-            $recurrenceDay,
+        // Convertir les dates en DateTimeImmutable si nécessaire
+        if (!$startDate instanceof \DateTimeImmutable) {
+            $startDate = \DateTimeImmutable::createFromInterface($startDate);
+        }
+        
+        if (!$endDate instanceof \DateTimeImmutable) {
+            $endDate = \DateTimeImmutable::createFromInterface($endDate);
+        }
+
+        // Appel avec les bons paramètres dans le bon ordre
+        $dateStrings = $this->recurrenceGenerator->generateDates(
             $startDate,
-            $endDate
+            $endDate,
+            $recurrenceType,
+            ['dayOfWeek' => $recurrenceDay]
         );
+
+        error_log("DEBUG: Generated " . count($dateStrings) . " date strings: " . implode(', ', $dateStrings));
+
+        // Convertir les chaînes de date en objets DateTime
+        $dates = [];
+        foreach ($dateStrings as $dateString) {
+            try {
+                $dates[] = new \DateTime($dateString);
+            } catch (\Exception) {
+                // Ignore les dates invalides
+            }
+        }
+
+        error_log("DEBUG: Converted to " . count($dates) . " DateTime objects");
+        return $dates;
     }
 }

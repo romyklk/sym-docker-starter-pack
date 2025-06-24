@@ -26,6 +26,7 @@ export default class extends Controller {
         this.initializeEventListeners()
         this.generateCalendar()
         this.updateSelectionMode()
+        this.updateModeCards() // Initialiser l'état des cartes
         this.updateTimeFields()
         this.initializeModeOptions()
         this.updatePhotosPreview() // Initialiser l'état de l'aperçu des photos
@@ -38,6 +39,7 @@ export default class extends Controller {
         selectionModeInputs.forEach(radio => {
             radio.addEventListener('change', () => {
                 this.updateSelectionMode()
+                this.updateModeCards() // Nouveau : mise à jour visuelle des cartes
             })
         })
 
@@ -67,6 +69,21 @@ export default class extends Controller {
         if (this.hasRecurrenceSectionTarget) {
             this.recurrenceSectionTarget.style.display = selectedMode === 'recurrence' ? 'block' : 'none'
         }
+    }
+
+    updateModeCards() {
+        // Récupérer toutes les cartes de mode
+        const modeCards = this.element.querySelectorAll('.worship__duplicate-mode-option')
+        const selectedMode = this.element.querySelector('input[name="duplicate_worship[selectionMode]"]:checked')?.value
+
+        modeCards.forEach(card => {
+            const radioInput = card.querySelector('input[type="radio"]')
+            if (radioInput && radioInput.value === selectedMode) {
+                card.classList.add('worship__duplicate-mode-option--active')
+            } else {
+                card.classList.remove('worship__duplicate-mode-option--active')
+            }
+        })
     }
 
     updateTimeFields() {
@@ -244,32 +261,23 @@ export default class extends Controller {
     }
 
     updatePhotosPreview() {
-        console.log("DEBUG: updatePhotosPreview called")
-        console.log("DEBUG: hasPhotosPreviewTarget =", this.hasPhotosPreviewTarget)
-        console.log("DEBUG: hasDuplicatePhotosCheckboxTarget =", this.hasDuplicatePhotosCheckboxTarget)
-
         if (!this.hasPhotosPreviewTarget || !this.hasDuplicatePhotosCheckboxTarget) {
-            console.log("DEBUG: Missing targets, exiting")
             return
         }
 
         const isChecked = this.duplicatePhotosCheckboxTarget.checked
-        console.log("DEBUG: isChecked =", isChecked)
 
         // Afficher/masquer la section de preview des photos
         if (isChecked) {
-            console.log("DEBUG: Removing hidden class")
             this.photosPreviewTarget.classList.remove('hidden')
-            this.photosPreviewTarget.style.display = 'block' // Force l'affichage
+            this.photosPreviewTarget.style.display = 'block'
         } else {
-            console.log("DEBUG: Adding hidden class")
             this.photosPreviewTarget.classList.add('hidden')
-            this.photosPreviewTarget.style.display = 'none' // Force le masquage
+            this.photosPreviewTarget.style.display = 'none'
         }
 
         // Mettre à jour l'état visuel des éléments de preview
         const previewItems = this.photosPreviewTarget.querySelectorAll('.worship__duplicate-photo-preview-item')
-        console.log("DEBUG: Found", previewItems.length, "preview items")
         previewItems.forEach(item => {
             if (isChecked) {
                 item.classList.remove('worship__duplicate-photo-preview-item--disabled')
@@ -282,7 +290,6 @@ export default class extends Controller {
     }
 
     clearSelection() {
-        console.log("Clearing selection...")
         this.selectedDates = []
         this.updateSelectedDatesDisplay()
         this.updateSelectedDatesInput()
@@ -290,7 +297,6 @@ export default class extends Controller {
     }
 
     selectAllVisible() {
-        console.log("Selecting all visible dates...")
         const today = new Date()
         today.setHours(0, 0, 0, 0)
         const maxDate = new Date()
@@ -328,7 +334,9 @@ export default class extends Controller {
                 })
             }, 100)
         }
-    } submitForm() {
+    }
+
+    submitForm() {
         // Mettre à jour le champ caché avec les dates sélectionnées
         this.updateSelectedDatesInput()
 

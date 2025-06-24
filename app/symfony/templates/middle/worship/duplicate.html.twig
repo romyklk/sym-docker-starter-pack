@@ -156,33 +156,35 @@ storageKey: 'worshipTabsNavigation',
                         'worship.selection_mode.description'|trans }}</p>
 
                     <div class="worship__duplicate-modes">
-                        <label class="worship__duplicate-mode-option worship__duplicate-mode-option--active">
+                        <div class="worship__duplicate-mode-option">
                             {{ form_widget(form.selectionMode.0, {
                             attr: {
                             'data-worship-duplicate-target': 'selectionModeRadio',
                             },
                             }) }}
-                            <i class="fas fa-mouse-pointer worship__duplicate-mode-icon"></i>
-                            <div class="worship__duplicate-mode-title">{{
-                                'worship.selection_mode.manual.title'|trans }}
-                            </div>
-                            <div class="worship__duplicate-mode-description">{{
-                                'worship.selection_mode.manual.instruction'|trans }}</div>
-                        </label>
+                            <label for="{{ form.selectionMode.0.vars.id }}" class="worship__duplicate-mode-label">
+                                <i class="fas fa-mouse-pointer worship__duplicate-mode-icon"></i>
+                                <div class="worship__duplicate-mode-title">{{
+                                    'worship.selection_mode.manual.title'|trans }}</div>
+                                <div class="worship__duplicate-mode-description">{{
+                                    'worship.selection_mode.manual.instruction'|trans }}</div>
+                            </label>
+                        </div>
 
-                        <label class="worship__duplicate-mode-option">
+                        <div class="worship__duplicate-mode-option">
                             {{ form_widget(form.selectionMode.1, {
                             attr: {
                             'data-worship-duplicate-target': 'selectionModeRadio',
                             },
                             }) }}
-                            <i class="fas fa-repeat worship__duplicate-mode-icon"></i>
-                            <div class="worship__duplicate-mode-title">{{
-                                'worship.selection_mode.recurrence.title'|trans
-                                }}</div>
-                            <div class="worship__duplicate-mode-description">{{
-                                'worship.selection_mode.recurrence.instruction'|trans }}</div>
-                        </label>
+                            <label for="{{ form.selectionMode.1.vars.id }}" class="worship__duplicate-mode-label">
+                                <i class="fas fa-repeat worship__duplicate-mode-icon"></i>
+                                <div class="worship__duplicate-mode-title">{{
+                                    'worship.selection_mode.recurrence.title'|trans }}</div>
+                                <div class="worship__duplicate-mode-description">{{
+                                    'worship.selection_mode.recurrence.instruction'|trans }}</div>
+                            </label>
+                        </div>
                     </div>
                 </div>
 

@@ -203,10 +203,6 @@ final class WorshipController extends AbstractController
         if ($form->isSubmitted()) {
             $formData = $form->getData();
 
-            // Debug temporaire
-            $this->addFlash('info', 'DEBUG: duplicatePhotos = ' . ($formData['duplicatePhotos'] ? 'true' : 'false'));
-            $this->addFlash('info', 'DEBUG: duplicateInvites = ' . ($formData['duplicateInvites'] ? 'true' : 'false'));
-
             // Validation personnalisée des champs de récurrence
             $this->validateRecurrenceFields($form, $formData);
 
@@ -248,9 +244,7 @@ final class WorshipController extends AbstractController
                     }
                 }
 
-                $this->addFlash('info', 'DEBUG: Démarrage de la duplication');
                 $result = $this->duplicateOrchestrator->processDuplication($worship, $formData);
-                $this->addFlash('info', 'DEBUG: Duplication terminée, résultat: ' . ($result->isSuccessful() ? 'succès' : 'échec'));
 
                 // Si duplication réussie, consommer le quota
                 if ($result->isSuccessful()) {
