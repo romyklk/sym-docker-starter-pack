@@ -190,7 +190,7 @@ class DuplicateOrchestratorService implements DuplicateOrchestratorInterface
         if (!$startDate instanceof \DateTimeImmutable) {
             $startDate = \DateTimeImmutable::createFromInterface($startDate);
         }
-        
+
         if (!$endDate instanceof \DateTimeImmutable) {
             $endDate = \DateTimeImmutable::createFromInterface($endDate);
         }
