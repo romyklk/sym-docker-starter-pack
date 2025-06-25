@@ -1,326 +1,329 @@
 {% trans_default_domain 'waitlist' %}
 <!DOCTYPE html>
 <html>
-<head>
+  <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title> {{ 'waitlist.contact.title'|trans }} </title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-        <style>
+    <style>
 
-      body {
-        margin: 0 15px;
-        padding: 0;
-        font-family: 'Segoe UI', Roboto, sans-serif;
-        background-color: #f9fafb;
-        color: #333;
-      }
+        body {
+          margin: 0 15px;
+          padding: 0;
+          font-family: 'Segoe UI', Roboto, sans-serif;
+          background-color: #f9fafb;
+          color: #333;
+        }
 
-      .container {
-        max-width: 900px;
-        margin: 40px auto;
-        background: #fff;
-        border-radius: 12px;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-        overflow: hidden;
-      }
-      .waitlist-new-title{
-        color: #6a0dad;
-      }
-
-      .header {
-        background-color: #6a0dad;
-        padding: 40px 10px 30px;
-        text-align: center;
-        color: white;
-        background-image: radial-gradient(circle at top left, #ffffff33 10%, transparent 60%), radial-gradient(circle at bottom right, #ffffff22 10%, transparent 60%);
-      }
-      .header-admin{
-          background-color: #01760e;
-      }
-
-      .header .logo-wrapper {
-        display: inline-block;
-        background: white;
-        padding: 10px;
-        border-radius: 14px;
-        margin-bottom: 15px;
-        box-shadow: 0 2px 8px rgba(255, 255, 255, 0.5);
-      }
-
-      .header .logo-wrapper img {
-        width: 60px;
-        height: auto;
-        display: block;
-      }
-
-      .header h1 {
-        margin: 0;
-        font-size: 30px;
-      }
-
-      .header p {
-        margin-top: 10px;
-        font-size: 16px;
-        color:rgb(206, 206, 206);
-      }
-
-      .content {
-        font-size: 16px;
-        line-height: 1.6;
-        margin: 0 15px
-      }
-      .hello{
-          margin-top: 15px !important;
-      }
-
-      .coming-benefits {
-        margin: 30px 0;
-      }
-
-      .coming-benefits h3 {
-        font-size: 18px;
-        color: #6a0dad;
-        margin-bottom: 20px;
-      }
-
-      .benefit-card {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        background: #f3ecff;
-        border-radius: 10px;
-        padding: 14px 18px;
-        border: 1px solid #e4d1ff;
-        margin-bottom: 16px;
-      }
-
-      .benefit-card span {
-        font-size: 24px;
-      }
-      .benefit-card i{
-        color: #6a0dad;
-        font-size: 17px;
-      }
-
-      .advantages {
-        margin: 35px 0;
-        padding: 25px;
-        border: 2px dashed #6a0dad;
-        border-radius: 10px;
-        background-color: #f6f0ff;
-      }
-
-      .advantages h3 {
-        color: #6a0dad;
-        font-size: 18px;
-        margin-top: 0;
-      }
-
-      .advantages ul {
-        list-style: none;
-        padding-left: 0;
-        margin: 0;
-      }
-
-      .advantages li {
-        padding: 10px 0;
-        border-bottom: 1px solid #e0d3f7;
-        display: flex;
-        align-items: flex-start;
-        gap: 10px;
-      }
-
-      .advantages li:last-child {
-        border-bottom: none;
-      }
-
-      .advantages li span {
-        font-size: 18px;
-      }
-
-      .button {
-        display: inline-block;
-        background-color: #6a0dad;
-        color: white;
-        padding: 14px 26px;
-        border-radius: 8px;
-        text-decoration: none;
-        font-weight: bold;
-        font-size: 16px;
-        margin: 30px 0;
-        text-align: center;
-      }
-
-      .footer {
-        background-color: #f0f2f5;
-        padding: 20px 30px;
-        text-align: center;
-        font-size: 13px;
-        color: #888;
-      }
-
-      .footer span {
-        color: #6a0dad;
-        font-size: 14px;
-        display: block;
-        margin-top: 5px;
-      }
-      .church-manager-logo{
-        text-align: center;
-        margin: 1px 0;
-      }
-          .media-sociaux-email {
-        text-align: center;
-        margin-top: 20px;
-      }
-
-      .media-sociaux-email a {
-        display: inline-block;
-        margin: 0 25px;
-        text-decoration: none;
-      }
-
-      .media-sociaux-email i {
-        font-size: 18px;
-        color: #6a0dad;
-      }
-      .copyright {
-      text-align: center;
-      font-size: 12px;
-      color: #777777;
-      margin-top: 10px;
-      font-weight: 600;
-      margin-bottom: 20px;
-      }
-      .servicesType{
-        padding: 3px 0;
-        padding-left: 10px;
-        padding-right: 10px;
-        background-color: #f6f0ff;
-        border: solid 1px rgb(222 222 222);
-        border-radius: 5px;
-      }
-
-      /*CSS réseau sociaux*/
-      .icone-media {
-        text-align: center;
-        margin-top: 15px;
-      }
-
-      .icone-media a {
-          display: inline-block;
-          margin: 0 18px;
-          font-size: 17px;
+        .container {
+          max-width: 900px;
+          margin: 40px auto;
+          background: #fff;
+          border-radius: 12px;
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+          overflow: hidden;
+        }
+        .waitlist-new-title{
           color: #6a0dad;
-          text-decoration: none;
-      }
+        }
 
-      .icone-media a:hover {
-          color: #5e005e;
-      }
-      .custom-message-box{
-        margin: 0;
-        padding-bottom: 10px;
-        background-color: white;
-        padding: 15px;
-        border-radius: 6px;
-        color: rgb(124 124 124);
-        border-left: 4px solid #5e35b1;
-      }
+        .header {
+          background-color: #6a0dad;
+          padding: 40px 10px 30px;
+          text-align: center;
+          color: white;
+          background-image: radial-gradient(circle at top left, #ffffff33 10%, transparent 60%), radial-gradient(circle at bottom right, #ffffff22 10%, transparent 60%);
+        }
+        .header-admin{
+            background-color: #01760e;
+        }
 
-        @media (max-width:500px){
-         .header h1 {
-            margin: 0;
-            font-size: 17px;
-          }
-          .header p {
-            font-size: 12px;
-          }
+        .header .logo-wrapper {
+          display: inline-block;
+          background: white;
+          padding: 10px;
+          border-radius: 14px;
+          margin-bottom: 15px;
+          box-shadow: 0 2px 8px rgba(255, 255, 255, 0.5);
+        }
+
         .header .logo-wrapper img {
-          width: 40px;
+          width: 60px;
+          height: auto;
+          display: block;
         }
-        .hello {
-          margin-top: 10px !important;
-          font-size: 15px;
+
+        .header h1 {
+          margin: 0;
+          font-size: 30px;
         }
+
+        .header p {
+          margin-top: 10px;
+          font-size: 16px;
+          color:rgb(206, 206, 206);
+        }
+
         .content {
-          font-size: 12px;
+          font-size: 16px;
+          line-height: 1.6;
+          margin: 0 15px;
         }
+        .hello{
+            margin-top: 15px !important;
+        }
+
+        .coming-benefits {
+          margin: 30px 0;
+        }
+
         .coming-benefits h3 {
-          font-size: 14px;
+          font-size: 18px;
+          color: #6a0dad;
+          margin-bottom: 20px;
         }
+
+        .benefit-card {
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          background: #f3ecff;
+          border-radius: 10px;
+          padding: 14px 18px;
+          border: 1px solid #e4d1ff;
+          margin-bottom: 16px;
+        }
+
+        .benefit-card span {
+          font-size: 24px;
+        }
+        .benefit-card i{
+          color: #6a0dad;
+          font-size: 17px;
+        }
+
+        .advantages {
+          margin: 35px 0;
+          padding: 25px;
+          border: 2px dashed #6a0dad;
+          border-radius: 10px;
+          background-color: #f6f0ff;
+        }
+
         .advantages h3 {
-          font-size: 14px;
+          color: #6a0dad;
+          font-size: 18px;
+          margin-top: 0;
         }
+
+        .advantages ul {
+          list-style: none;
+          padding-left: 0;
+          margin: 0;
+        }
+
+        .advantages li {
+          padding: 10px 0;
+          border-bottom: 1px solid #e0d3f7;
+          display: flex;
+          align-items: flex-start;
+          gap: 10px;
+        }
+
+        .advantages li:last-child {
+          border-bottom: none;
+        }
+
+        .advantages li span {
+          font-size: 18px;
+        }
+
+        .button {
+          display: inline-block;
+          background-color: #6a0dad;
+          color: white;
+          padding: 14px 26px;
+          border-radius: 8px;
+          text-decoration: none;
+          font-weight: bold;
+          font-size: 16px;
+          margin: 30px 0;
+          text-align: center;
+        }
+
+        .footer {
+          background-color: #f0f2f5;
+          padding: 20px 30px;
+          text-align: center;
+          font-size: 13px;
+          color: #888;
+        }
+
+        .footer span {
+          color: #6a0dad;
+          font-size: 14px;
+          display: block;
+          margin-top: 5px;
+        }
+        .church-manager-logo{
+          text-align: center;
+          margin: 1px 0;
+        }
+            .media-sociaux-email {
+          text-align: center;
+          margin-top: 20px;
+        }
+
         .media-sociaux-email a {
           display: inline-block;
-          margin: 0 15px;
+          margin: 0 25px;
           text-decoration: none;
         }
+
         .media-sociaux-email i {
-          font-size: 12px;
+          font-size: 18px;
+          color: #6a0dad;
         }
         .copyright {
-          font-size: 10px;
-        }
-        .church-manager-logo img{
-          max-width: 100px !important;
-        }
-        .button {
-          padding: 10px 15px;
-        }
-        .waitlist-new-title {
-          font-size: 14px;
-        }
-         .icone-media a {
+          text-align: center;
           font-size: 12px;
-          margin: 0 10px;
+          color: #777777;
+          margin-top: 10px;
+          font-weight: 600;
+          margin-bottom: 20px;
         }
-      }
+
+        .servicesType{
+          padding: 3px 0;
+          padding-left: 10px;
+          padding-right: 10px;
+          background-color: #f6f0ff;
+          border: solid 1px rgb(222 222 222);
+          border-radius: 5px;
+        }
+
+        /*CSS réseau sociaux*/
+        .icone-media {
+          text-align: center;
+          margin-top: 15px;
+        }
+
+        .icone-media a {
+            display: inline-block;
+            margin: 0 18px;
+            font-size: 17px;
+            color: #6a0dad;
+            text-decoration: none;
+        }
+
+        .icone-media a:hover {
+            color: #5e005e;
+        }
+
+        .custom-message-box{
+          margin: 0;
+          padding-bottom: 10px;
+          background-color: white;
+          padding: 15px;
+          border-radius: 6px;
+          color: rgb(124 124 124);
+          border-left: 4px solid #5e35b1;
+        }
+
+          @media (max-width:500px){
+          .header h1 {
+              margin: 0;
+              font-size: 17px;
+            }
+            .header p {
+              font-size: 12px;
+            }
+          .header .logo-wrapper img {
+            width: 40px;
+          }
+          .hello {
+            margin-top: 10px !important;
+            font-size: 15px;
+          }
+          .content {
+            font-size: 12px;
+          }
+          .coming-benefits h3 {
+            font-size: 14px;
+          }
+          .advantages h3 {
+            font-size: 14px;
+          }
+          .media-sociaux-email a {
+            display: inline-block;
+            margin: 0 15px;
+            text-decoration: none;
+          }
+          .media-sociaux-email i {
+            font-size: 12px;
+          }
+          .copyright {
+            font-size: 10px;
+          }
+          .church-manager-logo img{
+            max-width: 100px !important;
+          }
+          .button {
+            padding: 10px 15px;
+          }
+          .waitlist-new-title {
+            font-size: 14px;
+          }
+          .icone-media a {
+            font-size: 12px;
+            margin: 0 10px;
+          }
+        }
 
     </style>
-    </head>
+  </head>
 
-<body>
+  <body>
 
-  <div class="container">
+    <div class="container">
 
-      <div class="header">
-          <div class="logo-wrapper">
-            <img src="{{ absolute_url('img/logo-email.png') }}" alt="Logo ChurchManager">
-          </div>
-          <h1>{{ 'waitlist.contact.receive'|trans }} </h1>
-          <p>{{ 'waitlist.contact.message'|trans }} </p>
-      </div>
-
-        <div class="content">
-                <h3 class="hello">{{ ('waitlist.email_greeting.' ~ greeting())|trans }} {{ firstName }} {{ lastName }}</h3>
-                <p>{{ 'waitlist.contact.content'|trans }} <strong class="servicesType"> {{ serviceType }} </strong> <br>  {{ 'waitlist.contact.thank_contact'|trans }}</p>
-                <p> {{ 'waitlist.contact.team_response_time'|trans }}</p>
-
-            <div class="advantages">
-                <h3> {{ 'waitlist.contact.features_title'|trans }} </h3>
-                <ul>
-                    <li> {{ 'waitlist.contact.features_info'|trans }} </li>
-                    <div style="text-align: center;">
-                        <a href="{{ demoLink|default('https://churchmanager.fr/') }}" class="button">Aller sur le site</a>
-                    </div>
-                    <div class="icone-media">
-                        <a href="https://www.instagram.com/churchmanager.fr/"><i class="fa-brands fa-instagram"></i> </a>
-                        <a href="https://www.tiktok.com/@church.manager?_t=ZN-8xAVpxWy4fO&_r=1"><i class="fa-brands fa-tiktok"></i> </a>
-                        <a href="https://www.youtube.com/@ChurchManager-17"><i class="fa-brands fa-youtube"></i> </a>
-                        <a href="https://www.facebook.com/profile.php?id=61573433049439"><i class="fa-brands fa-square-facebook"></i> </a>
-                        <a href="https://www.linkedin.com/in/church-manager-364959367/"><i class="fa-brands fa-linkedin"></i> </a>
-                    </div>
-                    <p class="copyright">
-                 © {{ 'now'|date('Y') }} {{ 'waitlist.copyright'|trans }} {{ 'waitlist.church_manager'|trans }}
-                </p>
-                </ul>
-          </div>
-
-          <p>{{ 'waitlist.see_you'|trans }}<br/>{{ 'waitlist.team'|trans }}<strong> {{ 'waitlist.church_manager'|trans }}</strong></p>
+        <div class="header">
+            <div class="logo-wrapper">
+              <img src="{{ absolute_url('img/logo-email.png') }}" alt="Logo ChurchManager">
+            </div>
+            <h1>{{ 'waitlist.contact.receive'|trans }} </h1>
+            <p>{{ 'waitlist.contact.message'|trans }} </p>
         </div>
-  </div>
-</body>
+
+           <div class="content">
+                  <h3 class="hello">{{ ('waitlist.email_greeting.' ~ greeting())|trans }} {{ firstName }} {{ lastName }}</h3>
+                  <p>{{ 'waitlist.contact.content'|trans }} <strong class="servicesType"> {{ serviceType }} </strong> <br>  {{ 'waitlist.contact.thank_contact'|trans }}</p>
+                  <p> {{ 'waitlist.contact.team_response_time'|trans }}</p>
+
+               <div class="advantages">
+                  <h3> {{ 'waitlist.contact.features_title'|trans }} </h3>
+                  <ul>
+                      <li> {{ 'waitlist.contact.features_info'|trans }} </li>
+                      <div style="text-align: center;">
+                          <a href="{{ demoLink|default('https://churchmanager.fr/') }}" class="button">Aller sur le site</a>
+                      </div>
+                      <div class="icone-media">
+                          <a href="https://www.instagram.com/churchmanager.fr/"><i class="fa-brands fa-instagram"></i> </a>
+                          <a href="https://www.tiktok.com/@church.manager?_t=ZN-8xAVpxWy4fO&_r=1"><i class="fa-brands fa-tiktok"></i> </a>
+                          <a href="https://www.youtube.com/@ChurchManager-17"><i class="fa-brands fa-youtube"></i> </a>
+                          <a href="https://www.facebook.com/profile.php?id=61573433049439"><i class="fa-brands fa-square-facebook"></i> </a>
+                          <a href="https://www.linkedin.com/in/church-manager-364959367/"><i class="fa-brands fa-linkedin"></i> </a>
+                      </div>
+                      <p class="copyright">
+                         © {{ 'now'|date('Y') }} {{ 'waitlist.copyright'|trans }} {{ 'waitlist.church_manager'|trans }}
+                      </p>
+                  </ul>
+                </div>
+
+                <p>{{ 'waitlist.see_you'|trans }}<br/>{{ 'waitlist.team'|trans }}<strong> {{ 'waitlist.church_manager'|trans }}</strong></p>
+           </div>
+    </div>
+
+  </body>
 </html>

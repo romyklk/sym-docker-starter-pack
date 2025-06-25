@@ -77,4 +77,4 @@ contact:
       submit: "Envoyer le Message"
   
   # Message de succès
-  success: "Merci de nous avoir contactés ! Votre message a été envoyé avec succès. Notre équipe vous contactera prochainement pour discuter de la façon dont nous pouvons soutenir votre ministère."
+    success: "Merci de nous avoir contactés ! Votre message a été envoyé avec succès."
