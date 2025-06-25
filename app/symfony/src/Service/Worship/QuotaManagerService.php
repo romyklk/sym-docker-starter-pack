@@ -20,7 +20,8 @@ class QuotaManagerService
     public function __construct(
         private EntityManagerInterface $entityManager,
         private EntiteDuplicationQuotaRepository $quotaRepository,
-    ) {}
+    ) {
+    }
 
     /**
      * Récupère ou crée le quota pour le mois courant d'une entité.
@@ -101,23 +102,31 @@ class QuotaManagerService
 
     /**
      * Détermine le quota maximum basé sur le packaging/subscription de l'entité.
+     * TODO: Implémenter la logique de subscription quand elle sera disponible. TRES IMPORTANT!
+     * Pour l'instant,  j'utilise une valeur par défaut.
      */
     private function determineMaxDuplications(Entite $entite): int
     {
+        // Pour l'instant, utilisons des valeurs par défaut si la méthode getActiveSubscription n'existe pas
+        // TODO: Implémenter la logique de subscription quand elle sera disponible
+        return DuplicationQuotaEnum::STANDARD->value; // Valeur par défaut
+
+        /*
         $subscription = $entite->getActiveSubscription();
 
-        if (!$subscription || $subscription->getState() !== StateSubscriptionEnum::ACTIVE) {
-            return DuplicationQuotaEnum::DEFAULT_QUOTA;
+        if (!$subscription || StateSubscriptionEnum::ACTIVE !== $subscription->getState()) {
+            return DuplicationQuotaEnum::BASIC->value;
         }
 
         $packaging = $subscription->getPackaging();
 
         return match ($packaging?->getName()) {
-            'BASIC' => DuplicationQuotaEnum::BASIC_QUOTA,
-            'PREMIUM' => DuplicationQuotaEnum::PREMIUM_QUOTA,
-            'ENTERPRISE' => DuplicationQuotaEnum::ENTERPRISE_QUOTA,
-            default => DuplicationQuotaEnum::DEFAULT_QUOTA,
+            'BASIC' => DuplicationQuotaEnum::BASIC->value,
+            'PREMIUM' => DuplicationQuotaEnum::PREMIUM->value,
+            'STANDARD' => DuplicationQuotaEnum::STANDARD->value,
+            default => DuplicationQuotaEnum::BASIC->value,
         };
+        */
     }
 
     /**

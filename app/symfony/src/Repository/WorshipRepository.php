@@ -71,7 +71,7 @@ class WorshipRepository extends ServiceEntityRepository
                 $qb->expr()->like('w.theme', ':search'),
                 $qb->expr()->like('w.description', ':search')
             ))
-                ->setParameter('search', '%' . $filters['search'] . '%');
+                ->setParameter('search', '%'.$filters['search'].'%');
         }
 
         return $qb;

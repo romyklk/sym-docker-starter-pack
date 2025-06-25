@@ -1076,8 +1076,7 @@ body {
 
 /* Section quota épuisé */
 .worship__duplicate-quota-exhausted {
-    background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
-    border: 1px solid #fecaca;
+ 
     text-align: center;
     padding: 2.5rem 2rem;
     border-radius: 12px;
@@ -1093,8 +1092,6 @@ body {
     left: -2px;
     right: -2px;
     bottom: -2px;
-    background: linear-gradient(45deg, #dc2626, #ef4444, #dc2626);
-    border-radius: 12px;
     z-index: -1;
     animation: gradient-shift 3s ease infinite;
 }

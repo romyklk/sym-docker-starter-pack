@@ -113,7 +113,7 @@ storageKey: 'worshipTabsNavigation',
             id: 'worship__duplicate-form',
             'data-controller': 'worship-duplicate',
             'data-turbo': 'false',
-            'novalidate': 'novalidate',
+            novalidate: 'novalidate',
             'data-worship-duplicate-month-names-value': [
             'worship.calendar.months.january'|trans,
             'worship.calendar.months.february'|trans,
@@ -231,8 +231,8 @@ storageKey: 'worshipTabsNavigation',
 
                     {{ form_widget(form.selectedDates, {
                     attr: {
-                    'data-worship-duplicate-target': 'selectedDatesInput'
-                    }
+                    'data-worship-duplicate-target': 'selectedDatesInput',
+                    },
                     }) }}
                     {{ form_errors(form.selectedDates) }}
                 </div>

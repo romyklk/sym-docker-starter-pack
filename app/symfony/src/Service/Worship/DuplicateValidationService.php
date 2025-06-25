@@ -11,12 +11,14 @@ class DuplicateValidationService implements DuplicateValidationInterface
 {
     public function __construct(
         private readonly TranslatorInterface $translator,
-    ) {}
+    ) {
+    }
 
     /**
      * Valide les données de duplication selon les règles métier.
      *
      * @param array<string, mixed> $formData
+     *
      * @return array<string> Liste des erreurs de validation
      */
     public function validateDuplicationData(array $formData): array
@@ -39,6 +41,7 @@ class DuplicateValidationService implements DuplicateValidationInterface
      * Valide la sélection manuelle de dates.
      *
      * @param array<string, mixed> $formData
+     *
      * @return array<string>
      */
     private function validateManualSelection(array $formData): array
@@ -52,6 +55,7 @@ class DuplicateValidationService implements DuplicateValidationInterface
                 [],
                 'worship'
             );
+
             return $errors;
         }
 
@@ -60,7 +64,7 @@ class DuplicateValidationService implements DuplicateValidationInterface
 
         // Tenter de décoder JSON d'abord, sinon utiliser explode comme fallback
         $decodedDates = json_decode($selectedDates, true);
-        if (json_last_error() === JSON_ERROR_NONE && is_array($decodedDates)) {
+        if (JSON_ERROR_NONE === json_last_error() && is_array($decodedDates)) {
             $dateStrings = $decodedDates;
         } else {
             // Fallback pour le format CSV
@@ -68,12 +72,13 @@ class DuplicateValidationService implements DuplicateValidationInterface
         }
 
         // Vérifier qu'il y a au moins une date après décodage
-        if (empty($dateStrings) || (count($dateStrings) === 1 && empty(trim($dateStrings[0])))) {
+        if (empty($dateStrings) || (1 === count($dateStrings) && empty(trim($dateStrings[0])))) {
             $errors[] = $this->translator->trans(
                 'worship.validation.manual_dates_required',
                 [],
                 'worship'
             );
+
             return $errors;
         }
 
@@ -123,6 +128,7 @@ class DuplicateValidationService implements DuplicateValidationInterface
      * Valide la configuration de récurrence.
      *
      * @param array<string, mixed> $formData
+     *
      * @return array<string>
      */
     private function validateRecurrenceSelection(array $formData): array
@@ -203,6 +209,7 @@ class DuplicateValidationService implements DuplicateValidationInterface
      * Valide la configuration des horaires.
      *
      * @param array<string, mixed> $formData
+     *
      * @return array<string>
      */
     private function validateTimeConfiguration(array $formData): array

@@ -14,14 +14,11 @@ class RecurrenceGeneratorService implements RecurrenceGeneratorInterface
         'quarterly' => 'Trimestriel',
     ];
 
-    /**
-     * {@inheritdoc}
-     */
     public function generateDates(
         \DateTimeImmutable $startDate,
         \DateTimeImmutable $endDate,
         string $pattern,
-        array $options = []
+        array $options = [],
     ): array {
         if (!$this->isValidPattern($pattern)) {
             throw new \InvalidArgumentException("Pattern de récurrence non supporté : {$pattern}");
@@ -54,8 +51,6 @@ class RecurrenceGeneratorService implements RecurrenceGeneratorInterface
      */
     private function findFirstOccurrence(\DateTimeImmutable $startDate, int $targetDayOfWeek): \DateTimeImmutable
     {
-        // Les jours de la semaine en PHP : 0=dimanche, 1=lundi, ..., 6=samedi
-        // Notre formulaire utilise : 0=dimanche, 1=lundi, ..., 6=samedi
         $currentDayOfWeek = (int) $startDate->format('w');
 
         if ($currentDayOfWeek === $targetDayOfWeek) {
@@ -64,24 +59,18 @@ class RecurrenceGeneratorService implements RecurrenceGeneratorInterface
 
         // Calculer le nombre de jours à ajouter pour atteindre le jour cible
         $daysToAdd = ($targetDayOfWeek - $currentDayOfWeek + 7) % 7;
-        if ($daysToAdd === 0) {
+        if (0 === $daysToAdd) {
             $daysToAdd = 7; // Aller à la semaine suivante si c'est le même jour
         }
 
         return $startDate->modify("+{$daysToAdd} days");
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function isValidPattern(string $pattern): bool
     {
         return array_key_exists($pattern, self::SUPPORTED_PATTERNS);
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function getSupportedPatterns(): array
     {
         return self::SUPPORTED_PATTERNS;
@@ -89,23 +78,27 @@ class RecurrenceGeneratorService implements RecurrenceGeneratorInterface
 
     /**
      * Calcule la prochaine date selon le pattern.
+     *
+     * @param array<string, mixed> $options
      */
     private function getNextDate(
         \DateTimeImmutable $currentDate,
         string $pattern,
-        array $options = []
+        array $options = [],
     ): \DateTimeImmutable {
         return match ($pattern) {
             'weekly' => $currentDate->modify('+1 week'),
             'biweekly' => $currentDate->modify('+2 weeks'),
             'monthly' => $this->getNextMonthlyDate($currentDate, $options),
             'quarterly' => $currentDate->modify('+3 months'),
-            default => throw new \InvalidArgumentException("Pattern non supporté : {$pattern}")
+            default => throw new \InvalidArgumentException("Pattern non supporté : {$pattern}"),
         };
     }
 
     /**
      * Calcule la prochaine date mensuelle.
+     *
+     * @param array<string, mixed> $options
      */
     private function getNextMonthlyDate(\DateTimeImmutable $currentDate, array $options): \DateTimeImmutable
     {

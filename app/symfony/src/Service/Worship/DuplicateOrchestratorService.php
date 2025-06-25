@@ -16,7 +16,8 @@ class DuplicateOrchestratorService implements DuplicateOrchestratorInterface
         private readonly RecurrenceGeneratorInterface $recurrenceGenerator,
         private readonly WorshipManager $worshipManager,
         private readonly TranslatorInterface $translator,
-    ) {}
+    ) {
+    }
 
     /**
      * Orchestre le processus complet de duplication.
@@ -81,6 +82,7 @@ class DuplicateOrchestratorService implements DuplicateOrchestratorInterface
 
         try {
             $selectedDates = $this->prepareSelectedDates($formData);
+
             return count($selectedDates);
         } catch (\Exception) {
             return 0;
@@ -91,6 +93,7 @@ class DuplicateOrchestratorService implements DuplicateOrchestratorInterface
      * Valide les données de base du formulaire.
      *
      * @param array<string, mixed> $formData
+     *
      * @return array<string>
      */
     private function validateFormData(array $formData): array
@@ -112,6 +115,7 @@ class DuplicateOrchestratorService implements DuplicateOrchestratorInterface
      * Prépare la liste des dates sélectionnées selon le mode choisi.
      *
      * @param array<string, mixed> $formData
+     *
      * @return array<\DateTime>
      */
     private function prepareSelectedDates(array $formData): array
@@ -129,6 +133,7 @@ class DuplicateOrchestratorService implements DuplicateOrchestratorInterface
      * Prépare les dates sélectionnées manuellement.
      *
      * @param array<string, mixed> $formData
+     *
      * @return array<\DateTime>
      */
     private function prepareManualDates(array $formData): array
@@ -142,7 +147,7 @@ class DuplicateOrchestratorService implements DuplicateOrchestratorInterface
 
         // Tenter de décoder JSON d'abord, sinon utiliser explode comme fallback
         $decodedDates = json_decode($selectedDatesString, true);
-        if (json_last_error() === JSON_ERROR_NONE && is_array($decodedDates)) {
+        if (JSON_ERROR_NONE === json_last_error() && is_array($decodedDates)) {
             $dateStrings = $decodedDates;
         } else {
             // Fallback pour le format CSV
@@ -169,6 +174,7 @@ class DuplicateOrchestratorService implements DuplicateOrchestratorInterface
      * Prépare les dates selon la récurrence configurée.
      *
      * @param array<string, mixed> $formData
+     *
      * @return array<\DateTime>
      */
     private function prepareRecurrenceDates(array $formData): array
@@ -179,10 +185,11 @@ class DuplicateOrchestratorService implements DuplicateOrchestratorInterface
         $endDate = $formData['recurrenceEndDate'] ?? null;
 
         // Debug temporaire
-        error_log("DEBUG RecurrenceData: type={$recurrenceType}, day={$recurrenceDay}, start=" . ($startDate ? $startDate->format('Y-m-d') : 'null') . ", end=" . ($endDate ? $endDate->format('Y-m-d') : 'null'));
+        error_log("DEBUG RecurrenceData: type={$recurrenceType}, day={$recurrenceDay}, start=".($startDate ? $startDate->format('Y-m-d') : 'null').', end='.($endDate ? $endDate->format('Y-m-d') : 'null'));
 
-        if (!$recurrenceType || $recurrenceDay === null || !$startDate || !$endDate) {
-            error_log("DEBUG: Missing recurrence data, returning empty array");
+        if (!$recurrenceType || null === $recurrenceDay || !$startDate || !$endDate) {
+            error_log('DEBUG: Missing recurrence data, returning empty array');
+
             return [];
         }
 
@@ -203,7 +210,7 @@ class DuplicateOrchestratorService implements DuplicateOrchestratorInterface
             ['dayOfWeek' => $recurrenceDay]
         );
 
-        error_log("DEBUG: Generated " . count($dateStrings) . " date strings: " . implode(', ', $dateStrings));
+        error_log('DEBUG: Generated '.count($dateStrings).' date strings: '.implode(', ', $dateStrings));
 
         // Convertir les chaînes de date en objets DateTime
         $dates = [];
@@ -215,7 +222,8 @@ class DuplicateOrchestratorService implements DuplicateOrchestratorInterface
             }
         }
 
-        error_log("DEBUG: Converted to " . count($dates) . " DateTime objects");
+        error_log('DEBUG: Converted to '.count($dates).' DateTime objects');
+
         return $dates;
     }
 }

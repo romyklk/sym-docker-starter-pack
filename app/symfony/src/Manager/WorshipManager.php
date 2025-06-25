@@ -2,12 +2,13 @@
 
 namespace App\Manager;
 
+use App\Entity\Invite;
 use App\Entity\User;
 use App\Entity\Worship;
-use App\Entity\Invite;
 use App\Repository\WorshipRepository;
 use App\Service\FlashMessageService;
 use App\Service\Worship\DuplicationResult;
+use App\Service\Worship\FileDuplicationService;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\QueryBuilder;
 use Knp\Component\Pager\Pagination\PaginationInterface;
@@ -22,7 +23,7 @@ class WorshipManager extends BaseManager
     private WorshipRepository $worshipRepository;
     private PaginatorInterface $paginator;
     private Security $security;
-    private string $projectDir;
+    private FileDuplicationService $fileDuplicationService;
 
     public function __construct(
         EntityManagerInterface $entityManager,
@@ -32,13 +33,13 @@ class WorshipManager extends BaseManager
         WorshipRepository $worshipRepository,
         PaginatorInterface $paginator,
         Security $security,
-        string $projectDir
+        FileDuplicationService $fileDuplicationService,
     ) {
         parent::__construct($entityManager, $flashMessageService, $messageBus, $translator);
         $this->worshipRepository = $worshipRepository;
         $this->paginator = $paginator;
         $this->security = $security;
-        $this->projectDir = $projectDir;
+        $this->fileDuplicationService = $fileDuplicationService;
     }
 
     public function create(Worship $worship): void
@@ -210,12 +211,30 @@ class WorshipManager extends BaseManager
      */
     private function handleException(\Exception $exception, Request $request): array
     {
+        $this->logAndFlashError($exception);
+
+        return $this->createFallbackWorshipResults($request);
+    }
+
+    /**
+     * Log l'erreur et ajoute un message flash.
+     */
+    private function logAndFlashError(\Exception $exception): void
+    {
         $this->flashMessageService->addFlashMessage(
             FlashMessageService::TYPE_ERROR,
             $this->translator->trans('app.worship.error.data_retrieval', ['%message%' => $exception->getMessage()])
         );
+    }
 
-        list($currentUser, $userEntity) = $this->getUserAndEntity();
+    /**
+     * Crée des résultats de fallback en cas d'erreur.
+     *
+     * @return array<string, mixed>
+     */
+    private function createFallbackWorshipResults(Request $request): array
+    {
+        [$currentUser, $userEntity] = $this->getUserAndEntity();
         $queryBuilder = $this->createFallbackQueryBuilder($currentUser, $userEntity);
 
         $worships = $this->paginator->paginate(
@@ -256,80 +275,188 @@ class WorshipManager extends BaseManager
         ?\DateTime $newStartTime = null,
         ?\DateTime $newEndTime = null,
         bool $duplicateInvites = true,
-        bool $duplicatePhotos = true
+        bool $duplicatePhotos = true,
     ): DuplicationResult {
-        $duplicatedWorships = [];
-        $errors = [];
-        $warnings = [];
-        $successCount = 0;
+        $duplicationContext = $this->initializeDuplicationContext();
 
         $this->entityManager->beginTransaction();
 
         try {
-            foreach ($selectedDates as $date) {
-                try {
-                    $duplicatedWorship = $this->createWorshipDuplicate(
-                        $originalWorship,
-                        $date,
-                        $keepOriginalTimes,
-                        $newStartTime,
-                        $newEndTime
-                    );
-
-                    $this->entityManager->persist($duplicatedWorship);
-                    $this->entityManager->flush();
-
-                    // Dupliquer les invites si demandé
-                    if ($duplicateInvites) {
-                        $this->duplicateWorshipInvites($originalWorship, $duplicatedWorship);
-                    }
-
-                    // Dupliquer les photos si demandé
-                    if ($duplicatePhotos) {
-                        error_log("DEBUG: duplicatePhotos=true, appel de duplicateWorshipPhotos");
-                        $photoWarnings = $this->duplicateWorshipPhotos($originalWorship, $duplicatedWorship);
-                        $warnings = array_merge($warnings, $photoWarnings);
-                    } else {
-                        error_log("DEBUG: duplicatePhotos=false, pas de duplication des photos");
-                    }
-
-                    $duplicatedWorships[] = $duplicatedWorship;
-                    $successCount++;
-                } catch (\Exception $e) {
-                    $errors[] = $this->translator->trans(
-                        'worship.duplication.error.single_worship',
-                        [
-                            '%date%' => $date->format('d/m/Y'),
-                            '%error%' => $e->getMessage()
-                        ],
-                        'worship'
-                    );
-                }
-            }
+            $this->processDatesForDuplication(
+                $originalWorship,
+                $selectedDates,
+                $keepOriginalTimes,
+                $newStartTime,
+                $newEndTime,
+                $duplicateInvites,
+                $duplicatePhotos,
+                $duplicationContext
+            );
 
             $this->entityManager->commit();
 
-            if ($successCount > 0) {
-                return DuplicationResult::createPartial(
-                    $successCount,
-                    count($errors),
-                    $duplicatedWorships,
-                    $errors,
-                    $warnings
-                );
-            }
-
-            return DuplicationResult::createError($errors);
+            return $this->createDuplicationResult($duplicationContext);
         } catch (\Exception $e) {
             $this->entityManager->rollback();
-            return DuplicationResult::createError([
-                $this->translator->trans(
-                    'worship.duplication.error.transaction_failed',
-                    ['%error%' => $e->getMessage()],
-                    'worship'
-                )
-            ]);
+
+            return $this->createTransactionErrorResult($e);
         }
+    }
+
+    /**
+     * Initialise le contexte de duplication.
+     *
+     * @return array<string, mixed>
+     */
+    private function initializeDuplicationContext(): array
+    {
+        return [
+            'duplicatedWorships' => [],
+            'errors' => [],
+            'warnings' => [],
+            'successCount' => 0,
+        ];
+    }
+
+    /**
+     * Traite toutes les dates pour la duplication.
+     *
+     * @param array<\DateTime>     $selectedDates
+     * @param array<string, mixed> $duplicationContext
+     */
+    private function processDatesForDuplication(
+        Worship $originalWorship,
+        array $selectedDates,
+        bool $keepOriginalTimes,
+        ?\DateTime $newStartTime,
+        ?\DateTime $newEndTime,
+        bool $duplicateInvites,
+        bool $duplicatePhotos,
+        array &$duplicationContext,
+    ): void {
+        foreach ($selectedDates as $date) {
+            $this->processSingleDateDuplication(
+                $originalWorship,
+                $date,
+                $keepOriginalTimes,
+                $newStartTime,
+                $newEndTime,
+                $duplicateInvites,
+                $duplicatePhotos,
+                $duplicationContext
+            );
+        }
+    }
+
+    /**
+     * Traite la duplication pour une seule date.
+     *
+     * @param array<string, mixed> $duplicationContext
+     */
+    private function processSingleDateDuplication(
+        Worship $originalWorship,
+        \DateTime $date,
+        bool $keepOriginalTimes,
+        ?\DateTime $newStartTime,
+        ?\DateTime $newEndTime,
+        bool $duplicateInvites,
+        bool $duplicatePhotos,
+        array &$duplicationContext,
+    ): void {
+        try {
+            $duplicatedWorship = $this->createWorshipDuplicate(
+                $originalWorship,
+                $date,
+                $keepOriginalTimes,
+                $newStartTime,
+                $newEndTime
+            );
+
+            $this->entityManager->persist($duplicatedWorship);
+            $this->entityManager->flush();
+
+            $this->processWorshipExtensions($originalWorship, $duplicatedWorship, $duplicateInvites, $duplicatePhotos, $duplicationContext);
+
+            $duplicationContext['duplicatedWorships'][] = $duplicatedWorship;
+            ++$duplicationContext['successCount'];
+        } catch (\Exception $e) {
+            $this->handleSingleDuplicationError($e, $date, $duplicationContext);
+        }
+    }
+
+    /**
+     * Traite les extensions du worship (invites et photos).
+     *
+     * @param array<string, mixed> $duplicationContext
+     */
+    private function processWorshipExtensions(
+        Worship $originalWorship,
+        Worship $duplicatedWorship,
+        bool $duplicateInvites,
+        bool $duplicatePhotos,
+        array &$duplicationContext,
+    ): void {
+        // Dupliquer les invites si demandé
+        if ($duplicateInvites) {
+            $this->duplicateWorshipInvites($originalWorship, $duplicatedWorship);
+        }
+
+        // Dupliquer les photos si demandé
+        if ($duplicatePhotos) {
+            $photoWarnings = $this->duplicateWorshipPhotos($originalWorship, $duplicatedWorship);
+            $duplicationContext['warnings'] = array_merge($duplicationContext['warnings'], $photoWarnings);
+        }
+    }
+
+    /**
+     * Gère l'erreur lors de la duplication d'une seule date.
+     *
+     * @param array<string, mixed> $duplicationContext
+     */
+    private function handleSingleDuplicationError(\Exception $e, \DateTime $date, array &$duplicationContext): void
+    {
+        $duplicationContext['errors'][] = $this->translator->trans(
+            'worship.duplication.error.single_worship',
+            [
+                '%date%' => $date->format('d/m/Y'),
+                '%error%' => $e->getMessage(),
+            ],
+            'worship'
+        );
+    }
+
+    /**
+     * Crée le résultat de duplication basé sur le contexte.
+     *
+     * @param array<string, mixed> $duplicationContext
+     */
+    private function createDuplicationResult(array $duplicationContext): DuplicationResult
+    {
+        if ($duplicationContext['successCount'] > 0) {
+            return DuplicationResult::createPartial(
+                $duplicationContext['successCount'],
+                count($duplicationContext['errors']),
+                $duplicationContext['duplicatedWorships'],
+                $duplicationContext['errors'],
+                $duplicationContext['warnings']
+            );
+        }
+
+        return DuplicationResult::createError($duplicationContext['errors']);
+    }
+
+    /**
+     * Crée un résultat d'erreur de transaction.
+     */
+    private function createTransactionErrorResult(\Exception $e): DuplicationResult
+    {
+        return DuplicationResult::createError([
+            $this->translator->trans(
+                'worship.duplication.error.transaction_failed',
+                ['%error%' => $e->getMessage()],
+                'worship'
+            ),
+        ]);
     }
 
     /**
@@ -340,12 +467,23 @@ class WorshipManager extends BaseManager
         \DateTime $date,
         bool $keepOriginalTimes,
         ?\DateTime $newStartTime,
-        ?\DateTime $newEndTime
+        ?\DateTime $newEndTime,
     ): Worship {
         $duplicate = new Worship();
 
-        // Copier les propriétés de base
-        $duplicate->setName($original->getName()); // Supprimer le suffixe (Copie)
+        $this->copyWorshipBasicProperties($original, $duplicate);
+        $this->setWorshipDuplicateDates($original, $duplicate, $date, $keepOriginalTimes, $newStartTime, $newEndTime);
+        $this->setWorshipOwnership($duplicate);
+
+        return $duplicate;
+    }
+
+    /**
+     * Copie les propriétés de base d'un worship.
+     */
+    private function copyWorshipBasicProperties(Worship $original, Worship $duplicate): void
+    {
+        $duplicate->setName($original->getName());
         $duplicate->setSubtitle($original->getSubtitle());
         $duplicate->setDescription($original->getDescription());
         $duplicate->setTheme($original->getTheme());
@@ -353,15 +491,38 @@ class WorshipManager extends BaseManager
         $duplicate->setSpeaker($original->getSpeaker());
         $duplicate->setLeader($original->getLeader());
         $duplicate->setEstimatedMembers($original->getEstimatedMembers());
+    }
 
-        // Définir les dates
-        if ($keepOriginalTimes && $original->getStartDate()) {
+    /**
+     * Définit les dates du worship dupliqué.
+     */
+    private function setWorshipDuplicateDates(
+        Worship $original,
+        Worship $duplicate,
+        \DateTime $date,
+        bool $keepOriginalTimes,
+        ?\DateTime $newStartTime,
+        ?\DateTime $newEndTime,
+    ): void {
+        if ($keepOriginalTimes) {
+            $this->applyOriginalTimes($original, $duplicate, $date);
+        } else {
+            $this->applyCustomTimes($duplicate, $date, $newStartTime, $newEndTime);
+        }
+    }
+
+    /**
+     * Applique les horaires originaux à la nouvelle date.
+     */
+    private function applyOriginalTimes(Worship $original, Worship $duplicate, \DateTime $date): void
+    {
+        if ($original->getStartDate()) {
             $startDateTime = clone $date;
             $originalStart = $original->getStartDate();
             $startDateTime->setTime(
-                (int)$originalStart->format('H'),
-                (int)$originalStart->format('i'),
-                (int)$originalStart->format('s')
+                (int) $originalStart->format('H'),
+                (int) $originalStart->format('i'),
+                (int) $originalStart->format('s')
             );
             $duplicate->setStartDate(\DateTimeImmutable::createFromMutable($startDateTime));
 
@@ -369,40 +530,53 @@ class WorshipManager extends BaseManager
                 $endDateTime = clone $date;
                 $originalEnd = $original->getEndDate();
                 $endDateTime->setTime(
-                    (int)$originalEnd->format('H'),
-                    (int)$originalEnd->format('i'),
-                    (int)$originalEnd->format('s')
-                );
-                $duplicate->setEndDate(\DateTimeImmutable::createFromMutable($endDateTime));
-            }
-        } else {
-            if ($newStartTime) {
-                $startDateTime = clone $date;
-                $startDateTime->setTime(
-                    (int)$newStartTime->format('H'),
-                    (int)$newStartTime->format('i')
-                );
-                $duplicate->setStartDate(\DateTimeImmutable::createFromMutable($startDateTime));
-            }
-
-            if ($newEndTime) {
-                $endDateTime = clone $date;
-                $endDateTime->setTime(
-                    (int)$newEndTime->format('H'),
-                    (int)$newEndTime->format('i')
+                    (int) $originalEnd->format('H'),
+                    (int) $originalEnd->format('i'),
+                    (int) $originalEnd->format('s')
                 );
                 $duplicate->setEndDate(\DateTimeImmutable::createFromMutable($endDateTime));
             }
         }
+    }
 
-        // Définir l'utilisateur et l'entité
+    /**
+     * Applique des horaires personnalisés à la nouvelle date.
+     */
+    private function applyCustomTimes(
+        Worship $duplicate,
+        \DateTime $date,
+        ?\DateTime $newStartTime,
+        ?\DateTime $newEndTime,
+    ): void {
+        if ($newStartTime) {
+            $startDateTime = clone $date;
+            $startDateTime->setTime(
+                (int) $newStartTime->format('H'),
+                (int) $newStartTime->format('i')
+            );
+            $duplicate->setStartDate(\DateTimeImmutable::createFromMutable($startDateTime));
+        }
+
+        if ($newEndTime) {
+            $endDateTime = clone $date;
+            $endDateTime->setTime(
+                (int) $newEndTime->format('H'),
+                (int) $newEndTime->format('i')
+            );
+            $duplicate->setEndDate(\DateTimeImmutable::createFromMutable($endDateTime));
+        }
+    }
+
+    /**
+     * Définit la propriété et l'entité du worship dupliqué.
+     */
+    private function setWorshipOwnership(Worship $duplicate): void
+    {
         $user = $this->security->getUser();
         if ($user instanceof User) {
             $duplicate->setCreatedBy($user);
             $duplicate->setEntity($user->getEntite());
         }
-
-        return $duplicate;
     }
 
     /**
@@ -413,8 +587,8 @@ class WorshipManager extends BaseManager
         foreach ($original->getInvites() as $originalInvite) {
             $duplicateInvite = new Invite();
             $duplicateInvite->setWorship($duplicate);
-            $duplicateInvite->setUser($originalInvite->getUser());
-            $duplicateInvite->setStatus($originalInvite->getStatus());
+            $duplicateInvite->setCreatedBy($originalInvite->getCreatedBy());
+            $duplicateInvite->setRole($originalInvite->getRole());
 
             $this->entityManager->persist($duplicateInvite);
             $duplicate->addInvite($duplicateInvite);
@@ -423,89 +597,39 @@ class WorshipManager extends BaseManager
 
     /**
      * Duplique les photos d'un worship.
-     * 
+     *
      * @return array<string> Warnings
      */
     private function duplicateWorshipPhotos(Worship $original, Worship $duplicate): array
     {
         $warnings = [];
 
-        // Debug temporaire
-        error_log("DEBUG: Début de duplicateWorshipPhotos");
-        error_log("DEBUG: Speaker photo: " . ($original->getSpeakerPhoto() ?? 'null'));
-        error_log("DEBUG: Leader photo: " . ($original->getLeaderPhoto() ?? 'null'));
-
         // Dupliquer speaker_photo
         if ($original->getSpeakerPhoto()) {
-            try {
-                error_log("DEBUG: Tentative de duplication speaker photo: " . $original->getSpeakerPhoto());
-                $newPhotoPath = $this->duplicateFile($original->getSpeakerPhoto());
+            [$newPhotoPath, $photoWarnings] = $this->fileDuplicationService->safeDuplicateFile(
+                $original->getSpeakerPhoto(),
+                'photo orateur'
+            );
+
+            if ($newPhotoPath) {
                 $duplicate->setSpeakerPhoto($newPhotoPath);
-                error_log("DEBUG: Speaker photo dupliquée avec succès: " . $newPhotoPath);
-            } catch (\Exception $e) {
-                error_log("DEBUG: Erreur duplication speaker photo: " . $e->getMessage());
-                $warnings[] = $this->translator->trans(
-                    'worship.duplication.warning.photo_failed',
-                    ['%type%' => 'photo orateur'],
-                    'worship'
-                );
             }
+            $warnings = array_merge($warnings, $photoWarnings);
         }
 
         // Dupliquer leader_photo
         if ($original->getLeaderPhoto()) {
-            try {
-                error_log("DEBUG: Tentative de duplication leader photo: " . $original->getLeaderPhoto());
-                $newPhotoPath = $this->duplicateFile($original->getLeaderPhoto());
+            [$newPhotoPath, $photoWarnings] = $this->fileDuplicationService->safeDuplicateFile(
+                $original->getLeaderPhoto(),
+                'photo leader'
+            );
+
+            if ($newPhotoPath) {
                 $duplicate->setLeaderPhoto($newPhotoPath);
-                error_log("DEBUG: Leader photo dupliquée avec succès: " . $newPhotoPath);
-            } catch (\Exception $e) {
-                error_log("DEBUG: Erreur duplication leader photo: " . $e->getMessage());
-                $warnings[] = $this->translator->trans(
-                    'worship.duplication.warning.photo_failed',
-                    ['%type%' => 'photo leader'],
-                    'worship'
-                );
             }
+            $warnings = array_merge($warnings, $photoWarnings);
         }
 
-        error_log("DEBUG: Fin de duplicateWorshipPhotos, warnings: " . json_encode($warnings));
         return $warnings;
-    }
-
-    /**
-     * Duplique un fichier physique.
-     */    private function duplicateFile(string $originalPath): string
-    {
-        // Construire le chemin complet vers le fichier original
-        $uploadsDir = $this->projectDir . '/public/uploads/worship';
-        $fullOriginalPath = $uploadsDir . '/' . $originalPath;
-
-        error_log("DEBUG duplicateFile: originalPath = " . $originalPath);
-        error_log("DEBUG duplicateFile: uploadsDir = " . $uploadsDir);
-        error_log("DEBUG duplicateFile: fullOriginalPath = " . $fullOriginalPath);
-
-        // Vérifier que le fichier original existe
-        if (!file_exists($fullOriginalPath)) {
-            error_log("DEBUG duplicateFile: Fichier original non trouvé: " . $fullOriginalPath);
-            throw new \Exception('Fichier original non trouvé: ' . $fullOriginalPath);
-        }
-
-        // Générer un nouveau nom de fichier unique
-        $pathInfo = pathinfo($originalPath);
-        $newFileName = $pathInfo['filename'] . '_' . uniqid() . '.' . $pathInfo['extension'];
-        $fullNewPath = $uploadsDir . '/' . $newFileName;
-
-        error_log("DEBUG duplicateFile: newFileName = " . $newFileName);
-        error_log("DEBUG duplicateFile: fullNewPath = " . $fullNewPath);
-
-        // Copier le fichier
-        if (copy($fullOriginalPath, $fullNewPath)) {
-            error_log("DEBUG duplicateFile: Copie réussie");
-            return $newFileName; // Retourner seulement le nom du fichier, pas le chemin complet
-        }
-
-        error_log("DEBUG duplicateFile: Échec de la copie");
-        throw new \Exception('Impossible de copier le fichier de ' . $fullOriginalPath . ' vers ' . $fullNewPath);
     }
 }
