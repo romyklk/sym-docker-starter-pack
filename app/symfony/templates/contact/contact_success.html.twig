@@ -1,0 +1,126 @@
+{% trans_default_domain 'contact' %}
+
+<turbo-frame id="contact-form-frame">
+    <div class="contact-card">
+        <div class="contact-form-wrapper text-center">
+            <div class="contact-success-message">
+                <div class="success-icon mb-4">
+                    <i class="fas fa-check-circle text-success" style="font-size: 4rem;"></i>
+                </div>
+
+                <h3 class="contact-success-title mb-3">
+                    {{ 'contact.success.title'|trans }}
+                </h3>
+
+                <p class="contact-success-description mb-4">
+                    {{ 'contact.success.description'|trans }}
+                </p>
+
+                <div class="contact-success-details mb-4">
+                    <div class="row">
+                        <div class="col-md-6 mx-auto">
+                            <div class="success-info-box p-3 bg-light rounded">
+                                <small class="text-muted d-block mb-2">
+                                    {{ 'contact.success.response_time'|trans }}
+                                </small>
+                                <strong class="text-primary">
+                                    {{ 'contact.success.response_time_value'|trans }}
+                                </strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-success-actions">
+                    <a href="{{ path('app_contact') }}" class="btn contact-submit-btn me-3"
+                        data-turbo-frame="contact-form-frame">
+                        <i class="fas fa-envelope me-2"></i>
+                        {{ 'contact.success.send_another'|trans }}
+                    </a>
+
+                    <a href="{{ path('app_home', {_locale: app.request.locale}) }}" class="btn btn-outline-primary">
+                        <i class="fas fa-home me-2"></i>
+                        {{ 'contact.success.back_home'|trans }}
+                    </a>
+                </div>
+
+                <div class="contact-success-footer mt-4">
+                    <hr class="my-3">
+                    <p class="text-muted small mb-0">
+                        {{ 'contact.success.footer_note'|trans }}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</turbo-frame>
+
+<style>
+    .contact-success-message {
+        padding: 2rem 1rem;
+    }
+
+    .contact-success-title {
+        color: var(--text-dark);
+        font-weight: 600;
+        font-size: 1.75rem;
+    }
+
+    .contact-success-description {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    .success-info-box {
+        border: 1px solid var(--border-light);
+        transition: var(--transition);
+    }
+
+    .success-info-box:hover {
+        border-color: var(--purple);
+        box-shadow: 0 0 0 0.2rem rgba(111, 66, 193, 0.15);
+    }
+
+    .success-icon {
+        animation: successPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes successPulse {
+
+        0%,
+        100% {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        50% {
+            transform: scale(1.05);
+            opacity: 0.8;
+        }
+    }
+
+    .contact-success-actions .btn {
+        border-radius: var(--radius-md);
+        padding: 0.75rem 1.5rem;
+        font-weight: 500;
+        transition: var(--transition);
+    }
+
+    .contact-success-actions .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+    }
+
+    @media (max-width: 768px) {
+        .contact-success-actions .btn {
+            display: block;
+            width: 100%;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-success-actions .btn:last-child {
+            margin-bottom: 0;
+        }
+    }
+</style>
