@@ -63,8 +63,14 @@ home:
       button: "Reserve"
       privacy: "By submitting this form, you agree to receive communications from us. We respect your privacy and will never share your information."
     success:
-      title: "🎉 Congratulations!"
+      title: " Congratulations!"
       message: "Your spot is reserved in our VIP waitlist."
+    already_exists:
+      title: "Already registered!"
+      message: "You are already on our waitlist! We will contact you soon for your personalized demonstration."
+    flash:
+      error: "An error occurred during registration. Please try again."
+      already_exists: "You are already on our waitlist!"
     validation:
       email:
         not_blank: "Please enter your email address"
