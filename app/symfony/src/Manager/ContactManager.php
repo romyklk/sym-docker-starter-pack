@@ -42,9 +42,9 @@ class ContactManager extends BaseManager
                 $this->dispatchContactMessage($contact);
                 $this->flashMessageService->addFlashMessage('success', 'contact.form.success');
 
-                return $this->createRedirectResponse(true);
+                return $this->createRedirectResponse($request, true);
             } catch (\Exception $e) {
-                return $this->createRedirectResponse(false);
+                return $this->createRedirectResponse($request, false);
             }
         }
 
@@ -69,9 +69,9 @@ class ContactManager extends BaseManager
     /**
      * Create a redirect response to the contact page.
      */
-    private function createRedirectResponse(bool $success = false): RedirectResponse
+    private function createRedirectResponse(Request $request, bool $success = false): RedirectResponse
     {
-        $params = [];
+        $params = ['_locale' => $request->getLocale()];
         if ($success) {
             $params['success'] = '1';
         }
