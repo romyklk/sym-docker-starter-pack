@@ -1,18 +1,4 @@
 {% extends 'emails/base_email.html.twig' %}
-    {% block header %}
-        <div class="email-header header-invitation">
-            <table class="header-logo" width="100%" border="0" cellspacing="0" cellpadding="0">
-                        {# Logo Church Manager celui-ci reste tout le temps présent #}
-                <tr>
-                    <td class="logo-left">
-                        <img src="{{ absolute_url('assets/img/logo/192X192-5B_6FY4.png') }}" alt="Logo 1">
-                    </td>
-                </tr>
-            </table>
-                <img src="{{ absolute_url('assets/img/email/rdv_attente.png') }}"/>
-                <h1>{{ 'app.email_booking.subject'|trans }}</h1>
-        </div>
-    {% endblock %}
 
 {% block content %}
     <h3 class="hello">{{ ('app.email_greeting.' ~ greeting())|trans }} {{ name }},</h3>
@@ -32,12 +18,12 @@
     <p>
         {{ 'app.email_booking.sincerely'|trans }}<br>
         {{ 'app.email_booking.teams'|trans }}
+
         {% if meeting.entite %}
             {{ meeting.entite.name }}
             <img src="{{ absolute_url('assets/img/email/rdv_attente.png') }}" alt="logo eglise">
         {% else %}
-        {{ 'app.email_bookin.not_church'|trans }}
+            {{ 'app.email_bookin.not_church'|trans }}
         {% endif %}
     </p>
-
 {% endblock %}
