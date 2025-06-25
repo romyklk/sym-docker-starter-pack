@@ -26,6 +26,8 @@ contact:
       label: "Email Us"
       value: "contact@churchmanager.fr"
     social:
+      title: "Stay Connected"
+      description: "Follow us on social media to stay updated with our latest news and events."
       facebook: "Facebook"
       instagram: "Instagram"
       tiktok: "TikTok"
