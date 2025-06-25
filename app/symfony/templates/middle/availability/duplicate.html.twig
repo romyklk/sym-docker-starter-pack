@@ -157,33 +157,35 @@ storageKey: 'availabilityTabsNavigation',
                         'availability.selection_mode.description'|trans }}</p>
 
                     <div class="availability__duplicate-modes">
-                        <label class="availability__duplicate-mode-option availability__duplicate-mode-option--active">
+                        <div class="availability__duplicate-mode-option availability__duplicate-mode-option--active">
                             {{ form_widget(form.selectionMode.0, {
                             attr: {
                             'data-availability-duplicate-target': 'selectionMode',
                             },
                             }) }}
-                            <i class="fas fa-mouse-pointer availability__duplicate-mode-icon"></i>
-                            <div class="availability__duplicate-mode-title">{{
-                                'availability.selection_mode.manual.title'|trans }}
-                            </div>
-                            <div class="availability__duplicate-mode-description">{{
-                                'availability.selection_mode.manual.instruction'|trans }}</div>
-                        </label>
+                            <label for="{{ form.selectionMode.0.vars.id }}" class="availability__duplicate-mode-label">
+                                <i class="fas fa-mouse-pointer availability__duplicate-mode-icon"></i>
+                                <div class="availability__duplicate-mode-title">{{
+                                    'availability.selection_mode.manual.title'|trans }}</div>
+                                <div class="availability__duplicate-mode-description">{{
+                                    'availability.selection_mode.manual.instruction'|trans }}</div>
+                            </label>
+                        </div>
 
-                        <label class="availability__duplicate-mode-option">
+                        <div class="availability__duplicate-mode-option">
                             {{ form_widget(form.selectionMode.1, {
                             attr: {
                             'data-availability-duplicate-target': 'selectionMode',
                             },
                             }) }}
-                            <i class="fas fa-repeat availability__duplicate-mode-icon"></i>
-                            <div class="availability__duplicate-mode-title">{{
-                                'availability.selection_mode.recurrence.title'|trans
-                                }}</div>
-                            <div class="availability__duplicate-mode-description">{{
-                                'availability.selection_mode.recurrence.instruction'|trans }}</div>
-                        </label>
+                            <label for="{{ form.selectionMode.1.vars.id }}" class="availability__duplicate-mode-label">
+                                <i class="fas fa-repeat availability__duplicate-mode-icon"></i>
+                                <div class="availability__duplicate-mode-title">{{
+                                    'availability.selection_mode.recurrence.title'|trans }}</div>
+                                <div class="availability__duplicate-mode-description">{{
+                                    'availability.selection_mode.recurrence.instruction'|trans }}</div>
+                            </label>
+                        </div>
                     </div>
                 </div>
 

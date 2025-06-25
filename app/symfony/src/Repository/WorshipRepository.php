@@ -95,4 +95,17 @@ class WorshipRepository extends ServiceEntityRepository
             ->getQuery()
             ->getResult();
     }
+
+    /**
+     * Compte le nombre de worships pour une entité donnée.
+     */
+    public function countByEntite(Entite $entite): int
+    {
+        return $this->createQueryBuilder('w')
+            ->select('COUNT(w.id)')
+            ->where('w.entity = :entity')
+            ->setParameter('entity', $entite)
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
 }

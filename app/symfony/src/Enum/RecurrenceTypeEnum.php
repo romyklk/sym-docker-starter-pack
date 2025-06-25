@@ -21,9 +21,9 @@ enum RecurrenceTypeEnum: string
     public function getLabel(): string
     {
         return match ($this) {
-            self::WEEKLY => 'availability.recurrence_type.weekly.label',
-            self::BIWEEKLY => 'availability.recurrence_type.biweekly.label',
-            self::MONTHLY => 'availability.recurrence_type.monthly.label',
+            self::WEEKLY => 'recurrence_type.weekly.label',
+            self::BIWEEKLY => 'recurrence_type.biweekly.label',
+            self::MONTHLY => 'recurrence_type.monthly.label',
         };
     }
 

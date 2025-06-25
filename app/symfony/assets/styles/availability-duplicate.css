@@ -1,3 +1,16 @@
+/* Animation pour l'icône du mode actif */
+@keyframes availability__duplicate-mode-pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+}
+
 /* Variables CSS utilisant les couleurs du système */
 :root {
     --availability-duplicate-primary: var(--primary);
@@ -183,27 +196,58 @@
     margin-bottom: .5rem;
 }
 
+/* Masquer TOUS les labels automatiques générés par Symfony */
+.availability__duplicate-modes .form-check-label,
+.availability__duplicate-modes .required {
+    display: none !important;
+}
+
 .availability__duplicate-mode-option {
     position: relative;
     background: white;
     border: 2px solid #e5e7eb;
     border-radius: 12px;
-    padding: 1.5rem;
+    padding: 1rem;
     cursor: pointer;
-    transition: var(--transition);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     text-align: center;
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    min-height: 100px;
 }
 
 .availability__duplicate-mode-option:hover {
     border-color: var(--availability-duplicate-primary);
     transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
 }
 
 .availability__duplicate-mode-option--active {
     border-color: var(--availability-duplicate-primary);
     background: var(--availability-duplicate-primary-gradient);
     color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(79, 70, 229, 0.3);
+}
+
+.availability__duplicate-mode-option--active * {
+    color: white !important;
+}
+
+.availability__duplicate-mode-option--active .availability__duplicate-mode-icon {
+    animation: availability__duplicate-mode-pulse 2s ease-in-out infinite;
+}
+
+.availability__duplicate-mode-option--active .availability__duplicate-mode-description {
+    opacity: 0.95;
+}
+
+/* Structure des cartes de mode */
+.availability__duplicate-mode-label {
+    display: block;
+    width: 100%;
+    cursor: pointer;
+    text-align: center;
 }
 
 .availability__duplicate-mode-option input[type="radio"] {
@@ -655,7 +699,6 @@
     gap: 0.75rem;
     padding: 1rem;
     background: white;
-    border: 2px solid #e5e7eb;
     border-radius: 12px;
     cursor: pointer;
     transition: var(--transition);
@@ -705,8 +748,15 @@ body {
 }
 
 @keyframes float {
-    0%, 100% { transform: translateY(0px) rotate(0deg); }
-    50% { transform: translateY(-10px) rotate(3deg); }
+
+    0%,
+    100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-10px) rotate(3deg);
+    }
 }
 
 .availability__duplicate-quota-header {
@@ -809,8 +859,13 @@ body {
 }
 
 @keyframes shimmer {
-    0% { transform: translateX(-100%); }
-    100% { transform: translateX(100%); }
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(100%);
+    }
 }
 
 .availability__duplicate-quota-remaining {
@@ -901,8 +956,15 @@ body {
 }
 
 @keyframes gradient-shift {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
 }
 
 .availability__duplicate-quota-exhausted-icon {
@@ -919,8 +981,15 @@ body {
 }
 
 @keyframes pulse-error {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.05); }
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
 }
 
 .availability__duplicate-quota-exhausted-icon i {
