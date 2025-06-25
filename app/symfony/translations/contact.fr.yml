@@ -1,5 +1,7 @@
 contact:
-  # Titre de la page et informations meta pour le SEO
+  page:
+    title: "Contactez nous"
+    # Titre de la page et informations meta pour le SEO
   meta:
     title: "Contactez Church Manager App | Support Expert en Gestion d'Église"
     description: "Entrez en contact avec nos experts en gestion d'église. Nous sommes là pour vous aider à optimiser les opérations de votre ministère et à développer votre congrégation."
@@ -60,8 +62,8 @@ contact:
       service_type:
         label: "Comment pouvons-nous vous aider ?"
         choices:
-          church_management: "Logiciel de gestion d'Église"
-          book_demo: "Planifier une Démo Personnalisée"
+          church_management: "Solution de gestion d'Église"
+          book_demo: "Planifier une démo"
           other: "Autre demande"
         error:
           blank: "Veuillez sélectionner comment nous pouvons vous aider"
@@ -76,5 +78,16 @@ contact:
         error: "Vous devez accepter notre politique de confidentialité pour continuer"
       submit: "Envoyer le Message"
   
-  # Message de succès
-    success: "Merci de nous avoir contactés ! Votre message a été envoyé avec succès."
+  # Messages de succès
+  success:
+    message: "Merci de nous avoir contactés ! Votre message a été envoyé avec succès."
+    title: "Message envoyé avec succès !"
+    description: "Merci pour votre message. Notre équipe vous répondra dans les plus brefs délais."
+    next_steps_title: "Et maintenant ?"
+    next_steps_description: "Notre équipe va examiner votre demande et vous contacter sous 24-48h. Un email de confirmation a été envoyé à votre adresse."
+    response_time: "Temps de réponse habituel"
+    response_time_value: "24-48 heures"
+    send_another: "Envoyer un autre message"
+    back_home: "Retour à l'accueil"
+    thank_you: "Merci de nous faire confiance"
+    footer_note: "Vous recevrez une confirmation par email à l'adresse fournie."
