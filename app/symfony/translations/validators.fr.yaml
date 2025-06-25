@@ -289,3 +289,10 @@ contact:
           min_length: "Votre message doit contenir au moins {{ limit }} caractères"
 contact.form.fields.privacy.error: "Vous devez accepter la politique de confidentialité pour continuer"
 
+home:
+        waitlist:
+            form:
+                validation:
+                    email:
+                        not_blank: "Veuillez entrer votre adresse email"
+                        invalid: "Veuillez entrer une adresse email valide"

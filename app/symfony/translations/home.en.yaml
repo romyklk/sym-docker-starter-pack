@@ -59,11 +59,17 @@ home:
     form:
       title: "Reserve your spot now"
       subtitle: "Only <span class=\"waitlist-counter\">37</span> spots left for early access"
+      email:
+        label: "Email address"
       email_placeholder: "Your email address"
       button: "Reserve"
       privacy: "By submitting this form, you agree to receive communications from us. We respect your privacy and will never share your information."
+      validation:
+        email:
+          not_blank: "Please enter your email address"
+          invalid: "Please enter a valid email address"
     success:
-      title: " Congratulations!"
+      title: "🎉 Congratulations!"
       message: "Your spot is reserved in our VIP waitlist."
     already_exists:
       title: "Already registered!"
@@ -71,10 +77,6 @@ home:
     flash:
       error: "An error occurred during registration. Please try again."
       already_exists: "You are already on our waitlist!"
-    validation:
-      email:
-        not_blank: "Please enter your email address"
-        invalid: "Please enter a valid email address"
     section:
       badge: "Early Access"
       title: "Join the waitlist and get <span class=\"text-highlight\">priority access</span>"
