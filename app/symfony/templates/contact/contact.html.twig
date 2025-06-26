@@ -267,7 +267,11 @@
                                         <div class="form-check modern-radio">
                                             <input type="radio" id="{{ form.serviceType.vars.id ~ '_' ~ key }}"
                                                 name="{{ form.serviceType.vars.full_name }}" value="{{ choice.value }}"
+<<<<<<< HEAD
                                                 class="form-check-input" {% if choice.value == form.serviceType.vars.value
+=======
+                                                class="form-check-input" {% if choice.value==form.serviceType.vars.value
+>>>>>>> 9a8319bd076051247b9904b002f1e6387562fe99
                                                 or loop.first and not form.serviceType.vars.value %} checked="checked"
                                                 {% endif %}>
                                             <label class="form-check-label"
