@@ -179,6 +179,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(targetEntity: Subscription::class, mappedBy: 'user')]
     private Collection $subscriptions;
 
+    /**
+     * @var Collection<int, EmailOperator>
+     */
+    #[ORM\OneToMany(targetEntity: EmailOperator::class, mappedBy: 'createdBy')]
+    private Collection $emailOperators;
+
     public function __construct()
     {
         $this->linkRegisters = new ArrayCollection();
@@ -194,6 +200,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->availabilitiesUsers = new ArrayCollection();
         $this->payments = new ArrayCollection();
         $this->subscriptions = new ArrayCollection();
+        $this->emailOperators = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -863,6 +870,36 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
             // set the owning side to null (unless already changed)
             if ($subscription->getUser() === $this) {
                 $subscription->setUser(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, EmailOperator>
+     */
+    public function getEmailOperators(): Collection
+    {
+        return $this->emailOperators;
+    }
+
+    public function addEmailOperator(EmailOperator $emailOperator): static
+    {
+        if (!$this->emailOperators->contains($emailOperator)) {
+            $this->emailOperators->add($emailOperator);
+            $emailOperator->setCreatedBy($this);
+        }
+
+        return $this;
+    }
+
+    public function removeEmailOperator(EmailOperator $emailOperator): static
+    {
+        if ($this->emailOperators->removeElement($emailOperator)) {
+            // set the owning side to null (unless already changed)
+            if ($emailOperator->getCreatedBy() === $this) {
+                $emailOperator->setCreatedBy(null);
             }
         }
 

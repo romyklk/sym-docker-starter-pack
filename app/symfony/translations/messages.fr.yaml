@@ -857,6 +857,7 @@ app:
             payment: "Paiement"
             subscription: "Abonnement"
             waitlist: "Liste d'attente"
+            email_operator: "Opérateur de messagerie"
     link-register:
         title: "Gestion des liens d'inscription"
         flash:

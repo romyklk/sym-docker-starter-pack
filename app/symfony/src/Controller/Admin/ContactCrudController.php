@@ -3,6 +3,10 @@
 namespace App\Controller\Admin;
 
 use App\Entity\Contact;
+use App\Repository\EmailOperatorRepository;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\BooleanField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
@@ -13,6 +17,26 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 
 class ContactCrudController extends AbstractCrudController
 {
+    public function __construct(public EmailOperatorRepository $emailOperatorRepository)
+    {
+    }
+
+    public function configureActions(Actions $actions): Actions
+    {
+        $emailOperator = Action::new('emailOperator', 'E-mail personnalisé', 'fa fa-envelope')
+            ->linkToRoute('app_email_operator', function (Contact $contact) {
+                return [
+                    'entity' => $contact->getId(),
+                    'entityClass' => 'contact',
+                ];
+            })
+        ;
+
+        return $actions
+            ->add(Crud::PAGE_INDEX, $emailOperator)
+            ->add(Crud::PAGE_INDEX, Action::DETAIL);
+    }
+
     public static function getEntityFqcn(): string
     {
         return Contact::class;

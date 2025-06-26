@@ -817,6 +817,7 @@ app:
             payment: "Payment"
             subscription: "Subscription"
             waitlist: "Waitlist"
+            email_operator: "Email operator"
     link-register:
         title: "Registration Link Management"
         flash:
