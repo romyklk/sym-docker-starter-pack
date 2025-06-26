@@ -59,6 +59,7 @@ about:
   
   values:
     title: "Our Values"
+    subtitle: "The principles that guide each of our decisions"
     cards:
       simplicity:
         title: "Simplicity"

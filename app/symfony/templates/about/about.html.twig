@@ -6,6 +6,7 @@
 {% block stylesheets %}
 {{ parent() }}
 <link rel="stylesheet" href="{{ asset('styles/about.css') }}">
+<link rel="stylesheet" href="{{ asset('styles/values-enhanced.css') }}">
 {% endblock %}
 
 {% block body %}
@@ -331,28 +332,45 @@
     <div class="about-values__container">
         <div class="about-values__header">
             <h2 class="about-values__title">{{ 'about.values.title'|trans }}</h2>
+            <p class="about-values__subtitle">{{ 'about.values.subtitle'|trans }}</p>
         </div>
         <div class="about-values__grid">
-            <div class="about-values__card" data-about-target="valueCard">
-                <div class="about-values__card-number">01</div>
-                <h3 class="about-values__card-title">{{ 'about.values.cards.simplicity.title'|trans }}</h3>
-                <p class="about-values__card-text">{{ 'about.values.cards.simplicity.description'|trans }}</p>
+            <div class="about-values__card about-values__card--featured" data-about-target="valueCard" tabindex="0">
+                <div class="about-values__card-content">
+                    <div class="about-values__card-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3 class="about-values__card-title">{{ 'about.values.cards.simplicity.title'|trans }}</h3>
+                    <p class="about-values__card-text">{{ 'about.values.cards.simplicity.description'|trans }}</p>
+                </div>
             </div>
-            <div class="about-values__card" data-about-target="valueCard">
-                <div class="about-values__card-number">02</div>
-                <h3 class="about-values__card-title">{{ 'about.values.cards.reliability.title'|trans }}</h3>
-                <p class="about-values__card-text">{{ 'about.values.cards.reliability.description'|trans }}</p>
+            <div class="about-values__card about-values__card--security" data-about-target="valueCard" tabindex="0">
+                <div class="about-values__card-content">
+                    <div class="about-values__card-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="about-values__card-title">{{ 'about.values.cards.reliability.title'|trans }}</h3>
+                    <p class="about-values__card-text">{{ 'about.values.cards.reliability.description'|trans }}</p>
+                </div>
             </div>
-            <div class="about-values__card" data-about-target="valueCard">
-                <div class="about-values__card-number">03</div>
-                <h3 class="about-values__card-title">{{ 'about.values.cards.innovation.title'|trans }}</h3>
-                <p class="about-values__card-text">{{ 'about.values.cards.innovation.description'|trans }}</p>
+            <div class="about-values__card about-values__card--innovation" data-about-target="valueCard" tabindex="0">
+                <div class="about-values__card-content">
+                    <div class="about-values__card-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3 class="about-values__card-title">{{ 'about.values.cards.innovation.title'|trans }}</h3>
+                    <p class="about-values__card-text">{{ 'about.values.cards.innovation.description'|trans }}</p>
+                </div>
             </div>
-            <div class="about-values__card" data-about-target="valueCard">
-                <div class="about-values__card-number">04</div>
-                <h3 class="about-values__card-title">{{ 'about.values.cards.service.title'|trans }}</h3>
-                <p class="about-values__card-text">{{ 'about.values.cards.service.description'|trans }}
-                </p>
+            <div class="about-values__card about-values__card--service" data-about-target="valueCard" tabindex="0">
+                <div class="about-values__card-content">
+                    <div class="about-values__card-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3 class="about-values__card-title">{{ 'about.values.cards.service.title'|trans }}</h3>
+                    <p class="about-values__card-text">{{ 'about.values.cards.service.description'|trans }}
+                    </p>
+                </div>
             </div>
         </div>
     </div>

@@ -60,6 +60,7 @@ about:
   
   values:
     title: "Nos valeurs"
+    subtitle: "Les principes qui guident chacune de nos décisions"
     cards:
       simplicity:
         title: "Simplicité"
