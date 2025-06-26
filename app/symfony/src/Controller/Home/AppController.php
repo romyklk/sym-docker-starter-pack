@@ -20,7 +20,9 @@ final class AppController extends AbstractController
     public function index(string $_locale = 'fr'): Response
     {
         $waitlist = new Waitlist();
-        $waitlistForm = $this->createForm(WaitlistType::class, $waitlist);
+        $waitlistForm = $this->createForm(WaitlistType::class, $waitlist, [
+            'locale' => $_locale,
+        ]);
 
         return $this->render('home/home.html.twig', [
             'locale' => $_locale,
@@ -31,18 +33,32 @@ final class AppController extends AbstractController
     #[Route('/waitlist', name: 'app_waitlist', methods: ['POST'])]
     public function waitlist(Request $request, WaitlistManager $waitlistManager, TranslatorInterface $translator): Response
     {
+        $locale = $request->getLocale();
         $waitlist = new Waitlist();
-        $form = $this->createForm(WaitlistType::class, $waitlist);
+        $form = $this->createForm(WaitlistType::class, $waitlist, [
+            'locale' => $locale,
+        ]);
 
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $success = $waitlistManager->processWaitlistForm($waitlist);
+            $result = $waitlistManager->processWaitlistForm($waitlist);
 
-            if ($success) {
+            if ($result['success']) {
                 return $this->render('home/_waitlist_success.html.twig');
             } else {
-                $this->addFlash('error', $translator->trans('home.waitlist.flash.error', [], 'home'));
+                // Gestion des différents types d'erreurs
+                switch ($result['message']) {
+                    case 'already_exists':
+                        $this->addFlash('warning', $translator->trans('home.waitlist.flash.already_exists', [], 'home'));
+                        break;
+                    case 'registration_error':
+                        $this->addFlash('error', $translator->trans('home.waitlist.flash.error', [], 'home'));
+                        break;
+                    default:
+                        $this->addFlash('error', $translator->trans('home.waitlist.flash.error', [], 'home'));
+                        break;
+                }
             }
         }
 

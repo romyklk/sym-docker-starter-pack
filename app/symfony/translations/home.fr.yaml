@@ -59,12 +59,24 @@ home:
     form:
       title: "Réservez votre place dès maintenant"
       subtitle: "Plus que <span class=\"waitlist-counter\">37</span> places disponibles pour l'accès anticipé"
+      email:
+        label: "Adresse email"
       email_placeholder: "Votre adresse email"
       button: "Réserver"
       privacy: "En soumettant ce formulaire, vous acceptez de recevoir des communications de notre part. Nous respectons votre vie privée et ne partagerons jamais vos informations."
+      validation:
+        email:
+          not_blank: "Veuillez entrer votre adresse email"
+          invalid: "Veuillez entrer une adresse email valide"
     success:
-      title: "🎉 Félicitations !"
+      title: "Félicitations !"
       message: "Votre place est réservée dans notre liste d'attente VIP."
+    already_exists:
+      title: "Déjà inscrit !"
+      message: "Vous êtes déjà dans notre liste d'attente ! Nous vous contacterons bientôt pour votre démonstration personnalisée."
+    flash:
+      error: "Une erreur est survenue lors de l'inscription. Veuillez réessayer."
+      already_exists: "Vous êtes déjà inscrit dans notre liste d'attente !"
     section:
       badge: "Accès Anticipé"
       title: "Rejoignez la liste d'attente et bénéficiez d'un <span class=\"text-highlight\">accès prioritaire</span>"
@@ -73,10 +85,6 @@ home:
         trial: "30 jours d'essai gratuit de toutes les fonctionnalités premium"
         support: "Accompagnement personnalisé pour la mise en place"
         discount: "-20% sur votre abonnement la première année"
-      validation:
-        email:
-          not_blank: "Veuillez entrer votre adresse email"
-          invalid: "Veuillez entrer une adresse email valide"
     emergency: 
       content: " Venez explorer notre solution pensée pour simplifier la gestion de votre église."
 
