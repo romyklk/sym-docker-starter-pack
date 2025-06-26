@@ -60,13 +60,14 @@ about:
   
   values:
     title: "Nos valeurs"
+    subtitle: "Les principes qui guident chacune de nos décisions"
     cards:
       simplicity:
         title: "Simplicité"
         description: "Nous créons des outils intuitifs que tout le monde peut utiliser, sans formation technique"
       reliability:
-        title: "Fiabilité"
-        description: "Notre plateforme garantit 99.9% de disponibilité pour ne jamais vous laisser tomber"
+        title: "Sécurité"
+        description: "Nous protégeons vos données avec un chiffrement de niveau bancaire et des protocoles de sécurité rigoureux"
       innovation:
         title: "Innovation"
         description: "Nous intégrons constamment les dernières technologies pour rester à la pointe"
