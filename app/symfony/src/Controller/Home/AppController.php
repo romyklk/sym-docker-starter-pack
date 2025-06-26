@@ -37,12 +37,23 @@ final class AppController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $success = $waitlistManager->processWaitlistForm($waitlist);
+            $result = $waitlistManager->processWaitlistForm($waitlist);
 
-            if ($success) {
+            if ($result['success']) {
                 return $this->render('home/_waitlist_success.html.twig');
             } else {
-                $this->addFlash('error', $translator->trans('home.waitlist.flash.error', [], 'home'));
+                // Gestion des différents types d'erreurs
+                switch ($result['message']) {
+                    case 'already_exists':
+                        $this->addFlash('warning', $translator->trans('home.waitlist.flash.already_exists', [], 'home'));
+                        break;
+                    case 'registration_error':
+                        $this->addFlash('error', $translator->trans('home.waitlist.flash.error', [], 'home'));
+                        break;
+                    default:
+                        $this->addFlash('error', $translator->trans('home.waitlist.flash.error', [], 'home'));
+                        break;
+                }
             }
         }
 

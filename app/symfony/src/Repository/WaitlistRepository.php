@@ -16,28 +16,30 @@ class WaitlistRepository extends ServiceEntityRepository
         parent::__construct($registry, Waitlist::class);
     }
 
-    //    /**
-    //     * @return Waitlist[] Returns an array of Waitlist objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('w')
-    //            ->andWhere('w.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('w.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
+    /**
+     * Vérifie si un email existe déjà dans la waitlist.
+     */
+    public function emailExists(string $email): bool
+    {
+        $count = $this->createQueryBuilder('w')
+            ->select('COUNT(w.id)')
+            ->andWhere('w.email = :email')
+            ->setParameter('email', $email)
+            ->getQuery()
+            ->getSingleScalarResult();
 
-    //    public function findOneBySomeField($value): ?Waitlist
-    //    {
-    //        return $this->createQueryBuilder('w')
-    //            ->andWhere('w.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
+        return $count > 0;
+    }
+
+    /**
+     * Trouve une entrée waitlist par email.
+     */
+    public function findByEmail(string $email): ?Waitlist
+    {
+        return $this->createQueryBuilder('w')
+            ->andWhere('w.email = :email')
+            ->setParameter('email', $email)
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
 }
