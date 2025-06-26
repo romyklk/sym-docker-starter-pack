@@ -27,6 +27,37 @@
         'data-turbo-frame': 'waitlist-frame',
         },
         }) }}
+
+        {# Affichage des erreurs de validation générale #}
+        {% if waitlistForm.vars.errors|length > 0 %}
+        {% for error in waitlistForm.vars.errors %}
+        <div class="alert alert-danger waitlist-alert">
+            <i class="fas fa-exclamation-circle"></i>
+            {{ error.message }}
+        </div>
+        {% endfor %}
+        {% endif %}
+
+        {# Affichage des erreurs email #}
+        {% if waitlistForm.email.vars.errors|length > 0 %}
+        {% for error in waitlistForm.email.vars.errors %}
+        <div class="alert alert-danger waitlist-alert">
+            <i class="fas fa-envelope"></i>
+            {{ error.message }}
+        </div>
+        {% endfor %}
+        {% endif %}
+
+        {# Affichage des erreurs reCAPTCHA #}
+        {% if waitlistForm.captcha is defined and waitlistForm.captcha.vars.errors|length > 0 %}
+        {% for error in waitlistForm.captcha.vars.errors %}
+        <div class="alert alert-warning waitlist-alert">
+            <i class="fas fa-shield-alt"></i>
+            Vérification de sécurité échouée. Veuillez réessayer.
+        </div>
+        {% endfor %}
+        {% endif %}
+
         <div class="waitlist-form-group">
             {{ form_widget(waitlistForm.email, {
             attr: {
@@ -36,6 +67,10 @@
             }) }}
             <button type="submit" class="waitlist-button">{{ 'home.waitlist.form.button'|trans }}</button>
         </div>
+
+        {# Champ reCAPTCHA (invisible) #}
+        {{ form_widget(waitlistForm.captcha) }}
+
         <p class="waitlist-privacy">{{ 'home.waitlist.form.privacy'|trans }}</p>
         {{ form_end(waitlistForm) }}
     </div>

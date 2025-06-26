@@ -323,3 +323,12 @@ contact:
           min_length: "Your message should be at least {{ limit }} characters"
       privacy:
         error: "You must accept the privacy policy to continue"
+
+
+home:
+    waitlist:
+            form:
+                validation:
+                    email:
+                        not_blank: "Please enter your email address"
+                        invalid: "Please enter a valid email address"
