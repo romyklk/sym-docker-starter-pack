@@ -190,8 +190,7 @@
                                             }}
                                             {{ form_widget(form.firstName, {
                                             attr: {
-                                            class: 'form-control' ~ (not form.firstName.vars.valid ? ' is-invalid' :
-                                            ''),
+                                            class: 'form-control' ~ (form.firstName.vars.valid ? '' : ' is-invalid'),
                                             placeholder: 'contact.form.fields.first_name.placeholder'|trans,
                                             },
                                             }) }}
@@ -209,7 +208,7 @@
                                             }}
                                             {{ form_widget(form.lastName, {
                                             attr: {
-                                            class: 'form-control' ~ (not form.lastName.vars.valid ? ' is-invalid' : ''),
+                                            class: 'form-control' ~ (form.lastName.vars.valid ? '' : ' is-invalid'),
                                             placeholder: 'contact.form.fields.last_name.placeholder'|trans,
                                             },
                                             }) }}
@@ -229,7 +228,7 @@
                                             {label_attr:
                                             {class: 'form-label'}}) }}
                                             {{ form_widget(form.email, {attr: {
-                                            class: 'form-control' ~ (not form.email.vars.valid ? ' is-invalid' : ''),
+                                            class: 'form-control' ~ (form.email.vars.valid ? '' : ' is-invalid'),
                                             placeholder: 'contact.form.fields.email.placeholder'|trans,
                                             }}) }}
                                             {% if not form.email.vars.valid %}
@@ -246,7 +245,7 @@
                                             {class: 'form-label'}})
                                             }}
                                             {{ form_widget(form.number, {attr: {
-                                            class: 'form-control' ~ (not form.number.vars.valid ? ' is-invalid' : ''),
+                                            class: 'form-control' ~ (form.number.vars.valid ? '' : ' is-invalid'),
                                             placeholder: 'contact.form.fields.phone.placeholder'|trans,
                                             }}) }}
                                             {% if not form.number.vars.valid %}
@@ -267,11 +266,7 @@
                                         <div class="form-check modern-radio">
                                             <input type="radio" id="{{ form.serviceType.vars.id ~ '_' ~ key }}"
                                                 name="{{ form.serviceType.vars.full_name }}" value="{{ choice.value }}"
-<<<<<<< HEAD
                                                 class="form-check-input" {% if choice.value == form.serviceType.vars.value
-=======
-                                                class="form-check-input" {% if choice.value==form.serviceType.vars.value
->>>>>>> 9a8319bd076051247b9904b002f1e6387562fe99
                                                 or loop.first and not form.serviceType.vars.value %} checked="checked"
                                                 {% endif %}>
                                             <label class="form-check-label"
@@ -288,7 +283,7 @@
                                         {label_attr:
                                         {class: 'form-label'}}) }}
                                         {{ form_widget(form.message, {attr: {
-                                        class: 'form-control' ~ (not form.message.vars.valid ? ' is-invalid' : ''),
+                                        class: 'form-control' ~ (form.message.vars.valid ? '' : ' is-invalid'),
                                         placeholder: 'contact.form.fields.message.placeholder'|trans,
                                         rows: '5'}}) }}
                                         {% if not form.message.vars.valid %}
@@ -300,8 +295,7 @@
 
                                     <!-- Case à cocher RGPD -->
                                     <div class="form-check mt-3 mb-1">
-                                        {{ form_widget(form.privacyAccepted, {attr: {class: 'gdpr-checkbox' ~ (not
-                                        form.privacyAccepted.vars.valid ? ' is-invalid' : '')}}) }}
+                                        {{ form_widget(form.privacyAccepted, {attr: {class: 'gdpr-checkbox' ~ (form.privacyAccepted.vars.valid ? '' : ' is-invalid')}}) }}
                                         {{ form_label(form.privacyAccepted,
                                         'contact.form.fields.privacy.label'|trans|raw,
                                         {label_attr: {class: 'gdpr-label'}}) }}
