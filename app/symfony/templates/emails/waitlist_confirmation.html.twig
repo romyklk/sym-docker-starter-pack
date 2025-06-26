@@ -12,7 +12,9 @@
           <table class="content" cellpadding="0" cellspacing="0" border="0" width="100%">
             <tr>
               <td>
-                <h3 class="hello">{{ ('waitlist.email_greeting.' ~ greeting())|trans }} {{ firstName|default('à vous') }},</h3>
+                <h3 class="hello">
+                  {{ ('waitlist.email_greeting.' ~ greeting())|trans }} {{ firstName|default('à vous') }},
+                </h3>
                 <p>
                   {{ 'waitlist.thank'|trans }} {{ 'waitlist.joint'|trans }}
                   <strong>{{ 'waitlist.list'|trans }}</strong> {{ 'waitlist.testing'|trans }}
@@ -88,7 +90,9 @@
             <!-- CTA -->
             <tr>
               <td align="center">
-                <a href="{{ demoLink|default('https://churchmanager.fr/') }}" class="button">{{ 'waitlist.contact.go_site'|trans }}</a>
+                <a href="{{ demoLink|default('https://churchmanager.fr/') }}" class="button">
+                  {{ 'waitlist.contact.go_site'|trans }}
+                </a>
               </td>
             </tr>
 
@@ -106,7 +110,7 @@
         </td>
       </tr>
     </table>
-    
+
   </body>
 
 {% endblock %}
