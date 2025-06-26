@@ -6,6 +6,7 @@ use App\Entity\Admin;
 use App\Entity\Availability;
 use App\Entity\CategoryFonction;
 use App\Entity\Contact;
+use App\Entity\EmailOperator;
 use App\Entity\Entite;
 use App\Entity\Fonction;
 use App\Entity\Meeting;
@@ -45,6 +46,7 @@ class DashboardController extends AbstractDashboardController
         yield MenuItem::linkToRoute('app.admin.menu.audit', 'fas fa-user-secret', 'dh_auditor_list_audits');
         yield MenuItem::linkToCrud('app.admin.menu.user', 'fas fa-users', User::class);
         yield MenuItem::linkToCrud('app.admin.menu.admin', 'fas fa-web-awesome', Admin::class);
+        yield MenuItem::linkToCrud('app.admin.menu.email_operator', 'fas fa-envelope', EmailOperator::class);
         yield MenuItem::linkToCrud('app.admin.menu.contact', 'fas fa-envelope', Contact::class);
         yield MenuItem::linkToCrud('app.admin.menu.payment', 'fas fa-credit-card', Payment::class);
         yield MenuItem::linkToCrud('app.admin.menu.subscription', 'fas fa-subscript', Subscription::class);
