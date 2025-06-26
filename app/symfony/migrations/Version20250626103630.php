@@ -14,7 +14,7 @@ final class Version20250626103630 extends AbstractMigration
 {
     public function getDescription(): string
     {
-        return '';
+        return 'Update email_operator table';
     }
 
     public function up(Schema $schema): void
