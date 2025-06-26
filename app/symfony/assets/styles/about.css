@@ -1277,3 +1277,9 @@
         display: block;
     }
 }
+
+.about-mission__feature,
+.about-values__card {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+}

@@ -5,12 +5,12 @@
 {% block title %}{{ 'pricing.title'|trans }}{% endblock %}
 
 {% block stylesheets %}
-    {{ parent() }}
-    <link rel="stylesheet" href="{{ asset('styles/pricing.css') }}">
+{{ parent() }}
+<link rel="stylesheet" href="{{ asset('styles/pricing.css') }}">
 {% endblock %}
 
 {% block body %}
-    <div data-controller="pricing">
+<div data-controller="pricing">
     <!-- Hero Section Amélioré -->
     <section class="pricing-hero">
         <div class="pricing-hero__pattern">
@@ -18,23 +18,26 @@
                 <defs>
                     <pattern id="pricing-pattern" x="0" y="0" width="100" height="100" patternunits="userSpaceOnUse">
                         <circle cx="50" cy="50" r="2" fill="rgba(99, 102, 241, 0.3)">
-                            <animate attributename="r" values="2;4;2" dur="4s" repeatcount="indefinite"/>
+                            <animate attributename="r" values="2;4;2" dur="4s" repeatcount="indefinite" />
                         </circle>
                         <circle cx="25" cy="25" r="1" fill="rgba(99, 102, 241, 0.5)">
-                            <animate attributename="r" values="1;3;1" dur="6s" repeatcount="indefinite"/>
+                            <animate attributename="r" values="1;3;1" dur="6s" repeatcount="indefinite" />
                         </circle>
                     </pattern>
                 </defs>
-                <rect width="100%" height="100%" fill="url(#pricing-pattern)" opacity="0.6"/>
+                <rect width="100%" height="100%" fill="url(#pricing-pattern)" opacity="0.6" />
                 <g class="pricing-hero__floating-shapes">
                     <circle cx="200" cy="150" r="80" fill="rgba(99, 102, 241, 0.2)" opacity="0.3">
-                        <animateTransform attributename="transform" type="translate" values="0,0; 20,10; 0,0" dur="8s" repeatcount="indefinite"/>
+                        <animateTransform attributename="transform" type="translate" values="0,0; 20,10; 0,0" dur="8s"
+                            repeatcount="indefinite" />
                     </circle>
                     <circle cx="800" cy="300" r="60" fill="rgba(168, 85, 247, 0.2)" opacity="0.3">
-                        <animateTransform attributename="transform" type="translate" values="0,0; -15,15; 0,0" dur="9s" repeatcount="indefinite"/>
+                        <animateTransform attributename="transform" type="translate" values="0,0; -15,15; 0,0" dur="9s"
+                            repeatcount="indefinite" />
                     </circle>
                     <path d="M600,200 L650,250 L600,300 L550,250 Z" fill="rgba(99, 102, 241, 0.2)" opacity="0.3">
-                        <animateTransform attributename="transform" type="rotate" values="0 600 250; 360 600 250" dur="20s" repeatcount="indefinite"/>
+                        <animateTransform attributename="transform" type="rotate" values="0 600 250; 360 600 250"
+                            dur="20s" repeatcount="indefinite" />
                     </path>
                 </g>
             </svg>
@@ -56,7 +59,8 @@
                 </p>
             </div>
         </div>
-        <div class="pricing-hero__scroll-indicator" data-pricing-target="scrollIndicator" data-action="click->pricing#scrollToPlans">
+        <div class="pricing-hero__scroll-indicator" data-pricing-target="scrollIndicator"
+            data-action="click->pricing#scrollToPlans">
             <div class="pricing-hero__scroll-button">
                 <span>{{ 'pricing.hero.scroll_button'|trans }}</span>
             </div>
@@ -68,12 +72,15 @@
         <div class="container">
             <div class="pricing-plans__header">
                 <div class="pricing-plans__toggle">
-                    <span class="pricing-plans__toggle-label active" data-pricing-target="toggleLabel">{{ 'pricing.toggle.monthly'|trans }}</span>
+                    <span class="pricing-plans__toggle-label active" data-pricing-target="toggleLabel">{{
+                        'pricing.toggle.monthly'|trans }}</span>
                     <label class="pricing-plans__toggle-switch">
-                        <input type="checkbox" id="billingToggle" data-pricing-target="billingToggle" data-action="change->pricing#toggleBilling">
+                        <input type="checkbox" id="billingToggle" data-pricing-target="billingToggle"
+                            data-action="change->pricing#toggleBilling">
                         <span class="pricing-plans__toggle-slider"></span>
                     </label>
-                    <span class="pricing-plans__toggle-label" data-pricing-target="toggleLabel">{{ 'pricing.toggle.yearly'|trans }}
+                    <span class="pricing-plans__toggle-label" data-pricing-target="toggleLabel">{{
+                        'pricing.toggle.yearly'|trans }}
                         <span class="pricing-plans__toggle-discount">{{ 'pricing.toggle.discount'|trans }}</span>
                     </span>
                 </div>
@@ -81,42 +88,43 @@
 
             <div class="pricing-plans__grid">
                 {% for packaging in packagings %}
-                    <div class="pricing-plan">
-                        <div class="pricing-plan__header">
-                            <h3 class="pricing-plan__name">{{ packaging.name }}</h3>
-                            <div class="pricing-plan__price">
-                                <span class="pricing-plan__currency">{{ packaging.price|format_currency('EUR') }}</span>
-                                <span class="pricing-plan__amount">{{ packaging.delailByMounth }}</span>
-                                <span class="pricing-plan__period">{{ 'pricing.plans.period_text'|trans }}</span>
-                            </div>
-                            <p class="pricing-plan__description">{{ 'pricing.plans.essential.description'|trans }}</p>
+                <div class="pricing-plan">
+                    <div class="pricing-plan__header">
+                        <h3 class="pricing-plan__name">{{ packaging.name }}</h3>
+                        <div class="pricing-plan__price">
+                            <span class="pricing-plan__currency">{{ packaging.price|format_currency('EUR') }}</span>
+                            <span class="pricing-plan__amount">{{ packaging.delailByMounth }}</span>
+                            <span class="pricing-plan__period">{{ 'pricing.plans.period_text'|trans }}</span>
                         </div>
-                        <div class="pricing-plan__features">
-                            <div class="pricing-plan__feature">
-                                <i class="fas fa-check pricing-plan__feature-icon"></i>
-                                <span>{{ 'pricing.plans.essential.features.members'|trans }}</span>
-                            </div>
-                            <div class="pricing-plan__feature">
-                                <i class="fas fa-check pricing-plan__feature-icon"></i>
-                                <span>{{ 'pricing.plans.essential.features.management'|trans }}</span>
-                            </div>
-                            <div class="pricing-plan__feature">
-                                <i class="fas fa-check pricing-plan__feature-icon"></i>
-                                <span>{{ 'pricing.plans.essential.features.calendar'|trans }}</span>
-                            </div>
-                            <div class="pricing-plan__feature">
-                                <i class="fas fa-check pricing-plan__feature-icon"></i>
-                                <span>{{ 'pricing.plans.essential.features.reports'|trans }}</span>
-                            </div>
-                            <div class="pricing-plan__feature">
-                                <i class="fas fa-check pricing-plan__feature-icon"></i>
-                                <span>{{ 'pricing.plans.essential.features.support'|trans }}</span>
-                            </div>
+                        <p class="pricing-plan__description">{{ 'pricing.plans.essential.description'|trans }}</p>
+                    </div>
+                    <div class="pricing-plan__features">
+                        <div class="pricing-plan__feature">
+                            <i class="fas fa-check pricing-plan__feature-icon"></i>
+                            <span>{{ 'pricing.plans.essential.features.members'|trans }}</span>
                         </div>
-                        <div class="pricing-plan__footer">
-                            <a href="{{ path('app_process_subscription_create', {id: packaging.id}) }}" class="pricing-plan__button">{{ 'pricing.plans.button'|trans }}</a>
+                        <div class="pricing-plan__feature">
+                            <i class="fas fa-check pricing-plan__feature-icon"></i>
+                            <span>{{ 'pricing.plans.essential.features.management'|trans }}</span>
+                        </div>
+                        <div class="pricing-plan__feature">
+                            <i class="fas fa-check pricing-plan__feature-icon"></i>
+                            <span>{{ 'pricing.plans.essential.features.calendar'|trans }}</span>
+                        </div>
+                        <div class="pricing-plan__feature">
+                            <i class="fas fa-check pricing-plan__feature-icon"></i>
+                            <span>{{ 'pricing.plans.essential.features.reports'|trans }}</span>
+                        </div>
+                        <div class="pricing-plan__feature">
+                            <i class="fas fa-check pricing-plan__feature-icon"></i>
+                            <span>{{ 'pricing.plans.essential.features.support'|trans }}</span>
                         </div>
                     </div>
+                    <div class="pricing-plan__footer">
+                        <a href="{{ path('app_process_subscription_create', {id: packaging.id}) }}"
+                            class="pricing-plan__button">{{ 'pricing.plans.button'|trans }}</a>
+                    </div>
+                </div>
                 {% endfor %}
 
                 <!-- Plan Pro
@@ -209,42 +217,49 @@
 
             <div class="pricing-features__interactive">
                 <div class="pricing-features__sidebar">
-                    <div class="pricing-features__nav-item active" data-feature="members" data-pricing-target="featureNavItem" data-action="click->pricing#switchFeature">
+                    <div class="pricing-features__nav-item active" data-feature="members"
+                        data-pricing-target="featureNavItem" data-action="click->pricing#switchFeature">
                         <i class="fa-solid fa-users"></i>
                         <span>{{ 'pricing.features.members.title'|trans }}</span>
                     </div>
-                    <div class="pricing-features__nav-item" data-feature="groups" data-pricing-target="featureNavItem" data-action="click->pricing#switchFeature">
+                    <div class="pricing-features__nav-item" data-feature="groups" data-pricing-target="featureNavItem"
+                        data-action="click->pricing#switchFeature">
                         <i class="fa-solid fa-people-group"></i>
                         <span>{{ 'pricing.features.groups.title'|trans }}</span>
                     </div>
-                    <div class="pricing-features__nav-item" data-feature="budget" data-pricing-target="featureNavItem" data-action="click->pricing#switchFeature">
+                    <div class="pricing-features__nav-item" data-feature="budget" data-pricing-target="featureNavItem"
+                        data-action="click->pricing#switchFeature">
                         <i class="fa-solid fa-euro-sign"></i>
                         <span>{{ 'pricing.features.budget.title'|trans }}</span>
                     </div>
-                    <div class="pricing-features__nav-item" data-feature="worship" data-pricing-target="featureNavItem" data-action="click->pricing#switchFeature">
+                    <div class="pricing-features__nav-item" data-feature="worship" data-pricing-target="featureNavItem"
+                        data-action="click->pricing#switchFeature">
                         <i class="fas fa-church"></i>
                         <span>{{ 'pricing.features.worship.title'|trans }}</span>
                     </div>
-                    <div class="pricing-features__nav-item" data-feature="donations" data-pricing-target="featureNavItem" data-action="click->pricing#switchFeature">
+                    <div class="pricing-features__nav-item" data-feature="donations"
+                        data-pricing-target="featureNavItem" data-action="click->pricing#switchFeature">
                         <i class="fa fa-hand-holding-heart"></i>
                         <span>{{ 'pricing.features.donations.title'|trans }}</span>
                     </div>
-                    <div class="pricing-features__nav-item" data-feature="invites" data-pricing-target="featureNavItem" data-action="click->pricing#switchFeature">
+                    <div class="pricing-features__nav-item" data-feature="invites" data-pricing-target="featureNavItem"
+                        data-action="click->pricing#switchFeature">
                         <i class="fa-solid fa-user-plus"></i>
                         <span>{{ 'pricing.features.invites.title'|trans }}</span>
                     </div>
-                    <div class="pricing-features__nav-item" data-feature="calendar" data-pricing-target="featureNavItem" data-action="click->pricing#switchFeature">
+                    <div class="pricing-features__nav-item" data-feature="calendar" data-pricing-target="featureNavItem"
+                        data-action="click->pricing#switchFeature">
                         <i class="fa-solid fa-calendar-days"></i>
                         <span>{{ 'pricing.features.calendar.title'|trans }}</span>
                     </div>
-                    <div class="pricing-features__nav-item" data-feature="meetings" data-pricing-target="featureNavItem" data-action="click->pricing#switchFeature">
+                    <div class="pricing-features__nav-item" data-feature="meetings" data-pricing-target="featureNavItem"
+                        data-action="click->pricing#switchFeature">
                         <i class="fa-solid fa-clock"></i>
                         <span>{{ 'pricing.features.meetings.title'|trans }}</span>
                     </div>
                 </div>
 
-                <div
-                    class="pricing-features__content">
+                <div class="pricing-features__content">
                     <!-- Gestion des membres -->
                     <div class="pricing-features__detail active" id="members" data-pricing-target="featureDetail">
                         <div class="pricing-features__detail-header">
@@ -258,19 +273,21 @@
                             <ul class="pricing-features__detail-list">
                                 <li>
                                     <span class="check"></span>
-                                    {{ 'pricing.features.members.features.list.profiles'|trans }}</li>
+                                    {{ 'pricing.features.members.features.list.profiles'|trans }}
+                                </li>
                                 <li>
                                     <span class="check"></span>
-                                    {{ 'pricing.features.members.features.list.search'|trans }}</li>
+                                    {{ 'pricing.features.members.features.list.search'|trans }}
+                                </li>
                                 <li>
                                     <span class="check"></span>
-                                    {{ 'pricing.features.members.features.list.attendance'|trans }}</li>
+                                    {{ 'pricing.features.members.features.list.attendance'|trans }}
+                                </li>
                                 <li>
                                     <span class="check"></span>
-                                    {{ 'pricing.features.members.features.list.roles'|trans }}</li>
-                                <li>
-                                    <span class="check"></span>
-                                    {{ 'pricing.features.members.features.list.import'|trans }}</li>
+                                    {{ 'pricing.features.members.features.list.roles'|trans }}
+                                </li>
+
                             </ul>
                         </div>
                     </div>
@@ -288,19 +305,24 @@
                             <ul class="pricing-features__detail-list">
                                 <li>
                                     <span class="check"></span>
-                                    {{ 'pricing.features.groups.features.list.creation'|trans }}</li>
+                                    {{ 'pricing.features.groups.features.list.creation'|trans }}
+                                </li>
                                 <li>
                                     <span class="check"></span>
-                                    {{ 'pricing.features.groups.features.list.assignment'|trans }}</li>
+                                    {{ 'pricing.features.groups.features.list.assignment'|trans }}
+                                </li>
                                 <li>
                                     <span class="check"></span>
-                                    {{ 'pricing.features.groups.features.list.communication'|trans }}</li>
+                                    {{ 'pricing.features.groups.features.list.communication'|trans }}
+                                </li>
                                 <li>
                                     <span class="check"></span>
-                                    {{ 'pricing.features.groups.features.list.planning'|trans }}</li>
+                                    {{ 'pricing.features.groups.features.list.planning'|trans }}
+                                </li>
                                 <li>
                                     <span class="check"></span>
-                                    {{ 'pricing.features.groups.features.list.reports'|trans }}</li>
+                                    {{ 'pricing.features.groups.features.list.reports'|trans }}
+                                </li>
                             </ul>
                         </div>
                     </div>
@@ -318,19 +340,24 @@
                             <ul class="pricing-features__detail-list">
                                 <li>
                                     <span class="check"></span>
-                                    {{ 'pricing.features.budget.features.list.tracking'|trans }}</li>
+                                    {{ 'pricing.features.budget.features.list.tracking'|trans }}
+                                </li>
                                 <li>
                                     <span class="check"></span>
-                                    {{ 'pricing.features.budget.features.list.categorization'|trans }}</li>
+                                    {{ 'pricing.features.budget.features.list.categorization'|trans }}
+                                </li>
                                 <li>
                                     <span class="check"></span>
-                                    {{ 'pricing.features.budget.features.list.reports'|trans }}</li>
+                                    {{ 'pricing.features.budget.features.list.reports'|trans }}
+                                </li>
                                 <li>
                                     <span class="check"></span>
-                                    {{ 'pricing.features.budget.features.list.budgeting'|trans }}</li>
+                                    {{ 'pricing.features.budget.features.list.budgeting'|trans }}
+                                </li>
                                 <li>
                                     <span class="check"></span>
-                                    {{ 'pricing.features.budget.features.list.archiving'|trans }}</li>
+                                    {{ 'pricing.features.budget.features.list.archiving'|trans }}
+                                </li>
                             </ul>
                         </div>
                     </div>
@@ -348,19 +375,24 @@
                             <ul class="pricing-features__detail-list">
                                 <li>
                                     <span class="check"></span>
-                                    {{ 'pricing.features.worship.features.list.scheduling'|trans }}</li>
+                                    {{ 'pricing.features.worship.features.list.scheduling'|trans }}
+                                </li>
                                 <li>
                                     <span class="check"></span>
-                                    {{ 'pricing.features.worship.features.list.assignments'|trans }}</li>
+                                    {{ 'pricing.features.worship.features.list.assignments'|trans }}
+                                </li>
                                 <li>
                                     <span class="check"></span>
-                                    {{ 'pricing.features.worship.features.list.songs'|trans }}</li>
+                                    {{ 'pricing.features.worship.features.list.songs'|trans }}
+                                </li>
                                 <li>
                                     <span class="check"></span>
-                                    {{ 'pricing.features.worship.features.list.attendance'|trans }}</li>
+                                    {{ 'pricing.features.worship.features.list.attendance'|trans }}
+                                </li>
                                 <li>
                                     <span class="check"></span>
-                                    {{ 'pricing.features.worship.features.list.sermons'|trans }}</li>
+                                    {{ 'pricing.features.worship.features.list.sermons'|trans }}
+                                </li>
                             </ul>
                         </div>
                     </div>
@@ -378,19 +410,24 @@
                             <ul class="pricing-features__detail-list">
                                 <li>
                                     <span class="check"></span>
-                                    {{ 'pricing.features.donations.features.list.recording'|trans }}</li>
+                                    {{ 'pricing.features.donations.features.list.recording'|trans }}
+                                </li>
                                 <li>
                                     <span class="check"></span>
-                                    {{ 'pricing.features.donations.features.list.categorization'|trans }}</li>
+                                    {{ 'pricing.features.donations.features.list.categorization'|trans }}
+                                </li>
                                 <li>
                                     <span class="check"></span>
-                                    {{ 'pricing.features.donations.features.list.receipts'|trans }}</li>
+                                    {{ 'pricing.features.donations.features.list.receipts'|trans }}
+                                </li>
                                 <li>
                                     <span class="check"></span>
-                                    {{ 'pricing.features.donations.features.list.statistics'|trans }}</li>
+                                    {{ 'pricing.features.donations.features.list.statistics'|trans }}
+                                </li>
                                 <li>
                                     <span class="check"></span>
-                                    {{ 'pricing.features.donations.features.list.privacy'|trans }}</li>
+                                    {{ 'pricing.features.donations.features.list.privacy'|trans }}
+                                </li>
                             </ul>
                         </div>
                     </div>
@@ -408,19 +445,24 @@
                             <ul class="pricing-features__detail-list">
                                 <li>
                                     <span class="check"></span>
-                                    {{ 'pricing.features.invites.features.list.tracking'|trans }}</li>
+                                    {{ 'pricing.features.invites.features.list.tracking'|trans }}
+                                </li>
                                 <li>
                                     <span class="check"></span>
-                                    {{ 'pricing.features.invites.features.list.forms'|trans }}</li>
+                                    {{ 'pricing.features.invites.features.list.forms'|trans }}
+                                </li>
                                 <li>
                                     <span class="check"></span>
-                                    {{ 'pricing.features.invites.features.list.process'|trans }}</li>
+                                    {{ 'pricing.features.invites.features.list.process'|trans }}
+                                </li>
                                 <li>
                                     <span class="check"></span>
-                                    {{ 'pricing.features.invites.features.list.visitors'|trans }}</li>
+                                    {{ 'pricing.features.invites.features.list.visitors'|trans }}
+                                </li>
                                 <li>
                                     <span class="check"></span>
-                                    {{ 'pricing.features.invites.features.list.growth'|trans }}</li>
+                                    {{ 'pricing.features.invites.features.list.growth'|trans }}
+                                </li>
                             </ul>
                         </div>
                     </div>
@@ -438,19 +480,24 @@
                             <ul class="pricing-features__detail-list">
                                 <li>
                                     <span class="check"></span>
-                                    {{ 'pricing.features.calendar.features.list.shared'|trans }}</li>
+                                    {{ 'pricing.features.calendar.features.list.shared'|trans }}
+                                </li>
                                 <li>
                                     <span class="check"></span>
-                                    {{ 'pricing.features.calendar.features.list.availability'|trans }}</li>
+                                    {{ 'pricing.features.calendar.features.list.availability'|trans }}
+                                </li>
                                 <li>
                                     <span class="check"></span>
-                                    {{ 'pricing.features.calendar.features.list.rooms'|trans }}</li>
+                                    {{ 'pricing.features.calendar.features.list.rooms'|trans }}
+                                </li>
                                 <li>
                                     <span class="check"></span>
-                                    {{ 'pricing.features.calendar.features.list.notifications'|trans }}</li>
+                                    {{ 'pricing.features.calendar.features.list.notifications'|trans }}
+                                </li>
                                 <li>
                                     <span class="check"></span>
-                                    {{ 'pricing.features.calendar.features.list.sync'|trans }}</li>
+                                    {{ 'pricing.features.calendar.features.list.sync'|trans }}
+                                </li>
                             </ul>
                         </div>
                     </div>
@@ -468,19 +515,24 @@
                             <ul class="pricing-features__detail-list">
                                 <li>
                                     <span class="check"></span>
-                                    {{ 'pricing.features.meetings.features.list.scheduling'|trans }}</li>
+                                    {{ 'pricing.features.meetings.features.list.scheduling'|trans }}
+                                </li>
                                 <li>
                                     <span class="check"></span>
-                                    {{ 'pricing.features.meetings.features.list.agenda'|trans }}</li>
+                                    {{ 'pricing.features.meetings.features.list.agenda'|trans }}
+                                </li>
                                 <li>
                                     <span class="check"></span>
-                                    {{ 'pricing.features.meetings.features.list.participants'|trans }}</li>
+                                    {{ 'pricing.features.meetings.features.list.participants'|trans }}
+                                </li>
                                 <li>
                                     <span class="check"></span>
-                                    {{ 'pricing.features.meetings.features.list.minutes'|trans }}</li>
+                                    {{ 'pricing.features.meetings.features.list.minutes'|trans }}
+                                </li>
                                 <li>
                                     <span class="check"></span>
-                                    {{ 'pricing.features.meetings.features.list.decisions'|trans }}</li>
+                                    {{ 'pricing.features.meetings.features.list.decisions'|trans }}
+                                </li>
                             </ul>
                         </div>
                     </div>
@@ -530,7 +582,8 @@
                         </span>
                     </div>
                     <div class="pricing-faq__answer">
-                        <p>{{ 'pricing.faq.tool.answer'|trans }} {{ 'pricing.church_manager'|trans }} {{ 'pricing.faq.tool.answer_end'|trans }}</p>
+                        <p>{{ 'pricing.faq.tool.answer'|trans }} {{ 'pricing.church_manager'|trans }} {{
+                            'pricing.faq.tool.answer_end'|trans }}</p>
                     </div>
                 </div>
 
@@ -554,7 +607,8 @@
                         </span>
                     </div>
                     <div class="pricing-faq__answer">
-                        <p>{{ 'pricing.faq.contact.answer'|trans }} {{ 'pricing.email'|trans }} {{ 'pricing.faq.contact.answer_end'|trans }} </p>
+                        <p>{{ 'pricing.faq.contact.answer'|trans }} {{ 'pricing.email'|trans }} {{
+                            'pricing.faq.contact.answer_end'|trans }} </p>
                     </div>
                 </div>
 
@@ -592,11 +646,13 @@
                 <h2 class="pricing-cta__title">{{ 'pricing.cta.title'|trans }}</h2>
                 <p class="pricing-cta__subtitle">{{ 'pricing.cta.subtitle'|trans }}</p>
                 <div class="pricing-cta__buttons">
-                    <a href="#" class="pricing-cta__button pricing-cta__button--primary">{{ 'pricing.cta.button.trial'|trans }}</a>
-                    <a href="{{ path('app_contact') }}" class="pricing-cta__button pricing-cta__button--secondary">{{ 'pricing.cta.button.contact'|trans }}</a>
+                    <a href="#" class="pricing-cta__button pricing-cta__button--primary">{{
+                        'pricing.cta.button.trial'|trans }}</a>
+                    <a href="{{ path('app_contact') }}" class="pricing-cta__button pricing-cta__button--secondary">{{
+                        'pricing.cta.button.contact'|trans }}</a>
                 </div>
             </div>
         </div>
     </section>
-    </div>
+</div>
 {% endblock %}
