@@ -1,5 +1,115 @@
+{% trans_default_domain 'waitlist' %}
 {% extends 'emails/base_email.html.twig' %}
 
 {% block content %}
+
+
+<body>
+
+<table class="container" cellpadding="0" cellspacing="0" border="0" width="100%">
+  <tr>
+    <td>
+
+      <!-- Bloc Content -->
+      <table class="content" cellpadding="0" cellspacing="0" border="0" width="100%">
+        <tr>
+          <td>
+            <h3 class="hello">{{ ('waitlist.email_greeting.' ~ greeting())|trans }} {{ firstName|default('à vous') }},</h3>
+            <p>
+              {{ 'waitlist.thank'|trans }} {{ 'waitlist.joint'|trans }}
+              <strong>{{ 'waitlist.list'|trans }}</strong> {{ 'waitlist.testing'|trans }}
+              <strong>{{ 'waitlist.church_manager'|trans }}</strong>.<br>
+              {{ 'waitlist.demo_session'|trans }}
+            </p>
+          </td>
+        </tr>
+
+        <!-- Coming Benefits -->
+        <tr>
+          <td>
+            <table class="coming-benefits" width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td>
+                  <h3>{{ 'waitlist.coming_benefits_title'|trans }}</h3>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                    <tr class="benefit-card">
+                      <td>- {{ 'waitlist.early_demo'|trans }}</td>
+                    </tr>
+                    <tr class="benefit-card">
+                      <td>- {{ 'waitlist.feedback'|trans }}</td>
+                    </tr>
+                    <tr class="benefit-card">
+                      <td>- {{ 'waitlist.offer'|trans }}</td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Avantages -->
+        <tr>
+          <td>
+            <table class="advantages" width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td>
+                  <h3>{{ 'waitlist.avantages'|trans }}</h3>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <table cellpadding="0" cellspacing="0" border="0" width="100%" class="avantages-list">
+                    <tr>
+                      <td><span>🎯</span></td>
+                      <td><div><strong>{{ 'waitlist.essai'|trans }}</strong> {{ 'waitlist.premium'|trans }}</div></td>
+                    </tr>
+                    <tr>
+                      <td><span>🧑‍💼</span></td>
+                      <td><div><strong>{{ 'waitlist.support'|trans }}</strong> {{ 'waitlist.setup'|trans }}</div></td>
+                    </tr>
+                    <tr>
+                      <td><div><span>💸</span></div></td>
+                      <td><div><strong>{{ 'waitlist.discount_percent'|trans }}</strong> {{ 'waitlist.discount'|trans }}</div></td>
+                    </tr>
+                    <tr>
+                      <td><span>📞</span></td>
+                      <td><div><strong>{{ 'waitlist.team_contact'|trans }}</strong> {{ 'waitlist.demo_soon'|trans }}</div></td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- CTA -->
+        <tr>
+          <td align="center">
+            <a href="{{ demoLink|default('https://churchmanager.fr/') }}" class="button">{{ 'waitlist.contact.go_site'|trans }}</a>
+          </td>
+        </tr>
+
+        <!-- Footer -->
+        <tr>
+          <td>
+            <p>
+              {{ 'waitlist.see_you'|trans }}<br/>
+              {{ 'waitlist.team'|trans }}<strong> {{ 'waitlist.church_manager'|trans }}</strong>
+            </p>
+          </td>
+        </tr>
+      </table>
+
+    </td>
+  </tr>
+</table>
+
+
+</body>
 
 {% endblock %}
