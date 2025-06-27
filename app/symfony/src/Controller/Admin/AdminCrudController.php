@@ -12,6 +12,9 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 
+/**
+ * @extends AbstractCrudController<Admin>
+ */
 class AdminCrudController extends AbstractCrudController
 {
     public static function getEntityFqcn(): string
@@ -25,7 +28,7 @@ class AdminCrudController extends AbstractCrudController
             IdField::new('id')->onlyOnIndex(),
             ChoiceField::new('gender')
                 ->setChoices(array_combine(
-                    array_map(fn ($e) => $e->value, GenderEnum::cases()),
+                    array_map(fn($e) => $e->value, GenderEnum::cases()),
                     GenderEnum::cases()
                 ))->onlyWhenCreating(),
             ChoiceField::new('role')

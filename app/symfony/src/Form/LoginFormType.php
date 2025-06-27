@@ -2,6 +2,8 @@
 
 namespace App\Form;
 
+use Karser\Recaptcha3Bundle\Form\Recaptcha3Type;
+use Karser\Recaptcha3Bundle\Validator\Constraints\Recaptcha3;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
@@ -55,6 +57,15 @@ class LoginFormType extends AbstractType
                 'label' => 'app.login.remember_me',
                 'required' => false,
                 'mapped' => false,
+            ])
+            ->add('captcha', Recaptcha3Type::class, [
+                'mapped' => false,
+                'constraints' => [
+                    new Recaptcha3([
+                        'message' => 'Veuillez valider le captcha',
+                    ]),
+                ],
+                'action_name' => 'login',
             ])
         ;
     }
