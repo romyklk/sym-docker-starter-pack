@@ -47,6 +47,7 @@ app:
     common: 
         back: "Back"
         cancel: "Cancel"
+        slogan: "Centralize. Organize. Master it."
     
     on: "on"
     to: "to"

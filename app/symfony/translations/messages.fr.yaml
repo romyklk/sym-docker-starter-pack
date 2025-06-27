@@ -88,6 +88,7 @@ app:
     common: 
         back: "Retour"
         cancel: "Annuler"
+        slogan: "Centralisez. Organisez. Maîtrisez."
     meeting:
         title: "Gestion des réunions"
         date: "Date"
