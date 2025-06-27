@@ -20,7 +20,9 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
  */
 class ContactCrudController extends AbstractCrudController
 {
-    public function __construct(public EmailOperatorRepository $emailOperatorRepository) {}
+    public function __construct(public EmailOperatorRepository $emailOperatorRepository)
+    {
+    }
 
     public function configureActions(Actions $actions): Actions
     {

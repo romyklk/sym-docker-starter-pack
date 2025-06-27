@@ -9,7 +9,6 @@ use App\Enum\RoleEnum;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;
-use Faker\Factory;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 class UserFixtures extends Fixture implements DependentFixtureInterface
@@ -88,7 +87,6 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
             $this->addReference('user-'.$index, $newUser);
         }
         $manager->flush();
-
     }
 
     public function getDependencies(): array
