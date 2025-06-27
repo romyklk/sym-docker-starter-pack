@@ -89,33 +89,6 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
         }
         $manager->flush();
 
-        // Créer 100 user avec faker
-
-        for ($i = 0; $i < 100; ++$i) {
-            $faker = Factory::create('fr_FR');
-            $newUser = new User();
-            $newUser->setFirstName($faker->firstName());
-            $newUser->setLastName($faker->lastName());
-            $newUser->setUsername($faker->email());
-            $newUser->setRole(RoleEnum::ROLE_USER);
-            $newUser->setGender($faker->randomElement([GenderEnum::MAN, GenderEnum::WOMAN]));
-            $newUser->setEnabled(1 === rand(0, 1));
-            $newUser->setEmail($faker->email());
-            $newUser->setPassword($this->passwordHasher->hashPassword($newUser, self::PASSWORD));
-            $newUser->setAddress($faker->address());
-            $newUser->setCodePostal($faker->postcode());
-            $newUser->setCity($faker->city());
-            $newUser->setPhone($faker->phoneNumber());
-
-            $entityReference = $this->getReference(
-                'entite-'.(($i % 3) + 1),
-                Entite::class
-            );
-            $newUser->setEntite($entityReference);
-
-            $manager->persist($newUser);
-        }
-        $manager->flush();
     }
 
     public function getDependencies(): array
