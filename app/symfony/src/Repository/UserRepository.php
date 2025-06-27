@@ -2,7 +2,9 @@
 
 namespace App\Repository;
 
+use App\Entity\Availability;
 use App\Entity\GroupMemberList;
+use App\Entity\Meeting;
 use App\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\Query;
@@ -129,5 +131,94 @@ class UserRepository extends ServiceEntityRepository
             ->orderBy($allowedSortFields[$sortBy], $direction);
 
         return $queryBuilder->getQuery();
+    }
+
+    /* availability & meeting */
+
+    /**
+     * Récupère toutes les disponibilités pour l'entité du membre connecté.
+     */
+    public function findAvailabilitiesForUserEntite(User $user): Query
+    {
+        return $this->getEntityManager()->createQueryBuilder()
+            ->select('a')
+            ->from(Availability::class, 'a')
+            ->where('a.entite = :entite')
+            ->setParameter('entite', $user->getEntite())
+            ->orderBy('a.dateStart', 'ASC')
+            ->getQuery();
+    }
+
+    /**
+     * Compte le nombre d'événements à venir à partir d'aujourd'hui pour l'entité d'un utilisateur.
+     */
+    public function countUpcomingEventsForUserEntite(User $user): int
+    {
+        if (!$user->getEntite()) {
+            return 0;
+        }
+
+        $today = new \DateTimeImmutable('today');
+
+        $queryBuilder = $this->getEntityManager()->createQueryBuilder();
+        $queryBuilder->select('COUNT(a.id)')
+            ->from(Availability::class, 'a')
+            ->where('a.entite = :entite')
+            ->andWhere('a.dateStart >= :today')
+            ->setParameter('entite', $user->getEntite())
+            ->setParameter('today', $today);
+
+        return (int) $queryBuilder->getQuery()->getSingleScalarResult();
+    }
+
+    /**
+     * Récupère la liste des événements à venir pour le mois en cours pour l'entité d'un utilisateur.
+     *
+     * @return array<int, Availability>
+     */
+    public function findUpcomingEventsForCurrentMonth(User $user): array
+    {
+        if (!$user->getEntite()) {
+            return [];
+        }
+
+        $today = new \DateTimeImmutable('today');
+        $endOfMonth = new \DateTimeImmutable('last day of this month');
+        $endOfMonth = $endOfMonth->setTime(23, 59, 59);
+
+        $queryBuilder = $this->getEntityManager()->createQueryBuilder();
+        $queryBuilder->select('a')
+            ->from(Availability::class, 'a')
+            ->where('a.entite = :entite')
+            ->andWhere('a.dateStart >= :today')
+            ->andWhere('a.dateStart <= :endOfMonth')
+            ->setParameter('entite', $user->getEntite())
+            ->setParameter('today', $today)
+            ->setParameter('endOfMonth', $endOfMonth)
+            ->orderBy('a.dateStart', 'ASC');
+
+        return $queryBuilder->getQuery()->getResult();
+    }
+
+    /**
+     * Récupère les disponibilités futures pour l'entité du membre connecté.
+     * Exclut les disponibilités qui ont des meetings confirmés.
+     */
+    public function findFutureAvailabilitiesForUserEntite(User $user): Query
+    {
+        $now = new \DateTimeImmutable('now');
+
+        return $this->getEntityManager()->createQueryBuilder()
+            ->select('a')
+            ->from(Availability::class, 'a')
+            ->leftJoin(Meeting::class, 'm', 'WITH', 'a MEMBER OF m.availabilities AND m.status = :confirmedStatus')
+            ->where('a.entite = :entite')
+            ->andWhere('a.dateStart >= :now')
+            ->andWhere('m.id IS NULL')
+            ->setParameter('entite', $user->getEntite())
+            ->setParameter('now', $now)
+            ->setParameter('confirmedStatus', 'confirmed')
+            ->orderBy('a.dateStart', 'ASC')
+            ->getQuery();
     }
 }

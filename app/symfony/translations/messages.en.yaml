@@ -1,6 +1,207 @@
+# Traductions pour les demandes de démo
+demo_request:
+    email:
+        admin:
+            subject: "New Demo Request"
+    form:
+        success: "Your request has been sent successfully. We will contact you soon."
+        error:
+            empty_phone: "Phone number cannot be empty."
+            invalid_phone: "Phone number is not valid."
+            general: "An error occurred while processing your request. Please try again."
+            gdpr_consent: "You must accept the privacy policy to submit your request."
+
+footer:
+    company_description: "Your complete solution for effective management of your church and religious community."
+    quick_links: "Quick Links"
+    contact_section: "Contact"
+    book_demo: "Book a Demo"
+    legal_infos: "Legal Info"
+    links:
+        home: "Home"
+        about: "About"
+        services: "Services"
+        pricing: "Pricing"
+        contact: "Contact"
+    contact_info:
+        address: "123 Church Street<br>75000 Paris, France"
+        phone: "+33 1 23 45 67 89"
+        email: "contact@churchmanager.fr"
+    demo:
+        description: "Discover how Church Manager can transform your church management."
+        phone_placeholder: "06 07 08 09 10"
+        request_button: "Request"
+        new_request: "Make a new request"
+        gdpr_consent: "I agree that my data will be used to be contacted about a demo."
+    legal:
+        privacy_policy: "Privacy policy"
+        terms_of_use: "Terms of use"
+        legal_notice: "Legal Notice"
+    all_rights_reserved: "All rights reserved."
+    support:
+        title: "Support"
+        faq: "FAQ"
+        contact: "Contact"
+        documentation: "Documentation"
+
 app:
     common: 
         back: "Back"
+        cancel: "Cancel"
+        slogan: "Centralize. Organize. Master it."
+    
+    on: "on"
+    to: "to"
+    of: "of"
+
+    error:
+        invalid_user: "Invalid user."
+        access_denied: "You do not have access to this content."
+
+
+    
+    meeting:
+        title: "Meeting Management"
+        date: "Date"
+        time: "Time"
+        location: "Location"
+        agenda: "Agenda"
+        form:
+            message:
+                reservation_exists: "You already have a reservation for this event."
+                event_full: "This event is full. No places are available."
+                slot_taken: "This slot is already booked."
+
+
+    email_greeting:
+        morning: "Good morning"
+        evening: "Good evening"
+
+
+    reset_password:
+        title: "Password Reset"
+        email_sent_title: "Email Sent"
+        check_inbox: "Check your inbox"
+        email_message: "If an account exists for your email, a password reset link has been sent."
+        link_expire: "This link will expire in"
+        no_email_received: "If you don't receive an email, please check your spam folder or"
+        try_again: "try again"
+        back_to_login: "Back to login page"
+        enter_email: "Enter your email to receive a reset link"
+        email_field: "Email"
+        email_placeholder: "Enter your email address"
+        email_help: "We'll send you a link to reset your password."
+        send_email_button: "Send reset email"
+        create_new_password_title: "Create new password"
+        create_new_password_subtitle: "Choose a secure password"
+        new_password: "New password"
+        new_password_placeholder: "Enter your new password"
+        password_hint: "Your password must be at least 12 characters long."
+        confirm_password: "Confirm password"
+        confirm_password_placeholder: "Confirm your new password"
+        reset_button: "Reset my password"
+        email_subject: "Password Reset Request"
+        email_request_message: "We have received a request to reset the password for your Church Manager account. Please click the button below to get started:"
+        email_reset_button: "Reset my password"
+        email_link_not_working: "Please note that this password reset link will expire in 1 hour. Once expired, a new request will be necessary."
+        email_security_note: "Security note"
+        email_security_message: "If you did not request a password reset, we recommend securing your account by updating your password."
+        email_regards: "Best regards,"
+        email_team: "The team"
+        email_teams_cm: "The Church Manager team"
+        copyright: "All rights reserved."
+        cancel: "Cancel"
+
+    email_activate_count: 
+        subject: "Your account is activated!"
+        message: "Your Church Manager account has been activated by your administrator, you can now log in using the email address and password you provided during registration."
+        login: "I connect"
+        forget: "Forgot your password? Don't worry."
+        solution: "You can securely reset it by clicking «Forgot Password» on the login page"
+        security_note: "Security note"
+        security_message: "The security and confidentiality of your data are our top priority. To protect your account, never share your password. Any disclosure could compromise your account’s security."
+
+
+    registration_validation_link:
+        subject: "Registration successful !"
+        message: "We are pleased to inform you that your registration on Church Manager has been successfully received. Your account has been created and is now awaiting approval by your church administrator."
+        infos: "Your registration information"
+        church: "Church"
+        departement: "Service"
+        fonction: "Fonction"
+        note: "Account activation"
+        bote_message: "For security and confidentiality reasons, your account will only be activated after validation by your church's administrator."
+        note_rappel: "You will be notified as soon as your account is activated and ready to be used."
+        note_guide: "If your account is not activated within 24 hours, please contact the head of your department or your church administration."
+
+    registration_count_user_manual:
+        subject: "Your account has been created!"
+        article: "The church"
+        message: "has created a ChurchManager account for you, our platform dedicated to church management. You can access your member area using your login details below:"
+        login: "I log in"
+        security_note: "Note security"
+        security_message: "For security reasons, it is recommended that you change this password upon your first login from your member area."
+        priority: "The confidentiality and security of your data are our top priority. Please make sure to never share your password."
+        user_name: "Your username"
+        password: "Your password"
+
+    email_booking:
+        subject: "Appointment Request"
+        request_received: "Your appointment request has been successfully recorded for the date of "
+        notification: " It is currently awaiting confirmation. You will receive a notification once it has been approved."
+        detail: "Appointment Details"
+        church: "Church:"
+        address: "Address:"
+        city: "City:"
+        type: "Type:"
+        theme: "Subject:"
+        mode: "Mode"
+        at: "at"
+        sincerely: "Sincerely"
+        teams: "The Team"
+        time: "Appointment Time: "
+        status: "Status"
+        date_time: "Appointment Date: "
+        with: "with "
+        in: "in"
+        not_church: "Church not defined"
+        description: "Description:"
+        participant: "Participant(s): "
+        question: "If you have any questions, feel free to contact your church directly from your Church Manager personal space."
+        note: "Important Note"
+        for: "for"
+        moreInfos: "To view the details of your appointment, access your Church Manager personal space."
+
+    email_bookingAdmin:
+        request_received: "You have received a new appointment request from "
+        notification: "To view the details of this appointment request, access your Church Manager personal space."
+        moreInfos: "Please process appointment requests within a maximum of 24 hours. This ensures better internal organization and shows members that their request is being handled promptly."
+
+    validation_booking: 
+        subject: "Appointment Confirmed!"
+        detail: "Appointment Summary"
+        your_metting: "Good news, your appointment scheduled for"
+        on: "at"
+        with: "with"
+        goal: "has been successfully confirmed."
+        respect: "Please make sure to attend this appointment. If you're unable to, you can cancel it at any time directly from your personal Church Manager account."
+        why: "This helps the team better organize the schedule and allows someone else to take the available time slot."
+        note: "Important Note"
+        after: "After"
+        number: "2 missed or canceled appointments"
+        next: "without justification, it will no longer be possible to book online. Any new request will have to be made directly through your church's administration."
+
+
+    email_invitation_worship:
+        subject: "Special invitation"
+        dear: "Drear"
+        church: "The church"
+        message: "is honored to welcome you as a guest of honor at its exceptional event "
+        details: "Invitation details"
+        guest: "Host"
+        organizer: "Church"
+        lead_pastor: "Lead pastor :"
+        event: "Event"
     alert_modal:
         title: ""
         message: ""
@@ -390,6 +591,9 @@ app:
                 delete: "Delete Donation"
                 show: "View Donation"
                 cancel: "Cancel"
+        
+        actions:
+            create: "Create Donation"
 
 
 
@@ -403,6 +607,18 @@ app:
         title: "Dashboard"
 
     expense:
+        title: "Expense Management"
+        title_list: "Expense List"
+        title_edit: "Edit Expense"
+        table: 
+            note: "Note"
+            amount: "Amount"
+            date: "Date"
+            actions: "Actions"
+        btn:
+            add: "Add Expense"
+            edit: "Edit Expense"
+            delete: "Delete Expense"
         flashMessage:
             withdraw: "Expense recorded successfully"
         error:
@@ -427,7 +643,6 @@ app:
                 max: "The description cannot exceed 255 characters"
             document:
                 invalid: "The document must be a PDF, JPG, or PNG file(not exceed 5MB)"
-
     pdf_print:
         title: "Budget Statement"
         print_date: "Generated on"
@@ -573,6 +788,9 @@ app:
             entite_name: "Entity"
             empty_description: "No description available for this budget."
             back: "Back to budget details"
+            no_description: "No description available for this budget."
+        page: 
+            add : "Add a new budget"
 
     btn:
         new: "New"
@@ -597,6 +815,11 @@ app:
             fonction: "Function"
             entite: "Entity"
             organization: "Organisation"
+            contact: "Contact"
+            payment: "Payment"
+            subscription: "Subscription"
+            waitlist: "Waitlist"
+            email_operator: "Email operator"
     link-register:
         title: "Registration Link Management"
         flash:
@@ -614,6 +837,8 @@ app:
             firstname: "First Name"
             lastname: "Last Name"
             no_members: "No members have used this registration link"
+            loading: "Loading..."
+            close : "Close"
         status:
             label: "Status"
             valid: "Valid"
@@ -644,6 +869,7 @@ app:
         accept: "I agree to the"
         link: "Terms of Service"
         error: "You must agree to the Terms of Service to continue"
+        
     register:
         flash:
             error:
@@ -699,6 +925,8 @@ app:
             title: "Invitations"
         calendar:
             title: "Calendar"
+        availability:
+            title: "Availability Management"
     login:
         title: "Sign in"
         sign_in: "Sign in"
@@ -733,6 +961,8 @@ app:
                 access_denied: "Access denied"
                 no_member_access: "You don't have access to this member"
                 status_update: "An error occurred while updating the status"
+                bad_request: "Bad request"
+                server_error: "Internal server error"
             success:
                 status_updated:
                     enabled: "User has been enabled successfully"
@@ -792,7 +1022,17 @@ app:
             type: "numeric"  # Can be 'numeric' for '03/06/2025' or 'full' for 'March 6, 2025'
             numeric: "m/d/Y"
             full: "F j, Y"
+
     member:
+        upload_picture: 
+            error:
+                no_file: "No file selected"
+                general: "An error occurred while uploading the file"
+            success: "Profile picture uploaded successfully"
+        api:
+            error:
+                not_authenticated: "User not authenticated"
+                no_member_access: "You don't have access to this member"
         show:
             title: "Member Details"
             page_title: "Member Details"
@@ -942,6 +1182,10 @@ app:
                 member_name: "John Doe"
                 joined_ministry: "Joined the Youth Ministry"
                 today: "Today"
+            tabs: 
+                list: "Member List"
+                add: "Add Member"
+                links: "Registration Links"
         modal: 
             delete_confirmation: "Delete Confirmation"
             delete_confirmation_message: "Are you sure you want to delete '%name%' from the member list? "
@@ -977,7 +1221,7 @@ app:
             default: "Select an option"
     navbar:
         home: "Home"
-        about: "Our Church"
+        about: "Who we are ?"
         masses: "Masses"
         events: "Our Events"
         contact: "Contact"
@@ -985,6 +1229,7 @@ app:
         logout: "Sign out"
         dashboard: "Dashboard"
         account: "Profile"
+        pricing: "Pricing"
     group_member:
         title: "Group Management"
         title_edit: "Edit Group Member"
@@ -1039,6 +1284,7 @@ app:
             title: "Groups"
             table_header:
                 member: "Member List"
+            # Statistics are defined further down in the file
             upload_picture:
                 success: "Member picture uploaded successfully"
                 error: "Error uploading member picture"
@@ -1096,6 +1342,72 @@ app:
                 detail_message: "This action will remove the member from this group but will not delete their account."
                 confirm: "Remove"
                 cancel: "Cancel"
+availability:
+    form:
+        label: 
+            date_start: "Start Date"
+            date_end: "End Date"
+            max_meeting: "Number of places"
+            color: "Color"
+            last_name: "Last Name"
+            first_name: "First Name"
+            full_name: "Full name"
+            email: "Email"
+            description: "Description"
+            created: "Create"
+            gender: "Gender"
+            phone: "Phone"
+            people: "Number of People"
+            mode: "Mode"
+            type: "Type"
+            subject: "Subject"
+        button: 
+            cancel: "Cancel"
+            save: "Save"
+        placeholder: 
+            last_name: "Doe"
+            first_name: "John"
+            full_name: "Full name"
+            email: "example@gmail.com"
+            phone: "+1 123 456 7890"
+            subject: "Couple Counseling"
+            description: "Enter your description here..."
+            people: "5"
+            color: "Choose a color"
+            date_start: "Start Date"
+            date_end: "End Date"
+    tab_component: 
+    title_list: "Availabilities"
+    title_add: "Add Availability"
+    title_manager: "Manage Availabilities"
+
+    availability_list: 
+        title: "Availability List"
+        name: "Name"
+        date: "Date"
+        meeting_number: "Number of Slots"
+        add: "Add"
+    availability_filter: 
+        title: "Filter Availabilities"
+        status: "Status"
+        filter_by: "Sort by"
+        period: "Period"
+        reset: "Reset"
+        all: "All"
+        past: "Past"
+        future: "Upcoming"
+        active: "Active"
+        name_asc: "Name (A-Z)"
+        name_desc: "Name (Z-A)"
+        search: "Search"
+        older: "Older"
+        most_recent: "Most Recent"
+        croissant: "Ascending Order"
+        decreasing: "Descending Order"
+    availability_new:
+        title_add: "Add Availability"
+        button_label: "Create"
+
 
 form:
     gender:
@@ -1177,6 +1489,7 @@ form:
         type:
             type_invite: "Invitation"
             type_speaker: "Speaker"
+            type_leader: "Leader"
 worship:
     index:
         title: "Liste des cultes"
@@ -1192,43 +1505,167 @@ operation:
         online: "Online payment"
         bank_transfert: "Bank transfer"
 
-# Months
-month:
-  january:
-    full: January
-    short: Jan
-  february:
-    full: February
-    short: Feb
-  march:
-    full: March
-    short: Mar
-  april:
-    full: April
-    short: Apr
-  may:
-    full: May
-    short: May
-  june:
-    full: June
-    short: Jun
-  july:
-    full: July
-    short: Jul
-  august:
-    full: August
-    short: Aug
-  september:
-    full: September
-    short: Sep
-  october:
-    full: October
-    short: Oct
-  november:
-    full: November
-    short: Nov
-  december:
-    full: December
-    short: Dec
 legal:
     footer_text: "All rights reserved."
+
+tags:
+    default: "Default"
+    priere: "Prayer"
+    jeune: "Fasting"
+    reunion: "Meeting"
+    formation: "Training"
+    sortie: "Outing"
+    voyage: "Travel"
+    conference: "Conference"
+    fete: "Celebration"
+    anniversaire: "Birthday"
+    mariage: "Wedding"
+    deces: "Death"
+    naissance: "Birth"
+    bapteme: "Baptism"
+    premier-communion: "First Communion"
+    confirmation: "Confirmation"
+    ordination: "Ordination"
+    profesion-religieuse: "Religious Profession"
+    reconciliation: "Reconciliation"
+    malade: "Visiting the Sick"
+    deuil: "Mourning"
+    remerciement: "Thanksgiving"
+    pardon: "Forgiveness"
+
+# Translations for months
+months:
+    january: "January"
+    february: "February"
+    march: "March"
+    april: "April"
+    may: "May"
+    june: "June"
+    july: "July"
+    august: "August"
+    september: "September"
+    october: "October"
+    november: "November"
+    december: "December"
+
+# Translations for charts
+charts:
+    member_growth: "Member Growth"
+    gender:
+        men: "Men"
+        women: "Women"
+
+seo:
+    meta:
+        title: "Church Manager - Complete Church Management Software"
+        description: "Church Manager - Complete solution for your church management. Simplify member management, events, donations, worship services and finances with our intuitive platform."
+        keywords: "church management, church software, church management system, member management, donation management, worship management, church events, church administration"
+        author: "Church Manager"
+        og:
+            title: "Church Manager - Complete Church Management Software"
+            description: "Simplify your church management with Church Manager. A complete solution for managing members, events, donations and more."
+            type: "website"
+        twitter:
+            card: "summary_large_image"
+
+
+profil:
+    error:
+        user_not_authenticated: "User not authenticated"
+        user_not_connected: "User not connected"
+        user_not_found: "User not found"
+        no_access_to_reservations: "You do not have access to this user's reservations"
+        loading_reservations_error: "An error occurred while loading your reservations"
+        cancel_reservation_unauthorized: "You are not authorized to cancel this reservation"
+        no_access_to_reservation: "You do not have access to this reservation"
+        invalid_csrf_token: "Invalid CSRF token"
+        cannot_cancel_reservation: "This reservation cannot be cancelled"
+        password_update_error: "An error occurred while updating the password"
+        account_deletion_error: "An error occurred while deleting the account"
+        profile_update_error: "An error occurred while updating the profile"
+        general_error: "An error occurred"
+        no_access_to_event: "You are not authorized to view this event"
+        event_not_found: "Event not found or you do not have the necessary permissions"
+        worship_not_found: "The requested worship service does not exist"
+        no_access_to_worship: "You do not have access to this worship service"
+        no_availabilities_for_responsible: "No availabilities found for this responsible person"
+    success:
+        reservation_cancelled: "Your reservation has been cancelled successfully"
+        password_updated: "Password updated successfully"
+        profile_updated: "Your profile has been updated successfully"
+        picture_updated: "Profile picture updated successfully"
+
+
+label:
+    type:
+        mariage: "Marriage"
+        spirituel: "Spiritual"
+        confession: "Confession"
+        temoignage: "Testimony"
+        dons: "Donations"
+        personnel: "Personal"
+        familiale: "Family"
+        couple: "Couple"
+    
+    mode: 
+        telephone: "Phone"
+        presentiel: "In-person"
+        visio: "Video Conference"
+# Translations for email template waitlist_confirmation.html.twig
+
+waitlist: 
+  welcom: "Welcome to the waitlist of"
+  church_manager: "Church Manager"
+  welcom_to: "Welcome to"
+  for_you: "for you"
+  slogan: "Simplify your church management. Centralize. Organize. Master it."
+  thank: "Thank you for signing up"
+  joint: "! You have officially joined the"
+  list: "waitlist"
+  testing: "to test it exclusively before launch"
+  coming_benefits_title: "What’s coming your way"
+  early_demo: "Early access to the interactive demo"
+  feedback: "Opportunity to share your feedback with us"
+  offer: "1 free month on the plan of your choice"
+  avantages: "Your exclusive benefits"
+  essai: "30-day free trial"
+  premium: "with all premium features"
+  support: "Personalized support"
+  setup: "for onboarding and setup"
+  discount: "On your subscription for the first year"
+  discount_percent: "-20%"
+  demo_soon: "very soon for a personalized demo"
+  team_contact: "Our team will contact you"
+  see_offers: "See all our plans"
+  see_you: "See you very soon,"
+  team: "The team"
+
+  contact: 
+    title: "New Contact Request"
+    sub_title: "New Message"
+    message: "We are carefully reviewing your request."
+    message_reason_received: "We have received your message regarding the following reason:"
+    thank_contact: "Thank you for contacting us."
+    team_response_time: "Our team will review your request and get back to you as soon as possible, usually within 24 business hours."
+    features_title: "In the meantime"
+    features_info: "If you'd like to explore our features, feel free to visit our website or check out our documentation. You can also reach us via our social media channels below and stay informed of our latest updates."
+    go_site: "Visit the Website"
+    new_contact_request: "A new contact request has been submitted via the website's contact form."
+    new_messge: "New Message!"
+    you_receive: "You have received a new message"
+    request: "Request Details"
+    service: "Service"
+    phone: "Phone"
+    message_title: "Message"
+    email: "Email"
+    name: "Name"
+    receive: "Message successfully received!"
+    content: "We have received your message regarding the following reason:"
+
+  admin: 
+    title: "New waitlist registration"
+    good_news: "Good news"
+    waitlist_news: "A new person has joined the waitlist for"
+    details: "Registrant’s details"
+    message: "You can contact this person to offer them a personalized demonstration"
+

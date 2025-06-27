@@ -1,0 +1,74 @@
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% block content_title 'Envoyer un e-mail personnalisé' %}
+
+{% block main %}
+    {% for label, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="alert alert-{{ label }}">{{ message }}</div>
+        {% endfor %}
+    {% endfor %}
+
+    {% if lead is defined and lead %}
+        <div class="card mb-4 shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <strong>Destinataire</strong>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled mb-0">
+                    {% if attribute(lead, 'firstName') is defined %}
+                        <li><strong>Nom :</strong> {{ lead.lastName|default('') }} {{ lead.firstName|default('') }}</li>
+                    {% endif %}
+
+                    {% if attribute(lead, 'email') is defined %}
+                        <li><strong>Email :</strong>
+                            <a href="mailto:{{ lead.email }}">{{ lead.email }}</a>
+                        </li>
+                    {% endif %}
+
+                    {% if attribute(lead, 'number') is defined %}
+                        <li><strong>Téléphone :</strong> {{ lead.number ?: 'Non renseigné' }}</li>
+                    {% endif %}
+
+                    {% if attribute(lead, 'serviceType') is defined %}
+                        <li><strong>Service :</strong> {{ lead.serviceType|replace({_: ' '})|capitalize }}</li>
+                    {% endif %}
+
+                    {% if attribute(lead, 'privacyAccepted') is defined %}
+                        <li><strong>RGPD accepté :</strong>
+                            {% if lead.privacyAccepted %} ✅ Oui {% else %} ❌ Non {% endif %}
+                        </li>
+                    {% endif %}
+
+                    {% if attribute(lead, 'message') is defined %}
+                        <li><strong>Message :</strong><br>
+                            <div class="mt-1 border p-2 bg-light rounded">
+                                {{ lead.message|raw }}
+                            </div>
+                        </li>
+                    {% endif %}
+
+                    {% if attribute(lead, 'createdAt') is defined %}
+                        <li><strong>Créé le :</strong> {{ lead.createdAt|date('d/m/Y H:i') }}</li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    {% else %}
+        <div class="alert alert-warning">Aucun destinataire sélectionné.</div>
+    {% endif %}
+
+    <form method="post">
+        <div class="mb-3">
+            <label for="template" class="form-label">Modèle d’e-mail</label>
+            <select name="template" id="template" class="form-select" required>
+                <option value="">-- Choisir un modèle --</option>
+                {% for template in templates %}
+                    <option value="{{ template.id }}">{{ template.subject|default('Sans objet') }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <button class="btn btn-primary">📤 Envoyer l’e-mail</button>
+    </form>
+{% endblock %}

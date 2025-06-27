@@ -1,0 +1,226 @@
+pricing:
+  title: "Pricing - Church Manager"
+  
+  # Hero section
+  hero:
+    badge: "Transparent Pricing"
+    title:
+      first: "Plans tailored for"
+      highlight: "every church"
+    subtitle: "Choose the plan that best fits your community's needs, with no hidden fees or binding commitments."
+    scroll_button: "Coming soon"
+  
+  # Toggle section
+  toggle:
+    monthly: "Monthly"
+    yearly: "Annual"
+    discount: "-20%"
+  
+  # Plans section
+  plans:
+    period:
+      monthly: "/month"
+      yearly: "/month (Annual)"
+    button: "Get Started"
+    popular: "Popular"
+    period_text: "/month"
+    
+    essential:
+      name: "Essential"
+      description: "Ideal for small churches starting their digital transformation"
+      features:
+        members: "Up to 100 members"
+        management: "Member management"
+        calendar: "Event calendar"
+        reports: "Basic reports"
+        support: "Email support"
+    
+    pro:
+      name: "Pro"
+      description: "For growing churches with more advanced needs"
+      features:
+        members: "Up to 500 members"
+        essential: "All Essential features"
+        financial: "Advanced financial management"
+        mobile: "Mobile app"
+        support: "Priority support"
+    
+    enterprise:
+      name: "Enterprise"
+      description: "Complete solution for large churches and multi-sites"
+      features:
+        members: "Unlimited members"
+        pro: "All Pro features"
+        multisites: "Multi-sites"
+        api: "Custom API"
+        support: "24/7 Support"
+  
+  # Features section
+  features:
+    title: "A complete suite of tools for your church"
+    subtitle: "All our plans include these essential features specifically designed for the needs of religious communities."
+    
+    members:
+      title: "Member Management"
+      description: "Centralize all your community information in a secure and easy-to-use database."
+      features:
+        profiles: "Detailed profiles with contact information and history"
+        search: "Advanced search and custom filters"
+        attendance: "Attendance and engagement tracking"
+        roles: "Role and responsibility management"
+        import: "Data import/export"
+        list:
+          profiles: "Detailed profiles with contact information and history"
+          search: "Advanced search and custom filters"
+          attendance: "Attendance and engagement tracking"
+          roles: "Role and responsibility management"
+          import: "Data import/export"
+    
+    groups:
+      title: "Groups & Ministries"
+      description: "Organize your church into groups and ministries for better coordination and effective monitoring."
+      features:
+        creation: "Custom group creation"
+        assignment: "Leader and member assignment"
+        communication: "Internal group communication"
+        planning: "Specific activity planning"
+        reports: "Ministry activity reports"
+        list:
+          creation: "Custom group creation"
+          assignment: "Leader and member assignment"
+          communication: "Internal group communication"
+          planning: "Specific activity planning"
+          reports: "Ministry activity reports"
+    
+    budget:
+      title: "Financial Management"
+      description: "Manage your church finances with transparency and efficiency using our comprehensive budgeting tools."
+      features:
+        tracking: "Income and expense tracking"
+        categorization: "Transaction categorization"
+        reports: "Financial report generation"
+        budgeting: "Ministry budget management"
+        archiving: "Receipt archiving"
+        list:
+          tracking: "Income and expense tracking"
+          categorization: "Transaction categorization"
+          reports: "Financial report generation"
+          budgeting: "Ministry budget management"
+          archiving: "Receipt archiving"
+    
+    worship:
+      title: "Worship Organization"
+      description: "Plan and organize your religious services in a structured way for an optimal spiritual experience."
+      features:
+        scheduling: "Service and worship scheduling"
+        assignments: "Participant and role assignments"
+        songs: "Song and reading management"
+        attendance: "Attendance tracking"
+        sermons: "Sermon archiving"
+        list:
+          scheduling: "Service and worship scheduling"
+          assignments: "Participant and role assignments"
+          songs: "Song and reading management"
+          attendance: "Attendance tracking"
+          sermons: "Sermon archiving"
+    
+    donations:
+      title: "Donation Tracking"
+      description: "Record and track your community's contributions with accuracy and confidentiality."
+      features:
+        recording: "Individual donation recording"
+        categorization: "Categorization by type and destination"
+        receipts: "Tax receipt generation"
+        statistics: "Statistics and trends"
+        privacy: "Sensitive data confidentiality"
+        list:
+          recording: "Individual donation recording"
+          categorization: "Categorization by type and destination"
+          receipts: "Tax receipt generation"
+          statistics: "Statistics and trends"
+          privacy: "Sensitive data confidentiality"
+    
+    invites:
+      title: "Invitations & Welcome"
+      description: "Facilitate the integration of newcomers and efficiently manage the invitation process."
+      features:
+        tracking: "Invitation creation and tracking"
+        forms: "Customizable welcome forms"
+        process: "Structured integration process"
+        visitors: "Visitor and contact tracking"
+        growth: "Growth statistics"
+        list:
+          tracking: "Invitation creation and tracking"
+          forms: "Customizable welcome forms"
+          process: "Structured integration process"
+          visitors: "Visitor and contact tracking"
+          growth: "Growth statistics"
+    
+    calendar:
+      title: "Calendar & Availability"
+      description: "Coordinate events and manage the availability of your church members and resources."
+      features:
+        shared: "Shared event calendar"
+        availability: "Volunteer availability management"
+        rooms: "Room and resource booking"
+        notifications: "Automatic notifications and reminders"
+        sync: "Synchronization with external calendars"
+        list:
+          shared: "Shared event calendar"
+          availability: "Volunteer availability management"
+          rooms: "Room and resource booking"
+          notifications: "Automatic notifications and reminders"
+          sync: "Synchronization with external calendars"
+    
+    meetings:
+      title: "Meeting Management"
+      description: "Efficiently plan and organize meetings for your pastoral team and various committees."
+      features:
+        scheduling: "Meeting scheduling"
+        agenda: "Agenda management"
+        participants: "Participant tracking"
+        minutes: "Minutes archiving"
+        decisions: "Decision and action tracking"
+        list:
+          scheduling: "Meeting scheduling"
+          agenda: "Agenda management"
+          participants: "Participant tracking"
+          minutes: "Minutes archiving"
+          decisions: "Decision and action tracking"
+  
+  # FAQ section
+  faq:
+    title: "Frequently Asked Questions"
+    subtitle: "Have questions? We have answers."
+    featurs:
+      question: "What exactly does "
+      answer: "centralize the management of your church in a single smart tool. You can manage your members with automatic sorting by department, organize your services, track your budgets and expenses (with assigned managers), schedule online appointments with pastors, send automated notifications, and use an integrated interactive calendar. Each member has a personal space with targeted access to their department. Simple, structured, and designed for the real needs of churches."
+    data:
+      question: "Who can see our data?"
+      answer: "Only your church has access to its own data, which is encrypted and secured. No other organization or external person can access it. Inside your church, each user only sees what their role allows. Sensitive data (such as budgets or finances) is reserved for administrators. Members only access their profile, programs, and items that concern them directly."
+    tool:
+      question: "Is the tool suitable for churches of all sizes?"
+      answer: "Yes. Whether your church has 50 members or more than 5000, "
+      answer_end: "adapts to your structure. Our features are designed to remain simple, efficient, and scalable, regardless of your congregation’s size. Our subscription plans are tailored to fit all types of churches — details on our different subscription options will be revealed very soon."
+    demo:
+      question: "How can I access the demo?"
+      answer: "Simply register via the form on our website by leaving your email address. The demo is 100% free and available on request. Once registered, our team will contact you to schedule a personalized demonstration with dedicated support."
+    contact:
+      question: "How to contact the team in case of issues?"
+      answer: "For now, our team is very responsive by email at: "
+      answer_end: "You can also reach us through our social media channels, where we are very active as well. Very soon, a French phone number and an official postal address will be available to provide you with even more ways to contact us."
+    vision:
+      question: "What is your vision?"
+      answer: "Our ambition is to create a comprehensive and integrated tool, like Google or Microsoft, but specially designed for churches. An ecosystem of software communicating with each other to simplify church management, with future integration of artificial intelligence and many innovative features. After the first version, we aim to revolutionize how churches operate by digitizing and automating their administrative management internationally, while remaining accessible, flexible, and attentive to community needs."
+    church:
+      question: "Can churches with multiple branches communicate with each other?"
+      answer: "Yes, in an upcoming update, the main church will be able to connect its sub-churches directly through its dashboard. With one click, it will have access to the activities and data of its branches, according to access rights defined by each church. This feature, along with many others, will be gradually rolled out to facilitate multi-site management."
+
+  
+  # CTA section
+  cta:
+    title: "Ready to transform your church management?"
+    subtitle: "Join over 500 churches already using Church Manager to simplify their administration."
+    button:
+      trial: 30-day free trial"
+      contact: "Contact us"

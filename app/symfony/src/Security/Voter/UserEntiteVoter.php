@@ -14,6 +14,38 @@ final class UserEntiteVoter extends Voter
 {
     public const VIEW = 'VIEW_ENTITE';
     public const EDIT = 'EDIT_ENTITE';
+    private const ACCESS_ROLES = [
+        'ROLE_USER',
+        'ROLE_MEMBER',
+        'ROLE_COLLABORATEUR',
+        'ROLE_MANAGER',
+        'ROLE_ADMIN_FINANCE',
+        'ROLE_LOUANGE_ADORATION',
+        'ROLE_PROTOCOLE',
+        'ROLE_INTEGRATION',
+        'ROLE_MULTIMEDIA',
+        'ROLE_ENTRETIEN',
+        'ROLE_SANTE',
+        'ROLE_AIDE_SOCIALE',
+        'ROLE_FEMMES',
+        'ROLE_HOMMES',
+        'ROLE_EVANGELISATION',
+        'ROLE_JEUNESSE',
+        'ROLE_EDUCATION_CHRETIENNE',
+        'ROLE_INTERCESSION',
+        'ROLE_ARTS_CULTURE',
+        'ROLE_SECURITE',
+        'ROLE_COMMUNICATION',
+        'ROLE_JURIDIQUE',
+        'ROLE_RESPONSABLE',
+        'ROLE_TRADUCTION',
+        'ROLE_ENFANTS',
+        'ROLE_INFORMATIQUE',
+        'ROLE_SENIORS',
+        'ROLE_PASTORAL',
+        'ROLE_LEADERSHIP',
+        'ROLE_MEMBRE',
+    ];
 
     /** @var array<string> */
     protected array $attributes = [
@@ -48,12 +80,16 @@ final class UserEntiteVoter extends Voter
 
     private function canView(User $user): bool
     {
-        if (in_array('ROLE_ADMIN', $user->getRoles()) || in_array('ROLE_SUPER_ADMIN', $user->getRoles())) {
+        $roles = $user->getRoles();
+
+        if (in_array('ROLE_ADMIN', $roles) || in_array('ROLE_SUPER_ADMIN', $roles)) {
             return true;
         }
 
-        if ($user->getEntite() instanceof Entite && in_array('ROLE_USER', $user->getRoles())) {
-            return true;
+        if ($user->getEntite() instanceof Entite) {
+            $matchingRoles = array_intersect($roles, self::ACCESS_ROLES);
+
+            return !empty($matchingRoles);
         }
 
         return false;

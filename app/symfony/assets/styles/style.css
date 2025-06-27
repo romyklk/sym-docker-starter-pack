@@ -15998,7 +15998,7 @@ label {
 
 .app-brand .brand-name {
   color: #ffffff;
-  font-size: 1.25rem;
+  font-size: .8rem;
   margin-left: 0.31rem;
 }
 
@@ -20336,22 +20336,6 @@ html[dir=rtl] .sidebar li>a .caret:before {
 }
 
 /*===== FOOTER =====*/
-.copyright {
-  padding-left: 1rem;
-  padding-right: 1rem;
-  padding-top: 1rem;
-  padding-bottom: 1rem;
-}
-
-@media (min-width: 992px) {
-  .copyright {
-    padding-left: 1.875rem;
-    padding-right: 1.875rem;
-  }
-}
-
-.copyright p {
-  font-weight: 500;
-}
+/* Copyright styles moved to footer.css for better organization */
 
 /*# sourceMappingURL=style.css.map */

@@ -55,8 +55,8 @@ class Meeting
     #[ORM\Column]
     private ?int $numberOfPeople = null;
 
-    #[ORM\Column(length: 255, nullable: true, enumType: MeetingStatusEnum::class, options: ['default' => 'in_progress'])]
-    private ?MeetingStatusEnum $status = MeetingStatusEnum::IN_PROGRESS;
+    #[ORM\Column(length: 255, nullable: true, enumType: MeetingStatusEnum::class, options: ['default' => 'pending'])]
+    private ?MeetingStatusEnum $status = MeetingStatusEnum::PENDING;
 
     #[ORM\Column(length: 255, nullable: true, enumType: MeetingModeEnum::class, options: ['default' => 'presentiel'])]
     private ?MeetingModeEnum $mode = MeetingModeEnum::PRESENTIEL;
@@ -67,7 +67,10 @@ class Meeting
     /**
      * @var Collection<int, Availability>
      */
-    #[ORM\OneToMany(targetEntity: Availability::class, mappedBy: 'meeting')]
+    #[ORM\ManyToMany(targetEntity: Availability::class)]
+    #[ORM\JoinTable(name: 'meeting_availability')]
+    #[ORM\JoinColumn(name: 'meeting_id', referencedColumnName: 'id')]
+    #[ORM\InverseJoinColumn(name: 'availability_id', referencedColumnName: 'id')]
     private Collection $availabilities;
 
     public function __construct()
@@ -253,7 +256,6 @@ class Meeting
     {
         if (!$this->availabilities->contains($availability)) {
             $this->availabilities->add($availability);
-            $availability->setMeeting($this);
         }
 
         return $this;
@@ -261,12 +263,7 @@ class Meeting
 
     public function removeAvailability(Availability $availability): static
     {
-        if ($this->availabilities->removeElement($availability)) {
-            // set the owning side to null (unless already changed)
-            if ($availability->getMeeting() === $this) {
-                $availability->setMeeting(null);
-            }
-        }
+        $this->availabilities->removeElement($availability);
 
         return $this;
     }

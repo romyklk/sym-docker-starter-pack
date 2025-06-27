@@ -817,11 +817,12 @@
 
 .worship-form-section-content {
     padding: 1.5rem;
-    transition: max-height 0.6s cubic-bezier(0.33, 1, 0.68, 1), 
-                opacity 0.5s cubic-bezier(0.33, 1, 0.68, 1), 
-                transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), 
-                padding 0.4s ease;
-    max-height: 2000px; /* Adjust based on your content */
+    transition: max-height 0.6s cubic-bezier(0.33, 1, 0.68, 1),
+        opacity 0.5s cubic-bezier(0.33, 1, 0.68, 1),
+        transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+        padding 0.4s ease;
+    max-height: 2000px;
+    /* Adjust based on your content */
     opacity: 1;
     transform: translateY(0) scale(1);
     overflow: hidden;
@@ -835,9 +836,11 @@
         transform: translateY(20px);
         filter: blur(3px);
     }
+
     30% {
         filter: blur(1px);
     }
+
     100% {
         opacity: 1;
         transform: translateY(0);
@@ -2134,98 +2137,271 @@ textarea.form-control {
     }
 }
 
-/* Styles pour les boutons mobiles */
-.worship-popover__actions-mobile {
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    width: 100%;
-    padding: var(--worship-spacing-md) 0;
-    border-top: 1px solid rgba(0, 0, 0, 0.05);
-    background-color: #f8f9fa;
+/* === DESIGN RESPONSIVE AVEC GRID === */
+
+/* Section des actions */
+.worship-popover__actions-section {
+    padding: 1.5rem;
+    background: #f8f9fa;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
 }
 
-.worship-popover__btn-mobile {
+/* Grille responsive des actions */
+.worship-popover__actions-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.75rem;
+    max-width: 100%;
+}
+
+/* Boutons d'action épurés */
+.worship-popover__action-btn {
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    transition: var(--worship-transition);
+    padding: 1rem;
+    min-height: 75px;
+    background: white;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+    text-decoration: none;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    color: #64748b;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.worship-popover__action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    border-color: rgba(0, 0, 0, 0.12);
     text-decoration: none;
 }
 
-.worship-popover__btn-mobile i {
-    font-size: var(--worship-icon-size-md);
-    color: white;
-}
-
-.worship-popover__btn-mobile:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-}
-
-/* Couleurs des boutons mobiles */
-.worship-popover__btn-mobile.worship-popover__btn--edit {
-    background: var(--worship-gradient-secondary);
-}
-
-.worship-popover__btn-mobile.worship-popover__btn--members {
-    background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%);
-}
-
-.worship-popover__btn-mobile.worship-popover__btn--donation {
-    background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
-}
-
-.worship-popover__btn-mobile.worship-popover__btn--invite {
-    background: linear-gradient(135deg, #00bcd4 0%, #0097a7 100%);
-}
-
-/* Boutons du popover */
-.worship-popover__btn {
+/* Icône du bouton */
+.worship-popover__btn-icon {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: var(--worship-spacing-xs);
-    padding: var(--worship-spacing-sm) var(--worship-spacing-md);
-    border-radius: var(--worship-border-radius-md);
-    font-size: var(--worship-font-size-sm);
-    font-weight: 600;
-    transition: var(--worship-transition);
-    text-decoration: none;
-    min-width: 120px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+    transition: all 0.25s ease;
+}
+
+.worship-popover__btn-icon i {
+    font-size: 14px;
+    transition: all 0.25s ease;
+}
+
+/* Texte du bouton */
+.worship-popover__btn-text {
+    font-size: 11px;
+    font-weight: 500;
     text-align: center;
+    line-height: 1.2;
+    transition: all 0.25s ease;
 }
 
-.worship-popover__btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
-    text-decoration: none;
+/* === COULEURS SPÉCIFIQUES === */
+
+/* Bouton Membres */
+.worship-popover__btn--members .worship-popover__btn-icon {
+    background: rgba(76, 175, 80, 0.1);
+    color: #4caf50;
 }
 
-.worship-popover__btn--edit {
-    background: var(--worship-gradient-secondary);
-    color: white;
+.worship-popover__btn--members:hover {
+    color: #4caf50;
+    border-color: rgba(76, 175, 80, 0.2);
 }
 
-.worship-popover__btn--members {
-    background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%);
-    color: white;
+.worship-popover__btn--members:hover .worship-popover__btn-icon {
+    background: rgba(76, 175, 80, 0.15);
+    transform: scale(1.1);
 }
 
-.worship-popover__btn--donation {
-    background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
-    color: white;
+/* Bouton Donation */
+.worship-popover__btn--donation .worship-popover__btn-icon {
+    background: rgba(255, 152, 0, 0.1);
+    color: #ff9800;
 }
 
-.worship-popover__btn--invite {
-    background: linear-gradient(135deg, #00bcd4 0%, #0097a7 100%);
-    color: white;
+.worship-popover__btn--donation:hover {
+    color: #ff9800;
+    border-color: rgba(255, 152, 0, 0.2);
 }
+
+.worship-popover__btn--donation:hover .worship-popover__btn-icon {
+    background: rgba(255, 152, 0, 0.15);
+    transform: scale(1.1);
+}
+
+/* Bouton Duplication */
+.worship-popover__btn--duplicate .worship-popover__btn-icon {
+    background: rgba(156, 39, 176, 0.1);
+    color: #9c27b0;
+}
+
+.worship-popover__btn--duplicate:hover {
+    color: #9c27b0;
+    border-color: rgba(156, 39, 176, 0.2);
+}
+
+.worship-popover__btn--duplicate:hover .worship-popover__btn-icon {
+    background: rgba(156, 39, 176, 0.15);
+    transform: scale(1.1);
+}
+
+/* Bouton Édition */
+.worship-popover__btn--edit .worship-popover__btn-icon {
+    background: rgba(63, 81, 181, 0.1);
+    color: #3f51b5;
+}
+
+.worship-popover__btn--edit:hover {
+    color: #3f51b5;
+    border-color: rgba(63, 81, 181, 0.2);
+}
+
+.worship-popover__btn--edit:hover .worship-popover__btn-icon {
+    background: rgba(63, 81, 181, 0.15);
+    transform: scale(1.1);
+}
+
+/* Bouton Invitation */
+.worship-popover__btn--invite .worship-popover__btn-icon {
+    background: rgba(0, 188, 212, 0.1);
+    color: #00bcd4;
+}
+
+.worship-popover__btn--invite:hover {
+    color: #00bcd4;
+    border-color: rgba(0, 188, 212, 0.2);
+}
+
+.worship-popover__btn--invite:hover .worship-popover__btn-icon {
+    background: rgba(0, 188, 212, 0.15);
+    transform: scale(1.1);
+}
+
+/* === RESPONSIVE BREAKPOINTS === */
+
+/* Large desktop (5 boutons sur une ligne) */
+@media (min-width: 992px) {
+    .worship-popover__actions-grid {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 1rem;
+    }
+}
+
+/* Desktop (5 boutons sur une ligne, mais plus compacts) */
+@media (max-width: 991.98px) and (min-width: 768px) {
+    .worship-popover__actions-grid {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 0.5rem;
+    }
+
+    .worship-popover__action-btn {
+        padding: 0.75rem;
+        min-height: 70px;
+    }
+
+    .worship-popover__btn-text {
+        font-size: 10px;
+    }
+}
+
+/* Tablet (3 boutons puis 2 boutons) */
+@media (max-width: 767.98px) and (min-width: 576px) {
+    .worship-popover__actions-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.75rem;
+    }
+
+    .worship-popover__action-btn:nth-child(4),
+    .worship-popover__action-btn:nth-child(5) {
+        grid-column: span 1;
+    }
+
+    /* Centrer les 2 derniers boutons */
+    .worship-popover__action-btn:nth-child(4) {
+        grid-column: 1 / span 1;
+        margin-left: auto;
+        margin-right: 0.375rem;
+    }
+
+    .worship-popover__action-btn:nth-child(5) {
+        grid-column: 3 / span 1;
+        margin-right: auto;
+        margin-left: 0.375rem;
+    }
+
+    .worship-popover__action-btn {
+        min-height: 65px;
+        padding: 0.75rem;
+    }
+}
+
+/* Mobile (2 boutons par ligne) */
+@media (max-width: 575.98px) {
+    .worship-popover__actions-section {
+        padding: 1rem;
+    }
+
+    .worship-popover__actions-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.5rem;
+    }
+
+    /* Le 5ème bouton occupe les 2 colonnes et est centré */
+    .worship-popover__action-btn:nth-child(5) {
+        grid-column: 1 / -1;
+        max-width: 50%;
+        margin: 0 auto;
+    }
+
+    .worship-popover__action-btn {
+        min-height: 60px;
+        padding: 0.5rem;
+    }
+
+    .worship-popover__btn-icon {
+        width: 24px;
+        height: 24px;
+        margin-bottom: 0.25rem;
+    }
+
+    .worship-popover__btn-icon i {
+        font-size: 12px;
+    }
+
+    .worship-popover__btn-text {
+        font-size: 9px;
+    }
+}
+
+/* Très petit mobile (1 bouton par ligne) */
+@media (max-width: 320px) {
+    .worship-popover__actions-grid {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+
+    .worship-popover__action-btn:nth-child(5) {
+        grid-column: 1;
+        max-width: 100%;
+    }
+
+    .worship-popover__action-btn {
+        min-height: 55px;
+    }
+}
+
+/* === FIN DESIGN RESPONSIVE === */
 
 /* Responsive */
 @media(max-width: 768px) {

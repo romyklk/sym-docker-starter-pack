@@ -1,0 +1,67 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'app.reset_password.title'|trans }}{% endblock %}
+
+{% block body %}
+<div class="container-fluid px-4 py-5 d-flex align-items-center justify-content-center min-vh-100">
+    <div class="row justify-content-center w-100">
+        <div class="col-12 col-md-8 col-lg-8">
+            <div class="login__card">
+                <div class="login__card-header text-center">
+                    <h2 class="mb-0 text-white">{{ 'app.reset_password.title'|trans }}</h2>
+                    <p class="text-white mt-2 mb-0">{{ 'app.reset_password.enter_email'|trans }}</p>
+                </div>
+
+                <div class="card-body p-4 p-lg-5" data-turbo="false">
+                    {% for flash_error in app.flashes('reset_password_error') %}
+                    <div class="alert alert-danger mb-4">
+                        <i class="fas fa-exclamation-circle me-2"></i>
+                        {{ flash_error }}
+                    </div>
+                    {% endfor %}
+
+                    {{ form_start(requestForm) }}
+                    <div class="row g-4">
+                        <div class="col-12">
+                            <div class="form-group">
+                                {{ form_label(requestForm.email, 'app.reset_password.email_field'|trans, {label_attr:
+                                {class: 'login__form-label'}}) }}
+                                <div class="login__input-group">
+                                    <div class="login__icon-container">
+                                        <i class="fas fa-envelope icon-default"></i>
+                                        <i class="fas fa-envelope-open icon-focus"></i>
+                                    </div>
+                                    {{ form_widget(requestForm.email, {
+                                    attr: {
+                                    class: 'login__form-control',
+                                    placeholder: 'app.reset_password.email_placeholder'|trans,
+                                    autocomplete: 'email',
+                                    },
+                                    }) }}
+                                </div>
+                                <small class="form-text text-muted mt-2">
+                                    {{ 'app.reset_password.email_help'|trans }}
+                                </small>
+                            </div>
+                        </div>
+
+                        <div class="col-12 mt-4">
+                            <button type="submit" class="login__btn">
+                                <span>{{ 'app.reset_password.send_email_button'|trans }}</span>
+                            </button>
+                        </div>
+
+                        <div class="col-12 mt-3">
+                            <p class="text-center mb-0">
+                                <a href="{{ path('app_login') }}" class="login__forgot-link">{{
+                                    'app.reset_password.back_to_login'|trans }}</a>
+                            </p>
+                        </div>
+                    </div>
+                    {{ form_end(requestForm) }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

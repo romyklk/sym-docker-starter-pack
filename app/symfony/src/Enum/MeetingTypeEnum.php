@@ -20,6 +20,6 @@ enum MeetingTypeEnum: string implements TranslatableInterface
 
     public function trans(TranslatorInterface $translator, ?string $locale = null): string
     {
-        return $translator->trans($this->name, locale: $locale);
+        return $translator->trans('label.type.'.$this->value, locale: $locale);
     }
 }

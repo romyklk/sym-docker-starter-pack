@@ -1,0 +1,71 @@
+waitlist: 
+  welcom: "Welcome to the waitlist of"
+  church_manager: "Church Manager"
+  welcom_to: "Welcome to"
+  for_you: "for you"
+  slogan: "Centralize. Organize. Master it."
+  thank: "Thank you for signing up"
+  joint: "! You have officially joined the"
+  list: "waitlist"
+  testing: "to test it exclusively before launch"
+  coming_benefits_title: "What’s coming your way ?"
+  early_demo: "Early access to the interactive demo"
+  feedback: "Opportunity to share your feedback with us"
+  offer: "1 free month on the plan of your choice"
+  avantages: "Your exclusive benefits"
+  essai: "30-day free trial"
+  premium: "with all premium features"
+  support: "Personalized support"
+  setup: "for onboarding and setup"
+  discount: "On your subscription for the first year"
+  discount_percent: "-20%"
+  demo_soon: "very soon for a personalized demo"
+  team_contact: "Our team will contact you"
+  see_offers: "See all our plans"
+  see_you: "See you very soon,"
+  team: "The team"
+
+  email_greeting:
+    morning: "Good morning"
+    evening: "Good evening"
+    copyright: "All rights reserved"
+    demo_session: "We will get back to you in the coming days with a date to join the demo session."
+
+    email: 
+        subject_user: "Congratulation, you've joined the list!"
+        subject_admin: "New waitlist registration"
+
+
+  contact: 
+    title: "New Contact Request"
+    sub_title: "New Message"
+    message: "We are carefully reviewing your request."
+    message_reason_received: "We have received your message regarding the following reason:"
+    thank_contact: "Thank you for contacting us."
+    team_response_time: "Our team will review your request and get back to you as soon as possible, usually within 24 business hours."
+    features_title: "In the meantime"
+    features_info: "If you'd like to explore our features, feel free to visit our website or check out our documentation. You can also reach us via our social media channels below and stay informed of our latest updates."
+    go_site: "Visit the Website"
+    new_contact_request: "A new contact request has been submitted via the website's contact form."
+    new_messge: "New Message!"
+    you_receive: "You have received a new message"
+    request: "Request Details"
+    service: "Service"
+    phone: "Phone"
+    message_title: "Message"
+    email: "Email"
+    name: "Name"
+    receive: "Message successfully received!"
+    content: "We have received your message regarding the following reason:"
+    email.confirmation.subject: "Confirmation of receipt of your message"
+
+
+  admin: 
+    title: "New waitlist registration"
+    good_news: "Good news"
+    waitlist_news: "A new person has joined the waitlist for"
+    details: "Registrant’s details"
+    message: "You can contact this person to offer them a personalized demonstration"
+    contact.email.admin.subject: "You have received a new message"
+
+

@@ -64,7 +64,8 @@
                 </div>
                 <div class="member-card__info-item">
                     <span class="member-card__info-label">
-                        <i class="fas fa-mailbox"></i>{{ 'app.member.show.labels.postal_code'|trans }}:</span>
+                        <i class="fas fa-hashtag"></i>
+                        {{ 'app.member.show.labels.postal_code'|trans }}:</span>
                     <span class="member-card__info-value">{{ member.codePostal }}</span>
                 </div>
                 <div class="member-card__info-item">
@@ -110,7 +111,8 @@
             confirmUrl: path('app_middle_member_delete', {id: member.id}),
             confirmButtonText: 'app.member.modal.confirm_delete'|trans,
             cancelButtonText: 'app.member.modal.cancel'|trans,
-            buttonText: '<i class="fas fa-trash-alt" style="color:white !important;"></i> ' ~ 'app.member.show.actions.delete'|trans,
+            buttonText: '<i class="fas fa-trash-alt" style="color:white !important;"></i> ' ~
+            'app.member.show.actions.delete'|trans,
             buttonClass: 'delete-member-btn',
             attributes: {
             class: 'delete-member-btn',

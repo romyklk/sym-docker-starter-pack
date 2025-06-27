@@ -7,6 +7,7 @@ use App\Entity\Expense;
 use App\Entity\User;
 use App\Form\ExpenseType;
 use App\Manager\ExpenseManager;
+use App\Security\Voter\AccessVoter;
 use App\Security\Voter\UserBudgetVoter;
 use App\Service\DocumentService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -29,8 +30,17 @@ final class ExpenseController extends AbstractController
     }
 
     #[Route('/document/{id}', name: 'document')]
-    public function viewDocument(Expense $expense): Response
+    public function viewDocument(Expense $expense, AccessVoter $accessVoter): Response
     {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            throw $this->createAccessDeniedException('app_middle_user_dashboard');
+        }
+
+        if (!$accessVoter->canViewLeadership($currentUser)) {
+            throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
+        }
+
         $this->denyAccessUnlessGranted(UserBudgetVoter::ACCESS_DOCUMENT, $expense, $this->translator->trans('app.expense.error.document_access_denied'));
 
         return $this->documentService->getDocumentResponse($expense->getDocument());
@@ -38,8 +48,17 @@ final class ExpenseController extends AbstractController
 
     #[Route('/expense/{id}', name: 'expense')]
     #[IsGranted(UserBudgetVoter::ACCESS_EXPENSE, 'expense')]
-    public function expense(Expense $expense): Response
+    public function expense(Expense $expense, AccessVoter $accessVoter): Response
     {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            throw $this->createAccessDeniedException('app_middle_user_dashboard');
+        }
+
+        if (!$accessVoter->canViewLeadership($currentUser)) {
+            throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
+        }
+
         return $this->render('middle/expense/show.html.twig', [
             'expense' => $expense,
         ]);
@@ -47,11 +66,15 @@ final class ExpenseController extends AbstractController
 
     #[Route('/withdraw/{id}', name: 'withdraw')]
     #[IsGranted(UserBudgetVoter::ACCESS_BUDGET, 'budget')]
-    public function withdraw(Budget $budget, Request $request): Response
+    public function withdraw(Budget $budget, Request $request, AccessVoter $accessVoter): Response
     {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
             throw $this->createAccessDeniedException($this->translator->trans('app.expense.error.unauthorized_user'));
+        }
+
+        if (!$accessVoter->canViewLeadership($currentUser)) {
+            throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
         }
 
         $currentBalance = $this->expenseManager->getBalance($budget);
@@ -94,11 +117,20 @@ final class ExpenseController extends AbstractController
 
     #[Route('/confirmation/{id}/{token}', name: 'confirm_transaction')]
     #[IsGranted(UserBudgetVoter::ACCESS_EXPENSE, 'expense')]
-    public function confirmTransaction(Expense $expense, string $token, Request $request): Response
+    public function confirmTransaction(Expense $expense, string $token, Request $request, AccessVoter $accessVoter): Response
     {
         $session = $request->getSession();
         $sessionKey = 'expense_confirmation_'.$expense->getId();
         $sessionData = $session->get($sessionKey);
+
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            throw $this->createAccessDeniedException($this->translator->trans('app.expense.error.unauthorized_user'));
+        }
+
+        if (!$accessVoter->canViewLeadership($currentUser)) {
+            throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
+        }
 
         if (!$sessionData || !is_array($sessionData)) {
             $this->addFlash('warning', $this->translator->trans('app.expense.confirm.page_expired'));
@@ -117,11 +149,6 @@ final class ExpenseController extends AbstractController
         }
 
         $session->remove($sessionKey);
-
-        $currentUser = $this->getUser();
-        if (!$currentUser instanceof User) {
-            throw $this->createAccessDeniedException($this->translator->trans('app.expense.error.unauthorized_user'));
-        }
 
         return $this->render('middle/expense/confirmation.html.twig', [
             'expense' => $expense,

@@ -1,12 +1,13 @@
-{% extends 'base_auth.html.twig' %}
+{% trans_default_domain 'error' %}
+{% extends 'base.html.twig' %}
 
-{% block title %} Error 410 {% endblock %}
+{% block title %}{{ 'error.410.title'|trans }}{% endblock %}
 
 {% block body %}
-    <div class="auth-wrapper d-flex no-block justify-content-center align-items-center position-relative"
-         style="background:url({{ asset('assets/images/error/error-410.svg') }}) no-repeat center center;">
-        <div class="auth-box row">
-            <div class="col-md-12  col-md-5 modal-bg-img" style="background-image: url({{ asset('assets/images/error/error-410.svg') }});">
+    <div class="container-fluid px-4 py-5 d-flex align-items-center justify-content-center min-vh-100">
+        <div class="row justify-content-center w-100">
+            <div class="">
+                <img src="{{ asset('img/error/410-error.png') }}" alt="{{ 'error.410.title'|trans }}" class="img-fluid">
             </div>
         </div>
     </div>

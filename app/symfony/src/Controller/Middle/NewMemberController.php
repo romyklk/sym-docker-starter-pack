@@ -7,6 +7,7 @@ use App\Entity\User;
 use App\Entity\Worship;
 use App\Form\NewMemberType;
 use App\Manager\NewMemberManager;
+use App\Security\Voter\AccessVoter;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -24,11 +25,15 @@ final class NewMemberController extends AbstractController
     }
 
     #[Route('/list/{id}/worship', name: 'list', methods: ['GET', 'POST'])]
-    public function list(Request $request, Worship $worship): Response
+    public function list(Request $request, Worship $worship, AccessVoter $accessVoter): Response
     {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
             return $this->redirectToRoute('app_middle_new-member_list');
+        }
+
+        if (!$accessVoter->canViewLeadership($currentUser)) {
+            throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
         }
 
         $newMembers = $this->newMemberManager->getByWorship($worship);
@@ -54,11 +59,15 @@ final class NewMemberController extends AbstractController
     }
 
     #[Route('/edit/{id}', name: 'edit', methods: ['GET', 'POST'])]
-    public function edit(Request $request, NewMember $newMember): Response
+    public function edit(Request $request, NewMember $newMember, AccessVoter $accessVoter): Response
     {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
             return $this->redirectToRoute('app_middle_new-member_list');
+        }
+
+        if (!$accessVoter->canViewLeadership($currentUser)) {
+            throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
         }
 
         $form = $this->createForm(NewMemberType::class, $newMember);
@@ -77,16 +86,35 @@ final class NewMemberController extends AbstractController
 
     #[Route('/new-member/{id}/details', name: 'details', methods: ['GET'])]
     public function details(
+        AccessVoter $accessVoter,
         #[MapEntity] NewMember $newMember,
     ): Response {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            throw $this->createAccessDeniedException('app_middle_user_dashboard');
+        }
+
+        if (!$accessVoter->canViewLeadership($currentUser)) {
+            throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
+        }
+
         return $this->render('middle/new-member/details.html.twig', [
             'newMember' => $newMember,
         ]);
     }
 
     #[Route('/delete/{id}', name: 'delete', methods: ['GET'])]
-    public function delete(#[MapEntity] NewMember $newMember): Response
+    public function delete(#[MapEntity] NewMember $newMember, AccessVoter $accessVoter): Response
     {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            throw $this->createAccessDeniedException('app_middle_user_dashboard');
+        }
+
+        if (!$accessVoter->canViewLeadership($currentUser)) {
+            throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
+        }
+
         $this->newMemberManager->delete($newMember);
 
         return $this->redirectToRoute('app_middle_new-member_list', ['id' => $newMember->getWorship()->getId()]);

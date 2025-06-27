@@ -39,6 +39,15 @@ class WarningAlertModal extends AlertModal
     #[LiveProp]
     public string $buttonClass = 'btn-danger btn-pill shadow-sm';
 
+    #[LiveProp]
+    public ?string $tokenName = null;
+
+    #[LiveProp]
+    public ?string $tokenValue = null;
+
+    #[LiveProp]
+    public ?string $statusValue = null;
+
     public function __construct(TranslatorInterface $translator)
     {
         parent::__construct($translator);

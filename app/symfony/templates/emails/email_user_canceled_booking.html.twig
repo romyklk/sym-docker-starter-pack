@@ -1,0 +1,9 @@
+{% extends 'emails/base_email.html.twig' %}
+
+{% block content %}
+    <h3 class="hello">{{ greeting()|trans }}, {{ user }}</h3>
+    <p>{{ 'app.canceled_booking.your_metting'|trans }} <strong>12 Juin 2025</strong> {{ 'app.canceled_booking.on'|trans }} <strong>14h30</strong> {{ 'app.canceled_booking.with'|trans }} <strong>Pasteur Nomaq Muzembe</strong> {{ 'app.canceled_booking.goal'|trans }} <b class="red"> " {{ 'app.canceled_booking.action'|trans }} "</b></p>
+    <p>{{ 'app.canceled_booking.motif'|trans }}</p>
+    <p>{{ 'app.reset_password.email_regards'|trans }}</p>
+    <p><strong>{{ 'app.reset_password.email_team_cm'|trans }}</strong></p>
+{% endblock %}

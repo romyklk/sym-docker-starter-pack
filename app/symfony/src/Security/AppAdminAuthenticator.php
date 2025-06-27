@@ -2,6 +2,7 @@
 
 namespace App\Security;
 
+use App\Entity\Admin;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -21,6 +22,7 @@ class AppAdminAuthenticator extends AbstractLoginFormAuthenticator
     use TargetPathTrait;
 
     public const LOGIN_ADMIN_ROUTE = 'admin_login';
+    public const LOGOUT_ROUTE = 'app_logout';
 
     public function __construct(private UrlGeneratorInterface $urlGenerator)
     {
@@ -46,11 +48,28 @@ class AppAdminAuthenticator extends AbstractLoginFormAuthenticator
 
     public function onAuthenticationSuccess(Request $request, TokenInterface $token, string $firewallName): ?Response
     {
-        if ($targetPath = $this->getTargetPath($request->getSession(), $firewallName)) {
-            return new RedirectResponse($targetPath);
+        $user = $token->getUser();
+
+        if (!$user instanceof Admin) {
+            $request->getSession()->set(SecurityRequestAttributes::AUTHENTICATION_ERROR, 'Utilisateur introuvable.');
+
+            return new RedirectResponse($this->urlGenerator->generate(self::LOGOUT_ROUTE));
+        }
+
+        if (false === $user->isEnabled()) {
+            $request->getSession()->set(SecurityRequestAttributes::AUTHENTICATION_ERROR, 'Votre compte n\'est pas encore activé. Vérifiez vos courriers indésirables.');
+
+            return new RedirectResponse($this->urlGenerator->generate(self::LOGOUT_ROUTE));
         }
 
         return new RedirectResponse($this->urlGenerator->generate('app_admin_dashboard'));
+    }
+
+    public function onAuthenticationFailure(Request $request, \Exception $exception): Response
+    {
+        $request->getSession()->set(SecurityRequestAttributes::AUTHENTICATION_ERROR, $exception);
+
+        return new RedirectResponse($this->urlGenerator->generate(self::LOGOUT_ROUTE));
     }
 
     protected function getLoginUrl(Request $request): string

@@ -1,7 +1,247 @@
+ROLE_SUPER_ADMIN: Super Administrateur
+ROLE_ADMIN: Administrateur
+ROLE_USER: Utilisateur
+ROLE_LEADERSHIP: Pasteur principal
+ROLE_COLLABORATEUR: Collaborateur
+ROLE_MANAGER: Manager
+ROLE_MEMBRE: Membre
+ROLE_PASTORAL: Département Pastoral
+ROLE_ADMIN_FINANCE: Administration et Finance
+ROLE_LOUANGE_ADORATION: Louange et Adoration
+ROLE_PROTOCOLE: Accueil et Protocole
+ROLE_INTEGRATION: Intégration
+ROLE_MULTIMEDIA: Multimédia
+ROLE_ENTRETIEN: Entretien et Propreté
+ROLE_SANTE: Santé et Bien-être
+ROLE_AIDE_SOCIALE: Aide Sociale et Bienfaisance
+ROLE_FEMMES: Département des Femmes
+ROLE_HOMMES: Département des Hommes
+ROLE_EVANGELISATION: Évangélisation et Missions
+ROLE_JEUNESSE: Jeunesse
+ROLE_EDUCATION_CHRETIENNE: Éducation Chrétienne
+ROLE_INTERCESSION: Intercession et Prière
+ROLE_ARTS_CULTURE: Arts et Culture
+ROLE_SECURITE: Sécurité et Surveillance
+ROLE_COMMUNICATION: Communication et Presse
+ROLE_JURIDIQUE: Juridique
+ROLE_RESPONSABLE: Responsable
+ROLE_TRADUCTION: Traduction et Interprétation
+ROLE_ENFANTS: Département des Enfants
+ROLE_INFORMATIQUE: Informatique et Réseaux
+ROLE_SENIORS: Seniors / Aînés
+
+# Traductions pour les demandes de démo
+demo_request:
+    email:
+        admin:
+            subject: "Nouvelle demande de démo"
+    form:
+        success: "Votre demande a été envoyée avec succès. Nous vous contacterons prochainement."
+        error:
+            empty_phone: "Le numéro de téléphone ne peut pas être vide."
+            invalid_phone: "Le numéro de téléphone n'est pas valide."
+            general: "Une erreur s'est produite lors du traitement de votre demande. Veuillez réessayer."
+            gdpr_consent: "Vous devez accepter la politique de confidentialité pour soumettre votre demande."
+
+footer:
+    company_description: "Votre solution complète pour la gestion efficace de votre église et de votre communauté religieuse."
+    quick_links: "Liens Rapides"
+    contact_section: "Contact"
+    book_demo: "Réserver une Démo"
+    legal_infos: "Infos légales"
+    links:
+        home: "Accueil"
+        about: "À Propos"
+        services: "Services"
+        pricing: "Tarifs"
+        contact: "Contact"
+    contact_info:
+        address: "123 Rue de l'Église<br>75000 Paris, France"
+        phone: "+33 1 23 45 67 89"
+        email: "contact@churchmanager.fr"
+    demo:
+        description: "Découvrez comment Church Manager peut transformer la gestion de votre église."
+        phone_placeholder: "06 07 08 09 10"
+        request_button: "Demander"
+        new_request: "Faire une nouvelle demande"
+        gdpr_consent: "J'accepte que mes données soient utilisées pour être contacté au sujet d'une démo."
+    legal:
+        privacy_policy: "Politique de confidentialité"
+        terms_of_use: "Conditions d'Utilisation"
+        legal_notice: "Mentions Légales"
+    all_rights_reserved: "Tous droits réservés."
+    support:
+        title: "Support"
+        faq: "FAQ"
+        contact: "Contact"
+        documentation: "Documentation"
+        
+
 app:
+    on: "de"
+    to: "à"
+    of: "sur"
+
+    error:
+        invalid_user: "Utilisateur invalide."
+        access_denied: "Vous n'avez pas accès à ce contenu."
+
     common: 
         back: "Retour"
-        
+        cancel: "Annuler"
+        slogan: "Centralisez. Organisez. Maîtrisez."
+    meeting:
+        title: "Gestion des réunions"
+        date: "Date"
+        time: "Heure"
+        location: "Lieu"
+        agenda: "Ordre du jour"
+        form:
+            message:
+                reservation_exists: "Vous avez déjà une réservation pour cet événement."
+                event_full: "Cet événement est complet. Aucune place n'est disponible."
+                slot_taken: "Ce créneau est déjà réservé."
+
+    email_greeting:
+        morning: "Bonjour"
+        evening: "Bonsoir"
+
+    reset_password:
+        title: "Réinitialisation de mot de passe"
+        email_sent_title: "Email envoyé"
+        check_inbox: "Vérifiez votre boîte de réception"
+        email_message: "Si un compte existe avec votre adresse email, un lien de réinitialisation a été envoyé."
+        link_expire: "Ce lien expirera dans"
+        no_email_received: "Si vous ne recevez pas d'email, veuillez vérifier votre dossier spam ou"
+        try_again: "essayer à nouveau"
+        back_to_login: "Retour à la page de connexion"
+        enter_email: "Entrez votre email pour recevoir un lien de réinitialisation"
+        email_field: "Email"
+        email_placeholder: "Entrez votre adresse email"
+        email_help: "Nous vous enverrons un lien pour réinitialiser votre mot de passe."
+        send_email_button: "Envoyer l'email de réinitialisation"
+        create_new_password_title: "Créer un nouveau mot de passe"
+        create_new_password_subtitle: "Choisissez un mot de passe sécurisé"
+        new_password: "Nouveau mot de passe"
+        new_password_placeholder: "Entrez votre nouveau mot de passe"
+        password_hint: "Votre mot de passe doit contenir au moins 12 caractères."
+        confirm_password: "Confirmer le mot de passe"
+        confirm_password_placeholder: "Confirmez votre nouveau mot de passe"
+        reset_button: "Réinitialiser mon mot de passe"
+        email_subject: "Réinitialisation de votre mot de passe"
+        email_request_message: "Nous avons reçu une demande de réinitialisation de mot de passe pour votre compte Church Manager. Cliquez sur le bouton ci-dessous pour commencer:"
+        email_reset_button: "Réinitialiser maintenant"
+        email_link_not_working: "Veuillez noter que ce lien de réinitialisation expirera dans 1 heure. Une nouvelle demande sera nécessaire après expiration."
+        email_security_note: "Note de sécurité"
+        email_security_message: "Si vous n'êtes pas à l'origine de cette demande de réinitialisation, nous vous recommandons de sécuriser votre compte en modifiant votre mot de passe."
+        email_regards: "Cordialement,"
+        email_team: "L'équipe "
+        email_team_cm: "L'équipe Church Manager"
+        copyright: "Tous droits réservés."
+        cancel: "Annuler"
+
+    email_activate_count: 
+        subject: "Votre compte est activé !"
+        message: "Votre compte Church Manager a été activé par votre administrateur, vous pouvez dès maintenant vous connecter en utilisant l’adresse e-mail et le mot de passe renseignés lors de votre inscription."
+        login: "Je me connecte"
+        forget: "Vous avez oublié votre mot de passe ? Pas d’inquiétude."
+        solution: "Vous pouvez le réinitialiser en toute sécurité en cliquant sur « Mot de passe oublié » depuis la page de connexion."
+        security_note: "Note de sécurité"
+        security_message: "La sécurité et la confidentialité de vos données sont une priorité pour nous. Pour votre protection, ne partagez jamais votre mot de passe. Toute divulgation pourrait compromettre la sécurité de votre compte."
+
+    registration_validation_link:
+        subject: "Inscription réussie !"
+        message: "Nous sommes heureux de vous informer que votre inscription sur Church Manager a été prise en compte. Votre compte a été créé avec succès et est maintenant en attente de validation par l'administrateur de votre église."
+        infos: "Informations de votre inscription"
+        church: "Église"
+        departement: "Département"
+        fonction: "Fonction"
+        note: "Activation du compte"
+        note_message: "Dans un souci de sécurité et de confidentialité, votre compte sera activé uniquement après validation par l'administrateur de votre église."
+        note_rappel: "Vous serez informé(e) dès que votre compte sera activé et prêt à être utilisé."
+        note_guide: "Si votre compte n'est pas activé dans les 24 heures, veuillez contacter le responsable de votre département ou l'administration de votre église."
+
+    registration_count_user_manual:
+        subject: "Votre compte a été crée !"
+        article: "L'église"
+        message: "vous a créé un compte ChurchManager, notre plateforme dédiée à la gestion d’églises. Vous pouvez accéder à votre espace membre à l’aide de vos identifiants ci-dessous :"
+        login: "Je me connecte"
+        security_note: "Note de sécurité"
+        security_message: "Par mesure de sécurité, il est recommandé de modifier ce mot de passe dès votre première connexion depuis votre espace membre."
+        priority: "La confidentialité et la sécurité de vos données sont notre priorité. Veillez à ne jamais partager votre mot de passe"
+        user_name: "Votre identifiant"
+        password: "Mot de passe temporaire"
+
+    email_booking:
+        subject: "Demande de rendez-vous" 
+        request_received: "Votre demande de rendez-vous a bien été enregistrée pour la date du "
+        notification: " Elle est actuellement en attente de confirmation. Vous recevrez une notification dès qu'elle sera validée."
+        detail: "Détail du rendez-vous"
+        church: "Église:"
+        address: "Adresse:"
+        city: "Ville:"
+        type: "Type:"
+        theme: "Sujet:"
+        mode: "Mode"
+        at: "à"
+        sincerely: "Cordialement"
+        teams: "L'équipe"
+        time: "Heure du rendez-vous: "
+        status : "Status"
+        date_time: "Date du rendez-vous: "
+        with: "avec "
+        in: "en"
+        not_church: "Église non définie"
+        description: "Description:"
+        participant: "Participant(s): "
+        question: "Si vous avez la moindre question, n’hésitez pas à contacter votre église directement depuis votre espace personnel Church Manager."
+        note: "Note importante"
+        for: "pour le"
+        moreInfos: "Pour consulter les détails de votre rendez-vous,  accedez votre espace personnel Church Manager."
+
+    email_bookingAdmin: 
+        request_received: "Vous avez reçu une nouvelle demande de rendez-vous de la part de  "
+        notification: "Pour consulter les détails de cette demande de rendez-vous,  accedez votre espace personnel Church Manager."
+        moreInfos: "Merci de traiter les demandes de rendez-vous dans un délai maximum de 24h. Cela permet une meilleure organisation interne et montre aux membres que leur demande est prise en compte rapidement."
+
+
+    validation_booking: 
+        subject: "Rendez-vous confirmé !"
+        detail: "Récapitulatif rendez-vous"
+        your_metting: "Bonne nouvelle, votre rendez-vous prévu le"
+        on: "à"
+        with: "avec"
+        goal: "a bien été confirmé."
+        respect: "Merci de bien vouloir honorer ce rendez-vous. En cas d’empêchement, vous avez la possibilité de l’annuler à tout moment directement depuis votre espace personnel Church Manager"
+        why: "Cela permet à l’équipe de mieux organiser les plannings et de faire bénéficier le créneau à une autre membre"
+        note: "Note important"
+        after: "Après"
+        number: "2 rendez-vous non honorés et ou annulés"
+        next: "sans justification, il ne sera plus possible de prendre de rendez-vous en ligne. Toute nouvelle demande devra être effectuée directement auprès de l'administration de votre église."
+
+
+    canceled_booking: 
+        subject: "Rendez-vous annulé !"
+        your_metting: "Votre rendez-vous prévu le"
+        on: "à"
+        with: "avec"
+        goal: "a été"
+        action: "ANNULÉ"
+        motif: "Pour en savoir plus sur cette décision, vous pouvez contacter directement l'administration de votre église. Vous avez bien entendu la possibilité de reprendre un nouveau rendez-vous à une date ultérieure depuis votre espace personnel Church Manager."
+
+    email_invitation_worship:
+        subject: "Invitation spéciale"
+        church: "L’église"
+        message: "est honorée de pouvoir vous accueillir en tant qu’hôte d’honneur à l’occasion de son programme exceptionnel "
+        dear: "Cher(e)"
+        details: "Détails de l'invitation"
+        guest: "Hôte"
+        organizer: "Église"
+        lead_pastor: "Pasteur.P :"
+        event: "Événement"
+
+
+
     alert_modal:
         title: ""
         message: ""
@@ -11,7 +251,7 @@ app:
         button_text: "Action"
         close: "Fermer"
         type:
-            default: "Défaut"
+            default: "Par défaut"
             info: "Information"
             warning: "Avertissement"
             danger: "Danger"
@@ -27,11 +267,10 @@ app:
         success:
             title: "Confirmation"
             default_button_text: "Confirmer l'action"
-            
     new_members:
         gender: "Genre"
         last_name: "Nom"
-        last_name_placeholder: "Nom de famille"
+        last_name_placeholder: "Nom"
         first_name: "Prénom"
         first_name_placeholder: "Prénom"
         email: "Email"
@@ -44,10 +283,10 @@ app:
         invited_by_placeholder: "Qui vous a invité ?"
         has_church: "Appartenance à une église"
         has_church_placeholder: "Avez-vous une église ?"
-        reception_feedback: "Feedback sur l'accueil"
+        reception_feedback: "Retour sur l'accueil"
         reception_feedback_placeholder: "Comment avez-vous trouvé l'accueil ?"
         description: "Description"
-        description_placeholder: "Description ou commentaires additionnels..."
+        description_placeholder: "Description ou commentaires supplémentaires..."
         save: "Enregistrer"
         list:
             title: "Nouveaux membres"
@@ -60,11 +299,11 @@ app:
             empty_message: "Votre liste de nouveaux membres est actuellement vide."
             empty_action: "Commencez par ajouter un nouveau membre en cliquant sur le bouton \"Nouveau\"."
         edit:
-            title: "Modifier un membre"
-            header: "Modification d'un membre"
+            title: "Modifier le membre"
+            header: "Modification du membre"
             update: "Mettre à jour"
         details:
-            title: "Détails du membre %name%"
+            title: "Détails du membre : %name%"
             personal_info: "Informations personnelles"
             not_provided: "Non renseigné"
             created_at: "Date d'ajout"
@@ -80,16 +319,16 @@ app:
             delete_warning: "Cette action est irréversible et entraînera la perte de toutes les données associées."
             cancel: "Annuler"
             delete_permanently: "Supprimer définitivement"
-    
+
     invite:
         title: "Gestion des invitations"
         flashMessage: 
             error: "Une erreur s'est produite. Veuillez réessayer."
-            success: "L'invitation a été envoyée avec succès"
+            success: "L'invitation a été créée avec succès"
             update: "L'invitation a été mise à jour avec succès"
     
         buttons:
-            back_to_worship: "Retour aux cultes"
+            back_to_worship: "Retour au culte"
             export: "Exporter"
             search: "Rechercher"
             clear_search: "Effacer la recherche"
@@ -142,15 +381,15 @@ app:
             header: "Invitation"
             subtitle: "Partagez ce moment spirituel avec vos proches"
             worship_default: "Culte"
-            guest_info_title: "Informations de l'invité"
+            guest_info_title: "Informations sur l'invité"
             guest_info_subtitle: "Tous les champs marqués d'un * sont obligatoires"
             send_button: "Envoyer l'invitation"
       
         worship:
             start_date: "Date et heure"
             theme: "Thème"
-            speaker: "Prédicateur"
-            leader: "Leader de louange"
+            speaker: "Orateur"
+            leader: "Leader du culte"
     
         edit:
             title: "Modifier l'invitation"
@@ -175,8 +414,7 @@ app:
             role: "Rôle"
             type: "Type"
             save: "Enregistrer"
-
-
+            
     worship:
         flash:
             create:
@@ -186,17 +424,17 @@ app:
             delete:
                 success: "Le culte a été supprimé avec succès"
         error:
-            unauthorized: "Vous n'avez pas les droits pour modifier ce culte"
-            participants_invalid: "Le nombre de participants doit être au moins de 1"
-            update_failed: "Une erreur est survenue lors de la mise à jour: %message%"
-            data_retrieval: "Une erreur est survenue lors de la récupération des données: %message%"
+            unauthorized: "Vous n'avez pas l'autorisation de modifier ce culte"
+            participants_invalid: "Le nombre de participants doit être au moins 1"
+            update_failed: "Une erreur s'est produite lors de la mise à jour : %message%"
+            data_retrieval: "Une erreur s'est produite lors de la récupération des données : %message%"
         form:
             name:
                 label: "Nom du culte"
-                placeholder: "Ex: Culte dominical"
+                placeholder: "Ex : Culte du dimanche"
             subtitle:
                 label: "Sous-titre"
-                placeholder: "Ex: Célébration spéciale"
+                placeholder: "Ex : Célébration spéciale"
             startDate:
                 label: "Date et heure de début"
                 help: "Date et heure de début du culte"
@@ -205,49 +443,50 @@ app:
                 help: "Date et heure de fin du culte"
             theme:
                 label: "Thème"
-                placeholder: "Ex: La foi et la persévérance"
+                placeholder: "Ex : Foi et persévérance"
             subtheme:
                 label: "Sous-thème"
-                placeholder: "Ex: Construire sur le roc"
+                placeholder: "Ex : Bâtir sur le Roc"
             speaker:
-                label: "Prédicateur"
-                placeholder: "Ex: Pasteur André Martin"
+                label: "Orateur"
+                placeholder: "Ex : Pasteur André Martin"
             speakerPhoto:
-                label: "Photo du prédicateur"
+                label: "Photo de l'orateur"
                 delete_label: "Supprimer la photo"
-                help: "Formats acceptés: JPG, PNG. Taille max: 2Mo"
-                current: "Photo actuelle:"
+                help: "Formats acceptés : JPG, PNG. Taille max : 2Mo"
+                current: "Photo actuelle :"
             leader:
                 label: "Modérateur"
-                placeholder: "Ex: Diacre Robert Leroy"
+                placeholder: "Ex : Diacre Robert Leroy"
             leaderPhoto:
                 label: "Photo du modérateur"
                 delete_label: "Supprimer la photo"
-                help: "Formats acceptés: JPG, PNG. Taille max: 2Mo"
-                current: "Photo actuelle:"
+                help: "Formats acceptés : JPG, PNG. Taille max : 2Mo"
+                current: "Photo actuelle :"
             description:
                 label: "Description"
                 placeholder: "Décrivez le contenu et les objectifs du culte..."
             estimatedMembers:
                 label: "Nombre estimé de participants"
-                placeholder: "Ex: 100"
+                placeholder: "Ex : 100"
                 help: "Nombre estimé de participants attendus (min:1)"
             submit: "Enregistrer"
             reset: "Réinitialiser"
         index:
             title: "Gestion des cultes"
-            sort_by: "Trier par:"
+            sort_by: "Trier par :"
             date_asc: "Date ↑"
             date_desc: "Date ↓"
-            recent: "Ajout récent"
+            recent: "Récemment ajoutés"
             all: "Tous les cultes"
             ongoing: "En cours"
             upcoming: "À venir"
             past: "Passés"
-            this_month: "Ce mois"
+            this_month: "Ce mois-ci"
             my_worships: "Mes cultes"
             search: "Rechercher..."
             empty: "Aucun culte trouvé"
+            
             start_creating: "Commencez par créer un nouveau culte en cliquant sur le bouton \"Nouveau\""
         add:
             title: "Nouveau culte"
@@ -256,8 +495,8 @@ app:
             title: "Modifier le culte"
         sections:
             general: "Informations générales"
-            theme: "Thématique"
-            participants: "Intervenants"
+            theme: "Thème"
+            participants: "Participants"
         badge:
             ongoing: "En cours"
             completed: "Terminé"
@@ -271,7 +510,7 @@ app:
                     placeholder: "Prénom"
                 lastName:
                     label: "Nom"
-                    placeholder: "Nom de famille"
+                    placeholder: "Nom"
                 email:
                     label: "Email"
                     placeholder: "email@exemple.com"
@@ -279,7 +518,7 @@ app:
                     label: "Genre"
                 phone:
                     label: "Téléphone"
-                    placeholder: "Téléphone"
+                    placeholder: "Numéro de téléphone"
                 role:
                     label: "Rôle"
                 type:
@@ -287,9 +526,9 @@ app:
                 submit: "Inviter"
         card:
             regular_worship: "Culte régulier"
-            speaker: "Prédicateur"
+            speaker: "Orateur"
             leader: "Leader"
-            not_specified: "N/C"
+            not_specified: "N/A"
             see_more: "Voir plus"
         popover:
             details: "Détails"
@@ -297,30 +536,30 @@ app:
             subtheme: "Sous-thème"
             description: "Description"
             participants: "Participants"
-            add_participants: "Ajouter Participants"
+            add_participants: "Ajouter des participants"
             number_placeholder: "Nombre"
             edit: "Modifier"
             invite: "Inviter"
-            donation: "Offrande"
-        
+            donation: "offrande" 
+
     donation:
         title: "Gestion des dons"
         list: "Gestion des dons"
         new: 
             title: "Nouveau don"
-            subtitle: "Complétez le formulaire pour ajouter un nouveau don"
-            subtitle_worship: "Complétez le formulaire pour ajouter un nouveau don au culte"
-            form_title: "Informations sur le don"
+            subtitle: "Remplissez le formulaire pour ajouter un nouveau don"
+            subtitle_worship: "Remplissez le formulaire pour ajouter un nouveau don au culte"
+            form_title: "Remplissez le formulaire pour ajouter un nouveau don"
         edit: 
             title: "Modifier le don"
-            subtitle: "Mettez à jour les informations du don de"
+            subtitle: "Remplissez le formulaire pour modifier les détails du don"
         flashMessage:
-            create: "Le don a été créé avec succès"
-            edit: "Le don a été modifié avec succès"
-            delete: "Le don a été supprimé avec succès"
+            create: "Don créé avec succès"
+            edit: "Don mis à jour avec succès"
+        delete: "Don supprimé avec succès"
 
-        missing_user: "Le type de don requiert un utilisateur courant !"
-        missing_entity: "Le type de don requiert un utilisateur courant avec une entité !"
+        missing_user: "Le DonationType nécessite un utilisateur actuel !"
+        missing_entity: "Le DonationType nécessite un utilisateur actuel avec une entité !"
         
         show:
             title: "Détails du don"
@@ -330,7 +569,7 @@ app:
             amount: "Montant"
             donation_date: "Date du don"
             donation_type: "Type de don"
-            additional_details: "Détails complémentaires"
+            additional_details: "Détails supplémentaires"
             note: "Note"
             no_note: "Aucune note"
             associated_worship: "Culte associé"
@@ -340,21 +579,9 @@ app:
             delete_confirm:
                 title: "Confirmer la suppression"
                 message: "Vous êtes sur le point de supprimer le don de"
-                warning: "Cette action est irréversible et ne pourra pas être annulée ultérieurement."
+                warning: "Cette action est irréversible et ne peut pas être annulée."
                 cancel: "Annuler"
                 confirm: "Confirmer"
-
-        list_donations:
-            title: "Liste des dons"
-            no_records_message: "Vous n'avez aucun don pour le moment pour ce culte"
-            modal:
-                title: "Détails du don"
-                subtitle: "Informations complètes"
-                name: "Nom du donateur"
-                amount: "Montant"
-                note: "Note"
-
-
 
         table: 
             header:
@@ -364,56 +591,75 @@ app:
                 typeOperation: "Type d'opération"
                 typeDonation: "Type de don"
             no_donations: "Aucun don trouvé"
-            no_donations_message: "Vous n’avez aucun don pour le moment."
+            no_donations_message: "Vous n'avez pas de dons pour le moment."    
+
+        list_donations:
+            title: "Liste des dons"
+            no_records_message: "Vous n'avez pas de dons pour le moment pour ce culte"
+            modal: 
+                title: "Détails du don"
+                subtitle: "Informations détaillées sur le don de"
+                name: "Nom du donateur"
+                amount: "Montant"
+                note: "Note"
 
         form:
-            labels:
-                name:
-                    title: "Nom du donateur"
-                    placeholder: "Entrez le nom du donateur"
-                note:
-                    label: "Note"
-                    placeholder: "Note ou commentaire (optionnel)"
-                amount:
-                    label: "Montant"
-                    placeholder: "Montant du don"
-                dateDonation:
-                    label: "Date du don"
-                    placeholder: "Sélectionnez une date"
-                typeOperation:
-                    label: "Type d'opération"
-                    placeholder: "Sélectionnez le type d'opération"
-                typeDonation:
-                    label: "Type de don"
-                    placeholder: "Sélectionnez le type de don"
-                worship:
-                    label: "Service"
-                    placeholder: "Sélectionnez un service"
-            placeholders:
-                name: "Entrez le nom du donateur"
-                note: "Note ou commentaire (optionnel)"
-                amount: "Montant du don"
-                dateDonation: "Sélectionnez une date"
-                typeOperation: "Sélectionnez le type d'opération"
-                typeDonation: "Sélectionnez le type de don"
-                worship: "Sélectionnez un service"
+            name: 
+                title: "Nom du donateur"
+                placeholder: "Entrez le nom du donateur"
+            note:
+                label: "Note"
+                placeholder: "Note ou commentaire (optionnel)"
+            amount:
+                label: "Montant"
+                placeholder: "Montant du don"
+            dateDonation:
+                label: "Date du don"
+                placeholder: "Sélectionnez une date"
+            typeOperation:
+                label: "Type d'opération"
+                placeholder: "Sélectionnez le type d'opération"
+            typeDonation:
+                label: "Type de don"
+                placeholder: "Sélectionnez le type de don"
+            worship:
+                label: "Service"
+                placeholder: "Sélectionnez un service"
             actions:
                 save: "Enregistrer le don"
-                update: "Modifier le don"
+                update: "Mettre à jour le don"
                 delete: "Supprimer le don"
                 show: "Voir le don"
                 cancel: "Annuler"
+        actions: 
+            create: "Créer un don"
 
-    account: "Mon compte"
+
+
+
+    account: "Compte"
     message: "Message"
     activity: "Activité"
     settings: "Paramètres"
-    logout: "Déconnexion"
+    logout: "Se déconnecter"
     dashboard:
         title: "Tableau de bord"
-    
-        flashMessage: 
-            withdraw: "La dépense a été enregistrée avec succès"
+
+    expense:
+        title: "Gestion des dépenses"
+        title_list: "Liste des dépenses"
+        title_edit: "Modifier la dépense"
+        table: 
+            note: "Note"
+            amount: "Montant"
+            date: "Date"
+            actions: "Actions"
+        btn:
+            add: "Ajouter une dépense"
+            edit: "Modifier la dépense"
+            delete: "Supprimer la dépense"
+        flashMessage:
+            withdraw: "Dépense enregistrée avec succès"
         error:
             insufficient_funds: "Fonds insuffisants pour cette opération"
             document_access_denied: "Vous n'avez pas accès à ce document"
@@ -422,17 +668,29 @@ app:
         confirm:
             page_expired: "Cette page de confirmation n'est plus accessible ou a déjà été consultée."
             token_invalid: "Cette page de confirmation a expiré ou n'est plus valide."
-
-
+        form:
+            amount:
+                required: "Le montant du retrait est requis"
+                invalid: "Le montant du retrait doit être un nombre"
+                positive: "Le montant du retrait doit être supérieur à 0"
+                balance: "Le montant du retrait dépasse le solde disponible"
+            note:
+                required: "La note est requise"
+                min: "La note doit contenir au moins 3 caractères"
+                max: "La note ne peut pas dépasser 20 caractères"
+            description:
+                max: "La description ne peut pas dépasser 255 caractères"
+            document:
+                invalid: "Le document doit être un fichier PDF, JPG ou PNG (ne pas dépasser 5 Mo)"
 
     pdf_print:
         title: "Relevé de budget"
         print_date: "Généré le"
-        print_message: "Church Manager France, données chiffrées et sécurisées"
-        budget_title: "Information budget"
+        print_message: "Church Manager France, données sécurisées et cryptées"
+        budget_title: "Informations sur le budget"
         budget_name: "Budget"
         budget_amount: "Montant initial"
-        budget_period: "Création"
+        budget_period: "Créé le"
         budget_author: "Créé par"
         budget_description: "Détails"
         expense_title: "Dépenses"
@@ -443,68 +701,65 @@ app:
         expense_status: "Reçu"
         expense_transaction: "Nombre de transactions"
         expense_spent: "Montant dépensé"
-        expense_remaining: "Reste"
-        
-
-
-
+        expense_remaining: "Solde restant"
 
     budget:
-        title: "Gestion de Budget"
+        title: "Gestion du budget"
         detail: "Détails du budget"
         list: "Liste des budgets"
-        create: "Créer un budget"
         edit: "Modifier le budget"
-        cancel: "Annuler"
+        create: "Créer un budget"
         description: "Description du budget"
+        cancel: "Annuler"
         period: "Période active"
         current_balance: "Solde actuel"
         total_expense: "Dépense totale"
         initial_budget: "Budget initial"
         ongoing: "En cours"
         ended: "Terminé"
-        no_transaction: "Aucune transaction"
-        no_transaction_message: "Vous n'avez aucune transaction pour le moment"
-        no_description: "Aucune description disponible"
-        back_button: "Retour aux budgets"
+        no_transaction: "Aucune transaction trouvée"
+        no_transaction_message: "Vous n'avez pas de transactions pour le moment."
+        no_description: "Aucune description"
+        back_button: "Retour au budget"
 
-        action: 
+        action:
             spent: "Nouvelle dépense"
             spent_message: "Effectuer un retrait"
             print: "Imprimer"
             print_message: "Générer PDF"
-            detail: "Détails budget"
+            detail: "Détails du budget"
             detail_message: "Voir la description"
             edit: "Modifier le budget"
             edit_message: "Modifier le budget"
-            edit_title: "Modification du budget" 
+            edit_title: "Mise à jour du budget"
             edit_subtitle: "Vous pouvez mettre à jour le nom et la description du budget"
             edit_amount_title: "Montant initial du budget"
             edit_amount_subtitle: "Non modifiable"
-        
+
         flashMessage:
-            edit: "Le budget a été modifié avec succès"
-            unfavorite: "Le budget a été retiré des favoris"
-            favorite: "Le budget a été ajouté aux favoris"
-            create: "Le budget a été créé avec succès"
-            error: 
-                create: "Une erreur est survenue"
+            edit: "Budget mis à jour avec succès"
+            unfavorite: "Budget retiré des favoris"
+            favorite: "Budget ajouté aux favoris"
+            create: "Budget créé avec succès"
+            error:
+                create: "Une erreur s'est produite"
+
         tabs:
             dashboard: "Tableau de bord"
-            transactions: "Cotisations"
+            transactions: "Contributions"
         management:
-            favorite: "Budget suivi"
+            favorite: "Budgets suivis"
             no_favorite_title: "Aucun budget suivi"
             no_favorite_message: "Cliquez sur l'icône ♡ pour ajouter un budget à vos favoris"
             in_progress: "Mes budgets en cours"
             no_in_progress_title: "Aucun budget en cours"
             no_in_progress_message: "Commencez à gérer vos finances en créant votre premier budget"
         form:
-            title: "Nouveau Budget"
+            title: "Créer un budget"
             name: "Nom du budget"
             amount: "Montant"
             description: "Description du budget"
-            create: "Créer le budget"
+            create: "Créer"
             cancel: "Annuler"
             edit:
                 name: "Nom du budget"
@@ -513,34 +768,43 @@ app:
                 description_help: "Ajoutez des détails sur l'objectif et l'utilisation de ce budget"
                 update: "Enregistrer les modifications"
 
+            error:
+                name: "Le nom du budget est requis"
+                amount: "Le montant du budget est requis"
+                amount_invalid: "Le montant du budget doit être un nombre"
+                amount_positive: "Le montant doit être supérieur à 0"
+                description: "La description ne peut pas dépasser 255 caractères"
+                min_name_length: "Le nom du budget doit comporter au moins 3 caractères"
+                max_name_length: "Le nom du budget ne peut pas dépasser 255 caractères"
         card:
-            spent: "Dépenses"
-            remaining: "Restants"
+            spent: "Dépensé"
+            remaining: "Restant"
             add_to_favorites: "Ajouter aux favoris"
             remove_from_favorites: "Retirer des favoris"
-            overdrawn: "Découvert"
+            overdrawn: "Dépassé"
+
         withdraw:
             title: "Retrait de fonds"
-            subtitle: "Effectuer un retrait depuis le budget"
+            subtitle: "Effectuer un retrait du budget"
             balance: "Solde disponible"
             amount: "Montant du retrait"
             amount_help: "Entrez le montant à retirer du budget"
             note: "Note"
             note_placeholder: "Note obligatoire du retrait..."
-            note_hint: "Ajoutez note pour identifier ce retrait (max 20 caractères)."
+            note_hint: "Ajoutez une note pour identifier ce retrait (max 20 caractères)."
             description: "Description"
             description_placeholder: "Description du retrait..."
-            description_hint: "Ajoutez une description  pour identifier ce retrait (max 255 caractères)."
-            document: "Document justificatif (optionnel)"
+            description_hint: "Ajoutez une description pour identifier ce retrait (max 255 caractères)."
+            document: "Document justificatif"
             document_help: "Déposez votre fichier ici"
-            document_hint: "Formats acceptés: PDF, JPG, PNG (max. 5MB)"
+            document_hint: "Formats acceptés : PDF, JPG, PNG (max. 5 Mo)"
             selected_file: "Fichier sélectionné"
-            submit: "Effectuer le retrait"
+            submit: "Confirmer le retrait"
             cancel: "Annuler"
             confirm:
                 title: "Confirmation de transaction"
                 success_title: "Dépense enregistrée"
-                success_subtitle: "La dépense a été correctement enregistrée"
+                success_subtitle: "La dépense a été enregistrée avec succès"
                 amount_label: "Montant débité"
                 details:
                     date: "Date"
@@ -557,16 +821,16 @@ app:
                 balance_label: "Solde actuel du budget"
                 return_button: "Retour au budget"
                 footer: "Transaction enregistrée le"
-
-            
         information:
-            subtitle: "Description détaillée du budget et informations complémentaires."
+            subtitle: "Description détaillée du budget et informations supplémentaires."
             amount: "Montant du budget"
             created: "Créé le"
             entite_name: "Entité"
             empty_description: "Aucune description disponible pour ce budget."
             back: "Retour aux détails du budget"
-
+            no_description: "Aucune description disponible pour ce budget."
+        page: 
+            add : "Ajouter un nouveau budget"
 
     btn:
         new: "Nouveau"
@@ -577,20 +841,25 @@ app:
         back: "Retour"
         confirm: "Confirmer"
         new-members: "Nouveau membre"
-        donation: "Donation"
+        donation: "Don"
     admin:
         menu:
-            user: "Utilisateurs"
-            admin: "Administrateurs"
+            user: "Utilisateur"
             dashboard: "Tableau de bord"
-            audit: "Audit des données"
-            packaging: "Emballages"
+            audit: "Données d'audit"
+            admin: "Administrateur"
+            packaging: "Packaging"
             category_fonction: "Catégorie de fonction"
             availability: "Disponibilité"
-            meeting: "Rendez-vous"
-            fonction: "Fonctions"
-            entite: "Entités"
-            organization: "Organisations"
+            meeting: "Réunion"
+            fonction: "Fonction"
+            entite: "Entité"
+            organization: "Organisation"
+            contact: "Contact"
+            payment: "Paiement"
+            subscription: "Abonnement"
+            waitlist: "Liste d'attente"
+            email_operator: "Opérateur de messagerie"
     link-register:
         title: "Gestion des liens d'inscription"
         flash:
@@ -600,14 +869,17 @@ app:
             created: "Le lien d'inscription a été créé avec succès"
         add: "Créer un nouveau lien d'inscription"
         list: "Liste des liens"
+
         expire_date: "Date d'expiration"
         user: "Utilisateur"
-        action: "Voir les détails"
+        action: "Afficher les détails"
         modal:
-            title: "Liste des inscription via le lien"
+            title: "Liste des liens d'inscription"
             firstname: "Prénom"
             lastname: "Nom"
             no_members: "Aucun membre n'a utilisé ce lien d'inscription"
+            loading: "Chargement..."
+            close : "Fermer"
         status:
             label: "Statut"
             valid: "Valide"
@@ -615,7 +887,7 @@ app:
         no_links: "Aucun lien d'inscription trouvé"
         copy:
             success: "Copié !"
-            error: "Erreur de copie"
+            error: "Échec de la copie"
         button:
             add: "Ajouter"
         form:
@@ -634,33 +906,26 @@ app:
             category: "Catégorie"
             loading: "Chargement..."
 
+            
+
     terms:
-        accept: "J'accepte les termes"
+        accept: "J'accepte les"
         link: "Conditions d'utilisation"
-        error: "Vous devez accepter les termes d'utilisation pour continuer"
+        error: "Vous devez accepter les conditions d'utilisation pour continuer"
+        
     register:
         flash:
             error:
                 link_expired: "Le lien a expiré"
             success:
-                account_created: "Votre compte a bien été créé"
-        title: "S'inscrire"
+                account_created: "Votre compte a été créé avec succès"
+        title: "Inscription"
         subtitle: "pour rejoindre notre communauté"
         submit: "S'inscrire"
-        have_account: "Déjà un compte ?"
+        have_account: "Déjà membre ?"
         login_link: "Se connecter"
-        required_field: "Champ obligatoire"
-        optional_field: "(facultatif)"
-        placeholder:
-            firstname: "Jean"
-            lastname: "DUPONT"
-            email: "example@email.com"
-            phone: "01 23 45 67 89"
-            password: "Choisissez un mot de passe"
-            password_confirmation: "Confirmez votre mot de passe"
-        password:
-            label: "Mot de passe"
-            confirmation_label: "Confirmez votre mot de passe"
+        required_field: " Champ obligatoire"
+        optional_field: "(optionnel)"
         form:
             function: "Fonction"
             gender: "Genre"
@@ -672,28 +937,39 @@ app:
                 label: "Photo de profil"
                 help: "Cliquez ou déposez votre photo ici"
                 delete: "Supprimer la photo"
-
+        placeholder:
+            firstname: "Jean"
+            lastname: "DUPONT"
+            email: "exemple@email.com"
+            phone: "01 23 45 67 89"
+            password: "Choisissez votre mot de passe"
+            password_confirmation: "Confirmez votre mot de passe"
+        password:
+            label: "Mot de passe"
+            confirmation_label: "Confirmez votre mot de passe"
     menu:
         linkRegister: "Inscription"
         members: 
             title: "Membres"
             new: "Nouveau membre"
-            list: "Annuaire des membres"
+            list: "Répertoire des membres"
             links: "Liens d'inscription"
         group:
             title: "Groupes"
         budget:
-            title: "Budget"
+            title: "Budgets"
         worship:
             title: "Cultes"
         donation:
-            title: "Donations"
+            title: "Dons"
         meeting:
             title: "Rendez-vous"
         invite:
             title: "Invitations"
         calendar:
             title: "Calendrier"
+        availability:
+            title: "Disponibilité"
     login:
         title: "Connexion"
         sign_in: "Se connecter"
@@ -708,15 +984,15 @@ app:
         remember_me: "Se souvenir de moi"
     label:
         hello: "Bonjour"
-        profile: "Mon profil"
+        profile: "Mon Profil"
         email: "Adresse email"
         logout: "Se déconnecter"
         copyright: 'Tous droits réservés.'
     user:
-        title: "Tableau de bord utilisateur"
+        title: "Tableau de bord des membres"
         api:
             status:
-                loading: "Mise à jour en cours..."
+                loading: "Mise à jour du statut..."
                 active: "Actif"
                 inactive: "Inactif"
                 enabled: "Actif"
@@ -727,7 +1003,9 @@ app:
                 not_authenticated: "Utilisateur non authentifié"
                 access_denied: "Accès refusé"
                 no_member_access: "Vous n'avez pas accès à ce membre"
-                status_update: "Une erreur est survenue lors de la mise à jour du statut"
+                status_update: "Une erreur s'est produite lors de la mise à jour du statut"
+                bad_request: "Requête invalide"
+                server_error: "Erreur interne du serveur"
             success:
                 status_updated:
                     enabled: "L'utilisateur a été activé avec succès"
@@ -735,6 +1013,7 @@ app:
         flash:
             error:
                 password_null: "Le mot de passe ne peut pas être vide"
+                create: "Erreur lors de la création du compte : %message%"
             created: "Votre compte a été créé avec succès"
         settings:
             title: "Paramètres"
@@ -743,12 +1022,12 @@ app:
                 account: "Mon compte"
                 edit_info: "Modifier mes informations"
             info:
-                personal: "Informations Personnelles"
+                personal: "Informations personnelles"
                 address: "Adresse"
-                additional: "Informations Complémentaires"
+                additional: "Informations supplémentaires"
                 entity: "Entité"
                 status_label: "Statut"
-                not_set: "Non renseigné(e)"
+                not_set: "Non défini"
                 status_values:
                     active: "Actif"
                     inactive: "Inactif"
@@ -758,7 +1037,7 @@ app:
                 edit:
                     save: "Enregistrer les modifications"
                 password:
-                    title: "Changer le mot de passe"
+                    title: "Changer de mot de passe"
                     current: "Mot de passe actuel"
                     new: "Nouveau mot de passe"
                     hint: "Le mot de passe doit contenir au moins 6 caractères"
@@ -769,7 +1048,7 @@ app:
                     description: "Renforcez la sécurité de votre compte en activant l'authentification à deux facteurs"
                 danger_zone:
                     title: "Zone dangereuse"
-                    warning: "La suppression de votre compte est irréversible"
+                    warning: "La suppression de compte est irréversible"
                     delete_button: "Supprimer mon compte"
                     modal:
                         title: "Confirmation de suppression"
@@ -783,14 +1062,24 @@ app:
         created: "Le service a été créé avec succès"
     date:
         format:
-            type: "numeric"  # Peut être 'numeric' pour '06/03/2025' ou 'full' pour '6 Mars 2025'
+            type: "numeric"  # Peut être 'numeric' pour '03/06/2025' ou 'full' pour '6 mars 2025'
             numeric: "d/m/Y"
             full: "j F Y"
+
     member:
+        upload_picture: 
+            error:
+                no_file: "Aucun fichier sélectionné"
+                general: "Une erreur s'est produite lors du téléchargement du fichier"
+            success: "Photo de profil téléchargée avec succès"
+        api:
+            error:
+                not_authenticated: "Utilisateur non authentifié"
+                no_member_access: "Vous n'avez pas accès à ce membre"
         show:
-            title: "Détail du membre"
+            title: "Détails du membre"
             page_title: "Détails du membre"
-            photo_alt: "Photo du Membre"
+            photo_alt: "Photo du membre"
             default_function: "Membre"
             section:
                 information: "Informations"
@@ -798,52 +1087,60 @@ app:
                 email: "Email"
                 phone: "Téléphone"
                 address: "Adresse"
-                postal_code: "Code Postal"
+                postal_code: "Code postal"
                 city: "Ville"
                 gender: "Genre"
-                join_date: "Date d'Adhésion"
+                join_date: "Date d'adhésion"
                 birthdate: "Date de naissance"
             actions:
                 edit: "Modifier"
                 back_to_list: "Retour à la liste"
                 delete: "Supprimer"
+                
         add:
             title: "Ajouter un nouveau membre"
-            subtitle: "Complétez le formulaire pour ajouter un nouveau membre"
+            subtitle: "Remplissez le formulaire pour ajouter un nouveau membre"
             success: "Membre ajouté avec succès"
             error: "Erreur lors de l'ajout du membre"
             form:
-                firstName: "Prénom"
-                lastName: "Nom"
-                email: "Email"
+                firstName: "Prénom "
+                lastName: "Nom "
+                email: "Email "
                 phone: "Téléphone"
-                address: "Adresse"
-                postal_code: "Code postal"
-                city: "Ville"
-                gender: "Genre"
-                function: "Fonction"
+                address: "Adresse "
+                postal_code: "Code postal "
+                city: "Ville "
+                gender: "Genre "
+                function: "Fonction "
                 birthdate: "Date de naissance"
                 profile_picture:
                     label: "Photo de profil"
-                    help: "Déposez votre photo ici ou cliquez pour sélectionner"
+                    help: "Cliquez ou déposez votre photo ici"
                     delete: "Supprimer la photo"
-                    hint: "Formats acceptés: JPG, PNG. Taille max: 2Mo"
-                    choose: "Choisir une photo"
+                    hint: "Formats acceptés : JPG, PNG. Taille max : 2Mo"
+                    choose: "Choisissez une photo de profil"
+                
                 placeholder:
-                    firstName: "Marie"
+                    firstName: "Jean"
                     lastName: "DUPONT"
                     email: "exemple@email.com"
-                    phone: "06 12 34 56 78"
-                    address: "123 Rue de la Paix"
-                    postal_code: "75001"
+                    phone: "01 23 45 67 89"
+                    address: "123 rue de la Paix"
+                    postal_code: "75000"
                     city: "Paris"
-                    function: "Sélectionner une fonction"
-                    gender: "Sélectionner un genre"
-                
-
+                    function: "Sélectionnez une fonction"
+                    gender: "Sélectionnez un genre"
         edit:
             title: "Modifier le membre"
-            subtitle: "Mettez à jour les informations du membre"
+            subtitle: "Remplissez le formulaire pour modifier les informations du membre"
+            error:
+                required: "Ce champ est obligatoire"
+                invalid_email: "Veuillez entrer une adresse email valide"
+                invalid_phone: "Veuillez entrer un numéro de téléphone valide"
+                invalid_picture: "Veuillez télécharger un fichier image valide (JPG, PNG, WEBP)"
+                js:
+                    invalid_file_type: "Type de fichier invalide. Veuillez télécharger un fichier image."
+                    upload_failed: "Échec du téléchargement de l'image. Veuillez réessayer."
             image:
                 title: "Photo de profil"
                 current: "Photo de profil actuelle"
@@ -851,31 +1148,32 @@ app:
                 delete_current: "Supprimer la photo actuelle"
                 dropzone: "Déposez votre photo de profil ici ou cliquez pour parcourir"
             password:
-                title: "Changer le mot de passe"
+                title: "Changer de mot de passe"
                 current: "Mot de passe actuel"
                 new: "Nouveau mot de passe"
                 hint: "Le mot de passe doit contenir au moins 6 caractères"
                 update: "Mettre à jour le mot de passe"
                 error:
                     invalid_current: "Le mot de passe actuel est invalide"
+
         email:
             welcome_subject: "Bienvenue sur Church Manager"
         flash:
             created:
-                success: "Le membre a bien été ajouté et un email avec ses identifiants lui a été envoyé"
-                email_failed: "Le membre a été créé mais l'envoi de l'email a échoué. Mot de passe temporaire : %password%"
-            updated: "Le membre a été modifié avec succès"
+                success: "Le membre a été ajouté avec succès et les identifiants de connexion ont été envoyés par email"
+                email_failed: "Le membre a été créé mais l'envoi d'email a échoué. Mot de passe temporaire : %password%"
+            updated: "Le membre a été mis à jour avec succès"
             deleted: "Le membre a été supprimé avec succès"
             error:
-                update: "Une erreur est survenue lors de la modification du membre"
+                update: "Une erreur s'est produite lors de la mise à jour du membre"
                 not_logged_in: "Utilisateur non connecté"
-                contact_admin: "Veuillez contacter votre admin"      
+                contact_admin: "Veuillez contacter votre administrateur"
                 unauthorized: "Accès non autorisé"
                 create: "Erreur lors de la création du membre"
                 create_with_message: "Erreur lors de la création du membre : %message%"
         list:
             title: "Liste des membres"
-            directory: "Annuaire des membres"
+            directory: "Répertoire des membres"
             search: "Rechercher un membre..."
             search_placeholder: "Rechercher un membre..."
             sort_by: "Trier par :"
@@ -894,6 +1192,7 @@ app:
             confirm_deactivate: "Êtes-vous sûr de vouloir désactiver le membre %name% ?"
             activate: "Activer"
             deactivate: "Désactiver"
+
             header:
                 profile: "Photo"
                 member: "Membre"
@@ -907,7 +1206,7 @@ app:
                 photo: "Photo du membre"
             default:
                 member: "Membre"
-                not_set: "Non renseigné"
+                not_set: "Non défini"
             toggle:
                 enable: "Activer le membre"
                 disable: "Désactiver le membre"
@@ -924,75 +1223,93 @@ app:
             recent_activities: "Activités récentes"
             activity:
                 member_name: "Jean Dupont"
-                joined_ministry: "A rejoint le Ministère de la Jeunesse"
+                joined_ministry: "A rejoint le ministère de la jeunesse"
                 today: "Aujourd'hui"
-
+            tabs: 
+                list: "Liste des membres"
+                add: "Ajouter un membre"
+                links: "Liens d'inscription"
         modal: 
             delete_confirmation: "Confirmation de suppression"
-            delete_confirmation_message: "Êtes-vous sûr de vouloir supprimer '%name%' de la liste des membres ?"
+            delete_confirmation_message: "Êtes-vous sûr de vouloir supprimer '%name%' de la liste des membres ? "
             delete_confirmation_warning: "Cette action est irréversible et entraînera la perte de toutes les données associées."
             cancel: "Annuler"
             confirm_delete: "Supprimer définitivement"
-
+            
     group:
-        
+        list:
+            title: "Groupes de l'église"
+            young_adults: "Jeunes adultes"
+            member_count: "{ count } Membres"
+            meeting: "Réunion"
+            meeting_time: "Vendredi 19h00"
+            leader: "Responsable"
+            members: "Membres"
+            button:
+                add: "Ajouter un groupe"
+                manage: "Gérer le groupe"
+            more_members: "+{count}"
         image:
             dropzone: "Déposez votre photo de profil ici ou cliquez pour parcourir"
             preview: "Aperçu de la photo de profil"
-        action:
-            save_member: "Enregistrer le membre"
-            update_member: "Mettre à jour le membre"
-            reset: "Réinitialiser le formulaire"
-        delete: "Retirer"
+    action:
+        save_member: "Enregistrer le membre"
+        update_member: "Mettre à jour le membre"
+        reset: "Réinitialiser le formulaire"
+        delete: "Supprimer"
     form:
         optional: "optionnel"
-        required: "*"
+        required: ""
         select:
-            default: "Sélectionner une option"
+            default: "Sélectionnez une option"
     navbar:
         home: "Accueil"
-        about: "Notre église"
-        masses: "Messes"
+        about: "Qui sommes-nous ?"
+        masses: "Offices"
         events: "Nos événements"
         contact: "Contact"
-        login: "Connexion"
-        logout: "Déconnexion"
+        login: "Se connecter"
+        logout: "Se déconnecter"
         dashboard: "Tableau de bord"
-        account: "Mon profil"
-
+        account: "Profil"
+        pricing: "Forfaits"
     group_member:
         title: "Gestion des groupes"
-        title_edit: "Gestion des groupes"
+        title_edit: "Modifier le membre du groupe"
         create:
-            title: "Créer un groupe"
-            subtitle: "Complétez le formulaire pour créer un groupe"
+            title: "Créer un nouveau groupe"
+            subtitle: "Remplissez le formulaire pour créer un nouveau groupe"
             success: "Le groupe a été créé avec succès"
             error: "Erreur lors de la création du groupe"
+
         delete:
             success: "Le groupe a été supprimé avec succès"
             error: "Erreur lors de la suppression du groupe"
-            title: "Vous confirmez la suppression du groupe"
+            title: "Confirmer la suppression du groupe"
             confirmation_message: "Êtes-vous sûr de vouloir supprimer ce groupe ?"
             detail_message: "Cette action est irréversible."
             confirm: "Supprimer"
+
         btn:
-            show_form: "Ajouter un groupe"
+            show_form: "Afficher le formulaire"
             add: "Ajouter"
+            cancel: "Annuler"
             edit: "Modifier"
             delete: "Supprimer"
-            cancel: "Annuler"
         form:
             name: "Nom du groupe"
-            placeholder: "Communauté de foi"
+            placeholder: "Groupe de prière"
+            placeholder_name: "Communauté de Foi "
             description: "Description du groupe"
             placeholder_description: "Description du groupe"
-            submit: "Créer le groupe"
+            submit: "Créer"
             cancel: "Annuler"
             save: "Enregistrer"
         edit:
             title: "Modifier le groupe"
         
 
+            
 
         group:
             list: "Membres"
@@ -1005,31 +1322,32 @@ app:
             label: "Photo de profil du groupe"
             help: "Cliquez ou déposez votre photo ici"
             delete: "Supprimer la photo du groupe"
-            hint: "Formats acceptés: JPG, PNG (max. 5MB)"
+            hint: "Formats acceptés : JPG, PNG. Taille max : 2Mo"
     group_member_list:
             title: "Groupes"
             table_header:
                 member: "Liste des membres"
+            # Les statistiques sont définies plus bas dans le fichier
+            upload_picture:
+                success: "Photo du membre téléchargée avec succès"
+                error: "Erreur lors du téléchargement de la photo du membre"
             btn:
                 add: "Ajouter au groupe"
-            upload_picture:
-                success: "La photo du membre a été téléchargée avec succès"
-                error: "Erreur lors du téléchargement de la photo du membre"
             action:
                     create:
-                        success : "Le membre a bien été ajouté au groupe"
+                        success : "Le membre a été ajouté au groupe avec succès"
                         error: "Erreur lors de l'ajout du membre au groupe"
                         warning: "Ce membre est déjà dans le groupe"
                     delete:
-                        success: "Le membre a bien été supprimé du groupe"
+                        success: "Le membre a été retiré du groupe avec succès"
                         error: "Erreur lors de la suppression du membre du groupe"
                         warning: "Ce membre n'est pas dans le groupe"
                     update:
-                        success: "Le membre a bien été mis à jour"
+                        success: "Le membre a été mis à jour avec succès"
                         error: "Erreur lors de la mise à jour du membre"
                         warning: "Ce membre n'est pas dans le groupe"
             modal:
-                title: "Vous confirmez la suppression du membre ?"
+                title: "Confirmez-vous la suppression du membre ?"
                 text: "Cette action est irréversible."
                 cancel: "Annuler"
                 confirm: "Supprimer"
@@ -1039,34 +1357,100 @@ app:
                 member: "Membres"
             stats:
                 title: "Statistiques"
-                totalMembers: "Nombre total de membres"
-                active_members: "Nombre de membres actifs"
-                new_members: "Nombre de nouveaux membres"
-                gender_ratio: "Ratio genre"
+                total_members: "Total des membres"
+                active_members: "Membres actifs"
+                new_members: "Nouveaux membres"
+                gender_ratio: "Ratio hommes/femmes"
             form:
                 btn: "Ajouter un membre"
                 cancel: "Annuler"
                 submit: "Ajouter"
-                placeholder: "Sélectionnez un ou plusieurs membres..."
+                placeholder: "Sélectionner un membre"
             edit:
                 title: "Modifier le groupe"
                 group_name: "Nom du groupe"
                 description: "Description du groupe"
                 save: "Enregistrer"
                 cancel: "Annuler"
-                assigned_to: "Gérer par "
+                assigned_to: "Assigné à"
                 created_at: "Créé le"
             delete:
-                title: "Vous confirmez la suppression du groupe "
+                title: "Confirmez-vous la suppression du groupe"
                 text: "Cette action est irréversible."
                 cancel: "Annuler"
                 confirm: "Supprimer"
             delete_member:
-                title: "Supprimer un membre du groupe"
+                title: "Retirer le membre du groupe"
                 message: "Êtes-vous sûr de vouloir retirer \"%name%\" du groupe ?"
-                detail_message: "Cette action supprimera le membre de ce groupe mais ne supprimera pas son compte."
+                detail_message: "Cette action retirera le membre de ce groupe mais ne supprimera pas son compte."
                 confirm: "Retirer"
                 cancel: "Annuler"
+                
+    availability:
+        form:
+            label: 
+                date_start: "Date de début"
+                date_end: "Date de fin"
+                max_meeting: "Nombre de places"
+                color: "Couleur"
+                last_name: "Nom"
+                first_name: "Prénom"
+                full_name: "Nom complet"
+                email: "E-mail"
+                description: "Descriotion"
+                created: "Créer"
+                gender: "Genre"
+                phone: "Téléphone"
+                people: "Nombre de personnes"
+                mode: "Mode"
+                type: "Type"
+                subject: "Sujet"
+            button: 
+                cancel: "Annuler"
+                save: "Enregistrer"
+            placeholder: 
+                last_name: "Dupont"
+                first_name: "Daniel"
+                full_name: "Dupont Daniel"
+                email: "Exemple@gmail.com"
+                phone: "+33 7 67 54 35 37"
+                subject: "Accompagnement de couple"
+                description: "Saisissez votre description ici..."
+                people: "5"
+                color: "Choissiez une couleur"
+                date_start: "Date de début"
+                date_end: "Date de fin"
+        tab_component: 
+            title_list: "Disponibilités"
+            title_add: "Ajouter disponibilités"
+            title_manager: "Gérer disponibilités"
+        availability_list: 
+            title: "Liste de disponibilité"
+            name: "Nom"
+            date: "Date"
+            meeting_number: "Nombre de places"
+            add: "Ajouter"
+        availability_filter: 
+            title: "Filtrer les disponibilités"
+            status: "Statut"
+            filter_by: "Trier par"
+            period: "Période"
+            reset: "Réinitialiser"
+            all: "Tous"
+            past: Passés
+            future: "À venir"
+            active: "Actifs"
+            name_asc: "Nom (A-Z)"
+            name_desc: "Nom (Z-A)"
+            search: "Rechercher"
+            older: "Plus anciennes"
+            most_recent: "Plus récentes"
+            croissant: "Ordre croissant"
+            decreasing: "Ordre décroissant"
+        availability_new:
+            title_add: "Ajouter disponibilités"
+            button_label: "Créer"
+       
 
 form:
     gender:
@@ -1082,7 +1466,7 @@ form:
         email: "Email"
         email_placeholder: "exemple@email.com"
         phone: "Téléphone"
-        phone_placeholder: "+33 6 XX XX XX XX"
+        phone_placeholder: "+33 XXX XXX XXXX"
         role: "Rôle"
         type: "Type d'invitation"
     client:
@@ -1130,12 +1514,12 @@ form:
         yes: "Oui"
     invitedBy:
         social_media: "Réseaux sociaux"
-        came_by_myself: "Venu de lui-même"
-        invited_by_church_member: "Invité par un membre de l'église"
-        referred_by_external_person: "Référé par une personne externe"
+        came_by_myself: "Je suis venu(e) seul(e)"
+        invited_by_church_member: "Invité(e) par un membre de l'église"
+        referred_by_external_person: "Recommandé(e) par une personne extérieure"
     receptionFeedback:
         excellent: "Excellent"
-        good: "Bon"
+        good: "Bien"
         average: "Moyen"
         poor: "Mauvais"
         very_poor: "Très mauvais"
@@ -1147,59 +1531,171 @@ form:
             role_member: "Membre"
         type:
             type_invite: "Invitation"
-            type_speaker: "Intervenant"
+            type_speaker: "Orateur"
             type_leader: "Leader"
 worship:
     index:
-        title: "Culte"
+        title: "Liste des cultes"
     edit:
         title: "Modifier le culte"
     add:
         title: "Ajouter un culte"
+
 operation:
     type:
-        check: 'Chèque'
-        cash: 'Espèces'
-        online: 'Paiement en ligne'
-        bank_transfert: 'Virement bancaire'
+        check: "Chèque"
+        cash: "Espèces"
+        online: "Paiement en ligne"
+        bank_transfert: "Virement bancaire"
 
-# Months
-month:
-  january:
-    full: Janvier
-    short: Jan
-  february:
-    full: Février
-    short: Fév
-  march:
-    full: Mars
-    short: Mar
-  april:
-    full: Avril
-    short: Avr
-  may:
-    full: Mai
-    short: Mai
-  june:
-    full: Juin
-    short: Juin
-  july:
-    full: Juillet
-    short: Juil
-  august:
-    full: Août
-    short: Août
-  september:
-    full: Septembre
-    short: Sep
-  october:
-    full: Octobre
-    short: Oct
-  november:
-    full: Novembre
-    short: Nov
-  december:
-    full: Décembre
-    short: Déc
 legal:
-    footer_text: "Tous droits réservés"
+    footer_text: "Tous droits réservés."
+
+tags:
+    default: "Par défaut"
+    priere: "Prière"
+    jeune: "Jeûne"
+    reunion: "Réunion"
+    formation: "Formation"
+    sortie: "Sortie"
+    voyage: "Voyage"
+    conference: "Conférence"
+    fete: "Fête"
+    anniversaire: "Anniversaire"
+    mariage: "Mariage"
+    deces: "Décès"
+    naissance: "Naissance"
+    bapteme: "Baptême"
+    premier-communion: "Première communion"
+    confirmation: "Confirmation"
+    ordination: "Ordination"
+    profesion-religieuse: "Profession religieuse"
+    reconciliation: "Réconciliation"
+    malade: "Visite aux malades"
+    deuil: "Deuil"
+    remerciement: "Remerciement"
+    pardon: "Pardon"
+
+# Traductions pour les mois
+months:
+    january: "Janvier"
+    february: "Février"
+    march: "Mars"
+    april: "Avril"
+    may: "Mai"
+    june: "Juin"
+    july: "Juillet"
+    august: "Août"
+    september: "Septembre"
+    october: "Octobre"
+    november: "Novembre"
+    december: "Décembre"
+
+# Traductions pour les graphiques
+charts:
+    member_growth: "Croissance des membres"
+    gender:
+        men: "Hommes"
+        women: "Femmes"
+
+seo:
+    meta:
+        title: "Church Manager - Logiciel de gestion d'église complet"
+        description: "Church Manager - Solution complète pour la gestion de votre église. Simplifiez la gestion des membres, événements, dons, cultes et finances avec notre plateforme intuitive."
+        keywords: "gestion église, logiciel église, church management, gestion membres, gestion dons, gestion cultes, événements église, gestion église française"
+        author: "Church Manager"
+        og:
+            title: "Church Manager - Logiciel de gestion d'église complet"
+            description: "Simplifiez la gestion de votre église avec Church Manager. Une solution complète pour la gestion des membres, événements, dons et plus encore."
+            type: "website"
+        twitter:
+            card: "summary_large_image"
+
+label:
+    type:
+        mariage: "Mariage"
+        spirituel: "Spirituel"
+        confession: "Confession"
+        temoignage: "Témoignage"
+        dons: "Dons"
+        personnel: "Personnel"
+        familiale: "Familiale"
+        couple: "Couple"
+    
+    mode: 
+        telephone: "Téléphone"
+        presentiel: "Présentiel"
+        visio: "Visioconférence"
+
+# Traductions pour template email waitlist_confirmation.html.twig
+
+waitlist: 
+    welcom: "Bienvenue sur la liste d'attente de"
+    church_manager: "Church Manager"
+    welcom_to: "Bienvenue sur"
+    for_you: "à vous"
+    slogan: "Simplifiez la gestion de votre église. Centralisez. Organisez. Maîtrisez."
+    thank: "Merci pour votre inscription "
+    joint: "!  Vous avez officiellement rejoint la "
+    list: "liste d’attente"
+    testing: "pour tester en avant-première"
+    coming_benefits_title: "Ce qui vous attend"
+    early_demo: "Accès anticipé à la démo interactive"
+    feedback: "Possibilité de nous partager vos retours"
+    offer: "1 mois offert sur la formule de votre choix"
+    avantages: "Vos avantages exclusifs"
+    essai: "30 jours d’essai gratuit"
+    premium: "avec toutes les fonctionnalités premium"
+    support: "Accompagnement personnalisé"
+    setup: "pour la mise en place"
+    discount: "Sur votre abonnement la première année"
+    discount_percent: "-20%"
+    demo_soon: "très prochainement pour une démonstration personnalisée"
+    team_contact: "Notre équipe vous contactera"
+    see_offers: "Voir toutes nos offres"
+    see_you: "À très bientôt,"
+    team: "L’équipe"
+
+    contact: 
+        title: "Nouvelle demande de contact"
+        sub_title: "Nouveau message"
+        message: "Nous examinons attentivement votre demande."
+        message_reason_received: "Nous avons bien reçu votre message concernant le motif suivant: "
+        thank_contact: "Nous vous remercions de nous avoir contactés."
+        team_response_time: "Notre équipe va étudier votre demande et vous répondra dans les plus brefs délais, généralement sous 24 heures ouvrées."
+        features_title: "En attendant"
+        features_info: "Si vous souhaitez découvrir nos fonctionnalités, n’hésitez pas à visiter notre site ou à consulter notre documentation. Vous pouvez également nous joindre via nos réseaux sociaux ci-dessous et rester informé(e) de nos actualités."
+        go_site: "Aller sur le site"
+        new_contact_request: "Une nouvelle demande de contact a été soumise via le formulaire de contact du site web."
+        new_messge: "Nouveau message !"
+        you_receive: "Vous avez reçu un nouveau message"
+        request: " Détails de la demande"
+        service: "Service"
+        phone: "Téléphone"
+        message_title: "Message"
+        email: "Email"
+        name: "Nom"
+        receive: "Message bien reçu !"
+        content: "Nous avons bien reçu votre message concernant le motif suivant:"
+
+    admin: 
+        title: "Nouvelle inscription à la liste d'attente"
+        good_news: "Bonne nouvelle"
+        waitlist_news: "Une nouvelle personne s'est inscrite à la liste d'attente pour "
+        details: "Détails de l'inscrit"
+        message: "Vous pouvez contacter cette personne pour lui proposer une démonstration personnalisée"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

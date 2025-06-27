@@ -1,0 +1,136 @@
+/* Styles de l'en-tête */
+	.page__header {
+	    background-color: #5e35b1;
+	    color: white;
+	    padding-top: 100px;
+	    padding-bottom: 100px;
+	    position: relative;
+	    margin-top: 80px;
+	    overflow: hidden;
+	}
+
+	.page__header-background {
+	    position: absolute;
+	    top: 0;
+	    left: 0;
+	    width: 100%;
+	    height: 100%;
+	    display: flex;
+	    justify-content: center;
+	    align-items: center;
+	    overflow: hidden;
+	}
+
+	.page__header-background-text {
+	    font-size: 3rem;
+	    font-weight: 900;
+	    color: rgba(255, 255, 255, 0.05);
+	    text-transform: uppercase;
+	    user-select: none;
+	    display: block;
+	    width: 100%;
+	    text-align: center;
+	    overflow: hidden;
+		margin-bottom: 15px;
+	}
+
+	.page__header-title {
+	    font-size: 3.5rem;
+	    font-weight: 700;
+	    color: #fff;
+	}
+
+	.page__header-subtitle {
+	    font-size: 1.2rem;
+	    margin-top: 20px;
+	}
+
+	.page__header-wave {
+	    position: absolute;
+	    bottom: 0;
+	    left: 0;
+	    width: 100%;
+	    overflow: hidden;
+	    line-height: 0;
+	    transform: rotate(180deg);
+	}
+
+	.page__header-wave svg {
+	    position: relative;
+	    display: block;
+	    width: calc(100% + 1.3px);
+	    height: 80px;
+	}
+
+	.page__header-wave-fill {
+	    fill: #FFFFFF;
+	}
+
+
+	/* Styles du contenu principal */
+	.page__content {
+	    padding: 50px 0;
+	}
+
+	.page__main {
+	    padding-top: 50px;
+	}
+	.page__main h5{
+	    margin-top: 40px;
+    	margin-bottom: 5px;
+	}
+
+	.page__main h2 {
+	    color: #5e35b1;
+	    font-size: 2.2rem;
+	    font-weight: 700;
+	    margin-bottom: 30px;
+	}
+
+	.page__main h3 {
+	    color: #333;
+	    font-size: 1.5rem;
+	    font-weight: 600;
+	    margin-top: 30px;
+	    margin-bottom: 20px;
+	}
+
+	.page__main p {
+	    color: #555;
+	    line-height: 1.8;
+	    margin-bottom: 20px;
+	}
+
+	.page__main ul,
+	.page__main ol {
+	    color: #555;
+	    line-height: 1.8;
+	    margin-bottom: 30px;
+	    padding-left: 20px;
+	}
+
+	.page__main li {
+	    margin-bottom: 10px;
+	}
+	.page__main i{
+		font-size: 7px;
+		color: #5e35b1;
+	}
+	.non_eu_transfer i{
+		font-size: 17px;
+	}
+
+	/* Responsive */
+	@media(max-width: 768px) {
+	    .page__header {
+	        padding-bottom: 70px;
+	    }
+
+	    .page__header-title {
+	        font-size: 2.5rem;
+	    }
+
+	    .page__sidebar {
+	        margin-bottom: 30px;
+	    }
+	}

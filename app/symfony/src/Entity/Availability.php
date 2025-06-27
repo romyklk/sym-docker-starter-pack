@@ -19,9 +19,6 @@ class Availability
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\ManyToOne(inversedBy: 'availabilities')]
-    private ?Meeting $meeting = null;
-
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $name = null;
 
@@ -46,6 +43,9 @@ class Availability
     #[ORM\ManyToOne(inversedBy: 'availabilities')]
     private ?User $createdBy = null;
 
+    #[ORM\ManyToOne(inversedBy: 'availabilitiesUsers')]
+    private ?User $member = null;
+
     public function __toString(): string
     {
         return $this->getName() ?? 'Availability';
@@ -54,18 +54,6 @@ class Availability
     public function getId(): ?int
     {
         return $this->id;
-    }
-
-    public function getMeeting(): ?Meeting
-    {
-        return $this->meeting;
-    }
-
-    public function setMeeting(?Meeting $meeting): static
-    {
-        $this->meeting = $meeting;
-
-        return $this;
     }
 
     public function getName(): ?string
@@ -160,6 +148,18 @@ class Availability
     public function setCreatedBy(?User $createdBy): static
     {
         $this->createdBy = $createdBy;
+
+        return $this;
+    }
+
+    public function getMember(): ?User
+    {
+        return $this->member;
+    }
+
+    public function setMember(?User $member): static
+    {
+        $this->member = $member;
 
         return $this;
     }

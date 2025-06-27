@@ -1,454 +1,29 @@
+{% trans_default_domain 'meeting' %}
 {% extends 'base_app.html.twig' %}
 
 {% block title %}
-    Tableau de bord |
-    {{ parent() }}
+    {{ 'app.availability.dashboard.common.dash'|trans }}
 {% endblock %}
 
 {% block stylesheets %}
     {{ parent() }}
-    <style>
-        /* Dashboard styles */
-        .dashboard {
-            --dashboard-primary: var(--primary);
-            --dashboard-secondary: var(--secondary);
-            --dashboard-success: var(--success);
-            --dashboard-gradient: linear-gradient(135deg, var(--primary) 0%, var(--indigo) 100%);
-            --dashboard-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-            --dashboard-transition: all 0.3s ease;
-            --dashboard-border-radius: 12px;
-        }
+    <link rel="stylesheet" href="{{ asset('styles/profil.css') }}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fullcalendar/core@6.1.10/main.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fullcalendar/daygrid@6.1.10/main.min.css">
+    <link rel="stylesheet" href="{{ asset('styles/meetings-popover.css') }}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fullcalendar/timegrid@6.1.10/main.min.css">
+{% endblock %}
 
-        /* Dashboard header with stats */
-        .dashboard__header {
-            position: relative;
-            margin-bottom: 1.5rem;
-            border-radius: var(--dashboard-border-radius);
-            box-shadow: var(--dashboard-shadow);
-            background-color: white;
-            overflow: hidden;
-        }
+{% block javascripts %}
+    {{ parent() }}
+    <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/core@6.1.10/index.global.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/daygrid@6.1.10/index.global.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/interaction@6.1.10/index.global.min.js"></script>
+{% endblock %}
 
-        .dashboard__stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 1.5rem;
-            padding: 1.5rem;
-        }
-
-        .dashboard__stat-card {
-            display: flex;
-            align-items: center;
-            padding: 1.25rem;
-            border-radius: 10px;
-            background-color: #fff;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-            transition: var(--dashboard-transition);
-        }
-
-        .dashboard__stat-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-        }
-
-        .dashboard__stat-icon {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 50px;
-            height: 50px;
-            border-radius: 10px;
-            margin-right: 1rem;
-            font-size: 1.25rem;
-            color: white;
-        }
-
-        .dashboard__stat-content {
-            flex: 1;
-        }
-
-        .dashboard__stat-value {
-            font-size: 1.5rem;
-            font-weight: 700;
-            line-height: 1.2;
-            margin-bottom: 0.25rem;
-            color: var(--dark);
-        }
-
-        .dashboard__stat-label {
-            font-size: 0.875rem;
-            color: var(--text-muted);
-            margin: 0;
-        }
-
-        /* Tab navigation */
-        .dashboard__tabs {
-            display: flex;
-            align-items: center;
-            background-color: white;
-            border-radius: var(--dashboard-border-radius);
-            padding: 0.5rem;
-            box-shadow: var(--dashboard-shadow);
-            margin-bottom: 0.5rem;
-        }
-
-        .dashboard__tab {
-            flex: 1;
-            text-align: center;
-        }
-
-        .dashboard__tab-link {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 1rem;
-            color: var(--text-muted);
-            font-weight: 500;
-            border-radius: 8px;
-            transition: var(--dashboard-transition);
-            text-decoration: none !important;
-        }
-
-        .dashboard__tab-link:hover {
-            color: var(--dark);
-            background-color: rgba(0, 0, 0, 0.03);
-        }
-
-        .dashboard__tab-link.active {
-            color: white;
-            background-color: var(--indigo);
-        }
-
-        .dashboard__tab-link i {
-            font-size: 1.25rem;
-            margin-bottom: 0.5rem;
-        }
-
-        /* Content area */
-        .dashboard__content {
-            background-color: white;
-            border-radius: var(--dashboard-border-radius);
-            box-shadow: var(--dashboard-shadow);
-            overflow: hidden;
-        }
-
-        /* Activity section */
-        .dashboard__activity {
-            margin-top: 1.5rem;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .dashboard__card {
-            background-color: white;
-            border-radius: var(--dashboard-border-radius);
-            box-shadow: var(--dashboard-shadow);
-            height: 100%;
-            overflow: hidden;
-            transition: var(--dashboard-transition);
-        }
-
-        .dashboard__card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
-        }
-
-        .dashboard__card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1.25rem 1.5rem;
-            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-        }
-
-        .dashboard__card-title {
-            font-size: 1.15rem;
-            font-weight: 600;
-            margin: 0;
-            display: flex;
-            align-items: center;
-        }
-
-        .dashboard__card-title i {
-            margin-right: 0.75rem;
-            color: var(--dashboard-primary);
-        }
-
-        .dashboard__card-body {
-            padding: 1.5rem;
-            max-height: 350px;
-            overflow-y: auto;
-        }
-
-        /* Notification list */
-        .dashboard__notification-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        .dashboard__notification-item {
-            display: flex;
-            align-items: center;
-            padding: 1rem 0;
-            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-        }
-
-        .dashboard__notification-item:last-child {
-            border-bottom: none;
-        }
-
-        .dashboard__notification-avatar {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            margin-right: 1rem;
-            flex-shrink: 0;
-        }
-
-        .dashboard__notification-content {
-            flex: 1;
-        }
-
-        .dashboard__notification-title {
-            font-weight: 500;
-            margin: 0 0 0.25rem;
-        }
-
-        .dashboard__notification-text {
-            font-size: 0.875rem;
-            color: var(--text-muted);
-            margin: 0;
-        }
-
-        .dashboard__notification-time {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            margin-top: 0.25rem;
-            display: block;
-        }
-
-        /* Todo list */
-        .dashboard__todo-form {
-            margin-bottom: 1rem;
-        }
-
-        .dashboard__todo-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        .dashboard__todo-item {
-            display: flex;
-            align-items: center;
-            padding: 0.75rem;
-            background-color: rgba(0, 0, 0, 0.02);
-            border-radius: 8px;
-            margin-bottom: 0.5rem;
-            transition: var(--dashboard-transition);
-        }
-
-        .dashboard__todo-item:hover {
-            background-color: rgba(0, 0, 0, 0.04);
-        }
-
-        .dashboard__todo-checkbox {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            margin-right: 0.75rem;
-            cursor: pointer;
-            font-size: 1.25rem;
-            color: var(--text-muted);
-            transition: var(--dashboard-transition);
-        }
-
-        .dashboard__todo-text {
-            flex: 1;
-            font-size: 0.95rem;
-            transition: var(--dashboard-transition);
-        }
-
-        .dashboard__todo-badge {
-            padding: 0.25rem 0.75rem;
-            border-radius: 50px;
-            font-size: 0.75rem;
-            font-weight: 500;
-        }
-
-        .dashboard__todo-item.finished .dashboard__todo-checkbox {
-            color: var(--dashboard-success);
-        }
-
-        .dashboard__todo-item.finished .dashboard__todo-text {
-            text-decoration: line-through;
-            color: var(--text-muted);
-        }
-
-        /* Welcome message with profile */
-        .dashboard__welcome {
-            padding: 2rem;
-            background: var(--dashboard-gradient);
-            border-radius: var(--dashboard-border-radius);
-            color: white;
-            display: flex;
-            align-items: center;
-            margin-bottom: 0.5rem;
-            position: relative;
-        }
-
-        .dashboard__welcome-profile {
-            margin-right: 2rem;
-        }
-
-        .dashboard__welcome-avatar {
-            position: relative;
-            width: 200px;
-            height: 200px;
-            border-radius: 50%;
-            border: 4px solid rgba(255, 255, 255, 0.5);
-            overflow: hidden;
-        }
-
-        .dashboard__avatar-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .dashboard__avatar-edit {
-            position: absolute;
-            bottom: 10px;
-            right: 10px;
-            width: 40px;
-            height: 40px;
-            background: var(--dashboard-primary);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: var(--dashboard-transition);
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
-            border: 3px solid white;
-            z-index: 5;
-        }
-
-        .dashboard__avatar-edit i {
-            font-size: 1.2rem;
-            color: white;
-        }
-
-        .dashboard__avatar-edit:hover {
-            background: var(--dashboard-secondary);
-            transform: scale(1.1);
-        }
-
-        .dashboard__welcome-content {
-            flex: 1;
-        }
-
-        .dashboard__welcome-title {
-            font-size: 2rem;
-            margin: 0 0 0.75rem;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-            color: var(--white);
-        }
-
-        .dashboard__welcome-entity-badge {
-            display: inline-flex;
-            align-items: center;
-            border-radius: 30px;
-            padding: 0.4rem 1rem;
-            margin-bottom: 0.1rem;
-            font-weight: 500;
-            backdrop-filter: blur(4px);
-        }
-
-        .dashboard__welcome-entity-badge .separator {
-            display: inline-block;
-            width: 4px;
-            height: 4px;
-            background-color: #fff;
-            border-radius: 50%;
-            margin: 0 8px;
-            opacity: 0.7;
-        }
-
-        .dashboard__welcome-info {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1.5rem;
-        }
-
-        .dashboard__welcome-location {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.4rem 1rem;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            backdrop-filter: blur(4px);
-        }
-
-        .dashboard__welcome-status {
-            margin-top: 0.5rem;
-        }
-
-        .dashboard__welcome-badge {
-            display: inline-block;
-            font-size: 0.85rem;
-            padding: 0.4rem 1.2rem;
-            font-weight: 600;
-            border-radius: 30px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-            transition: all 0.3s ease;
-        }
-
-        .dashboard__welcome-badge:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-        }
-
-        .dashboard__welcome-badge.badge-success {
-            background-color: var(--success);
-            color: white;
-        }
-
-        .dashboard__welcome-badge.badge-danger {
-            background-color: var(--danger);
-            color: white;
-        }
-
-        @media(max-width: 991px) {
-            .dashboard__welcome-info {
-                justify-content: center;
-                margin-top: 1rem;
-            }
-
-            .dashboard__welcome-entity-badge {
-                margin: 0 auto 1rem;
-            }
-
-            .dashboard__welcome {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .dashboard__welcome-profile {
-                margin-right: 0;
-                margin-bottom: 1.5rem;
-            }
-        }
-    </style>
+{% block head %}
+    {{ parent() }}
+    <meta name="user-id" content="{{ app.user.id }}">
 {% endblock %}
 
 {% block content %}
@@ -458,13 +33,24 @@
         <!-- Welcome Section -->
         <div class="dashboard__welcome">
             <div class="dashboard__welcome-profile">
-                <div class="dashboard__welcome-avatar" data-controller="profile-image" data-upload-url="{{ path('app_middle_user_profil_upload_picture', {id: app.user.id}) }}">
-                    <img src="{{ app.user.picture ? vich_uploader_asset(app.user, 'pictureFile') : asset('build/images/avatar-placeholder.png') }}" alt="{{ app.user.firstName }} {{ app.user.lastName }}" class="dashboard__avatar-img" data-profile-image-target="avatar">
-                    <div class="dashboard__avatar-edit" data-action="click->profile-image#triggerFileUpload">
-                        <i class="fa-solid fa-camera"></i>
+                {% if app.user.picture %}
+
+                    <div class="dashboard__welcome-avatar" data-controller="profile-image" data-upload-url="{{ path('app_middle_user_profil_upload_picture', {id: app.user.id}) }}">
+                        <img src="{{ app.user.picture ? vich_uploader_asset(app.user, 'pictureFile') : asset('build/images/avatar-placeholder.png') }}" alt="{{ app.user.firstName }} {{ app.user.lastName }}" class="dashboard__avatar-img" data-profile-image-target="avatar">
+                        <div class="dashboard__avatar-edit" data-action="click->profile-image#triggerFileUpload">
+                            <i class="fa-solid fa-camera"></i>
+                        </div>
+                        <input type="file" class="d-none" data-profile-image-target="fileInput" data-action="change->profile-image#handleFileUpload" accept="image/*">
                     </div>
-                    <input type="file" class="d-none" data-profile-image-target="fileInput" data-action="change->profile-image#handleFileUpload" accept="image/*">
-                </div>
+                {% else %}
+                    <div class="dashboard__welcome-avatar" data-controller="profile-image" data-upload-url="{{ path('app_middle_user_profil_upload_picture', {id: app.user.id}) }}">
+                        <img src="{{ show_avatar(app.user) }}" alt="{{ app.user.userIdentifier }}" class="dashboard__avatar-img" data-profile-image-target="avatar">
+                        <div class="dashboard__avatar-edit" data-action="click->profile-image#triggerFileUpload">
+                            <i class="fa-solid fa-camera"></i>
+                        </div>
+                        <input type="file" class="d-none" data-profile-image-target="fileInput" data-action="change->profile-image#handleFileUpload" accept="image/*">
+                    </div>
+                {% endif %}
             </div>
             <div class="dashboard__welcome-content">
                 <h2 class="dashboard__welcome-title">
@@ -485,7 +71,7 @@
                 <div class="dashboard__welcome-info">
                     <div class="dashboard__welcome-location">
                         <i class="fa-solid fa-location-dot"></i>
-                        <span>{{ app.user.city ? app.user.city : 'Aucune localisation' }}</span>
+                        <span>{{ app.user.city ? app.user.city : 'app.availability.dashboard.common.not_localisation'|trans }}</span>
                     </div>
                 </div>
 
@@ -498,26 +84,17 @@
         </div>
 
         <!-- Tabs Navigation -->
-        <div class="dashboard__tabs">
-            <div class="dashboard__tab">
-                <a class="dashboard__tab-link active" data-tab="profile" href="#profile">
-                    <i class="fa-solid fa-gauge-high"></i>
-                    <span>Tableau de bord</span>
-                </a>
-            </div>
-            <div class="dashboard__tab">
-                <a class="dashboard__tab-link" data-tab="activities" href="#activities">
-                    <i class="fa-solid fa-calendar-check"></i>
-                    <span>Activités</span>
-                </a>
-            </div>
-            <div class="dashboard__tab">
-                <a class="dashboard__tab-link" data-tab="settings" href="#settings">
-                    <i class="fa-solid fa-gear"></i>
-                    <span>Réglages</span>
-                </a>
-            </div>
-        </div>
+        {{ component('tab_component_with_anchors', {
+    tabs: [
+    {id: 'profile', title: 'app.availability.dashboard.common.dash'|trans, icon: 'fa-solid fa-gauge-high'},
+    {id: 'meetings', title: 'app.availability.dashboard.common.my_booking'|trans, icon: 'fa-solid fa-calendar-check', url: path('app_middle_user_profil_meetings_api')},
+    {id: 'activities', title: 'app.availability.dashboard.common.activity'|trans, icon: 'fa-solid fa-calendar-days', url: path('app_middle_user_profil_activities')},
+    {id: 'settings', title: 'app.availability.dashboard.common.setings'|trans, icon: 'fa-solid fa-gear', url: path('app_middle_user_profil_settings')},
+    ],
+    activeTab: app.request.get('_fragment') ?: 'profile',
+    storageKey: 'userProfileTabs',
+    contentContainer: 'tab-content',
+    }) }}
 
         <!-- Content Area -->
         <div
@@ -525,239 +102,16 @@
             <!-- Default View (Dashboard) -->
             <div
                 id="default-content">
-                <!-- Stats Row - Only visible in Dashboard tab -->
-                <div class="dashboard__header">
-                    <div class="dashboard__stats">
-                        <div class="dashboard__stat-card">
-                            <div class="dashboard__stat-icon" style="background-color: var(--primary);">
-                                <i class="fa-solid fa-calendar-day"></i>
-                            </div>
-                            <div class="dashboard__stat-content">
-                                <h3 class="dashboard__stat-value">7</h3>
-                                <p class="dashboard__stat-label">Rendez-vous</p>
-                            </div>
-                        </div>
-
-                        <div class="dashboard__stat-card">
-                            <div class="dashboard__stat-icon" style="background-color: var(--success);">
-                                <i class="fa-solid fa-users"></i>
-                            </div>
-                            <div class="dashboard__stat-content">
-                                <h3 class="dashboard__stat-value">12</h3>
-                                <p class="dashboard__stat-label">Événements à venir</p>
-                            </div>
-                        </div>
-
-                        <div class="dashboard__stat-card">
-                            <div class="dashboard__stat-icon" style="background-color: var(--info);">
-                                <i class="fa-solid fa-envelope"></i>
-                            </div>
-                            <div class="dashboard__stat-content">
-                                <h3 class="dashboard__stat-value">5</h3>
-                                <p class="dashboard__stat-label">Messages non lus</p>
-                            </div>
-                        </div>
-
-                        <div class="dashboard__stat-card">
-                            <div class="dashboard__stat-icon" style="background-color: var(--secondary);">
-                                <i class="fa-solid fa-bell"></i>
-                            </div>
-                            <div class="dashboard__stat-content">
-                                <h3 class="dashboard__stat-value">3</h3>
-                                <p class="dashboard__stat-label">Notifications</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
 
                 <!-- Activity Cards -->
-                <div
-                    class="dashboard__activity">
-                    <!-- Notifications Card -->
-                    <div class="dashboard__card">
-                        <div class="dashboard__card-header">
-                            <h5 class="dashboard__card-title">
-                                <i class="fa-solid fa-bell"></i>
-                                Notifications récentes
-                            </h5>
-                        </div>
-                        <div class="dashboard__card-body">
-                            <ul class="dashboard__notification-list">
-                                <li class="dashboard__notification-item">
-                                    <img src="https://api.dicebear.com/9.x/avataaars/svg?seed=Amaya&backgroundColor=65c9ff" alt="Notification" class="dashboard__notification-avatar">
-                                    <div class="dashboard__notification-content">
-                                        <h6 class="dashboard__notification-title">Nouveau rendez-vous</h6>
-                                        <p class="dashboard__notification-text">Un rendez-vous a été confirmé pour le 15 juin à 14h30.</p>
-                                        <span class="dashboard__notification-time">Il y a 2 heures</span>
-                                    </div>
-                                </li>
-                                <li class="dashboard__notification-item">
-                                    <img src="https://api.dicebear.com/9.x/avataaars/svg?seed=Felix&backgroundColor=b6e3f4" alt="Notification" class="dashboard__notification-avatar">
-                                    <div class="dashboard__notification-content">
-                                        <h6 class="dashboard__notification-title">Message de l'administrateur</h6>
-                                        <p class="dashboard__notification-text">Veuillez mettre à jour vos informations personnelles.</p>
-                                        <span class="dashboard__notification-time">Hier</span>
-                                    </div>
-                                </li>
-                                <li class="dashboard__notification-item">
-                                    <img src="https://api.dicebear.com/9.x/avataaars/svg?seed=Sophie&backgroundColor=ffcaa6" alt="Notification" class="dashboard__notification-avatar">
-                                    <div class="dashboard__notification-content">
-                                        <h6 class="dashboard__notification-title">Événement à venir</h6>
-                                        <p class="dashboard__notification-text">La réunion générale aura lieu le 20 juin à 18h00.</p>
-                                        <span class="dashboard__notification-time">Il y a 2 jours</span>
-                                    </div>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <!-- Todo List Card -->
-                    <div class="dashboard__card">
-                        <div class="dashboard__card-header">
-                            <h5 class="dashboard__card-title">
-                                <i class="fa-solid fa-list-check"></i>
-                                À faire
-                            </h5>
-                            <button class="btn btn-sm btn-primary rounded-pill" id="add-task">
-                                <i class="fa-solid fa-plus mr-1"></i>Ajouter
-                            </button>
-                        </div>
-                        <div class="dashboard__card-body">
-                            <div class="dashboard__todo-form d-none" id="todo-input">
-                                <div class="input-group mb-3">
-                                    <input type="text" class="form-control" placeholder="Nouvelle tâche...">
-                                    <div class="input-group-append">
-                                        <button class="btn btn-primary" type="button">Ajouter</button>
-                                    </div>
-                                </div>
-                            </div>
-                            <ul class="dashboard__todo-list">
-                                <li class="dashboard__todo-item finished">
-                                    <div class="dashboard__todo-checkbox">
-                                        <i class="fa-solid fa-circle-check"></i>
-                                    </div>
-                                    <span class="dashboard__todo-text">Mettre à jour mon profil</span>
-                                    <span class="dashboard__todo-badge badge badge-success">Terminé</span>
-                                </li>
-                                <li class="dashboard__todo-item">
-                                    <div class="dashboard__todo-checkbox">
-                                        <i class="fa-regular fa-circle"></i>
-                                    </div>
-                                    <span class="dashboard__todo-text">Confirmer le rendez-vous du 15 juin</span>
-                                    <span class="dashboard__todo-badge badge badge-primary">Aujourd'hui</span>
-                                </li>
-                                <li class="dashboard__todo-item">
-                                    <div class="dashboard__todo-checkbox">
-                                        <i class="fa-regular fa-circle"></i>
-                                    </div>
-                                    <span class="dashboard__todo-text">Répondre aux messages en attente</span>
-                                    <span class="dashboard__todo-badge badge badge-warning">Demain</span>
-                                </li>
-                                <li class="dashboard__todo-item">
-                                    <div class="dashboard__todo-checkbox">
-                                        <i class="fa-regular fa-circle"></i>
-                                    </div>
-                                    <span class="dashboard__todo-text">Préparer la réunion générale</span>
-                                    <span class="dashboard__todo-badge badge badge-info">20 juin</span>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
+                <div class="dashboard__activity">
+                    {# Intégration du calendrier à partir du fichier partiel #}
+                    {{ include('middle/profil/account/_eventcalendar.html.twig', {
+                        worships: worships|default([]),
+                        availabilities: availabilities|default([]),
+                    }) }}
                 </div>
             </div>
         </div>
     </div>
-{% endblock %}
-
-{% block javascripts %}
-    {{ parent() }}
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-const tabLinks = document.querySelectorAll('.dashboard__tab-link');
-const tabContent = document.getElementById('tab-content');
-const defaultContent = document.getElementById('default-content').innerHTML;
-
-function loadTabContent(tab) {
-tabLinks.forEach(link => link.classList.remove('active'));
-document.querySelector (`[data-tab="${tab}"]`).classList.add('active');
-
-if (tab === 'profile') {
-tabContent.innerHTML = `<div id="default-content">${defaultContent}</div>`;
-initTodoFunctionality();
-return;
-}
-
-let url;
-switch (tab) {
-case 'activities': url = '{{ path('app_middle_user_profil_activities') }}';
-break;
-case 'settings': url = '{{ path('app_middle_user_profil_settings') }}';
-break;
-default:
-return;
-}
-
-fetch(url).then(response => response.text()).then(html => {
-tabContent.innerHTML = html;
-
-if (tab === 'settings') {
-}
-}).catch(error => {
-console.error('Error:', error);
-});
-}
-
-function initTodoFunctionality() {
-const addTaskBtn = document.getElementById('add-task');
-if (addTaskBtn) {
-addTaskBtn.addEventListener('click', function (e) {
-e.preventDefault();
-const todoInput = document.getElementById('todo-input');
-todoInput.classList.toggle('d-none');
-if (! todoInput.classList.contains('d-none')) {
-todoInput.querySelector('input').focus();
-}
-});
-}
-
-const checkboxes = document.querySelectorAll('.dashboard__todo-checkbox');
-checkboxes.forEach(checkbox => {
-checkbox.addEventListener('click', function () {
-const todoItem = this.closest('.dashboard__todo-item');
-todoItem.classList.toggle('finished');
-const icon = this.querySelector('i');
-if (todoItem.classList.contains('finished')) {
-icon.className = 'fa-solid fa-circle-check';
-} else {
-icon.className = 'fa-regular fa-circle';
-}
-
-const badge = todoItem.querySelector('.dashboard__todo-badge');
-if (todoItem.classList.contains('finished')) {
-badge.className = 'dashboard__todo-badge badge badge-success';
-badge.textContent = 'Terminé';
-} else {
-badge.className = 'dashboard__todo-badge badge badge-primary';
-badge.textContent = 'À faire';
-}
-});
-});
-}
-
-tabLinks.forEach(link => {
-link.addEventListener('click', function (e) {
-e.preventDefault();
-const tab = this.getAttribute('data-tab');
-loadTabContent(tab);
-
-history.replaceState(null, null, '#' + tab);
-});
-});
-
-const hash = window.location.hash.slice(1) || 'profile';
-loadTabContent(hash);
-
-document.getElementById('default-content').setAttribute('style', 'display:block');
-});
-    </script>
 {% endblock %}

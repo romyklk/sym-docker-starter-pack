@@ -1,0 +1,22 @@
+{% extends 'emails/base_email.html.twig' %}
+
+{% block content %}
+    <h3 class="hello">{{ ('app.email_greeting.' ~ greeting())|trans }}, {{ user }}</h3>
+    <p>{{ 'app.reset_password.email_request_message'|trans }}</p>
+
+    <div style="text-align: center;">
+        <a class="reset-link" href="{{ url('app_reset_password', {token: resetToken.token}) }}">
+            {{ 'app.reset_password.email_reset_button'|trans }}
+        </a>
+    </div>
+
+    <p>{{ 'app.reset_password.email_link_not_working'|trans }}</p>
+
+    <div class="security-info">
+        <p><strong>{{ 'app.reset_password.email_security_note'|trans }}</strong></p>
+        <p class="security-message">{{ 'app.reset_password.email_security_message'|trans }}</p>
+    </div>
+
+    <p>{{ 'app.reset_password.email_regards'|trans }}</p>
+    <p><strong>{{ 'app.reset_password.email_team_cm'|trans }}</strong></p>
+{% endblock %}

@@ -1,0 +1,291 @@
+app:
+  availability:
+    page_title:
+      list: "Liste || Disponibilité"
+      add: "Ajouter || Disponibilité"
+      manage: "Gestion || Disponibilités"
+      edit: "Éditer || Disponibilité"
+      duplicate: "Dupliquer une disponibilité"
+
+    common: 
+      date: "Date"
+      date_start: "Dtae de début"
+      date_end: "Date de fin"
+      date_not_defined: "Date non définie"
+      time_start: "Heure de début"
+      time_end: "Heure de fin"
+      meeting_number: "Nombre de places"
+      meeting_valable: "Places disponibles"
+      title: "Titre"
+      share: "Partager"
+      period: "Période"
+      of: "Du"
+      min_of: " du"
+      at: "Au"
+      no: "Non"
+      yes: "Oui"
+      all: "Tous"
+      message: "Message"
+      see_all: "Voir tous"
+      delete: "Supprimer"
+      limited: "Limité"
+      not_found: "Aucune disponibilité trouvée !"
+      title_add: "Ajouter une disponibilité"
+      subTitle_add: "Si vous êtes dispo de 12h à 18h, créez plusieurs créneaux selon les plages que vous souhaitez proposer."
+      not_meeting: "Aucune réunion trouvée"
+      not_booking: "Aucun rendez-vous trouvé"
+      cancel: "Annuler"
+      canceled: "Annulé"
+      creat: "Créer"
+      archived: "Archiver"
+      archiv: "Archivé"
+      ok: "Confirmé"
+      edit: "Éditer"
+      close: "Fermer"
+      confirm: "Confirmer"
+      update: "Mettre à jour"
+      description: "Description"
+      no_event_description: "Aucune description disponible pour cet événement."
+      color: "Couleur"
+      church: "Église"
+      created_by: "Crée par "
+      created_date: "Date de création" 
+      back: "Retour"
+      back_dash: "Retour au tableau de bord"
+      details: "Détails"
+      action: "Action"
+      confirmed: "Réservation confirmée"
+      complete_event: "Événement complet"
+      finish_event: "Événement terminé"
+      archived_meeting: "Archivage du rendez-vous"
+      progress_event: "Événement en cours"
+      booking: "Rendez-vous"
+      visio: "Visioconférence"
+      phone: "téléphone"
+      face_to_face: "Présentiel"
+      participants: "Participant(s)"
+      participant: "Participant"
+      subject: "Sujet"
+      cancel_booking: "Annuler la réservation"
+      booking_confirmed: "Réservation confirmée"
+      duplicate: "Dupliquer"
+      duplicate_title: "Dupliquer cette disponibilité"
+      search_help: "Essayez d'ajuster votre recherche ou filtre pour trouver ce que vous cherchez."
+
+
+    tab_component:
+      title: "Disponibilités"
+      title_add: "Ajouter disponibilités"
+      title_manager: "Gestion de disponibilités"
+      meeting_manage: "Gestion de rendez-vous"
+      title_list: "Liste de disponibilités"
+      title_meeting: "Liste de rendez-vous"
+
+    filter:
+      filter_by_status: "Filtrer par statut"
+      search: "Rechercher"
+      title: "Filtre de disponibilités"
+      reset: "Réinitialiser"
+      status: "Statut"
+      all: "Tous"
+      active: "Active"
+      futur: "À venir"
+      filter_by: "Filtrer par"
+      past: "Passées"
+      name_asc: "Nom (A-Z)"
+      name_desc: "Nom (Z-A)"
+      older: "Les plus anciennes"
+      most_recent: "Les plus récentes"
+      croissant: "Capacité | Ordre croissant"
+      decreasing: "Capacité | Ordre décroissant"
+    
+    form_add: 
+      label: 
+        name: "Nom"
+        date_start: "Date de début"
+        date_end: "Date de fin"
+        color: "Couleur"
+      placeholder:
+        description: "Saisissez votre description ici..."
+        title: "Saisssez un titre ici..."
+        meeting_number: "Exemple: 5 "
+      required:
+        title: "Merci de donner un titre à cette disponibilité"
+        meeting_number: "Le nombre de places est requis."
+        date_start: "Choisissez la date de début."
+        date_end: "Choisissez la date de fin"
+        date_parent_start: "La date de début ne peut pas être antérieure à maintenant"
+
+    meeting_type:
+      form:
+        label:
+          last_name: "Nom"
+          first_name: "Prénom"
+          gender:
+            title: "Genre"
+            man: "Homme"
+            woman: "Femme"
+          type: "Type"
+          mode: "Mode"
+          email: "E-mail"
+          phone: "Téléphone"
+          subject: "Sujet"
+          description: "description"
+          people: "Nombre de personnes"
+        placeholder: 
+          last_name: " Dupont"
+          first_name: "John"
+          email: "Exemple@gmail.com"
+          phone: "+33 7 56 35 72 77"
+          subject: "Couple et famille"
+          description: "Saisissez votre description ici..."
+          people: "2"
+        required: 
+          last_name: "Merci de renseigner votre nom"
+          first_name: "Merci de renseigner votre présnom"
+          email_required: "L'adresse e-mail est requise."
+          email_format: "Veuillez saisir une adresse e-mail valide."
+          phone_format: "Veuillez saisir un numéro de téléphone valide."
+          meeting_number: "Le nombre de places est requis."
+          subject: "Veuillez saisir le sujet de votre rendez-vous"
+          description: "Veuillez saisir une description"
+
+    form_edit: 
+      title: "Éditer la disponibilité"
+    edit:
+      edit_modal:
+        title: "Éditer la disponibilité"
+        message: "Souhaitez-vous modifier cette disponibilité ?"
+        detail_message: "Vous pourrez modifier les informations, dates et paramètres de cette disponibilité."
+      delete_modal: 
+        title: "Supprimer la disponibilité"
+        message: "Êtes-vous sûr de vouloir supprimer cette disponibilité ?"
+        detail_message: "Cette action est irréversible et ne peut pas être annulée."
+
+    event_details:
+      complete: "Complet"
+      limit: "Limité à: "
+      participants: "Participant(s)"
+      confirmed: "À confirmer"
+      event_completed: "Evénement complet"
+      date_not_confirmed: "Date à confirmer"
+      add_calendar: "Ajouter à mon calendrier"
+      to_book: "Réserver votre place"
+      exist: "Réservation existante"
+      see_book: "Voir ma réservation"
+      see_another_event: "Voir d'autres événements<"
+      your_infos: "Vos informations"
+      confirm: "Confirmer ma réservation"
+      book_details: "Détails de la réservation"
+      details_title: "Détail de l'événement"
+      back_event: "Retour aux événements"
+      message: 
+        event_book: "Vous avez déjà une réservation pour cet événement."
+    meeting_content:
+      button: 
+        all: "Tous"
+        in_progress: "En cours"
+        confirmed: "Confirmée"
+        meeting_confirmed: "Confirmés"
+        meeting_archived: "Archivés"
+        meeting_canceled: "Annulés"
+        pending: "En attente"
+        archived: "Archivée"
+        archiveds: "Archivés"
+        canceled: "Annulée"
+        canceleds: "Annulés"
+      event_action: 
+        canceled: 
+          title: "Annulation de réservation"
+          delete_message: "Êtes-vous sûr de vouloir annuler cette réservation ?"
+        see: 
+          see_event: "Voir l'événement"
+          discover: "Découvrir"
+      message: 
+        no_book: " Vous n'avez aucune réservation pour le moment."
+      warning: 
+        canceled_title: "Annulation de réservation"
+        canceled_message: "Êtes-vous sûr de vouloir annuler cette réservation ?"
+        canceled_confirm: "Confirmer l'annulation."
+
+    user_meeting: 
+      booking_title: "Mes réservations"
+      see_my_booking: "Voir tous mes événements"
+      manage_booking: "Gérer mes réservations"
+    
+    view: 
+      meeting_details: "Détails du rendez-vous"
+      meeting_confirmed: "Confirmation de la réunion"
+      meeting_confirmed_message: "Êtes-vous sûr de vouloir confirmer ce rendez-vous ?"
+      email_message: "Un email de confirmation sera envoyé au participant."
+      modal_canceled:
+        title: "Annulation du rendez-vous"
+        message: "Êtes-vous sûr de vouloir annuler ce rendez-vous ?"
+        message_button: "Annuler le rendez-vous"
+        details_message: "Un email d'annulation sera envoyé aux participants."
+        button_confirm: "Confirmer l'annulation"
+        no_canceled: "Cette action ne peut être annulée."
+        alert: "  La date de cette réunion est dépassée. Elle ne peut plus être confirmée ou annulée."
+      modal_archived: 
+        title: "Archivage du rendez-vous"
+        message: "Êtes-vous sûr de vouloir archiver cette réunion annulée ?"
+        warning: "Cette action est irréversible. La réunion sera déplacée dans les archives."
+
+    dashboard: 
+      common: 
+        my_booking: "Mes réservtions" 
+        dash: "Tableau de bord"
+        not_localisation: "Aucune localisation"
+        activity: "Rendez-vous"
+        setings: "Réglages"
+        next_meeting: "Vos prochains rendez-vous"
+        see_all_meeting: "Voir tous mes rendez-vous"
+        next_event: "Événements à venir"
+        event_month: "Événements à venir ce mois"
+        unread_message: "Messages non lus"
+      message: 
+        not_meeting: "Vous n'avez aucun rendez-vous"
+        not_event_month: "Aucun événement prévu ce mois-ci"
+      calendar: 
+        event_title: "Événements"
+
+
+rdv:
+  activities:
+    title: "Rendez-vous disponibles"
+    filter:
+      sort_by: "Trier par"
+      name_asc: "Nom A-Z"
+      name_desc: "Nom Z-A"
+      more_slots: "Plus de créneaux"
+      less_slots: "Moins de créneaux"
+      closest: "Plus proche"
+      furthest: "Plus loin"
+    table:
+      headers:
+        responsible: "Responsable"
+        available_slots: "Créneaux disponibles"
+        next_availability: "Prochaine disponibilité"
+      no_upcoming: "Aucun à venir"
+    empty_state:
+      title: "Aucun Rendez-vous disponible"
+      description: "Il n'y a actuellement aucun rendez-vous avec des créneaux disponibles."
+  detail:
+    title: "Détail des créneaux"
+    slots_available: "créneaux disponibles"
+    back_button: "Retour"
+    book_button: "Réserver"
+    view_details: "Voir les détails"
+  status:
+    confirmed: "Confirmé"
+    pending: "En attente"
+    cancelled: "Annulé"
+    archived: "Archivé"
+    
+    share:
+      link_copied: "Lien copié dans le presse-papiers !"
+      copy_error: "Erreur lors de la copie du lien"
+      facebook_title: "Partager sur Facebook"
+      twitter_title: "Partager sur Twitter"  
+      email_title: "Partager par email"
+      copy_link_title: "Copier le lien"

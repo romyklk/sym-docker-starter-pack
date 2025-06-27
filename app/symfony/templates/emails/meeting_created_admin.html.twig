@@ -1,0 +1,29 @@
+{% extends 'emails/base_email.html.twig' %}
+
+{% block content %}
+    <h3 class="hello">{{ ('app.email_greeting.' ~ greeting())|trans }} {{ name }},</h3>
+    <p> {{ 'app.email_bookingAdmin.request_received'|trans }} <span class="bold"> {{ name }} </span> {{ 'app.email_booking.for'|trans }}
+      {% if meeting.availabilities|length > 0 %}
+        <span class="bold"> {% set availability = meeting.availabilities.first %} {{ availability.dateStart|date('d/m/Y') }}</span> {{ 'app.email_booking.at'|trans }} <span class="bold">{{ availability.dateStart|date('H:i') }}</span>
+        <span> {{ 'app.email_booking.in'|trans }}</span> <span class="bold"> {{ meeting.mode.value|capitalize }}.</span>
+    </p>
+    {% endif %}
+    <p>{{ 'app.email_bookingAdmin.notification'|trans }}</p>
+
+    <div class="security-info">
+            <p><strong>{{ 'app.email_booking.note'|trans }}</strong></p>
+            <p class="security-message">{{ 'app.email_bookingAdmin.moreInfos'|trans }}</p>
+    </div>
+
+    <p>
+        {{ 'app.email_booking.sincerely'|trans }}<br>
+        {{ 'app.email_booking.teams'|trans }}
+
+        {% if meeting.entite %}
+            {{ meeting.entite.name }}
+            <img src="{{ absolute_url('assets/img/email/rdv_attente.png') }}" alt="logo eglise">
+        {% else %}
+            {{ 'app.email_bookin.not_church'|trans }}
+        {% endif %}
+    </p>
+{% endblock %}

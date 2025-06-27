@@ -68,6 +68,12 @@ class Entite
     #[ORM\OneToMany(targetEntity: Availability::class, mappedBy: 'entite')]
     private Collection $availabilities;
 
+    /**
+     * @var Collection<int, EntiteDuplicationQuota>
+     */
+    #[ORM\OneToMany(targetEntity: EntiteDuplicationQuota::class, mappedBy: 'entite')]
+    private Collection $duplicationQuotas;
+
     public function __construct()
     {
         $this->users = new ArrayCollection();
@@ -76,6 +82,7 @@ class Entite
         $this->worships = new ArrayCollection();
         $this->meetings = new ArrayCollection();
         $this->availabilities = new ArrayCollection();
+        $this->duplicationQuotas = new ArrayCollection();
     }
 
     public function __toString(): string
@@ -310,6 +317,36 @@ class Entite
             // set the owning side to null (unless already changed)
             if ($availability->getEntite() === $this) {
                 $availability->setEntite(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, EntiteDuplicationQuota>
+     */
+    public function getDuplicationQuotas(): Collection
+    {
+        return $this->duplicationQuotas;
+    }
+
+    public function addDuplicationQuota(EntiteDuplicationQuota $duplicationQuota): static
+    {
+        if (!$this->duplicationQuotas->contains($duplicationQuota)) {
+            $this->duplicationQuotas->add($duplicationQuota);
+            $duplicationQuota->setEntite($this);
+        }
+
+        return $this;
+    }
+
+    public function removeDuplicationQuota(EntiteDuplicationQuota $duplicationQuota): static
+    {
+        if ($this->duplicationQuotas->removeElement($duplicationQuota)) {
+            // set the owning side to null (unless already changed)
+            if ($duplicationQuota->getEntite() === $this) {
+                $duplicationQuota->setEntite(null);
             }
         }
 

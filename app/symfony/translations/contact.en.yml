@@ -1,0 +1,96 @@
+contact:
+  page:
+    title: "Contact Us "
+
+  # Page title and meta information for SEO
+  meta:
+    title: "Contact Church Manager App | Expert Church Management Support"
+    description: "Get in touch with our dedicated church management experts. We're here to help you optimize your ministry operations and grow your congregation."
+    keywords: "church contact, ministry support, church management help, contact church experts"
+  
+  # Hero section
+  hero:
+    title: "Connect with Our Church Management Experts"
+    subtitle: "Our dedicated team is ready to answer your questions and provide personalized solutions for your ministry's unique needs. Reach out today for expert guidance!"
+  
+  # Contact information section
+  info:
+    title: "Contact Information"
+    address:
+      label: "Our Location"
+      value: "123 Church Street, 75000 Paris, France"
+    phone:
+      label: "Call Us"
+      value: "+33 (0)1 23 45 67 89"
+    email:
+      label: "Email Us"
+      value: "contact@churchmanager.fr"
+    social:
+      title: "Stay Connected"
+      description: "Follow us on social media to stay updated with our latest news and events."
+      facebook: "Facebook"
+      instagram: "Instagram"
+      tiktok: "TikTok"
+      linkedin: "LinkedIn"
+      youtube: "YouTube"
+  
+  # Contact form
+  form:
+    title: "Send Us Your Message"
+    error_message: "The form contains errors. Please correct the highlighted fields below."
+    fields:
+      first_name:
+        label: "First Name"
+        placeholder: "John"
+        error:
+          blank: "Please enter your first name"
+          min_length: "Your first name should be at least {{ limit }} characters"
+          max_length: "Your first name should not be longer than {{ limit }} characters"
+      last_name:
+        label: "Last Name"
+        placeholder: "SMITH"
+        error:
+          blank: "Please enter your last name"
+          min_length: "Your last name should be at least {{ limit }} characters"
+          max_length: "Your last name should not be longer than {{ limit }} characters"
+      email:
+        label: "Email Address"
+        placeholder: "john@example.com"
+        error:
+          blank: "Please enter your email address"
+          invalid: "Please enter a valid email address"
+      phone:
+        label: "Phone Number"
+        placeholder: "06 12 34 56 78 (optional)"
+      service_type:
+        label: "How Can We Help Your Ministry?"
+        choices:
+          church_management: "Church management solutions"
+          book_demo: "Schedule a Demo"
+          other: "Other Inquiry"
+        error:
+          blank: "Please select how we can help you"
+      message:
+        label: "Your Message"
+        placeholder: "Tell us about your ministry needs and how we can help..."
+        error:
+          blank: "Please enter your message"
+          min_length: "Your message should be at least {{ limit }} characters for us to better understand your needs"
+      privacy:
+        label: "I accept the <a href=\"/privacy\" target=\"_blank\">privacy policy</a> and consent to the processing of my personal data"
+        error: "You must accept our privacy policy to continue"
+      submit: "Send Message"
+  
+  # Success messages
+  success:
+    message: "Thank you for reaching out! Your message has been sent successfully. Our team will contact you shortly to discuss how we can support your ministry."
+    title: "Message sent successfully!"
+    description: "Thank you for your message. Our team will respond to you as soon as possible."
+    next_steps_title: "What's next?"
+    next_steps_description: "Our team will review your request and contact you within 24-48h. A confirmation email has been sent to your address."
+    response_time: "Usual response time"
+    response_time_value: "24-48 hours"
+    send_another: "Send another message"
+    back_home: "Back to home"
+    thank_you: "Thank you for trusting us"
+    footer_note: "You will receive an email confirmation at the provided address."

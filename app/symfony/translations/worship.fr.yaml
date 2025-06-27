@@ -1,0 +1,312 @@
+worship:
+  # Actions générales
+  duplicate:
+    title: "Dupliquer un culte"
+    subtitle: "Créer de nouveaux cultes basés sur ce culte"
+    button: "Dupliquer"
+    cancel: "Annuler"
+    submit: "Dupliquer les cultes"
+    back_to_list: "Retour à la liste"
+    reference_model: "Modèle de référence"
+    
+  # Informations originales
+  original:
+    name_label: "Nom"
+    start_date_label: "Date de début"
+    end_date_label: "Date de fin"
+    no_name: "Sans nom"
+    not_defined: "Non définie"
+    
+  # Modes de sélection
+  selection_mode:
+    title: "Mode de sélection"
+    description: "Choisissez comment vous souhaitez sélectionner les dates de duplication"
+    manual:
+      label: "Sélection manuelle de dates"
+      description: "Choisissez manuellement les dates sur le calendrier"
+      title: "Sélection manuelle"
+      instruction: "Cliquez sur les dates dans le calendrier"
+    recurrence:
+      label: "Récurrence automatique"
+      description: "Générez automatiquement des dates selon une récurrence"
+      title: "Récurrence automatique"
+      instruction: "Définir une règle de répétition"
+      
+  # Sélection manuelle
+  manual_selection:
+    title: "Sélection des dates"
+    calendar_title: "Calendrier interactif"
+    calendar_description: "Cliquez sur les dates pour les sélectionner ou les désélectionner"
+    instruction: "Cliquez sur les dates du calendrier pour les sélectionner"
+    selected_dates: "Dates sélectionnées"
+    no_dates_selected: "Aucune date sélectionnée"
+    remove_date: "Supprimer cette date"
+    
+  # Récurrence
+  recurrence:
+    title: "Configuration de récurrence"
+    description: "Définissez une règle de répétition automatique"
+    type:
+      label: "Type de récurrence"
+      placeholder: "Choisissez un type de récurrence"
+      weekly: "Hebdomadaire"
+      biweekly: "Toutes les deux semaines"
+      monthly: "Mensuel"
+    day:
+      label: "Jour de la semaine"
+      placeholder: "Choisir un jour"
+      monday: "Lundi"
+      tuesday: "Mardi"
+      wednesday: "Mercredi"
+      thursday: "Jeudi"
+      friday: "Vendredi"
+      saturday: "Samedi"
+      sunday: "Dimanche"
+    dates:
+      start_label: "Date de début"
+      end_label: "Date de fin"
+      
+  # Types de récurrence (pour enum)
+  recurrence_type:
+    weekly:
+      label: "Chaque semaine"
+      description: "Répète chaque semaine à la même date"
+    biweekly:
+      label: "Toutes les 2 semaines"
+      description: "Répète toutes les deux semaines"
+    monthly:
+      label: "Chaque mois"
+      description: "Répète chaque mois au même jour de la semaine"
+      
+  # Jours de la semaine (pour enum)
+  weekday:
+    monday: "Lundi"
+    tuesday: "Mardi"
+    wednesday: "Mercredi"
+    thursday: "Jeudi"
+    friday: "Vendredi"
+    saturday: "Samedi"
+    sunday: "Dimanche"
+      
+  # Configuration des horaires
+  time_configuration:
+    title: "Configuration des horaires"
+    description: "Définissez les horaires pour les nouveaux cultes"
+    keep_original: "Conserver les horaires originaux"
+    change_times: "Modifier les horaires"
+    new_start_time: "Nouvelle heure de début"
+    new_end_time: "Nouvelle heure de fin"
+    
+  # Options de duplication
+  duplicate_options:
+    title: "Options de duplication"
+    description: "Choisissez les éléments à dupliquer avec les nouveaux cultes"
+    invites: "Dupliquer les invités"
+    photos: "Dupliquer les photos"
+    photos_preview: "Aperçu des photos"
+    no_photos: "Aucune photo disponible pour ce culte"
+    photo_count: "%count% photo|%count% photos"
+    
+  # Messages de validation
+  validation:
+    select_dates: "Veuillez sélectionner au moins une date."
+    missing_fields: "Veuillez renseigner : %fields%"
+    recurrence_type_required: "le type de récurrence"
+    recurrence_day_required: "le jour de la semaine"
+    start_date_required: "la date de début"
+    end_date_required: "la date de fin"
+    end_after_start: "La date de fin doit être postérieure à la date de début."
+    future_limit: "Les dates ne peuvent pas dépasser %months% mois dans le futur."
+    times_required: "Veuillez renseigner les nouvelles heures de début et de fin."
+    end_time_after_start: "L'heure de fin doit être postérieure à l'heure de début."
+    invalid_date_format: "Format de date invalide. Veuillez utiliser le format AAAA-MM-JJ."
+    
+  # Messages de succès et erreur
+  messages:
+    success: 
+      duplicated: "%count% culte(s) dupliqué(s) avec succès."
+    error:
+      duplication_failed: "Erreur lors de la duplication : %message%"
+      validation_failed: "Échec de la validation des données de duplication"
+      recurrence_failed: "Échec de la génération des dates de récurrence : %reason%"
+      invalid_selection_mode: "Mode de sélection invalide"
+      invalid_recurrence_type: "Type de récurrence invalide : %type%"
+      invalid_weekday: "Jour de la semaine invalide : %day%"
+      missing_recurrence_type: "Le type de récurrence est obligatoire"
+      missing_recurrence_day: "Le jour de la semaine est obligatoire"
+      missing_start_date: "La date de début est obligatoire"
+      missing_end_date: "La date de fin est obligatoire"
+      no_dates_selected: "Aucune date n'a été sélectionnée"
+      too_many_duplications: "Vous ne pouvez pas dupliquer plus de 50 cultes à la fois"
+      missing_original_dates: "Le culte original doit avoir des dates de début et fin"
+      past_date_ignored: "Date %date% ignorée : les dates passées ne sont pas autorisées"
+      future_date_limit: "Date %date% ignorée : maximum 6 mois dans le futur"
+      duplicate_exists: "Date %date% ignorée : un culte existe déjà aux mêmes horaires"
+      
+  # Avertissements de duplication
+  duplication:
+    warning:
+      photo_failed: "Impossible de dupliquer la %type%"
+      
+  # Types d'alertes
+  alerts:
+    success: "Succès"
+    error: "Erreur"
+    warning: "Attention"
+    info: "Information"
+      
+  # Calendrier
+  calendar:
+    prev_month: "Mois précédent"
+    next_month: "Mois suivant"
+    today: "Aujourd'hui"
+    previous: "Précédent"
+    next: "Suivant"
+    
+    # Noms des mois
+    months:
+      january: "Janvier"
+      february: "Février"
+      march: "Mars"
+      april: "Avril"
+      may: "Mai"
+      june: "Juin"
+      july: "Juillet"
+      august: "Août"
+      september: "Septembre"
+      october: "Octobre"
+      november: "Novembre"
+      december: "Décembre"
+      
+    # Noms des jours (version courte)
+    days:
+      monday: "Lun"
+      tuesday: "Mar"
+      wednesday: "Mer"
+      thursday: "Jeu"
+      friday: "Ven"
+      saturday: "Sam"
+      sunday: "Dim"
+      
+    # Messages JavaScript
+    js_messages:
+      no_dates_selected: "Aucune date sélectionnée"
+      select_at_least_one: "Veuillez sélectionner au moins une date."
+    
+  # États
+  state:
+    all: "Tous"
+    active: "En cours"
+    upcoming: "À venir"
+    past: "Terminé"
+    undefined: "Non défini"
+    
+  # Tableau
+  table:
+    duration: "Durée"
+    actions: "Actions"
+    
+  # Gestion des quotas
+  quota:
+    title: "Quota de duplication"
+    info: "Quota du mois : %used%/%max% utilisés"
+    remaining: "Il vous reste %remaining% duplications ce mois-ci"
+    exhausted: "Quota épuisé ! Vous avez utilisé toutes vos %max% duplications ce mois-ci."
+    exhausted_title: "Quota de duplication épuisé"
+    exhausted_message: "Vous avez atteint la limite maximale de duplications pour ce mois. Vous ne pouvez plus créer de nouvelles duplications d'événements."
+    exhausted_info: "Votre quota se renouvellera automatiquement le premier jour du mois prochain."
+    limited: "Quota insuffisant ! Vous avez demandé %requested% duplications mais il ne vous reste que %allowed%."
+    warning: "Attention : il ne vous reste que %remaining% duplications ce mois-ci"
+
+
+recurrence_type:
+  weekly:
+    label: "Chaque semaine"
+  biweekly:
+    label: "Toutes les deux semaines"
+  monthly:
+    label: "Chaque mois"
+
+
+selection_mode:
+  manual:
+    label: "Sélection manuelle"
+  recurrence:
+    label: "Récurrence automatique"
+
+
+
+app:
+  worship: 
+    common:
+      worship_details: "| Détails du culte"
+      back: "Retour"
+      date_unconfirmed: "Date à confirmer"
+      date_start: "Date de début"
+      date_end: "Date de fin"
+      min_time: "heures"
+      time_start: "Heure de début"
+      time_end: "Heure de fin"
+      undefined: "Non définie"
+      speakers: "Intervenants"
+      main_speakers: "Intervenants principaux"
+      driver: "Dirigeant du culte"
+      host: "Orateur"
+      main_host: "Orateur principal"
+      not_speakers: "Aucun intervenant défini pour ce culte"
+      description: "Description"
+      theme: "Thématique"
+      not_theme: "Aucune thématique définie"
+      main_theme: "Thème principal"
+      sub_theme: "Sous-thème"
+      min_peoples: "personne(s)"
+      last_name: "Nom"
+      first_name: "Prénom"
+      email: "E-mail"
+      phone: "Téléphone"
+      new_member: "Nouveaux membres"
+      date: "Date"
+      status: "Statut"
+      anonymous: "Anonyme"
+      participants: "Participant(s)"
+      leader_worship: "Dirigeant du culte"
+      duplicate: "Dupliquer"
+      duplicate_title: "Dupliquer ce culte"
+    photo_message: 
+      main_host: "Orateur"
+      driver: "Leader"
+    tab_component:
+      title: "Cultes"
+      title_add: "Ajouter cultes"
+      title_manager: "Gestion de cultes"
+      title_list: "Liste de cultes"
+
+  status:
+    cooming: "À venir"
+    finished: "Terminé"
+    in_progress: "En cours"
+    unplanned: "Non planifié"
+    pending: "En attente"
+
+  main_infos: 
+    title: "Informations générales"
+    church: "Église"
+    organisation: "Organisation"
+    estemated_participant: "Participans estimés"
+
+  block_guests:
+    guest: "Invités"
+
+  donation_block:
+    title: "Dons"
+    rising: "Montant"
+    donor: "Donateur"
+    method: "Méthode"
+  
+  side_bar:
+    title: "Résumé du culte"
+    duration: "Durée"
+
+
+
+

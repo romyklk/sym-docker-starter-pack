@@ -51,7 +51,7 @@ shell: ## Enter to apache container
 	$(DOCKER_DEV) exec apache bash
 
 docker-compile: ## clean cache/delete assets and compile new assets
-	$(DOCKER_DEV) exec apache sh -c 'php bin/console cache:clear && rm -rf public/assets/* && php bin/console asset-map:compile'
+	$(DOCKER_DEV) exec apache sh -c 'php bin/console cache:clear --no-warmup && rm -rf public/assets/* && php bin/console asset-map:compile'
 
 quality: ## Exécute php-cs-fixer, twig-cs-fixer, phpstan, et les linters Symfony
 	$(DOCKER_DEV) exec apache vendor/bin/php-cs-fixer fix src && \
@@ -81,10 +81,24 @@ translations: ## Affiche les traductions manquantes sans échouer
 	-$(DOCKER_DEV) exec apache php bin/console debug:translation fr --only-missing || true
 
 phpunit: ## phpunit
-    $(DOCKER_DEV) exec apache vendor/bin/phpunit --colors=always --coverage-html reports/
+	$(DOCKER_DEV) exec apache vendor/bin/phpunit --colors=always --coverage-html reports/
 
 fixtures: ## load doctrine fixtures
 	$(DOCKER_DEV) exec apache bin/console doctrine:fixtures:load
+
+archive: ## archive expired meetings
+	$(DOCKER_DEV) exec apache php bin/console app:meetings:archive-expired
+
+## ----- Quota Management -----
+quota-reset: ## reset monthly quotas manually (for testing)
+	$(DOCKER_DEV) exec apache php bin/console app:reset-monthly-quotas
+
+quota-cron: ## display cron command for monthly quota reset
+	@echo "Add this line to your crontab for automatic monthly quota reset:"
+	@echo "0 0 1 * * docker exec church_manager_apache php bin/console app:reset-monthly-quotas >> /var/log/quota-reset.log 2>&1"
+	@echo ""
+	@echo "To add it to crontab, run: crontab -e"
+	@echo "Then add the line above to execute the reset on the 1st of every month at midnight"
 
 ## ----- Help -----
 help: ## Display this help

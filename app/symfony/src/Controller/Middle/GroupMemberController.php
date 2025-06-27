@@ -6,6 +6,7 @@ use App\Entity\GroupMember;
 use App\Entity\User;
 use App\Form\GroupMemberType;
 use App\Manager\GroupMemberManager;
+use App\Security\Voter\AccessVoter;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -23,12 +24,30 @@ final class GroupMemberController extends AbstractController
     ) {
     }
 
+    private function getAccessLevel(AccessVoter $accessVoter): string
+    {
+        $currentUser = $this->getUser();
+        if (!$currentUser instanceof User) {
+            throw $this->createAccessDeniedException('Utilisateur invalide.');
+        }
+
+        return match (true) {
+            $accessVoter->canViewMiddle($currentUser) => 'middle',
+            $accessVoter->canViewLeadership($currentUser) => 'leadership',
+            default => '',
+        };
+    }
+
     #[Route('/list', name: 'list')]
-    public function list(Request $request): Response
+    public function list(Request $request, AccessVoter $accessVoter): Response
     {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
             throw $this->createAccessDeniedException();
+        }
+
+        if ('' === $this->getAccessLevel($accessVoter)) {
+            throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
         }
 
         $query = $this->groupMemberManager->listGroupByEntite($currentUser->getEntite());
@@ -44,11 +63,15 @@ final class GroupMemberController extends AbstractController
     }
 
     #[Route('/create', name: 'create', methods: ['GET', 'POST'])]
-    public function create(Request $request): Response
+    public function create(Request $request, AccessVoter $accessVoter): Response
     {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
             throw $this->createAccessDeniedException();
+        }
+
+        if ('' === $this->getAccessLevel($accessVoter)) {
+            throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
         }
 
         $groupMember = new GroupMember();
@@ -73,11 +96,15 @@ final class GroupMemberController extends AbstractController
     }
 
     #[Route('/edit/{id}', name: 'edit', methods: ['GET', 'POST'])]
-    public function editGroup(GroupMember $groupMember, Request $request): Response
+    public function editGroup(GroupMember $groupMember, Request $request, AccessVoter $accessVoter): Response
     {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
             throw $this->createAccessDeniedException();
+        }
+
+        if ('' === $this->getAccessLevel($accessVoter)) {
+            throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
         }
 
         $form = $this->createForm(GroupMemberType::class, $groupMember, [
@@ -102,11 +129,15 @@ final class GroupMemberController extends AbstractController
     }
 
     #[Route('/delete/{id}', name: 'delete', methods: ['GET', 'POST'])]
-    public function delete(GroupMember $groupMember, Request $request): Response
+    public function delete(GroupMember $groupMember, Request $request, AccessVoter $accessVoter): Response
     {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
             throw $this->createAccessDeniedException();
+        }
+
+        if ('' === $this->getAccessLevel($accessVoter)) {
+            throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
         }
 
         if ($request->isMethod('GET')) {

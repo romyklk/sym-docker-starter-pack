@@ -1,0 +1,8 @@
+when@dev:
+    karser_recaptcha3:
+        score_threshold: 0.1
+        enabled: true
+
+when@test:
+    karser_recaptcha3:
+        enabled: false

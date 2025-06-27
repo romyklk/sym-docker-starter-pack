@@ -1,88 +1,133 @@
-<footer class="footer bg-white mt-auto py-5">
-    <div class="container-fluid">
-        <div
-            class="row">
+<link href="{{ asset('styles/footer.css') }}" rel="stylesheet" />
+
+<footer class="footer">
+    <div class="container">
+        <!-- Top Section -->
+        <div class="row">
             <!-- Company Info Column -->
-            <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
-                <h5 class="text-dark mb-4">Church Manager</h5>
-                <p class="text-muted mb-4">Votre solution complète pour la gestion efficace de votre église et de votre communauté religieuse.</p>
-                <p class="text-muted">&copy;
-                    {{ 'now'|date('Y') }}
-                    Church Manager. Tous droits réservés.</p>
+            <div class="col-lg-4 col-md-6 footer-col">
+                <img src="{{ asset('img/logo/logo256X256.png') }}" alt="Church Manager" class="footer-logo">
+                <p class="footer-text">{{ 'footer.company_description'|trans }}</p>
+
+                <!-- Social Media Icons -->
+                <div class="footer-social">
+                    <a href="https://www.facebook.com/profile.php?id=61573433049439" class="footer-social-icon"
+                        aria-label="Facebook" target="_blank">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://www.instagram.com/churchmanager.fr/" class="footer-social-icon"
+                        aria-label="Instagram" target="_blank">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://www.youtube.com/@ChurchManager-17" class="footer-social-icon" aria-label="YouTube"
+                        target="_blank">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/church-manager-364959367/" class="footer-social-icon"
+                        aria-label="LinkedIn" target="_blank">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="https://www.tiktok.com/@church.manager?lang=fr" class="footer-social-icon"
+                        aria-label="TikTok" target="_blank">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                </div>
             </div>
 
-            <!-- Quick Links Column -->
-            <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
-                <h5 class="text-dark mb-4">Liens Rapides</h5>
-                <ul class="list-unstyled">
-                    <li class="mb-2">
-                        <a href="" class="text-muted hover-primary">Accueil</a>
+            <!-- Quick Links Column  -->
+            <div class="col-lg-2 col-md-6 footer-col">
+                <h3 class="footer-heading">{{ 'footer.quick_links'|trans }}</h3>
+                <ul class="footer-links">
+                    <li>
+                        <a href="{{ path('app_home') }}">
+                            <i class="fas fa-chevron-right"></i>
+                            {{ 'footer.links.home'|trans }}
+                        </a>
                     </li>
-                    <li class="mb-2">
-                        <a href="" class="text-muted hover-primary">À Propos</a>
+                    <li>
+                        <a href="{{ path('app_about') }}">
+                            <i class="fas fa-chevron-right"></i>
+                            {{ 'footer.links.about'|trans }}
+                        </a>
                     </li>
-                    <li class="mb-2">
-                        <a href="" class="text-muted hover-primary">Services</a>
-                    </li>
-                    <li class="mb-2">
-                        <a href="" class="text-muted hover-primary">Contact</a>
+                    <li>
+                        <a href="{{ path('app_home') }}#services">
+                            <i class="fas fa-chevron-right"></i>
+                            {{ 'footer.links.services'|trans }}
+                        </a>
                     </li>
                 </ul>
             </div>
 
-            <!-- Contact Info Column -->
-            <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
-                <h5 class="text-dark mb-4">Contact</h5>
-                <ul class="list-unstyled">
-                    <li class="mb-2 text-muted">
-                    <i class="fa-solid fa-map-location-dot ux-icon mr-2 text-primary"></i>
-                        123 Rue de l'Église, 75000 Paris
+            <!-- Support Column -->
+            <div class="col-lg-2 col-md-6 footer-col">
+                <h3 class="footer-heading">{{ 'footer.support.title'|trans }}</h3>
+                <ul class="footer-links">
+                    <li>
+                        <a href="{{ path('app_pricing') }}#faq">
+                            <i class="fas fa-chevron-right"></i>
+                            {{ 'footer.support.faq'|trans }}
+                        </a>
                     </li>
-                    <li class="mb-2 text-muted">
-                <i class="fa-solid fa-phone ux-icon mr-2 text-primary"></i>
-                        +33 1 23 45 67 89</li>
-                    <li class="mb-2 text-muted">
-                    <i class="fa-solid fa-envelope-open-text ux-icon mr-2 text-primary"></i>
-                       contact@churchmanager.fr</li>
-
-                    <li class="mb-2 text-muted">
-                    <i class="fa-solid fa-clock ux-icon mr-2 text-primary"></i>Lun - Ven: 9h00 - 18h00
+                    <li>
+                        <a href="{{ path('app_contact') }}">
+                            <i class="fas fa-chevron-right"></i>
+                            {{ 'footer.support.contact'|trans }}
+                        </a>
                     </li>
-        </ul>
-    </div>
+                    <li>
+                        <a href="{{ path('app_pricing') }}">
+                            <i class="fas fa-chevron-right"></i>
+                            {{ 'footer.links.pricing'|trans }}
+                        </a>
+                    </li>
+                </ul>
+            </div>
+          
+            <!-- Informations legal -->
+            <div class="col-lg-3 col-md-6 footer-col">
+                <h3 class="footer-heading">{{ 'footer.legal_infos'|trans }}</h3>
+                <ul class="footer-links">
+                    <li>
+                        <a href="{{ path('app_privacy') }}">
+                            <i class="fas fa-chevron-right"></i>
+                            {{ 'footer.legal.privacy_policy'|trans }}
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ path('app_terms') }}">
+                            <i class="fas fa-chevron-right"></i>
+                            {{ 'footer.legal.terms_of_use'|trans }}
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ path('app_legal') }}">
+                            <i class="fas fa-chevron-right"></i>
+                            {{ 'footer.legal.legal_notice'|trans }}
+                        </a>
+                    </li>
+                </ul>
+            </div>
 
-    <!-- Legal Links Column -->
-    <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
-        <h5 class="text-dark mb-4">Informations Légales</h5>
-        <ul class="list-unstyled">
-            <li class="mb-2">
-                <a href="#" class="text-muted hover-primary">Politique de Confidentialité</a>
-            </li>
-            <li class="mb-2">
-                <a href="#" class="text-muted hover-primary">Conditions Générales d'Utilisation</a>
-            </li>
-            <li class="mb-2">
-                <a href="#" class="text-muted hover-primary">Mentions Légales</a>
-            </li>
-            <li class="mb-2">
-                <a href="#" class="text-muted hover-primary">Cookies</a>
-            </li>
-        </ul>
-
-        <div class="social-links mt-3 d-flex justify-content-start">
-            <a href="#" class="social-icon facebook">
-                <i class="fab fa-facebook-f"></i>
-            </a>
-            <a href="#" class="social-icon twitter">
-                <i class="fab fa-twitter"></i>
-            </a>
-            <a href="#" class="social-icon instagram">
-                <i class="fab fa-instagram"></i>
-            </a>
-            <a href="#" class="social-icon linkedin">
-                <i class="fab fa-linkedin-in"></i>
-            </a>
         </div>
 
+        <!-- Bottom Section -->
+        <div class="footer-bottom">
+            <div class="footer-copyright">
+                &copy;
+                {{ 'now'|date('Y') }}
+                Church Manager.
+                {{ 'footer.all_rights_reserved'|trans }}
+            </div>
+
+            <div class="footer-copyright">
+                <p><i class="fas fa-envelope footer-contact-icon"></i> {{ 'footer.contact_info.email'|trans }}</p>
+
+            </div>
+
+
+
+           
+        </div>
     </div>
-</div></div></footer>
+</footer>

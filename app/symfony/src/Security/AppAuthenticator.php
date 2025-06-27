@@ -24,6 +24,8 @@ class AppAuthenticator extends AbstractLoginFormAuthenticator
     use TargetPathTrait;
 
     public const LOGIN_ROUTE = 'app_login';
+    public const LOGOUT_ROUTE = 'app_logout';
+    public const ACCOUNT_ROUTE = 'app_middle_user_profil_account';
 
     public function __construct(private readonly UrlGeneratorInterface $urlGenerator)
     {
@@ -47,18 +49,30 @@ class AppAuthenticator extends AbstractLoginFormAuthenticator
         );
     }
 
-    /**
-     * @throws \Exception
-     */
     public function onAuthenticationSuccess(Request $request, TokenInterface $token, string $firewallName): ?Response
     {
         $user = $token->getUser();
 
         if (!$user instanceof User) {
-            throw new \Exception('User not found');
+            $request->getSession()->set(SecurityRequestAttributes::AUTHENTICATION_ERROR, 'Utilisateur introuvable.');
+
+            return new RedirectResponse($this->urlGenerator->generate(self::LOGIN_ROUTE));
         }
 
-        return new RedirectResponse($this->urlGenerator->generate('app_middle_user_dashboard'));
+        if (!$user->isEnabled()) {
+            $request->getSession()->set(SecurityRequestAttributes::AUTHENTICATION_ERROR, 'Votre compte n\'est pas encore activé. Vérifiez vos courriers indésirables.');
+
+            return new RedirectResponse($this->urlGenerator->generate(self::LOGIN_ROUTE));
+        }
+
+        return new RedirectResponse($this->urlGenerator->generate(self::ACCOUNT_ROUTE));
+    }
+
+    public function onAuthenticationFailure(Request $request, \Exception $exception): Response
+    {
+        $request->getSession()->set(SecurityRequestAttributes::AUTHENTICATION_ERROR, $exception);
+
+        return new RedirectResponse($this->urlGenerator->generate(self::LOGIN_ROUTE));
     }
 
     protected function getLoginUrl(Request $request): string

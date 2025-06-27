@@ -158,6 +158,33 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(targetEntity: Availability::class, mappedBy: 'createdBy')]
     private Collection $availabilities;
 
+    /**
+     * @var Collection<int, Availability>
+     */
+    #[ORM\OneToMany(targetEntity: Availability::class, mappedBy: 'member')]
+    private Collection $availabilitiesUsers;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $stripeCustomer = null;
+
+    /**
+     * @var Collection<int, Payment>
+     */
+    #[ORM\OneToMany(targetEntity: Payment::class, mappedBy: 'user')]
+    private Collection $payments;
+
+    /**
+     * @var Collection<int, Subscription>
+     */
+    #[ORM\OneToMany(targetEntity: Subscription::class, mappedBy: 'user')]
+    private Collection $subscriptions;
+
+    /**
+     * @var Collection<int, EmailOperator>
+     */
+    #[ORM\OneToMany(targetEntity: EmailOperator::class, mappedBy: 'createdBy')]
+    private Collection $emailOperators;
+
     public function __construct()
     {
         $this->linkRegisters = new ArrayCollection();
@@ -170,6 +197,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->invites = new ArrayCollection();
         $this->meetings = new ArrayCollection();
         $this->availabilities = new ArrayCollection();
+        $this->availabilitiesUsers = new ArrayCollection();
+        $this->payments = new ArrayCollection();
+        $this->subscriptions = new ArrayCollection();
+        $this->emailOperators = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -334,6 +365,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function getRoles(): array
     {
         $roles[] = $this->role->value;
+
+        if (!in_array('ROLE_USER', $roles)) {
+            $roles[] = 'ROLE_USER';
+        }
 
         return array_unique($roles);
     }
@@ -733,6 +768,138 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
             // set the owning side to null (unless already changed)
             if ($availability->getCreatedBy() === $this) {
                 $availability->setCreatedBy(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Availability>
+     */
+    public function getAvailabilitiesUsers(): Collection
+    {
+        return $this->availabilitiesUsers;
+    }
+
+    public function addAvailabilitiesUser(Availability $availabilitiesUser): static
+    {
+        if (!$this->availabilitiesUsers->contains($availabilitiesUser)) {
+            $this->availabilitiesUsers->add($availabilitiesUser);
+            $availabilitiesUser->setMember($this);
+        }
+
+        return $this;
+    }
+
+    public function removeAvailabilitiesUser(Availability $availabilitiesUser): static
+    {
+        if ($this->availabilitiesUsers->removeElement($availabilitiesUser)) {
+            // set the owning side to null (unless already changed)
+            if ($availabilitiesUser->getMember() === $this) {
+                $availabilitiesUser->setMember(null);
+            }
+        }
+
+        return $this;
+    }
+
+    public function getStripeCustomer(): ?string
+    {
+        return $this->stripeCustomer;
+    }
+
+    public function setStripeCustomer(?string $stripeCustomer): static
+    {
+        $this->stripeCustomer = $stripeCustomer;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Payment>
+     */
+    public function getPayments(): Collection
+    {
+        return $this->payments;
+    }
+
+    public function addPayment(Payment $payment): static
+    {
+        if (!$this->payments->contains($payment)) {
+            $this->payments->add($payment);
+            $payment->setUser($this);
+        }
+
+        return $this;
+    }
+
+    public function removePayment(Payment $payment): static
+    {
+        if ($this->payments->removeElement($payment)) {
+            // set the owning side to null (unless already changed)
+            if ($payment->getUser() === $this) {
+                $payment->setUser(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Subscription>
+     */
+    public function getSubscriptions(): Collection
+    {
+        return $this->subscriptions;
+    }
+
+    public function addSubscription(Subscription $subscription): static
+    {
+        if (!$this->subscriptions->contains($subscription)) {
+            $this->subscriptions->add($subscription);
+            $subscription->setUser($this);
+        }
+
+        return $this;
+    }
+
+    public function removeSubscription(Subscription $subscription): static
+    {
+        if ($this->subscriptions->removeElement($subscription)) {
+            // set the owning side to null (unless already changed)
+            if ($subscription->getUser() === $this) {
+                $subscription->setUser(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, EmailOperator>
+     */
+    public function getEmailOperators(): Collection
+    {
+        return $this->emailOperators;
+    }
+
+    public function addEmailOperator(EmailOperator $emailOperator): static
+    {
+        if (!$this->emailOperators->contains($emailOperator)) {
+            $this->emailOperators->add($emailOperator);
+            $emailOperator->setCreatedBy($this);
+        }
+
+        return $this;
+    }
+
+    public function removeEmailOperator(EmailOperator $emailOperator): static
+    {
+        if ($this->emailOperators->removeElement($emailOperator)) {
+            // set the owning side to null (unless already changed)
+            if ($emailOperator->getCreatedBy() === $this) {
+                $emailOperator->setCreatedBy(null);
             }
         }
 

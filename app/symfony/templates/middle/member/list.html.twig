@@ -7,10 +7,28 @@
 {% set page_title = 'app.member.list.title'|trans %}
 
 {% block content %}
+<!-- Tab Navigation -->
+{{ component('tab_component', {
+tabs: [
+{id: 'list', title: 'app.member.list.tabs.list'|trans, icon: 'fa-solid fa-list-ol', redirectUrl:
+path('app_middle_member_list')},
+{id: 'add', title: 'app.member.list.tabs.add'|trans, icon: 'fa-solid fa-user-plus', redirectUrl:
+path('app_middle_member_add')},
+{id: 'links', title: 'app.member.list.tabs.links'|trans, icon: 'fa-solid fa-link', redirectUrl:
+path('app_middle_link-register_list')},
+],
+activeTab: 'list',
+storageKey: 'memberTabsNavigation',
+}) }}
+
 <!-- Flash Messages -->
 <div class="row">
     {{ include('layouts/_flash_messages.html.twig') }}
 </div>
+
+<!-- Tab Navigation -->
+
+<!-- Tab Navigation -->
 
 <!-- Member Directory Section -->
 <div class="member-list">
@@ -137,8 +155,8 @@
                                 alt="{{ member.firstName }} {{ member.lastName }}">
                             {% endif %}
                         </td>
-                        <td class="member-list__cell member-list__cell--name">{{ member.lastName }}</td>
-                        <td class="member-list__cell">{{ member.firstName }}</td>
+                        <td class="member-list__cell member-list__cell--name">{{ member.lastName|upper }}</td>
+                        <td class="member-list__cell">{{ member.firstName|capitalize }}</td>
                         <td class="member-list__cell member-list__cell--fonction">
                             {% if member.fonction %}
                             <span class="member-list__tag">{{ member.fonction }}</span>

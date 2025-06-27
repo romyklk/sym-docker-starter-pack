@@ -1,0 +1,108 @@
+{% trans_default_domain 'meeting' %}
+<div class="dashboard__card">
+    <div class="dashboard__card-header">
+        <h5 class="dashboard__card-title">
+            <i class="fa-solid fa-calendar-check"></i>
+            {{ 'app.availability.user_meeting.booking_title'|trans }}
+        </h5>
+        <a href="{{ path('app_middle_user_profil_meetings', {id: app.user.id}) }}" class="dashboard__card-link">
+            <i class="fa-solid fa-list"></i> {{ 'app.availability.common.see_all'|trans }}
+        </a>
+    </div>
+    <div class="dashboard__card-body">
+        {% if userMeetings is empty %}
+        <div class="dashboard__empty-state">
+            <i class="fa-solid fa-calendar-xmark dashboard__empty-icon"></i>
+            <p class="dashboard__empty-text">{{ 'app.availability.meeting_content.warning.canceled_message'|trans }}</p>
+            <a href="{{ path('app_middle_user_profil_meetings', {id: app.user.id}) }}"
+                class="dashboard__btn dashboard__btn--primary">{{ 'app.availability.user_meeting.manage_booking'|trans
+                }}</a>
+        </div>
+        {% else %}
+        <ul class="dashboard__meeting-list">
+            {% for meeting in userMeetings|slice(0, 3) %}
+            {% set availability = meeting.availabilities.first %}
+            <li class="dashboard__meeting-item">
+                <div class="dashboard__meeting-status dashboard__meeting-status--{{ meeting.status.value }}">
+                    <i
+                        class="fa-solid {% if meeting.status.value == 'in_progress' %}fa-clock{% elseif meeting.status.value == 'canceled' %}fa-ban{% else %}fa-check-circle{% endif %}"></i>
+                </div>
+                <div class="dashboard__meeting-content">
+                    <h6 class="dashboard__meeting-title">
+                        {% if meeting.type and translator is defined %}
+                        {{ meeting.type.trans(translator) }}
+                        {% elseif meeting.type %}
+                        {{ meeting.type.value|capitalize }}
+                        {% else %}
+                        {{ ' app.availability.common.booking'|trans }}
+                        {% endif %}
+                        {% if availability %}
+                        <span class="dashboard__meeting-date">
+                            {{ availability.dateStart ? availability.dateStart|date('d/m/Y H:i') : '' }}
+                        </span>
+                        {% endif %}
+                    </h6>
+                    <div class="dashboard__meeting-details">
+                        <span class="dashboard__meeting-badge dashboard__meeting-badge--mode">
+                            <i
+                                class="fa-solid {% if meeting.mode.value == 'visio' %}fa-video{% elseif meeting.mode.value == 'telephone' %}fa-phone{% else %}fa-person{% endif %}"></i>
+                            {% if meeting.mode and translator is defined %}
+                            {{ meeting.mode.trans(translator) }}
+                            {% elseif meeting.mode %}
+                            {% if meeting.mode.value == 'visio' %}
+                            {{ ' app.availability.common.visio'|trans }}
+                            {% elseif meeting.mode.value == 'telephone' %}
+                            {{ ' app.availability.common.phone'|trans }}
+                            {% elseif meeting.mode.value == 'presentiel' %}
+                            {{ ' app.availability.common.face_to_face'|trans }}
+                            {% else %}
+                            {{ meeting.mode.value|capitalize }}
+                            {% endif %}
+                            {% endif %}
+                        </span>
+                        <span class="dashboard__meeting-badge dashboard__meeting-badge--status">
+                            {% if meeting.status and translator is defined %}
+                            {{ meeting.status.trans(translator) }}
+                            {% elseif meeting.status %}
+                            {% if meeting.status.value == 'in_progress' %}
+                            {{ ' app.availability.meeting_content.button.in_progress'|trans }}
+                            {% elseif meeting.status.value == 'archived' %}
+                            {{ ' app.availability.meeting_content.button.archived'|trans }}
+                            {% elseif meeting.status.value == 'canceled' %}
+                            {{ ' app.availability.meeting_content.button.canceled'|trans }}
+                            {% else %}
+                            {{ meeting.status.value|capitalize }}
+                            {% endif %}
+                            {% endif %}
+                        </span>
+                        <span class="dashboard__meeting-people">
+                            <i class="fa-solid fa-calendar"></i> 1 créneau réservé
+                        </span>
+                    </div>
+                    {% if meeting.status.value != 'canceled' and meeting.status.value != 'archived' %}
+                    <div class="dashboard__meeting-actions">
+                        <form method="post"
+                            action="{{ path('app_middle_user_profil_cancel_meeting', {userId: app.user.id, id: meeting.id}) }}"
+                            onsubmit="return confirm('{{ 'app.availability.meeting_content.event_action.delete_message'|trans }}');">
+                            <input type="hidden" name="_token" value="{{ csrf_token('cancel_meeting_' ~ meeting.id) }}">
+                            <button type="submit" class="dashboard__meeting-btn dashboard__meeting-btn--cancel">
+                                <i class="fa-solid fa-times"></i> {{ 'app.availability.common.cancel'|trans }}
+                            </button>
+                        </form>
+                    </div>
+                    {% endif %}
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+        {% if userMeetings|length > 3 %}
+        <div class="dashboard__card-footer mt-3 text-center">
+            <a href="{{ path('app_middle_user_profil_meetings') }}" class="dashboard__btn dashboard__btn--outline">
+                <i class="fa-solid fa-list"></i> {{ ' app.availability.user_meeting.see_my_booking'|trans }} ({{
+                userMeetings|length }})
+            </a>
+        </div>
+        {% endif %}
+        {% endif %}
+    </div>
+</div>

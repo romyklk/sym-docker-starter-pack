@@ -1,0 +1,162 @@
+{% trans_default_domain 'meeting' %}
+{% extends 'base_app.html.twig' %}
+
+{% block title %}{{ 'app.availability.tab_component.title_manager'|trans }} - {{ availability.name }}{% endblock %}
+
+{% block stylesheets %}
+{{ parent() }}
+<link rel="stylesheet" href="{{ asset('styles/show-availability.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<!-- Tab Navigation -->
+{{ component('tab_component', {
+tabs: [
+{id: 'list', title: 'app.availability.tab_component.title'|trans, icon: 'fa-solid fa-list-ol', redirectUrl:
+path('app_middle_availability_index')},
+{id: 'add', title: 'app.availability.tab_component.title_add'|trans, icon: 'fa-solid fa-plus', redirectUrl:
+path('app_middle_availability_new')},
+{id: 'details', title: 'app.availability.tab_component.title_manager'|trans, icon: 'fa-solid fa-cog', redirectUrl:
+path('app_middle_availability_index')},
+],
+activeTab: 'details',
+storageKey: 'availabilityTabsNavigation',
+}) }}
+
+<div class="row">
+    {{ include('layouts/_flash_messages.html.twig') }}
+</div>
+
+<div class="availability__show-container">
+    <div class="availability__show-header" style="background-color: {{ availability.color }};">
+        <div class="availability__show-title-container">
+            <h2 class="availability__show-title">
+                {{ availability.name }}
+            </h2>
+        </div>
+        <a href="{{ path('app_middle_availability_index') }}" class="availability__show-back-btn">
+            <i class="fas fa-arrow-left me-2"></i> {{ 'app.availability.common.back'|trans }}
+        </a>
+    </div>
+
+    <div class="availability__show-card">
+        <div class="availability__show-card-header">
+            <h3 class="availability__show-card-title">{{ 'app.availability.common.details'|trans }}</h3>
+            <div class="availability__show-card-actions">
+                <a href="{{ path('app_middle_availability_duplicate', {id: availability.id}) }}"
+                    class="availability__show-action-btn availability__show-action-btn-duplicate"
+                    title="Dupliquer cette disponibilité">
+                    <i class="fas fa-copy"></i>
+                </a>
+
+                {{ component('SuccessAlertModal', {
+                title: 'app.availability.edit.edit_modal.title'|trans,
+                message: 'app.availability.edit.edit_modal.message'|trans,
+                detailMessage: 'app.availability.edit.edit_modal.detail_message'|trans,
+                confirmUrl: path('app_middle_availability_edit', {id: availability.id}),
+                confirmButtonText: 'app.availability.common.edit'|trans,
+                cancelButtonText: 'app.availability.common.cancel'|trans,
+                buttonText: '<i class="fas fa-edit"></i>',
+                buttonClass: 'availability__show-action-btn availability__show-action-btn-edit',
+                }) }}
+
+                {{ component('WarningAlertModal', {
+                title: 'app.availability.edit.delete_modal.title'|trans,
+                message: 'app.availability.edit.delete_modal.message'|trans,
+                detailMessage: 'app.availability.edit.delete_modal.detail_message'|trans,
+                confirmUrl: path('app_middle_availability_delete', {id: availability.id}),
+                confirmButtonText: 'app.availability.common.delete'|trans,
+                cancelButtonText: 'app.availability.common.cancel'|trans,
+                buttonClass: 'availability__show-action-btn availability__show-action-btn-delete',
+                tokenValue: csrf_token('delete' ~ availability.id),
+                tokenName: '_token',
+                buttonText: '<i class="fas fa-trash-alt"></i>',
+                }) }}
+            </div>
+        </div>
+        <div class="availability__show-card-body">
+            <div class="availability__show-grid">
+                <div class="availability__show-item">
+                    <div class="availability__show-label">
+                        <i class="far fa-calendar-alt"></i>
+                        {{ 'app.availability.common.date_start'|trans }}
+                    </div>
+                    <div class="availability__show-value">{{ availability.dateStart ? availability.dateStart|date('d/m/Y
+                        H:i') : '-' }}</div>
+                </div>
+
+                <div class="availability__show-item">
+                    <div class="availability__show-label">
+                        <i class="far fa-calendar-check"></i>
+                        {{ 'app.availability.common.date_end'|trans }}
+                    </div>
+                    <div class="availability__show-value">{{ availability.dateEnd ? availability.dateEnd|date('d/m/Y
+                        H:i') : '-' }}</div>
+                </div>
+
+                <div class="availability__show-item">
+                    <div class="availability__show-label">
+                        <i class="fas fa-users"></i>
+                        {{ 'app.availability.common.meeting_number'|trans }}
+                    </div>
+                    <div class="availability__show-value">
+                        <span class="availability__show-badge" style="background-color: var(--indigo);">{{
+                            availability.maxMeeting ?? '∞' }}</span>
+                    </div>
+                </div>
+
+                <div class="availability__show-item">
+                    <div class="availability__show-label">
+                        <i class="fas fa-palette"></i>
+                        {{ 'app.availability.common.color'|trans }}
+                    </div>
+                    <div class="availability__show-value">
+                        <span class="availability__show-badge" style="background-color: {{ availability.color }};">{{
+                            availability.color }}</span>
+                    </div>
+                </div>
+
+                {% if availability.entite %}
+                <div class="availability__show-item">
+                    <div class="availability__show-label">
+                        <i class="fas fa-building"></i>
+                        {{ 'app.availability.common.church'|trans }}
+                    </div>
+                    <div class="availability__show-value">{{ availability.entite.name }}</div>
+                </div>
+                {% endif %}
+
+                {% if availability.createdBy %}
+                <div class="availability__show-item">
+                    <div class="availability__show-label">
+                        <i class="fas fa-user-edit"></i>
+                        {{ 'app.availability.common.created_by'|trans }}
+                    </div>
+                    <div class="availability__show-value">{{ availability.createdBy.firstName }} {{
+                        availability.createdBy.lastName }}</div>
+                </div>
+                {% endif %}
+
+                <div class="availability__show-name">
+                    <h4 class="availability__show-name-title">
+                        <i class="fas fa-tag"></i>
+                        {{ 'app.availability.common.title'|trans }}
+                    </h4>
+                    <div class="availability__show-name-content">{{ availability.name }}</div>
+                </div>
+
+                {% if availability.description %}
+                <div class="availability__show-description">
+                    <h4 class="availability__show-description-title">
+                        <i class="fas fa-align-left"></i>
+                        {{ 'app.availability.common.description'|trans }}
+                    </h4>
+                    <div class="availability__show-description-content">{{ availability.description|raw }}</div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

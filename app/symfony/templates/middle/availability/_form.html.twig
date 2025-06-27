@@ -1,0 +1,77 @@
+<link rel="stylesheet" href="{{ asset('styles/availability-form.css') }}">
+{{ form_start(form, {attr: {class: 'availability__form'}}) }}
+{{ form_row(form._token) }}
+
+<div class="availability__form-row">
+    <!-- Première ligne: Dates de début et fin -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="availability__form-group">
+                {{ form_label(form.dateStart, 'app.availability.form.label.date_start'|trans, {label_attr: {class:
+                'availability__form-label'}}) }}
+                {{ form_widget(form.dateStart, {attr: {class: 'availability__form-input'}}) }}
+                {{ form_errors(form.dateStart) }}
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="availability__form-group">
+                {{ form_label(form.dateEnd, 'app.availability.form.label.date_end'|trans, {label_attr: {class:
+                'availability__form-label'}}) }}
+                {{ form_widget(form.dateEnd, {attr: {class: 'availability__form-input'}}) }}
+                {{ form_errors(form.dateEnd) }}
+            </div>
+        </div>
+    </div>
+
+    <!-- Deuxième ligne: Max meeting et Couleur -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="availability__form-group">
+                {{ form_label(form.name, 'app.availability.form.label.full_name'|trans, {label_attr: {class:
+                'availability__form-label'}}) }}
+                {{ form_widget(form.name, {attr: {class: 'availability__form-input'}}) }}
+                {{ form_errors(form.name) }}
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="availability__form-group">
+                {{ form_label(form.color, 'app.availability.form.label.color'|trans, {label_attr: {class:
+                'availability__form-label'}}) }}
+
+                {% if availability is defined and availability.color %}
+                {{ form_widget(form.color, {attr: {class: 'availability__form-input', value: availability.color}})
+                }}
+                {% else %}
+                {{ form_widget(form.color, {attr: {class: 'availability__form-input'}}) }}
+                {% endif %}
+
+                {{ form_errors(form.color) }}
+            </div>
+        </div>
+    </div>
+
+    <!-- Quatrième ligne: Member -->
+
+    <!-- Cinquième ligne: Description -->
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="availability__form-group">
+                {{ form_label(form.description, 'app.availability.form.label.description'|trans, {label_attr: {class:
+                'availability__form-label'}}) }}
+                {{ form_widget(form.description, {attr: {class: 'availability__form-input', rows: '4'}}) }}
+                {{ form_errors(form.description) }}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="availability__actions d-grid gap-3 d-md-flex justify-content-md-end">
+    <button type="submit" class="availability__btn availability__btn-primary btn" {% if availability is defined and availability.color %}style="background: {{ availability.color }} !important;" {% endif %}>
+        <i class="fas fa-save me-2"></i>&nbsp; {{ button_label|default('app.availability_form.button.save'|trans) }}
+    </button>
+    <a href="{{ path('app_middle_availability_index') }}" class="availability__btn availability__btn-secondary btn">
+        <i class="fas fa-arrow-left me-2"></i>&nbsp; {{ 'app.availability.form.button.cancel'|trans }}
+    </a>
+</div>
+
+{{ form_end(form) }}

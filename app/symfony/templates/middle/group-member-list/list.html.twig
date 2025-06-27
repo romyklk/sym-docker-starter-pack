@@ -1,7 +1,7 @@
 {% extends 'base_app.html.twig' %}
 
 {% block title %}
-    {{ 'app.group-member-list.title'|trans }}
+    {{ 'app.group_member_list.title'|trans }}
 {% endblock %}
 
 {% block content %}
@@ -22,28 +22,4 @@
         </div>
     </div>
 
-    <!-- Modal de confirmation -->
-    <div class="delete-modal fade" id="deleteConfirmModal" data-controller="delete-confirm" data-delete-confirm-target="modal" tabindex="-1" aria-hidden="true">
-        <div class="delete-modal__dialog">
-            <div class="delete-modal__content">
-                <div class="delete-modal__icon">
-                    <i class="fa-solid fa-triangle-exclamation"></i>
-                </div>
-                <div class="delete-modal__body">
-                    <h3 class="delete-modal__title">{{ 'app.group_member_list.modal.title'|trans }}</h3>
-                    <p class="delete-modal__text">{{ 'app.group_member_list.modal.text'|trans }}</p>
-                </div>
-                <div class="delete-modal__footer">
-                    <button type="button" class="delete-modal__btn delete-modal__btn--cancel" data-action="delete-confirm#close">
-                        Annuler
-                    </button>
-                    <a href="#" class="delete-modal__btn delete-modal__btn--confirm" data-delete-confirm-target="confirmBtn">
-                        <i class="fa-solid fa-trash"></i>
-                        Supprimer
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-{% endblock %}
+    {% endblock %}

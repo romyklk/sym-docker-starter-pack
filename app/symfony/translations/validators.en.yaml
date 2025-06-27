@@ -1,3 +1,35 @@
+ROLE_SUPER_ADMIN: Super Administrator
+ROLE_ADMIN: Administrator
+ROLE_USER: User
+ROLE_LEADERSHIP: Lead Pastor
+ROLE_COLLABORATEUR: Collaborator
+ROLE_MANAGER: Manager
+ROLE_MEMBRE: Member
+ROLE_PASTORAL: Pastoral Department
+ROLE_ADMIN_FINANCE: Administration and Finance
+ROLE_LOUANGE_ADORATION: Worship and Praise
+ROLE_PROTOCOLE: Welcome and Protocol
+ROLE_INTEGRATION: Integration
+ROLE_MULTIMEDIA: Multimedia
+ROLE_ENTRETIEN: Maintenance and Cleaning
+ROLE_SANTE: Health and Well-being
+ROLE_AIDE_SOCIALE: Social Aid and Charity
+ROLE_FEMMES: Women's Department
+ROLE_HOMMES: Men's Department
+ROLE_EVANGELISATION: Evangelism and Missions
+ROLE_JEUNESSE: Youth
+ROLE_EDUCATION_CHRETIENNE: Christian Education
+ROLE_INTERCESSION: Intercession and Prayer
+ROLE_ARTS_CULTURE: Arts and Culture
+ROLE_SECURITE: Security and Surveillance
+ROLE_COMMUNICATION: Communication and Press
+ROLE_JURIDIQUE: Legal
+ROLE_RESPONSABLE: Leader
+ROLE_TRADUCTION: Translation and Interpretation
+ROLE_ENFANTS: Children's Department
+ROLE_INFORMATIQUE: IT and Networks
+ROLE_SENIORS: Seniors / Elders
+
 app:
     expense:
         form:
@@ -40,6 +72,8 @@ app:
             expire_date:
                 invalid: "The expiration date must be greater than or equal to today"
             category_fonction:
+                required: "You must select a category"
+            category:
                 required: "You must select a category"
             
     group_member:
@@ -103,12 +137,16 @@ app:
         validation:
             firstName:
                 required: "First name is required"
-                min_length: "First name must be at least {{ limit }} characters long"
-                max_length: "First name cannot exceed {{ limit }} characters"
+                min_length: "Firstname must be at least {{ limit }} characters long"
+                min: "Firstname must contain at least {{ limit }} characters"
+                max_length: "Firstname cannot exceed {{ limit }} characters"
+                max: "Firstname cannot exceed {{ limit }} characters"
             lastName:
                 required: "Last name is required"
-                min_length: "Last name must be at least {{ limit }} characters long"
+                min_length: "Lastname must be at least {{ limit }} characters long"
+                min: "Lastname must contain at least {{ limit }} characters"
                 max_length: "Last name cannot exceed {{ limit }} characters"
+                max: "Lastname cannot exceed {{ limit }} characters"
                 
     login:
         validation:
@@ -149,6 +187,14 @@ app:
             picture:
                 invalid: "File must be a valid image (JPG, PNG)"
                 size: "Image must not exceed 2MB"
+            subject: 
+                required: "This value should not be blank"
+
+            description:
+                required: "this value should not be blank"
+
+            numberOfPeople:
+                required: "This value should not be blank"
 
     member:
         add:
@@ -181,3 +227,108 @@ app:
                         required: "Address is required"
                     city:
                         required: "City is required"
+        edit:
+            password:
+                hint: "Leave blank if you don't want to change it"
+                error:
+                    invalid_current: "The current password is incorrect"
+        
+        api:
+            error:
+                no_member_access: "You do not have access to this member"
+        
+        upload_picture:
+            error:
+                no_file: "Please upload a file"
+                general: "An error occurred while uploading the file"
+            success: "Profile picture updated successfully"
+
+    reset_password:
+        email_required: "Please enter your email address"
+        captcha_failed: "The reCAPTCHA verification failed. Please try again."
+    
+    user:
+       api:
+          error:
+              bad_request: "Bad request"
+              server_error : "Server error"
+    
+    terms:
+       error: "You must accept the terms of service"
+
+availability:
+    form:
+        validation: 
+            gender: 
+                required: "Please select a gender"
+            last_name: 
+                required: "Last name is required"
+            first_name: 
+                required: "First name is required"
+            full_name: "Name is required"
+            email: 
+                required: "Please enter your email address"
+                format: "The email address format is invalid"
+            phone:
+                format: "The entered phone number format is invalid"
+                required: "Phone number is required"
+            subject: 
+                required: "Please specify a subject"
+            description:
+                required: "Please enter a description"
+            people: 
+                required: "Please indicate the number of people"
+            place: 
+                max_limit_start: "You cannot book more than "
+                max_limit_end: "available place(s)"
+            max_meeting:
+                required: "The maximum number of slots is required"
+            date_start:
+                required: "The start date is required"
+            date_end:
+                required: "The end date is required"
+            date_parent_start:
+                required: "The end date cannot be earlier than the start date"
+            date_parent_end:
+                required: "The start date cannot be earlier than now"
+
+
+Please enter a password: "Please enter a password"
+Your password should be at least {{ limit }} characters: "Your password should be at least {{ limit }} characters"
+There is already an account with this email: "There is already an account with this email"
+
+contact:
+  form:
+    fields:
+      first_name:
+        error:
+          blank: "Please enter your first name"
+          min_length: "Your first name should be at least {{ limit }} characters"
+          max_length: "Your first name should not be longer than {{ limit }} characters"
+      last_name:
+        error:
+          blank: "Please enter your last name"
+          min_length: "Your last name should be at least {{ limit }} characters"
+          max_length: "Your last name should not be longer than {{ limit }} characters"
+      email:
+        error:
+          blank: "Please enter your email address"
+          invalid: "Please enter a valid email address"
+      service_type:
+        error:
+          blank: "Please select how we can help you"
+      message:
+        error:
+          blank: "Please enter your message"
+          min_length: "Your message should be at least {{ limit }} characters"
+      privacy:
+        error: "You must accept the privacy policy to continue"
+
+
+home:
+    waitlist:
+            form:
+                validation:
+                    email:
+                        not_blank: "Please enter your email address"
+                        invalid: "Please enter a valid email address"

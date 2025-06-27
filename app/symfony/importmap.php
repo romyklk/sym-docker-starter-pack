@@ -54,4 +54,40 @@ return [
         'version' => '2.4.3',
         'type' => 'css',
     ],
+    '@fullcalendar/core' => [
+        'version' => '6.1.17',
+    ],
+    'preact' => [
+        'version' => '10.12.1',
+    ],
+    'preact/compat' => [
+        'version' => '10.12.1',
+    ],
+    'preact/hooks' => [
+        'version' => '10.12.1',
+    ],
+    '@fullcalendar/daygrid' => [
+        'version' => '6.1.17',
+    ],
+    '@fullcalendar/core/index.js' => [
+        'version' => '6.1.17',
+    ],
+    '@fullcalendar/core/internal.js' => [
+        'version' => '6.1.17',
+    ],
+    '@fullcalendar/core/preact.js' => [
+        'version' => '6.1.17',
+    ],
+    '@fullcalendar/interaction' => [
+        'version' => '6.1.17',
+    ],
+    '@fullcalendar/timegrid' => [
+        'version' => '6.1.17',
+    ],
+    '@fullcalendar/daygrid/internal.js' => [
+        'version' => '6.1.17',
+    ],
+    '@fullcalendar/list' => [
+        'version' => '6.1.17',
+    ],
 ];
