@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ 'waitlist.welcom'|trans }} {{ 'waitlist.church_manager'|trans }}</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body style="margin:0;padding:0;background-color:#f9fafb;font-family:'Segoe UI',Roboto,sans-serif;color:#333;">
+  <table width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr>
+      <td align="center" style="padding: 40px 15px;">
+        <table width="900" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,0.06);">
+          <tr>
+            <td align="center" style="background-color:#01760e;background-image:radial-gradient(circle at top left,#ffffff33 10%,transparent 60%),radial-gradient(circle at bottom right,#ffffff22 10%,transparent 60%);padding:40px 10px 30px;color:white;text-align:center;">
+              <table>
+                <tr>
+                  <td style="background:white;padding:10px;border-radius:14px;margin-bottom:15px;box-shadow:0 2px 8px rgba(255,255,255,0.5);">
+                    <img src="{{ absolute_url('img/logo-email.png') }}" alt="Logo ChurchManager" width="60" style="display:block;">
+                  </td>
+                </tr>
+              </table>
+              <h1 style="margin:0;font-size:30px;">{{ 'waitlist.admin.good_news'|trans }}</h1>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:30px 15px;">
+              <h2 style="color:#6a0dad;font-size:20px;margin-top:0;">{{ 'waitlist.admin.title'|trans }}</h2>
+              <p style="font-size:16px;line-height:1.6;">{{ 'waitlist.admin.waitlist_news'|trans }} {{ 'waitlist.church_manager'|trans }}</p>
+              <h3 style="font-size:18px;color:#6a0dad;margin:30px 0 20px;">{{ 'waitlist.admin.details'|trans }}</h3>
+              <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td style="background:#f3ecff;border-radius:10px;padding:14px 18px;border:1px solid #e4d1ff;margin-bottom:16px;">
+                    <span style="font-size:24px;">📧</span>
+                    <span style="margin-left:10px;"><strong>{{ userEmail }}</strong></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="background:#f3ecff;border-radius:10px;padding:14px 18px;border:1px solid #e4d1ff;margin-bottom:16px;">
+                    <span style="font-size:24px;">🗓️</span>
+                    <span style="margin-left:10px;"><strong>{{ date|date('d/m/Y H:i') }}</strong></span>
+                  </td>
+                </tr>
+              </table>
+              <p style="font-size:16px;line-height:1.6;">{{ 'waitlist.admin.message'|trans }}</p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+    <tr>
+      <td align="center" style="padding:20px 0;">
+        <img src="{{ absolute_url('img/pdfLogo.png') }}" alt="Logo" style="max-width:150px;height:auto;display:block;margin:0 auto;">
+        <table cellpadding="0" cellspacing="0" border="0" align="center" style="margin-top:20px;">
+          <tr>
+            <td style="padding:0 10px;"><a href="https://www.instagram.com/churchmanager.fr/" target="_blank" style="text-decoration:none;"><i class="fa-brands fa-instagram" style="font-size:18px;color:#6a0dad;"></i></a></td>
+            <td style="padding:0 10px;"><a href="https://www.youtube.com/@ChurchManager-17" target="_blank" style="text-decoration:none;"><i class="fa-brands fa-youtube" style="font-size:18px;color:#6a0dad;"></i></a></td>
+            <td style="padding:0 10px;"><a href="https://www.tiktok.com/@church.manager?lang=fr" target="_blank" style="text-decoration:none;"><i class="fa-brands fa-tiktok" style="font-size:18px;color:#6a0dad;"></i></a></td>
+            <td style="padding:0 10px;"><a href="https://www.facebook.com/profile.php?id=61573433049439" target="_blank" style="text-decoration:none;"><i class="fa-brands fa-square-facebook" style="font-size:18px;color:#6a0dad;"></i></a></td>
+            <td style="padding:0 10px;"><a href="https://www.linkedin.com/in/church-manager-364959367/" target="_blank" style="text-decoration:none;"><i class="fa-brands fa-linkedin" style="font-size:18px;color:#6a0dad;"></i></a></td>
+          </tr>
+        </table>
+        <p style="text-align:center;font-size:12px;color:#777777;font-weight:600;margin-top:10px;margin-bottom:20px;">
+          © {{ 'now'|date('Y') }} {{ 'waitlist.copyright'|trans }}
+        </p>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
+
+
