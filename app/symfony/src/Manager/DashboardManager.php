@@ -14,7 +14,8 @@ class DashboardManager
         private readonly EntiteManager $entiteManager,
         private readonly ChartBuilderInterface $chartBuilder,
         private readonly TranslatorContract $translator,
-    ) {}
+    ) {
+    }
 
     /**
      * Gets the budget data for the connected user's entity and calculates the percentage change.
@@ -74,7 +75,7 @@ class DashboardManager
         $months = MonthEnum::getMonthsForChart();
 
         return array_map(
-            fn(string $monthKey) => $this->translator->trans($monthKey),
+            fn (string $monthKey) => $this->translator->trans($monthKey),
             $months
         );
     }
@@ -133,7 +134,7 @@ class DashboardManager
             'labels' => $months,
             'datasets' => [
                 [
-                    'label' => 'Budget ' . $currentYear,
+                    'label' => 'Budget '.$currentYear,
                     'backgroundColor' => $backgroundColor,
                     'borderColor' => $borderColor,
                     'data' => $budgetData,
@@ -342,7 +343,7 @@ class DashboardManager
             'labels' => $months,
             'datasets' => [
                 [
-                    'label' => 'Dons ' . $currentYear,
+                    'label' => 'Dons '.$currentYear,
                     'backgroundColor' => $backgroundColor,
                     'borderColor' => $borderColor,
                     'data' => $donationData,
@@ -438,7 +439,7 @@ class DashboardManager
         $isIncrease = $entite && isset($evolutionInfo['isIncrease']) ? $evolutionInfo['isIncrease'] : false;
 
         // Couleur de la ligne selon l'évolution (indigo si positif, violet si négatif)
-        $borderColor = $isIncrease ? 'rgb(75, 0, 130)' : 'rgb(231, 76, 60)';// indigo si positif, violet si négatif
+        $borderColor = $isIncrease ? 'rgb(75, 0, 130)' : 'rgb(231, 76, 60)'; // indigo si positif, violet si négatif
         $backgroundColor = $isIncrease ? 'rgba(75, 0, 130, 0.2)' : 'rgba(231, 76, 60, 0.2)';
 
         $chart = $this->chartBuilder->createChart(Chart::TYPE_LINE);
@@ -447,7 +448,7 @@ class DashboardManager
             'labels' => $months,
             'datasets' => [
                 [
-                    'label' => 'Évolution ' . $currentYear,
+                    'label' => 'Évolution '.$currentYear,
                     'backgroundColor' => $backgroundColor,
                     'borderColor' => $borderColor,
                     'data' => $evolutionData,

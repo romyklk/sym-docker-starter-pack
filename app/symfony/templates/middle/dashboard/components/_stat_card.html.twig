@@ -20,7 +20,8 @@
                     <i
                         class="fas fa-arrow-{{ activeUsersData.isGoodRatio ? 'up' : 'down' }} {{ activeUsersData.isGoodRatio ? 'percentage-up' : 'percentage-down' }}"></i>
                     <div class="entity__dashboard-card-chart">
-                        {{ render_chart(activeUsersChart, {'class': 'dashboard-chart'}) }}
+                        {{ render_chart(activeUsersChart, {class: 'dashboard-chart', 'data-dashboard-target':
+                        'activeChart'}) }}
                     </div>
                 </div>
             </div>
@@ -48,7 +49,8 @@
                     <i
                         class="fas fa-arrow-{{ budgetData.isIncrease ? 'up' : 'down' }} {{ budgetData.isIncrease ? 'percentage-up' : 'percentage-down' }}"></i>
                     <div class="entity__dashboard-card-chart">
-                        {{ render_chart(budgetChart, {'class': 'dashboard-chart'}) }}
+                        {{ render_chart(budgetChart, {class: 'dashboard-chart', 'data-dashboard-target': 'mrrChart'})
+                        }}
                     </div>
                 </div>
             </div>
@@ -75,7 +77,8 @@
                     <i
                         class="fas fa-arrow-{{ evolutionData.isIncrease ? 'up' : 'down' }} {{ evolutionData.isIncrease ? 'percentage-up' : 'percentage-down' }}"></i>
                     <div class="entity__dashboard-card-chart">
-                        {{ render_chart(evolutionChart, {'class': 'dashboard-chart'}) }}
+                        {{ render_chart(evolutionChart, {class: 'dashboard-chart', 'data-dashboard-target':
+                        'evolutionChart'}) }}
                     </div>
                 </div>
             </div>
@@ -103,7 +106,8 @@
                     <i
                         class="fas fa-arrow-{{ donationData.isIncrease ? 'up' : 'down' }} {{ donationData.isIncrease ? 'percentage-up' : 'percentage-down' }}"></i>
                     <div class="entity__dashboard-card-chart">
-                        {{ render_chart(donationChart, {'class': 'dashboard-chart'}) }}
+                        {{ render_chart(donationChart, {class: 'dashboard-chart', 'data-dashboard-target':
+                        'donationChart'}) }}
                     </div>
                 </div>
             </div>

@@ -48,7 +48,7 @@ enum MonthEnum: string
     public static function getMonthsForChart(): array
     {
         return array_map(
-            fn(MonthEnum $month) => 'month.' . $month->value . '.short',
+            fn (MonthEnum $month) => 'month.'.$month->value.'.short',
             self::getMonths()
         );
     }
@@ -58,7 +58,7 @@ enum MonthEnum: string
      */
     public function getFullTranslationKey(): string
     {
-        return 'month.' . $this->value . '.full';
+        return 'month.'.$this->value.'.full';
     }
 
     /**
@@ -66,6 +66,6 @@ enum MonthEnum: string
      */
     public function getShortTranslationKey(): string
     {
-        return 'month.' . $this->value . '.short';
+        return 'month.'.$this->value.'.short';
     }
 }

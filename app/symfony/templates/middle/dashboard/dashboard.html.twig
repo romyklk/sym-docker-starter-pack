@@ -11,7 +11,7 @@
 </style>
 {% endblock %}
 {% block content %}
-<section class="entity__dashboard">
+<section class="entity__dashboard" data-controller="dashboard">
     <div class="container-fluid">
         <!-- Header Section -->
         {{ include('middle/dashboard/components/_header.html.twig') }}
@@ -42,12 +42,14 @@
 </section>
 
 <!-- Back to Top Button amélioré -->
-<div class="back-to-top" id="backToTop">
+<div class="back-to-top" id="backToTop" data-dashboard-target="backToTop">
     <i class="fas fa-chevron-up"></i>
     <span class="btn-text">Retour en haut</span>
 </div>
 {% endblock %}
 {% block javascripts %}
 {{ parent() }}
-<script src="{{ asset('js/main-dashboard.js') }}"></script>
+{# Remplacer l'ancien JS par le contrôleur Stimulus #}
+{#
+<script src="{{ asset('js/main-dashboard.js') }}"></script> #}
 {% endblock %}
