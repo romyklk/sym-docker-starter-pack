@@ -65,7 +65,7 @@ waitlist:
     admin: 
         title: "Nouvelle inscription à la liste d'attente"
         good_news: "Bonne nouvelle"
-        waitlist_news: "Une nouvelle personne s'est inscrite à la liste d'attente pour "
+        waitlist_news: "Une nouvelle personne s'est inscrite à la liste d'attente pour tester la démo de "
         details: "Détails de l'inscrit"
         message: "Vous pouvez contacter cette personne pour lui proposer une démonstration personnalisée"
         contact.email.admin.subject: "Vous avez reçu un nouveau message"
