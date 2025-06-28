@@ -15,6 +15,9 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 
+/**
+ * @extends AbstractCrudController<Contact>
+ */
 class ContactCrudController extends AbstractCrudController
 {
     public function __construct(public EmailOperatorRepository $emailOperatorRepository)
@@ -29,8 +32,7 @@ class ContactCrudController extends AbstractCrudController
                     'entity' => $contact->getId(),
                     'entityClass' => 'contact',
                 ];
-            })
-        ;
+            });
 
         return $actions
             ->add(Crud::PAGE_INDEX, $emailOperator)

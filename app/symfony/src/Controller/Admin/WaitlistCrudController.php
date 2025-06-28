@@ -11,6 +11,9 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\EmailField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
 
+/**
+ * @extends AbstractCrudController<Waitlist>
+ */
 class WaitlistCrudController extends AbstractCrudController
 {
     public static function getEntityFqcn(): string
@@ -26,8 +29,7 @@ class WaitlistCrudController extends AbstractCrudController
                     'entity' => $waitlist->getId(),
                     'entityClass' => 'waitlist',
                 ];
-            })
-        ;
+            });
 
         return $actions
             ->add(Crud::PAGE_INDEX, $emailOperator)
