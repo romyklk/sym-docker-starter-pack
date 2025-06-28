@@ -1,461 +1,61 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ 'app.reset_password.email_subject'|trans }}</title>
-    <style>
-
-        body {
-            font-family: 'Helvetica Neue', Arial, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background-color:rgba(100, 25, 230, 0.1);
-            margin: 0;
-            padding: 0;
-        }
-        .header-logo{
-            height:40px;
-        }
-        .header-logo {
-            width: 100%;
-            border: 0;
-            cellspacing: 0;
-            cellpadding: 0;
-        }
-        .hello{
-            color:#4527a0;
-        }
-        .email-container{
-            max-width: 800px;
-            margin: auto;
-            background-color: #ffffff;
-            overflow: hidden;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-        }
-        .email-header {
-            background-color:#4527a042;
-            color:  #4527a0;
-            padding: 30px 20px;
-            text-align: center;
-            border-bottom-left-radius: 10%;
-            border-bottom-right-radius: 10%;
-        }
-        .header-invitation{
-            border-radius: 0;
-            border-bottom: solid 5px  #4527a0;
-        }
-        .email-header img {
-            width: 100%;
-            max-width: 200px;
-            height: auto;
-            margin-top:30px;
-        }
-        .logo-left, .logo-right {
-            padding: 0;
-        }
-        .logo-left {
-            float: left;
-            margin-right: 10px;
-        }
-        .logo-right {
-            float: right;
-            margin-left: 10px;
-        }
-        .logo-left img, .logo-right img {
-            max-width: 40px !important;
-            margin: 2px;
-            height: 40px !important;
-        }
-        .email-header h1 {
-            margin: 0;
-            font-size: 20px;
-            font-weight: 700;
-        }
-        .email-content {
-            padding: 30px 20px;
-        }
-        .email-content p {
-            margin: 0 0 15px;
-            font-size: 13px;
-            color: #858282;
-        }
-        .reset-link {
-            display: inline-block;
-            background:  #4527a0;
-            color: white;
-            text-decoration: none;
-            padding: 15px 25px;
-            border-radius: 4px;
-            font-weight: 600;
-            margin: 20px 0;
-            transition: all 0.3s;
-        }
-        .lead_pastor{
-            margin-left:-15px !important;
-        }
-        .red{
-            color:rgb(209, 26, 26);
-        }
-        .bold{
-            color:  #4527a0;
-            font-weight: bold;
-        }
-        .more_infos_email{
-            margin:50px 0;
-            width:100%;
-        }
-        .card_details_invitation {
-            background: linear-gradient(135deg, #4527a0 0%, #b39ddb 100%);
-            min-height: 350px;
-            width: 100%;
-            margin-top: 50px;
-            padding: 20px 0;
-        }
-        .card_details_invitation b{
-            padding: 4px 15px;
-            background-color:#8866f061;
-            color: white;
-            margin-left: 10px;
-            border-radius: 5px;
-        }
-        .church_detail_invitation{
-            margin-top:20px;
-        }
-        .pb_invitation{
-            margin-bottom: 50px !important;
-        }
-        .more_infos_email b{
-            background-color: #4527a0;
-            color: white;
-            padding: 15px 30px;
-        }
-        .guest-details {
-            display: table;
-            min-height: 100px;
-            width: 95%;
-            background-color: #a388f64d;
-            color: white;
-            margin: 20px 0 20px 7px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-            border-radius: 5px;
-        }
-        .invitation-img-container {
-            display: table-cell;
-            vertical-align: middle;
-            width: 50px;
-        }
-        .invitation-img {
-            border-radius: 50%;
-            width: 50px;
-            height: 50px;
-            display: block;
-            margin-left: 10px;
-        }
-        .invitation-text {
-            display: table-cell;
-            vertical-align: middle;
-            padding-left: 6px;
-        }
-        .guest-name {
-            margin: 0 !important;
-            font-weight: bold;
-            color: #ffffff !important;
-        }
-        .guest-role {
-            margin: 0 !important;
-            color:rgb(209, 209, 209) !important;
-        }
-        .security-message{
-            color:#4527a0 !important;
-        }
-        .reset-link:hover {
-            background:rgb(75, 49, 150);
-            transform: translateY(-2px);
-        }
-        strong{
-            color:black;
-        }
-        .email-footer {
-            background-color: #f5f5f5;
-            padding: 20px;
-            text-align: center;
-            font-size: 14px;
-            color: #666;
-        }
-        .email-footer p {
-            margin: 0;
-            padding: 0;
-            text-align: center;
-        }
-        .security-info {
-            background-color: #4527a042;
-            border-left: 4px solid #4527a0;
-            padding: 10px 15px;
-            margin: 20px 0;
-            font-size: 14px;
-        }
-        .infos-connexion-user{
-            height: 150px;
-            width: 100%;
-            background-color:rgb(245 245 245 / 75%);
-            border-radius: 7px;
-        }
-        .infos-connexion-user {
-            height: 150px;
-            width: 100%;
-            background-color: rgba(245, 245, 245, 0.75);
-            border-radius: 7px;
-            text-align: center;
-            padding: 10px 0;
-        }
-        .infos-connexion-user strong{
-            font-size: 15px;
-        }
-        .label {
-            display: block;
-            margin-bottom: 2px;
-        }
-        .valeur {
-            background-color: rgba(0, 0, 0, 0.05);
-            padding: 5px 10px;
-            border-radius: 4px;
-            display: inline-block;
-            margin-bottom: 6px;
-        }
-        .login_email{
-            height: 40px;
-            width:100%;
-            padding-top: 15px;
-            text-align: center;
-            margin-top: 15px;
-        }
-        .login_email a{
-            padding: 13px 30px;
-            color: white;
-            font-size: 15px;
-            background-color:#4527a0;
-            text-decoration: none;
-        }
-        .expiry-info {
-            font-weight: 600;
-            color: #4527a0;
-        }
-        .church-logo {
-            margin-bottom: 15px;
-            max-width: 120px;
-            height: auto;
-        }
-         .media-sociaux-email {
-            margin: 10px 0 0 0;
-            padding: 0;
-            font-size: 12px;
-            color: #777777;
-        }
-        .media-sociaux-email a{
-            margin:0 10px;
-            color: #4527a0;
-            font-size:15px;
-        }
-        .infosInscriptionEmail span{
-            color: #4527a0;
-            font-weight:500;
-            font-size:14px;
-        }
-        .sommary_booking{
-            width: 100%;
-            border-radius: 7px;
-            border: solid 1px rgba(69, 39, 160, 0.08);
-            padding: 10px 0;
-            background-size: cover;
-            background-repeat: no-repeat;
-            background-position: center;
-        }
-        .sommary_booking p{
-            padding: 0 10px;
-        }
-        .infosInscriptionEmail i{
-            font-size:7px;
-        }
-
-        /* CSS Waitlist & Contact form*/
-
-        .waitlist-new-title{
-          color: #4527a0;
-        }
-
-        .slogan {
-          margin: 0px;
-          font-size: 16px;
-        color: #4527a0;
-          font-weight: bold;
-        }
-
-        .content {
-          font-size: 16px;
-          line-height: 1.6;
-        }
-        .hello{
-            margin-top: 15px !important;
-        }
-
-        .coming-benefits h3 {
-          font-size: 18px;
-          color: #4527a0;
-          margin-bottom: 20px;
-        }
-
-        .benefit-card td{
-          padding: 7px 0;
-          margin-bottom: 16px;
-        }
-
-        .benefit-card span {
-          font-size: 24px;
-        }
-
-        .advantages {
-          margin: 35px 0;
-          padding: 25px;
-          border: 2px dashed #4527a0;;
-          border-radius: 10px;
-          background-color: #f6f0ff;
-          width: 99%;
-          margin-right: 5px;
-        }
-
-        .advantages h3 {
-          color: #4527a0;
-          font-size: 18px;
-          margin-top: 0;
-        }
-
-        .advantages ul {
-          list-style: none;
-          padding-left: 0;
-          margin: 0;
-        }
-
-        .avantages-list tr {
-          padding: 20px 0;
-          border-bottom: 1px solid #e0d3f7;
-          display: flex;
-          align-items: flex-start;
-          gap: 10px;
-        }
-
-        .advantages li:last-child {
-          border-bottom: none;
-        }
-
-        .advantages li span {
-          font-size: 18px;
-        }
-
-        .button {
-          display: inline-block;
-          background-color: #4527a0;;
-          color: white;
-          padding: 14px 26px;
-          border-radius: 8px;
-          text-decoration: none;
-          font-weight: bold;
-          font-size: 16px;
-          margin: 30px 0;
-          text-align: center;
-        }
-
-        .footer {
-          background-color: #f0f2f5;
-          padding: 20px 30px;
-          text-align: center;
-          font-size: 13px;
-          color: #888;
-        }
-
-        .footer span {
-          color: #4527a0;
-          font-size: 14px;
-          display: block;
-          margin-top: 5px;
-        }
-        .church-manager-logo{
-          text-align: center;
-          margin: 1px 0;
-        }
-            .media-sociaux-email {
-          text-align: center;
-          margin-top: 20px;
-        }
-
-        .media-sociaux-email a {
-          display: inline-block;
-          text-decoration: none;
-        }
-        .copyright {
-          text-align: center;
-          font-size: 12px;
-          color: #777777;
-          margin-top: 10px;
-          font-weight: 600;
-          margin-bottom: 20px;
-        }
-
-        .servicesType{
-          padding: 3px 0;
-          padding-left: 10px;
-          padding-right: 10px;
-          background-color: #f6f0ff;
-          border: solid 1px rgb(222 222 222);
-          border-radius: 5px;
-        }
-        .footer-logo {
-          max-width: 150px;
-          height: auto;
-          display: block;
-          margin: 0 auto;
-        }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+    <title> {{'app.common.church_manager'|trans}} </title>
 </head>
-<body>
-<div class="email-container">
-    <div class="email-header" style="padding: 20px; text-align: center;">
-        <img src="https://churchmanager.fr/img/pdfLogo.png" alt="ChurchManager Logo">
-        <p class="slogan"> {{ 'app.common.slogan'|trans }} </p>
-    </div>
-    <div class="email-content">
-        {% block content %}{% endblock %}
-    </div>
-    <table class="email-footer" width="100%" border="0" cellspacing="0" cellpadding="0">
-        <tr>
-            <td class="footer-cell" align="center" valign="middle">
-                <p class="footer-logo-wrapper">
-                    <img src="https://churchmanager.fr/img/pdfLogo.png" alt="Logo" class="footer-logo">
-                </p>
-                    <p class="media-sociaux-email">
-                        <a href="">
-                            <img src="https://churchmanager.fr/img/facebook.png" alt="Facebook" class="social-icon">
-                        </a>
-                        <a href="">
-                            <img src="https://churchmanager.fr/img/instagram.png" alt="Instagram" class="social-icon">
-                        </a>
-                        <a href="">
-                            <img src="https://churchmanager.fr/img/linkedin.png" alt="LinkedIn" class="social-icon">
-                        </a>
-                        <a href="">
-                            <img src="https://churchmanager.fr/img/tiktok.png" alt="TikTok" class="social-icon">
-                        </a>
-                        <a href="">
-                            <img src="https://churchmanager.fr/img/youtube.png" alt="YouTube" class="social-icon">
-                        </a>
-                    </p>
-                <p class="footer-copy">
-                    © {{ 'now'|date('Y') }} {{ 'app.label.copyright'|trans }}
-                </p>
-            </td>
-        </tr>
-    </table>
+<body style="margin:0; padding:0; font-family:Arial, sans-serif; background-color:#f7f7f7; border-bottom-left-radius:30px; border-bottom-right-radius:30px;">
+<table width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f7f7f7" style=" background-color: #6f00ff0f;">
+    <tr>
+        <td align="center">
+            <table width="600" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="max-width:800px; width:100%; overflow:hidden;">
+                <tr>
+                    <td bgcolor="#c5b3e6" style="padding: 30px 20px;">
+                        <table width="100%">
+                            <tr>
+                                <td align="center">
+                                    <img src="https://churchmanager.fr/img/pdfLogo.png" width="250" alt="Church Manager Logo" style="display:block;">
+                                    <p style="margin: 10p 0x; font-size: 15px; color: #4527a0; font-weight: bold;">
+                                        {{ 'app.common.slogan'|trans }}
+                                    </p>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding: 30px 20px; color: #333333; font-size: 16px; line-height: 24px;">
+                        {% block content %}{% endblock %}
 
-</div>
+                        <p style="margin: 14px 0; font-size: 13px; color: #858282;" >
+                            {{ 'waitlist.see_you'|trans }}<br/>
+                            {{ 'waitlist.team'|trans }}<strong style="font-size: 15px; color:rgb(0, 0, 0);"> {{ 'waitlist.church_manager'|trans }}</strong>
+                        </p>
+                    </td>
+                </tr>
+                <tr>
+                    <td bgcolor="#f2f2f2" style="padding: 20px; text-align: center;">
+                        <table align="center" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:10px;">
+                            <tr>
+                                <td>
+                                    <a href="https://www.facebook.com/profile.php?id=61573433049439"><img src="https://churchmanager.fr/img/facebook.png" alt="Facebook" width="24" style="margin:10px" target="_blank" rel="noopener noreferrer"></a>
+                                    <a href="https://www.instagram.com/churchmanager.fr/"><img src="https://churchmanager.fr/img/instagram.png" alt="Instagram" width="24" style="margin:10px" target="_blank" rel="noopener noreferrer"></a>
+                                    <a href="https://www.linkedin.com/in/church-manager-364959367/"><img src="https://churchmanager.fr/img/linkedin.png" alt="LinkedIn" width="24" style="margin:10px;" target="_blank" rel="noopener noreferrer"></a>
+                                    <a href="https://www.tiktok.com/@church.manager?lang=fr"><img src="https://churchmanager.fr/img/tiktok.png" alt="TikTok" width="24" style="margin:10px" target="_blank" rel="noopener noreferrer"></a>
+                                    <a href="https://www.youtube.com/@ChurchManager-17"><img src="https://churchmanager.fr/img/youtube.png" alt="YouTube" width="24" style="margin:10px" target="_blank" rel="noopener noreferrer"></a>
+                                </td>
+                            </tr>
+                        </table>
+                        <p style="font-size: 12px; color: #999999; margin: 0;">
+                            &copy; {{ 'now'|date('Y') }} {{ 'app.label.copyright'|trans }}
+                        </p>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
 </body>
 </html>

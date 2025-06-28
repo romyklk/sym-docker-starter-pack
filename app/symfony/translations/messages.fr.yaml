@@ -90,6 +90,7 @@ app:
         back: "Retour"
         cancel: "Annuler"
         slogan: "Centralisez. Organisez. Maîtrisez."
+        church_manager: "Church Manager"
     meeting:
         title: "Gestion des réunions"
         date: "Date"
@@ -1681,7 +1682,7 @@ waitlist:
     admin: 
         title: "Nouvelle inscription à la liste d'attente"
         good_news: "Bonne nouvelle"
-        waitlist_news: "Une nouvelle personne s'est inscrite à la liste d'attente pour "
+        waitlist_news: "Une nouvelle personne s'est inscrite à la liste d'attente pour tester"
         details: "Détails de l'inscrit"
         message: "Vous pouvez contacter cette personne pour lui proposer une démonstration personnalisée"
 
