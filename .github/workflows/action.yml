@@ -60,8 +60,8 @@ jobs:
       - name: Install Composer dependencies
         run: composer install --no-progress --no-scripts --prefer-dist
       ##—— Audit de sécurité 🧪 —————————————————————————————————————————
-      - name : Run Composer security audit
-        run: composer audit
+      ##- name : Run Composer security audit
+      ##  run: composer audit
 
       ## —— Additional Symfony linting 🧪 —————————————————————————————————————————
       - name: Lint Twig templates

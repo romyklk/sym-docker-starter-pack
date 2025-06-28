@@ -86,6 +86,10 @@
                             </div>
                         </div>
 
+                        <div class="col-12">
+                            {{ form_row(form.captcha) }}
+                        </div>
+
                         <div class="col-12 mt-4">
                             <button type="submit" class="login__btn">
                                 <span>{{ 'app.login.sign_in_btn'|trans }}</span>
@@ -94,7 +98,8 @@
 
                         <div class="col-12 mt-3">
                             <p class="text-center mb-0">
-                                <a href="{{ path('app_forgot_password_request') }}" class="login__forgot-link">{{ 'app.login.password_forgotten'|trans }}</a>
+                                <a href="{{ path('app_forgot_password_request') }}" class="login__forgot-link">{{
+                                    'app.login.password_forgotten'|trans }}</a>
                             </p>
                         </div>
                     </div>
