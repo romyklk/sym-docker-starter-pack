@@ -34,7 +34,7 @@
                 </div>
             </div>
 
-            <!-- Quick Links Column -->
+            <!-- Quick Links Column  -->
             <div class="col-lg-2 col-md-6 footer-col">
                 <h3 class="footer-heading">{{ 'footer.quick_links'|trans }}</h3>
                 <ul class="footer-links">
@@ -59,26 +59,8 @@
                 </ul>
             </div>
 
-            <!-- Contact Info Column -->
-            <div class="col-lg-3 col-md-6 footer-col">
-                <h3 class="footer-heading">{{ 'footer.contact_section'|trans }}</h3>
-                <div class="footer-contact-item address">
-                    <i class="fas fa-map-marker-alt footer-contact-icon"></i>
-                    <div class="footer-contact-text">{{ 'footer.contact_info.address'|trans|raw }}</div>
-                </div>
-                <div class="footer-contact-item phone">
-                    <i class="fa-solid fa-phone footer-contact-icon"></i>
-
-                    <div class="footer-contact-text">{{ 'footer.contact_info.phone'|trans }}</div>
-                </div>
-                <div class="footer-contact-item">
-                    <i class="fas fa-envelope footer-contact-icon"></i>
-                    <div class="footer-contact-text">{{ 'footer.contact_info.email'|trans }}</div>
-                </div>
-            </div>
-
             <!-- Support Column -->
-            <div class="col-lg-3 col-md-6 footer-col">
+            <div class="col-lg-2 col-md-6 footer-col">
                 <h3 class="footer-heading">{{ 'footer.support.title'|trans }}</h3>
                 <ul class="footer-links">
                     <li>
@@ -101,6 +83,32 @@
                     </li>
                 </ul>
             </div>
+
+            <!-- Informations legal -->
+            <div class="col-lg-3 col-md-6 footer-col">
+                <h3 class="footer-heading">{{ 'footer.legal_infos'|trans }}</h3>
+                <ul class="footer-links">
+                    <li>
+                        <a href="{{ path('app_privacy') }}">
+                            <i class="fas fa-chevron-right"></i>
+                            {{ 'footer.legal.privacy_policy'|trans }}
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ path('app_terms') }}">
+                            <i class="fas fa-chevron-right"></i>
+                            {{ 'footer.legal.terms_of_use'|trans }}
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ path('app_legal') }}">
+                            <i class="fas fa-chevron-right"></i>
+                            {{ 'footer.legal.legal_notice'|trans }}
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
         </div>
 
         <!-- Bottom Section -->
@@ -112,11 +120,11 @@
                 {{ 'footer.all_rights_reserved'|trans }}
             </div>
 
-            <div class="footer-legal-links">
-                <a href="{{ path('app_privacy') }}">{{ 'footer.legal.privacy_policy'|trans }}</a>
-                <a href="{{ path('app_terms') }}">{{ 'footer.legal.terms_of_use'|trans }}</a>
-                <a href="{{ path('app_legal') }}">{{ 'footer.legal.legal_notice'|trans }}</a>
+            <div class="footer-copyright">
+                <p><i class="fas fa-envelope footer-contact-icon"></i> {{ 'footer.contact_info.email'|trans }}</p>
+
             </div>
+
         </div>
     </div>
 </footer>

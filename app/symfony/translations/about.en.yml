@@ -59,13 +59,14 @@ about:
   
   values:
     title: "Our Values"
+    subtitle: "The principles that guide each of our decisions"
     cards:
       simplicity:
         title: "Simplicity"
         description: "We create intuitive tools that anyone can use, without technical training"
       reliability:
-        title: "Reliability"
-        description: "Our platform guarantees 99.9% uptime to never let you down"
+        title: "Security"
+        description: "We protect your data with bank-level encryption and rigorous security protocols"
       innovation:
         title: "Innovation"
         description: "We constantly integrate the latest technologies to stay at the forefront"
@@ -85,20 +86,19 @@ about:
 
   app_name: "Church Manager"
 
-storytelling:
-  origin_story: "From field observation to a solution designed for all: discover how "
-  origin_story_end: "was born from a lived experience and is transforming church management — simply and efficiently."
-  date: "May 15, 2022"
-  church: "Phila Ca Paris"
-  report: "The report"
-  report_content: "Involved in his church, Arnold notices that despite the goodwill of the teams, management relies on several scattered tools. It becomes difficult to track information over time, to find certain important data, or to have a clear overview of activities. To address this, he develops an initial internal application, PhiOne, to centralize information, reduce administrative burden, and simplify daily organization."
-  phione: "PhiOne"
-  shared_reality: "A shared reality"
-  broader_need: "A broader need"
-  broader_need_content: "In discussions with other churches, he realizes these challenges go beyond the walls of his own community: without a single platform, tracking services and members remains approximate — for example, it's hard to know how many members, women, men, or young people the church actually has. On the spending side, the issue isn't management but traceability. The need for a truly centralized system then becomes obvious."
-  the_beginning: "The beginning"
-  church_manager: "Church Manager"
-  trusted_solution: "A trusted solution"
-  partnership_intro: "To meet this growing demand, Arnold teams up with two IT and security experts, Jonathan and Romuald. Together, they create "
-  partnership_next: "a simple, secure, and reliable tool, designed to help churches manage their activities and sensitive data with peace of mind."
+  storytelling:
+    origin_story: "From field observation to a solution designed for all: discover how "
+    origin_story_end: "was born from a lived experience and is transforming church management — simply and efficiently."
+    date: "May 15, 2022"
+    church: "Phila Ca Paris"
+    report: "The report"
+    report_content: "Involved in his church, Arnold notices that despite the goodwill of the teams, management relies on several scattered tools. It becomes difficult to track information over time, to find certain important data, or to have a clear overview of activities. To address this, he develops an initial internal application, PhiOne, to centralize information, reduce administrative burden, and simplify daily organization."
+    phione: "PhiOne"
+    shared_reality: "A shared reality"
+    broader_need: "A broader need"
+    broader_need_content: "In discussions with other churches, he realizes these challenges go beyond the walls of his own community: without a single platform, tracking services and members remains approximate — for example, it's hard to know how many members, women, men, or young people the church actually has. On the spending side, the issue isn't management but traceability. The need for a truly centralized system then becomes obvious."
+    the_beginning: "The beginning"
+    trusted_solution: "A trusted solution"
+    partnership_intro: "To meet this growing demand, Arnold teams up with two IT and security experts, Jonathan and Romuald. Together, they create "
+    partnership_next: "a simple, secure, and reliable tool, designed to help churches manage their activities and sensitive data with peace of mind."
   

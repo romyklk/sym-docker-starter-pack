@@ -3,9 +3,7 @@
 {% extends 'base.html.twig' %}
 
 {% block title %}
-    {{ 'home.title'|trans }}
-    -
-    {{ parent() }}
+    {{ 'home.title'|trans }} - {{ parent() }}
 {% endblock %}
 
 {% block stylesheets %}
@@ -34,7 +32,7 @@
                         {{ 'home.hero.description'|trans|raw }}
                     </p>
                     <div class="home__hero-cta">
-                        <a href="{{ path('app_login') }}" class="btn btn-primary btn-lg" aria-label="{{ 'home.hero.cta.start'|trans }}" >{{ 'home.hero.cta.start'|trans }}</a>
+                        <a href="#demo" class="btn btn-primary btn-lg" aria-label="{{ 'home.hero.cta.start'|trans }}" >{{ 'home.hero.cta.start'|trans }}</a>
                         <a href="{{ path('app_contact') }}" class="btn btn-outline-primary btn-lg" aria-label="{{ 'home.hero.cta.demo'|trans }}">{{ 'home.hero.cta.demo'|trans }}</a>
 
                     </div>

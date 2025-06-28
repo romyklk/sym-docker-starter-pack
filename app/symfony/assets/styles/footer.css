@@ -91,7 +91,6 @@
 .footer-contact-icon {
     color: var(--primary);
     font-size: 1rem;
-    margin-right: 12px;
     margin-top: 3px;
 }
 
@@ -140,9 +139,9 @@
 .footer-bottom {
     border-top: 1px solid #e9ecef;
     padding-top: 1.5rem;
-    margin-top: 3rem;
+    margin: 3rem 0;
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
     flex-wrap: wrap;
     gap: 1rem;
@@ -246,7 +245,23 @@
     transform: translateY(-2px);
     box-shadow: 0 5px 15px rgba(100, 18, 243, 0.2);
 }
+@media (max-width:1024px){
+    .row {
+    display: flex;
+    flex-direction: column;
+}
+    .col-lg-4 {
+        max-width: 100%;
+        text-align: center;
+    }
+    .footer-social {
+    display: flex;
+    gap: 52px;
+    margin-top: 1.5rem;
+    justify-content: center;
+}
 
+}
 /* Responsive Adjustments */
 @media (max-width: 992px) {
     .footer {

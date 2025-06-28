@@ -9,6 +9,9 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\IntegerField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\NumberField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 
+/**
+ * @extends AbstractCrudController<Packaging>
+ */
 class PackagingCrudController extends AbstractCrudController
 {
     public static function getEntityFqcn(): string

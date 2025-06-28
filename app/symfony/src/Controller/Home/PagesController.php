@@ -42,10 +42,4 @@ final class PagesController extends AbstractController
             'page_content' => $this->translator->trans('app.legal.content'),
         ]);
     }
-
-    #[Route('/about/{_locale}', name: 'app_about')]
-    public function about(): Response
-    {
-        return $this->render('about/about.html.twig');
-    }
 }

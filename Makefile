@@ -51,7 +51,7 @@ shell: ## Enter to apache container
 	$(DOCKER_DEV) exec apache bash
 
 docker-compile: ## clean cache/delete assets and compile new assets
-	$(DOCKER_DEV) exec apache sh -c 'php bin/console cache:clear && rm -rf public/assets/* && php bin/console asset-map:compile'
+	$(DOCKER_DEV) exec apache sh -c 'php bin/console cache:clear --no-warmup && rm -rf public/assets/* && php bin/console asset-map:compile'
 
 quality: ## Exécute php-cs-fixer, twig-cs-fixer, phpstan, et les linters Symfony
 	$(DOCKER_DEV) exec apache vendor/bin/php-cs-fixer fix src && \

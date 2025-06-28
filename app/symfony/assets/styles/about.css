@@ -418,30 +418,34 @@
 }
 
 /** Recent worship stats **/
-.title_worship_recent p{
+.title_worship_recent p {
     font-size: 11px;
 }
-.title_worship_recent h2{
+
+.title_worship_recent h2 {
     font-size: 17px;
     font-weight: bold;
     margin-bottom: 20px;
 }
-.positive{
+
+.positive {
     color: rgba(7, 188, 7, 0.725);
 }
 
-.stat-positive{
-    background-color: rgba(10, 169, 10, 0.084); 
-}
-.negative{
-    color: rgba(255, 0, 0, 0.631);
-}
-.stat-negative{
-   background-color: rgba(255, 0, 0, 0.134); 
+.stat-positive {
+    background-color: rgba(10, 169, 10, 0.084);
 }
 
-.stat-stable{
-   background-color: rgba(255, 200, 0, 0.113); 
+.negative {
+    color: rgba(255, 0, 0, 0.631);
+}
+
+.stat-negative {
+    background-color: rgba(255, 0, 0, 0.134);
+}
+
+.stat-stable {
+    background-color: rgba(255, 200, 0, 0.113);
 }
 
 /* Dashboard Footer responsive */
@@ -1154,9 +1158,10 @@
     left: 20%;
     animation-delay: 4s;
 }
- .chart-section-mobile{
-        display: none;
-    }
+
+.chart-section-mobile {
+    display: none;
+}
 
 @keyframes float-decoration {
 
@@ -1196,10 +1201,12 @@
         font-size: 1rem;
         margin-bottom: 2rem;
     }
-     .about-cta__button {
+
+    .about-cta__button {
         min-width: 200px;
     }
-      .about-cta__buttons {
+
+    .about-cta__buttons {
         gap: 1.25rem;
     }
 }
@@ -1245,35 +1252,45 @@
         padding: 4rem 0;
     }
 }
-@media only screen and (max-width: 1139px){
-    .about-hero__container{
+
+@media only screen and (max-width: 1139px) {
+    .about-hero__container {
         display: flex;
         flex-direction: column;
-        padding-top: 70px; 
+        padding-top: 70px;
     }
 }
 
 @media (max-width: 1366px) and (min-width: 1024px) {
 
-  .about-hero__container {
+    .about-hero__container {
         padding-top: 140px;
     }
 }
-@media (min-width: 200px) and (max-width: 515px){
- .about-cta__button{
+
+@media (min-width: 200px) and (max-width: 515px) {
+    .about-cta__button {
         height: 60px;
         width: 100%;
         padding: 0;
         display: flex;
         padding: 0;
- }
+    }
 }
-@media (max-width:512px){
 
-    .chart-section-desktop{
+@media (max-width:512px) {
+
+    .chart-section-desktop {
         display: none;
     }
-    .chart-section-mobile{
+
+    .chart-section-mobile {
         display: block;
     }
+}
+
+.about-mission__feature,
+.about-values__card {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
 }
