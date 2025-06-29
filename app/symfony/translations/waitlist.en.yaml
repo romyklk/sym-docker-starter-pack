@@ -24,7 +24,7 @@ waitlist:
   see_offers: "See all our plans"
   see_you: "See you very soon,"
   team: "The team"
-  list: "waitlist"
+  listing: "waitlist"
 
   email_greeting:
     morning: "Good morning"
