@@ -102,7 +102,7 @@ contact:
     message: "Nous examinons attentivement votre demande."
     message_reason_received: "Nous avons bien reçu votre message concernant le motif suivant: "
     thank_contact: "Nous vous remercions de nous avoir contactés."
-    team_response_time: "Notre équipe va étudier votre demande et vous répondra dans les plus brefs délais, généralement sous 24 heures ouvrées."
+    team_response_time: "Notre équipe va étudier votre demande et vous répondra dans les plus brefs délais, généralement sous 24-48 heures ouvrées."
     features_title: "En attendant"
     features_info: "Si vous souhaitez découvrir nos fonctionnalités, n’hésitez pas à visiter notre site ou à consulter notre documentation."
     features_end: "Vous pouvez également nous joindre via nos réseaux sociaux ci-dessous et rester informé(e) de nos actualités."

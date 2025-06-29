@@ -103,7 +103,7 @@ contact:
     message: "We are carefully reviewing your request."
     message_reason_received: "We have received your message regarding the following reason:"
     thank_contact: "Thank you for contacting us."
-    team_response_time: "Our team will review your request and get back to you as soon as possible, usually within 24 business hours."
+    team_response_time: "Our team will review your request and get back to you as soon as possible, usually within 24-48 business hours."
     features_title: "In the meantime"
     features_info: "If you'd like to explore our features, feel free to visit our website or check out our documentation. You can also reach us via our social media channels below and stay informed of our latest updates."
     go_site: "Visit the Website"
@@ -132,6 +132,6 @@ contact:
     details: "Registrant’s details"
     message: "You can contact this person to offer them a personalized demonstration."
     contact.email.admin.subject: "You have received a new message"
-    delay: "You have 24 hours to respond to this person with a personal message."
+    delay: "You have 24-48 hours to respond to this person with a personal message."
 
 
