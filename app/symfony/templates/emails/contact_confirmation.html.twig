@@ -1,5 +1,63 @@
+{% trans_default_domain 'contact' %}
 {% extends 'emails/base_email.html.twig' %}
 
 {% block content %}
+    <table class="container" cellpadding="0" cellspacing="0" border="0" width="100%">
+      <tr>
+          <td>
+                <!-- Bloc Content -->
+                <table class="content" cellpadding="0" cellspacing="0" border="0" width="100%">
+                  <tr>
+                    <td>
+                        <h3 class="hello" style="color:black;"> {{ ('contact.contact_use.email_greeting.' ~ greeting())|trans }} {{ firstName }} {{ lastName }}</h3>
+                        <p style="font-size: 13px; color: #858282;">
+                            {{ 'contact.contact_use.message_reason_received'|trans }}
+                            <strong style="color:rgb(0, 0, 0); padding:3px 0; padding-left:10px; padding-right:10px; background-color:#f6f0ff; border:solid 1px rgb(222, 222, 222); border-radius:5px;">
+                                {{ serviceType }}
+                            </strong> <br>
+                            {{ 'contact.contact_use.thank_contact'|trans }} 
+                        </p>
+                        <p style="font-size: 13px; color: #858282;">
+                            {{ 'contact.contact_use.team_response_time'|trans }} 
+                        </p>
+                    </td>
+                  </tr>
+                  <!-- Détails de l'inscrit(e) -->
+                  <tr>
+                    <td>
+                      <table class="advantages" width="100%" cellpadding="0" cellspacing="0" border="0">
+                        <tr>
+                          <td>
+                            <h3 class="hello" style="color:#4527a0;">{{ 'contact.contact_use.features_title'|trans }}</h3>
+                          </td>
+                        </tr>
+                        <tr style="margin: 35px 0; padding: 25px; background-color: #f6f0ff; width: 99%; margin-right: 5px;">
+                          <td style="padding: 4px 10px;">
+                            <table class="avantages-list" cellpadding="0" cellspacing="0" border="0" width="100%">
+                              <tr>
+                                <td><div style="font-size: 13px;"><p style="font-size: 13px; color: #858282;"> {{ 'contact.contact_use.features_info'|trans }}</p></div></td>
+                              </tr>
+                              <tr>
+                                <td><div style="font-size: 13px;"><p style="font-size: 13px; color: #858282;"> {{ 'contact.contact_use.features_end'|trans }}</p></div></td>
+                              </tr>
+                            </table>
+                          </td>
+                        </tr>
+                           <!-- Aller sur le site -->
+                        <tr>
+                          <td align="center">
+                          <a href="{{ demoLink|default('https://churchmanager.fr/') }}"
+                            style="display:inline-block; background-color:#4527a0; color:white; padding:14px 26px; border-radius:8px; text-decoration:none; font-weight:bold; font-size:16px; margin:30px 0; text-align:center;">
+                            {{ 'contact.contact_use.go_site'|trans }}
+                          </a>
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+                </table>
+          </td>
+      </tr>
+  </table>
 
 {% endblock %}
