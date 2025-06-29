@@ -1,7 +1,7 @@
 {% extends 'base_app.html.twig' %}
 
 {% block title %}
-{{ 'app.member.list.title'|trans }} | {{ parent() }}
+    {{ 'app.member.list.title'|trans }} | {{ parent() }}
 {% endblock %}
 
 {% set page_title = 'app.member.list.title'|trans %}
@@ -9,26 +9,22 @@
 {% block content %}
 <!-- Tab Navigation -->
 {{ component('tab_component', {
-tabs: [
-{id: 'list', title: 'app.member.list.tabs.list'|trans, icon: 'fa-solid fa-list-ol', redirectUrl:
-path('app_middle_member_list')},
-{id: 'add', title: 'app.member.list.tabs.add'|trans, icon: 'fa-solid fa-user-plus', redirectUrl:
-path('app_middle_member_add')},
-{id: 'links', title: 'app.member.list.tabs.links'|trans, icon: 'fa-solid fa-link', redirectUrl:
-path('app_middle_link-register_list')},
-],
-activeTab: 'list',
-storageKey: 'memberTabsNavigation',
+    tabs: [
+        {id: 'list', title: 'app.member.list.tabs.list'|trans, icon: 'fa-solid fa-list-ol', redirectUrl:
+        path('app_middle_member_list')},
+        {id: 'add', title: 'app.member.list.tabs.add'|trans, icon: 'fa-solid fa-user-plus', redirectUrl:
+        path('app_middle_member_add')},
+        {id: 'links', title: 'app.member.list.tabs.links'|trans, icon: 'fa-solid fa-link', redirectUrl:
+        path('app_middle_link-register_list')},
+    ],
+    activeTab: 'list',
+    storageKey: 'memberTabsNavigation',
 }) }}
 
 <!-- Flash Messages -->
 <div class="row">
     {{ include('layouts/_flash_messages.html.twig') }}
 </div>
-
-<!-- Tab Navigation -->
-
-<!-- Tab Navigation -->
 
 <!-- Member Directory Section -->
 <div class="member-list">
@@ -60,21 +56,21 @@ storageKey: 'memberTabsNavigation',
             <div class="member-list__sorting-buttons">
                 <a href="{{ path('app_middle_member_list', {sort_by: 'lastName', direction: sortBy == 'lastName' and direction == 'ASC' ? 'DESC' : 'ASC'}) }}"
                     class="member-list__sort-btn {{ sortBy == 'lastName' ? 'active' : '' }}">
-                    <span>{{ 'app.member.list.columns.lastname'|trans }}</span>
+                        <span>{{ 'app.member.list.columns.lastname'|trans }}</span>
                     {% if sortBy == 'lastName' %}
-                    <i class="fa-solid fa-sort-{{ direction == 'ASC' ? 'up' : 'down' }}"></i>
+                        <i class="fa-solid fa-sort-{{ direction == 'ASC' ? 'up' : 'down' }}"></i>
                     {% else %}
-                    <i class="fa-solid fa-sort"></i>
+                        <i class="fa-solid fa-sort"></i>
                     {% endif %}
                 </a>
 
                 <a href="{{ path('app_middle_member_list', {sort_by: 'firstName', direction: sortBy == 'firstName' and direction == 'ASC' ? 'DESC' : 'ASC'}) }}"
                     class="member-list__sort-btn {{ sortBy == 'firstName' ? 'active' : '' }}">
-                    <span>{{ 'app.member.list.columns.firstname'|trans }}</span>
+                        <span>{{ 'app.member.list.columns.firstname'|trans }}</span>
                     {% if sortBy == 'firstName' %}
-                    <i class="fa-solid fa-sort-{{ direction == 'ASC' ? 'up' : 'down' }}"></i>
+                        <i class="fa-solid fa-sort-{{ direction == 'ASC' ? 'up' : 'down' }}"></i>
                     {% else %}
-                    <i class="fa-solid fa-sort"></i>
+                        <i class="fa-solid fa-sort"></i>
                     {% endif %}
                 </a>
 
@@ -123,7 +119,6 @@ storageKey: 'memberTabsNavigation',
 
         <div class="member-list__body">
             <table class="member-list__table">
-
                 <thead class="member-list__thead">
                     <tr>
                         <th class="member-list__th member-list__th--photo">{{ 'app.member.list.columns.photo'|trans }}
@@ -148,30 +143,28 @@ storageKey: 'memberTabsNavigation',
                         onclick="window.location.href='{{ path('app_middle_member_show', {id: member.id}) }}'">
                         <td class="member-list__cell member-list__cell--photo">
                             {% if member.picture %}
-                            <img src="{{ vich_uploader_asset(member, 'pictureFile') }}" class="member-list__avatar"
-                                alt="{{ member.firstName }} {{ member.lastName }}">
+                                <img src="{{ vich_uploader_asset(member, 'pictureFile') }}" class="member-list__avatar" alt="{{ member.firstName }} {{ member.lastName }}">
                             {% else %}
-                            <img src="{{ show_avatar(member) }}" class="member-list__avatar"
-                                alt="{{ member.firstName }} {{ member.lastName }}">
+                                <img src="{{ show_avatar(member) }}" class="member-list__avatar" alt="{{ member.firstName }} {{ member.lastName }}">
                             {% endif %}
                         </td>
                         <td class="member-list__cell member-list__cell--name">{{ member.lastName|upper }}</td>
                         <td class="member-list__cell">{{ member.firstName|capitalize }}</td>
                         <td class="member-list__cell member-list__cell--fonction">
                             {% if member.fonction %}
-                            <span class="member-list__tag">{{ member.fonction }}</span>
+                                <span class="member-list__tag">{{ member.fonction }}</span>
                             {% else %}
-                            <span class="member-list__empty">{{ 'app.member.list.not_defined'|trans }}</span>
+                                <span class="member-list__empty">{{ 'app.member.list.not_defined'|trans }}</span>
                             {% endif %}
                         </td>
                         <td class="member-list__cell member-list__cell--city">
                             {% if member.city %}
-                            <span class="member-list__location">
-                                <i class="fas fa-map-marker-alt member-list__location-icon"></i>
-                                {{ member.city }}
-                            </span>
+                                <span class="member-list__location">
+                                    <i class="fas fa-map-marker-alt member-list__location-icon"></i>
+                                    {{ member.city }}
+                                </span>
                             {% else %}
-                            <span class="member-list__empty">{{ 'app.member.list.not_defined'|trans }}</span>
+                                <span class="member-list__empty">{{ 'app.member.list.not_defined'|trans }}</span>
                             {% endif %}
                         </td>
                         <td class="member-list__cell member-list__cell--date">
@@ -192,14 +185,14 @@ storageKey: 'memberTabsNavigation',
                                 {% set buttonStatus = member.enabled ? 'checked' : '' %}
 
                                 {{ component('SuccessInfoModal', {
-                                title: 'app.member.list.change_status'|trans({'%name%': member.firstName ~ ' ' ~
-                                member.lastName}),
-                                message: statusMessage,
-                                confirmButtonText: confirmButtonText,
-                                confirmUrl: path('app_middle_member_toggle_status', {id: member.id}),
-                                type: 'status-toggle-' ~ member.id,
-                                buttonText: '<div class="member-list__status-slider ' ~ buttonStatus ~ '"></div>',
-                                buttonClass: 'member-list__toggle-button',
+                                    title: 'app.member.list.change_status'|trans({'%name%': member.firstName ~ ' ' ~
+                                    member.lastName}),
+                                    message: statusMessage,
+                                    confirmButtonText: confirmButtonText,
+                                    confirmUrl: path('app_middle_member_toggle_status', {id: member.id}),
+                                    type: 'status-toggle-' ~ member.id,
+                                    buttonText: '<div class="member-list__status-slider ' ~ buttonStatus ~ '"></div>',
+                                    buttonClass: 'member-list__toggle-button',
                                 }) }}
                             </div>
                         </td>

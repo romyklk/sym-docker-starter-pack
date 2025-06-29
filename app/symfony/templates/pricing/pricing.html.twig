@@ -96,113 +96,77 @@
                             <span class="pricing-plan__amount">{{ packaging.delailByMounth }}</span>
                             <span class="pricing-plan__period">{{ 'pricing.plans.period_text'|trans }}</span>
                         </div>
-                        <p class="pricing-plan__description">{{ 'pricing.plans.essential.description'|trans }}</p>
+                        <p class="pricing-plan__description">{{ packaging.description }}</p>
                     </div>
                     <div class="pricing-plan__features">
-                        <div class="pricing-plan__feature">
-                            <i class="fas fa-check pricing-plan__feature-icon"></i>
-                            <span>{{ 'pricing.plans.essential.features.members'|trans }}</span>
-                        </div>
-                        <div class="pricing-plan__feature">
-                            <i class="fas fa-check pricing-plan__feature-icon"></i>
-                            <span>{{ 'pricing.plans.essential.features.management'|trans }}</span>
-                        </div>
-                        <div class="pricing-plan__feature">
-                            <i class="fas fa-check pricing-plan__feature-icon"></i>
-                            <span>{{ 'pricing.plans.essential.features.calendar'|trans }}</span>
-                        </div>
-                        <div class="pricing-plan__feature">
-                            <i class="fas fa-check pricing-plan__feature-icon"></i>
-                            <span>{{ 'pricing.plans.essential.features.reports'|trans }}</span>
-                        </div>
-                        <div class="pricing-plan__feature">
-                            <i class="fas fa-check pricing-plan__feature-icon"></i>
-                            <span>{{ 'pricing.plans.essential.features.support'|trans }}</span>
-                        </div>
+                        {% if packaging.option1 is not empty %}
+                            <div class="pricing-plan__feature">
+                                <i class="fas fa-check pricing-plan__feature-icon"></i>
+                                <span>{{ packaging.option1 }}</span>
+                            </div>
+                        {% endif %}
+                        {% if packaging.option2 is not empty %}
+                            <div class="pricing-plan__feature">
+                                <i class="fas fa-check pricing-plan__feature-icon"></i>
+                                <span>{{ packaging.option2 }}</span>
+                            </div>
+                        {% endif %}
+                        {% if packaging.option3 is not empty %}
+                            <div class="pricing-plan__feature">
+                                <i class="fas fa-check pricing-plan__feature-icon"></i>
+                                <span>{{ packaging.option3 }}</span>
+                            </div>
+                        {% endif %}
+                        {% if packaging.option4 is not empty %}
+                            <div class="pricing-plan__feature">
+                                <i class="fas fa-check pricing-plan__feature-icon"></i>
+                                <span>{{ packaging.option4 }}</span>
+                            </div>
+                        {% endif %}
+                        {% if packaging.option5 is not empty %}
+                            <div class="pricing-plan__feature">
+                                <i class="fas fa-check pricing-plan__feature-icon"></i>
+                                <span>{{ packaging.option5 }}</span>
+                            </div>
+                        {% endif %}
+                        {% if packaging.option6 is not empty %}
+                            <div class="pricing-plan__feature">
+                                <i class="fas fa-check pricing-plan__feature-icon"></i>
+                                <span>{{ packaging.option6 }}</span>
+                            </div>
+                        {% endif %}
+                        {% if packaging.option7 is not empty %}
+                            <div class="pricing-plan__feature">
+                                <i class="fas fa-check pricing-plan__feature-icon"></i>
+                                <span>{{ packaging.option7 }}</span>
+                            </div>
+                        {% endif %}
+                        {% if packaging.option8 is not empty %}
+                            <div class="pricing-plan__feature">
+                                <i class="fas fa-check pricing-plan__feature-icon"></i>
+                                <span>{{ packaging.option8 }}</span>
+                            </div>
+                        {% endif %}
+                        {% if packaging.option9 is not empty %}
+                            <div class="pricing-plan__feature">
+                                <i class="fas fa-check pricing-plan__feature-icon"></i>
+                                <span>{{ packaging.option9 }}</span>
+                            </div>
+                        {% endif %}
+                        {% if packaging.option10 is not empty %}
+                            <div class="pricing-plan__feature">
+                                <i class="fas fa-check pricing-plan__feature-icon"></i>
+                                <span>{{ packaging.option10 }}</span>
+                            </div>
+                        {% endif %}
                     </div>
                     <div class="pricing-plan__footer">
-                        <a href="{{ path('app_process_subscription_create', {id: packaging.id}) }}"
-                            class="pricing-plan__button">{{ 'pricing.plans.button'|trans }}</a>
+                        <a href="{{ path('app_process_subscription_create', {id: packaging.id}) }}" class="pricing-plan__button">
+                            {{ 'pricing.plans.button'|trans }}
+                        </a>
                     </div>
                 </div>
                 {% endfor %}
-
-                <!-- Plan Pro
-                <div class="pricing-plan pricing-plan--popular">
-                    <div class="pricing-plan__popular-badge">{{ 'pricing.plans.popular'|trans }}</div>
-                    <div class="pricing-plan__header">
-                        <h3 class="pricing-plan__name">{{ 'pricing.plans.pro.name'|trans }}</h3>
-                        <div class="pricing-plan__price">
-                            <span class="pricing-plan__currency">€</span>
-                            <span class="pricing-plan__amount" data-monthly="49" data-yearly="39" data-pricing-target="priceAmount">49</span>
-                            <span class="pricing-plan__period" data-pricing-target="pricePeriod">{{ 'pricing.plans.period_text'|trans }}</span>
-                        </div>
-                        <p class="pricing-plan__description">{{ 'pricing.plans.pro.description'|trans }}</p>
-                    </div>
-                    <div class="pricing-plan__features">
-                        <div class="pricing-plan__feature">
-                            <i class="fas fa-check pricing-plan__feature-icon"></i>
-                            <span>{{ 'pricing.plans.pro.features.members'|trans }}</span>
-                        </div>
-                        <div class="pricing-plan__feature">
-                            <i class="fas fa-check pricing-plan__feature-icon"></i>
-                            <span>{{ 'pricing.plans.pro.features.essential'|trans }}</span>
-                        </div>
-                        <div class="pricing-plan__feature">
-                            <i class="fas fa-check pricing-plan__feature-icon"></i>
-                            <span>{{ 'pricing.plans.pro.features.financial'|trans }}</span>
-                        </div>
-                        <div class="pricing-plan__feature">
-                            <i class="fas fa-check pricing-plan__feature-icon"></i>
-                            <span>{{ 'pricing.plans.pro.features.mobile'|trans }}</span>
-                        </div>
-                        <div class="pricing-plan__feature">
-                            <i class="fas fa-check pricing-plan__feature-icon"></i>
-                            <span>{{ 'pricing.plans.pro.features.support'|trans }}</span>
-                        </div>
-                    </div>
-                    <div class="pricing-plan__footer">
-                        <a href="#" class="pricing-plan__button pricing-plan__button--primary">{{ 'pricing.plans.button'|trans }}</a>
-                    </div>
-                </div> -->
-
-                <!-- Plan Entreprise
-                <div class="pricing-plan">
-                    <div class="pricing-plan__header">
-                        <h3 class="pricing-plan__name">{{ 'pricing.plans.enterprise.name'|trans }}</h3>
-                        <div class="pricing-plan__price">
-                            <span class="pricing-plan__currency">€</span>
-                            <span class="pricing-plan__amount" data-monthly="99" data-yearly="79" data-pricing-target="priceAmount">99</span>
-                            <span class="pricing-plan__period" data-pricing-target="pricePeriod">{{ 'pricing.plans.period_text'|trans }}</span>
-                        </div>
-                        <p class="pricing-plan__description">{{ 'pricing.plans.enterprise.description'|trans }}</p>
-                    </div>
-                    <div class="pricing-plan__features">
-                        <div class="pricing-plan__feature">
-                            <i class="fas fa-check pricing-plan__feature-icon"></i>
-                            <span>{{ 'pricing.plans.enterprise.features.members'|trans }}</span>
-                        </div>
-                        <div class="pricing-plan__feature">
-                            <i class="fas fa-check pricing-plan__feature-icon"></i>
-                            <span>{{ 'pricing.plans.enterprise.features.pro'|trans }}</span>
-                        </div>
-                        <div class="pricing-plan__feature">
-                            <i class="fas fa-check pricing-plan__feature-icon"></i>
-                            <span>{{ 'pricing.plans.enterprise.features.multisites'|trans }}</span>
-                        </div>
-                        <div class="pricing-plan__feature">
-                            <i class="fas fa-check pricing-plan__feature-icon"></i>
-                            <span>{{ 'pricing.plans.enterprise.features.api'|trans }}</span>
-                        </div>
-                        <div class="pricing-plan__feature">
-                            <i class="fas fa-check pricing-plan__feature-icon"></i>
-                            <span>{{ 'pricing.plans.enterprise.features.support'|trans }}</span>
-                        </div>
-                    </div>
-                    <div class="pricing-plan__footer">
-                        <a href="#" class="pricing-plan__button">{{ 'pricing.plans.button'|trans }}</a>
-                    </div>
-                </div> -->
             </div>
         </div>
     </section>

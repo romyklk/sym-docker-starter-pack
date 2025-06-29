@@ -1,4 +1,6 @@
 contact:
+  common:
+    church_manager: "Church Manager"
   page:
     title: "Contactez nous"
     # Titre de la page et informations meta pour le SEO
@@ -93,3 +95,41 @@ contact:
     back_home: "Retour à l'accueil"
     thank_you: "Merci de nous faire confiance"
     footer_note: "Vous recevrez une confirmation par email à l'adresse fournie."
+
+  contact_use: 
+    title: "Nouvelle demande de contact"
+    sub_title: "Nouveau message"
+    message: "Nous examinons attentivement votre demande."
+    message_reason_received: "Nous avons bien reçu votre message concernant le motif suivant: "
+    thank_contact: "Nous vous remercions de nous avoir contactés."
+    team_response_time: "Notre équipe va étudier votre demande et vous répondra dans les plus brefs délais, généralement sous 24-48 heures ouvrées."
+    features_title: "En attendant"
+    features_info: "Si vous souhaitez découvrir nos fonctionnalités, n’hésitez pas à visiter notre site ou à consulter notre documentation."
+    features_end: "Vous pouvez également nous joindre via nos réseaux sociaux ci-dessous et rester informé(e) de nos actualités."
+    go_site: "Aller sur le site"
+    new_contact_request: "Une personne vous a contacté via le formulaire de contact du site internet. Vous trouverez ci-dessous l’ensemble des informations transmises"
+    new_message: "Nouveau message !"
+    you_receive: "Vous avez reçu un nouveau message !"
+    request: " Détails de la demande"
+    service: "Service"
+    phone: "Téléphone"
+    message_title: "Message"
+    email: "Email"
+    name: "Nom"
+    receive: "Message bien reçu !"
+    content: "Nous avons bien reçu votre message concernant le motif suivant:"
+    email.confirmation.subject: "Confirmation de message !"
+    email_greeting:
+        morning: "Bonjour"
+        evening: "Bonsoir"
+    see_you: "À très bientôt,"
+    team: "L’équipe"
+
+    admin: 
+        title: "Nouvelle inscription à la liste d'attente"
+        good_news: "Bonne nouvelle"
+        waitlist_news: "Une nouvelle personne s'est inscrite à la liste d'attente pour tester "
+        details: "Détails de l'inscrit"
+        message: "Vous pouvez contacter cette personne pour lui proposer une démonstration personnalisée."
+        contact.email.admin.subject: "Vous avez reçu un nouveau message"
+        delay: " Vous disposez d’un délai de 24 heures pour répondre à cette personne de manière personnelle."
