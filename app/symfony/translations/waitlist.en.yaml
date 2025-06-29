@@ -4,7 +4,7 @@ waitlist:
   welcom_to: "Welcome to"
   for_you: "for you"
   slogan: "Centralize. Organize. Master it."
-  thank: "Thank you for signing up"
+  thank: "Thank you for signing up! You have officially joined the"
   joint: "! You have officially joined the"
   list: "waitlist"
   testing: "to test it exclusively before launch"
@@ -24,6 +24,7 @@ waitlist:
   see_offers: "See all our plans"
   see_you: "See you very soon,"
   team: "The team"
+  listing: "waitlist"
 
   email_greeting:
     morning: "Good morning"

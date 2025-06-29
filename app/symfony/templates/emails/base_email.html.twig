@@ -5,19 +5,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
-    <title>Church Manager</title>
+    <title> {{ 'app.common.church_manager'|trans }} </title>
 </head>
-<body style="margin:30px 0px; padding:0; font-family:Arial, sans-serif; background-color:#f7f7f7;">
-<table width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f7f7f7">
+<body style="margin:0; padding:0; font-family:Arial, sans-serif; background-color:#f7f7f7; border-bottom-left-radius:30px; border-bottom-right-radius:30px;">
+<table width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f7f7f7" style=" background-color: #6f00ff0f;">
     <tr>
         <td align="center">
-            <table width="600" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="max-width:600px; width:100%; overflow:hidden;">
+            <table width="600" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="max-width:800px; width:100%; overflow:hidden;">
                 <tr>
                     <td bgcolor="#c5b3e6" style="padding: 30px 20px;">
                         <table width="100%">
                             <tr>
                                 <td align="center">
                                     <img src="https://churchmanager.fr/img/pdfLogo.png" width="250" alt="Church Manager Logo" style="display:block;">
+                                    <p style="margin: 10p 0x; font-size: 15px; color: #4527a0; font-weight: bold;">
+                                        {{ 'app.common.slogan'|trans }}
+                                    </p>
                                 </td>
                             </tr>
                         </table>
@@ -26,10 +29,9 @@
                 <tr>
                     <td style="padding: 30px 20px; color: #333333; font-size: 16px; line-height: 24px;">
                         {% block content %}{% endblock %}
-
-                        <p style="margin: 0;">
+                        <p style="margin: 14px 0; font-size: 13px; color: #858282;" >
                             {{ 'waitlist.see_you'|trans }}<br/>
-                            {{ 'waitlist.team'|trans }}<strong> {{ 'waitlist.church_manager'|trans }}</strong>
+                            {{ 'waitlist.team'|trans }}<strong style="font-size: 15px; color:rgb(0, 0, 0);"> {{ 'waitlist.church_manager'|trans }}</strong>
                         </p>
                     </td>
                 </tr>
@@ -38,11 +40,11 @@
                         <table align="center" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:10px;">
                             <tr>
                                 <td>
-                                    <a href="#"><img src="https://churchmanager.fr/img/facebook.png" alt="Facebook" width="24" style="margin:0 6px;"></a>
-                                    <a href="#"><img src="https://churchmanager.fr/img/instagram.png" alt="Instagram" width="24" style="margin:0 6px;"></a>
-                                    <a href="#"><img src="https://churchmanager.fr/img/linkedin.png" alt="LinkedIn" width="24" style="margin:0 6px;"></a>
-                                    <a href="#"><img src="https://churchmanager.fr/img/tiktok.png" alt="TikTok" width="24" style="margin:0 6px;"></a>
-                                    <a href="#"><img src="https://churchmanager.fr/img/youtube.png" alt="YouTube" width="24" style="margin:0 6px;"></a>
+                                    <a href="https://www.facebook.com/profile.php?id=61573433049439"><img src="https://churchmanager.fr/img/facebook.png" alt="Facebook" width="24" style="margin:10px" target="_blank" rel="noopener noreferrer"></a>
+                                    <a href="https://www.instagram.com/churchmanager.fr/"><img src="https://churchmanager.fr/img/instagram.png" alt="Instagram" width="24" style="margin:10px" target="_blank" rel="noopener noreferrer"></a>
+                                    <a href="https://www.linkedin.com/in/church-manager-364959367/"><img src="https://churchmanager.fr/img/linkedin.png" alt="LinkedIn" width="24" style="margin:10px;" target="_blank" rel="noopener noreferrer"></a>
+                                    <a href="https://www.tiktok.com/@church.manager?lang=fr"><img src="https://churchmanager.fr/img/tiktok.png" alt="TikTok" width="24" style="margin:10px" target="_blank" rel="noopener noreferrer"></a>
+                                    <a href="https://www.youtube.com/@ChurchManager-17"><img src="https://churchmanager.fr/img/youtube.png" alt="YouTube" width="24" style="margin:10px" target="_blank" rel="noopener noreferrer"></a>
                                 </td>
                             </tr>
                         </table>
