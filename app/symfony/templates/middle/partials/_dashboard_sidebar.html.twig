@@ -131,6 +131,18 @@
                         </a>
                     </li>
                 {% endif %}
+
+                {% if is_granted(constant('App\\Security\\Voter\\AccessVoter::ACCESS_ROLE_MEMBER'), app.user)
+                    or is_granted(constant('App\\Security\\Voter\\AccessVoter::ACCESS_ROLE_MIDDLE'), app.user)
+                    or is_granted(constant('App\\Security\\Voter\\AccessVoter::ACCESS_ROLE_LEADERSHIP'), app.user)
+                %}
+                    <li class="{{ app.request.get('_route') starts with 'app_middle_department_list' ? 'active' : '' }}">
+                        <a class="sidenav-item-link" href="{{ path('app_middle_department_list') }}">
+                            <i class="fa-solid fa-people-group ux-icon mr-2"></i>
+                            <span class="nav-text">{{ 'app.menu.department.title'|trans }}</span>
+                        </a>
+                    </li>
+                {% endif %}
             </ul>
         </div>
     </div>

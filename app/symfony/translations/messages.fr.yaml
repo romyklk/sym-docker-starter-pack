@@ -75,8 +75,6 @@ footer:
         faq: "FAQ"
         contact: "Contact"
         documentation: "Documentation"
-        
-
 app:
     on: "de"
     to: "à"
@@ -90,6 +88,14 @@ app:
         back: "Retour"
         cancel: "Annuler"
         slogan: "Centralisez. Organisez. Maîtrisez."
+    department:
+        title: "Gestion des departements"
+        name: "Nom"
+        description: "Description"
+        form:
+            message:
+                department_exists: "Le departement existe deja."
+                department_updated: "Le departement a ete mis a jour."
     meeting:
         title: "Gestion des réunions"
         date: "Date"
@@ -860,6 +866,7 @@ app:
             subscription: "Abonnement"
             waitlist: "Liste d'attente"
             email_operator: "Opérateur de messagerie"
+            department: "Departement"
     link-register:
         title: "Gestion des liens d'inscription"
         flash:
@@ -970,6 +977,8 @@ app:
             title: "Calendrier"
         availability:
             title: "Disponibilité"
+        department:
+            title: "Departements"
     login:
         title: "Connexion"
         sign_in: "Se connecter"

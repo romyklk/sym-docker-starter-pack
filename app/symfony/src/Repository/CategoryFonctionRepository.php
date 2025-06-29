@@ -17,4 +17,17 @@ class CategoryFonctionRepository extends ServiceEntityRepository
     {
         parent::__construct($registry, CategoryFonction::class);
     }
+
+    /**
+     * @return CategoryFonction[]
+     */
+    public function getAllCategoryFonction(): array
+    {
+        return $this->createQueryBuilder(self::ALIAS)
+            ->select(self::ALIAS)
+            ->orderBy(self::ALIAS.'.name', 'ASC')
+            ->getQuery()
+            ->enableResultCache(3600, 'category_fonction_cache_key')
+            ->getResult();
+    }
 }
