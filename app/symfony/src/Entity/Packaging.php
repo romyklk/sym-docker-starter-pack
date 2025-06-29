@@ -53,6 +53,39 @@ class Packaging
     #[ORM\Column(nullable: true)]
     private ?int $maxDuplicationsPerMonth = null;
 
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $description = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $option1 = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $option2 = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $option3 = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $option4 = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $option5 = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $option6 = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $option7 = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $option8 = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $option9 = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $option10 = null;
+
     public function __construct()
     {
         $this->subscriptions = new ArrayCollection();
@@ -197,6 +230,138 @@ class Packaging
     public function setMaxDuplicationsPerMonth(?int $maxDuplicationsPerMonth): static
     {
         $this->maxDuplicationsPerMonth = $maxDuplicationsPerMonth;
+
+        return $this;
+    }
+
+    public function getDescription(): ?string
+    {
+        return $this->description;
+    }
+
+    public function setDescription(?string $description): static
+    {
+        $this->description = $description;
+
+        return $this;
+    }
+
+    public function getOption1(): ?string
+    {
+        return $this->option1;
+    }
+
+    public function setOption1(?string $option1): static
+    {
+        $this->option1 = $option1;
+
+        return $this;
+    }
+
+    public function getOption2(): ?string
+    {
+        return $this->option2;
+    }
+
+    public function setOption2(?string $option2): static
+    {
+        $this->option2 = $option2;
+
+        return $this;
+    }
+
+    public function getOption3(): ?string
+    {
+        return $this->option3;
+    }
+
+    public function setOption3(?string $option3): static
+    {
+        $this->option3 = $option3;
+
+        return $this;
+    }
+
+    public function getOption4(): ?string
+    {
+        return $this->option4;
+    }
+
+    public function setOption4(?string $option4): static
+    {
+        $this->option4 = $option4;
+
+        return $this;
+    }
+
+    public function getOption5(): ?string
+    {
+        return $this->option5;
+    }
+
+    public function setOption5(?string $option5): static
+    {
+        $this->option5 = $option5;
+
+        return $this;
+    }
+
+    public function getOption6(): ?string
+    {
+        return $this->option6;
+    }
+
+    public function setOption6(?string $option6): static
+    {
+        $this->option6 = $option6;
+
+        return $this;
+    }
+
+    public function getOption7(): ?string
+    {
+        return $this->option7;
+    }
+
+    public function setOption7(?string $option7): static
+    {
+        $this->option7 = $option7;
+
+        return $this;
+    }
+
+    public function getOption8(): ?string
+    {
+        return $this->option8;
+    }
+
+    public function setOption8(?string $option8): static
+    {
+        $this->option8 = $option8;
+
+        return $this;
+    }
+
+    public function getOption9(): ?string
+    {
+        return $this->option9;
+    }
+
+    public function setOption9(?string $option9): static
+    {
+        $this->option9 = $option9;
+
+        return $this;
+    }
+
+    public function getOption10(): ?string
+    {
+        return $this->option10;
+    }
+
+    public function setOption10(?string $option10): static
+    {
+        $this->option10 = $option10;
 
         return $this;
     }
