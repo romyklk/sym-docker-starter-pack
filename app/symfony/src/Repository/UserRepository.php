@@ -3,6 +3,7 @@
 namespace App\Repository;
 
 use App\Entity\Availability;
+use App\Entity\CategoryFonction;
 use App\Entity\GroupMemberList;
 use App\Entity\Meeting;
 use App\Entity\User;
@@ -38,6 +39,21 @@ class UserRepository extends ServiceEntityRepository
             ->setParameter('entite', $entiteId)
             ->setParameter('groupId', $groupId)
             ->orderBy('u.lastName', 'ASC');
+    }
+
+    /**
+     * @return User[]
+     */
+    public function getAllMemberByCategoryFonction(CategoryFonction $categoryFonction): array
+    {
+        return $this->createQueryBuilder(self::ALIAS)
+            ->select(self::ALIAS)
+            ->leftJoin(self::ALIAS.'.fonction', 'fonction')
+            ->leftJoin('fonction.category', 'categoryFonction')
+            ->where('categoryFonction.id = :categoryFonction')
+            ->setParameter('categoryFonction', $categoryFonction->getId())
+            ->getQuery()
+            ->getResult();
     }
 
     /**
