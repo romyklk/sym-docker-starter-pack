@@ -35,7 +35,7 @@ class EntiteRepository extends ServiceEntityRepository
         $result = $qb->select('SUM(b.amount) as totalBudget')
             ->from(Budget::class, 'b')
             ->join('b.entity', self::ALIAS)
-            ->where(self::ALIAS.' = :entite')
+            ->where(self::ALIAS . ' = :entite')
             ->andWhere('b.createdAt >= :startDate')
             ->andWhere('b.createdAt <= :endDate')
             ->setParameter('entite', $entite)
@@ -61,7 +61,7 @@ class EntiteRepository extends ServiceEntityRepository
             ->from(Donation::class, 'd')
             ->join('d.worship', 'w')
             ->join('w.entity', self::ALIAS)
-            ->where(self::ALIAS.' = :entite')
+            ->where(self::ALIAS . ' = :entite')
             ->andWhere('d.dateDonation >= :startDate')
             ->andWhere('d.dateDonation <= :endDate')
             ->setParameter('entite', $entite)
@@ -171,5 +171,82 @@ class EntiteRepository extends ServiceEntityRepository
         }
 
         return 0.0;
+    }
+
+    /**
+     * Compte le nombre d'utilisateurs actifs pour une entité donnée par genre.
+     */
+    public function countActiveUsersByEntityAndGender(Entite $entite, string $gender): int
+    {
+        $qb = $this->getEntityManager()->createQueryBuilder();
+
+        $result = $qb->select('COUNT(u.id) as activeUsers')
+            ->from(User::class, 'u')
+            ->where('u.entite = :entite')
+            ->andWhere('u.enabled = :enabled')
+            ->andWhere('u.deletedAt IS NULL')
+            ->andWhere('u.gender = :gender')
+            ->setParameter('entite', $entite)
+            ->setParameter('enabled', true)
+            ->setParameter('gender', $gender)
+            ->getQuery()
+            ->getSingleScalarResult();
+
+        return (int) $result;
+    }
+
+    /**
+     * Calcule le total budget pour un mois donné d'une entité.
+     */
+    public function calculateTotalBudgetForMonth(Entite $entite, int $year, int $month): float
+    {
+        $startDate = new \DateTime("{$year}-{$month}-01");
+        $endDate = clone $startDate;
+        $endDate->modify('last day of this month')->setTime(23, 59, 59);
+
+        $qb = $this->getEntityManager()->createQueryBuilder();
+
+        $result = $qb->select('SUM(b.amount) as totalBudget')
+            ->from(Budget::class, 'b')
+            ->join('b.entity', self::ALIAS)
+            ->where(self::ALIAS . ' = :entite')
+            ->andWhere('b.createdAt >= :startDate')
+            ->andWhere('b.createdAt <= :endDate')
+            ->setParameter('entite', $entite)
+            ->setParameter('startDate', $startDate)
+            ->setParameter('endDate', $endDate)
+            ->getQuery()
+            ->getOneOrNullResult();
+
+        return (float) ($result['totalBudget'] ?? 0);
+    }
+
+    /**
+     * Calcule le total des dons pour un mois donné d'une entité.
+     * Ne prend en compte QUE les dons liés à un culte de cette entité spécifique.
+     */
+    public function calculateTotalDonationsForMonth(Entite $entite, int $year, int $month): float
+    {
+        $startDate = new \DateTime("{$year}-{$month}-01");
+        $endDate = clone $startDate;
+        $endDate->modify('last day of this month')->setTime(23, 59, 59);
+
+        $qb = $this->getEntityManager()->createQueryBuilder();
+
+        $result = $qb->select('SUM(d.amount) as totalDonations')
+            ->from(Donation::class, 'd')
+            ->join('d.worship', 'w')
+            ->join('w.entity', self::ALIAS)
+            ->where(self::ALIAS . ' = :entite')
+            ->andWhere('d.dateDonation >= :startDate')
+            ->andWhere('d.dateDonation <= :endDate')
+            ->andWhere('d.amount IS NOT NULL')
+            ->setParameter('entite', $entite)
+            ->setParameter('startDate', $startDate)
+            ->setParameter('endDate', $endDate)
+            ->getQuery()
+            ->getOneOrNullResult();
+
+        return (float) ($result['totalDonations'] ?? 0);
     }
 }

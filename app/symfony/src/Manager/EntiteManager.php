@@ -9,8 +9,7 @@ class EntiteManager
 {
     public function __construct(
         private readonly EntiteRepository $entiteRepository,
-    ) {
-    }
+    ) {}
 
     /**
      * Récupère les données de budget pour une entité
@@ -156,5 +155,112 @@ class EntiteManager
             0 == $previous => 0.00,
             default => (($current - $previous) / $previous) * 100,
         };
+    }
+
+    /**
+     * Récupère les données des membres actifs avec répartition par genre pour le mois en cours.
+     *
+     * @return array<string, int|float|bool>
+     */
+    public function getActiveUsersWithGenderData(?Entite $entite): array
+    {
+        if (!$entite) {
+            return [
+                'totalActiveUsers' => 0,
+                'menCount' => 0,
+                'womenCount' => 0,
+                'activePercentage' => 0.00,
+                'isGoodRatio' => false,
+            ];
+        }
+
+        $activeUsers = $this->entiteRepository->countActiveUsersByEntity($entite);
+        $totalUsers = $this->entiteRepository->countTotalUsersByEntity($entite);
+        $menCount = $this->entiteRepository->countActiveUsersByEntityAndGender($entite, 'MAN');
+        $womenCount = $this->entiteRepository->countActiveUsersByEntityAndGender($entite, 'WOMAN');
+
+        // Calcul du pourcentage de membres actifs
+        $activePercentage = $totalUsers > 0 ? ($activeUsers / $totalUsers) * 100 : 0;
+
+        // On considère que c'est un bon ratio si plus de 70% des membres sont actifs
+        $isGoodRatio = $activePercentage >= 70;
+
+        return [
+            'totalActiveUsers' => $activeUsers,
+            'menCount' => $menCount,
+            'womenCount' => $womenCount,
+            'activePercentage' => (float) $activePercentage,
+            'isGoodRatio' => $isGoodRatio,
+        ];
+    }
+
+    /**
+     * Récupère le budget total pour le mois en cours.
+     *
+     * @return array<string, float|bool>
+     */
+    public function getCurrentMonthBudgetData(?Entite $entite): array
+    {
+        if (!$entite) {
+            return [
+                'currentMonthBudget' => 0.00,
+                'previousMonthBudget' => 0.00,
+                'percentageChange' => 0.00,
+                'isIncrease' => false,
+            ];
+        }
+
+        $currentMonth = (int) date('n');
+        $currentYear = (int) date('Y');
+        $previousMonth = $currentMonth === 1 ? 12 : $currentMonth - 1;
+        $previousYear = $currentMonth === 1 ? $currentYear - 1 : $currentYear;
+
+        $currentMonthBudget = $this->entiteRepository->calculateTotalBudgetForMonth($entite, $currentYear, $currentMonth);
+        $previousMonthBudget = $this->entiteRepository->calculateTotalBudgetForMonth($entite, $previousYear, $previousMonth);
+
+        $percentageChange = $this->calculatePercentageChange($currentMonthBudget, $previousMonthBudget);
+        $isIncrease = $currentMonthBudget >= $previousMonthBudget;
+
+        return [
+            'currentMonthBudget' => $currentMonthBudget,
+            'previousMonthBudget' => $previousMonthBudget,
+            'percentageChange' => abs($percentageChange),
+            'isIncrease' => $isIncrease,
+        ];
+    }
+
+    /**
+     * Récupère le total des dons pour le mois en cours.
+     *
+     * @return array<string, float|bool>
+     */
+    public function getCurrentMonthDonationData(?Entite $entite): array
+    {
+        if (!$entite) {
+            return [
+                'currentMonthDonations' => 0.00,
+                'previousMonthDonations' => 0.00,
+                'percentageChange' => 0.00,
+                'isIncrease' => false,
+            ];
+        }
+
+        $currentMonth = (int) date('n');
+        $currentYear = (int) date('Y');
+        $previousMonth = $currentMonth === 1 ? 12 : $currentMonth - 1;
+        $previousYear = $currentMonth === 1 ? $currentYear - 1 : $currentYear;
+
+        $currentMonthDonations = $this->entiteRepository->calculateTotalDonationsForMonth($entite, $currentYear, $currentMonth);
+        $previousMonthDonations = $this->entiteRepository->calculateTotalDonationsForMonth($entite, $previousYear, $previousMonth);
+
+        $percentageChange = $this->calculatePercentageChange($currentMonthDonations, $previousMonthDonations);
+        $isIncrease = $currentMonthDonations >= $previousMonthDonations;
+
+        return [
+            'currentMonthDonations' => $currentMonthDonations,
+            'previousMonthDonations' => $previousMonthDonations,
+            'percentageChange' => abs($percentageChange),
+            'isIncrease' => $isIncrease,
+        ];
     }
 }

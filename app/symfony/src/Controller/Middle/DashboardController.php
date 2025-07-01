@@ -4,7 +4,6 @@ namespace App\Controller\Middle;
 
 use App\Entity\User;
 use App\Manager\DashboardManager;
-use App\Security\Voter\AccessVoter;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -13,38 +12,28 @@ use Symfony\Component\Routing\Attribute\Route;
 final class DashboardController extends AbstractController
 {
     #[Route('/', name: 'dashboard')]
-    public function index(AccessVoter $accessVoter, DashboardManager $dashboardManager): Response
+    public function index(DashboardManager $dashboardManager): Response
     {
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
-            throw $this->createAccessDeniedException('app_middle_user_dashboard');
+            throw $this->createAccessDeniedException('Vous devez être connecté pour accéder au dashboard.');
         }
 
-        if (!$accessVoter->canViewLeadership($currentUser)) {
-            throw $this->createAccessDeniedException('Vous n\'avez pas accès à ce contenu.');
+        // Vérifier que l'utilisateur a bien une entité associée
+        if (!$currentUser->getEntite()) {
+            throw $this->createAccessDeniedException('Vous devez être associé à une entité pour accéder au dashboard.');
         }
 
-        // Récupération des données pour les stats cards
-        $activeUsersData = $dashboardManager->getActiveUsersData($currentUser);
-        $budgetData = $dashboardManager->getBudgetData($currentUser);
-        $donationData = $dashboardManager->getDonationData($currentUser);
-        $evolutionData = $dashboardManager->getNewMemberEvolutionData($currentUser);
-
-        // Récupération des graphiques nécessaires
-        $activeUsersChart = $dashboardManager->createActiveUsersChart($currentUser);
-        $budgetChart = $dashboardManager->createBudgetChart($currentUser);
-        $donationChart = $dashboardManager->createDonationChart($currentUser);
-        $evolutionChart = $dashboardManager->createEvolutionChart($currentUser);
+        // Récupération des données pour les stats cards (3 cartes seulement)
+        // Toutes les données sont automatiquement filtrées par l'entité de l'utilisateur connecté
+        $activeUsersData = $dashboardManager->getActiveUsersWithGenderData($currentUser);
+        $currentMonthBudgetData = $dashboardManager->getCurrentMonthBudgetData($currentUser);
+        $currentMonthDonationData = $dashboardManager->getCurrentMonthDonationData($currentUser);
 
         return $this->render('middle/dashboard/dashboard.html.twig', [
             'activeUsersData' => $activeUsersData,
-            'budgetData' => $budgetData,
-            'donationData' => $donationData,
-            'evolutionData' => $evolutionData,
-            'activeUsersChart' => $activeUsersChart,
-            'budgetChart' => $budgetChart,
-            'donationChart' => $donationChart,
-            'evolutionChart' => $evolutionChart,
+            'currentMonthBudgetData' => $currentMonthBudgetData,
+            'currentMonthDonationData' => $currentMonthDonationData,
         ]);
     }
 }

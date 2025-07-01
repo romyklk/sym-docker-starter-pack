@@ -6,9 +6,7 @@
 {% block stylesheets %}
 {{ parent() }}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.7.0/chart.min.js"></script>
-<style>
-
-</style>
+<link rel="stylesheet" href="{{ asset('styles/main-dashboard.css') }}">
 {% endblock %}
 {% block content %}
 <section class="entity__dashboard" data-controller="dashboard">

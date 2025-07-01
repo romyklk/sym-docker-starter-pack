@@ -14,43 +14,42 @@ class DashboardManager
         private readonly EntiteManager $entiteManager,
         private readonly ChartBuilderInterface $chartBuilder,
         private readonly TranslatorContract $translator,
-    ) {
-    }
+    ) {}
 
     /**
-     * Gets the budget data for the connected user's entity and calculates the percentage change.
-     *
-     * @return array<string, string|float|bool>
-     */
-    public function getBudgetData(User $user): array
-    {
-        $entite = $user->getEntite();
-
-        return $this->entiteManager->getBudgetData($entite);
-    }
-
-    /**
-     * Gets the donation data for the connected user's entity.
-     *
-     * @return array<string, string|float|bool>
-     */
-    public function getDonationData(User $user): array
-    {
-        $entite = $user->getEntite();
-
-        return $this->entiteManager->getDonationData($entite);
-    }
-
-    /**
-     * Gets the active users data for the connected user's entity.
+     * Gets the active users data with gender breakdown for the connected user's entity.
      *
      * @return array<string, string|float|int|bool>
      */
-    public function getActiveUsersData(User $user): array
+    public function getActiveUsersWithGenderData(User $user): array
     {
         $entite = $user->getEntite();
 
-        return $this->entiteManager->getActiveUsersData($entite);
+        return $this->entiteManager->getActiveUsersWithGenderData($entite);
+    }
+
+    /**
+     * Gets the current month budget data for the connected user's entity.
+     *
+     * @return array<string, string|float|bool>
+     */
+    public function getCurrentMonthBudgetData(User $user): array
+    {
+        $entite = $user->getEntite();
+
+        return $this->entiteManager->getCurrentMonthBudgetData($entite);
+    }
+
+    /**
+     * Gets the current month donation data for the connected user's entity.
+     *
+     * @return array<string, string|float|bool>
+     */
+    public function getCurrentMonthDonationData(User $user): array
+    {
+        $entite = $user->getEntite();
+
+        return $this->entiteManager->getCurrentMonthDonationData($entite);
     }
 
     /**
@@ -75,7 +74,7 @@ class DashboardManager
         $months = MonthEnum::getMonthsForChart();
 
         return array_map(
-            fn (string $monthKey) => $this->translator->trans($monthKey),
+            fn(string $monthKey) => $this->translator->trans($monthKey),
             $months
         );
     }
@@ -134,7 +133,7 @@ class DashboardManager
             'labels' => $months,
             'datasets' => [
                 [
-                    'label' => 'Budget '.$currentYear,
+                    'label' => 'Budget ' . $currentYear,
                     'backgroundColor' => $backgroundColor,
                     'borderColor' => $borderColor,
                     'data' => $budgetData,
@@ -343,7 +342,7 @@ class DashboardManager
             'labels' => $months,
             'datasets' => [
                 [
-                    'label' => 'Dons '.$currentYear,
+                    'label' => 'Dons ' . $currentYear,
                     'backgroundColor' => $backgroundColor,
                     'borderColor' => $borderColor,
                     'data' => $donationData,
@@ -448,7 +447,7 @@ class DashboardManager
             'labels' => $months,
             'datasets' => [
                 [
-                    'label' => 'Évolution '.$currentYear,
+                    'label' => 'Évolution ' . $currentYear,
                     'backgroundColor' => $backgroundColor,
                     'borderColor' => $borderColor,
                     'data' => $evolutionData,

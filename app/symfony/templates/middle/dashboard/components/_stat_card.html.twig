@@ -1,7 +1,7 @@
 <section class="entity__dashboard-stats" id="dashboard">
     <div class="row">
-        <!-- Membres Actifs-->
-        <div class="col-md-3">
+        <!-- Membres Actifs avec répartition par genre -->
+        <div class="col-md-4">
             <div class="entity__dashboard-card entity__dashboard-card--blue">
                 <div class="entity__dashboard-card-content">
                     <div class="entity__dashboard-card-icon">
@@ -9,105 +9,52 @@
                     </div>
                     <div class="entity__dashboard-card-info">
                         <p class="entity__dashboard-card-title">Membres Actifs</p>
-                        <h2 class="entity__dashboard-card-value">{{ activeUsersData.activeUsers }}</h2>
+                        <h2 class="entity__dashboard-card-value">{{ activeUsersData.totalActiveUsers }}</h2>
                     </div>
                 </div>
                 <div class="entity__dashboard-card-footer">
-                    <span
-                        class="entity__dashboard-card-percentage {{ activeUsersData.isGoodRatio ? 'percentage-up' : 'percentage-down' }}">
-                        {{ activeUsersData.activePercentage|number_format(2, ',', ' ') }}%
-                    </span>
-                    <i
-                        class="fas fa-arrow-{{ activeUsersData.isGoodRatio ? 'up' : 'down' }} {{ activeUsersData.isGoodRatio ? 'percentage-up' : 'percentage-down' }}"></i>
-                    <div class="entity__dashboard-card-chart">
-                        {{ render_chart(activeUsersChart, {class: 'dashboard-chart', 'data-dashboard-target':
-                        'activeChart'}) }}
+                    <div class="entity__dashboard-card-gender-breakdown">
+                        <span class="entity__dashboard-gender-item">
+                            <i class="fas fa-male"></i>
+                            {{ activeUsersData.menCount }}
+                        </span>
+                        <span class="entity__dashboard-gender-separator">|</span>
+                        <span class="entity__dashboard-gender-item">
+                            <i class="fas fa-female"></i>
+                            {{ activeUsersData.womenCount }}
+                        </span>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Budget -->
-        <div class="col-md-3">
+        <!-- Budget du mois en cours -->
+        <div class="col-md-4">
             <div class="entity__dashboard-card entity__dashboard-card--green">
                 <div class="entity__dashboard-card-content">
                     <div class="entity__dashboard-card-icon">
                         <i class="fas fa-euro-sign fa-2x"></i>
                     </div>
                     <div class="entity__dashboard-card-info">
-                        <p class="entity__dashboard-card-title">Budget</p>
-                        <h2 class="entity__dashboard-card-value">{{ budgetData.currentYearBudget|number_format(2, ',', '
-                            ') }} €</h2>
-                    </div>
-                </div>
-                <div class="entity__dashboard-card-footer">
-                    <span
-                        class="entity__dashboard-card-percentage {{ budgetData.isIncrease ? 'percentage-up' : 'percentage-down' }}">
-                        {{ budgetData.isIncrease ? '+' : '-' }}{{ budgetData.percentageChange|number_format(2, ',', ' ')
-                        }}%
-                    </span>
-                    <i
-                        class="fas fa-arrow-{{ budgetData.isIncrease ? 'up' : 'down' }} {{ budgetData.isIncrease ? 'percentage-up' : 'percentage-down' }}"></i>
-                    <div class="entity__dashboard-card-chart">
-                        {{ render_chart(budgetChart, {class: 'dashboard-chart', 'data-dashboard-target': 'mrrChart'})
-                        }}
+                        <p class="entity__dashboard-card-title">Budget du Mois</p>
+                        <h2 class="entity__dashboard-card-value">{{
+                            currentMonthBudgetData.currentMonthBudget|number_format(2, ',', ' ') }} €</h2>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Evolution des membres -->
-        <div class="col-md-3">
-            <div class="entity__dashboard-card entity__dashboard-card--white">
-                <div class="entity__dashboard-card-content">
-                    <div class="entity__dashboard-card-icon">
-                        <i class="fa-solid fa-chart-pie fa-2x"></i>
-                    </div>
-                    <div class="entity__dashboard-card-info">
-                        <p class="entity__dashboard-card-title">Evolution</p>
-                        <h2 class="entity__dashboard-card-value">{{ evolutionData.currentYearPercentage|number_format(2,
-                            ',', ' ') }}%</h2>
-                    </div>
-                </div>
-                <div class="entity__dashboard-card-footer">
-                    <span
-                        class="entity__dashboard-card-percentage {{ evolutionData.isIncrease ? 'percentage-up' : 'percentage-down' }}">
-                        {{ evolutionData.previousYearPercentage|number_format(2, ',', ' ') }}%
-                    </span>
-                    <i
-                        class="fas fa-arrow-{{ evolutionData.isIncrease ? 'up' : 'down' }} {{ evolutionData.isIncrease ? 'percentage-up' : 'percentage-down' }}"></i>
-                    <div class="entity__dashboard-card-chart">
-                        {{ render_chart(evolutionChart, {class: 'dashboard-chart', 'data-dashboard-target':
-                        'evolutionChart'}) }}
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Dons -->
-        <div class="col-md-3">
+        <!-- Dons du mois en cours -->
+        <div class="col-md-4">
             <div class="entity__dashboard-card entity__dashboard-card--yellow">
                 <div class="entity__dashboard-card-content">
                     <div class="entity__dashboard-card-icon">
-                        <i class="fas fa-money-check-alt fa-2x"></i>
+                        <i class="fas fa-hand-holding-usd fa-2x"></i>
                     </div>
                     <div class="entity__dashboard-card-info">
-                        <p class="entity__dashboard-card-title">Dons</p>
-                        <h2 class="entity__dashboard-card-value">{{ donationData.currentYearDonations|number_format(2,
-                            ',', ' ') }} €</h2>
-                    </div>
-                </div>
-                <div class="entity__dashboard-card-footer">
-                    <span
-                        class="entity__dashboard-card-percentage {{ donationData.isIncrease ? 'percentage-up' : 'percentage-down' }}">
-                        {{ donationData.isIncrease ? '+' : '-' }}{{ donationData.percentageChange|number_format(2, ',',
-                        ' ') }}%
-                    </span>
-                    <i
-                        class="fas fa-arrow-{{ donationData.isIncrease ? 'up' : 'down' }} {{ donationData.isIncrease ? 'percentage-up' : 'percentage-down' }}"></i>
-                    <div class="entity__dashboard-card-chart">
-                        {{ render_chart(donationChart, {class: 'dashboard-chart', 'data-dashboard-target':
-                        'donationChart'}) }}
+                        <p class="entity__dashboard-card-title">Dons du Mois</p>
+                        <h2 class="entity__dashboard-card-value">{{
+                            currentMonthDonationData.currentMonthDonations|number_format(2, ',', ' ') }} €</h2>
                     </div>
                 </div>
             </div>
