@@ -91,6 +91,18 @@ app:
         cancel: "Annuler"
         slogan: "Centralisez. Organisez. Maîtrisez."
         church_manager: "Church Manager"
+        at: "Chez"
+        go_: "Aller sur le site"
+
+    department:
+        title: "Gestion des departements"
+        name: "Nom"
+        description: "Description"
+        form:
+            message:
+                department_exists: "Le departement existe deja."
+                department_updated: "Le departement a ete mis a jour."
+        church_manager: "Church Manager"
     meeting:
         title: "Gestion des réunions"
         date: "Date"
@@ -140,6 +152,7 @@ app:
         email_team_cm: "L'équipe Church Manager"
         copyright: "Tous droits réservés."
         cancel: "Annuler"
+        login_info: "Informations de connexion"
 
     email_activate_count: 
         subject: "Votre compte est activé !"
@@ -165,13 +178,23 @@ app:
     registration_count_user_manual:
         subject: "Votre compte a été crée !"
         article: "L'église"
-        message: "vous a créé un compte ChurchManager, notre plateforme dédiée à la gestion d’églises. Vous pouvez accéder à votre espace membre à l’aide de vos identifiants ci-dessous :"
+        message: "vous a créé un compte"
+        message_end: " notre plateforme dédiée à la gestion d’églises. Vous pouvez accéder à votre espace membre à l’aide de vos identifiants ci-dessous :"
         login: "Je me connecte"
         security_note: "Note de sécurité"
         security_message: "Par mesure de sécurité, il est recommandé de modifier ce mot de passe dès votre première connexion depuis votre espace membre."
         priority: "La confidentialité et la sécurité de vos données sont notre priorité. Veillez à ne jamais partager votre mot de passe"
         user_name: "Votre identifiant"
         password: "Mot de passe temporaire"
+
+    new_acount_organization:
+        title: Ouverture du compte
+        acount_created_success: " L'ouverture du compte "
+        acount_created_success_end: "pour l'église"
+        success_full: "a été effectuée avec succès."
+        acount_actif: "Votre compte est dès à présent actif. Vous trouverez ci-joint vos informations de connexion, incluant un mot de passe temporaire."
+        security_advice: "Par mesure de sécurité, nous vous recommandons fortement de modifier ce mot de passe temporaire dès votre première connexion, en vous rendant dans les paramètres de votre compte."
+
 
     email_booking:
         subject: "Demande de rendez-vous" 

@@ -49,6 +49,7 @@ app:
         back: "Back"
         cancel: "Cancel"
         slogan: "Centralize. Organize. Master it."
+        at: "at"
     
     on: "on"
     to: "to"
@@ -111,6 +112,7 @@ app:
         email_teams_cm: "The Church Manager team"
         copyright: "All rights reserved."
         cancel: "Cancel"
+        login_info: "Informations de connexion"
 
     email_activate_count: 
         subject: "Your account is activated!"
@@ -144,6 +146,15 @@ app:
         priority: "The confidentiality and security of your data are our top priority. Please make sure to never share your password."
         user_name: "Your username"
         password: "Your password"
+
+    new_acount_organization:
+        title: "Account Opening"
+        acount_created_success: "The account creation"
+        acount_created_success_end: "for the church"
+        success_full: "has been successfully completed."
+        acount_actif: "Your account is now active. You will find your login information attached, including a temporary password."
+        security_advice: "For security reasons, we strongly recommend changing this temporary password upon your first login, by going to your account settings."
+
 
     email_booking:
         subject: "Appointment Request"
