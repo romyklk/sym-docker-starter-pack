@@ -58,9 +58,14 @@ app:
     error:
         invalid_user: "Invalid user."
         access_denied: "You do not have access to this content."
-
-
-    
+    department:
+        title: "Departments"
+        name: "Name"
+        description: "Description"
+        form:
+            message:
+                department_exists: "This department already exists."
+                department_updated: "The department has been updated successfully."
     meeting:
         title: "Meeting Management"
         date: "Date"
@@ -72,13 +77,9 @@ app:
                 reservation_exists: "You already have a reservation for this event."
                 event_full: "This event is full. No places are available."
                 slot_taken: "This slot is already booked."
-
-
     email_greeting:
         morning: "Good morning"
         evening: "Good evening"
-
-
     reset_password:
         title: "Password Reset"
         email_sent_title: "Email Sent"
@@ -831,6 +832,7 @@ app:
             subscription: "Subscription"
             waitlist: "Waitlist"
             email_operator: "Email operator"
+            department: "Department"
     link-register:
         title: "Registration Link Management"
         flash:
@@ -938,6 +940,8 @@ app:
             title: "Calendar"
         availability:
             title: "Availability Management"
+        department:
+            title: "Departments"
     login:
         title: "Sign in"
         sign_in: "Sign in"
