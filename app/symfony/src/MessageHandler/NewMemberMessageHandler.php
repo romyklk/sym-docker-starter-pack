@@ -27,7 +27,7 @@ class NewMemberMessageHandler
 
         // Envoi de l'email à l'administrateur
         $this->mailerService->send(
-            'Nouvelle inscription de votre compte sur ChurchManager de votre organisation',
+            'Admin - Nouvelle inscription de votre compte sur ChurchManager',
             $emailService,
             $emailAdmin,
             NewMemberMessage::TEMPLATE_NEW_MEMBER,
