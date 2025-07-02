@@ -88,6 +88,7 @@ app:
         back: "Retour"
         cancel: "Annuler"
         slogan: "Centralisez. Organisez. Maîtrisez."
+        church_manager: "Church Manager"
     department:
         title: "Gestion des departements"
         name: "Nom"
@@ -146,6 +147,7 @@ app:
         email_team_cm: "L'équipe Church Manager"
         copyright: "Tous droits réservés."
         cancel: "Annuler"
+        login_info: "Informations de connexion"
 
     email_activate_count: 
         subject: "Votre compte est activé !"
@@ -171,7 +173,8 @@ app:
     registration_count_user_manual:
         subject: "Votre compte a été crée !"
         article: "L'église"
-        message: "vous a créé un compte ChurchManager, notre plateforme dédiée à la gestion d’églises. Vous pouvez accéder à votre espace membre à l’aide de vos identifiants ci-dessous :"
+        message: "vous a créé un compte"
+        message_end: " notre plateforme dédiée à la gestion d’églises. Vous pouvez accéder à votre espace membre à l’aide de vos identifiants ci-dessous :"
         login: "Je me connecte"
         security_note: "Note de sécurité"
         security_message: "Par mesure de sécurité, il est recommandé de modifier ce mot de passe dès votre première connexion depuis votre espace membre."

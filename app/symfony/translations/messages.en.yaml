@@ -112,6 +112,7 @@ app:
         email_teams_cm: "The Church Manager team"
         copyright: "All rights reserved."
         cancel: "Cancel"
+        login_info: "Informations de connexion"
 
     email_activate_count: 
         subject: "Your account is activated!"
