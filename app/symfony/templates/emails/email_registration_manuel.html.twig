@@ -1,15 +1,15 @@
 {% extends 'emails/base_email.html.twig' %}
 
 {% block content %}
-    <h3 class="hello">{{ ('app.email_greeting.' ~ greeting())|trans }} {{ user }}</h3><!-- ici user doit nous retourner le nom du membre qui vient de s'inscrire via un lien -->
-    <p> {{ 'app.registration_count_user_manual.article'|trans }} <b>Phila cité des adorateurs</b> {{ 'app.registration_count_user_manual.message'|trans }}</p> <!-- Ici on recupère le nom de l'église dans la balise <b> -->
+    <h3 class="hello">{{ ('app.email_greeting.' ~ greeting())|trans }} {{ user }}</h3>
+    <p> {{ 'app.registration_count_user_manual.article'|trans }} <b>{{ user.entite.organization.name }}</b> {{ 'app.registration_count_user_manual.message'|trans }}</p>
 
     <div class="infos-connexion-user">
         <strong class="label"> {{ 'app.registration_count_user_manual.user_name'|trans }} </strong>
-        <p class="valeur">...</p><!-- Ici on recupere l'email de la personne inscrit-->
+        <p class="valeur">{{ user.email }}</p>
 
         <strong class="label"> {{ 'app.registration_count_user_manual.password'|trans }} </strong>
-        <p class="valeur">...</p><!-- Ici on recupere le mot de passe généré temporaire-->
+        <p class="valeur">{{ newPasswordNoHash }}</p>
     </div>
 
     <div class="login_email">
@@ -21,7 +21,4 @@
         <p class="security-message">{{ 'app.registration_count_user_manual.security_message'|trans }}</p>
         <p class="security-message">{{ 'app.registration_count_user_manual.priority'|trans }}</p>
     </div>
-
-    <p>{{ 'app.reset_password.email_regards'|trans }}</p>
-    <p><strong>{{ 'app.reset_password.email_team_cm'|trans }}</strong></p>
 {% endblock %}

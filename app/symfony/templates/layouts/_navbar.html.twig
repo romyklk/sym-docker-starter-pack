@@ -60,12 +60,8 @@ rel="stylesheet" href="{{ asset('styles/navbar.css') }}">
                     </div>
                 </div>
             {% else %}
-                <!-- Bouton Login -->
-
-                <!-- Bouton d'action principal -->
                     <a href="{{ path('app_login') }}" class="navbar-float__cta d-none"> <i class="fas fa-sign-in-alt"></i>
                     {{ 'app.navbar.login'|trans }}</a>
-
             {% endif %}
         </div>
 
