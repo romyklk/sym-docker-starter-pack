@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="{{ app.request.locale }}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+    {% block meta_description %}
+        <meta name="description" content="{{ 'seo.meta.description'|trans }}">
+    {% endblock %}
+
+    <link rel="icon" href="{{ asset('img/logo/32X32.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('img/logo/180X180.png') }}">
+
+    {% block stylesheets %}
+        <link href="{{ asset('styles/style.css') }}" rel="stylesheet" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous"/><title></title>
+    {% endblock %}
+
+    {% block javascripts %}
+        {% block importmap %}
+            {{ importmap('app') }}
+        {% endblock %}
+    {% endblock %}
+</head>
+
+<body>
+    {{ include('layouts/_navbar.html.twig') }}
+
+    {% block body %}{% endblock %}
+
+    {% block base_footer %}
+        {{ include('layouts/_footer.html.twig') }}
+    {% endblock %}
+</body>
+</html>

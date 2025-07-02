@@ -26,3 +26,4 @@ framework:
             App\Message\BudgetMessage: sync
             App\Message\DemoRequestMessage: sync
             App\Message\NewAccountSubscriptionMessage: sync
+            App\Message\NewMemberMessage: sync
