@@ -30,6 +30,9 @@ final class DashboardController extends AbstractController
         $currentMonthDonationData = $dashboardManager->getCurrentMonthDonationData($currentUser);
 
         // Récupération des données pour les graphiques
+        $availableYears = $dashboardManager->getAvailableYears($currentUser);
+        $defaultYear = !empty($availableYears) ? $availableYears[0] : (int) date('Y'); // Prendre la première année disponible (la plus récente)
+
         $growthChartData = $dashboardManager->getGrowthChartData($currentUser);
         $analyticsChartData = $dashboardManager->getAnalyticsChartData($currentUser);
 
@@ -39,6 +42,8 @@ final class DashboardController extends AbstractController
             'currentMonthDonationData' => $currentMonthDonationData,
             'growthChartData' => $growthChartData,
             'analyticsChartData' => $analyticsChartData,
+            'availableYears' => $availableYears,
+            'currentYear' => $defaultYear, // Utiliser l'année par défaut basée sur les données disponibles
         ]);
     }
 }

@@ -86,4 +86,14 @@ class DashboardManager
     {
         return $this->chartDataProvider->getAnalyticsData($user);
     }
+
+    /**
+     * Récupère les années disponibles pour les graphiques.
+     *
+     * @return array<int>
+     */
+    public function getAvailableYears(User $user): array
+    {
+        return $this->chartDataProvider->getAvailableYears($user);
+    }
 }

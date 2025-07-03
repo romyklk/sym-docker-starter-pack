@@ -46,4 +46,38 @@ class DashboardChartsController extends AbstractController
             'analyticsChartData' => $analyticsChartData
         ]);
     }
+
+    /**
+     * Récupère les données des graphiques pour une année spécifique via AJAX.
+     */
+    #[Route('/year/{year}', name: 'get_year_data', methods: ['GET'])]
+    public function getYearData(int $year): Response
+    {
+        $user = $this->getUser();
+
+        if (!$user) {
+            throw $this->createAccessDeniedException('User not found');
+        }
+
+        // Validation de l'année (pas plus de 10 ans dans le passé, pas dans le futur)
+        $currentYear = (int) date('Y');
+        if ($year < ($currentYear - 10) || $year > $currentYear) {
+            throw $this->createNotFoundException('Invalid year');
+        }
+
+        // Récupération des données pour l'année demandée
+        $yearData = $this->chartDataProvider->getDataForYear($user, $year);
+
+        return $this->json([
+            'success' => true,
+            'year' => $year,
+            'data' => [
+                'growthData' => [
+                    'budget' => $yearData['budget'],
+                    'donation' => $yearData['donation']
+                ],
+                'analyticsData' => $yearData['analytics']
+            ]
+        ]);
+    }
 }

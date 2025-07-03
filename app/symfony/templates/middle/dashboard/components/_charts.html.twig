@@ -1,6 +1,6 @@
 <!-- Section des graphiques du dashboard optimisée -->
 <section class="entity__dashboard-charts" id="statistics" {{ stimulus_controller('dashboard', { growthData:
-    growthChartData, analyticsData: analyticsChartData }) }}>
+    growthChartData, analyticsData: analyticsChartData, availableYears: availableYears, currentYear: currentYear }) }}>
 
     <div class="row">
 
@@ -10,11 +10,14 @@
                 <div class="entity__dashboard-chart-header">
                     <h3 class="entity__dashboard-chart-title">Croissance</h3>
                     <div class="entity__dashboard-date-picker">
-                        <button class="entity__dashboard-date-button">
-                            <i class="far fa-calendar-alt"></i>
-                            {{ "now"|date("Y") }}
-                            <i class="fas fa-chevron-down"></i>
-                        </button>
+                        <select class="entity__dashboard-year-select" data-dashboard-target="yearSelect"
+                            aria-label="Sélectionner une année">
+                            {% for year in availableYears %}
+                            <option value="{{ year }}" {% if year==currentYear %}selected{% endif %}>
+                                {{ year }}
+                            </option>
+                            {% endfor %}
+                        </select>
                     </div>
                 </div>
                 <div class="entity__dashboard-chart-body">

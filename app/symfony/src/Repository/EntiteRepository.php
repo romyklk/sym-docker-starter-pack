@@ -338,4 +338,65 @@ class EntiteRepository extends ServiceEntityRepository
 
         return array_values($monthlyData); // Retourner array indexé à partir de 0
     }
+
+    /**
+     * Récupère les années disponibles pour une entité (budgets et donations confondus).
+     * Optimisé avec requêtes natives pour extraire les années.
+     * 
+     * @param Entite $entite
+     * @return array<int> Liste des années triées par ordre décroissant
+     */
+    public function getAvailableYears(Entite $entite): array
+    {
+        $entityManager = $this->getEntityManager();
+
+        // Récupération des années des budgets avec requête native optimisée
+        $budgetQuery = $entityManager->createQuery(
+            'SELECT b.createdAt 
+             FROM ' . Budget::class . ' b 
+             WHERE b.entity = :entite
+             AND b.createdAt IS NOT NULL'
+        );
+        $budgetQuery->setParameter('entite', $entite);
+        $budgetResults = $budgetQuery->getResult();
+
+        // Récupération des années des donations avec requête native optimisée
+        $donationQuery = $entityManager->createQuery(
+            'SELECT d.dateDonation 
+             FROM ' . Donation::class . ' d 
+             JOIN d.worship w 
+             WHERE w.entity = :entite
+             AND d.dateDonation IS NOT NULL'
+        );
+        $donationQuery->setParameter('entite', $entite);
+        $donationResults = $donationQuery->getResult();
+
+        // Extraction des années côté PHP (plus fiable que les fonctions SQL)
+        $years = [];
+
+        // Traitement des budgets
+        foreach ($budgetResults as $result) {
+            $date = $result['createdAt'];
+            if ($date instanceof \DateTimeInterface) {
+                $year = (int) $date->format('Y');
+                $years[] = $year;
+            }
+        }
+
+        // Traitement des donations
+        foreach ($donationResults as $result) {
+            $date = $result['dateDonation'];
+            if ($date instanceof \DateTimeInterface) {
+                $year = (int) $date->format('Y');
+                $years[] = $year;
+            }
+        }
+
+        // Suppression des doublons et tri décroissant
+        $uniqueYears = array_unique($years);
+        rsort($uniqueYears);
+
+        // Si aucune année trouvée, retourner l'année courante
+        return !empty($uniqueYears) ? $uniqueYears : [(int) date('Y')];
+    }
 }
