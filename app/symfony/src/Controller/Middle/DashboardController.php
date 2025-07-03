@@ -25,15 +25,20 @@ final class DashboardController extends AbstractController
         }
 
         // Récupération des données pour les stats cards (3 cartes seulement)
-        // Toutes les données sont automatiquement filtrées par l'entité de l'utilisateur connecté
         $activeUsersData = $dashboardManager->getActiveUsersWithGenderData($currentUser);
         $currentMonthBudgetData = $dashboardManager->getCurrentMonthBudgetData($currentUser);
         $currentMonthDonationData = $dashboardManager->getCurrentMonthDonationData($currentUser);
+
+        // Récupération des données pour les graphiques
+        $growthChartData = $dashboardManager->getGrowthChartData($currentUser);
+        $analyticsChartData = $dashboardManager->getAnalyticsChartData($currentUser);
 
         return $this->render('middle/dashboard/dashboard.html.twig', [
             'activeUsersData' => $activeUsersData,
             'currentMonthBudgetData' => $currentMonthBudgetData,
             'currentMonthDonationData' => $currentMonthDonationData,
+            'growthChartData' => $growthChartData,
+            'analyticsChartData' => $analyticsChartData,
         ]);
     }
 }

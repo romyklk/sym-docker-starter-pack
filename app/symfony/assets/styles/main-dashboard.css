@@ -463,9 +463,10 @@
 /* Donut Chart Styles */
 .entity__dashboard-donut-container {
 	position: relative;
-	width: 200px;
-	height: 200px;
-	margin: 0 auto 1.5rem;
+	width: 240px;
+	height: 240px;
+	margin: 0 auto 2rem;
+	padding: 1rem;
 }
 
 .entity__dashboard-donut-center {
@@ -474,30 +475,35 @@
 	left: 50%;
 	transform: translate(-50%, -50%);
 	text-align: center;
+	z-index: 10;
 }
 
 .entity__dashboard-donut-label {
 	font-size: 0.875rem;
 	color: var(--text-muted);
-	margin-bottom: 0;
+	margin-bottom: 0.25rem;
+	font-weight: 500;
 }
 
 .entity__dashboard-donut-value {
-	font-size: 1.5rem;
+	font-size: 1.75rem;
 	font-weight: 700;
 	margin: 0;
-	color: var(--primary);
+	color: var(--text-dark);
+	line-height: 1.2;
 }
 
 .entity__dashboard-chart-legend {
 	display: flex;
 	justify-content: center;
-	gap: 1.5rem;
+	gap: 2rem;
+	margin-top: 1rem;
 }
 
 .entity__dashboard-legend-item {
 	display: flex;
 	align-items: center;
+	gap: 0.5rem;
 }
 
 .entity__dashboard-legend-color {
