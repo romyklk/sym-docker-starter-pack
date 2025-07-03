@@ -169,7 +169,7 @@ app:
         departement: "Département"
         fonction: "Fonction"
         note: "Activation du compte"
-        note_message: "Dans un souci de sécurité et de confidentialité, votre compte sera activé uniquement après validation par l'administrateur de votre église."
+        note_message: "Dans un souci de sécurité, votre compte sera activé uniquement après validation par l'administrateur de votre église."
         note_rappel: "Vous serez informé(e) dès que votre compte sera activé et prêt à être utilisé."
         note_guide: "Si votre compte n'est pas activé dans les 24 heures, veuillez contacter le responsable de votre département ou l'administration de votre église."
 
@@ -177,7 +177,7 @@ app:
         subject: "Votre compte a été crée !"
         article: "L'église"
         message: "vous a créé un compte"
-        message_end: " notre plateforme dédiée à la gestion d’églises. Vous pouvez accéder à votre espace membre à l’aide de vos identifiants ci-dessous :"
+        message_end: " notre plateforme dédiée à la gestion d’églises."
         login: "Je me connecte"
         security_note: "Note de sécurité"
         security_message: "Par mesure de sécurité, il est recommandé de modifier ce mot de passe dès votre première connexion depuis votre espace membre."

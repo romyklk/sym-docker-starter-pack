@@ -133,20 +133,22 @@ app:
         departement: "Service"
         fonction: "Fonction"
         note: "Account activation"
-        bote_message: "For security and confidentiality reasons, your account will only be activated after validation by your church's administrator."
+        bote_message: "For security reasons, your account will only be activated after validation by your church's administrator."
         note_rappel: "You will be notified as soon as your account is activated and ready to be used."
         note_guide: "If your account is not activated within 24 hours, please contact the head of your department or your church administration."
 
     registration_count_user_manual:
         subject: "Your account has been created!"
         article: "The church"
-        message: "has created a ChurchManager account for you, our platform dedicated to church management. You can access your member area using your login details below:"
-        login: "I log in"
-        security_note: "Note security"
-        security_message: "For security reasons, it is recommended that you change this password upon your first login from your member area."
-        priority: "The confidentiality and security of your data are our top priority. Please make sure to never share your password."
+        message: "has created an account for you on"
+        message_end: "our platform dedicated to church management."
+        login: "Log in"
+        security_note: "Security Notice"
+        security_message: "For security reasons, it is recommended to change this password upon your first login from your member area."
+        priority: "The confidentiality and security of your data are our top priority. Never share your password."
         user_name: "Your username"
-        password: "Your password"
+        password: "Temporary password"
+
 
     new_acount_organization:
         title: "Account Opening"
