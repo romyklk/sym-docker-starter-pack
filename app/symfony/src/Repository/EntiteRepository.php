@@ -249,4 +249,93 @@ class EntiteRepository extends ServiceEntityRepository
 
         return (float) ($result['totalDonations'] ?? 0);
     }
+
+    /**
+     * Optimisation: Calcule tous les budgets mensuels d'une entité en une seule requête groupée.
+     * Remplace 7+ requêtes individuelles par 1 seule requête optimisée.
+     * 
+     * @return array<int, float> Index = mois (1-12), Valeur = montant total
+     */
+    public function calculateMonthlyBudgetDataBatch(Entite $entite, int $year, int $maxMonth): array
+    {
+        $startDate = new \DateTimeImmutable("{$year}-01-01");
+        $endDate = new \DateTimeImmutable("{$year}-{$maxMonth}-31 23:59:59");
+
+        $qb = $this->getEntityManager()->createQueryBuilder();
+
+        // Récupération de tous les budgets de l'année (plus simple et compatible)
+        $budgets = $qb->select('b.amount, b.createdAt')
+            ->from(Budget::class, 'b')
+            ->join('b.entity', 'e')
+            ->where('e = :entite')
+            ->andWhere('b.createdAt >= :startDate')
+            ->andWhere('b.createdAt <= :endDate')
+            ->setParameter('entite', $entite)
+            ->setParameter('startDate', $startDate)
+            ->setParameter('endDate', $endDate)
+            ->getQuery()
+            ->getResult();
+
+        // Groupement par mois côté PHP
+        $monthlyData = array_fill(1, $maxMonth, 0.0);
+
+        foreach ($budgets as $budget) {
+            $createdAt = $budget['createdAt'];
+            if ($createdAt instanceof \DateTimeImmutable) {
+                $month = (int) $createdAt->format('n'); // n = mois sans zéro initial (1-12)
+                $amount = (float) $budget['amount'];
+
+                if ($month >= 1 && $month <= $maxMonth) {
+                    $monthlyData[$month] += $amount;
+                }
+            }
+        }
+
+        return array_values($monthlyData); // Retourner array indexé à partir de 0
+    }
+
+    /**
+     * Optimisation: Calcule toutes les donations mensuelles d'une entité en une seule requête groupée.
+     * Remplace 7+ requêtes individuelles par 1 seule requête optimisée.
+     * 
+     * @return array<int, float> Index = mois (1-12), Valeur = montant total
+     */
+    public function calculateMonthlyDonationDataBatch(Entite $entite, int $year, int $maxMonth): array
+    {
+        $startDate = new \DateTimeImmutable("{$year}-01-01");
+        $endDate = new \DateTimeImmutable("{$year}-{$maxMonth}-31 23:59:59");
+
+        $qb = $this->getEntityManager()->createQueryBuilder();
+
+        // Récupération de toutes les donations de l'année (plus simple et compatible)
+        $donations = $qb->select('d.amount, d.dateDonation')
+            ->from(Donation::class, 'd')
+            ->join('d.worship', 'w')
+            ->join('w.entity', 'e')
+            ->where('e = :entite')
+            ->andWhere('d.dateDonation >= :startDate')
+            ->andWhere('d.dateDonation <= :endDate')
+            ->setParameter('entite', $entite)
+            ->setParameter('startDate', $startDate)
+            ->setParameter('endDate', $endDate)
+            ->getQuery()
+            ->getResult();
+
+        // Groupement par mois côté PHP
+        $monthlyData = array_fill(1, $maxMonth, 0.0);
+
+        foreach ($donations as $donation) {
+            $dateDonation = $donation['dateDonation'];
+            if ($dateDonation instanceof \DateTimeImmutable) {
+                $month = (int) $dateDonation->format('n'); // n = mois sans zéro initial (1-12)
+                $amount = (float) $donation['amount'];
+
+                if ($month >= 1 && $month <= $maxMonth) {
+                    $monthlyData[$month] += $amount;
+                }
+            }
+        }
+
+        return array_values($monthlyData); // Retourner array indexé à partir de 0
+    }
 }

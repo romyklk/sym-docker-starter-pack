@@ -1,15 +1,10 @@
+<!-- Section des graphiques du dashboard optimisée -->
 <section class="entity__dashboard-charts" id="statistics" {{ stimulus_controller('dashboard', { growthData:
     growthChartData, analyticsData: analyticsChartData }) }}>
 
-    {# Debug temporaire - à supprimer #}
-    <div style="display: none;">
-        Growth data: {{ growthChartData|json_encode }}
-        Analytics data: {{ analyticsChartData|json_encode }}
-    </div>
-
     <div class="row">
 
-        <!-- Growth Chart - Approche épurée -->
+        <!-- Growth Chart - Graphique de croissance -->
         <div class="col-md-8">
             <div class="entity__dashboard-chart-card">
                 <div class="entity__dashboard-chart-header">
@@ -43,13 +38,7 @@
                 <div class="entity__dashboard-chart-body">
                     <div class="entity__dashboard-donut-container">
                         <canvas id="analyticsChart" data-dashboard-target="analyticsChart"></canvas>
-                        <div class="entity__dashboard-donut-center">
-                            <p class="entity__dashboard-donut-label">Total</p>
-                            <h3 class="entity__dashboard-donut-value">
-                                {{ (analyticsChartData.data|reduce((carry, value) => carry + value, 0))|number_format(0,
-                                ',', ' ') }} €
-                            </h3>
-                        </div>
+                        <!-- Total supprimé - Montant et % affichés au survol -->
                     </div>
                     <div class="entity__dashboard-chart-legend">
                         <div class="entity__dashboard-legend-item">
@@ -66,4 +55,5 @@
         </div>
 
     </div>
+
 </section>

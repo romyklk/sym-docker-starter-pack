@@ -25,10 +25,6 @@ export default class extends Controller {
      * Initialise tous les graphiques
      */
     initializeCharts() {
-        console.log('=== INITIALISATION DES GRAPHIQUES ===')
-        console.log('Growth data:', this.growthDataValue)
-        console.log('Analytics data:', this.analyticsDataValue)
-
         if (this.hasGrowthChartTarget) {
             this.initializeGrowthChart()
         }
@@ -126,6 +122,9 @@ export default class extends Controller {
             return
         }
 
+        // Calcul du total pour les pourcentages
+        const total = analyticsData.data.reduce((sum, value) => sum + value, 0)
+
         this.analyticsChart = new Chart(ctx, {
             type: 'doughnut',
             data: {
@@ -142,6 +141,25 @@ export default class extends Controller {
                 plugins: {
                     legend: {
                         display: false
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function (context) {
+                                const label = context.label || ''
+                                const value = context.parsed
+                                const percentage = total > 0 ? ((value / total) * 100).toFixed(1) : 0
+
+                                // Format du montant avec espaces comme séparateurs de milliers
+                                const formattedValue = new Intl.NumberFormat('fr-FR', {
+                                    style: 'currency',
+                                    currency: 'EUR',
+                                    minimumFractionDigits: 0,
+                                    maximumFractionDigits: 0
+                                }).format(value)
+
+                                return `${label}: ${formattedValue} (${percentage}%)`
+                            }
+                        }
                     }
                 }
             }
