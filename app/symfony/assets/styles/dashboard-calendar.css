@@ -1,12 +1,9 @@
 /* Dashboard Calendar Styles */
 
-/* Styles pour les événements du calendrier - masqués car on utilise le fond indigo */
 .calendar-event {
     display: none;
-    /* Les événements sont maintenant représentés par le fond indigo */
 }
 
-/* Popover natif pour afficher les événements - Design épuré et professionnel */
 #eventsPopover {
     background: #ffffff;
     border: 1px solid #e5e7eb;
@@ -183,7 +180,6 @@
     font-size: 14px;
 }
 
-/* Amélioration du header du calendrier */
 .entity__dashboard-chart-header {
     display: flex;
     align-items: center;
@@ -196,7 +192,6 @@
     flex-shrink: 0;
 }
 
-/* Styles pour les jours avec événements */
 .entity__dashboard-calendar-day {
     position: relative;
     min-height: 32px;
@@ -228,7 +223,6 @@
     box-shadow: 0 0 0 2px rgba(var(--primary-rgb), 0.2);
 }
 
-/* Fond indigo pour les jours avec événements */
 .entity__dashboard-calendar-day.has-events {
     background: linear-gradient(135deg, #6366f1, #4f46e5);
     color: white;
@@ -268,7 +262,6 @@
 
 .events-container {
     display: none;
-    /* Masqué car on utilise le fond indigo pour indiquer les événements */
 }
 
 .entity__dashboard-calendar-day.empty {
@@ -348,7 +341,6 @@
     }
 }
 
-/* Animation d'apparition des événements */
 @keyframes eventAppear {
     0% {
         opacity: 0;
@@ -365,7 +357,6 @@
     animation: eventAppear 0.3s ease;
 }
 
-/* Amélioration de la navigation du calendrier */
 .entity__dashboard-calendar-nav-btn {
     transition: all 0.2s ease;
 }
@@ -376,7 +367,6 @@
     transform: scale(1.1);
 }
 
-/* Tooltip pour les événements (optionnel) */
 .calendar-event[title]:hover::after {
     content: attr(title);
     position: absolute;

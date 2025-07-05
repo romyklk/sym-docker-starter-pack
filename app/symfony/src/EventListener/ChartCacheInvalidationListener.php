@@ -7,6 +7,7 @@ use App\Entity\Donation;
 use Doctrine\Bundle\DoctrineBundle\Attribute\AsEntityListener;
 use Doctrine\ORM\Events;
 use Doctrine\Persistence\Event\LifecycleEventArgs;
+use Doctrine\Persistence\ObjectManager;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
 
 /**
@@ -28,6 +29,10 @@ class ChartCacheInvalidationListener
 
     /**
      * Invalide le cache des graphiques pour l'entité concernée.
+     *
+     * @template TObjectManager of ObjectManager
+     *
+     * @param LifecycleEventArgs<TObjectManager> $event
      */
     public function invalidateChartCache(object $entity, LifecycleEventArgs $event): void
     {

@@ -108,4 +108,51 @@ class WorshipRepository extends ServiceEntityRepository
             ->getQuery()
             ->getSingleScalarResult();
     }
+
+    /**
+     * Récupère les prochains cultes pour une entité (limités à un nombre spécifié).
+     *
+     * @param Entite $entite L'entité concernée
+     * @param int    $limit  Le nombre maximum de cultes à récupérer
+     *
+     * @return array<int, Worship> Les prochains cultes
+     */
+    public function findUpcomingWorships(Entite $entite, int $limit = 3): array
+    {
+        return $this->createQueryBuilder('w')
+            ->where('w.entity = :entite')
+            ->andWhere('w.startDate >= :now')
+            ->setParameter('entite', $entite)
+            ->setParameter('now', new \DateTime())
+            ->orderBy('w.startDate', 'ASC')
+            ->setMaxResults($limit)
+            ->getQuery()
+            ->getResult();
+    }
+
+    /**
+     * Récupère les cultes pour un mois spécifique.
+     *
+     * @param Entite $entite L'entité concernée
+     * @param int    $year   L'année
+     * @param int    $month  Le mois (1-12)
+     *
+     * @return array<int, Worship> Les cultes du mois
+     */
+    public function findWorshipsForMonth(Entite $entite, int $year, int $month): array
+    {
+        $startDate = new \DateTime("$year-$month-01");
+        $endDate = clone $startDate;
+        $endDate->modify('last day of this month');
+
+        return $this->createQueryBuilder('w')
+            ->where('w.entity = :entite')
+            ->andWhere('w.startDate >= :startDate')
+            ->andWhere('w.startDate <= :endDate')
+            ->setParameter('entite', $entite)
+            ->setParameter('startDate', $startDate)
+            ->setParameter('endDate', $endDate)
+            ->getQuery()
+            ->getResult();
+    }
 }

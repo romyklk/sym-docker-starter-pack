@@ -43,7 +43,7 @@ final class DashboardController extends AbstractController
             'growthChartData' => $growthChartData,
             'analyticsChartData' => $analyticsChartData,
             'availableYears' => $availableYears,
-            'currentYear' => $defaultYear, 
+            'currentYear' => $defaultYear,
         ]);
     }
 }

@@ -394,9 +394,9 @@
 .entity__dashboard-chart-card {
 	background-color: var(--white);
 	border-radius: var(--radius-lg);
-	padding: 1.5rem;
+	padding: .5rem;
 	color: var(--text-dark);
-	margin-bottom: 1.5rem;
+	margin-bottom: .5rem;
 	height: 100%;
 	box-shadow: var(--card-shadow);
 	border: 1px solid var(--border-light);

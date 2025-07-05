@@ -34,7 +34,8 @@ class DashboardChartDataProvider implements ChartDataProviderInterface
     public function __construct(
         private readonly EntiteRepository $entiteRepository,
         private readonly CacheInterface $cache,
-    ) {}
+    ) {
+    }
 
     public function getMonthlyBudgetData(User $user): array
     {
@@ -171,7 +172,7 @@ class DashboardChartDataProvider implements ChartDataProviderInterface
     /**
      * Récupère les données des graphiques pour une année spécifique.
      *
-     * @return array{budget: array, donation: array, analytics: array}
+     * @return array{budget: array{labels: array<string>, data: array<float>}, donation: array{labels: array<string>, data: array<float>}, analytics: array{labels: array<string>, data: array<float>, colors: array<string>}}
      */
     public function getDataForYear(User $user, int $year): array
     {

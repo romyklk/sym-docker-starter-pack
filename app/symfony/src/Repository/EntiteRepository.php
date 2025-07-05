@@ -285,7 +285,8 @@ class EntiteRepository extends ServiceEntityRepository
                 $month = (int) $createdAt->format('n'); // n = mois sans zéro initial (1-12)
                 $amount = (float) $budget['amount'];
 
-                if ($month >= 1 && $month <= $maxMonth) {
+                // $month est déjà forcé en int et format('n') retourne toujours >= 1, donc pas besoin de vérifier $month >= 1
+                if ($month <= $maxMonth) {
                     $monthlyData[$month] += $amount;
                 }
             }
@@ -330,7 +331,7 @@ class EntiteRepository extends ServiceEntityRepository
                 $month = (int) $dateDonation->format('n'); // n = mois sans zéro initial (1-12)
                 $amount = (float) $donation['amount'];
 
-                if ($month >= 1 && $month <= $maxMonth) {
+                if ($month <= $maxMonth) {
                     $monthlyData[$month] += $amount;
                 }
             }
