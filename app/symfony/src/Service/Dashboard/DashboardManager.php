@@ -98,6 +98,7 @@ class DashboardManager
                 ];
             }
         }
+
         return [
             'success' => true,
             'worships' => $worships,
