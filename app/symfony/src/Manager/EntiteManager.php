@@ -9,7 +9,8 @@ class EntiteManager
 {
     public function __construct(
         private readonly EntiteRepository $entiteRepository,
-    ) {}
+    ) {
+    }
 
     /**
      * Récupère les données de budget pour une entité
@@ -212,8 +213,8 @@ class EntiteManager
 
         $currentMonth = (int) date('n');
         $currentYear = (int) date('Y');
-        $previousMonth = $currentMonth === 1 ? 12 : $currentMonth - 1;
-        $previousYear = $currentMonth === 1 ? $currentYear - 1 : $currentYear;
+        $previousMonth = 1 === $currentMonth ? 12 : $currentMonth - 1;
+        $previousYear = 1 === $currentMonth ? $currentYear - 1 : $currentYear;
 
         $currentMonthBudget = $this->entiteRepository->calculateTotalBudgetForMonth($entite, $currentYear, $currentMonth);
         $previousMonthBudget = $this->entiteRepository->calculateTotalBudgetForMonth($entite, $previousYear, $previousMonth);
@@ -247,8 +248,8 @@ class EntiteManager
 
         $currentMonth = (int) date('n');
         $currentYear = (int) date('Y');
-        $previousMonth = $currentMonth === 1 ? 12 : $currentMonth - 1;
-        $previousYear = $currentMonth === 1 ? $currentYear - 1 : $currentYear;
+        $previousMonth = 1 === $currentMonth ? 12 : $currentMonth - 1;
+        $previousYear = 1 === $currentMonth ? $currentYear - 1 : $currentYear;
 
         $currentMonthDonations = $this->entiteRepository->calculateTotalDonationsForMonth($entite, $currentYear, $currentMonth);
         $previousMonthDonations = $this->entiteRepository->calculateTotalDonationsForMonth($entite, $previousYear, $previousMonth);

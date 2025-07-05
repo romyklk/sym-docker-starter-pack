@@ -2,8 +2,8 @@
 
 namespace App\Command;
 
-use App\Service\Chart\DashboardChartDataProvider;
 use App\Repository\UserRepository;
+use App\Service\Chart\DashboardChartDataProvider;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
@@ -17,7 +17,7 @@ class TestChartsCommand extends Command
 {
     public function __construct(
         private readonly DashboardChartDataProvider $chartProvider,
-        private readonly UserRepository $userRepository
+        private readonly UserRepository $userRepository,
     ) {
         parent::__construct();
     }
@@ -35,6 +35,7 @@ class TestChartsCommand extends Command
 
         if (!$user) {
             $output->writeln('<error>Aucun utilisateur trouvé avec une entité</error>');
+
             return Command::FAILURE;
         }
 
@@ -42,25 +43,25 @@ class TestChartsCommand extends Command
 
         // Test des années disponibles
         $availableYears = $this->chartProvider->getAvailableYears($user);
-        $output->writeln('Années disponibles: ' . implode(', ', $availableYears));
+        $output->writeln('Années disponibles: '.implode(', ', $availableYears));
 
         // Test des données budgets
         $budgetData = $this->chartProvider->getMonthlyBudgetData($user);
         $output->writeln('Données budget:');
-        $output->writeln('  Labels: ' . implode(', ', $budgetData['labels']));
-        $output->writeln('  Data: ' . implode(', ', $budgetData['data']));
+        $output->writeln('  Labels: '.implode(', ', $budgetData['labels']));
+        $output->writeln('  Data: '.implode(', ', $budgetData['data']));
 
         // Test des données donations
         $donationData = $this->chartProvider->getMonthlyDonationData($user);
         $output->writeln('Données donations:');
-        $output->writeln('  Labels: ' . implode(', ', $donationData['labels']));
-        $output->writeln('  Data: ' . implode(', ', $donationData['data']));
+        $output->writeln('  Labels: '.implode(', ', $donationData['labels']));
+        $output->writeln('  Data: '.implode(', ', $donationData['data']));
 
         // Test des données analytics
         $analyticsData = $this->chartProvider->getAnalyticsData($user);
         $output->writeln('Données analytics:');
-        $output->writeln('  Labels: ' . implode(', ', $analyticsData['labels']));
-        $output->writeln('  Data: ' . implode(', ', $analyticsData['data']));
+        $output->writeln('  Labels: '.implode(', ', $analyticsData['labels']));
+        $output->writeln('  Data: '.implode(', ', $analyticsData['data']));
 
         return Command::SUCCESS;
     }

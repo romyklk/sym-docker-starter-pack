@@ -2,6 +2,7 @@
 
 namespace App\Controller\Dashboard;
 
+use App\Entity\User;
 use App\Service\Chart\DashboardChartDataProvider;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -17,8 +18,9 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 class DashboardChartsController extends AbstractController
 {
     public function __construct(
-        private readonly DashboardChartDataProvider $chartDataProvider
-    ) {}
+        private readonly DashboardChartDataProvider $chartDataProvider,
+    ) {
+    }
 
     /**
      * Retourne uniquement la section des graphiques pour mise à jour Turbo Frame.
@@ -29,21 +31,21 @@ class DashboardChartsController extends AbstractController
     {
         $user = $this->getUser();
 
-        if (!$user) {
+        if (!$user instanceof User) {
             throw $this->createAccessDeniedException('User not found');
         }
 
         // Récupération des données optimisées (cache + requêtes groupées)
         $growthChartData = [
             'budget' => $this->chartDataProvider->getMonthlyBudgetData($user),
-            'donation' => $this->chartDataProvider->getMonthlyDonationData($user)
+            'donation' => $this->chartDataProvider->getMonthlyDonationData($user),
         ];
 
         $analyticsChartData = $this->chartDataProvider->getAnalyticsData($user);
 
         return $this->render('middle/dashboard/components/_charts.html.twig', [
             'growthChartData' => $growthChartData,
-            'analyticsChartData' => $analyticsChartData
+            'analyticsChartData' => $analyticsChartData,
         ]);
     }
 
@@ -55,7 +57,7 @@ class DashboardChartsController extends AbstractController
     {
         $user = $this->getUser();
 
-        if (!$user) {
+        if (!$user instanceof User) {
             throw $this->createAccessDeniedException('User not found');
         }
 
@@ -74,10 +76,10 @@ class DashboardChartsController extends AbstractController
             'data' => [
                 'growthData' => [
                     'budget' => $yearData['budget'],
-                    'donation' => $yearData['donation']
+                    'donation' => $yearData['donation'],
                 ],
-                'analyticsData' => $yearData['analytics']
-            ]
+                'analyticsData' => $yearData['analytics'],
+            ],
         ]);
     }
 }

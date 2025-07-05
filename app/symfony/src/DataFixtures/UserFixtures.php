@@ -16,6 +16,7 @@ use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;
 use Faker\Factory;
+use Faker\Generator;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 class UserFixtures extends Fixture implements DependentFixtureInterface
@@ -47,6 +48,11 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
         $manager->flush();
     }
 
+    /**
+     * @param Generator $faker
+     *
+     * @return array<User>
+     */
     private function createUsers(ObjectManager $manager, $faker): array
     {
         $password = $this->passwordHasher->hashPassword(new User(), self::PASSWORD);
@@ -55,7 +61,7 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
         // Utilisateurs spécifiques
         $specificUsers = [
             ['John', 'Light', 'john@gmail.com'],
-            ['Jane', 'Doe', 'jane@gmail.com']
+            ['Jane', 'Doe', 'jane@gmail.com'],
         ];
 
         foreach ($specificUsers as $index => [$firstName, $lastName, $email]) {
@@ -65,16 +71,20 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
         }
 
         // 77 utilisateurs générés
-        for ($i = 0; $i < 77; $i++) {
+        for ($i = 0; $i < 77; ++$i) {
             $user = $this->createUser($faker, null, null, null, null, $i);
             $manager->persist($user);
             $allUsers[] = $user;
         }
 
         $manager->flush();
+
         return $allUsers;
     }
 
+    /**
+     * @param Generator $faker
+     */
     private function createUser($faker, ?string $firstName = null, ?string $lastName = null, ?string $email = null, ?string $password = null, int $index = 0): User
     {
         $user = new User();
@@ -83,7 +93,7 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
         $user->setUsername($email ?? $faker->email());
         $user->setRole(RoleEnum::ROLE_USER);
         $user->setGender($faker->randomElement([GenderEnum::MAN, GenderEnum::WOMAN]));
-        $user->setEnabled($firstName ? true : (bool)rand(0, 1));
+        $user->setEnabled($firstName ? true : (bool) rand(0, 1));
         $user->setEmail($email ?? $faker->email());
         $user->setPassword($password ?? $this->passwordHasher->hashPassword($user, self::PASSWORD));
         $user->setAddress($faker->address());
@@ -97,6 +107,12 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
         return $user;
     }
 
+    /**
+     * @param Generator   $faker
+     * @param array<User> $allUsers
+     *
+     * @return array<Worship>
+     */
     private function createWorships(ObjectManager $manager, $faker, array $allUsers): array
     {
         $allWorships = [];
@@ -104,7 +120,9 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
 
         foreach ($entities as $entity) {
             $entityUsers = array_filter($allUsers, fn($user) => $user->getEntite() === $entity);
-            if (empty($entityUsers)) continue;
+            if (empty($entityUsers)) {
+                continue;
+            }
 
             // Créer des cultes sur 12 mois jusqu'à fin juillet 2025
             $startDate = new \DateTimeImmutable('-12 months');
@@ -112,9 +130,11 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
             $endDate = new \DateTimeImmutable('2025-07-31');
 
             while ($currentDate <= $endDate) {
-                for ($i = 0; $i < $faker->numberBetween(2, 4); $i++) {
+                for ($i = 0; $i < $faker->numberBetween(2, 4); ++$i) {
                     $worship = $this->createSingleWorship($faker, $currentDate, $entityUsers, $entity, $i);
-                    if ($worship->getStartDate() > $endDate) break;
+                    if ($worship->getStartDate() > $endDate) {
+                        break;
+                    }
 
                     $manager->persist($worship);
                     $allWorships[] = $worship;
@@ -124,9 +144,15 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
         }
 
         $manager->flush();
+
         return $allWorships;
     }
 
+    /**
+     * @param Generator   $faker
+     * @param array<User> $entityUsers
+     * @param Entite      $entity
+     */
     private function createSingleWorship($faker, \DateTimeImmutable $baseDate, array $entityUsers, $entity, int $offset): Worship
     {
         $worship = new Worship();
@@ -150,6 +176,11 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
         return $worship;
     }
 
+    /**
+     * @param Generator      $faker
+     * @param array<User>    $allUsers
+     * @param array<Worship> $allWorships
+     */
     private function createBudgetsAndDonations(ObjectManager $manager, $faker, array $allUsers, array $allWorships): void
     {
         // Budgets historiques + mois courant
@@ -165,6 +196,10 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
         $manager->flush();
     }
 
+    /**
+     * @param Generator   $faker
+     * @param array<User> $allUsers
+     */
     private function createBudgetsForPeriod(ObjectManager $manager, $faker, array $allUsers, string $start, string $end, bool $isCurrentMonth): void
     {
         $entities = $manager->getRepository(Entite::class)->findAll();
@@ -172,16 +207,24 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
 
         foreach ($entities as $entity) {
             $entityUsers = array_filter($allUsers, fn($user) => $user->getEntite() === $entity);
-            if (empty($entityUsers)) continue;
+            if (empty($entityUsers)) {
+                continue;
+            }
 
             $count = $isCurrentMonth ? 10 : $faker->numberBetween(1, 10);
-            for ($i = 0; $i < $count; $i++) {
+            for ($i = 0; $i < $count; ++$i) {
                 $budget = $this->createSingleBudget($faker, $entity, $entityUsers, $categories, $isCurrentMonth);
                 $manager->persist($budget);
             }
         }
     }
 
+    /**
+     * @param Generator               $faker
+     * @param Entite                  $entity
+     * @param array<User>             $entityUsers
+     * @param array<CategoryFonction> $categories
+     */
     private function createSingleBudget($faker, $entity, array $entityUsers, array $categories, bool $isCurrentMonth): Budget
     {
         $budget = new Budget();
@@ -211,13 +254,19 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
         return $budget;
     }
 
+    /**
+     * @param Generator      $faker
+     * @param array<Worship> $allWorships
+     */
     private function createDonationsForWorships(ObjectManager $manager, $faker, array $allWorships, bool $currentMonthOnly): void
     {
         $typeDonations = $manager->getRepository(TypeDonation::class)->findAll();
-        if (empty($typeDonations)) return;
+        if (empty($typeDonations)) {
+            return;
+        }
 
         $worshipsToUse = $currentMonthOnly
-            ? array_filter($allWorships, fn($w) => $w->getStartDate()?->format('Y-m') === '2025-07')
+            ? array_filter($allWorships, fn($w) => '2025-07' === $w->getStartDate()?->format('Y-m'))
             : $allWorships;
 
         if (empty($worshipsToUse) && $currentMonthOnly) {
@@ -226,7 +275,7 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
 
         foreach ($worshipsToUse as $worship) {
             $count = $currentMonthOnly ? $faker->numberBetween(1, 3) : $faker->numberBetween(2, 30);
-            for ($i = 0; $i < $count; $i++) {
+            for ($i = 0; $i < $count; ++$i) {
                 $donation = $this->createSingleDonation($faker, $worship, $typeDonations, $currentMonthOnly);
                 $manager->persist($donation);
             }
@@ -234,7 +283,7 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
 
         // Donations supplémentaires pour le mois courant
         if ($currentMonthOnly) {
-            for ($i = 0; $i < 10; $i++) {
+            for ($i = 0; $i < 10; ++$i) {
                 $worship = $faker->randomElement($worshipsToUse);
                 $donation = $this->createSingleDonation($faker, $worship, $typeDonations, true);
                 $manager->persist($donation);
@@ -242,26 +291,34 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
         }
     }
 
+    /**
+     * @param Generator      $faker
+     * @param array<Worship> $allWorships
+     */
     private function createJuly2025Donations(ObjectManager $manager, $faker, array $allWorships): void
     {
         $typeDonations = $manager->getRepository(TypeDonation::class)->findAll();
-        if (empty($typeDonations)) return;
+        if (empty($typeDonations)) {
+            return;
+        }
 
         // Filtrer les cultes de juillet 2025
         $july2025Worships = array_filter($allWorships, function ($worship) {
             $worshipDate = $worship->getStartDate();
-            return $worshipDate && $worshipDate->format('Y-m') === '2025-07';
+
+            return $worshipDate && '2025-07' === $worshipDate->format('Y-m');
         });
 
         if (empty($july2025Worships)) {
             echo "⚠️  Aucun culte trouvé pour juillet 2025\n";
+
             return;
         }
 
-        echo "✅ Trouvé " . count($july2025Worships) . " cultes pour juillet 2025\n";
+        echo '✅ Trouvé ' . count($july2025Worships) . " cultes pour juillet 2025\n";
 
         // Créer 50 donations pour juillet 2025 avec des dates explicites
-        for ($i = 0; $i < 50; $i++) {
+        for ($i = 0; $i < 50; ++$i) {
             $worship = $faker->randomElement($july2025Worships);
             $donation = $this->createSingleDonation($faker, $worship, $typeDonations, true);
 
@@ -278,6 +335,10 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
         echo "✅ Création de 50 donations pour juillet 2025\n";
     }
 
+    /**
+     * @param Generator           $faker
+     * @param array<TypeDonation> $typeDonations
+     */
     private function createSingleDonation($faker, Worship $worship, array $typeDonations, bool $isCurrentMonth): Donation
     {
         $donation = new Donation();
@@ -301,9 +362,13 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
         return $donation;
     }
 
+    /**
+     * @param Generator $faker
+     */
     private function getDonationName($faker, string $typeName, Worship $worship, bool $isCurrentMonth): string
     {
         $suffix = $isCurrentMonth ? ' - Juillet 2025' : '';
+
         return match ($typeName) {
             'Dîme' => 'Dîme du ' . ($worship->getStartDate()?->format('d/m/Y') ?? 'dimanche') . $suffix,
             'Offrande' => 'Offrande ' . $faker->randomElement(['du matin', 'du soir', 'spéciale']) . $suffix,
@@ -314,9 +379,13 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
         };
     }
 
+    /**
+     * @param Generator $faker
+     */
     private function getDonationAmount($faker, string $typeName, bool $isCurrentMonth): float
     {
         $multiplier = $isCurrentMonth ? 1.5 : 1;
+
         return match ($typeName) {
             'Dîme' => $faker->randomFloat(2, 20 * $multiplier, 500 * $multiplier),
             'Offrande' => $faker->randomFloat(2, 5 * $multiplier, 200 * $multiplier),
@@ -326,6 +395,7 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
             default => $faker->randomFloat(2, 10 * $multiplier, 200 * $multiplier),
         };
     }
+
     public function getDependencies(): array
     {
         return [

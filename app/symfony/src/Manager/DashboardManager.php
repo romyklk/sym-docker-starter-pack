@@ -67,7 +67,7 @@ class DashboardManager
     /**
      * Récupère les données pour le graphique de croissance (budgets et donations).
      *
-     * @return array{budget: array, donation: array}
+     * @return array{budget: array{labels: array<string>, data: array<float>}, donation: array{labels: array<string>, data: array<float>}}
      */
     public function getGrowthChartData(User $user): array
     {

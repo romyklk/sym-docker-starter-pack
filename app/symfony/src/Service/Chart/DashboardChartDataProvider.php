@@ -28,17 +28,14 @@ class DashboardChartDataProvider implements ChartDataProviderInterface
         'Sep',
         'Oct',
         'Nov',
-        'Déc'
+        'Déc',
     ];
 
     public function __construct(
         private readonly EntiteRepository $entiteRepository,
-        private readonly CacheInterface $cache
+        private readonly CacheInterface $cache,
     ) {}
 
-    /**
-     * {@inheritDoc}
-     */
     public function getMonthlyBudgetData(User $user): array
     {
         $entite = $user->getEntite();
@@ -72,14 +69,11 @@ class DashboardChartDataProvider implements ChartDataProviderInterface
 
             return [
                 'labels' => $labels,
-                'data' => $data
+                'data' => $data,
             ];
         });
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public function getMonthlyDonationData(User $user): array
     {
         $entite = $user->getEntite();
@@ -113,14 +107,11 @@ class DashboardChartDataProvider implements ChartDataProviderInterface
 
             return [
                 'labels' => $labels,
-                'data' => $data
+                'data' => $data,
             ];
         });
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public function getAnalyticsData(User $user): array
     {
         $entite = $user->getEntite();
@@ -128,7 +119,7 @@ class DashboardChartDataProvider implements ChartDataProviderInterface
             return [
                 'labels' => ['Budgets', 'Donations'],
                 'data' => [0, 0],
-                'colors' => ['#9e6de0', '#fec400']
+                'colors' => ['#9e6de0', '#fec400'],
             ];
         }
 
@@ -150,7 +141,7 @@ class DashboardChartDataProvider implements ChartDataProviderInterface
             return [
                 'labels' => ['Budgets', 'Donations'],
                 'data' => [$totalBudget, $totalDonations],
-                'colors' => ['#9e6de0', '#fec400']
+                'colors' => ['#9e6de0', '#fec400'],
             ];
         });
     }
@@ -158,7 +149,6 @@ class DashboardChartDataProvider implements ChartDataProviderInterface
     /**
      * Récupère les années disponibles dans la base de données pour une entité.
      *
-     * @param User $user
      * @return array<int> Liste des années disponibles triées par ordre décroissant
      */
     public function getAvailableYears(User $user): array
@@ -181,9 +171,7 @@ class DashboardChartDataProvider implements ChartDataProviderInterface
     /**
      * Récupère les données des graphiques pour une année spécifique.
      *
-     * @param User $user
-     * @param int $year
-     * @return array{budget: array, donation: array, analytics: array}
+     * @return array{budget: array{labels: array<string>, data: array<float>}, donation: array{labels: array<string>, data: array<float>}, analytics: array{labels: array<string>, data: array<float>, colors: array<string>}}
      */
     public function getDataForYear(User $user, int $year): array
     {
@@ -195,8 +183,8 @@ class DashboardChartDataProvider implements ChartDataProviderInterface
                 'analytics' => [
                     'labels' => ['Budgets', 'Donations'],
                     'data' => [0, 0],
-                    'colors' => ['#9e6de0', '#fec400']
-                ]
+                    'colors' => ['#9e6de0', '#fec400'],
+                ],
             ];
         }
 
@@ -226,17 +214,17 @@ class DashboardChartDataProvider implements ChartDataProviderInterface
             return [
                 'budget' => [
                     'labels' => $labels,
-                    'data' => $budgetData
+                    'data' => $budgetData,
                 ],
                 'donation' => [
                     'labels' => $labels,
-                    'data' => $donationData
+                    'data' => $donationData,
                 ],
                 'analytics' => [
                     'labels' => ['Budgets', 'Donations'],
                     'data' => [$totalBudget, $totalDonations],
-                    'colors' => ['#9e6de0', '#fec400']
-                ]
+                    'colors' => ['#9e6de0', '#fec400'],
+                ],
             ];
         });
     }
@@ -276,14 +264,13 @@ class DashboardChartDataProvider implements ChartDataProviderInterface
 
         return [
             'labels' => array_slice(self::MONTH_LABELS, 0, $currentMonth),
-            'data' => array_fill(0, $currentMonth, 0.0)
+            'data' => array_fill(0, $currentMonth, 0.0),
         ];
     }
 
     /**
      * Retourne des données vides pour une année donnée.
      *
-     * @param int $year
      * @return array{labels: array<string>, data: array<float>}
      */
     private function getEmptyYearData(int $year): array
@@ -297,7 +284,7 @@ class DashboardChartDataProvider implements ChartDataProviderInterface
 
         return [
             'labels' => array_slice(self::MONTH_LABELS, 0, $maxMonth),
-            'data' => array_fill(0, $maxMonth, 0.0)
+            'data' => array_fill(0, $maxMonth, 0.0),
         ];
     }
 }

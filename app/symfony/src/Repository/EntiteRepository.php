@@ -35,7 +35,7 @@ class EntiteRepository extends ServiceEntityRepository
         $result = $qb->select('SUM(b.amount) as totalBudget')
             ->from(Budget::class, 'b')
             ->join('b.entity', self::ALIAS)
-            ->where(self::ALIAS . ' = :entite')
+            ->where(self::ALIAS.' = :entite')
             ->andWhere('b.createdAt >= :startDate')
             ->andWhere('b.createdAt <= :endDate')
             ->setParameter('entite', $entite)
@@ -61,7 +61,7 @@ class EntiteRepository extends ServiceEntityRepository
             ->from(Donation::class, 'd')
             ->join('d.worship', 'w')
             ->join('w.entity', self::ALIAS)
-            ->where(self::ALIAS . ' = :entite')
+            ->where(self::ALIAS.' = :entite')
             ->andWhere('d.dateDonation >= :startDate')
             ->andWhere('d.dateDonation <= :endDate')
             ->setParameter('entite', $entite)
@@ -209,7 +209,7 @@ class EntiteRepository extends ServiceEntityRepository
         $result = $qb->select('SUM(b.amount) as totalBudget')
             ->from(Budget::class, 'b')
             ->join('b.entity', self::ALIAS)
-            ->where(self::ALIAS . ' = :entite')
+            ->where(self::ALIAS.' = :entite')
             ->andWhere('b.createdAt >= :startDate')
             ->andWhere('b.createdAt <= :endDate')
             ->setParameter('entite', $entite)
@@ -237,7 +237,7 @@ class EntiteRepository extends ServiceEntityRepository
             ->from(Donation::class, 'd')
             ->join('d.worship', 'w')
             ->join('w.entity', self::ALIAS)
-            ->where(self::ALIAS . ' = :entite')
+            ->where(self::ALIAS.' = :entite')
             ->andWhere('d.dateDonation >= :startDate')
             ->andWhere('d.dateDonation <= :endDate')
             ->andWhere('d.amount IS NOT NULL')
@@ -253,7 +253,7 @@ class EntiteRepository extends ServiceEntityRepository
     /**
      * Optimisation: Calcule tous les budgets mensuels d'une entité en une seule requête groupée.
      * Remplace 7+ requêtes individuelles par 1 seule requête optimisée.
-     * 
+     *
      * @return array<int, float> Index = mois (1-12), Valeur = montant total
      */
     public function calculateMonthlyBudgetDataBatch(Entite $entite, int $year, int $maxMonth): array
@@ -285,7 +285,7 @@ class EntiteRepository extends ServiceEntityRepository
                 $month = (int) $createdAt->format('n'); // n = mois sans zéro initial (1-12)
                 $amount = (float) $budget['amount'];
 
-                if ($month >= 1 && $month <= $maxMonth) {
+                if ($month <= $maxMonth) {
                     $monthlyData[$month] += $amount;
                 }
             }
@@ -297,7 +297,7 @@ class EntiteRepository extends ServiceEntityRepository
     /**
      * Optimisation: Calcule toutes les donations mensuelles d'une entité en une seule requête groupée.
      * Remplace 7+ requêtes individuelles par 1 seule requête optimisée.
-     * 
+     *
      * @return array<int, float> Index = mois (1-12), Valeur = montant total
      */
     public function calculateMonthlyDonationDataBatch(Entite $entite, int $year, int $maxMonth): array
@@ -330,7 +330,7 @@ class EntiteRepository extends ServiceEntityRepository
                 $month = (int) $dateDonation->format('n'); // n = mois sans zéro initial (1-12)
                 $amount = (float) $donation['amount'];
 
-                if ($month >= 1 && $month <= $maxMonth) {
+                if ($month <= $maxMonth) {
                     $monthlyData[$month] += $amount;
                 }
             }
@@ -342,8 +342,7 @@ class EntiteRepository extends ServiceEntityRepository
     /**
      * Récupère les années disponibles pour une entité (budgets et donations confondus).
      * Optimisé avec requêtes natives pour extraire les années.
-     * 
-     * @param Entite $entite
+     *
      * @return array<int> Liste des années triées par ordre décroissant
      */
     public function getAvailableYears(Entite $entite): array
@@ -353,7 +352,7 @@ class EntiteRepository extends ServiceEntityRepository
         // Récupération des années des budgets avec requête native optimisée
         $budgetQuery = $entityManager->createQuery(
             'SELECT b.createdAt 
-             FROM ' . Budget::class . ' b 
+             FROM '.Budget::class.' b 
              WHERE b.entity = :entite
              AND b.createdAt IS NOT NULL'
         );
@@ -363,7 +362,7 @@ class EntiteRepository extends ServiceEntityRepository
         // Récupération des années des donations avec requête native optimisée
         $donationQuery = $entityManager->createQuery(
             'SELECT d.dateDonation 
-             FROM ' . Donation::class . ' d 
+             FROM '.Donation::class.' d 
              JOIN d.worship w 
              WHERE w.entity = :entite
              AND d.dateDonation IS NOT NULL'

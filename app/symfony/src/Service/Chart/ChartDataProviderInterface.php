@@ -34,7 +34,6 @@ interface ChartDataProviderInterface
     /**
      * Récupère les années disponibles dans la base de données pour une entité.
      *
-     * @param User $user
      * @return array<int> Liste des années disponibles triées par ordre décroissant
      */
     public function getAvailableYears(User $user): array;
@@ -42,9 +41,7 @@ interface ChartDataProviderInterface
     /**
      * Récupère les données des graphiques pour une année spécifique.
      *
-     * @param User $user
-     * @param int $year
-     * @return array{budget: array, donation: array, analytics: array}
+     * @return array{budget: array{labels: array<string>, data: array<float>}, donation: array{labels: array<string>, data: array<float>}, analytics: array{labels: array<string>, data: array<float>, colors: array<string>}}
      */
     public function getDataForYear(User $user, int $year): array;
 }
