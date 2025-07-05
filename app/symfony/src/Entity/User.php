@@ -185,6 +185,18 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(targetEntity: EmailOperator::class, mappedBy: 'createdBy')]
     private Collection $emailOperators;
 
+    /**
+     * @var Collection<int, Contribution>
+     */
+    #[ORM\OneToMany(targetEntity: Contribution::class, mappedBy: 'createdBy')]
+    private Collection $contributions;
+
+    /**
+     * @var Collection<int, ContributionTransaction>
+     */
+    #[ORM\OneToMany(targetEntity: ContributionTransaction::class, mappedBy: 'createdBy')]
+    private Collection $contributionTransactions;
+
     public function __construct()
     {
         $this->linkRegisters = new ArrayCollection();
@@ -201,6 +213,8 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->payments = new ArrayCollection();
         $this->subscriptions = new ArrayCollection();
         $this->emailOperators = new ArrayCollection();
+        $this->contributions = new ArrayCollection();
+        $this->contributionTransactions = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -900,6 +914,66 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
             // set the owning side to null (unless already changed)
             if ($emailOperator->getCreatedBy() === $this) {
                 $emailOperator->setCreatedBy(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Contribution>
+     */
+    public function getContributions(): Collection
+    {
+        return $this->contributions;
+    }
+
+    public function addContribution(Contribution $contribution): static
+    {
+        if (!$this->contributions->contains($contribution)) {
+            $this->contributions->add($contribution);
+            $contribution->setCreatedBy($this);
+        }
+
+        return $this;
+    }
+
+    public function removeContribution(Contribution $contribution): static
+    {
+        if ($this->contributions->removeElement($contribution)) {
+            // set the owning side to null (unless already changed)
+            if ($contribution->getCreatedBy() === $this) {
+                $contribution->setCreatedBy(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, ContributionTransaction>
+     */
+    public function getContributionTransactions(): Collection
+    {
+        return $this->contributionTransactions;
+    }
+
+    public function addContributionTransaction(ContributionTransaction $contributionTransaction): static
+    {
+        if (!$this->contributionTransactions->contains($contributionTransaction)) {
+            $this->contributionTransactions->add($contributionTransaction);
+            $contributionTransaction->setCreatedBy($this);
+        }
+
+        return $this;
+    }
+
+    public function removeContributionTransaction(ContributionTransaction $contributionTransaction): static
+    {
+        if ($this->contributionTransactions->removeElement($contributionTransaction)) {
+            // set the owning side to null (unless already changed)
+            if ($contributionTransaction->getCreatedBy() === $this) {
+                $contributionTransaction->setCreatedBy(null);
             }
         }
 
