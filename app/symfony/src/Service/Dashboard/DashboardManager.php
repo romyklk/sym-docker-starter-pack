@@ -105,6 +105,7 @@ class DashboardManager
         ];
     }
 
+    
     /**
      * Récupère les événements du calendrier pour un mois donné.
      *
