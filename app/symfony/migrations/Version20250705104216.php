@@ -8,7 +8,7 @@ use Doctrine\DBAL\Schema\Schema;
 use Doctrine\Migrations\AbstractMigration;
 
 /**
- * Migration to fix OperationTypeEnum default value from CASH to cash
+ * Migration to fix OperationTypeEnum default value from CASH to cash.
  */
 final class Version20250705104216 extends AbstractMigration
 {
