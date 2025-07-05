@@ -58,8 +58,6 @@ export default class extends Controller {
         const ctx = this.growthChartTarget.getContext('2d')
         const growthData = this.growthDataValue
 
-        console.log('🔍 Données de croissance reçues:', growthData)
-
         if (!growthData || !growthData.budget || !growthData.donation) {
             console.warn('Données de croissance manquantes:', growthData)
             return
@@ -69,10 +67,6 @@ export default class extends Controller {
         const months = growthData.budget.labels || []
         const budgetData = growthData.budget.data || []
         const donationData = growthData.donation.data || []
-
-        console.log('📅 Mois disponibles:', months)
-        console.log('💰 Budget data:', budgetData)
-        console.log('🎁 Donations data:', donationData)
 
         this.growthChart = new Chart(ctx, {
             type: 'line',
@@ -154,8 +148,6 @@ export default class extends Controller {
         const ctx = this.analyticsChartTarget.getContext('2d')
         const analyticsData = this.analyticsDataValue
 
-        console.log('🍩 Données analytics reçues:', analyticsData)
-
         if (!analyticsData) {
             console.warn('Données analytics manquantes')
             return
@@ -163,9 +155,6 @@ export default class extends Controller {
 
         // Calcul du total pour les pourcentages
         const total = analyticsData.data.reduce((sum, value) => sum + value, 0)
-        console.log('📊 Total analytics:', total)
-        console.log('🏷️ Labels analytics:', analyticsData.labels)
-        console.log('📈 Data analytics:', analyticsData.data)
 
         this.analyticsChart = new Chart(ctx, {
             type: 'doughnut',
@@ -240,21 +229,14 @@ export default class extends Controller {
             const result = await response.json()
 
             if (result.success && result.data) {
-                console.log('📊 Nouvelles données reçues:', result.data)
-
                 // Mise à jour des données
                 this.growthDataValue = result.data.growthData
                 this.analyticsDataValue = result.data.analyticsData
                 this.currentYearValue = year
 
-                console.log('🔄 Données mises à jour - Growth:', this.growthDataValue)
-                console.log('🔄 Données mises à jour - Analytics:', this.analyticsDataValue)
-
                 // Réinitialisation des graphiques avec les nouvelles données
                 this.destroyCharts()
                 this.initializeCharts()
-
-                console.log(`Dashboard mis à jour pour l'année ${year}`)
             }
         } catch (error) {
             console.error('Erreur lors du changement d\'année:', error)
