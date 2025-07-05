@@ -1,4 +1,6 @@
 contact:
+  common:
+    church_manager: "Church Manager"
   page:
     title: "Contact Us "
 
@@ -94,3 +96,42 @@ contact:
     back_home: "Back to home"
     thank_you: "Thank you for trusting us"
     footer_note: "You will receive an email confirmation at the provided address."
+  
+  contact_use: 
+    title: "New Contact Request"
+    sub_title: "New Message"
+    message: "We are carefully reviewing your request."
+    message_reason_received: "We have received your message regarding the following reason:"
+    thank_contact: "Thank you for contacting us."
+    team_response_time: "Our team will review your request and get back to you as soon as possible, usually within 24-48 business hours."
+    features_title: "In the meantime"
+    features_info: "If you'd like to explore our features, feel free to visit our website or check out our documentation. You can also reach us via our social media channels below and stay informed of our latest updates."
+    go_site: "Visit the Website"
+    new_contact_request: "Someone has contacted you via the website's contact form. Please find below all the information provided."
+    new_message: "New Message!"
+    you_receive: "You have received a new message"
+    request: "Request Details"
+    service: "Service"
+    phone: "Phone"
+    message_title: "Message"
+    email: "Email"
+    name: "Name"
+    receive: "Message successfully received!"
+    content: "We have received your message regarding the following reason:"
+    email.confirmation.subject: "Confirmation of receipt of your message"
+    email_greeting:
+      morning: "Good morning"
+      evening: "Good evening"
+    see_you: "See you very soon,"
+    team: "The team"
+
+  admin: 
+    title: "New waitlist registration"
+    good_news: "Good news"
+    waitlist_news: "A new person has joined the waitlist for"
+    details: "Registrant’s details"
+    message: "You can contact this person to offer them a personalized demonstration."
+    contact.email.admin.subject: "You have received a new message"
+    delay: "You have 24-48 hours to respond to this person with a personal message."
+
+

@@ -1,0 +1,36 @@
+{% extends 'base_app.html.twig' %}
+
+{% block title %}
+    {{ 'app.department.title'|trans }}
+{% endblock %}
+
+{% block content %}
+    <div class="container-fluid">
+        <div class="row">
+            {{ include('layouts/_flash_messages.html.twig') }}
+        </div>
+
+        <div class="department__card">
+            <section class="entity__dashboard-quick-actions">
+                <h3 class="entity__dashboard-quick-actions-title">{{ 'app.menu.department.title'|trans }}</h3>
+                <div class="row">
+                    {% for department in categoryFonctions %}
+                        <a href="{{ path('app_middle_department_show', {id: department.id}) }}" class="col-6 col-md-3 mb-3">
+                            <div class="entity__dashboard-group">
+                                <div class="entity__dashboard-group-header">
+                                    <div class="entity__dashboard-group-icon entity__dashboard-group-icon--purple">
+                                        <i class="fas fa-users fa-lg"></i>
+                                    </div>
+                                    <div class="entity__dashboard-group-info">
+                                        <h4 class="entity__dashboard-group-name">{{ department.name|capitalize }}</h4>
+                                        <p class="entity__dashboard-group-count">{{ count_members_by_category_fonction(department) }} membres <i class="fa-solid fa-users"></i></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    {% endfor %}
+                </div>
+            </section>
+        </div>
+    </div>
+{% endblock %}

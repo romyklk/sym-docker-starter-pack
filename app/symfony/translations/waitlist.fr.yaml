@@ -4,7 +4,7 @@ waitlist:
     welcom_to: "Bienvenue sur"
     for_you: "à vous"
     slogan: "Centralisez. Organisez. Maîtrisez."
-    thank: "Merci pour votre inscription "
+    thank: "Merci pour votre inscription ! Vous avez officiellement rejoint la"
     joint: "!  Vous avez officiellement rejoint la "
     list: "liste d’attente"
     testing: "pour tester en avant-première"
@@ -26,6 +26,7 @@ waitlist:
     team: "L’équipe"
     waitlist.email.confirmation.subject: "Votre demande de démo a bien été prise en compte."
     waitlist.email.admin.subject: "Nouvelle inscription à la liste d’attente pour une démo"
+    listing: "liste d'attente"
    
     email_greeting:
         morning: "Bonjour"
@@ -35,7 +36,7 @@ waitlist:
 
     email: 
         subject_user: "Félicitation, vous avez rejoint la liste !"
-        subject_admin: "Nuvelle inscription à la liste d'attente"
+        subject_admin: "Nouvelle inscription à la liste d'attente"
 
 
     contact: 
