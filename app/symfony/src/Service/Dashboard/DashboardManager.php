@@ -18,13 +18,18 @@ class DashboardManager
         private readonly DashboardChartDataProvider $chartDataProvider,
         private readonly WorshipRepository $worshipRepository,
         private readonly AvailabilityRepository $availabilityRepository,
-    ) {
-    }
+    ) {}
 
     /**
      * Récupère les données des graphiques de croissance et d'analyse.
      *
-     * @return array{growthChartData: array{budget: array, donation: array}, analyticsChartData: array}
+     * @return array{
+     *     growthChartData: array{
+     *         budget: array{labels: array<string>, data: array<float>},
+     *         donation: array{labels: array<string>, data: array<float>}
+     *     },
+     *     analyticsChartData: array{labels: array<string>, data: array<float>, colors: array<string>}
+     * }
      */
     public function getDashboardChartData(User $user): array
     {
@@ -44,7 +49,17 @@ class DashboardManager
     /**
      * Récupère les données des graphiques pour une année spécifique.
      *
-     * @return array{success: bool, year: int, data: array{growthData: array{budget: array, donation: array}, analyticsData: array}}
+     * @return array{
+     *     success: bool,
+     *     year: int,
+     *     data: array{
+     *         growthData: array{
+     *             budget: array{labels: array<string>, data: array<float>},
+     *             donation: array{labels: array<string>, data: array<float>}
+     *         },
+     *         analyticsData: array{labels: array<string>, data: array<float>, colors: array<string>}
+     *     }
+     * }
      */
     public function getYearData(User $user, int $year): array
     {
