@@ -98,14 +98,12 @@ class DashboardManager
                 ];
             }
         }
-
         return [
             'success' => true,
             'worships' => $worships,
         ];
     }
 
-    
     /**
      * Récupère les événements du calendrier pour un mois donné.
      *
