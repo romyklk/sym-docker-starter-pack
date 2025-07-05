@@ -83,7 +83,18 @@ app:
     error:
         invalid_user: "Utilisateur invalide."
         access_denied: "Vous n'avez pas accès à ce contenu."
-
+    contribution:
+        add_contribution: "Ajouter une contribution"
+        edit_contribution: "Modifier la contribution"
+        delete_contribution: "Supprimer la contribution"
+        add_contribution_transaction: "Ajouter une transaction"
+        delete_contribution_transaction: "Supprimer la transaction"
+        flashMessage:
+            create: "Contribution créée avec succès."
+            edit: "Contribution mise à jour."
+            delete: "Contribution supprimée."
+            transaction_added: "Transaction ajoutée avec succès."
+            transaction_deleted: "Transaction supprimée."
     common: 
         back: "Retour"
         cancel: "Annuler"

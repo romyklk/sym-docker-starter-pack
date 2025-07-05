@@ -25,7 +25,7 @@ class Contribution
     private ?string $name = null;
 
     #[ORM\Column(type: Types::DECIMAL, precision: 10, scale: 0, nullable: true)]
-    private ?string $balance = null;
+    private ?float $balance = 0;
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $description = null;
@@ -80,12 +80,12 @@ class Contribution
         return $this;
     }
 
-    public function getBalance(): ?string
+    public function getBalance(): ?float
     {
         return $this->balance;
     }
 
-    public function setBalance(?string $balance): static
+    public function setBalance(?float $balance): static
     {
         $this->balance = $balance;
 

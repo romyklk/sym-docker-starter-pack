@@ -3,6 +3,7 @@
 namespace App\Repository;
 
 use App\Entity\Contribution;
+use App\Entity\Entite;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -11,33 +12,25 @@ use Doctrine\Persistence\ManagerRegistry;
  */
 class ContributionRepository extends ServiceEntityRepository
 {
+    public const string ALIAS = 'contribution';
+
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, Contribution::class);
     }
 
-    //    /**
-    //     * @return Contribution[] Returns an array of Contribution objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('c')
-    //            ->andWhere('c.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('c.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
-
-    //    public function findOneBySomeField($value): ?Contribution
-    //    {
-    //        return $this->createQueryBuilder('c')
-    //            ->andWhere('c.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
+    /**
+     * @return Contribution[]
+     */
+    public function getByEntite(Entite $entite): array
+    {
+        return $this->createQueryBuilder(self::ALIAS)
+            ->leftJoin(self::ALIAS.'.createdBy', 'u')
+            ->addSelect('u')
+            ->where(self::ALIAS.'.church = :church')
+            ->setParameter('church', $entite)
+            ->orderBy(self::ALIAS.'.createdAt', 'DESC')
+            ->getQuery()
+            ->getResult();
+    }
 }
