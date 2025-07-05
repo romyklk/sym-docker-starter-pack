@@ -5,7 +5,6 @@ namespace App\EventListener;
 use App\Entity\Budget;
 use App\Entity\Donation;
 use Doctrine\Bundle\DoctrineBundle\Attribute\AsEntityListener;
-use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Events;
 use Doctrine\Persistence\Event\LifecycleEventArgs;
 use Symfony\Contracts\Cache\TagAwareCacheInterface;
@@ -29,8 +28,6 @@ class ChartCacheInvalidationListener
 
     /**
      * Invalide le cache des graphiques pour l'entité concernée.
-     *
-     * @param LifecycleEventArgs<EntityManagerInterface> $event
      */
     public function invalidateChartCache(object $entity, LifecycleEventArgs $event): void
     {
@@ -39,11 +36,7 @@ class ChartCacheInvalidationListener
         }
 
         // Récupérer l'entité liée (Budget et Donation ont une relation avec Entite)
-        $entite = match (true) {
-            $entity instanceof Budget => $entity->getEntity(),
-            default => $entity->getEntite(), // Donation case
-        };
-
+        $entite = $entity->getEntite();
         if (!$entite) {
             return;
         }

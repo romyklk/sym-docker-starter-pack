@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Controller\Middle;
+namespace App\Controller\Middle\Dashboard;
 
 use App\Entity\User;
 use App\Manager\DashboardManager;
@@ -43,7 +43,7 @@ final class DashboardController extends AbstractController
             'growthChartData' => $growthChartData,
             'analyticsChartData' => $analyticsChartData,
             'availableYears' => $availableYears,
-            'currentYear' => $defaultYear, // Utiliser l'année par défaut basée sur les données disponibles
+            'currentYear' => $defaultYear, 
         ]);
     }
 }
