@@ -1,0 +1,65 @@
+{% extends 'base_app.html.twig' %}
+
+{% block title %}Détail de la contribution{% endblock %}
+
+{% block content %}
+    <div class="container mt-4">
+        <h1>Détail de la contribution</h1>
+
+        <div class="mb-3">
+            <h2>
+                {{ contribution.name }}
+                <span class="badge bg-info text-dark">{{ contribution.balance|number_format(2, '.', ' ') }} €</span>
+            </h2>
+            {% if contribution.description %}
+                <p>{{ contribution.description }}</p>
+            {% endif %}
+        </div>
+
+        {{ form_start(form) }}
+        <div class="card mb-4">
+            <div class="card-header">Nouvelle transaction</div>
+            <div class="card-body">
+                {{ form_row(form.name) }}
+                {{ form_row(form.amount) }}
+                {{ form_row(form.note) }}
+            </div>
+            <div class="card-footer text-end">
+                <button class="btn btn-success">Ajouter</button>
+            </div>
+        </div>
+        {{ form_end(form) }}
+
+        <h3 class="mt-5">Historique des transactions</h3>
+        {% if transactions is empty %}
+            <p>Aucune transaction enregistrée.</p>
+        {% else %}
+            <table class="table table-striped">
+                <thead>
+                <tr>
+                    <th>Nom</th>
+                    <th>Montant</th>
+                    <th>Note</th>
+                    <th>Créé par</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for transaction in transactions %}
+                    <tr>
+                        <td>{{ transaction.name }}</td>
+                        <td>{{ transaction.amount|number_format(2, '.', ' ') }} €</td>
+                        <td>{{ transaction.note ?? '-' }}</td>
+                        <td>{{ transaction.createdBy.email ?? '-' }}</td>
+                        <td>
+                            <a href="{{ path('app_middle_contribution_delete_transaction', {id: transaction.id}) }}"
+                               class="btn btn-sm btn-outline-danger"
+                               onclick="return confirm('Supprimer cette transaction ?');">Supprimer</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+    </div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'emails/base_email.html.twig' %}
+
+{% block content %}
+    <h2>Nouvelle contribution ajoutée</h2>
+
+    <ul>
+        <li><strong>Nom :</strong> {{ name }}</li>
+        <li><strong>Solde actuel :</strong> {{ balance|number_format(2, '.', ' ') }} €</li>
+        <li><strong>Solde souhaité :</strong> {{ targetBalance|number_format(2, '.', ' ') }} €</li>
+        <li><strong>Date de création :</strong> {{ createdAt|date('d/m/Y H:i') }}</li>
+        <li><strong>Créé par :</strong> {{ createdBy }}</li>
+    </ul>
+    <hr>
+{% endblock %}
