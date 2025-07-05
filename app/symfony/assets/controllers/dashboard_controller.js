@@ -3,9 +3,7 @@ import { Chart, registerables } from 'chart.js'
 
 Chart.register(...registerables)
 
-/**
- * Contrôleur Stimulus épuré pour les graphiques du dashboard avec sélection d'année
- */
+
 export default class extends Controller {
     static targets = ["growthChart", "analyticsChart", "yearSelect"]
     static values = {
@@ -76,8 +74,8 @@ export default class extends Controller {
                     {
                         label: 'Budget',
                         data: budgetData,
-                        borderColor: '#4c63d2',
-                        backgroundColor: 'rgba(76, 99, 210, 0.1)',
+                        borderColor: '#6610f2',
+                        backgroundColor: 'rgba(102, 16, 242, 0.1)',
                         tension: 0.4,
                         pointRadius: 4,
                         pointHoverRadius: 6,
@@ -86,8 +84,8 @@ export default class extends Controller {
                     {
                         label: 'Donations',
                         data: donationData,
-                        borderColor: '#ff6b6b',
-                        backgroundColor: 'rgba(255, 107, 107, 0.1)',
+                        borderColor: '#fec400',
+                        backgroundColor: 'rgba(254, 196, 0, 0.1)',
                         tension: 0.4,
                         pointRadius: 4,
                         pointHoverRadius: 6,
@@ -119,7 +117,7 @@ export default class extends Controller {
                             color: function (context) {
                                 const totalLabels = context.chart.data.labels.length
                                 const isLastMonth = context.index === (totalLabels - 1)
-                                return isLastMonth ? '#4c63d2' : '#666'
+                                return isLastMonth ? '#6610f2' : '#666'
                             },
                             font: function (context) {
                                 const totalLabels = context.chart.data.labels.length
@@ -177,8 +175,8 @@ export default class extends Controller {
                         callbacks: {
                             label: function (context) {
                                 const label = context.label || ''
-                                const value = context.raw
-                                const percentage = ((value / total) * 100).toFixed(1)
+                                const value = Number(context.raw).toFixed(2)
+                                const percentage = ((context.raw / total) * 100).toFixed(2)
                                 return `${label}: ${value} (${percentage}%)`
                             }
                         }

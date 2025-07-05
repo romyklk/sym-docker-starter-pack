@@ -39,12 +39,10 @@ class ChartCacheInvalidationListener
         }
 
         // Récupérer l'entité liée (Budget et Donation ont une relation avec Entite)
-        $entite = null;
-        if ($entity instanceof Budget) {
-            $entite = $entity->getEntity();
-        } elseif ($entity instanceof Donation) {
-            $entite = $entity->getWorship()?->getEntity();
-        }
+        $entite = match (true) {
+            $entity instanceof Budget => $entity->getEntity(),
+            default => $entity->getEntite(), // Donation case
+        };
 
         if (!$entite) {
             return;

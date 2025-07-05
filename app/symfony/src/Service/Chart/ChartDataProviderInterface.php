@@ -6,7 +6,6 @@ use App\Entity\User;
 
 /**
  * Interface pour les fournisseurs de données de graphiques.
- * Respecte le principe de ségrégation d'interfaces (ISP).
  */
 interface ChartDataProviderInterface
 {

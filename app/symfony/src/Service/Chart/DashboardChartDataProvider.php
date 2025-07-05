@@ -8,14 +8,10 @@ use Symfony\Contracts\Cache\CacheInterface;
 use Symfony\Contracts\Cache\ItemInterface;
 
 /**
- * Fournisseur de données pour les graphiques du dashboard avec cache optimisé.
- * TTL: 5 minutes pour équilibrer performance et fraîcheur des données.
+ * Fournisseur de données pour les graphiques du dashboard avec cache optimisé pour un TTL de 5min.
  */
 class DashboardChartDataProvider implements ChartDataProviderInterface
 {
-    /**
-     * Mois en français abrégé.
-     */
     private const MONTH_LABELS = [
         'Jan',
         'Fév',
@@ -34,7 +30,8 @@ class DashboardChartDataProvider implements ChartDataProviderInterface
     public function __construct(
         private readonly EntiteRepository $entiteRepository,
         private readonly CacheInterface $cache,
-    ) {}
+    ) {
+    }
 
     public function getMonthlyBudgetData(User $user): array
     {
@@ -43,28 +40,21 @@ class DashboardChartDataProvider implements ChartDataProviderInterface
             return $this->getEmptyCurrentYearData();
         }
 
-        // Récupérer les années disponibles directement via le repository (éviter récursion)
         $availableYears = $this->entiteRepository->getAvailableYears($entite);
         $targetYear = !empty($availableYears) ? $availableYears[0] : (int) date('Y');
 
         $currentYear = (int) date('Y');
         $currentMonth = (int) date('n'); // 1-12
 
-        // Pour l'année courante, afficher seulement jusqu'au mois actuel
-        // Pour les années passées, afficher tous les mois
         $maxMonth = ($targetYear === $currentYear) ? $currentMonth : 12;
 
-        // Cache key unique par entité, année et mois
         $cacheKey = sprintf('chart_budget_%d_%d_%d', $entite->getId(), $targetYear, $maxMonth);
 
         return $this->cache->get($cacheKey, function (ItemInterface $item) use ($entite, $targetYear, $maxMonth) {
-            // TTL: 30 secondes pour test - permet de voir les changements rapidement
             $item->expiresAfter(30);
 
-            // Afficher seulement les mois jusqu'au mois actuel inclus (si année courante)
             $labels = array_slice(self::MONTH_LABELS, 0, $maxMonth);
 
-            // OPTIMISATION: 1 seule requête au lieu de 7 requêtes individuelles
             $data = $this->entiteRepository->calculateMonthlyBudgetDataBatch($entite, $targetYear, $maxMonth);
 
             return [
@@ -81,28 +71,21 @@ class DashboardChartDataProvider implements ChartDataProviderInterface
             return $this->getEmptyCurrentYearData();
         }
 
-        // Récupérer les années disponibles directement via le repository (éviter récursion)
         $availableYears = $this->entiteRepository->getAvailableYears($entite);
         $targetYear = !empty($availableYears) ? $availableYears[0] : (int) date('Y');
 
         $currentYear = (int) date('Y');
         $currentMonth = (int) date('n'); // 1-12
 
-        // Pour l'année courante, afficher seulement jusqu'au mois actuel
-        // Pour les années passées, afficher tous les mois
         $maxMonth = ($targetYear === $currentYear) ? $currentMonth : 12;
 
-        // Cache key unique par entité, année et mois
         $cacheKey = sprintf('chart_donations_%d_%d_%d', $entite->getId(), $targetYear, $maxMonth);
 
         return $this->cache->get($cacheKey, function (ItemInterface $item) use ($entite, $targetYear, $maxMonth) {
-            // TTL: 30 secondes pour test - permet de voir les changements rapidement
             $item->expiresAfter(30);
 
-            // Afficher seulement les mois jusqu'au mois actuel inclus (si année courante)
             $labels = array_slice(self::MONTH_LABELS, 0, $maxMonth);
 
-            // OPTIMISATION: 1 seule requête au lieu de 7 requêtes individuelles
             $data = $this->entiteRepository->calculateMonthlyDonationDataBatch($entite, $targetYear, $maxMonth);
 
             return [
@@ -123,18 +106,14 @@ class DashboardChartDataProvider implements ChartDataProviderInterface
             ];
         }
 
-        // Récupérer les années disponibles directement via le repository (éviter récursion)
         $availableYears = $this->entiteRepository->getAvailableYears($entite);
         $targetYear = !empty($availableYears) ? $availableYears[0] : (int) date('Y');
 
-        // Cache key unique par entité et année
         $cacheKey = sprintf('chart_analytics_%d_%d', $entite->getId(), $targetYear);
 
         return $this->cache->get($cacheKey, function (ItemInterface $item) use ($entite, $targetYear) {
-            // TTL: 30 secondes pour test - permet de voir les changements rapidement
             $item->expiresAfter(30);
 
-            // Calcul des totaux annuels - seulement Budget et Donations
             $totalBudget = $this->entiteRepository->calculateTotalBudgetForYear($entite, $targetYear);
             $totalDonations = $this->entiteRepository->calculateTotalDonationsForYear($entite, $targetYear);
 
@@ -161,7 +140,6 @@ class DashboardChartDataProvider implements ChartDataProviderInterface
         $cacheKey = sprintf('chart_available_years_%d', $entite->getId());
 
         return $this->cache->get($cacheKey, function (ItemInterface $item) use ($entite) {
-            // TTL plus long pour les années disponibles (1 heure)
             $item->expiresAfter(3600);
 
             return $this->entiteRepository->getAvailableYears($entite);
@@ -191,23 +169,18 @@ class DashboardChartDataProvider implements ChartDataProviderInterface
         $currentYear = (int) date('Y');
         $currentMonth = (int) date('n');
 
-        // Pour l'année courante, afficher seulement jusqu'au mois actuel
-        // Pour les années passées, afficher tous les mois
         $maxMonth = ($year === $currentYear) ? $currentMonth : 12;
 
         $cacheKey = sprintf('chart_year_data_%d_%d_%d', $entite->getId(), $year, $maxMonth);
 
         return $this->cache->get($cacheKey, function (ItemInterface $item) use ($entite, $year, $maxMonth) {
-            // TTL: 30 secondes pour test
             $item->expiresAfter(30);
 
             $labels = array_slice(self::MONTH_LABELS, 0, $maxMonth);
 
-            // Récupération des données batch
             $budgetData = $this->entiteRepository->calculateMonthlyBudgetDataBatch($entite, $year, $maxMonth);
             $donationData = $this->entiteRepository->calculateMonthlyDonationDataBatch($entite, $year, $maxMonth);
 
-            // Calcul des totaux annuels
             $totalBudget = $this->entiteRepository->calculateTotalBudgetForYear($entite, $year);
             $totalDonations = $this->entiteRepository->calculateTotalDonationsForYear($entite, $year);
 
@@ -231,7 +204,6 @@ class DashboardChartDataProvider implements ChartDataProviderInterface
 
     /**
      * Invalide le cache des graphiques pour une entité donnée.
-     * Utile pour forcer la mise à jour immédiate après modification des données.
      */
     public function invalidateCache(User $user): void
     {
@@ -243,7 +215,6 @@ class DashboardChartDataProvider implements ChartDataProviderInterface
         $currentYear = (int) date('Y');
         $currentMonth = (int) date('n');
 
-        // Supprimer les caches des graphiques
         $budgetCacheKey = sprintf('chart_budget_%d_%d_%d', $entite->getId(), $currentYear, $currentMonth);
         $donationCacheKey = sprintf('chart_donations_%d_%d_%d', $entite->getId(), $currentYear, $currentMonth);
         $analyticsCacheKey = sprintf('chart_analytics_%d_%d', $entite->getId(), $currentYear);
@@ -278,8 +249,6 @@ class DashboardChartDataProvider implements ChartDataProviderInterface
         $currentYear = (int) date('Y');
         $currentMonth = (int) date('n');
 
-        // Pour l'année courante, afficher seulement jusqu'au mois actuel
-        // Pour les années passées, afficher tous les mois
         $maxMonth = ($year === $currentYear) ? $currentMonth : 12;
 
         return [

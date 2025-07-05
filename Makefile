@@ -86,6 +86,9 @@ phpunit: ## phpunit
 fixtures: ## load doctrine fixtures
 	$(DOCKER_DEV) exec apache bin/console doctrine:fixtures:load
 
+update-budget-dates: ## update budget dates with random historical dates
+	$(DOCKER_DEV) exec apache php bin/console dbal:run-sql 'UPDATE budget SET created_at = DATE_ADD("2019-01-01", INTERVAL FLOOR(RAND() * DATEDIFF(NOW(), "2019-01-01")) DAY), updated_at = DATE_ADD(created_at, INTERVAL FLOOR(RAND() * 30) DAY) WHERE id > 0;'
+
 archive: ## archive expired meetings
 	$(DOCKER_DEV) exec apache php bin/console app:meetings:archive-expired
 

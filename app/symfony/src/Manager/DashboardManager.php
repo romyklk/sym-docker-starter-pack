@@ -7,14 +7,14 @@ use App\Service\Chart\ChartDataProviderInterface;
 
 /**
  * Manager pour le dashboard.
- * Respecte le principe de responsabilité unique (SRP) et le principe d'inversion de dépendance (DIP).
  */
 class DashboardManager
 {
     public function __construct(
         private readonly EntiteManager $entiteManager,
         private readonly ChartDataProviderInterface $chartDataProvider,
-    ) {}
+    ) {
+    }
 
     /**
      * Gets the active users data with gender breakdown for the connected user's entity.

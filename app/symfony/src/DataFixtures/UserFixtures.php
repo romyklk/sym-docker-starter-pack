@@ -23,7 +23,9 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
 {
     public const PASSWORD = 'password';
 
-    public function __construct(private UserPasswordHasherInterface $passwordHasher) {}
+    public function __construct(private UserPasswordHasherInterface $passwordHasher)
+    {
+    }
 
     public function load(ObjectManager $manager): void
     {
@@ -101,7 +103,7 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
         $user->setCity($faker->city());
         $user->setPhone($faker->phoneNumber());
 
-        $entityRef = $this->getReference('entite-' . (($index % 3) + 1), Entite::class);
+        $entityRef = $this->getReference('entite-'.(($index % 3) + 1), Entite::class);
         $user->setEntite($entityRef);
 
         return $user;
@@ -119,7 +121,7 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
         $entities = $manager->getRepository(Entite::class)->findAll();
 
         foreach ($entities as $entity) {
-            $entityUsers = array_filter($allUsers, fn($user) => $user->getEntite() === $entity);
+            $entityUsers = array_filter($allUsers, fn ($user) => $user->getEntite() === $entity);
             if (empty($entityUsers)) {
                 continue;
             }
@@ -158,7 +160,7 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
         $worship = new Worship();
 
         $dayOffset = $offset * 7 + $faker->numberBetween(0, 6);
-        $worshipDate = $baseDate->modify('+' . $dayOffset . ' days');
+        $worshipDate = $baseDate->modify('+'.$dayOffset.' days');
 
         $worship->setName($faker->randomElement(['Culte du dimanche', 'Service matinal', 'Culte d\'adoration', 'Service du soir', 'Culte de prière']));
         $worship->setSubtitle($faker->optional(0.7)->sentence(3));
@@ -183,6 +185,9 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
      */
     private function createBudgetsAndDonations(ObjectManager $manager, $faker, array $allUsers, array $allWorships): void
     {
+        // Données historiques depuis 2019
+        $this->createHistoricalData($manager, $faker, $allUsers, $allWorships);
+
         // Budgets historiques + mois courant
         $this->createBudgetsForPeriod($manager, $faker, $allUsers, '-2 months', 'now', false);
         $this->createBudgetsForPeriod($manager, $faker, $allUsers, '2025-07-01', '2025-07-31', true);
@@ -206,7 +211,7 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
         $categories = $manager->getRepository(CategoryFonction::class)->findAll();
 
         foreach ($entities as $entity) {
-            $entityUsers = array_filter($allUsers, fn($user) => $user->getEntite() === $entity);
+            $entityUsers = array_filter($allUsers, fn ($user) => $user->getEntite() === $entity);
             if (empty($entityUsers)) {
                 continue;
             }
@@ -245,7 +250,7 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
         }
 
         $date = $isCurrentMonth
-            ? (new \DateTimeImmutable('2025-07-01'))->modify('+' . $faker->numberBetween(1, 31) . ' days')
+            ? (new \DateTimeImmutable('2025-07-01'))->modify('+'.$faker->numberBetween(1, 31).' days')
             : $faker->dateTimeBetween('-2 months', 'now');
 
         $budget->setCreatedAt($date instanceof \DateTime ? \DateTimeImmutable::createFromMutable($date) : $date);
@@ -266,7 +271,7 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
         }
 
         $worshipsToUse = $currentMonthOnly
-            ? array_filter($allWorships, fn($w) => '2025-07' === $w->getStartDate()?->format('Y-m'))
+            ? array_filter($allWorships, fn ($w) => '2025-07' === $w->getStartDate()?->format('Y-m'))
             : $allWorships;
 
         if (empty($worshipsToUse) && $currentMonthOnly) {
@@ -315,7 +320,7 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
             return;
         }
 
-        echo '✅ Trouvé ' . count($july2025Worships) . " cultes pour juillet 2025\n";
+        echo '✅ Trouvé '.count($july2025Worships)." cultes pour juillet 2025\n";
 
         // Créer 50 donations pour juillet 2025 avec des dates explicites
         for ($i = 0; $i < 50; ++$i) {
@@ -348,12 +353,13 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
         $donation->setName($this->getDonationName($faker, $type->getName(), $worship, $isCurrentMonth));
         $donation->setAmount($this->getDonationAmount($faker, $type->getName(), $isCurrentMonth));
         $donation->setWorship($worship);
+        $donation->setEntite($worship->getEntity()); // Associer la donation à l'entité du culte
         $donation->setTypeOperation($faker->randomElement(OperationTypeEnum::cases()));
         $donation->setNote($faker->optional(0.3)->sentence());
 
         $date = $isCurrentMonth
-            ? (new \DateTimeImmutable('2025-07-01'))->modify('+' . $faker->numberBetween(1, 31) . ' days')
-            : ($worship->getStartDate() ?? new \DateTimeImmutable())->modify($faker->randomElement([0, 1, -1]) . ' days');
+            ? (new \DateTimeImmutable('2025-07-01'))->modify('+'.$faker->numberBetween(1, 31).' days')
+            : ($worship->getStartDate() ?? new \DateTimeImmutable())->modify($faker->randomElement([0, 1, -1]).' days');
 
         $donation->setDateDonation($date);
         $donation->setCreatedAt($date);
@@ -370,12 +376,12 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
         $suffix = $isCurrentMonth ? ' - Juillet 2025' : '';
 
         return match ($typeName) {
-            'Dîme' => 'Dîme du ' . ($worship->getStartDate()?->format('d/m/Y') ?? 'dimanche') . $suffix,
-            'Offrande' => 'Offrande ' . $faker->randomElement(['du matin', 'du soir', 'spéciale']) . $suffix,
-            'Don spécial' => 'Don spécial' . $suffix,
-            'Action de grâce' => 'Action de grâce' . $suffix,
-            'Projet' => 'Projet' . $suffix,
-            default => 'Don' . $suffix,
+            'Dîme' => 'Dîme du '.($worship->getStartDate()?->format('d/m/Y') ?? 'dimanche').$suffix,
+            'Offrande' => 'Offrande '.$faker->randomElement(['du matin', 'du soir', 'spéciale']).$suffix,
+            'Don spécial' => 'Don spécial'.$suffix,
+            'Action de grâce' => 'Action de grâce'.$suffix,
+            'Projet' => 'Projet'.$suffix,
+            default => 'Don'.$suffix,
         };
     }
 
@@ -401,5 +407,228 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
         return [
             EntiteFixtures::class,
         ];
+    }
+
+    /**
+     * Crée des données historiques depuis 2019 : 5 donations et 3 budgets par mois pour chaque entité.
+     *
+     * @param Generator      $faker
+     * @param array<User>    $allUsers
+     * @param array<Worship> $allWorships
+     */
+    private function createHistoricalData(ObjectManager $manager, $faker, array $allUsers, array $allWorships): void
+    {
+        $entities = $manager->getRepository(Entite::class)->findAll();
+        $typeDonations = $manager->getRepository(TypeDonation::class)->findAll();
+        $categories = $manager->getRepository(CategoryFonction::class)->findAll();
+
+        if (empty($entities) || empty($typeDonations)) {
+            return;
+        }
+
+        // Période de 2019 à aujourd'hui
+        $startDate = new \DateTimeImmutable('2019-01-01');
+        $endDate = new \DateTimeImmutable('now');
+
+        $currentDate = $startDate;
+
+        echo "🚀 Génération des données historiques depuis 2019...\n";
+
+        while ($currentDate <= $endDate) {
+            $currentYear = (int) $currentDate->format('Y');
+            $currentMonth = (int) $currentDate->format('m');
+
+            // Afficher le progrès
+            if (1 === $currentMonth) {
+                echo "📅 Génération des données pour l'année {$currentYear}...\n";
+            }
+
+            foreach ($entities as $entity) {
+                // Récupérer les utilisateurs de cette entité
+                $entityUsers = array_filter($allUsers, fn ($user) => $user->getEntite() === $entity);
+                if (empty($entityUsers)) {
+                    continue;
+                }
+
+                // Récupérer les cultes de cette entité pour ce mois
+                $entityWorships = array_filter($allWorships, function ($worship) use ($entity, $currentYear, $currentMonth) {
+                    return $worship->getEntity() === $entity
+                        && $worship->getStartDate()
+                        && (int) $worship->getStartDate()->format('Y') === $currentYear
+                        && (int) $worship->getStartDate()->format('m') === $currentMonth;
+                });
+
+                // Si pas de cultes pour ce mois, en créer un
+                if (empty($entityWorships)) {
+                    $worship = $this->createHistoricalWorship($faker, $currentDate, $entityUsers, $entity);
+                    $manager->persist($worship);
+                    $entityWorships = [$worship];
+                }
+
+                // Créer 5 donations par mois
+                for ($i = 0; $i < 5; ++$i) {
+                    $donation = $this->createHistoricalDonation($faker, $currentDate, $entityWorships, $typeDonations);
+                    $manager->persist($donation);
+                }
+
+                // Créer 3 budgets par mois
+                for ($i = 0; $i < 3; ++$i) {
+                    $budget = $this->createHistoricalBudget($faker, $currentDate, $entity, $entityUsers, $categories);
+                    $manager->persist($budget);
+                }
+            }
+
+            // Passer au mois suivant
+            $currentDate = $currentDate->modify('first day of next month');
+        }
+
+        echo "✅ Données historiques générées avec succès !\n";
+        $manager->flush();
+    }
+
+    /**
+     * Crée un culte historique pour un mois donné.
+     *
+     * @param Generator   $faker
+     * @param array<User> $entityUsers
+     * @param Entite      $entity
+     */
+    private function createHistoricalWorship($faker, \DateTimeImmutable $monthDate, array $entityUsers, $entity): Worship
+    {
+        $worship = new Worship();
+
+        // Date aléatoire dans le mois
+        $day = $faker->numberBetween(1, (int) $monthDate->format('t'));
+        $worshipDate = $monthDate->setDate((int) $monthDate->format('Y'), (int) $monthDate->format('m'), $day);
+
+        $worship->setName($faker->randomElement(['Culte du dimanche', 'Service matinal', 'Culte d\'adoration']));
+        $worship->setStartDate($worshipDate->setTime(10, 0));
+        $worship->setEndDate($worshipDate->setTime(12, 0));
+        $worship->setEstimatedMembers($faker->numberBetween(20, 100));
+        $worship->setCreatedBy($faker->randomElement($entityUsers));
+        $worship->setEntity($entity);
+        $worship->setCreatedAt($worshipDate);
+        $worship->setUpdatedAt($worshipDate);
+
+        return $worship;
+    }
+
+    /**
+     * Crée une donation historique.
+     *
+     * @param Generator           $faker
+     * @param array<Worship>      $entityWorships
+     * @param array<TypeDonation> $typeDonations
+     */
+    private function createHistoricalDonation($faker, \DateTimeImmutable $monthDate, array $entityWorships, array $typeDonations): Donation
+    {
+        $donation = new Donation();
+        $type = $faker->randomElement($typeDonations);
+        $worship = $faker->randomElement($entityWorships);
+
+        // Date aléatoire dans le mois
+        $day = $faker->numberBetween(1, (int) $monthDate->format('t'));
+        $donationDate = $monthDate->setDate((int) $monthDate->format('Y'), (int) $monthDate->format('m'), $day);
+
+        $donation->setTypeDonation($type);
+        $donation->setName($this->getHistoricalDonationName($faker, $type->getName(), $donationDate));
+        $donation->setAmount($this->getHistoricalDonationAmount($faker, $type->getName()));
+        $donation->setWorship($worship);
+        $donation->setEntite($worship->getEntity());
+        $donation->setTypeOperation($faker->randomElement(OperationTypeEnum::cases()));
+        $donation->setDateDonation($donationDate);
+        $donation->setCreatedAt($donationDate);
+        $donation->setUpdatedAt($donationDate);
+
+        return $donation;
+    }
+
+    /**
+     * Crée un budget historique.
+     *
+     * @param Generator               $faker
+     * @param Entite                  $entity
+     * @param array<User>             $entityUsers
+     * @param array<CategoryFonction> $categories
+     */
+    private function createHistoricalBudget($faker, \DateTimeImmutable $monthDate, $entity, array $entityUsers, array $categories): Budget
+    {
+        $budget = new Budget();
+
+        // Date aléatoire dans le mois
+        $day = $faker->numberBetween(1, (int) $monthDate->format('t'));
+        $budgetDate = $monthDate->setDate((int) $monthDate->format('Y'), (int) $monthDate->format('m'), $day);
+
+        $budget->setName($this->getHistoricalBudgetName($faker, $monthDate));
+        $budget->setAmount($faker->randomFloat(2, 500, 8000));
+        $budget->setNote($faker->optional(0.4)->sentence());
+        $budget->setEntity($entity);
+        $budget->setFavorite($faker->boolean(15));
+        $budget->setCreatedBy($faker->randomElement($entityUsers));
+        $budget->setCreatedAt($budgetDate);
+        $budget->setUpdatedAt($budgetDate);
+
+        if (!empty($categories)) {
+            $budget->setCategoryFonction($faker->optional(0.6)->randomElement($categories));
+        }
+
+        return $budget;
+    }
+
+    /**
+     * Génère un nom de donation historique.
+     *
+     * @param Generator $faker
+     */
+    private function getHistoricalDonationName($faker, string $typeName, \DateTimeImmutable $date): string
+    {
+        $monthYear = $date->format('m/Y');
+
+        return match ($typeName) {
+            'Dîme' => "Dîme {$monthYear}",
+            'Offrande' => 'Offrande '.$faker->randomElement(['dominicale', 'spéciale', 'de reconnaissance'])." {$monthYear}",
+            'Don spécial' => "Don spécial {$monthYear}",
+            'Action de grâce' => "Action de grâce {$monthYear}",
+            'Projet' => "Projet {$monthYear}",
+            default => "Don {$monthYear}",
+        };
+    }
+
+    /**
+     * Génère un montant de donation historique.
+     *
+     * @param Generator $faker
+     */
+    private function getHistoricalDonationAmount($faker, string $typeName): float
+    {
+        return match ($typeName) {
+            'Dîme' => $faker->randomFloat(2, 30, 400),
+            'Offrande' => $faker->randomFloat(2, 10, 150),
+            'Don spécial' => $faker->randomFloat(2, 50, 800),
+            'Action de grâce' => $faker->randomFloat(2, 20, 250),
+            'Projet' => $faker->randomFloat(2, 100, 1500),
+            default => $faker->randomFloat(2, 15, 200),
+        };
+    }
+
+    /**
+     * Génère un nom de budget historique.
+     *
+     * @param Generator $faker
+     */
+    private function getHistoricalBudgetName($faker, \DateTimeImmutable $date): string
+    {
+        $monthYear = $date->format('m/Y');
+
+        $names = [
+            "Budget général {$monthYear}",
+            "Frais de fonctionnement {$monthYear}",
+            "Activités {$monthYear}",
+            "Maintenance {$monthYear}",
+            "Événements {$monthYear}",
+            "Projets {$monthYear}",
+        ];
+
+        return $faker->randomElement($names);
     }
 }

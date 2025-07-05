@@ -13,8 +13,7 @@ class EntiteManager
     }
 
     /**
-     * Récupère les données de budget pour une entité
-     * et calcule le pourcentage d'évolution par rapport à l'année précédente.
+     * Récupère les données de budget pour une entité et calcule le pourcentage d'évolution par rapport à l'année précédente.
      *
      * @return array<string, string|float|bool>
      */
@@ -47,8 +46,7 @@ class EntiteManager
     }
 
     /**
-     * Récupère les données de dons pour une entité
-     * et calcule le pourcentage d'évolution par rapport à l'année précédente.
+     * Récupère les données de dons pour une entité et calcule le pourcentage d'évolution par rapport à l'année précédente.
      *
      * @return array<string, string|float|bool>
      */
@@ -101,10 +99,8 @@ class EntiteManager
         $inactiveUsers = $this->entiteRepository->countInactiveUsersByEntity($entite);
         $totalUsers = $activeUsers + $inactiveUsers;
 
-        // Calcul du pourcentage de membres actifs
         $activePercentage = $totalUsers > 0 ? ($activeUsers / $totalUsers) * 100 : 0;
 
-        // On considère que c'est un bon ratio si plus de 70% des membres sont actifs
         $isGoodRatio = $activePercentage >= 70;
 
         return [
@@ -180,10 +176,8 @@ class EntiteManager
         $menCount = $this->entiteRepository->countActiveUsersByEntityAndGender($entite, 'MAN');
         $womenCount = $this->entiteRepository->countActiveUsersByEntityAndGender($entite, 'WOMAN');
 
-        // Calcul du pourcentage de membres actifs
         $activePercentage = $totalUsers > 0 ? ($activeUsers / $totalUsers) * 100 : 0;
 
-        // On considère que c'est un bon ratio si plus de 70% des membres sont actifs
         $isGoodRatio = $activePercentage >= 70;
 
         return [
