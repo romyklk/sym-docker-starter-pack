@@ -14,7 +14,7 @@ availability:
     name_label: "Nom"
     start_date_label: "Date de début"
     end_date_label: "Date de fin"
-    no_name: "Sans nom"
+    no_name: "Sans nom" 
     not_defined: "Non définie"
     
   # Modes de sélection
