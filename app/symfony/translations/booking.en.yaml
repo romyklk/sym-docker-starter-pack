@@ -1,0 +1,64 @@
+booking:
+  email_greeting:
+    morning: "Good morning"
+    evening: "Good evening"
+
+  common:
+    church_manager: "Church Manager"
+    note: "Important Note"
+    login: "Log in"
+    teams_church: "The church team"
+
+  email_booking:
+    subject: "Appointment Request"
+    request_received: "Your appointment request has been successfully registered for"
+    notification: "It is currently awaiting confirmation. You will receive a notification once it has been approved."
+    detail: "Appointment Details"
+    church: "Church:"
+    address: "Address:"
+    city: "City:"
+    type: "Type:"
+    theme: "Topic:"
+    mode: "Mode"
+    at: "at"
+    sincerely: "Best regards"
+    teams: "The team"
+    time: "Appointment time:"
+    status: "Status"
+    date_time: "Appointment date:"
+    with: "with"
+    in: "in"
+    not_church: "Church not defined"
+    description: "Description:"
+    participant: "Participant(s):"
+    question: "If you have any questions, feel free to contact your church directly through your personal Church Manager space."
+    for: "for"
+    moreInfos: "To view the details of your appointment, log in to your personal space"
+
+  email_bookingAdmin:
+    request_received: "You have received a new appointment request from"
+    notification: "To view the details of this appointment request, log in to your personal Church Manager space."
+    moreInfos: "Please process appointment requests within a maximum of 24 hours. This helps improve internal organization and shows members their request is taken seriously."
+
+  validation_booking:
+    subject: "Appointment Confirmed!"
+    detail: "Appointment Summary"
+    our_metting: "Good news, your appointment scheduled for"
+    in: "at"
+    with: "with"
+    goal: "has been confirmed."
+    respect: "Please make sure to attend your appointment. If necessary, you can cancel it anytime directly from your personal Church Manager space."
+    hy: "This allows the team to better organize schedules and offer the slot to another member."
+    note: "Important Note"
+    after: "After"
+    umber: "2 missed or canceled appointments"
+    ext: "without justification, it will no longer be possible to book appointments online. Any future request will need to be made directly through your church administration."
+
+  canceled_booking:
+    subject: "Appointment Cancelled!"
+    your_metting: "Your appointment scheduled for"
+    on: "at"
+    with: "with"
+    goal: "has been"
+    action: "CANCELLED"
+    motif: "To learn more about this decision, you can contact your church administration directly. You can of course schedule a new appointment for a later date from your personal Church Manager space."

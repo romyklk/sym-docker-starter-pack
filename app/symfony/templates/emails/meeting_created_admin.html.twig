@@ -1,29 +1,68 @@
+{% trans_default_domain 'booking' %}
 {% extends 'emails/base_email.html.twig' %}
 
 {% block content %}
-    <h3 class="hello">{{ ('app.email_greeting.' ~ greeting())|trans }} {{ name }},</h3>
-    <p> {{ 'app.email_bookingAdmin.request_received'|trans }} <span class="bold"> {{ name }} </span> {{ 'app.email_booking.for'|trans }}
-      {% if meeting.availabilities|length > 0 %}
-        <span class="bold"> {% set availability = meeting.availabilities.first %} {{ availability.dateStart|date('d/m/Y') }}</span> {{ 'app.email_booking.at'|trans }} <span class="bold">{{ availability.dateStart|date('H:i') }}</span>
-        <span> {{ 'app.email_booking.in'|trans }}</span> <span class="bold"> {{ meeting.mode.value|capitalize }}.</span>
-    </p>
-    {% endif %}
-    <p>{{ 'app.email_bookingAdmin.notification'|trans }}</p>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family: Arial, sans-serif;">
+        <tr>
+            <td style="padding-bottom: 30px;">
+                <h3 style="color: #2d1771; font-family: Arial, sans-serif; margin: 0; font-size: 18px;">
+                {{ ('booking.email_greeting.' ~ greeting())|trans }} {{ name }} 
+                </h3>
+            </td>
+        </tr>
 
-    <div class="security-info">
-            <p><strong>{{ 'app.email_booking.note'|trans }}</strong></p>
-            <p class="security-message">{{ 'app.email_bookingAdmin.moreInfos'|trans }}</p>
-    </div>
+        <tr>
+            <td>
+                <p style="color: #2d1771cf; font-family: Arial, sans-serif; font-size: 15px; margin: 0; line-height: 1.7;">
+                    {{ 'booking.email_bookingAdmin.request_received'|trans }}
+                    <span style="font-weight: bold; color: black;"> {{ name }} </span> 
+                    {{ 'booking.email_booking.for'|trans }}
+                    <span style="color:black; ">
+                        {% if meeting.availabilities|length > 0 %}
+                            <span class="bold" style="font-weight: bold;"> {% set availability = meeting.availabilities.first %} {{ availability.dateStart|date('d/m/Y') }}</span> 
+                            {{ 'booking.email_booking.at'|trans }}
+                            <span class="bold" style="font-weight: bold;">{{ availability.dateStart|date('H:i') }}</span>
+                            {{ 'booking.email_booking.in'|trans }}
+                            <span class="bold" style="font-weight: bold;"> {{ meeting.mode.value|capitalize }}.</span>
+                        {% endif %}
+                    </span> 
+                </p>
+            </td>
+        </tr>
 
-    <p>
-        {{ 'app.email_booking.sincerely'|trans }}<br>
-        {{ 'app.email_booking.teams'|trans }}
+        <tr>
+            <td>
+                <p style="color: #2d1771cf; font-family: Arial, sans-serif; font-size: 15px; margin: 0; line-height: 1.7;">
+                    {{ 'booking.email_bookingAdmin.notification'|trans }}
+                </p>
+            </td>
+        </tr>
 
-        {% if meeting.entite %}
-            {{ meeting.entite.name }}
-            <img src="{{ absolute_url('assets/img/email/rdv_attente.png') }}" alt="logo eglise">
-        {% else %}
-            {{ 'app.email_bookin.not_church'|trans }}
-        {% endif %}
-    </p>
+        <tr>
+            <td>
+                <h4 style="color: #2d1771; font-family: Arial, sans-serif; margin: 0; font-size: 16px; margin-top:15px">
+                {{ 'booking.common.note'|trans }}
+                </h4>
+            </td>
+        </tr>
+
+         <tr>
+            <td>
+                <p style="color: #2d1771cf; font-family: Arial, sans-serif; font-size: 15px; margin: 0; line-height: 1.7;">
+                    {{ 'booking.email_bookingAdmin.moreInfos'|trans }}
+                </p>
+            </td>
+        </tr>
+
+        <tr>
+            <td align="center" style="padding: 20px 0;">
+              <a href="https://churchmanager.fr/login"
+                 style="display: inline-block; background-color: #4527a0; color: white; padding: 14px 26px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 15px; text-align: center;"
+                 target="_blank" rel="noopener noreferrer" target="_blank">
+                {{ 'booking.common.login'|trans }}
+              </a>
+            </td>
+        </tr>
+
+    </table>
 {% endblock %}
