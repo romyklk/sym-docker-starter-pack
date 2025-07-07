@@ -8,6 +8,9 @@ booking:
     note: "Note importante"
     login: "Se connecter"
     teams_church: "L'équipe de l'église "
+    church: "Église"
+    address: "Adresse"
+
 
   email_booking:
     subject: "Demande de rendez-vous" 
@@ -16,30 +19,46 @@ booking:
     detail: "Détail du rendez-vous"
     church: "Église:"
     address: "Adresse:"
+    infos: "Informations"
     city: "Ville:"
-    type: "Type:"
-    theme: "Sujet:"
-    mode: "Mode"
+    type: "Thème:"
+    sujet: "Sujet:"
+    mode: "Mode:"
     at: "à"
+    or: "au"
+    the: "De"
+    phone: "Téléphone:"
+    email: "Email:"
     sincerely: "Cordialement"
     teams: "L'équipe"
-    time: "Heure du rendez-vous: "
+    time: "Horaire: "
     status : "Status"
     date_time: "Date du rendez-vous: "
+    date_self: "Date:"
     with: "avec "
+    consult: "Détails du rendez-vous"
     in: "en"
+    applicant: "Demandeur:"
     not_church: "Église non définie"
     description: "Description:"
     participant: "Participant(s): "
     question: "Si vous avez la moindre question, n’hésitez pas à contacter votre église directement depuis votre espace personnel Church Manager."
     for: "pour le"
     moreInfos: "Pour consulter les détails de votre rendez-vous,  accedez votre espace personnel"
+    face-to-face: "Présentiel"
+    visio: "Visioconférence"
+    telephone: "Téléphonique"
+
 
   email_bookingAdmin: 
     request_received: "Vous avez reçu une nouvelle demande de rendez-vous de la part de  "
     notification: "Pour consulter les détails de cette demande de rendez-vous,  accedez votre espace personnel Church Manager."
     moreInfos: "Merci de traiter les demandes de rendez-vous dans un délai maximum de 24h. Cela permet une meilleure organisation interne et montre aux membres que leur demande est prise en compte rapidement."
-  
+    confirmed: "Un rendez-vous a été confirmé dans votre système :"
+    consult: "Vous pouvez consulter les détails de ce rendez-vous dans votre espace d'administration "
+
+
+
   validation_booking: 
     subject: "Rendez-vous confirmé !"
     detail: "Récapitulatif rendez-vous"
@@ -53,6 +72,7 @@ booking:
     after: "Après"
     umber: "2 rendez-vous non honorés et ou annulés"
     ext: "sans justification, il ne sera plus possible de prendre de rendez-vous en ligne. Toute nouvelle demande devra être effectuée directement auprès de l'administration de votre église."
+  
   canceled_booking: 
     subject: "Rendez-vous annulé !"
     your_metting: "Votre rendez-vous prévu le"
@@ -61,3 +81,8 @@ booking:
     goal: "a été"
     action: "ANNULÉ"
     motif: "Pour en savoir plus sur cette décision, vous pouvez contacter directement l'administration de votre église. Vous avez bien entendu la possibilité de reprendre un nouveau rendez-vous à une date ultérieure depuis votre espace personnel Church Manager."
+  
+  confirmed_booking: 
+    request: "Nous avons le plaisir de vous informer que votre demande de rendez-vous avec "
+    request_end: "a été dûment confirmée par le service d’administration"
+    message: "En cas de retard ou de difficulté de dernière minute, il est impératif de prévenir le service concerné de l'assemblée dans les plus brefs délais."

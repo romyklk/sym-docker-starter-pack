@@ -1,52 +1,116 @@
+{% trans_default_domain 'booking' %}
 {% extends 'emails/base_email.html.twig' %}
-
 {% block content %}
-    <h2>Bonjour,</h2>
+    <table class="container" cellpadding="0" cellspacing="0" border="0" width="100%">
+      <tr>
+          <td>
+                <!-- Bloc Content -->
+                <table class="content" cellpadding="0" cellspacing="0" border="0" width="100%">
+                  <tr>
+                    <td>
+                        <h3 class="hello" style="color:black;"> {{ ('booking.email_greeting.' ~ greeting())|trans }} {{ user|default('à vous') }},</h3>
+                        <p style="color: #2d1771cf; font-family: Arial, sans-serif; font-size: 15px; margin: 0; line-height: 1.7;">
+                            {{ 'booking.email_bookingAdmin.confirmed'|trans }} 
+                        </p>
+                    </td>
+                  </tr>
+                 <!-- Détails de information -->
+                  <tr>
+                    <td>
+                      <table class="advantages" width="100%" cellpadding="0" cellspacing="0" border="0">
+                        <tr>
+                          <td>
+                            <h3 class="hello" style="color:#4527a0;">{{ 'booking.email_booking.infos'|trans }}</h3>
+                          </td>
+                        </tr>
+                        <tr style="margin: 35px 0; padding: 25px; background-color:#eae2f482; width: 99%; margin-right: 5px;">
+                          <td style="padding: 4px 10px;">
+                           <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse: collapse; text-align: left;">
 
-    <p>Un rendez-vous a été confirmé dans votre système :</p>
+                                <tr style="border-bottom: 1px solid #e0d3f7;">
+                                    <td style="padding: 8px 0; font-weight: bold; color: #000; width:10%;">
+                                        {{ 'booking.email_booking.participant'|trans }}
+                                    </td>
+                                    <td style="padding: 8px 5px; font-size: 13px; color: #000;">
+                                        {{ name }}
+                                    </td>
+                                </tr>
 
-    <div class="email-meeting-details">
-        <p><strong>Sujet :</strong> {{ meeting.subject }}</p>
-        <p><strong>Participant :</strong> {{ name }}</p>
-        <p><strong>Email du participant :</strong> {{ recipient_email }}</p>
+                                 <tr style="border-bottom: 1px solid #e0d3f7;">
+                                    <td style="padding: 8px 0; font-weight: bold; color: #000; width:10%;">
+                                        {{ 'booking.email_booking.email'|trans }}
+                                    </td>
+                                    <td style="padding: 8px 5px; font-size: 13px; color: #000;">
+                                       {{ recipient_email }}
+                                    </td>
+                                </tr>
 
-        {% if meeting.availabilities.first %}
-            <p>
-                <strong>Date :</strong>
-                {{ meeting.availabilities.first.dateStart|date('d/m/Y') }}
-                {% if meeting.availabilities.first.dateStart|date('d/m/Y') != meeting.availabilities.first.dateEnd|date('d/m/Y') %}
-                    au {{ meeting.availabilities.first.dateEnd|date('d/m/Y') }}
-                {% endif %}
-            </p>
-            <p>
-                <strong>Horaire :</strong>
-                {{ meeting.availabilities.first.dateStart|date('H:i') }} à
-                {{ meeting.availabilities.first.dateEnd|date('H:i') }}
-            </p>
-        {% endif %}
+                                <tr style="border-bottom: 1px solid #e0d3f7;">
+                                    <td style="padding: 8px 0; font-weight: bold; color: #000; width:10%;">
+                                        {{ 'booking.email_booking.date_self'|trans }}
+                                    </td>
+                                    <td style="padding: 8px 5px; font-size: 13px; color: #000;">
+                                        {{ meeting.availabilities.first.dateStart|date('d/m/Y') }}
+                                        {% if meeting.availabilities.first.dateStart|date('d/m/Y') != meeting.availabilities.first.dateEnd|date('d/m/Y') %}
+                                        {{ 'booking.email_booking.or'|trans }}
+                                        {{ meeting.availabilities.first.dateEnd|date('d/m/Y') }}
+                                        {% endif %}
+                                    </td>
+                                </tr>
 
-        <p><strong>Type :</strong> {{ meeting.type.value }}</p>
-        <p><strong>Mode :</strong> {{ meeting.mode.value }}</p>
+                                <tr style="border-bottom: 1px solid #e0d3f7; ">
+                                    <td style="padding: 8px 0; font-weight: bold; color: #000; width:10%;">
+                                        {{ 'booking.email_booking.time'|trans }}
+                                    </td>
+                                    <td style="padding: 8px 5px; font-size: 13px; color: #000;">
+                                        {{ 'booking.email_booking.the'|trans }}
+                                        {{ meeting.availabilities.first.dateStart|date('H:i') }}
+                                        {{ 'booking.email_booking.at'|trans }}
+                                        {{ meeting.availabilities.first.dateEnd|date('H:i') }}
+                                    </td>
+                                </tr>
 
-        {% if meeting.numberOfPeople %}
-            <p><strong>Nombre de participants :</strong> {{ meeting.numberOfPeople }}</p>
-        {% endif %}
+                                <tr style="border-bottom: 1px solid #e0d3f7;">
+                                    <td style="padding: 8px 0; font-weight: bold; color: #000; width:10%;">
+                                        {{ 'booking.email_booking.mode'|trans }}
+                                    </td>
+                                    <td style="padding: 8px 5px; font-size: 13px; color: #000;">
+                                        {% if meeting.mode.value == 'presentiel' %}
+                                            {{ 'booking.email_booking.face-to-face'|trans }}
+                                        {% elseif meeting.mode.value == 'visio' %}
+                                            {{ 'booking.email_booking.visio'|trans }}
+                                        {% elseif meeting.mode.value == 'telephone' %}
+                                            {{ 'booking.email_booking.telephone'|trans }}
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            </table>
 
-        {% if meeting.description %}
-            <p><strong>Message du participant :</strong></p>
-            <div class="email-meeting-message">
-                {{ meeting.description|nl2br }}
-            </div>
-        {% endif %}
-    </div>
+                          </td>
+                        </tr>
 
-    {% if meeting.mode.value == 'presentiel' %}
-        <p><strong>Mode :</strong> Présentiel</p>
-    {% elseif meeting.mode.value == 'visio' %}
-        <p><strong>Mode :</strong> Visioconférence</p>
-    {% elseif meeting.mode.value == 'telephone' %}
-        <p><strong>Mode :</strong> Téléphone</p>
-    {% endif %}
-
-    <p>Vous pouvez consulter les détails de ce rendez-vous dans votre espace d'administration.</p>
+                        <tr>
+                            <td>
+                                <p style="color: #2d1771cf; font-family: Arial, sans-serif; font-size: 15px; margin:10px 0; line-height: 1.7;">
+                                    {{ 'booking.email_bookingAdmin.consult'|trans }}
+                                    {{ 'booking.common.church_manager'|trans }} 
+                                </p>
+                            </td>
+                        </tr>
+                        <!-- Aller sur le site -->
+                        <tr>
+                          <td align="center">
+                          <a href="{{ demoLink|default('https://churchmanager.fr/login') }}"
+                            style="display:inline-block; background-color:#4527a0; color:white; padding:14px 26px; border-radius:8px; text-decoration:none; font-weight:bold; font-size:16px; margin:30px 0; text-align:center;" arget="_blank" rel="noopener noreferrer">
+                            {{ 'booking.email_booking.consult'|trans }}
+                          </a>
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+                </table>
+          </td>
+      </tr>
+  </table>
 {% endblock %}
