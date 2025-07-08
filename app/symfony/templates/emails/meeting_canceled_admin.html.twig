@@ -11,14 +11,14 @@
                         <h3 class="hello" style="color:black;"> {{ ('booking.email_greeting.' ~ greeting())|trans }} {{ name|default('à vous') }},</h3>
                         <p style="color: #2d1771cf; font-family: Arial, sans-serif; font-size: 15px; margin: 0; line-height: 1.7;">
                                 {{ 'booking.canceled_booking.request'|trans }}
-                            <span style="color:black; "> 
+                            <span style="color:black; ">
                                 {% if meeting.availabilities|length > 0 %}
-                                    <span class="bold" style="font-weight: bold;"> {% set availability = meeting.availabilities.first %} {{ availability.dateStart|date('d/m/Y') }}</span> 
+                                    <span class="bold" style="font-weight: bold;"> {% set availability = meeting.availabilities.first %} {{ availability.dateStart|date('d/m/Y') }}</span>
                                     {{ 'booking.email_booking.at'|trans }}
                                     <span class="bold" style="font-weight: bold;">{{ availability.dateStart|date('H:i') }}</span>
-                                    {{ 'booking.email_booking.with'|trans }}<span style="font-weight: bold;"> {{ name }} </span> 
+                                    {{ 'booking.email_booking.with'|trans }}<span style="font-weight: bold;"> {{ name }} </span>
                                     {{ 'booking.email_booking.in'|trans }}
-                                    <span class="bold" style="font-weight: bold;"> 
+                                    <span class="bold" style="font-weight: bold;">
                                       {% if meeting.mode.value == 'presentiel' %}
                                         {{ 'booking.email_booking.face-to-face'|trans }}
                                         {% elseif meeting.mode.value == 'visio' %}
@@ -28,13 +28,13 @@
                                         {% endif %}
                                     </span>
                                 {% endif %}
-                            </span> 
+                            </span>
                                 {{ 'booking.canceled_booking.goal'|trans }}
-                                <span style="color:#rgb(46, 23, 113); font-weight:bold;"> {{'booking.canceled_booking.action'|trans}} </span>
+                                <span style="color:#rgb(46, 23, 113); font-weight:bold;"> {{ 'booking.canceled_booking.action'|trans }} </span>
                         </p>
 
                         <p style="color: #2d1771cf; font-family: Arial, sans-serif; font-size: 15px; margin:10px 0; line-height: 1.7;">
-                            {{ 'booking.canceled_booking.message_admin'|trans }} 
+                            {{ 'booking.canceled_booking.message_admin'|trans }}
                         </p>
                     </td>
                   </tr>
@@ -42,7 +42,7 @@
                   <tr>
                       <td>
                           <p style="color: #2d1771cf; font-family: Arial, sans-serif; font-size: 15px; margin: 0; line-height: 1.7;">
-                              {{'booking.canceled_booking.encouragement'|trans}}
+                              {{ 'booking.canceled_booking.encouragement'|trans }}
                           </p>
                       </td>
                   </tr>
@@ -117,7 +117,7 @@
                                        {{ recipient_email }}
                                     </td>
                                 </tr>
-                                
+
                                 <tr style="border-bottom: 1px solid #e0d3f7;">
                                     <td style="padding: 8px 0; font-weight: bold; color: #000; width:10%;">
                                         {{ 'booking.email_booking.type'|trans }}
@@ -136,7 +136,6 @@
                                     </td>
                                 </tr>
 
-
                             </table>
 
                           </td>
@@ -146,7 +145,7 @@
                             <td>
                                 <p style="color: #2d1771cf; font-family: Arial, sans-serif; font-size: 15px; margin:10px 0; line-height: 1.7;">
                                     {{ 'booking.canceled_booking.moreInfos'|trans }}
-                                    {{ 'booking.common.church_manager'|trans }} 
+                                    {{ 'booking.common.church_manager'|trans }}
                                 </p>
                             </td>
                         </tr>
