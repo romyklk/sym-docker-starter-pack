@@ -22,7 +22,15 @@
                             <span class="bold" style="font-weight: bold;">{{ availability.dateStart|date('H:i') }}</span>
                             {{ 'booking.email_booking.with'|trans }}<span style="font-weight: bold;"> {{ name }} </span> 
                             {{ 'booking.email_booking.in'|trans }}
-                            <span class="bold" style="font-weight: bold;"> {{ meeting.mode.value|capitalize }}.</span>
+                            <span class="bold" style="font-weight: bold;">
+                                {% if meeting.mode.value == 'presentiel' %}
+                                {{ 'booking.email_booking.face-to-face'|trans }}
+                                {% elseif meeting.mode.value == 'visio' %}
+                                {{ 'booking.email_booking.visio'|trans }}
+                                {% elseif meeting.mode.value == 'telephone' %}
+                                {{ 'booking.email_booking.telephone'|trans }}
+                                {% endif %}
+                            </span>
                         {% endif %}
                     </span> 
                 </p>
