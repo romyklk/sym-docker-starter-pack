@@ -22,6 +22,8 @@ docker-compose.override.yml
 /app/spool/*
 
 # Cache, session files and logs (Symfony3)
+/var/*
+/app/symfony/var/*
 /var/cache/*
 /var/logs/*
 /var/sessions/*

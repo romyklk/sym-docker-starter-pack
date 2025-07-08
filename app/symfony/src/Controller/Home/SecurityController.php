@@ -19,17 +19,10 @@ class SecurityController extends AbstractController
         defaults: ['_locale' => 'fr'],
         methods: ['GET', 'POST']
     )]
-    public function login(AuthenticationUtils $authenticationUtils, RateLimiterFactory $loginLimiter, Request $request): Response
+    public function login(AuthenticationUtils $authenticationUtils): Response
     {
         if ($this->getUser()) {
             return $this->redirectToRoute('app_middle_user_profil_account');
-        }
-
-        $limiter = $loginLimiter->create($request->getClientIp() ?? 'global');
-        if (false === $limiter->consume(1)->isAccepted()) {
-            $this->addFlash('error', 'Trop de tentatives, veuillez patienter.');
-
-            return $this->redirectToRoute('app_home', ['_locale' => $request->getLocale()]);
         }
 
         $error = $authenticationUtils->getLastAuthenticationError();

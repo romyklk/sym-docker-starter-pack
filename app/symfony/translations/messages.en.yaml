@@ -55,6 +55,19 @@ app:
     to: "to"
     of: "of"
 
+    contribution:
+        add_contribution: "Add Contribution"
+        edit_contribution: "Edit Contribution"
+        delete_contribution: "Delete Contribution"
+        add_contribution_transaction: "Add Contribution Transaction"
+        delete_contribution_transaction: "Delete Contribution Transaction"
+        flashMessage:
+            create: "Contribution created successfully."
+            edit: "Contribution updated successfully."
+            delete: "Contribution deleted successfully."
+            transaction_added: "Transaction added successfully."
+            transaction_deleted: "Transaction deleted successfully."
+
     error:
         invalid_user: "Invalid user."
         access_denied: "You do not have access to this content."
@@ -157,55 +170,7 @@ app:
         success_full: "has been successfully completed."
         acount_actif: "Your account is now active. You will find your login information attached, including a temporary password."
         security_advice: "For security reasons, we strongly recommend changing this temporary password upon your first login, by going to your account settings."
-
-
-    email_booking:
-        subject: "Appointment Request"
-        request_received: "Your appointment request has been successfully recorded for the date of "
-        notification: " It is currently awaiting confirmation. You will receive a notification once it has been approved."
-        detail: "Appointment Details"
-        church: "Church:"
-        address: "Address:"
-        city: "City:"
-        type: "Type:"
-        theme: "Subject:"
-        mode: "Mode"
-        at: "at"
-        sincerely: "Sincerely"
-        teams: "The Team"
-        time: "Appointment Time: "
-        status: "Status"
-        date_time: "Appointment Date: "
-        with: "with "
-        in: "in"
-        not_church: "Church not defined"
-        description: "Description:"
-        participant: "Participant(s): "
-        question: "If you have any questions, feel free to contact your church directly from your Church Manager personal space."
-        note: "Important Note"
-        for: "for"
-        moreInfos: "To view the details of your appointment, access your Church Manager personal space."
-
-    email_bookingAdmin:
-        request_received: "You have received a new appointment request from "
-        notification: "To view the details of this appointment request, access your Church Manager personal space."
-        moreInfos: "Please process appointment requests within a maximum of 24 hours. This ensures better internal organization and shows members that their request is being handled promptly."
-
-    validation_booking: 
-        subject: "Appointment Confirmed!"
-        detail: "Appointment Summary"
-        your_metting: "Good news, your appointment scheduled for"
-        on: "at"
-        with: "with"
-        goal: "has been successfully confirmed."
-        respect: "Please make sure to attend this appointment. If you're unable to, you can cancel it at any time directly from your personal Church Manager account."
-        why: "This helps the team better organize the schedule and allows someone else to take the available time slot."
-        note: "Important Note"
-        after: "After"
-        number: "2 missed or canceled appointments"
-        next: "without justification, it will no longer be possible to book online. Any new request will have to be made directly through your church's administration."
-
-
+   
     email_invitation_worship:
         subject: "Special invitation"
         dear: "Drear"

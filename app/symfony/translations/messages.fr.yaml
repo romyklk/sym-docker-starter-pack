@@ -83,14 +83,25 @@ app:
     error:
         invalid_user: "Utilisateur invalide."
         access_denied: "Vous n'avez pas accès à ce contenu."
-
+    contribution:
+        add_contribution: "Ajouter une contribution"
+        edit_contribution: "Modifier la contribution"
+        delete_contribution: "Supprimer la contribution"
+        add_contribution_transaction: "Ajouter une transaction"
+        delete_contribution_transaction: "Supprimer la transaction"
+        flashMessage:
+            create: "Contribution créée avec succès."
+            edit: "Contribution mise à jour."
+            delete: "Contribution supprimée."
+            transaction_added: "Transaction ajoutée avec succès."
+            transaction_deleted: "Transaction supprimée."
     common: 
         back: "Retour"
         cancel: "Annuler"
         slogan: "Centralisez. Organisez. Maîtrisez."
         church_manager: "Church Manager"
         at: "Chez"
-        go_: "Aller sur le site"
+        go_site: "Aller sur le site"
 
     department:
         title: "Gestion des departements"
@@ -192,64 +203,6 @@ app:
         success_full: "a été effectuée avec succès."
         acount_actif: "Votre compte est dès à présent actif. Vous trouverez ci-joint vos informations de connexion, incluant un mot de passe temporaire."
         security_advice: "Par mesure de sécurité, nous vous recommandons fortement de modifier ce mot de passe temporaire dès votre première connexion, en vous rendant dans les paramètres de votre compte."
-
-
-    email_booking:
-        subject: "Demande de rendez-vous" 
-        request_received: "Votre demande de rendez-vous a bien été enregistrée pour la date du "
-        notification: " Elle est actuellement en attente de confirmation. Vous recevrez une notification dès qu'elle sera validée."
-        detail: "Détail du rendez-vous"
-        church: "Église:"
-        address: "Adresse:"
-        city: "Ville:"
-        type: "Type:"
-        theme: "Sujet:"
-        mode: "Mode"
-        at: "à"
-        sincerely: "Cordialement"
-        teams: "L'équipe"
-        time: "Heure du rendez-vous: "
-        status : "Status"
-        date_time: "Date du rendez-vous: "
-        with: "avec "
-        in: "en"
-        not_church: "Église non définie"
-        description: "Description:"
-        participant: "Participant(s): "
-        question: "Si vous avez la moindre question, n’hésitez pas à contacter votre église directement depuis votre espace personnel Church Manager."
-        note: "Note importante"
-        for: "pour le"
-        moreInfos: "Pour consulter les détails de votre rendez-vous,  accedez votre espace personnel Church Manager."
-
-    email_bookingAdmin: 
-        request_received: "Vous avez reçu une nouvelle demande de rendez-vous de la part de  "
-        notification: "Pour consulter les détails de cette demande de rendez-vous,  accedez votre espace personnel Church Manager."
-        moreInfos: "Merci de traiter les demandes de rendez-vous dans un délai maximum de 24h. Cela permet une meilleure organisation interne et montre aux membres que leur demande est prise en compte rapidement."
-
-
-    validation_booking: 
-        subject: "Rendez-vous confirmé !"
-        detail: "Récapitulatif rendez-vous"
-        your_metting: "Bonne nouvelle, votre rendez-vous prévu le"
-        on: "à"
-        with: "avec"
-        goal: "a bien été confirmé."
-        respect: "Merci de bien vouloir honorer ce rendez-vous. En cas d’empêchement, vous avez la possibilité de l’annuler à tout moment directement depuis votre espace personnel Church Manager"
-        why: "Cela permet à l’équipe de mieux organiser les plannings et de faire bénéficier le créneau à une autre membre"
-        note: "Note important"
-        after: "Après"
-        number: "2 rendez-vous non honorés et ou annulés"
-        next: "sans justification, il ne sera plus possible de prendre de rendez-vous en ligne. Toute nouvelle demande devra être effectuée directement auprès de l'administration de votre église."
-
-
-    canceled_booking: 
-        subject: "Rendez-vous annulé !"
-        your_metting: "Votre rendez-vous prévu le"
-        on: "à"
-        with: "avec"
-        goal: "a été"
-        action: "ANNULÉ"
-        motif: "Pour en savoir plus sur cette décision, vous pouvez contacter directement l'administration de votre église. Vous avez bien entendu la possibilité de reprendre un nouveau rendez-vous à une date ultérieure depuis votre espace personnel Church Manager."
 
     email_invitation_worship:
         subject: "Invitation spéciale"

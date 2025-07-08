@@ -74,6 +74,12 @@ class Entite
     #[ORM\OneToMany(targetEntity: EntiteDuplicationQuota::class, mappedBy: 'entite')]
     private Collection $duplicationQuotas;
 
+    /**
+     * @var Collection<int, Contribution>
+     */
+    #[ORM\OneToMany(targetEntity: Contribution::class, mappedBy: 'church')]
+    private Collection $contributions;
+
     public function __construct()
     {
         $this->users = new ArrayCollection();
@@ -83,6 +89,7 @@ class Entite
         $this->meetings = new ArrayCollection();
         $this->availabilities = new ArrayCollection();
         $this->duplicationQuotas = new ArrayCollection();
+        $this->contributions = new ArrayCollection();
     }
 
     public function __toString(): string
@@ -347,6 +354,36 @@ class Entite
             // set the owning side to null (unless already changed)
             if ($duplicationQuota->getEntite() === $this) {
                 $duplicationQuota->setEntite(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Contribution>
+     */
+    public function getContributions(): Collection
+    {
+        return $this->contributions;
+    }
+
+    public function addContribution(Contribution $contribution): static
+    {
+        if (!$this->contributions->contains($contribution)) {
+            $this->contributions->add($contribution);
+            $contribution->setChurch($this);
+        }
+
+        return $this;
+    }
+
+    public function removeContribution(Contribution $contribution): static
+    {
+        if ($this->contributions->removeElement($contribution)) {
+            // set the owning side to null (unless already changed)
+            if ($contribution->getChurch() === $this) {
+                $contribution->setChurch(null);
             }
         }
 
