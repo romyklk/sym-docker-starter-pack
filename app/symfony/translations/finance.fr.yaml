@@ -1,0 +1,20 @@
+finance:
+  email_greeting:
+    morning: "Bonjour"
+    evening: "Bonsoir"
+  
+  common:
+    name: "Nom:" 
+    current_balance: "Solde actuel:"
+    desired_balance: "Solde souhaité:"
+    created_at: "Date de création:"
+    created_by: "Créée par:"
+    church_manager: "Church Manager"
+    my_space: "Aller à mon espace"
+
+
+  contribution:
+    request: "Une nouvelle contribution a été ajoutée, vous trouverez ci-dessous une partie des informations mises à jour."
+    detail: "Détails de la contribution"
+    security_note: "Par mesure de sécurité, certaines informations liées à cette contribution ne sont pas communiquées par email, mais restent accessibles depuis votre espace "
+    
