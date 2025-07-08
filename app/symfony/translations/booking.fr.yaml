@@ -10,7 +10,10 @@ booking:
     teams_church: "L'équipe de l'église "
     church: "Église"
     address: "Adresse"
-
+    make_meeting: "Prendre rendez-vous"
+    personnal_space: "Espace personnel"
+    admin_space: "Espace administrateur"
+    my_space: "Aller à mon espace"
 
   email_booking:
     subject: "Demande de rendez-vous" 
@@ -76,13 +79,24 @@ booking:
   canceled_booking: 
     subject: "Rendez-vous annulé !"
     your_metting: "Votre rendez-vous prévu le"
+    request: "Nous vous informons que votre rendez-vous initialement prévu le "
+    message: "Si cette annulation ne correspond pas à votre intention, nous vous invitons à vérifier les détails depuis votre espace personnel et à reprendre contact avec le service de votre assemblée si besoin."
+    message_admin: "Si cette annulation ne correspond pas à votre intention, nous vous invitons à vérifier les détails depuis votre espace administrateur et à reprendre contact avec le membre ou la personne concernée."
+    otherwise: "Dans le cas contraire, n'hésitez pas à réserver un nouveau créneau selon vos disponibilités."
+    plan: "Dans le cas contraire, vous pouvez planifier un nouveau rendez-vous à tout moment depuis votre espace personnel "
     on: "à"
     with: "avec"
     goal: "a été"
-    action: "ANNULÉ"
+    action: "ANNULÉ."
+    encouragement: "Nous vous encourageons, si cela vous est possible, à proposer de nouveaux créneaux de disponibilité. Cela facilitera grandement l’accès des membres à un accompagnement fluide et serein, favorisant ainsi leur engagement au sein de l’église."
     motif: "Pour en savoir plus sur cette décision, vous pouvez contacter directement l'administration de votre église. Vous avez bien entendu la possibilité de reprendre un nouveau rendez-vous à une date ultérieure depuis votre espace personnel Church Manager."
-  
+    cancel_detail: "Détails du rendez-vous annulé"
+    moreInfos: "D’autres informations concernant ce rendez-vous sont disponibles dans votre espace "
+    
+
+
   confirmed_booking: 
     request: "Nous avons le plaisir de vous informer que votre demande de rendez-vous avec "
     request_end: "a été dûment confirmée par le service d’administration"
     message: "En cas de retard ou de difficulté de dernière minute, il est impératif de prévenir le service concerné de l'assemblée dans les plus brefs délais."
+    

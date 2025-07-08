@@ -62,7 +62,13 @@
                                         {{ 'booking.email_booking.mode'|trans }}
                                     </td>
                                     <td style="padding: 8px 5px; font-size: 13px; color: #000;">
-                                       {{ meeting.mode.value }}
+                                        {% if meeting.mode.value == 'presentiel' %}
+                                        {{ 'booking.email_booking.face-to-face'|trans }}
+                                        {% elseif meeting.mode.value == 'visio' %}
+                                        {{ 'booking.email_booking.visio'|trans }}
+                                        {% elseif meeting.mode.value == 'telephone' %}
+                                        {{ 'booking.email_booking.telephone'|trans }}
+                                        {% endif %}
                                     </td>
                                 </tr>
                             </table>
