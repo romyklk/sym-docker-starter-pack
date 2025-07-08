@@ -6,7 +6,7 @@
         <tr>
             <td style="padding-bottom: 30px;">
                 <h3 style="color: #2d1771; font-family: Arial, sans-serif; margin: 0; font-size: 18px;">
-                {{ ('booking.email_greeting.' ~ greeting())|trans }} {{ name }} 
+                {{ ('booking.email_greeting.' ~ greeting())|trans }} {{ name }}
                 </h3>
             </td>
         </tr>
@@ -15,17 +15,17 @@
             <td>
                 <p style="color: #2d1771cf; font-family: Arial, sans-serif; font-size: 15px; margin: 0; line-height: 1.7;">
                     {{ 'booking.email_bookingAdmin.request_received'|trans }}
-                    <span style="font-weight: bold; color: black;"> {{ name }} </span> 
+                    <span style="font-weight: bold; color: black;"> {{ name }} </span>
                     {{ 'booking.email_booking.for'|trans }}
                     <span style="color:black; ">
                         {% if meeting.availabilities|length > 0 %}
-                            <span class="bold" style="font-weight: bold;"> {% set availability = meeting.availabilities.first %} {{ availability.dateStart|date('d/m/Y') }}</span> 
+                            <span class="bold" style="font-weight: bold;"> {% set availability = meeting.availabilities.first %} {{ availability.dateStart|date('d/m/Y') }}</span>
                             {{ 'booking.email_booking.at'|trans }}
                             <span class="bold" style="font-weight: bold;">{{ availability.dateStart|date('H:i') }}</span>
                             {{ 'booking.email_booking.in'|trans }}
                             <span class="bold" style="font-weight: bold;"> {{ meeting.mode.value|capitalize }}.</span>
                         {% endif %}
-                    </span> 
+                    </span>
                 </p>
             </td>
         </tr>
