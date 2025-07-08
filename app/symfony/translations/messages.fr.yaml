@@ -102,6 +102,8 @@ app:
         church_manager: "Church Manager"
         at: "Chez"
         go_site: "Aller sur le site"
+        email: "Email :"
+        password: "Mot de passe :"
 
     department:
         title: "Gestion des departements"
@@ -195,6 +197,9 @@ app:
         priority: "La confidentialité et la sécurité de vos données sont notre priorité. Veillez à ne jamais partager votre mot de passe"
         user_name: "Votre identifiant"
         password: "Mot de passe temporaire"
+        your_id: "Nous vous recommandons fortement de modifier ce mot de passe temporaire dès votre première connexion."
+        login_infos: "Indentifiants de connexion"
+
 
     new_acount_organization:
         title: Ouverture du compte

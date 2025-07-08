@@ -50,6 +50,9 @@ app:
         cancel: "Cancel"
         slogan: "Centralize. Organize. Master it."
         at: "at"
+        email: "Email :"
+        password: "Password :"
+
     
     on: "on"
     to: "to"
@@ -161,6 +164,9 @@ app:
         priority: "The confidentiality and security of your data are our top priority. Never share your password."
         user_name: "Your username"
         password: "Temporary password"
+        your_id: "We strongly recommend changing this temporary password upon your first login."
+        login_infos: "Login credentials"
+
 
 
     new_acount_organization:
