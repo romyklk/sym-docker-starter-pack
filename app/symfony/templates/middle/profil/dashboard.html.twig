@@ -34,7 +34,6 @@
         <div class="dashboard__welcome">
             <div class="dashboard__welcome-profile">
                 {% if app.user.picture %}
-
                     <div class="dashboard__welcome-avatar" data-controller="profile-image" data-upload-url="{{ path('app_middle_user_profil_upload_picture', {id: app.user.id}) }}">
                         <img src="{{ app.user.picture ? vich_uploader_asset(app.user, 'pictureFile') : asset('build/images/avatar-placeholder.png') }}" alt="{{ app.user.firstName }} {{ app.user.lastName }}" class="dashboard__avatar-img" data-profile-image-target="avatar">
                         <div class="dashboard__avatar-edit" data-action="click->profile-image#triggerFileUpload">
@@ -85,25 +84,20 @@
 
         <!-- Tabs Navigation -->
         {{ component('tab_component_with_anchors', {
-    tabs: [
-    {id: 'profile', title: 'app.availability.dashboard.common.dash'|trans, icon: 'fa-solid fa-gauge-high'},
-    {id: 'meetings', title: 'app.availability.dashboard.common.my_booking'|trans, icon: 'fa-solid fa-calendar-check', url: path('app_middle_user_profil_meetings_api')},
-    {id: 'activities', title: 'app.availability.dashboard.common.activity'|trans, icon: 'fa-solid fa-calendar-days', url: path('app_middle_user_profil_activities')},
-    {id: 'settings', title: 'app.availability.dashboard.common.setings'|trans, icon: 'fa-solid fa-gear', url: path('app_middle_user_profil_settings')},
-    ],
-    activeTab: app.request.get('_fragment') ?: 'profile',
-    storageKey: 'userProfileTabs',
-    contentContainer: 'tab-content',
-    }) }}
+            tabs: [
+                {id: 'profile', title: 'app.availability.dashboard.common.dash'|trans, icon: 'fa-solid fa-gauge-high'},
+                {id: 'meetings', title: 'app.availability.dashboard.common.my_booking'|trans, icon: 'fa-solid fa-calendar-check', url: path('app_middle_user_profil_meetings_api')},
+                {id: 'activities', title: 'app.availability.dashboard.common.activity'|trans, icon: 'fa-solid fa-calendar-days', url: path('app_middle_user_profil_activities')},
+                {id: 'settings', title: 'app.availability.dashboard.common.setings'|trans, icon: 'fa-solid fa-gear', url: path('app_middle_user_profil_settings')},
+            ],
+            activeTab: app.request.get('_fragment') ?: 'profile',
+            storageKey: 'userProfileTabs',
+            contentContainer: 'tab-content',
+        }) }}
 
-        <!-- Content Area -->
         <div
             class="dashboard__content" id="tab-content">
-            <!-- Default View (Dashboard) -->
-            <div
-                id="default-content">
-
-                <!-- Activity Cards -->
+            <div id="default-content">
                 <div class="dashboard__activity">
                     {# Intégration du calendrier à partir du fichier partiel #}
                     {{ include('middle/profil/account/_eventcalendar.html.twig', {
