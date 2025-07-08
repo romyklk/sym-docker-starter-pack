@@ -1,14 +1,101 @@
+{% trans_default_domain 'finance' %}
 {% extends 'emails/base_email.html.twig' %}
-
 {% block content %}
-    <h2>Nouvelle contribution ajoutée</h2>
+    <table class="container" cellpadding="0" cellspacing="0" border="0" width="100%">
+      <tr>
+          <td>
+                <!-- Bloc Content -->
+                <table class="content" cellpadding="0" cellspacing="0" border="0" width="100%">
+                  <tr>
+                    <td>
+                        <h3 class="hello" style="color:black;"> {{ ('finance.email_greeting.' ~ greeting())|trans }} {{ user|default('à vous') }},</h3>
+                        <p style="color: #2d1771cf; font-family: Arial, sans-serif; font-size: 15px; margin: 0; line-height: 1.7;">
+                            {{ 'finance.contribution.request'|trans }}
+                        </p>
+                    </td>
+                  </tr>
+                 <!-- Détails de information -->
+                  <tr>
+                    <td>
+                      <table class="advantages" width="100%" cellpadding="0" cellspacing="0" border="0">
+                        <tr>
+                          <td>
+                            <h3 class="hello" style="color:#4527a0;">{{ 'finance.contribution.detail'|trans }}</h3>
+                          </td>
+                        </tr>
+                        <tr style="margin: 35px 0; padding: 25px; background-color:#eae2f482; width: 99%; margin-right: 5px;">
+                          <td style="padding: 4px 10px;">
+                           <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse: collapse; text-align: left;">
 
-    <ul>
-        <li><strong>Nom :</strong> {{ name }}</li>
-        <li><strong>Solde actuel :</strong> {{ balance|number_format(2, '.', ' ') }} €</li>
-        <li><strong>Solde souhaité :</strong> {{ targetBalance|number_format(2, '.', ' ') }} €</li>
-        <li><strong>Date de création :</strong> {{ createdAt|date('d/m/Y H:i') }}</li>
-        <li><strong>Créé par :</strong> {{ createdBy }}</li>
-    </ul>
-    <hr>
+                                <tr style="border-bottom: 1px solid #e0d3f7;">
+                                    <td style="padding: 8px 0; font-weight: bold; color: #000;     width: 130px;">
+                                        {{ 'finance.common.name'|trans }}
+                                    </td>
+                                    <td style="padding: 8px 5px; font-size: 13px; color: #000;">
+                                       {{ name }}
+                                    </td>
+                                </tr>
+
+                                 <tr style="border-bottom: 1px solid #e0d3f7;">
+                                    <td style="padding: 8px 0; font-weight: bold; color: #000;">
+                                        {{ 'finance.common.current_balance'|trans }}
+                                    </td>
+                                    <td style="padding: 8px 5px; font-size: 13px; color: #000;">
+                                       {{ balance|number_format(2, '.', ' ') }} €
+                                    </td>
+                                </tr>
+
+                                <tr style="border-bottom: 1px solid #e0d3f7;">
+                                    <td style="padding: 8px 0; font-weight: bold; color: #000; ">
+                                        {{ 'finance.common.desired_balance'|trans }}
+                                    </td>
+                                    <td style="padding: 8px 5px; font-size: 13px; color: #000;">
+                                       {{ targetBalance|number_format(2, '.', ' ') }} €
+                                    </td>
+                                </tr>
+
+                                <tr style="border-bottom: 1px solid #e0d3f7;">
+                                    <td style="padding: 8px 0; font-weight: bold; color: #000;">
+                                        {{ 'finance.common.created_at'|trans }}
+                                    </td>
+                                    <td style="padding: 8px 5px; font-size: 13px; color: #000;">
+                                       {{ createdAt|date('d/m/Y H:i') }}
+                                    </td>
+                                </tr>
+
+                                <tr style="border-bottom: 1px solid #e0d3f7; ">
+                                    <td style="padding: 8px 0; font-weight: bold; color: #000;">
+                                        {{ 'finance.common.created_by'|trans }}
+                                    </td>
+                                    <td style="padding: 8px 5px; font-size: 13px; color: #000;">
+                                     {{ createdBy }}
+                                    </td>
+                                </tr>
+                            </table>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <p style="color: #2d1771cf; font-family: Arial, sans-serif; font-size: 15px; margin:10px 0; line-height: 1.7;">
+                                    {{ 'finance.contribution.security_note'|trans }}
+                                    {{ 'finance.common.church_manager'|trans }}
+                                </p>
+                            </td>
+                        </tr>
+                        <!-- Aller sur le site -->
+                        <tr>
+                          <td align="center">
+                          <a href="{{ demoLink|default('https://churchmanager.fr/login') }}"
+                            style="display:inline-block; background-color:#4527a0; color:white; padding:14px 26px; border-radius:8px; text-decoration:none; font-weight:bold; font-size:16px; margin:30px 0; text-align:center;" arget="_blank" rel="noopener noreferrer">
+                            {{ 'finance.common.my_space'|trans }}
+                          </a>
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+                </table>
+          </td>
+      </tr>
+  </table>
 {% endblock %}
