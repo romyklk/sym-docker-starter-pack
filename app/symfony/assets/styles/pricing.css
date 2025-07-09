@@ -166,8 +166,6 @@
     position: relative;
 }
 
-
-
 .pricing-hero__badge-star {
     display: flex;
     align-items: center;
@@ -202,8 +200,6 @@
     position: relative;
 }
 
-
-
 .pricing-hero__title {
     font-size: var(--font-size-hero-title);
     font-weight: 800;
@@ -235,7 +231,6 @@
 .pricing-plans {
     padding: var(--spacing-section-padding) 0;
     background-color: #fff;
-    display: none;
 }
 
 .pricing-plans__header {
