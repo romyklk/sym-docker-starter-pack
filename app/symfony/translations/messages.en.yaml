@@ -929,6 +929,10 @@ app:
         copyright: 'All Rights Reserved.'
     user:
         title: "Member Dashboard"
+        email:
+            subject:
+                status_enabled: "Your account has been activated"
+                status_disabled: "Your account has been deactivated"
         api:
             status:
                 loading: "Updating status..."
