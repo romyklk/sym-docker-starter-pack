@@ -8,6 +8,7 @@ use App\Entity\LinkRegister;
 use App\Entity\LinkRegisterGroup;
 use App\Entity\User;
 use App\Enum\RoleEnum;
+use App\Message\NewMemberMessage;
 use App\Repository\FonctionRepository;
 use App\Service\FlashMessageService;
 use App\Service\MailerService;
@@ -48,11 +49,14 @@ class UserRegisterManager extends BaseManager
 
             $encodedPassword = $this->userPasswordHasher->hashPassword($user, $plainPassword);
 
+            $user->setUsername($user->getEmail());
             $user->setPassword($encodedPassword);
             $user->setEnabled(false);
             $user->setRole(RoleEnum::ROLE_MEMBER);
             $this->entityManager->persist($user);
             $this->entityManager->flush();
+
+            $this->messageBus->dispatch(new NewMemberMessage($user, $plainPassword, $user->getEntite()->getOrganization()->getName()));
 
             return [
                 'success' => true,
@@ -90,7 +94,7 @@ class UserRegisterManager extends BaseManager
             $this->translator->trans('app.reset_password.email_subject'),
             (string) $_ENV['APP_EMAIL_SERVICE'],
             (string) $user->getEmail(),
-            'emails/email_mdp_reset.html.twig',
+            'emails/email_registration_manual.html.twig',
             [
                 'resetToken' => $resetToken,
                 'user' => $user->getUserIdentifier(),

@@ -80,6 +80,12 @@ class Entite
     #[ORM\OneToMany(targetEntity: Donation::class, mappedBy: 'entite')]
     private Collection $donations;
 
+    /**
+     * @var Collection<int, Contribution>
+     */
+    #[ORM\OneToMany(targetEntity: Contribution::class, mappedBy: 'church')]
+    private Collection $contributions;
+
     public function __construct()
     {
         $this->users = new ArrayCollection();
@@ -90,6 +96,7 @@ class Entite
         $this->availabilities = new ArrayCollection();
         $this->duplicationQuotas = new ArrayCollection();
         $this->donations = new ArrayCollection();
+        $this->contributions = new ArrayCollection();
     }
 
     public function __toString(): string
@@ -378,12 +385,42 @@ class Entite
         return $this;
     }
 
+    /**
+     * @return Collection<int, Contribution>
+     */
+    public function getContributions(): Collection
+    {
+        return $this->contributions;
+    }
+
+    public function addContribution(Contribution $contribution): static
+    {
+        if (!$this->contributions->contains($contribution)) {
+            $this->contributions->add($contribution);
+            $contribution->setChurch($this);
+        }
+
+        return $this;
+    }
+
     public function removeDonation(Donation $donation): static
     {
         if ($this->donations->removeElement($donation)) {
             // set the owning side to null (unless already changed)
             if ($donation->getEntite() === $this) {
                 $donation->setEntite(null);
+
+            }
+        }
+        return $this;
+    }
+    
+    public function removeContribution(Contribution $contribution): static
+    {
+        if ($this->contributions->removeElement($contribution)) {
+            // set the owning side to null (unless already changed)
+            if ($contribution->getChurch() === $this) {
+                $contribution->setChurch(null);
             }
         }
 

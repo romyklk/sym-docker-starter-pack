@@ -27,9 +27,9 @@ class Departmentmanager extends BaseManager
     /**
      * @return CategoryFonction[]
      */
-    public function getAllCategoryFonction(): array
+    public function getAllCategoryFonction(User $user): array
     {
-        return $this->categoryFonctionRepository->getAllCategoryFonction();
+        return $this->categoryFonctionRepository->getAllCategoryFonction($user);
     }
 
     /**

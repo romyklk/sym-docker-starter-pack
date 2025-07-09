@@ -8,11 +8,11 @@ use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 
 #[AsMessageHandler]
-final class BudgetMessageHandler
+final readonly class BudgetMessageHandler
 {
     public function __construct(
-        private readonly MailerService $mailerService,
-        private readonly ParameterBagInterface $parameterBag,
+        private MailerService $mailerService,
+        private ParameterBagInterface $parameterBag,
     ) {
     }
 

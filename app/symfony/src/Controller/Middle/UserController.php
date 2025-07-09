@@ -52,12 +52,10 @@ final class UserController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             $userRegister->setEntite($linkRegister->getUser()->getEntite());
-
             $this->userRegisterManager->create($userRegister);
+            $this->userRegisterManager->addMemberToLinkRegisterGroup($userRegister, $linkRegister);
 
             $this->addFlash('success', $this->translator->trans('app.register.flash.success.account_created'));
-
-            $this->userRegisterManager->addMemberToLinkRegisterGroup($userRegister, $linkRegister);
 
             return $this->redirectToRoute('app_login');
         }

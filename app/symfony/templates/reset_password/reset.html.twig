@@ -2,6 +2,11 @@
 
 {% block title %}{{ 'app.reset_password.create_new_password_title'|trans }}{% endblock %}
 
+{% block stylesheets %}
+{{ parent() }}
+<link rel="stylesheet" href="{{ asset('styles/login.css') }}">
+{% endblock %}
+
 {% block body %}
 <div class="container-fluid px-4 py-5 d-flex align-items-center justify-content-center min-vh-100">
     <div class="row justify-content-center w-100">

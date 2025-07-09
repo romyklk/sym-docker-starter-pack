@@ -49,10 +49,27 @@ app:
         back: "Back"
         cancel: "Cancel"
         slogan: "Centralize. Organize. Master it."
+        at: "at"
+        email: "Email :"
+        password: "Password :"
+
     
     on: "on"
     to: "to"
     of: "of"
+
+    contribution:
+        add_contribution: "Add Contribution"
+        edit_contribution: "Edit Contribution"
+        delete_contribution: "Delete Contribution"
+        add_contribution_transaction: "Add Contribution Transaction"
+        delete_contribution_transaction: "Delete Contribution Transaction"
+        flashMessage:
+            create: "Contribution created successfully."
+            edit: "Contribution updated successfully."
+            delete: "Contribution deleted successfully."
+            transaction_added: "Transaction added successfully."
+            transaction_deleted: "Transaction deleted successfully."
 
     error:
         invalid_user: "Invalid user."
@@ -112,6 +129,7 @@ app:
         email_teams_cm: "The Church Manager team"
         copyright: "All rights reserved."
         cancel: "Cancel"
+        login_info: "Informations de connexion"
 
     email_activate_count: 
         subject: "Your account is activated!"
@@ -131,68 +149,34 @@ app:
         departement: "Service"
         fonction: "Fonction"
         note: "Account activation"
-        bote_message: "For security and confidentiality reasons, your account will only be activated after validation by your church's administrator."
+        bote_message: "For security reasons, your account will only be activated after validation by your church's administrator."
         note_rappel: "You will be notified as soon as your account is activated and ready to be used."
         note_guide: "If your account is not activated within 24 hours, please contact the head of your department or your church administration."
 
     registration_count_user_manual:
         subject: "Your account has been created!"
         article: "The church"
-        message: "has created a ChurchManager account for you, our platform dedicated to church management. You can access your member area using your login details below:"
-        login: "I log in"
-        security_note: "Note security"
-        security_message: "For security reasons, it is recommended that you change this password upon your first login from your member area."
-        priority: "The confidentiality and security of your data are our top priority. Please make sure to never share your password."
+        message: "has created an account for you on"
+        message_end: "our platform dedicated to church management."
+        login: "Log in"
+        security_note: "Security Notice"
+        security_message: "For security reasons, it is recommended to change this password upon your first login from your member area."
+        priority: "The confidentiality and security of your data are our top priority. Never share your password."
         user_name: "Your username"
-        password: "Your password"
-
-    email_booking:
-        subject: "Appointment Request"
-        request_received: "Your appointment request has been successfully recorded for the date of "
-        notification: " It is currently awaiting confirmation. You will receive a notification once it has been approved."
-        detail: "Appointment Details"
-        church: "Church:"
-        address: "Address:"
-        city: "City:"
-        type: "Type:"
-        theme: "Subject:"
-        mode: "Mode"
-        at: "at"
-        sincerely: "Sincerely"
-        teams: "The Team"
-        time: "Appointment Time: "
-        status: "Status"
-        date_time: "Appointment Date: "
-        with: "with "
-        in: "in"
-        not_church: "Church not defined"
-        description: "Description:"
-        participant: "Participant(s): "
-        question: "If you have any questions, feel free to contact your church directly from your Church Manager personal space."
-        note: "Important Note"
-        for: "for"
-        moreInfos: "To view the details of your appointment, access your Church Manager personal space."
-
-    email_bookingAdmin:
-        request_received: "You have received a new appointment request from "
-        notification: "To view the details of this appointment request, access your Church Manager personal space."
-        moreInfos: "Please process appointment requests within a maximum of 24 hours. This ensures better internal organization and shows members that their request is being handled promptly."
-
-    validation_booking: 
-        subject: "Appointment Confirmed!"
-        detail: "Appointment Summary"
-        your_metting: "Good news, your appointment scheduled for"
-        on: "at"
-        with: "with"
-        goal: "has been successfully confirmed."
-        respect: "Please make sure to attend this appointment. If you're unable to, you can cancel it at any time directly from your personal Church Manager account."
-        why: "This helps the team better organize the schedule and allows someone else to take the available time slot."
-        note: "Important Note"
-        after: "After"
-        number: "2 missed or canceled appointments"
-        next: "without justification, it will no longer be possible to book online. Any new request will have to be made directly through your church's administration."
+        password: "Temporary password"
+        your_id: "We strongly recommend changing this temporary password upon your first login."
+        login_infos: "Login credentials"
 
 
+
+    new_acount_organization:
+        title: "Account Opening"
+        acount_created_success: "The account creation"
+        acount_created_success_end: "for the church"
+        success_full: "has been successfully completed."
+        acount_actif: "Your account is now active. You will find your login information attached, including a temporary password."
+        security_advice: "For security reasons, we strongly recommend changing this temporary password upon your first login, by going to your account settings."
+   
     email_invitation_worship:
         subject: "Special invitation"
         dear: "Drear"
@@ -951,6 +935,10 @@ app:
         copyright: 'All Rights Reserved.'
     user:
         title: "Member Dashboard"
+        email:
+            subject:
+                status_enabled: "Your account has been activated"
+                status_disabled: "Your account has been deactivated"
         api:
             status:
                 loading: "Updating status..."

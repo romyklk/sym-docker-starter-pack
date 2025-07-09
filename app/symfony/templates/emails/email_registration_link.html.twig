@@ -1,26 +1,81 @@
 {% extends 'emails/base_email.html.twig' %}
-
 {% block content %}
-    <h3 class="hello">{{ ('app.email_greeting.' ~ greeting())|trans }} {{ user }}</h3><!-- ici user doit nous retourner le nom du membre qui vient de s'inscrire via un lien -->
-    <p>{{ 'app.registration_validation_link.message'|trans }}</p>
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family: Arial, sans-serif;">
+        <tr>
+            <td style="padding-bottom: 30px;">
+                <h3 style="color: #2d1771; font-family: Arial, sans-serif; margin: 0; font-size: 18px;">
+                {{ ('app.email_greeting.' ~ greeting())|trans }} {{ user }}
+                </h3>
+            </td>
+        </tr>
 
-    <div style="text-align: center;" class="more_infos_email">
-        <b>{{ 'app.registration_validation_link.infos'|trans }}&nbsp; <i class="fa-solid fa-arrow-down"></i></b>
-    </div>
+        <tr>
+            <td>
+                <p style="color: #2d1771cf; font-family: Arial, sans-serif; font-size: 15px; margin: 0; line-height: 1.7;">
+                {{ 'app.registration_validation_link.message'|trans }}
+                </p>
+            </td>
+        </tr>
 
-    <div class="infosInscriptionEmail">
-        <p><span><i class="fa-solid fa-circle"></i>&nbsp;{{ 'app.registration_validation_link.church'|trans }}:</span> Phila Cité des adorateurs</p><!-- Nom de l'église -->
-        <p><span><i class="fa-solid fa-circle"></i>&nbsp;{{ 'app.registration_validation_link.departement'|trans }}:</span> Multimédia</p><!-- Nom du départemant -->
-        <p><span><i class="fa-solid fa-circle"></i>&nbsp;{{ 'app.registration_validation_link.fonction'|trans }}:</span> Photographe/retoucheur</p><!-- Nom de la fonction-->
-    </div>
+        <tr>
+            <td style="padding: 20px 0;">
+                <h4 style="color: #2d1771; font-family: Arial, sans-serif; margin: 0; font-size: 16px;">
+                {{ 'app.registration_validation_link.infos'|trans }}
+                </h4>
+            </td>
+        </tr>
 
-    <div class="security-info">
-        <p><strong>{{ 'app.registration_validation_link.note'|trans }}</strong></p>
-        <p class="security-message">{{ 'app.registration_validation_link.note_message'|trans }}</p>
-        <p class="security-message">{{ 'app.registration_validation_link.note_rappel'|trans }}</p>
-        <p class="security-message">{{ 'app.registration_validation_link.note_guide'|trans }}</p>
-    </div>
+        <tr>
+            <td style="background-color: rgba(197, 179, 230, 0.3); padding: 20px 5px; border-radius: 7px;">
+                <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                    <td style="color: #2d1771cf; font-family: Arial, sans-serif; font-size: 15px; padding-bottom: 5px;">
+                        <strong>- {{ 'app.registration_validation_link.church'|trans }}:</strong>
+                        <!-- Récupérer le nom de l'église ici -->
+                    </td>
+                </tr>
+                <tr>
+                    <td style="color:#2d1771cf; font-family: Arial, sans-serif; font-size: 15px; padding-bottom: 5px;">
+                    <strong>- {{ 'app.registration_validation_link.departement'|trans }}:</strong> <!--Récupérer ici le département auquel s'est inscrit la personne-->
+                    </td>
+                </tr>
+                <tr>
+                    <td style="color: #2d1771cf; font-family: Arial, sans-serif; font-size: 15px; padding-bottom: 5px;">
+                    <strong>- {{ 'app.registration_validation_link.fonction'|trans }}:</strong> <!-- Récuperer la fonction de la personne -->
+                    </td>
+                </tr>
+                </table>
+            </td>
+        </tr>
 
-    <p>{{ 'app.reset_password.email_regards'|trans }}</p>
-    <p><strong>{{ 'app.reset_password.email_team_cm'|trans }}</strong></p>
+        <tr>
+            <td style="padding: 20px 0;">
+                <h4 style="color: #2d1771; font-family: Arial, sans-serif; margin: 0; font-size: 16px;">
+                {{ 'app.registration_validation_link.note'|trans }}
+                </h4>
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                    <td style="color: #2d1771cf; font-family: Arial, sans-serif; font-size: 15px; padding-bottom: 10px;">
+                    {{ 'app.registration_validation_link.note_message'|trans }}
+                    </td>
+                </tr>
+                <tr>
+                    <td style="color: #2d1771cf; font-family: Arial, sans-serif; font-size: 15px; padding-bottom: 10px;">
+                    {{ 'app.registration_validation_link.note_rappel'|trans }}
+                    </td>
+                </tr>
+                <tr>
+                    <td style="color: #2d1771cf; font-family: Arial, sans-serif; font-size: 15px;">
+                    {{ 'app.registration_validation_link.note_guide'|trans }}
+                    </td>
+                </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
 {% endblock %}

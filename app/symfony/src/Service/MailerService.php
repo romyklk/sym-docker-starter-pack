@@ -13,7 +13,7 @@ use Symfony\Component\Mime\Email;
 
 class MailerService
 {
-    public const NAME_APPLICATION = 'Church Manager';
+    public const NAME_APPLICATION = 'ChurchManager';
 
     public function __construct(
         private readonly MailerInterface $mailer,
