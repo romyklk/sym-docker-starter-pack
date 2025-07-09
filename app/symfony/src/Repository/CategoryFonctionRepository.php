@@ -3,6 +3,7 @@
 namespace App\Repository;
 
 use App\Entity\CategoryFonction;
+use App\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -21,13 +22,19 @@ class CategoryFonctionRepository extends ServiceEntityRepository
     /**
      * @return CategoryFonction[]
      */
-    public function getAllCategoryFonction(): array
+    public function getAllCategoryFonction(User $user): array
     {
-        return $this->createQueryBuilder(self::ALIAS)
+        $qb = $this->createQueryBuilder(self::ALIAS)
             ->select(self::ALIAS)
             ->orderBy(self::ALIAS.'.name', 'ASC')
-            ->getQuery()
-            ->enableResultCache(3600, 'category_fonction_cache_key')
-            ->getResult();
+            ->leftJoin(self::ALIAS.'.fonctions', 'fonction');
+
+        if (!in_array('ROLE_ADMIN', $user->getRoles(), true)) {
+            $qb
+                ->andWhere(':fonction MEMBER OF '.self::ALIAS.'.fonctions')
+                ->setParameter('fonction', $user->getFonction());
+        }
+
+        return $qb->getQuery()->getResult();
     }
 }

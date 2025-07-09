@@ -973,6 +973,10 @@ app:
         copyright: 'Tous droits réservés.'
     user:
         title: "Tableau de bord des membres"
+        email:
+            subject:
+                status_enabled: "Votre compte a été activé"
+                status_disabled: "Votre compte a été désactivé"
         api:
             status:
                 loading: "Mise à jour du statut..."

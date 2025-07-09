@@ -4,6 +4,8 @@ namespace App\Manager;
 
 use App\Entity\User;
 use App\Enum\RoleEnum;
+use App\Message\SendWelcomeEmailMessage;
+use App\Message\ToggleUserStatusMessage;
 use App\Repository\UserRepository;
 use App\Service\FlashMessageService;
 use Doctrine\ORM\EntityManagerInterface;
@@ -129,6 +131,8 @@ class MemberManager extends BaseManager
             $this->entityManager->persist($user);
             $this->entityManager->flush();
 
+            $this->messageBus->dispatch(new SendWelcomeEmailMessage($user, $plainPassword));
+
             if (null !== $user->getId()) {
                 return [
                     'success' => true,
@@ -179,24 +183,18 @@ class MemberManager extends BaseManager
      */
     public function toggleMemberStatus(User $member): array
     {
-        try {
-            $member->setEnabled(!$member->isEnabled());
-            $this->entityManager->flush();
-            $messageKey = $member->isEnabled()
-                ? 'app.user.api.success.status_updated.enabled'
-                : 'app.user.api.success.status_updated.disabled';
+        $member->setEnabled(!$member->isEnabled());
+        $this->entityManager->flush();
+        $messageKey = $member->isEnabled()
+            ? 'app.user.api.success.status_updated.enabled'
+            : 'app.user.api.success.status_updated.disabled';
 
-            return [
-                'success' => true,
-                'isEnabled' => $member->isEnabled(),
-                'message' => $this->translator->trans($messageKey),
-            ];
-        } catch (\Exception $e) {
-            return [
-                'success' => false,
-                'isEnabled' => null,
-                'message' => $this->translator->trans('app.user.api.error.status_update'),
-            ];
-        }
+        $this->messageBus->dispatch(new ToggleUserStatusMessage($member));
+
+        return [
+            'success' => true,
+            'isEnabled' => $member->isEnabled(),
+            'message' => $this->translator->trans($messageKey),
+        ];
     }
 }

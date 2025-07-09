@@ -5,7 +5,6 @@ namespace App\Controller\Middle;
 use App\Entity\User;
 use App\Form\AddMemberType;
 use App\Manager\MemberManager;
-use App\Service\MailerService;
 use Doctrine\ORM\EntityManagerInterface;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
@@ -25,7 +24,6 @@ final class MemberController extends AbstractController
     public function __construct(
         private readonly MemberManager $memberManager,
         private readonly EntityManagerInterface $entityManager,
-        private readonly MailerService $mailerService,
         private readonly PaginatorInterface $paginator,
         private readonly TranslatorInterface $translator,
     ) {
@@ -70,21 +68,7 @@ final class MemberController extends AbstractController
                 ]);
             }
 
-            try {
-                $this->mailerService->send(
-                    $this->translator->trans('app.member.email.welcome_subject'),
-                    'no-reply@church-manager.com',
-                    $member->getEmail(),
-                    'emails/create_member_account.html.twig',
-                    [
-                        'member' => $member,
-                        'password' => $result['password'],
-                    ]
-                );
-                $this->addFlash('success', $this->translator->trans('app.member.flash.created.success'));
-            } catch (\Exception $e) {
-                $this->addFlash('warning', $this->translator->trans('app.member.flash.created.email_failed', ['%password%' => $result['password']]));
-            }
+            $this->addFlash('success', $this->translator->trans('app.member.flash.created.success'));
 
             if ($request->isXmlHttpRequest()) {
                 return $this->json([
