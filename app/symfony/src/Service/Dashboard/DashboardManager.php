@@ -18,7 +18,8 @@ class DashboardManager
         private readonly DashboardChartDataProvider $chartDataProvider,
         private readonly WorshipRepository $worshipRepository,
         private readonly AvailabilityRepository $availabilityRepository,
-    ) {}
+    ) {
+    }
 
     /**
      * Récupère les données des graphiques de croissance et d'analyse.
