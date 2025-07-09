@@ -385,6 +385,18 @@ class Entite
         return $this;
     }
 
+    public function removeDonation(Donation $donation): static
+    {
+        if ($this->donations->removeElement($donation)) {
+            // set the owning side to null (unless already changed)
+            if ($donation->getEntite() === $this) {
+                $donation->setEntite(null);
+            }
+        }
+
+        return $this;
+    }
+
     /**
      * @return Collection<int, Contribution>
      */
@@ -403,18 +415,6 @@ class Entite
         return $this;
     }
 
-    public function removeDonation(Donation $donation): static
-    {
-        if ($this->donations->removeElement($donation)) {
-            // set the owning side to null (unless already changed)
-            if ($donation->getEntite() === $this) {
-                $donation->setEntite(null);
-
-            }
-        }
-        return $this;
-    }
-    
     public function removeContribution(Contribution $contribution): static
     {
         if ($this->contributions->removeElement($contribution)) {
