@@ -51,6 +51,11 @@
     color: #6c757d;
     line-height: 1.6;
     margin-bottom: 1.5rem;
+    height: 70px;
+    width: auto;
+    display: flex;
+    align-items: start;
+    flex-direction: column;
 }
 
 .footer-links {
