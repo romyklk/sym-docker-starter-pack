@@ -147,9 +147,6 @@
  .contact-info-item:last-child {
      margin-bottom: 0;
  }
-  .address{
-    display: none;
- }
 
  .contact-info-icon {
      flex-shrink: 0;
@@ -468,6 +465,7 @@
      }
      .contact-info-content p{
         color: white;
+        text-align: left;
      }
      .social-link{
         background-color: white;
