@@ -8,10 +8,11 @@
         <div class="col-md-8">
             <div class="entity__dashboard-chart-card">
                 <div class="entity__dashboard-chart-header">
-                    <h3 class="entity__dashboard-chart-title">Croissance</h3>
+                    <h3 class="entity__dashboard-chart-title">{{ 'dashboard.charts.growth'|trans({}, 'dashboard') }}
+                    </h3>
                     <div class="entity__dashboard-date-picker">
                         <select class="entity__dashboard-year-select" data-dashboard-target="yearSelect"
-                            aria-label="Sélectionner une année">
+                            aria-label="{{ 'dashboard.charts.select_year'|trans({}, 'dashboard') }}">
                             {% for year in availableYears %}
                             <option value="{{ year }}" {% if year == currentYear %}selected{% endif %}>
                                 {{ year }}
@@ -33,7 +34,8 @@
         <div class="col-md-4">
             <div class="entity__dashboard-chart-card">
                 <div class="entity__dashboard-chart-header">
-                    <h3 class="entity__dashboard-chart-title">Répartition</h3>
+                    <h3 class="entity__dashboard-chart-title">{{ 'dashboard.charts.analytics'|trans({}, 'dashboard') }}
+                    </h3>
                     <button class="entity__dashboard-chart-options">
                         <i class="fas fa-ellipsis-v fa-lg"></i>
                     </button>
@@ -46,11 +48,13 @@
                     <div class="entity__dashboard-chart-legend">
                         <div class="entity__dashboard-legend-item">
                             <span class="entity__dashboard-legend-color entity__dashboard-legend-color--purple"></span>
-                            <span class="entity__dashboard-legend-text">Budgets</span>
+                            <span class="entity__dashboard-legend-text">{{ 'dashboard.charts.budgets'|trans({},
+                                'dashboard') }}</span>
                         </div>
                         <div class="entity__dashboard-legend-item">
                             <span class="entity__dashboard-legend-color entity__dashboard-legend-color--yellow"></span>
-                            <span class="entity__dashboard-legend-text">Donations</span>
+                            <span class="entity__dashboard-legend-text">{{ 'dashboard.charts.donations'|trans({},
+                                'dashboard') }}</span>
                         </div>
                     </div>
                 </div>

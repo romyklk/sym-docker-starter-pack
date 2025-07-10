@@ -1,0 +1,121 @@
+dashboard:
+  # === NAVIGATION ===
+  navigation:
+    dashboard: "Dashboard"
+    statistics: "Statistiques"
+    calendar: "Calendrier"
+    gestion: "Gestion"
+  
+  # === HEADER ===
+  header:
+    greeting: "Bonjour"
+    back_to_top: "Retour en haut"
+  
+  # === CARTES STATISTIQUES ===
+  stats:
+    active_members: "Membres Actifs"
+    budget_month: "Budget du Mois"
+    donations_month: "Dons du Mois"
+  
+  # === GRAPHIQUES ===
+  charts:
+    growth: "Croissance"
+    analytics: "Répartition"
+    budgets: "Budgets"
+    donations: "Donations"
+    select_year: "Sélectionner une année"
+  
+  # === CALENDRIER ===
+  calendar:
+    title: "Calendrier"
+    upcoming_worships: "Prochains Cultes"
+    events_of_day: "Événements du jour"
+    loading: "Chargement..."
+    weekdays:
+      sunday: "Dim"
+      monday: "Lun"
+      tuesday: "Mar"
+      wednesday: "Mer"
+      thursday: "Jeu"
+      friday: "Ven"
+      saturday: "Sam"
+  
+  # === ÉQUIPE ET RENDEZ-VOUS ===
+  team:
+    title: "Équipe de Direction"
+    meetings_title: "Rendez-vous à venir"
+    upcoming_meetings: "Rendez-vous à venir"
+    management_team: "Équipe de Direction"
+    no_meetings: "Aucun rendez-vous confirmé"
+    no_meetings_desc: "Vos prochains rendez-vous confirmés apparaîtront ici"
+    no_confirmed_meetings: "Aucun rendez-vous confirmé"
+    no_meetings_message: "Aucun rendez-vous confirmé à venir pour le moment."
+    no_members: "Aucun membre trouvé"
+    no_member: "Aucun membre"
+    no_admin_available: "Aucun admin disponible"
+    unnamed_person: "Nom non renseigné"
+    undefined_function: "Fonction non définie"
+    
+  # === RÔLES ===
+  roles:
+    administrator: "Administrateur"
+    pastor: "Pasteur"
+    leadership: "Direction"
+    manager: "Manager"
+  
+  # === MEETINGS ===
+  meetings:
+    types:
+      physical: "Présentiel"
+      online: "En ligne"
+      phone: "Téléphone"
+    locations:
+      entity_address: "Siège de l'entité"
+      online_meeting: "Réunion en ligne"
+      phone_call: "Appel téléphonique"
+    time:
+      today: "Aujourd'hui"
+      tomorrow: "Demain"
+      at: "à"
+  
+  # === ACTIONS RAPIDES ===
+  quick_actions:
+    title: "Actions rapides"
+    create_event:
+      title: "Créer un événement"
+      description: "Planifier un nouveau service"
+    record_donation:
+      title: "Enregistrer un don"
+      description: "Ajouter une nouvelle contribution"
+    reports:
+      title: "Rapports"
+      description: "Générer des rapports"
+    add_member:
+      title: "Ajouter un membre"
+      description: "Enregistrer un nouveau membre"
+
+# Statuts et types pour les services (dynamique)
+status:
+  confirmed: "Confirmé"
+  pending: "En attente"
+  cancelled: "Annulé"
+
+type:
+  presentiel: "Présentiel"
+  telephone: "Téléphone"
+  visio: "Visioconférence"
+
+location:
+  phone: "Appel téléphonique"
+  video: "Visioconférence (Zoom / WhatsApp)"
+  entity_office: "Siège de l'entité"
+
+datetime:
+  today: "Aujourd'hui à"
+  tomorrow: "Demain à"
+  undefined: "Date non définie"
+  date_at: "Le %date% à %time%"
+
+messages:
+  no_name: "Non renseigné"
+  default_meeting: "Rendez-vous"

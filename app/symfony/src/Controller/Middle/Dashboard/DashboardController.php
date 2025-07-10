@@ -5,6 +5,7 @@ namespace App\Controller\Middle\Dashboard;
 use App\Entity\User;
 use App\Manager\DashboardManager;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
@@ -12,8 +13,12 @@ use Symfony\Component\Routing\Attribute\Route;
 final class DashboardController extends AbstractController
 {
     #[Route('/', name: 'dashboard')]
-    public function index(DashboardManager $dashboardManager): Response
+    public function index(Request $request, DashboardManager $dashboardManager): Response
     {
+        // Définir explicitement la locale à partir de l'URL
+        $locale = $request->attributes->get('_locale', 'fr');
+        $request->setLocale($locale);
+
         $currentUser = $this->getUser();
         if (!$currentUser instanceof User) {
             throw $this->createAccessDeniedException('Vous devez être connecté pour accéder au dashboard.');

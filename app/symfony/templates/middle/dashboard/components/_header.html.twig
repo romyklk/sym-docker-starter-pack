@@ -3,7 +3,7 @@
         <div class="col-md-4">
             <div class="entity__dashboard-greeting">
                 <p class="entity__dashboard-greeting-text">{{ app.user.entite.name }}</p>
-                <h1 class="entity__dashboard-greeting-name">Hello,
+                <h1 class="entity__dashboard-greeting-name">{{ 'dashboard.header.greeting'|trans({}, 'dashboard') }},
                     {{ app.user.getUserIdentifier }}
                     <span class="wave-emoji">👋</span>
                 </h1>
@@ -15,25 +15,25 @@
                     <li class="entity__dashboard-nav-item">
                         <a href="#dashboard" class="active" data-section="dashboard" data-dashboard-target="navLink">
                             <i class="fas fa-th-large"></i>
-                            <span>Dashboard</span>
+                            <span>{{ 'dashboard.navigation.dashboard'|trans({}, 'dashboard') }}</span>
                         </a>
                     </li>
                     <li class="entity__dashboard-nav-item" id="statistics">
                         <a href="#statistics" data-section="statistics" data-dashboard-target="navLink">
                             <i class="fas fa-chart-bar"></i>
-                            <span>Statistics</span>
+                            <span>{{ 'dashboard.navigation.statistics'|trans({}, 'dashboard') }}</span>
                         </a>
                     </li>
                     <li class="entity__dashboard-nav-item">
                         <a href="#calendarSection" data-section="calendarSection" data-dashboard-target="navLink">
                             <i class="fas fa-users"></i>
-                            <span>Calendar</span>
+                            <span>{{ 'dashboard.navigation.calendar'|trans({}, 'dashboard') }}</span>
                         </a>
                     </li>
                     <li class="entity__dashboard-nav-item">
                         <a href="#team-gestion" data-section="team-gestion" data-dashboard-target="navLink">
                             <i class="fas fa-file-alt"></i>
-                            <span>Gestion</span>
+                            <span>{{ 'dashboard.navigation.gestion'|trans({}, 'dashboard') }}</span>
                         </a>
                     </li>
                 </ul>

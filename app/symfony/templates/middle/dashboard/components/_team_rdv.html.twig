@@ -4,7 +4,8 @@
         <div class="col-md-12">
             <div class="entity__dashboard-chart-card">
                 <div class="entity__dashboard-chart-header">
-                    <h3 class="entity__dashboard-chart-title">Rendez-vous à venir</h3>
+                    <h3 class="entity__dashboard-chart-title">{{ 'dashboard.team.upcoming_meetings'|trans({},
+                        'dashboard') }}</h3>
                 </div>
                 <div class="entity__dashboard-chart-body">
                     <div class="entity__dashboard-rdv-list">
@@ -48,10 +49,11 @@
                         <div class="entity__dashboard-rdv-item">
                             <div class="entity__dashboard-rdv-content">
                                 <div class="entity__dashboard-rdv-details">
-                                    <h4 class="entity__dashboard-rdv-title">Aucun rendez-vous confirmé</h4>
+                                    <h4 class="entity__dashboard-rdv-title">{{
+                                        'dashboard.team.no_confirmed_meetings'|trans({}, 'dashboard') }}</h4>
                                     <p class="entity__dashboard-rdv-with">
                                         <i class="fas fa-info-circle"></i>
-                                        Aucun rendez-vous confirmé à venir pour le moment.
+                                        {{ 'dashboard.team.no_meetings_message'|trans({}, 'dashboard') }}
                                     </p>
                                 </div>
                             </div>
@@ -66,7 +68,8 @@
         <div class="col-md-12 mt-3">
             <div class="entity__dashboard-chart-card">
                 <div class="entity__dashboard-chart-header">
-                    <h3 class="entity__dashboard-chart-title">Équipe de Direction</h3>
+                    <h3 class="entity__dashboard-chart-title">{{ 'dashboard.team.management_team'|trans({}, 'dashboard')
+                        }}</h3>
 
                 </div>
                 <div class="entity__dashboard-chart-body">
@@ -103,8 +106,10 @@
                             <div class="entity__dashboard-team-content">
                                 <div class="entity__dashboard-team-header">
                                     <div class="entity__dashboard-team-details">
-                                        <h6 class="entity__dashboard-team-name">Aucun membre</h6>
-                                        <span class="entity__dashboard-team-role">Aucun admin disponible</span>
+                                        <h6 class="entity__dashboard-team-name">{{ 'dashboard.team.no_member'|trans({},
+                                            'dashboard') }}</h6>
+                                        <span class="entity__dashboard-team-role">{{
+                                            'dashboard.team.no_admin_available'|trans({}, 'dashboard') }}</span>
                                     </div>
                                 </div>
                             </div>

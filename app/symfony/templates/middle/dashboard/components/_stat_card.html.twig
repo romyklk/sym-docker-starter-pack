@@ -8,7 +8,8 @@
                         <i class="fas fa-users fa-2x"></i>
                     </div>
                     <div class="entity__dashboard-card-info">
-                        <p class="entity__dashboard-card-title">Membres Actifs</p>
+                        <p class="entity__dashboard-card-title">{{ 'dashboard.stats.active_members'|trans({},
+                            'dashboard') }}</p>
                         <h2 class="entity__dashboard-card-value">{{ activeUsersData.totalActiveUsers }}</h2>
                     </div>
                 </div>
@@ -36,7 +37,8 @@
                         <i class="fas fa-euro-sign fa-2x"></i>
                     </div>
                     <div class="entity__dashboard-card-info">
-                        <p class="entity__dashboard-card-title">Budget du Mois</p>
+                        <p class="entity__dashboard-card-title">{{ 'dashboard.stats.budget_month'|trans({}, 'dashboard')
+                            }}</p>
                         <h2 class="entity__dashboard-card-value">{{
                             currentMonthBudgetData.currentMonthBudget|number_format(2, ',', ' ') }} €</h2>
                     </div>
@@ -52,7 +54,8 @@
                         <i class="fas fa-hand-holding-usd fa-2x"></i>
                     </div>
                     <div class="entity__dashboard-card-info">
-                        <p class="entity__dashboard-card-title">Dons du Mois</p>
+                        <p class="entity__dashboard-card-title">{{ 'dashboard.stats.donations_month'|trans({},
+                            'dashboard') }}</p>
                         <h2 class="entity__dashboard-card-value">{{
                             currentMonthDonationData.currentMonthDonations|number_format(2, ',', ' ') }} €</h2>
                     </div>
