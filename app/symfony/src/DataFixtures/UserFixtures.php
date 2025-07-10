@@ -2,14 +2,19 @@
 
 namespace App\DataFixtures;
 
+use App\Entity\Availability;
 use App\Entity\Budget;
 use App\Entity\CategoryFonction;
 use App\Entity\Donation;
 use App\Entity\Entite;
+use App\Entity\Meeting;
 use App\Entity\TypeDonation;
 use App\Entity\User;
 use App\Entity\Worship;
 use App\Enum\GenderEnum;
+use App\Enum\MeetingModeEnum;
+use App\Enum\MeetingStatusEnum;
+use App\Enum\MeetingTypeEnum;
 use App\Enum\OperationTypeEnum;
 use App\Enum\RoleEnum;
 use Doctrine\Bundle\FixturesBundle\Fixture;
@@ -35,6 +40,10 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
         $allUsers = $this->createUsers($manager, $faker);
         $allWorships = $this->createWorships($manager, $faker, $allUsers);
         $this->createBudgetsAndDonations($manager, $faker, $allUsers, $allWorships);
+
+        // Création des availabilities et meetings
+        $allAvailabilities = $this->createAvailabilities($manager, $faker, $allUsers);
+        $this->createMeetings($manager, $faker, $allUsers, $allAvailabilities);
 
         $manager->flush();
     }
@@ -239,7 +248,10 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
             : ['Budget mensuel', 'Frais généraux', 'Événement spécial', 'Maintenance église', 'Activités jeunesse'];
 
         $budget->setName($faker->randomElement($names));
-        $budget->setAmount($faker->randomFloat(2, $isCurrentMonth ? 1000 : 500, $isCurrentMonth ? 15000 : 10000));
+        // Assurer des montants réalistes et non nuls
+        $minAmount = $isCurrentMonth ? 1000 : 500;
+        $maxAmount = $isCurrentMonth ? 15000 : 10000;
+        $budget->setAmount(round($faker->numberBetween($minAmount, $maxAmount), 2));
         $budget->setNote($faker->optional(0.4)->sentence());
         $budget->setEntity($entity);
         $budget->setFavorite($faker->boolean($isCurrentMonth ? 30 : 20));
@@ -392,14 +404,16 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
     {
         $multiplier = $isCurrentMonth ? 1.5 : 1;
 
-        return match ($typeName) {
-            'Dîme' => $faker->randomFloat(2, 20 * $multiplier, 500 * $multiplier),
-            'Offrande' => $faker->randomFloat(2, 5 * $multiplier, 200 * $multiplier),
-            'Don spécial' => $faker->randomFloat(2, 50 * $multiplier, 1000 * $multiplier),
-            'Action de grâce' => $faker->randomFloat(2, 10 * $multiplier, 300 * $multiplier),
-            'Projet' => $faker->randomFloat(2, 100 * $multiplier, 2000 * $multiplier),
-            default => $faker->randomFloat(2, 10 * $multiplier, 200 * $multiplier),
+        $amount = match ($typeName) {
+            'Dîme' => $faker->numberBetween(20 * $multiplier, 500 * $multiplier),
+            'Offrande' => $faker->numberBetween(5 * $multiplier, 200 * $multiplier),
+            'Don spécial' => $faker->numberBetween(50 * $multiplier, 1000 * $multiplier),
+            'Action de grâce' => $faker->numberBetween(10 * $multiplier, 300 * $multiplier),
+            'Projet' => $faker->numberBetween(100 * $multiplier, 2000 * $multiplier),
+            default => $faker->numberBetween(10 * $multiplier, 200 * $multiplier),
         };
+
+        return round($amount, 2);
     }
 
     public function getDependencies(): array
@@ -560,7 +574,8 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
         $budgetDate = $monthDate->setDate((int) $monthDate->format('Y'), (int) $monthDate->format('m'), $day);
 
         $budget->setName($this->getHistoricalBudgetName($faker, $monthDate));
-        $budget->setAmount($faker->randomFloat(2, 500, 8000));
+        // Assurer des montants réalistes et non nuls pour les budgets historiques
+        $budget->setAmount(round($faker->numberBetween(500, 8000), 2));
         $budget->setNote($faker->optional(0.4)->sentence());
         $budget->setEntity($entity);
         $budget->setFavorite($faker->boolean(15));
@@ -601,14 +616,16 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
      */
     private function getHistoricalDonationAmount($faker, string $typeName): float
     {
-        return match ($typeName) {
-            'Dîme' => $faker->randomFloat(2, 30, 400),
-            'Offrande' => $faker->randomFloat(2, 10, 150),
-            'Don spécial' => $faker->randomFloat(2, 50, 800),
-            'Action de grâce' => $faker->randomFloat(2, 20, 250),
-            'Projet' => $faker->randomFloat(2, 100, 1500),
-            default => $faker->randomFloat(2, 15, 200),
+        $amount = match ($typeName) {
+            'Dîme' => $faker->numberBetween(30, 400),
+            'Offrande' => $faker->numberBetween(10, 150),
+            'Don spécial' => $faker->numberBetween(50, 800),
+            'Action de grâce' => $faker->numberBetween(20, 250),
+            'Projet' => $faker->numberBetween(100, 1500),
+            default => $faker->numberBetween(15, 200),
         };
+
+        return round($amount, 2);
     }
 
     /**
@@ -630,5 +647,162 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
         ];
 
         return $faker->randomElement($names);
+    }
+
+    /**
+     * Crée 20 fixtures d'Availability.
+     *
+     * @param Generator   $faker
+     * @param array<User> $allUsers
+     *
+     * @return array<Availability>
+     */
+    private function createAvailabilities(ObjectManager $manager, $faker, array $allUsers): array
+    {
+        $allAvailabilities = [];
+        $entities = $manager->getRepository(Entite::class)->findAll();
+        $colors = ['#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4', '#FFEAA7', '#DDA0DD', '#98D8C8', '#F7DC6F'];
+
+        $availabilityTypes = [
+            'Rendez-vous pastoral',
+            'Consultation spirituelle',
+            'Entretien pré-mariage',
+            'Counseling familial',
+            'Prière individuelle',
+            'Formation biblique',
+            'Accompagnement personnel',
+            'Session de témoignage',
+        ];
+
+        for ($i = 0; $i < 20; ++$i) {
+            $entity = $faker->randomElement($entities);
+            $entityUsers = array_filter($allUsers, fn ($user) => $user->getEntite() === $entity);
+
+            if (empty($entityUsers)) {
+                continue;
+            }
+
+            $availability = new Availability();
+            $availability->setName($faker->randomElement($availabilityTypes));
+            $availability->setColor($faker->randomElement($colors));
+            $availability->setMaxMeeting($faker->numberBetween(1, 5));
+            $availability->setDescription($faker->optional(0.7)->sentence());
+
+            // Dates dans les 30 prochains jours
+            $startDate = $faker->dateTimeBetween('now', '+30 days');
+            $endDate = $faker->dateTimeBetween($startDate, $startDate->format('Y-m-d').' +7 days');
+
+            $availability->setDateStart(\DateTimeImmutable::createFromMutable($startDate));
+            $availability->setDateEnd(\DateTimeImmutable::createFromMutable($endDate));
+            $availability->setEntite($entity);
+            $availability->setCreatedBy($faker->randomElement($entityUsers));
+            $availability->setMember($faker->randomElement($entityUsers));
+
+            $manager->persist($availability);
+            $allAvailabilities[] = $availability;
+        }
+
+        $manager->flush();
+
+        return $allAvailabilities;
+    }
+
+    /**
+     * Crée 20 fixtures de Meeting.
+     *
+     * @param Generator           $faker
+     * @param array<User>         $allUsers
+     * @param array<Availability> $allAvailabilities
+     */
+    private function createMeetings(ObjectManager $manager, $faker, array $allUsers, array $allAvailabilities): void
+    {
+        $entities = $manager->getRepository(Entite::class)->findAll();
+
+        $subjects = [
+            'Consultation spirituelle',
+            'Préparation au baptême',
+            'Counseling de couple',
+            'Guidance parentale',
+            'Soutien en période difficile',
+            'Préparation au mariage',
+            'Accompagnement deuil',
+            'Formation discipleship',
+            'Prière de guérison',
+            'Orientation vocationnelle',
+        ];
+
+        for ($i = 0; $i < 20; ++$i) {
+            $entity = $faker->randomElement($entities);
+            $entityUsers = array_filter($allUsers, fn ($user) => $user->getEntite() === $entity);
+
+            if (empty($entityUsers)) {
+                continue;
+            }
+
+            $meeting = new Meeting();
+
+            // Assignation aléatoire : soit membre existant, soit externe
+            if ($faker->boolean(70)) {
+                // Membre existant
+                $user = $faker->randomElement($entityUsers);
+                $meeting->setMember($user);
+                $meeting->setFirstName($user->getFirstName());
+                $meeting->setLastName($user->getLastName());
+                $meeting->setEmail($user->getEmail());
+                $meeting->setPhone($user->getPhone());
+                $meeting->setGender($user->getGender());
+            } else {
+                // Personne externe
+                $meeting->setFirstName($faker->firstName());
+                $meeting->setLastName($faker->lastName());
+                $meeting->setEmail($faker->email());
+                $meeting->setPhone($faker->phoneNumber());
+                $meeting->setGender($faker->randomElement([GenderEnum::MAN, GenderEnum::WOMAN]));
+            }
+
+            $meeting->setEntite($entity);
+            $meeting->setSubject($faker->randomElement($subjects));
+            $meeting->setDescription($faker->optional(0.8)->paragraph());
+            $meeting->setNumberOfPeople($faker->numberBetween(1, 4));
+
+            // Assurer une répartition équilibrée des statuts avec plus de CONFIRMED
+            $statusChoices = [];
+            // 40% CONFIRMED
+            for ($j = 0; $j < 40; ++$j) {
+                $statusChoices[] = MeetingStatusEnum::CONFIRMED;
+            }
+            // 25% PENDING
+            for ($j = 0; $j < 25; ++$j) {
+                $statusChoices[] = MeetingStatusEnum::PENDING;
+            }
+            // 15% IN_PROGRESS
+            for ($j = 0; $j < 15; ++$j) {
+                $statusChoices[] = MeetingStatusEnum::IN_PROGRESS;
+            }
+            // 15% ARCHIVED
+            for ($j = 0; $j < 15; ++$j) {
+                $statusChoices[] = MeetingStatusEnum::ARCHIVED;
+            }
+            // 5% CANCELED
+            for ($j = 0; $j < 5; ++$j) {
+                $statusChoices[] = MeetingStatusEnum::CANCELED;
+            }
+
+            $meeting->setStatus($faker->randomElement($statusChoices));
+            $meeting->setMode($faker->randomElement(MeetingModeEnum::cases()));
+            $meeting->setType($faker->randomElement(MeetingTypeEnum::cases()));
+
+            // Association avec des availabilities (0 à 3 availabilities par meeting)
+            $numAvailabilities = $faker->numberBetween(0, min(3, count($allAvailabilities)));
+            $selectedAvailabilities = $faker->randomElements($allAvailabilities, $numAvailabilities);
+
+            foreach ($selectedAvailabilities as $availability) {
+                $meeting->addAvailability($availability);
+            }
+
+            $manager->persist($meeting);
+        }
+
+        $manager->flush();
     }
 }

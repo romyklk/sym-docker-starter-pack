@@ -76,7 +76,13 @@
                         {% for member in adminTeamMembersData.teamMembers %}
                         <div class="entity__dashboard-team-square">
                             <div class="entity__dashboard-team-photo">
-                                <img src="{{ member.avatar }}" alt="avatar {{ member.name }}" class="object-fit-cover">
+                                {% if member.picture %}
+                                <img src="{{ member.user.picture ? vich_uploader_asset(member.user, 'pictureFile') : asset('build/images/avatar-placeholder.png') }}"
+                                    alt="avatar {{ member.name }}" class="object-fit-cover">
+                                {% else %}
+                                <img src="{{ show_avatar(member.user) }}" alt="avatar {{ member.name }}"
+                                    class="object-fit-cover">
+                                {% endif %}
                             </div>
                             <div class="entity__dashboard-team-content">
                                 <div class="entity__dashboard-team-header">

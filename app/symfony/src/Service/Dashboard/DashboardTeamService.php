@@ -24,7 +24,7 @@ class DashboardTeamService
      * @param Entite|null $entite L'entité concernée
      * @param int         $limit  Le nombre maximum de membres à récupérer
      *
-     * @return array{success: bool, teamMembers: array<array{name: string, role: string, avatar: string, fonction: string}>}
+     * @return array{success: bool, teamMembers: array<array{name: string, role: string, avatar: string, fonction: string, user: \App\Entity\User, picture: ?string}>}
      */
     public function getAdminTeamMembers(?Entite $entite, int $limit = 4): array
     {
@@ -49,7 +49,7 @@ class DashboardTeamService
      *
      * @param \App\Entity\User $user L'utilisateur à formater
      *
-     * @return array{name: string, role: string, avatar: string, fonction: string}
+     * @return array{name: string, role: string, avatar: string, fonction: string, user: \App\Entity\User, picture: ?string}
      */
     private function formatUserForDashboard(\App\Entity\User $user): array
     {
@@ -70,6 +70,8 @@ class DashboardTeamService
             'role' => $roleTitle,
             'avatar' => $avatar,
             'fonction' => $fonction,
+            'user' => $user, // Objet User complet pour accéder aux propriétés dans le template
+            'picture' => $user->getPicture(), // Photo de profil
         ];
     }
 
