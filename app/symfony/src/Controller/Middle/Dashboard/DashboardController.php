@@ -36,6 +36,12 @@ final class DashboardController extends AbstractController
         $growthChartData = $dashboardManager->getGrowthChartData($currentUser);
         $analyticsChartData = $dashboardManager->getAnalyticsChartData($currentUser);
 
+        // Récupération des prochains meetings
+        $upcomingMeetingsData = $dashboardManager->getUpcomingMeetings($currentUser);
+
+        // Récupération des membres admins de l'équipe
+        $adminTeamMembersData = $dashboardManager->getAdminTeamMembers($currentUser);
+
         return $this->render('middle/dashboard/dashboard.html.twig', [
             'activeUsersData' => $activeUsersData,
             'currentMonthBudgetData' => $currentMonthBudgetData,
@@ -44,6 +50,8 @@ final class DashboardController extends AbstractController
             'analyticsChartData' => $analyticsChartData,
             'availableYears' => $availableYears,
             'currentYear' => $defaultYear,
+            'upcomingMeetingsData' => $upcomingMeetingsData,
+            'adminTeamMembersData' => $adminTeamMembersData,
         ]);
     }
 }

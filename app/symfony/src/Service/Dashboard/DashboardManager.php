@@ -18,6 +18,7 @@ class DashboardManager
         private readonly DashboardChartDataProvider $chartDataProvider,
         private readonly WorshipRepository $worshipRepository,
         private readonly AvailabilityRepository $availabilityRepository,
+        private readonly DashboardMeetingService $dashboardMeetingService,
     ) {
     }
 
@@ -149,5 +150,18 @@ class DashboardManager
             'success' => true,
             'events' => $events,
         ];
+    }
+
+    /**
+     * Récupère les prochains meetings confirmés.
+     *
+     * @param Entite|null $entite L'entité concernée
+     * @param int         $limit  Le nombre maximum de meetings à récupérer
+     *
+     * @return array{success: bool, meetings: array<array{datetime: string, status: string, statusClass: string, type: string, typeClass: string, typeIcon: string, title: string, personName: string, location: string}>}
+     */
+    public function getUpcomingMeetings(?Entite $entite, int $limit = 3): array
+    {
+        return $this->dashboardMeetingService->getUpcomingConfirmedMeetings($entite, $limit);
     }
 }

@@ -5,28 +5,28 @@
 DOCKER_DEV= docker compose
 
 ## ----- Docker dev -----
-docker-run: ## docker run
+run: ## docker run
 	$(DOCKER_DEV) up -d
 
-docker-ps: ## docker ps
+ps: ## docker ps
 	$(DOCKER_DEV) ps
 
-docker-build: ## docker build
+build: ## docker build
 	$(DOCKER_DEV) up --force-recreate --build -d
 
-docker-stop: ## docker stop
+stop: ## docker stop
 	$(DOCKER_DEV) stop
 
-docker-exec: ## docker exec
+exec: ## docker exec
 	$(DOCKER_DEV) exec apache bash
 
-docker-cpi: ## docker exec
+install: ## docker exec
 	$(DOCKER_DEV) exec apache composer install
 
-docker-restart: ## docker restart
+restart: ## docker restart
 	$(DOCKER_DEV) restart
 
-docker-down: ## docker down
+down: ## docker down
 	$(DOCKER_DEV) down
 
 ## ----- Project code Quality -----
@@ -50,7 +50,7 @@ migrate: ## execute migrations
 shell: ## Enter to apache container
 	$(DOCKER_DEV) exec apache bash
 
-docker-compile: ## clean cache/delete assets and compile new assets
+compile: ## clean cache/delete assets and compile new assets
 	$(DOCKER_DEV) exec apache sh -c 'php bin/console cache:clear --no-warmup && rm -rf public/assets/* && php bin/console asset-map:compile'
 
 quality: ## Exécute php-cs-fixer, twig-cs-fixer, phpstan, et les linters Symfony
