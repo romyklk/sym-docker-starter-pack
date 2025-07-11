@@ -1,7 +1,7 @@
 <header class="entity__dashboard-header">
     <div class="row align-items-center">
         <div class="col-12 col-lg-12">
-        
+
             <div class="entity__dashboard-nav-toggle-container d-lg-none">
                 <button class="entity__dashboard-nav-toggle" type="button" onclick="toggleMobileNav()"
                     aria-label="Toggle navigation">
@@ -12,13 +12,15 @@
             </div>
 
             <nav class="entity__dashboard-nav">
+                <!-- Mobile backdrop -->
+                <div class="entity__dashboard-nav-backdrop d-lg-none" id="navBackdrop"></div>
 
                 <!-- Navigation menu -->
                 <div class="collapse d-lg-block" id="dashboardNavMenu">
                     <ul class="entity__dashboard-nav-list">
                         <li class="entity__dashboard-nav-item">
                             <a href="#dashboard" class="active" data-section="dashboard" data-dashboard-target="navLink"
-                                onclick="closeMobileNavOnSelect()">
+                                onclick="closeMobileNav()">
                                 <i class="fas fa-th-large"></i>
                                 <span class="nav-text">{{ 'dashboard.navigation.dashboard'|trans({}, 'dashboard')
                                     }}</span>
@@ -26,7 +28,7 @@
                         </li>
                         <li class="entity__dashboard-nav-item" id="statistics">
                             <a href="#statistics" data-section="statistics" data-dashboard-target="navLink"
-                                onclick="closeMobileNavOnSelect()">
+                                onclick="closeMobileNav()">
                                 <i class="fas fa-chart-bar"></i>
                                 <span class="nav-text">{{ 'dashboard.navigation.statistics'|trans({}, 'dashboard')
                                     }}</span>
@@ -34,7 +36,7 @@
                         </li>
                         <li class="entity__dashboard-nav-item">
                             <a href="#calendarSection" data-section="calendarSection" data-dashboard-target="navLink"
-                                onclick="closeMobileNavOnSelect()">
+                                onclick="closeMobileNav()">
                                 <i class="fas fa-users"></i>
                                 <span class="nav-text">{{ 'dashboard.navigation.calendar'|trans({}, 'dashboard')
                                     }}</span>
@@ -42,7 +44,7 @@
                         </li>
                         <li class="entity__dashboard-nav-item">
                             <a href="#team-gestion" data-section="team-gestion" data-dashboard-target="navLink"
-                                onclick="closeMobileNavOnSelect()">
+                                onclick="closeMobileNav()">
                                 <i class="fas fa-file-alt"></i>
                                 <span class="nav-text">{{ 'dashboard.navigation.gestion'|trans({}, 'dashboard')
                                     }}</span>
@@ -56,49 +58,38 @@
                 function toggleMobileNav() {
                     const navMenu = document.getElementById('dashboardNavMenu');
                     const toggleButton = document.querySelector('.entity__dashboard-nav-toggle');
+                    const backdrop = document.getElementById('navBackdrop');
+                    const isOpen = navMenu.classList.contains('show');
 
-                    if (navMenu.classList.contains('show')) {
-                        navMenu.classList.remove('show');
-                        toggleButton.classList.remove('active');
-                    } else {
-                        navMenu.classList.add('show');
-                        toggleButton.classList.add('active');
-                    }
+                    navMenu.classList.toggle('show', !isOpen);
+                    toggleButton.classList.toggle('active', !isOpen);
+                    backdrop.classList.toggle('show', !isOpen);
+                    document.body.style.overflow = isOpen ? '' : 'hidden';
                 }
 
-                function closeMobileNavOnSelect() {
+                function closeMobileNav() {
                     if (window.innerWidth < 992) {
                         const navMenu = document.getElementById('dashboardNavMenu');
                         const toggleButton = document.querySelector('.entity__dashboard-nav-toggle');
+                        const backdrop = document.getElementById('navBackdrop');
 
-                        navMenu.classList.remove('show');
-                        toggleButton.classList.remove('active');
+                        [navMenu, toggleButton, backdrop].forEach(el => el.classList.remove('show', 'active'));
+                        document.body.style.overflow = '';
                     }
                 }
 
-                // Close mobile nav when clicking outside
-                document.addEventListener('click', function (event) {
+                // Event listeners
+                document.addEventListener('click', (e) => {
                     const navContainer = document.querySelector('.entity__dashboard-nav');
                     const toggleContainer = document.querySelector('.entity__dashboard-nav-toggle-container');
-                    const navMenu = document.getElementById('dashboardNavMenu');
-                    const toggleButton = document.querySelector('.entity__dashboard-nav-toggle');
+                    const backdrop = document.getElementById('navBackdrop');
 
-                    if (!navContainer.contains(event.target) && !toggleContainer.contains(event.target) && navMenu.classList.contains('show')) {
-                        navMenu.classList.remove('show');
-                        toggleButton.classList.remove('active');
+                    if (e.target === backdrop || (!navContainer.contains(e.target) && !toggleContainer.contains(e.target) && document.getElementById('dashboardNavMenu').classList.contains('show'))) {
+                        closeMobileNav();
                     }
                 });
 
-                // Handle window resize
-                window.addEventListener('resize', function () {
-                    if (window.innerWidth >= 992) {
-                        const navMenu = document.getElementById('dashboardNavMenu');
-                        const toggleButton = document.querySelector('.entity__dashboard-nav-toggle');
-
-                        navMenu.classList.remove('show');
-                        toggleButton.classList.remove('active');
-                    }
-                });
+                window.addEventListener('resize', () => window.innerWidth >= 992 && closeMobileNav());
             </script>
         </div>
     </div>
