@@ -1359,71 +1359,197 @@
 	}
 }
 
-/* Team Member & RDV Section Styles - Redesign */
+/* === Section Team & RDV - Design moderne et responsive === */
+
+/* Container principal - Team RDV */
 .entity__dashboard-team-rdv-section {
-	margin-top: 2rem;
+	margin-bottom: 2rem;
 }
 
-/* ==========================================
-   TEAM CARDS - DESIGN ÉPURÉ ET MODERNE
-   ========================================== */
+/* === STYLES RDV - Design épuré et fluide === */
 
-/* Grille responsive pour les cartes d'équipe */
-.entity__dashboard-team-members {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-	gap: 1.5rem;
-	padding: 1rem 0;
+/* Cartes RDV - Design moderne */
+.entity__dashboard-rdv-item {
+	background: var(--white);
+	border-radius: 1rem;
+	box-shadow: 0 2px 12px rgba(158, 109, 224, 0.08);
+	border: 1px solid rgba(158, 109, 224, 0.12);
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+	overflow: hidden;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
 }
 
-/* Responsive breakpoints optimisés */
-@media (min-width: 1200px) {
-	.entity__dashboard-team-members {
-		grid-template-columns: repeat(4, 1fr);
-	}
+.entity__dashboard-rdv-item:hover {
+	box-shadow: 0 8px 25px rgba(158, 109, 224, 0.15);
+	transform: translateY(-3px);
+	border-color: rgba(158, 109, 224, 0.2);
 }
 
-@media (max-width: 1199px) and (min-width: 900px) {
-	.entity__dashboard-team-members {
-		grid-template-columns: repeat(3, 1fr);
-	}
+/* Header RDV - épuré */
+.entity__dashboard-rdv-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 1rem 1.25rem 0.75rem;
+	background: linear-gradient(135deg, rgba(158, 109, 224, 0.03) 0%, rgba(111, 66, 193, 0.03) 100%);
+	border-bottom: 1px solid rgba(158, 109, 224, 0.1);
 }
 
-@media (max-width: 899px) and (min-width: 600px) {
-	.entity__dashboard-team-members {
-		grid-template-columns: repeat(2, 1fr);
-	}
+.entity__dashboard-rdv-datetime {
+	display: flex;
+	align-items: center;
+	font-weight: 600;
+	font-size: 0.875rem;
+	color: var(--text-dark);
 }
 
-@media (max-width: 599px) {
-	.entity__dashboard-team-members {
-		grid-template-columns: 1fr;
-		gap: 1rem;
-	}
+.entity__dashboard-rdv-datetime i {
+	color: var(--indigo);
+	margin-right: 0.5rem;
+	font-size: 0.875rem;
 }
 
-/* Carte d'équipe - Design épuré */
+.entity__dashboard-rdv-status {
+	padding: 0.25rem 0.75rem;
+	border-radius: 1.25rem;
+	font-size: 0.75rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.025em;
+}
+
+.entity__dashboard-rdv-status--confirmed {
+	background: rgba(32, 201, 151, 0.12);
+	color: var(--success);
+}
+
+.entity__dashboard-rdv-status--pending {
+	background: rgba(251, 191, 36, 0.12);
+	color: var(--warning);
+}
+
+.entity__dashboard-rdv-status--cancelled {
+	background: rgba(239, 68, 68, 0.12);
+	color: var(--danger);
+}
+
+/* Contenu RDV */
+.entity__dashboard-rdv-content {
+	padding: 1rem 1.25rem 1.25rem;
+	display: flex;
+	align-items: flex-start;
+	gap: 1rem;
+	flex-grow: 1;
+}
+
+.entity__dashboard-rdv-type {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 3rem;
+	height: 3rem;
+	border-radius: 0.75rem;
+	flex-shrink: 0;
+	position: relative;
+	overflow: hidden;
+}
+
+.entity__dashboard-rdv-type::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	opacity: 0.9;
+	border-radius: inherit;
+}
+
+.entity__dashboard-rdv-type--physical::before {
+	background: linear-gradient(135deg, var(--info) 0%, var(--primary) 100%);
+}
+
+.entity__dashboard-rdv-type--phone::before {
+	background: linear-gradient(135deg, var(--success) 0%, #20c997 100%);
+}
+
+.entity__dashboard-rdv-type--video::before {
+	background: linear-gradient(135deg, var(--indigo) 0%, var(--purple) 100%);
+}
+
+.entity__dashboard-rdv-type i {
+	position: relative;
+	z-index: 1;
+	color: white;
+	font-size: 1.125rem;
+}
+
+.entity__dashboard-rdv-details {
+	flex-grow: 1;
+	min-width: 0;
+}
+
+.entity__dashboard-rdv-title {
+	font-weight: 600;
+	font-size: 1rem;
+	margin: 0 0 0.5rem;
+	color: var(--text-dark);
+	line-height: 1.4;
+	word-wrap: break-word;
+}
+
+.entity__dashboard-rdv-with,
+.entity__dashboard-rdv-location {
+	display: flex;
+	align-items: center;
+	font-size: 0.875rem;
+	color: var(--text-muted);
+	margin-bottom: 0.375rem;
+	line-height: 1.4;
+}
+
+.entity__dashboard-rdv-with:last-child,
+.entity__dashboard-rdv-location:last-child {
+	margin-bottom: 0;
+}
+
+.entity__dashboard-rdv-with i,
+.entity__dashboard-rdv-location i {
+	width: 1rem;
+	margin-right: 0.5rem;
+	color: var(--indigo);
+	flex-shrink: 0;
+	font-size: 0.875rem;
+}
+
+/* === STYLES TEAM - Design épuré === */
+
 .entity__dashboard-team-square {
 	background: var(--white);
-	border-radius: 16px;
+	border-radius: 1rem;
 	overflow: hidden;
-	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+	box-shadow: 0 2px 12px rgba(158, 109, 224, 0.08);
 	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-	border: 1px solid rgba(0, 0, 0, 0.05);
+	border: 1px solid rgba(158, 109, 224, 0.12);
+	height: 100%;
+	display: flex;
+	flex-direction: column;
 }
 
 .entity__dashboard-team-square:hover {
-	transform: translateY(-8px);
-	box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
-	border-color: var(--primary);
+	transform: translateY(-4px);
+	box-shadow: 0 8px 25px rgba(158, 109, 224, 0.15);
+	border-color: rgba(158, 109, 224, 0.2);
 }
 
-/* Photo de profil */
+/* Photo de profil - épurée */
 .entity__dashboard-team-photo {
-	height: 120px;
+	height: 8rem;
 	width: 100%;
 	position: relative;
-	background: linear-gradient(135deg, var(--primary), #8e5ad0);
+	background: linear-gradient(135deg, rgba(158, 109, 224, 0.1) 0%, rgba(111, 66, 193, 0.1) 100%);
 	overflow: hidden;
 }
 
@@ -1438,35 +1564,16 @@
 	transform: scale(1.05);
 }
 
-/* Contenu de la carte - Épuré */
+/* Contenu de la carte - moderne */
 .entity__dashboard-team-content {
-	padding: 1.25rem;
+	padding: 1rem;
 	text-align: center;
+	flex-grow: 1;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
 }
 
-/* Nom - Typography moderne */
-.entity__dashboard-team-name {
-	font-size: 1.1rem;
-	font-weight: 600;
-	color: var(--text-dark);
-	margin: 0 0 0.5rem 0;
-	line-height: 1.3;
-}
-
-/* Rôle - Badge moderne */
-.entity__dashboard-team-role {
-	display: inline-block;
-	background: linear-gradient(135deg, var(--primary), #8e5ad0);
-	color: var(--white);
-	padding: 0.4rem 1rem;
-	border-radius: 50px;
-	font-size: 0.8rem;
-	font-weight: 500;
-	margin: 0;
-	box-shadow: 0 2px 8px rgba(158, 109, 224, 0.3);
-}
-
-/* Structure des détails de l'équipe */
 .entity__dashboard-team-header {
 	width: 100%;
 }
@@ -1475,188 +1582,117 @@
 	text-align: center;
 }
 
-/* Reset sélectif des marges */
-.entity__dashboard-team-square .entity__dashboard-team-name {
+/* Nom - Typography épurée */
+.entity__dashboard-team-name {
+	font-size: 1rem;
+	font-weight: 600;
+	color: var(--text-dark);
 	margin: 0 0 0.5rem 0;
+	line-height: 1.3;
 }
 
-.entity__dashboard-team-square .entity__dashboard-team-role {
+/* Rôle - Badge subtil */
+.entity__dashboard-team-role {
+	display: inline-block;
+	background: linear-gradient(135deg, rgba(158, 109, 224, 0.1) 0%, rgba(111, 66, 193, 0.1) 100%);
+	color: var(--indigo);
+	padding: 0.375rem 0.875rem;
+	border-radius: 1.25rem;
+	font-size: 0.75rem;
+	font-weight: 500;
 	margin: 0;
-}
-
-
-
-/* RDV Styles - Modern list */
-.entity__dashboard-rdv-list {
-	display: flex;
-	flex-direction: column;
-	gap: 0.75rem;
-}
-
-.entity__dashboard-rdv-item {
-	background: var(--white);
-	border-radius: var(--radius-lg);
-	box-shadow: var(--shadow-sm);
-	border: 1px solid var(--border-light);
+	border: 1px solid rgba(158, 109, 224, 0.15);
 	transition: all 0.3s ease;
-	overflow: hidden;
 }
 
-.entity__dashboard-rdv-item:hover {
-	box-shadow: var(--shadow-md);
-	transform: translateY(-3px);
-}
-
-.entity__dashboard-rdv-header {
-	display: flex;
-	align-items: center;
-	padding: 1rem;
-	border-bottom: 1px solid var(--border-light);
-	background-color: var(--light);
-}
-
-.entity__dashboard-rdv-datetime {
-	display: flex;
-	align-items: center;
-	font-weight: 600;
-	color: var(--text-dark);
-}
-
-.entity__dashboard-rdv-datetime i {
-	color: var(--primary);
-	margin-right: 0.5rem;
-}
-
-.entity__dashboard-rdv-status {
-	margin-left: auto;
-	padding: 0.25rem 1rem;
-	border-radius: 20px;
-	font-size: 0.8rem;
-	font-weight: 600;
-}
-
-.entity__dashboard-rdv-status--confirmed {
-	background-color: rgba(var(--success-rgb), 0.1);
-	color: var(--success);
-}
-
-.entity__dashboard-rdv-status--pending {
-	background-color: rgba(var(--warning-rgb), 0.1);
-	color: var(--warning);
-}
-
-.entity__dashboard-rdv-status--cancelled {
-	background-color: rgba(var(--danger-rgb), 0.1);
-	color: var(--danger);
-}
-
-.entity__dashboard-rdv-content {
-	padding: 1rem;
-	display: flex;
-}
-
-.entity__dashboard-rdv-type {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	width: 48px;
-	height: 48px;
-	border-radius: var(--radius-md);
-	margin-right: 1rem;
-	flex-shrink: 0;
-}
-
-.entity__dashboard-rdv-type--physical {
-	background: linear-gradient(45deg, #6493FA, #8BB3FF);
+.entity__dashboard-team-square:hover .entity__dashboard-team-role {
+	background: linear-gradient(135deg, var(--indigo) 0%, var(--purple) 100%);
 	color: white;
+	border-color: transparent;
 }
 
-.entity__dashboard-rdv-type--phone {
-	background: linear-gradient(45deg, #0ACB8E, #3EDFB2);
-	color: white;
+/* === RESPONSIVE DESIGN === */
+
+/* Tablette (768px - 991px) */
+@media (max-width: 991px) {
+	.entity__dashboard-rdv-content {
+		padding: 0.875rem 1rem;
+		gap: 0.875rem;
+	}
+
+	.entity__dashboard-rdv-type {
+		width: 2.75rem;
+		height: 2.75rem;
+	}
+
+	.entity__dashboard-rdv-title {
+		font-size: 0.9375rem;
+	}
+
+	.entity__dashboard-team-photo {
+		height: 7rem;
+	}
+
+	.entity__dashboard-team-content {
+		padding: 0.875rem;
+	}
 }
 
-.entity__dashboard-rdv-type--video {
-	background: linear-gradient(45deg, #9E6DE0, #B595E9);
-	color: white;
-}
+/* Mobile (≤767px) */
+@media (max-width: 767px) {
+	.entity__dashboard-rdv-header {
+		padding: 0.875rem 1rem 0.625rem;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.5rem;
+	}
 
-.entity__dashboard-rdv-type--whatsapp {
-	background: linear-gradient(45deg, #25D366, #5AE795);
-	color: white;
-}
+	.entity__dashboard-rdv-content {
+		padding: 0.75rem 1rem 1rem;
+		gap: 0.75rem;
+	}
 
-.entity__dashboard-rdv-details {
-	flex-grow: 1;
-}
+	.entity__dashboard-rdv-type {
+		width: 2.5rem;
+		height: 2.5rem;
+	}
 
-.entity__dashboard-rdv-title {
-	font-weight: 700;
-	font-size: 1.1rem;
-	margin: 0 0 0.5rem;
-	color: var(--text-dark);
-}
+	.entity__dashboard-rdv-type i {
+		font-size: 1rem;
+	}
 
-.entity__dashboard-rdv-with,
-.entity__dashboard-rdv-location {
-	display: flex;
-	align-items: center;
-	font-size: 0.9rem;
-	color: var(--text-muted);
-	margin-bottom: 0.25rem;
-}
+	.entity__dashboard-rdv-title {
+		font-size: 0.9375rem;
+		margin-bottom: 0.375rem;
+	}
 
-.entity__dashboard-rdv-with i,
-.entity__dashboard-rdv-location i {
-	width: 16px;
-	margin-right: 0.5rem;
-	color: var(--primary);
-}
+	.entity__dashboard-rdv-with,
+	.entity__dashboard-rdv-location {
+		font-size: 0.8125rem;
+		margin-bottom: 0.25rem;
+	}
 
-.entity__dashboard-rdv-actions {
-	border-top: 1px solid var(--border-light);
-	padding: 0.75rem 1rem;
-	display: flex;
-	justify-content: flex-end;
-	gap: 0.5rem;
-}
+	.entity__dashboard-team-photo {
+		height: 6rem;
+	}
 
-.entity__dashboard-rdv-action {
-	padding: 0.25rem 0.75rem;
-	border-radius: var(--radius-md);
-	border: none;
-	font-size: 0.85rem;
-	font-weight: 600;
-	cursor: pointer;
-	transition: all 0.2s ease;
-	display: flex;
-	align-items: center;
-	gap: 0.5rem;
-}
+	.entity__dashboard-team-content {
+		padding: 0.75rem;
+	}
 
-.entity__dashboard-rdv-action--view {
-	background: transparent;
-	color: var(--primary);
-}
+	.entity__dashboard-team-name {
+		font-size: 0.9375rem;
+	}
 
-.entity__dashboard-rdv-action--view:hover {
-	background: var(--primary-light);
-}
-
-.entity__dashboard-rdv-action--edit {
-	background: var(--primary-light);
-	color: var(--primary);
+	.entity__dashboard-team-role {
+		font-size: 0.6875rem;
+		padding: 0.25rem 0.625rem;
+	}
 }
 
 .entity__dashboard-rdv-action--edit:hover {
 	background: var(--primary);
 	color: var(--white);
-}
-
-@media(max-width: 991px) {
-	.entity__dashboard-team-members {
-		grid-template-columns: 1fr;
-	}
 }
 
 @media(max-width: 767px) {

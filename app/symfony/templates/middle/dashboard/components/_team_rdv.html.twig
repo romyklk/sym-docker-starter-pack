@@ -8,53 +8,57 @@
                         'dashboard') }}</h3>
                 </div>
                 <div class="entity__dashboard-chart-body">
-                    <div class="entity__dashboard-rdv-list">
+                    <div class="row g-3">
                         {% if upcomingMeetingsData.success and upcomingMeetingsData.meetings|length > 0 %}
                         {% for meeting in upcomingMeetingsData.meetings %}
-                        <div class="entity__dashboard-rdv-item">
-                            <div class="entity__dashboard-rdv-header">
-                                <div class="entity__dashboard-rdv-datetime">
-                                    <i class="fas fa-calendar-alt"></i>
-                                    {{ meeting.datetime }}
+                        <div class="col-12 col-md-6">
+                            <div class="entity__dashboard-rdv-item">
+                                <div class="entity__dashboard-rdv-header">
+                                    <div class="entity__dashboard-rdv-datetime">
+                                        <i class="fas fa-calendar-alt"></i>
+                                        {{ meeting.datetime }}
+                                    </div>
+                                    <div class="entity__dashboard-rdv-status {{ meeting.statusClass }}">
+                                        {{ meeting.status }}
+                                    </div>
                                 </div>
-                                <div class="entity__dashboard-rdv-status {{ meeting.statusClass }}">
-                                    {{ meeting.status }}
-                                </div>
-                            </div>
-                            <div class="entity__dashboard-rdv-content">
-                                <div class="entity__dashboard-rdv-type {{ meeting.typeClass }}">
-                                    <i class="{{ meeting.typeIcon }}"></i>
-                                </div>
-                                <div class="entity__dashboard-rdv-details">
-                                    <h4 class="entity__dashboard-rdv-title">{{ meeting.title }}</h4>
-                                    <p class="entity__dashboard-rdv-with">
-                                        <i class="fas fa-user"></i>
-                                        {{ meeting.personName }}
-                                    </p>
-                                    <p class="entity__dashboard-rdv-location">
-                                        {% if meeting.type == 'Présentiel' %}
-                                        <i class="fas fa-map-marker-alt"></i>
-                                        {% elseif meeting.type == 'Téléphone' %}
-                                        <i class="fas fa-phone-alt"></i>
-                                        {% else %}
-                                        <i class="fas fa-video"></i>
-                                        {% endif %}
-                                        {{ meeting.location }}
-                                    </p>
+                                <div class="entity__dashboard-rdv-content">
+                                    <div class="entity__dashboard-rdv-type {{ meeting.typeClass }}">
+                                        <i class="{{ meeting.typeIcon }}"></i>
+                                    </div>
+                                    <div class="entity__dashboard-rdv-details">
+                                        <h4 class="entity__dashboard-rdv-title">{{ meeting.title }}</h4>
+                                        <p class="entity__dashboard-rdv-with">
+                                            <i class="fas fa-user"></i>
+                                            {{ meeting.personName }}
+                                        </p>
+                                        <p class="entity__dashboard-rdv-location">
+                                            {% if meeting.type == 'Présentiel' %}
+                                            <i class="fas fa-map-marker-alt"></i>
+                                            {% elseif meeting.type == 'Téléphone' %}
+                                            <i class="fas fa-phone-alt"></i>
+                                            {% else %}
+                                            <i class="fas fa-video"></i>
+                                            {% endif %}
+                                            {{ meeting.location }}
+                                        </p>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                         {% endfor %}
                         {% else %}
-                        <div class="entity__dashboard-rdv-item">
-                            <div class="entity__dashboard-rdv-content">
-                                <div class="entity__dashboard-rdv-details">
-                                    <h4 class="entity__dashboard-rdv-title">{{
-                                        'dashboard.team.no_confirmed_meetings'|trans({}, 'dashboard') }}</h4>
-                                    <p class="entity__dashboard-rdv-with">
-                                        <i class="fas fa-info-circle"></i>
-                                        {{ 'dashboard.team.no_meetings_message'|trans({}, 'dashboard') }}
-                                    </p>
+                        <div class="col-12">
+                            <div class="entity__dashboard-rdv-item">
+                                <div class="entity__dashboard-rdv-content">
+                                    <div class="entity__dashboard-rdv-details">
+                                        <h4 class="entity__dashboard-rdv-title">{{
+                                            'dashboard.team.no_confirmed_meetings'|trans({}, 'dashboard') }}</h4>
+                                        <p class="entity__dashboard-rdv-with">
+                                            <i class="fas fa-info-circle"></i>
+                                            {{ 'dashboard.team.no_meetings_message'|trans({}, 'dashboard') }}
+                                        </p>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -73,43 +77,48 @@
 
                 </div>
                 <div class="entity__dashboard-chart-body">
-                    <div class="entity__dashboard-team-members">
+                    <div class="row g-3">
                         {% if adminTeamMembersData is defined and adminTeamMembersData.success and
                         adminTeamMembersData.teamMembers|length > 0 %}
                         {% for member in adminTeamMembersData.teamMembers %}
-                        <div class="entity__dashboard-team-square">
-                            <div class="entity__dashboard-team-photo">
-                                {% if member.picture %}
-                                <img src="{{ member.user.picture ? vich_uploader_asset(member.user, 'pictureFile') : asset('build/images/avatar-placeholder.png') }}"
-                                    alt="avatar {{ member.name }}" class="object-fit-cover">
-                                {% else %}
-                                <img src="{{ show_avatar(member.user) }}" alt="avatar {{ member.name }}"
-                                    class="object-fit-cover">
-                                {% endif %}
-                            </div>
-                            <div class="entity__dashboard-team-content">
-                                <div class="entity__dashboard-team-header">
-                                    <div class="entity__dashboard-team-details">
-                                        <h6 class="entity__dashboard-team-name">{{ member.name }}</h6>
-                                        <span class="entity__dashboard-team-role">{{ member.role }}</span>
+                        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                            <div class="entity__dashboard-team-square">
+                                <div class="entity__dashboard-team-photo">
+                                    {% if member.picture %}
+                                    <img src="{{ member.user.picture ? vich_uploader_asset(member.user, 'pictureFile') : asset('build/images/avatar-placeholder.png') }}"
+                                        alt="avatar {{ member.name }}" class="object-fit-cover">
+                                    {% else %}
+                                    <img src="{{ show_avatar(member.user) }}" alt="avatar {{ member.name }}"
+                                        class="object-fit-cover">
+                                    {% endif %}
+                                </div>
+                                <div class="entity__dashboard-team-content">
+                                    <div class="entity__dashboard-team-header">
+                                        <div class="entity__dashboard-team-details">
+                                            <h6 class="entity__dashboard-team-name">{{ member.name }}</h6>
+                                            <span class="entity__dashboard-team-role">{{ member.role }}</span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                         {% endfor %}
                         {% else %}
-                        <div class="entity__dashboard-team-square">
-                            <div class="entity__dashboard-team-photo">
-                                <img src="https://ui-avatars.com/api/?name=Aucun&background=cccccc&color=666&size=64"
-                                    alt="avatar" class="object-fit-cover">
-                            </div>
-                            <div class="entity__dashboard-team-content">
-                                <div class="entity__dashboard-team-header">
-                                    <div class="entity__dashboard-team-details">
-                                        <h6 class="entity__dashboard-team-name">{{ 'dashboard.team.no_member'|trans({},
-                                            'dashboard') }}</h6>
-                                        <span class="entity__dashboard-team-role">{{
-                                            'dashboard.team.no_admin_available'|trans({}, 'dashboard') }}</span>
+                        <div class="col-12">
+                            <div class="entity__dashboard-team-square">
+                                <div class="entity__dashboard-team-photo">
+                                    <img src="https://ui-avatars.com/api/?name=Aucun&background=cccccc&color=666&size=64"
+                                        alt="avatar" class="object-fit-cover">
+                                </div>
+                                <div class="entity__dashboard-team-content">
+                                    <div class="entity__dashboard-team-header">
+                                        <div class="entity__dashboard-team-details">
+                                            <h6 class="entity__dashboard-team-name">{{
+                                                'dashboard.team.no_member'|trans({},
+                                                'dashboard') }}</h6>
+                                            <span class="entity__dashboard-team-role">{{
+                                                'dashboard.team.no_admin_available'|trans({}, 'dashboard') }}</span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
