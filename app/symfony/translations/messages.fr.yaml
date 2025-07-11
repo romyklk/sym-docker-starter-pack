@@ -877,7 +877,7 @@ app:
             expire_date:
                 label: "Date d'expiration"
             category_fonction:
-                label: "Catégorie"
+                label: "Départements"
         filter: 
             status_label: "Statut"
             all: "Tous"
@@ -886,7 +886,7 @@ app:
             sort_by: "Trier par"
             date: "Date"
             users: "Utilisateurs"
-            category: "Catégorie"
+            category: "Département"
             loading: "Chargement..."
 
             
@@ -1439,6 +1439,11 @@ app:
         availability_new:
             title_add: "Ajouter disponibilités"
             button_label: "Créer"
+        
+        flashMessage:
+            create: "Disponibilité ajoutée avec succès !"
+            edit: "Mise à jour réussie !"
+            delete: "Disponibilité supprimée !"
        
 
 form:

@@ -840,7 +840,7 @@ app:
             expire_date:
                 label: "Expiration Date"
             category_fonction:
-                label: "Category"
+                label: "Departements"
         filter: 
             status_label: "Status"
             all: "All"
@@ -849,7 +849,7 @@ app:
             sort_by: "Sort by"
             date: "Date"
             users: "Users"
-            category: "Category"
+            category: "Departement"
             loading: "Loading..."
 
     terms:
@@ -1336,6 +1336,12 @@ app:
                 confirm: "Remove"
                 cancel: "Cancel"
 availability:
+
+    flashMessage:
+        create: "Availability successfully added!"
+        edit: "Successfully updated!"
+        delete: "Availability deleted!"
+
     form:
         label: 
             date_start: "Start Date"
@@ -1400,6 +1406,8 @@ availability:
     availability_new:
         title_add: "Add Availability"
         button_label: "Create"
+
+    
 
 
 form:
