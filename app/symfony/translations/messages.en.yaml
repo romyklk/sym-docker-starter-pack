@@ -135,10 +135,11 @@ app:
         subject: "Your account is activated!"
         message: "Your Church Manager account has been activated by your administrator, you can now log in using the email address and password you provided during registration."
         login: "I connect"
-        forget: "Forgot your password? Don't worry."
-        solution: "You can securely reset it by clicking «Forgot Password» on the login page"
         security_note: "Security note"
         security_message: "The security and confidentiality of your data are our top priority. To protect your account, never share your password. Any disclosure could compromise your account’s security."
+        note: "If you believe this is an error or would like more information, we invite you to contact your administrator or the Church Manager support team directly."
+        disabled_message: "Your Church Manager account has been deactivated by your administrator. You will no longer be able to access the platform with your email address and password until it is reactivated."
+        disabled_title: "Your account has been deactivated"
 
 
     registration_validation_link:

@@ -94,7 +94,7 @@ class UserRegisterManager extends BaseManager
             $this->translator->trans('app.reset_password.email_subject'),
             (string) $_ENV['APP_EMAIL_SERVICE'],
             (string) $user->getEmail(),
-            'emails/email_registration_manual.html.twig',
+            'emails/email_activate_count.html.twig',
             [
                 'resetToken' => $resetToken,
                 'user' => $user->getUserIdentifier(),

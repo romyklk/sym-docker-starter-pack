@@ -169,10 +169,12 @@ app:
         subject: "Votre compte est activé !"
         message: "Votre compte Church Manager a été activé par votre administrateur, vous pouvez dès maintenant vous connecter en utilisant l’adresse e-mail et le mot de passe renseignés lors de votre inscription."
         login: "Je me connecte"
-        forget: "Vous avez oublié votre mot de passe ? Pas d’inquiétude."
-        solution: "Vous pouvez le réinitialiser en toute sécurité en cliquant sur « Mot de passe oublié » depuis la page de connexion."
         security_note: "Note de sécurité"
+        activate: "Votre compte a été activé"
         security_message: "La sécurité et la confidentialité de vos données sont une priorité pour nous. Pour votre protection, ne partagez jamais votre mot de passe. Toute divulgation pourrait compromettre la sécurité de votre compte."
+        disabled_message: "Votre compte Church Manager a été désactivé par votre administrateur. Vous ne pourrez plus accéder à la plateforme avec votre adresse e-mail et mot de passe jusqu’à nouvelle activation."
+        disabled_title: "Votre compte a été désactivé"
+        note: "Si vous pensez qu’il s’agit d’une erreur ou si vous souhaitez obtenir plus d’informations, nous vous invitons à contacter directement votre administrateur ou l’équipe support Church Manager."
 
     registration_validation_link:
         subject: "Inscription réussie !"
