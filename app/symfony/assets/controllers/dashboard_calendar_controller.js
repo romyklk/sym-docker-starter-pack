@@ -105,29 +105,29 @@ export default class extends Controller {
         popoverTitle.textContent = capitalizedDate
 
         if (events.length === 0) {
-            popoverContent.innerHTML = '<div class="popover-no-events">Aucun événement prévu pour cette date.</div>'
+            popoverContent.innerHTML = '<div class="entity__calendar-no-events">Aucun événement prévu pour cette date.</div>'
         } else {
             popoverContent.innerHTML = events.map(event => {
                 const eventTypeLabel = event.type === 'worship' ? 'Culte' : 'Rendez-vous'
                 const timeSlot = this.formatTimeSlot(event.startTime, event.endTime)
 
                 return `
-                    <div class="popover-event ${event.type}">
-                        <div class="popover-event-header">
-                            <div class="popover-event-type">
+                    <div class="entity__calendar-event ${event.type}">
+                        <div class="entity__calendar-event-header">
+                            <div class="entity__calendar-event-type">
                                 ${event.type === 'worship' ? '⛪' : '📅'} ${eventTypeLabel}
                             </div>
                             ${timeSlot ? `
-                                <div class="popover-event-time-header">
-                                    <svg class="popover-event-time-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <div class="entity__calendar-event-time-header">
+                                    <svg class="entity__calendar-event-time-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                                     </svg>
                                     ${timeSlot}
                                 </div>
                             ` : ''}
                         </div>
-                        <div class="popover-event-body">
-                            <h4 class="popover-event-title">${event.title}</h4>
+                        <div class="entity__calendar-event-body">
+                            <h4 class="entity__calendar-event-title">${event.title}</h4>
                         </div>
                     </div>
                 `

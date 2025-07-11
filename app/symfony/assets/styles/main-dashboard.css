@@ -1038,6 +1038,53 @@
 	margin-top: 2rem;
 }
 
+/* Responsive adjustments for calendar section */
+@media (max-width: 992px) {
+	.entity__dashboard-calendar-section .entity__dashboard-chart-card {
+		margin-bottom: 1.5rem;
+	}
+
+	.entity__dashboard-calendar-controls {
+		gap: 0.75rem;
+	}
+
+	.entity__dashboard-calendar-month {
+		font-size: 1rem;
+	}
+
+	.entity__dashboard-calendar-nav-btn {
+		width: 30px;
+		height: 30px;
+	}
+}
+
+@media (max-width: 768px) {
+	.entity__dashboard-calendar-section .entity__dashboard-chart-card {
+		margin-bottom: 2rem;
+		padding: 1.25rem;
+	}
+
+	.entity__dashboard-calendar-section .entity__dashboard-chart-header {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 1rem;
+		margin-bottom: 1rem;
+	}
+
+	.entity__dashboard-calendar-controls {
+		width: 100%;
+		justify-content: center;
+	}
+
+	.entity__dashboard-calendar-month {
+		font-size: 0.95rem;
+	}
+
+	.entity__dashboard-events-list {
+		max-height: 300px;
+	}
+}
+
 .entity__dashboard-calendar-controls {
 	display: flex;
 	align-items: center;

@@ -1,7 +1,7 @@
 <section class="entity__dashboard-calendar-section" id="calendarSection" data-controller="dashboard-calendar">
     <div class="row">
 
-        <div class="col-md-8">
+        <div class="col-12 col-lg-8">
             <div class="entity__dashboard-chart-card">
                 <div class="entity__dashboard-chart-header">
                     <h3 class="entity__dashboard-chart-title">{{ 'dashboard.calendar.title'|trans({}, 'dashboard') }}
@@ -43,7 +43,7 @@
             </div>
         </div>
 
-        <div class="col-md-4">
+        <div class="col-12 col-lg-4">
             <div class="entity__dashboard-chart-card">
                 <div class="entity__dashboard-chart-header">
                     <h3 class="entity__dashboard-chart-title">{{ 'dashboard.calendar.upcoming_worships'|trans({},
@@ -59,18 +59,20 @@
     </div>
 </section>
 
-<!-- Popover natif pour afficher les événements -->
-<div id="eventsPopover" popover>
-    <div class="popover-header">
-        <h3 id="popoverTitle">Événements du jour</h3>
-        <button popovertarget="eventsPopover" class="popover-close">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 4L4 12M4 4L12 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                    stroke-linejoin="round" />
-            </svg>
-        </button>
-    </div>
-    <div class="popover-content" id="popoverContent">
-        <!-- Le contenu sera généré par JavaScript -->
+
+<div id="eventsPopover" popover class="entity__calendar-popover">
+    <div class="entity__calendar-popover-content">
+        <div class="entity__calendar-popover-header">
+            <h3 class="entity__calendar-popover-title" id="popoverTitle">
+                <i class="fas fa-calendar-day"></i>
+                Événements du jour
+            </h3>
+            <button class="entity__calendar-popover-close" popovertarget="eventsPopover" popovertargetaction="hide">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="entity__calendar-popover-body" id="popoverContent">
+            <!-- Le contenu sera généré par JavaScript -->
+        </div>
     </div>
 </div>
