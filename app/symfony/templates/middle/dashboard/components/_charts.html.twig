@@ -11,10 +11,11 @@
                     <h3 class="entity__dashboard-chart-title">{{ 'dashboard.charts.growth'|trans({}, 'dashboard') }}
                     </h3>
                     <div class="entity__dashboard-date-picker">
-                        <select class="entity__dashboard-year-select" data-dashboard-target="yearSelect"
+                        <select class="entity__dashboard-year-select bg-indigo text-white"
+                            data-dashboard-target="yearSelect"
                             aria-label="{{ 'dashboard.charts.select_year'|trans({}, 'dashboard') }}">
                             {% for year in availableYears %}
-                            <option value="{{ year }}" {% if year==currentYear %}selected{% endif %}>
+                            <option value="{{ year }}" {% if year == currentYear %}selected{% endif %}>
                                 {{ year }}
                             </option>
                             {% endfor %}
@@ -40,7 +41,7 @@
                 <div class="entity__dashboard-chart-body">
                     <div class="entity__dashboard-donut-container">
                         <canvas id="analyticsChart" data-dashboard-target="analyticsChart"></canvas>
-                  
+
                     </div>
                     <div class="entity__dashboard-chart-legend">
                         <div class="entity__dashboard-legend-item">
