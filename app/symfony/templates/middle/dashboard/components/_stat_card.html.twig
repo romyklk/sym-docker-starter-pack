@@ -1,63 +1,66 @@
 <section class="entity__dashboard-stats" id="dashboard">
-    <div class="row">
+    <div class="stats-grid">
         <!-- Membres Actifs avec répartition par genre -->
-        <div class="col-md-4">
+        <div class="stats-grid-item">
             <div class="entity__dashboard-card entity__dashboard-card--blue">
                 <div class="entity__dashboard-card-content">
                     <div class="entity__dashboard-card-icon">
-                        <i class="fas fa-users fa-2x"></i>
+                        <i class="fas fa-users"></i>
                     </div>
                     <div class="entity__dashboard-card-info">
                         <p class="entity__dashboard-card-title">{{ 'dashboard.stats.active_members'|trans({},
                             'dashboard') }}</p>
-                        <h2 class="entity__dashboard-card-value">{{ activeUsersData.totalActiveUsers }}</h2>
-                    </div>
-                </div>
-                <div class="entity__dashboard-card-footer">
-                    <div class="entity__dashboard-card-gender-breakdown">
-                        <span class="entity__dashboard-gender-item">
-                            <i class="fas fa-male"></i>
-                            {{ activeUsersData.menCount }}
-                        </span>
-                        <span class="entity__dashboard-gender-separator">|</span>
-                        <span class="entity__dashboard-gender-item">
-                            <i class="fas fa-female"></i>
-                            {{ activeUsersData.womenCount }}
-                        </span>
+                        <h2 class="entity__dashboard-card-value">
+                            <span class="main-value">{{ activeUsersData.totalActiveUsers }}</span>
+                            <span class="gender-breakdown-inline">
+                                <span class="gender-item-inline">
+                                    <i class="fas fa-male"></i><span>{{ activeUsersData.menCount }}</span>
+                                </span>
+                                <span class="gender-item-inline">
+                                    <i class="fas fa-female"></i><span>{{ activeUsersData.womenCount }}</span>
+                                </span>
+                            </span>
+                        </h2>
                     </div>
                 </div>
             </div>
         </div>
 
         <!-- Budget du mois en cours -->
-        <div class="col-md-4">
+        <div class="stats-grid-item">
             <div class="entity__dashboard-card entity__dashboard-card--green">
                 <div class="entity__dashboard-card-content">
                     <div class="entity__dashboard-card-icon">
-                        <i class="fas fa-euro-sign fa-2x"></i>
+                        <i class="fas fa-euro-sign"></i>
                     </div>
                     <div class="entity__dashboard-card-info">
                         <p class="entity__dashboard-card-title">{{ 'dashboard.stats.budget_month'|trans({}, 'dashboard')
                             }}</p>
-                        <h2 class="entity__dashboard-card-value">{{
-                            currentMonthBudgetData.currentMonthBudget|number_format(2, ',', ' ') }} €</h2>
+                        <h2 class="entity__dashboard-card-value">
+                            <span class="value-amount">{{ currentMonthBudgetData.currentMonthBudget|number_format(0,
+                                ',', ' ') }}</span>
+                            <span class="value-currency">€</span>
+                        </h2>
                     </div>
                 </div>
             </div>
         </div>
 
         <!-- Dons du mois en cours -->
-        <div class="col-md-4">
+        <div class="stats-grid-item">
             <div class="entity__dashboard-card entity__dashboard-card--yellow">
                 <div class="entity__dashboard-card-content">
                     <div class="entity__dashboard-card-icon">
-                        <i class="fas fa-hand-holding-usd fa-2x"></i>
+                        <i class="fas fa-hand-holding-heart"></i>
                     </div>
                     <div class="entity__dashboard-card-info">
                         <p class="entity__dashboard-card-title">{{ 'dashboard.stats.donations_month'|trans({},
                             'dashboard') }}</p>
-                        <h2 class="entity__dashboard-card-value">{{
-                            currentMonthDonationData.currentMonthDonations|number_format(2, ',', ' ') }} €</h2>
+                        <h2 class="entity__dashboard-card-value">
+                            <span class="value-amount">{{
+                                currentMonthDonationData.currentMonthDonations|number_format(0, ',', ' ') }}</span>
+                            <span class="value-currency">€</span>
+                        </h2>
                     </div>
                 </div>
             </div>

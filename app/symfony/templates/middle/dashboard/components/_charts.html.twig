@@ -5,7 +5,7 @@
     <div class="row">
 
         <!-- Growth Chart - Graphique de croissance -->
-        <div class="col-md-8">
+        <div class="col-12 col-lg-8">
             <div class="entity__dashboard-chart-card">
                 <div class="entity__dashboard-chart-header">
                     <h3 class="entity__dashboard-chart-title">{{ 'dashboard.charts.growth'|trans({}, 'dashboard') }}
@@ -14,7 +14,7 @@
                         <select class="entity__dashboard-year-select" data-dashboard-target="yearSelect"
                             aria-label="{{ 'dashboard.charts.select_year'|trans({}, 'dashboard') }}">
                             {% for year in availableYears %}
-                            <option value="{{ year }}" {% if year == currentYear %}selected{% endif %}>
+                            <option value="{{ year }}" {% if year==currentYear %}selected{% endif %}>
                                 {{ year }}
                             </option>
                             {% endfor %}
@@ -31,19 +31,16 @@
         </div>
 
         <!-- Analytics Chart -->
-        <div class="col-md-4">
+        <div class="col-12 col-lg-4">
             <div class="entity__dashboard-chart-card">
                 <div class="entity__dashboard-chart-header">
                     <h3 class="entity__dashboard-chart-title">{{ 'dashboard.charts.analytics'|trans({}, 'dashboard') }}
                     </h3>
-                    <button class="entity__dashboard-chart-options">
-                        <i class="fas fa-ellipsis-v fa-lg"></i>
-                    </button>
                 </div>
                 <div class="entity__dashboard-chart-body">
                     <div class="entity__dashboard-donut-container">
                         <canvas id="analyticsChart" data-dashboard-target="analyticsChart"></canvas>
-                        <!-- Total supprimé - Montant et % affichés au survol -->
+                  
                     </div>
                     <div class="entity__dashboard-chart-legend">
                         <div class="entity__dashboard-legend-item">
