@@ -4,9 +4,11 @@ namespace App\Repository;
 
 use App\Entity\Availability;
 use App\Entity\CategoryFonction;
+use App\Entity\Entite;
 use App\Entity\GroupMemberList;
 use App\Entity\Meeting;
 use App\Entity\User;
+use App\Enum\RoleEnum;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\Query;
 use Doctrine\ORM\QueryBuilder;
@@ -236,5 +238,31 @@ class UserRepository extends ServiceEntityRepository
             ->setParameter('confirmedStatus', 'confirmed')
             ->orderBy('a.dateStart', 'ASC')
             ->getQuery();
+    }
+
+    /**
+     * Récupère les utilisateurs avec le rôle admin pour une entité avec Eager Loading.
+     *
+     * @param Entite $entite L'entité concernée
+     * @param int    $limit  Le nombre maximum d'admins à récupérer
+     *
+     * @return array<int, User> Les utilisateurs admin
+     */
+    public function findAdminUsersForEntity(Entite $entite, int $limit = 4): array
+    {
+        return $this->createQueryBuilder('u')
+            ->select('u', 'f', 'e') // Eager Loading
+            ->leftJoin('u.fonction', 'f')
+            ->leftJoin('u.entite', 'e')
+            ->where('u.entite = :entite')
+            ->andWhere('u.role = :adminRole')
+            ->andWhere('u.enabled = :enabled')
+            ->setParameter('entite', $entite)
+            ->setParameter('adminRole', RoleEnum::ROLE_ADMIN)
+            ->setParameter('enabled', true)
+            ->orderBy('u.createdAt', 'ASC')
+            ->setMaxResults($limit)
+            ->getQuery()
+            ->getResult();
     }
 }

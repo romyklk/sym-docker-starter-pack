@@ -2,7 +2,9 @@ import { Controller } from '@hotwired/stimulus';
 
 export default class extends Controller {
     static values = {
-        events: Array
+        events: Array,
+        height: String,
+        autoHeight: Boolean
     }
 
     calendar = null;
@@ -16,6 +18,8 @@ export default class extends Controller {
         try {
             const events = this.eventsValue || [];
             const locale = document.documentElement.lang || 'fr';
+            const height = this.hasHeightValue ? this.heightValue : 'auto';
+            const autoHeight = this.hasAutoHeightValue ? this.autoHeightValue : true;
 
             this.calendar = new FullCalendar.Calendar(this.element, {
                 initialView: 'dayGridMonth',
@@ -26,28 +30,28 @@ export default class extends Controller {
                 },
                 locale: locale,
                 events: events,
-                displayEventTime: false, 
-                displayEventEnd: false, 
+                displayEventTime: false,
+                displayEventEnd: false,
                 buttonText: {
                     today: "Aujourd'hui",
                     month: 'Mois',
                     week: 'Semaine'
                 },
-                firstDay: 1, 
-                height: 'auto',
+                firstDay: 1,
+                height: autoHeight ? 'auto' : height,
                 views: {
                     dayGridMonth: {
-                        dayMaxEvents: 2, 
+                        dayMaxEvents: 2,
                     },
                     dayGridWeek: {
-                        dayMaxEvents: false 
+                        dayMaxEvents: false
                     }
                 },
-                eventDisplay: 'block', 
+                eventDisplay: 'block',
                 eventClick: (info) => {
                     // Vérifier le type d'événement
                     const eventType = info.event.extendedProps.type;
-                    
+
                     if (eventType === 'worship') {
                         // C'est un culte, rediriger vers la page de détails du culte
                         const worshipId = info.event.id.replace('worship_', '');

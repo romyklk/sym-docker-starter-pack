@@ -63,6 +63,14 @@ class DonationManager extends BaseManager
 
     public function create(Donation $donation): void
     {
+        // Toujours utiliser l'entité de l'utilisateur connecté
+        $user = $this->security->getUser();
+        if ($user instanceof User && $user->getEntite()) {
+            $donation->setEntite($user->getEntite());
+        } else {
+            throw new \InvalidArgumentException('Vous devez être connecté pour créer une donation.');
+        }
+
         $this->entityManager->persist($donation);
         $this->entityManager->flush();
 
@@ -71,6 +79,12 @@ class DonationManager extends BaseManager
 
     public function edit(Donation $donation): void
     {
+        // S'assurer que l'entité de l'utilisateur connecté est utilisée
+        $user = $this->security->getUser();
+        if ($user instanceof User && $user->getEntite()) {
+            $donation->setEntite($user->getEntite());
+        }
+
         $this->entityManager->persist($donation);
         $this->entityManager->flush();
 

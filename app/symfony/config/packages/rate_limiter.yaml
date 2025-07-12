@@ -3,8 +3,8 @@ framework:
         login:
             policy: 'sliding_window'
             limit: 5
-            interval: '1 hour'
+            interval: '5 minutes'
         admin_login:
             policy: 'sliding_window'
             limit: 5
-            interval: '1 hour'
+            interval: '5 minutes'

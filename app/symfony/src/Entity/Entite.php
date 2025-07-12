@@ -75,6 +75,12 @@ class Entite
     private Collection $duplicationQuotas;
 
     /**
+     * @var Collection<int, Donation>
+     */
+    #[ORM\OneToMany(targetEntity: Donation::class, mappedBy: 'entite')]
+    private Collection $donations;
+
+    /**
      * @var Collection<int, Contribution>
      */
     #[ORM\OneToMany(targetEntity: Contribution::class, mappedBy: 'church')]
@@ -89,6 +95,7 @@ class Entite
         $this->meetings = new ArrayCollection();
         $this->availabilities = new ArrayCollection();
         $this->duplicationQuotas = new ArrayCollection();
+        $this->donations = new ArrayCollection();
         $this->contributions = new ArrayCollection();
     }
 
@@ -354,6 +361,36 @@ class Entite
             // set the owning side to null (unless already changed)
             if ($duplicationQuota->getEntite() === $this) {
                 $duplicationQuota->setEntite(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Donation>
+     */
+    public function getDonations(): Collection
+    {
+        return $this->donations;
+    }
+
+    public function addDonation(Donation $donation): static
+    {
+        if (!$this->donations->contains($donation)) {
+            $this->donations->add($donation);
+            $donation->setEntite($this);
+        }
+
+        return $this;
+    }
+
+    public function removeDonation(Donation $donation): static
+    {
+        if ($this->donations->removeElement($donation)) {
+            // set the owning side to null (unless already changed)
+            if ($donation->getEntite() === $this) {
+                $donation->setEntite(null);
             }
         }
 
