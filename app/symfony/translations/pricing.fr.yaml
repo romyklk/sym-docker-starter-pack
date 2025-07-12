@@ -10,7 +10,7 @@ pricing:
       first: "Des forfaits adaptés à"
       highlight: "chaque église"
     subtitle: "Choisissez le plan qui correspond le mieux aux besoins de votre communauté, sans frais cachés ni engagement contraignant."
-    scroll_button: "Bientôt disponible"
+    scroll_button: "Nos forfaits"
   
   # Toggle section
   toggle:
@@ -26,6 +26,7 @@ pricing:
     button: "Commencer"
     popular: "Populaire"
     period_text: "/mois"
+    period_yearly: "/an"
     
     essential:
       name: "Essentiel"

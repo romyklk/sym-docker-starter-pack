@@ -67,7 +67,7 @@
         </div>
     </section>
 
-    <!-- Plans Section -->
+    <!-- Plans Section with Turbo Frame -->
     <section class="pricing-plans">
         <div class="container">
             <div class="pricing-plans__header">
@@ -81,93 +81,15 @@
                     </label>
                     <span class="pricing-plans__toggle-label" data-pricing-target="toggleLabel">{{
                         'pricing.toggle.yearly'|trans }}
-                        <span class="pricing-plans__toggle-discount">{{ 'pricing.toggle.discount'|trans }}</span>
                     </span>
                 </div>
             </div>
 
-            <div class="pricing-plans__grid">
-                {% for packaging in packagings %}
-                <div class="pricing-plan">
-                    <div class="pricing-plan__header">
-                        <h3 class="pricing-plan__name">{{ packaging.name }}</h3>
-                        <div class="pricing-plan__price">
-                            <span class="pricing-plan__currency">{{ packaging.price|format_currency('EUR') }}</span>
-                            <span class="pricing-plan__amount">{{ packaging.delailByMounth }}</span>
-                            <span class="pricing-plan__period">{{ 'pricing.plans.period_text'|trans }}</span>
-                        </div>
-                        <p class="pricing-plan__description">{{ packaging.description }}</p>
-                    </div>
-                    <div class="pricing-plan__features">
-                        {% if packaging.option1 is not empty %}
-                            <div class="pricing-plan__feature">
-                                <i class="fas fa-check pricing-plan__feature-icon"></i>
-                                <span>{{ packaging.option1 }}</span>
-                            </div>
-                        {% endif %}
-                        {% if packaging.option2 is not empty %}
-                            <div class="pricing-plan__feature">
-                                <i class="fas fa-check pricing-plan__feature-icon"></i>
-                                <span>{{ packaging.option2 }}</span>
-                            </div>
-                        {% endif %}
-                        {% if packaging.option3 is not empty %}
-                            <div class="pricing-plan__feature">
-                                <i class="fas fa-check pricing-plan__feature-icon"></i>
-                                <span>{{ packaging.option3 }}</span>
-                            </div>
-                        {% endif %}
-                        {% if packaging.option4 is not empty %}
-                            <div class="pricing-plan__feature">
-                                <i class="fas fa-check pricing-plan__feature-icon"></i>
-                                <span>{{ packaging.option4 }}</span>
-                            </div>
-                        {% endif %}
-                        {% if packaging.option5 is not empty %}
-                            <div class="pricing-plan__feature">
-                                <i class="fas fa-check pricing-plan__feature-icon"></i>
-                                <span>{{ packaging.option5 }}</span>
-                            </div>
-                        {% endif %}
-                        {% if packaging.option6 is not empty %}
-                            <div class="pricing-plan__feature">
-                                <i class="fas fa-check pricing-plan__feature-icon"></i>
-                                <span>{{ packaging.option6 }}</span>
-                            </div>
-                        {% endif %}
-                        {% if packaging.option7 is not empty %}
-                            <div class="pricing-plan__feature">
-                                <i class="fas fa-check pricing-plan__feature-icon"></i>
-                                <span>{{ packaging.option7 }}</span>
-                            </div>
-                        {% endif %}
-                        {% if packaging.option8 is not empty %}
-                            <div class="pricing-plan__feature">
-                                <i class="fas fa-check pricing-plan__feature-icon"></i>
-                                <span>{{ packaging.option8 }}</span>
-                            </div>
-                        {% endif %}
-                        {% if packaging.option9 is not empty %}
-                            <div class="pricing-plan__feature">
-                                <i class="fas fa-check pricing-plan__feature-icon"></i>
-                                <span>{{ packaging.option9 }}</span>
-                            </div>
-                        {% endif %}
-                        {% if packaging.option10 is not empty %}
-                            <div class="pricing-plan__feature">
-                                <i class="fas fa-check pricing-plan__feature-icon"></i>
-                                <span>{{ packaging.option10 }}</span>
-                            </div>
-                        {% endif %}
-                    </div>
-                    <div class="pricing-plan__footer">
-                        <a href="{{ path('app_process_subscription_create', {id: packaging.id}) }}" class="pricing-plan__button">
-                            {{ 'pricing.plans.button'|trans }}
-                        </a>
-                    </div>
-                </div>
-                {% endfor %}
-            </div>
+            <!-- Turbo Frame for dynamic content loading -->
+            {{ include('pricing/_plans_grid.html.twig', {
+            packagings: packagings,
+            billingType: 'monthly',
+            }) }}
         </div>
     </section>
 

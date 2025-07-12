@@ -8,8 +8,8 @@ pricing:
       first: "Plans tailored for"
       highlight: "every church"
     subtitle: "Choose the plan that best fits your community's needs, with no hidden fees or binding commitments."
-    scroll_button: "Coming soon"
-  
+    scroll_button: "Our Plans"
+
   # Toggle section
   toggle:
     monthly: "Monthly"
@@ -24,6 +24,7 @@ pricing:
     button: "Get Started"
     popular: "Popular"
     period_text: "/month"
+    period_yearly: "/year"
     
     essential:
       name: "Essential"
