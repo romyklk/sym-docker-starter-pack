@@ -9,7 +9,9 @@ use App\Repository\PackagingRepository;
 
 class PackagingManager
 {
-    public function __construct(private readonly PackagingRepository $packagingRepository) {}
+    public function __construct(private readonly PackagingRepository $packagingRepository)
+    {
+    }
 
     /**
      * @return Packaging[]
@@ -48,6 +50,7 @@ class PackagingManager
      * Get packagings by billing type with optimized query.
      *
      * @param string $billingType 'monthly' or 'yearly'
+     *
      * @return Packaging[]
      */
     public function getPackagingsByBillingType(string $billingType): array

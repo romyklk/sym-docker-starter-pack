@@ -10,8 +10,9 @@ use Symfony\Component\Routing\Attribute\Route;
 final class PricingController extends AbstractController
 {
     public function __construct(
-        private readonly PackagingCacheService $packagingCacheService
-    ) {}
+        private readonly PackagingCacheService $packagingCacheService,
+    ) {
+    }
 
     #[Route('/pricing/{_locale}', name: 'app_pricing', requirements: ['_locale' => 'en|fr'], defaults: ['_locale' => 'fr'])]
     public function index(string $_locale = 'fr'): Response

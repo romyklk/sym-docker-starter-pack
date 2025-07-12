@@ -13,7 +13,7 @@ class PackagingMappingService
 {
     private const POPULAR_PACKAGES = [
         'Alliance',
-        'Alliance Annuel'
+        'Alliance Annuel',
     ];
 
     /**

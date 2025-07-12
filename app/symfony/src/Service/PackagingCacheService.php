@@ -20,12 +20,13 @@ class PackagingCacheService
 
     public function __construct(
         private readonly CacheInterface $cache,
-        private readonly PackagingManager $packagingManager
-    ) {}
+        private readonly PackagingManager $packagingManager,
+    ) {
+    }
 
     /**
      * Récupère les forfaits mensuels avec mise en cache.
-     * 
+     *
      * @return Packaging[]
      */
     public function getMonthlyPackagings(): array
@@ -39,7 +40,7 @@ class PackagingCacheService
 
     /**
      * Récupère les forfaits annuels avec mise en cache.
-     * 
+     *
      * @return Packaging[]
      */
     public function getYearlyPackagings(): array
@@ -53,8 +54,9 @@ class PackagingCacheService
 
     /**
      * Récupère les forfaits par type de facturation avec cache.
-     * 
+     *
      * @param string $billingType 'monthly' ou 'yearly'
+     *
      * @return Packaging[]
      */
     public function getPackagingsByBillingType(string $billingType): array
@@ -62,7 +64,7 @@ class PackagingCacheService
         return match ($billingType) {
             'monthly' => $this->getMonthlyPackagings(),
             'yearly' => $this->getYearlyPackagings(),
-            default => $this->packagingManager->getAllPackagings()
+            default => $this->packagingManager->getAllPackagings(),
         };
     }
 

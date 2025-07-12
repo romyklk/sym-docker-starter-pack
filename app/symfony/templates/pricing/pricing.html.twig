@@ -87,12 +87,11 @@
 
             <!-- Turbo Frame for dynamic content loading -->
             {{ include('pricing/_plans_grid.html.twig', {
-            'packagings': packagings,
-            'billingType': 'monthly'
+            packagings: packagings,
+            billingType: 'monthly',
             }) }}
         </div>
     </section>
-
 
     <!-- Features Section  -->
     <section class="pricing-features" data-pricing-target="featureSection">
