@@ -38,6 +38,9 @@ class LinkRegister
     #[ORM\OneToMany(targetEntity: LinkRegisterGroup::class, mappedBy: 'linkRegister')]
     private Collection $linkRegisterGroups;
 
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $qrcode = null;
+
     public function __construct()
     {
         $this->linkRegisterGroups = new ArrayCollection();
@@ -122,6 +125,18 @@ class LinkRegister
                 $linkRegisterGroup->setLinkRegister(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getQrcode(): ?string
+    {
+        return $this->qrcode;
+    }
+
+    public function setQrcode(?string $qrcode): static
+    {
+        $this->qrcode = $qrcode;
 
         return $this;
     }

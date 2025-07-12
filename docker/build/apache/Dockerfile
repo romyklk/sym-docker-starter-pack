@@ -4,7 +4,7 @@ ARG TIMEZONE="Europe/Paris"
 ENV ACCEPT_EULA=Y
 ENV DEBIAN_FRONTEND=noninteractive
 
-# Install dependencies
+# Install system + GD prerequisites
 RUN apt-get update && apt-get install -y \
     unzip \
     curl \
@@ -14,36 +14,33 @@ RUN apt-get update && apt-get install -y \
     libssl-dev \
     libffi-dev \
     ca-certificates \
-    nano
-
-# Apache SSL
-RUN a2enmod ssl rewrite headers
-RUN a2ensite default-ssl
-
-# Mettre à jour les paquets et installer les dépendances nécessaires
-RUN apt-get update && apt-get install -y \
-    libicu-dev \
+    nano \
     gnupg \
     gnupg2 \
+    libicu-dev \
     unixodbc-dev \
     freetds-dev \
-    && docker-php-ext-install intl pdo pdo_mysql
+    libpng-dev \
+    libjpeg62-turbo-dev \
+    libfreetype6-dev
 
-# Activer l'extension intl
-RUN docker-php-ext-enable intl
+# Configure and install PHP extensions
+RUN docker-php-ext-configure gd --with-freetype --with-jpeg \
+    && docker-php-ext-install -j$(nproc) \
+        gd intl pdo pdo_mysql \
+    && docker-php-ext-enable gd intl
+
+# Apache modules
+RUN a2enmod ssl rewrite headers \
+    && a2ensite default-ssl
 
 # Install Composer
-RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
-
-# Install Symfony CLI
-# RUN wget https://get.symfony.com/cli/installer -O - | bash
-# RUN mv /root/.symfony/bin/symfony /usr/local/bin/symfony
+RUN curl -sS https://getcomposer.org/installer | php -- \
+    --install-dir=/usr/local/bin --filename=composer
 
 # Set working directory
 WORKDIR /var/www/symfony
 
-# Expose port 80 443
 EXPOSE 80 443
 
-# Start Apache
 CMD ["apache2-foreground"]
