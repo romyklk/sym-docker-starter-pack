@@ -22,9 +22,9 @@ final class Version20250705110854 extends AbstractMigration
         // this up() migration is auto-generated, please modify it to your needs
         if (!$schema->getTable('donation')->hasColumn('entite_id')) {
             $this->addSql('ALTER TABLE donation ADD entite_id INT NOT NULL');
+            $this->addSql('ALTER TABLE donation ADD CONSTRAINT FK_31E581A09BEA957A FOREIGN KEY (entite_id) REFERENCES entite (id)');
+            $this->addSql('CREATE INDEX IDX_31E581A09BEA957A ON donation (entite_id)');
         }
-        $this->addSql('ALTER TABLE donation ADD CONSTRAINT FK_31E581A09BEA957A FOREIGN KEY (entite_id) REFERENCES entite (id)');
-        $this->addSql('CREATE INDEX IDX_31E581A09BEA957A ON donation (entite_id)');
     }
 
     public function down(Schema $schema): void
