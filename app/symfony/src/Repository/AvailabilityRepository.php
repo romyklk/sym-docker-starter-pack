@@ -318,4 +318,30 @@ class AvailabilityRepository extends ServiceEntityRepository
 
         return $queryBuilder->getQuery()->getResult();
     }
+
+    /**
+     * Récupère les disponibilités pour un mois spécifique.
+     *
+     * @param Entite $entite L'entité concernée
+     * @param int    $year   L'année
+     * @param int    $month  Le mois (1-12)
+     *
+     * @return array<int, Availability> Les disponibilités du mois
+     */
+    public function findAvailabilitiesForMonth(Entite $entite, int $year, int $month): array
+    {
+        $startDate = new \DateTime("$year-$month-01");
+        $endDate = clone $startDate;
+        $endDate->modify('last day of this month');
+
+        return $this->createQueryBuilder('a')
+            ->where('a.entite = :entite')
+            ->andWhere('a.dateStart >= :startDate')
+            ->andWhere('a.dateStart <= :endDate')
+            ->setParameter('entite', $entite)
+            ->setParameter('startDate', $startDate)
+            ->setParameter('endDate', $endDate)
+            ->getQuery()
+            ->getResult();
+    }
 }

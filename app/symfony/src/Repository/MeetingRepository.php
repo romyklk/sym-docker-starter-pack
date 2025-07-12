@@ -272,4 +272,32 @@ class MeetingRepository extends ServiceEntityRepository
         // Filtrer pour ne garder que les meetings dont toutes les disponibilités sont passées
         return array_filter($meetings, fn ($meeting) => $this->isMeetingExpired($meeting));
     }
+
+    /**
+     * Récupère les prochains meetings confirmés.
+     *
+     * @param Entite $entite L'entité concernée
+     *
+     * @return array<int, Meeting>
+     */
+    public function findUpcomingConfirmedMeetings(Entite $entite, int $limit = 3): array
+    {
+        $now = new \DateTimeImmutable();
+
+        return $this->createQueryBuilder('m')
+            ->select('m', 'a', 'e', 'addr')
+            ->innerJoin('m.availabilities', 'a')
+            ->innerJoin('m.entite', 'e')
+            ->leftJoin('e.address', 'addr')
+            ->where('m.entite = :entite')
+            ->andWhere('m.status = :status')
+            ->andWhere('a.dateStart >= :now')
+            ->setParameter('entite', $entite)
+            ->setParameter('status', MeetingStatusEnum::CONFIRMED)
+            ->setParameter('now', $now)
+            ->orderBy('a.dateStart', 'ASC')
+            ->setMaxResults($limit)
+            ->getQuery()
+            ->getResult();
+    }
 }

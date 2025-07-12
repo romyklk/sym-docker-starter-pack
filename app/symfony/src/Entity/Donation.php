@@ -33,7 +33,7 @@ class Donation
     #[ORM\Column(nullable: true)]
     private ?\DateTimeImmutable $dateDonation = null;
 
-    #[ORM\Column(name: 'type_operation', type: 'string', length: 50, nullable: true, enumType: OperationTypeEnum::class, options: ['default' => 'CASH'])]
+    #[ORM\Column(name: 'type_operation', type: 'string', length: 50, nullable: true, enumType: OperationTypeEnum::class, options: ['default' => 'cash'])]
     private ?OperationTypeEnum $typeOperation = OperationTypeEnum::CASH;
 
     /**
@@ -53,6 +53,10 @@ class Donation
 
     #[ORM\ManyToOne(inversedBy: 'donations')]
     private ?Worship $worship = null;
+
+    #[ORM\ManyToOne(inversedBy: 'donations')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Entite $entite = null;
 
     public function __construct()
     {
@@ -205,6 +209,18 @@ class Donation
     public function setWorship(?Worship $worship): static
     {
         $this->worship = $worship;
+
+        return $this;
+    }
+
+    public function getEntite(): ?Entite
+    {
+        return $this->entite;
+    }
+
+    public function setEntite(?Entite $entite): static
+    {
+        $this->entite = $entite;
 
         return $this;
     }
