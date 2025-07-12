@@ -1,8 +1,61 @@
 {% extends 'emails/base_email.html.twig' %}
 
 {% block content %}
-    <h2>Votre compte a été activé</h2>
+<table width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family: Arial, sans-serif;">
+  <!-- Titre principal -->
+  <tr>
+    <td style="padding: 0 0 10px 0;">
+      <p style="margin:0; font-size:20px; color:#4527a0; font-weight:bold;">
+        {{ 'app.email_activate_count.activate'|trans }}
+      </p>
+    </td>
+  </tr>
 
-    <p>{{ ('app.email_greeting.' ~ greeting())|trans }} {{ user }},</p>
-    <p>Votre compte ChurchManager est maintenant activé. Vous pouvez vous connecter dès maintenant.</p>
+  <!-- Salutation -->
+  <tr>
+    <td style="padding-top:10px;">
+      <p style="margin:0; font-size:16px; color:#000; font-weight:bold">
+        {{ ('app.email_greeting.' ~ greeting())|trans }} {{ user|default('à vous') }},
+      </p>
+    </td>
+  </tr>
+
+  <!-- Message principal -->
+  <tr>
+    <td>
+      <p style="margin:0; font-size:15px; line-height:1.7; color:#2d1771cf;">
+        {{ 'app.email_activate_count.message'|trans }}
+      </p>
+    </td>
+  </tr>
+
+  <!-- Bouton -->
+  <tr>
+    <td align="center" style="padding:30px 0;">
+      <a href="https://churchmanager.fr/login"
+         style="display:inline-block; background-color:#4527a0; color:#fff; padding:14px 26px; border-radius:8px; text-decoration:none; font-weight:bold; font-size:16px;"
+         target="_blank" rel="noopener noreferrer">
+        {{ 'app.email_activate_count.login'|trans }}
+      </a>
+    </td>
+  </tr>
+
+  <!-- Bloc sécurité -->
+  <tr>
+    <td style="background-color:#6f00ff0f; padding:10px 5px; border-radius:10px;">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td style="color:#000; font-size:15px; font-weight:bold; padding-bottom:5px;">
+            {{ 'app.email_activate_count.security_note'|trans }}
+          </td>
+        </tr>
+        <tr>
+          <td style="color:#2d1771cf; font-size:15px; line-height:1.7;">
+            {{ 'app.email_activate_count.security_message'|trans }}
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
 {% endblock %}

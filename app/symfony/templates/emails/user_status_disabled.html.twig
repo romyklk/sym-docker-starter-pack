@@ -1,8 +1,41 @@
 {% extends 'emails/base_email.html.twig' %}
 
 {% block content %}
-    <h2>Votre compte a été désactivé</h2>
+<table width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family: Arial, sans-serif;">
+  <!-- Titre principal -->
+  <tr>
+    <td style="padding: 0 0 10px 0;">
+      <p style="margin:0; font-size:20px; color:#4527a0; font-weight:bold;">
+        {{ 'app.email_activate_count.disabled_title'|trans }}
+      </p>
+    </td>
+  </tr>
 
-    <p>{{ ('app.email_greeting.' ~ greeting())|trans }} {{ user }},</p>
-    <p>Votre compte a été désactivé. Pour toute question, contactez l'administration de votre église.</p>
+  <!-- Salutation -->
+  <tr>
+    <td style="padding-top:10px;">
+      <p style="margin:0; font-size:16px; color:#000; font-weight:bold">
+        {{ ('app.email_greeting.' ~ greeting())|trans }} {{ user|default('à vous') }},
+      </p>
+    </td>
+  </tr>
+
+  <!-- Message principal -->
+  <tr>
+    <td>
+      <p style="margin:0; font-size:15px; line-height:1.7; color:#2d1771cf;">
+        {{ 'app.email_activate_count.message'|trans }}
+      </p>
+    </td>
+  </tr>
+
+    <tr>
+        <td>
+            <p style="margin:0; font-size:15px; line-height:1.7; color:#2d1771cf; margin: 20px 0;">
+                {{ 'app.email_activate_count.note'|trans }}
+            </p>
+        </td>
+    </tr>
+
+</table>
 {% endblock %}
