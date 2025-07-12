@@ -1,0 +1,58 @@
+{% trans_default_domain 'pricing' %}
+
+<turbo-frame id="pricing-plans-grid">
+    <div class="pricing-plans__grid">
+        {% for packaging in packagings %}
+        {% set isPopular = packaging.name in ['Alliance', 'Alliance Annuel'] %}
+
+        <div class="pricing-plan{% if isPopular %} pricing-plan--popular{% endif %}">
+            {% if isPopular %}
+            <div class="pricing-plan__popular-badge">{{ 'pricing.plans.popular'|trans }}</div>
+            {% endif %}
+
+            <div class="pricing-plan__header">
+                <h3 class="pricing-plan__name">{{ packaging.name }}</h3>
+                <div class="pricing-plan__price">
+                    <span class="pricing-plan__currency">€</span>
+                    <span class="pricing-plan__amount" data-pricing-target="priceAmount">
+                        {{ packaging.price|number_format(2, ',', ' ')|replace({',00': ''}) }}
+                    </span>
+                    <span class="pricing-plan__period" data-pricing-target="pricePeriod">
+                        {% if billingType == 'yearly' %}
+                        {{ 'pricing.plans.period_yearly'|trans }}
+                        {% else %}
+                        {{ 'pricing.plans.period_text'|trans }}
+                        {% endif %}
+                    </span>
+                </div>
+                <p class="pricing-plan__description">{{ packaging.description }}</p>
+            </div>
+
+            <div class="pricing-plan__features">
+                {% set features = [] %}
+                {% for i in 1..10 %}
+                {% set optionKey = 'option' ~ i %}
+                {% if attribute(packaging, optionKey) is defined and attribute(packaging, optionKey) is not empty %}
+                {% set features = features|merge([attribute(packaging, optionKey)]) %}
+                {% endif %}
+                {% endfor %}
+
+                {% for feature in features %}
+                <div class="pricing-plan__feature">
+                    <i class="fas fa-check pricing-plan__feature-icon"></i>
+                    <span>{{ feature }}</span>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="pricing-plan__footer">
+                <a href="{{ path('app_process_subscription_create', {id: packaging.id}) }}"
+                    class="pricing-plan__button{% if isPopular %} pricing-plan__button--primary{% endif %}"
+                    data-turbo-frame="_top">
+                    {{ 'pricing.plans.button'|trans }}
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</turbo-frame>
