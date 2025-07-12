@@ -8,8 +8,10 @@ use App\Form\LinkRegisterType;
 use App\Manager\LinkRegisterManager;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpFoundation\ResponseHeaderBag;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -70,5 +72,18 @@ final class LinkRegisterController extends AbstractController
             'currentStatus' => $filters['status'],
             'currentSort' => $filters['sort'],
         ]);
+    }
+
+    #[Route('/download/{code}', name: 'download')]
+    public function download(string $code): Response
+    {
+        $filePath = $this->getParameter('kernel.project_dir').'/public/uploads/qrcode/'.$code.'.png';
+
+        if (!file_exists($filePath)) {
+            throw $this->createNotFoundException($this->translator->trans('QR code non trouvé.'));
+        }
+
+        return (new BinaryFileResponse($filePath))
+            ->setContentDisposition(ResponseHeaderBag::DISPOSITION_ATTACHMENT, $code.'.png');
     }
 }
