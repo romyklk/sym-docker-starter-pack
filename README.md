@@ -1,8 +1,8 @@
 # church_manager_app
 
-![screenshot](app/symfony/assets/img/capture.png)
+- https://churchmanager.fr
 
-[![Symfony Project CI](https://github.com/Jonathanlight/church_manager_app/actions/workflows/action.yml/badge.svg)](https://github.com/Jonathanlight/church_manager_app/actions/workflows/action.yml)
+![screenshot](app/symfony/assets/img/capture.png)
 
 ### Requirements
 ---

@@ -1,7 +1,6 @@
 {% set nonFavoriteCount = 0 %}
 
 <div data-controller="budget-detail" class="budget-management">
-
     <div class="budget-management__header">
         {{ component('add_button', {
             url: path('app_middle_budget_add'),
@@ -37,9 +36,7 @@
                                 </p>
                             </div>
                             {% endif %}
-
                         </div>
-
                     </div>
                 </div>
             </div>
@@ -53,54 +50,48 @@
                         </h2>
                     </div>
                     <div class="card-body p-4">
-
                         <div class="budget-active-list">
                             <div class="row">
                                 {% if budgets|length > 0 %}
-                                {% for budget in budgets %}
-                                <div class="col-md-6 mb-4">
-                                    {{ include('middle/budget/_budget_card_item.html.twig', {budget: budget}) }}
-                                </div>
-                                {% endfor %}
-
-                                {% endif %}
-                                {% if favoritBudgets|length == 0 and budgets|length == 0 %}
-                                <div class="col-12">
-                                    <div class="empty-budget-state">
-                                        <div class="empty-budget-icon">
-                                            <i class="fa-solid fa-wallet"></i>
+                                    {% for budget in budgets %}
+                                        <div class="col-md-6 mb-4">
+                                            {{ include('middle/budget/_budget_card_item.html.twig', {budget: budget}) }}
                                         </div>
-                                        <div class="empty-budget-content">
-                                            <h3>{{ 'app.budget.management.no_in_progress_title'|trans }}</h3>
-                                            <p>{{ 'app.budget.management.no_in_progress_message'|trans }}</p>
-                                            <div class="empty-budget-action">
-                                                <a href="{{ path('app_middle_budget_add') }}" class="btn-create-budget">
-                                                    <i class="fas fa-plus"></i>
-                                                    {{ 'app.budget.create'|trans }}
-                                                </a>
+                                    {% endfor %}
+                                {% endif %}
+
+                                {% if favoritBudgets|length == 0 and budgets|length == 0 %}
+                                    <div class="col-12">
+                                        <div class="empty-budget-state">
+                                            <div class="empty-budget-icon">
+                                                <i class="fa-solid fa-wallet"></i>
+                                            </div>
+                                            <div class="empty-budget-content">
+                                                <h3>{{ 'app.budget.management.no_in_progress_title'|trans }}</h3>
+                                                <p>{{ 'app.budget.management.no_in_progress_message'|trans }}</p>
+                                                <div class="empty-budget-action">
+                                                    <a href="{{ path('app_middle_budget_add') }}" class="btn-create-budget">
+                                                        <i class="fas fa-plus"></i>
+                                                        {{ 'app.budget.create'|trans }}
+                                                    </a>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-
                                 {% endif %}
                             </div>
                             <div class="row">
                                 {% if budgets|length > 0 %}
-                                <div class="col-12 mt-4 d-flex justify-content-center">
-                                    {{ knp_pagination_render(budgets, 'pagination/custom_pagination.html.twig') }}
-                                </div>
+                                    <div class="col-12 mt-4 d-flex justify-content-center">
+                                        {{ knp_pagination_render(budgets, 'pagination/custom_pagination.html.twig') }}
+                                    </div>
                                 {% endif %}
                             </div>
                         </div>
-
                     </div>
                 </div>
             </div>
         </div>
     </div>
-
-    {# Modal de détail #}
     <div data-budget-detail-target="modal" class="budget__detail-modal"></div>
-
 </div>
