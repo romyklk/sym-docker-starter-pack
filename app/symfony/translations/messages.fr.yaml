@@ -664,26 +664,6 @@ app:
             document:
                 invalid: "Le document doit être un fichier PDF, JPG ou PNG (ne pas dépasser 5 Mo)"
 
-    pdf_print:
-        title: "Relevé de budget"
-        print_date: "Généré le"
-        print_message: "Church Manager France, données sécurisées et cryptées"
-        budget_title: "Informations sur le budget"
-        budget_name: "Budget"
-        budget_amount: "Montant initial"
-        budget_period: "Créé le"
-        budget_author: "Créé par"
-        budget_description: "Détails"
-        expense_title: "Dépenses"
-        expense_date: "Date"
-        expense_amount: "Montant"
-        expense_hour: "Heure"
-        expense_editor: "Éditeur"
-        expense_status: "Reçu"
-        expense_transaction: "Nombre de transactions"
-        expense_spent: "Montant dépensé"
-        expense_remaining: "Solde restant"
-
     budget:
         title: "Gestion du budget"
         detail: "Détails du budget"
