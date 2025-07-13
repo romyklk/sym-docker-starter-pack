@@ -1,0 +1,56 @@
+{% trans_default_domain 'email' %}
+{% extends 'emails/base_email.html.twig' %}
+
+{% block content %}
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family: Arial, sans-serif;">
+        <tr>
+            <td style="padding-bottom: 30px;">
+                <h3 style="color: #2d1771; font-family: Arial, sans-serif; margin: 0; font-size: 18px;">
+                {{ ('email.common.email_greeting.' ~ greeting())|trans }} {{ user }}
+                </h3>
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                <p style="color: #2d1771cf; font-family: Arial, sans-serif; font-size: 15px; margin: 0; line-height: 1.7;">
+                {{ 'email.link-register.message'|trans }}
+                <b style="color:black; font-weight:bold;"> {{ church }} </b>,
+                {{ 'email.link-register.count-active'|trans }}
+                </p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <p style="color: #2d1771cf; font-family: Arial, sans-serif; font-size: 15px; margin-top: 20px; line-height: 1.7;">
+                 {{ 'email.link-register.security'|trans }}
+                </p>
+            </td>
+        </tr>
+              <tr>
+            <td>
+                <p style="color: #2d1771cf; font-family: Arial, sans-serif; font-size: 15px; margin: 0; line-height: 1.7;">
+                 {{ 'email.link-register.notification'|trans }}
+                </p>
+            </td>
+        </tr>
+         <tr>
+            <td style="padding-top: 20px; padding-bottom:4px;">
+                <h4 style="color: #2d1771; font-family: Arial, sans-serif; margin: 0; font-size: 16px;">
+                {{ 'email.common.note'|trans }}
+                </h4>
+            </td>
+        </tr>
+
+        <tr>
+            <td style="color: #2d1771cf; font-family: Arial, sans-serif; font-size: 15px; padding-bottom: 10px; min-width: 120px; padding:10px; background-color: rgba(197, 179, 230, 0.3);">
+                <p style="color: #2d1771cf; font-family: Arial, sans-serif; font-size: 15px; margin: 0; line-height: 1.7;">
+                 {{ 'email.link-register.note-message'|trans }}
+                </p>
+            </td>
+        </tr>
+
+
+      
+    </table>
+{% endblock %}

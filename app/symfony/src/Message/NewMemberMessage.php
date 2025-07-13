@@ -6,7 +6,11 @@ use App\Entity\User;
 
 final class NewMemberMessage
 {
-    public const string TEMPLATE_NEW_MEMBER = 'emails/email_registration_manuel.html.twig';
+    // Template pour le nouvel utilisateur
+    public const TEMPLATE_NEW_MEMBER = 'emails/creat_member_count_link.html.twig';
+
+    // Template pour l’administrateur
+    public const TEMPLATE_ADMIN_NOTIFICATION = 'emails/creat_member_count_link_admin.html.twig';
 
     private string $newPasswordNoHash;
     private User $user;
