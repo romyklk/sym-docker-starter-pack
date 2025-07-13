@@ -19,14 +19,12 @@ class PdfGeneratorService
     /**
      * Generate a PDF file from a Twig template.
      *
-     * @param string               $documentName The name of the generated document
-     * @param string               $template     The path to the Twig template
-     * @param array<string, mixed> $data         The data to pass to the template
-     * @param bool                 $stream       Whether to stream the PDF to the browser or not
+     * @param string               $template The path to the Twig template
+     * @param array<string, mixed> $data     The data to pass to the template
      *
      * @return string The PDF content or the path to the generated file
      */
-    public function generatePdf(string $documentName, string $template, array $data, bool $stream = false): string
+    public function generatePdf(string $template, array $data): string
     {
         $options = new Options();
         $options->set('defaultFont', 'Arial');
@@ -34,6 +32,7 @@ class PdfGeneratorService
         $options->set('isRemoteEnabled', true);
 
         $dompdf = new Dompdf($options);
+
         try {
             $html = $this->twig->render($template, $data);
         } catch (LoaderError|RuntimeError|SyntaxError $e) {
@@ -44,7 +43,7 @@ class PdfGeneratorService
         $dompdf->setPaper('A4', 'portrait');
         $dompdf->render();
 
-        return $stream ? $dompdf->output() : $dompdf->stream($documentName.'.pdf', ['Attachment' => false]);
+        return $dompdf->output();
     }
 
     public function imageToBase64(string $relativePath): string

@@ -10,9 +10,7 @@
     </div>
 
     <div class="container ">
-
         {% set newBalance = budget.amount - summary.deposits %}
-
         <div class="budget-dashboard">
             <div class="budget-header-container fade-in">
                 <div class="budget-header-background">
@@ -113,7 +111,7 @@
                         </div>
                     </a>
                 {% endif %}
-                <a href="{{ path('app_middle_budget_pdf', {id: budget.id}) }})}}" class="action-card-link" target="_blank">
+                <a href="{{ path('app_middle_budget_pdf', {id: budget.id}) }}" class="action-card-link" target="_blank">
                     <div class="action-card">
                         <div class="action-card__icon action-card__icon--print">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -123,9 +121,7 @@
                         </div>
                         <div class="action-card__content">
                             <div class="action-card__title">{{ 'app.budget.action.print'|trans }}</div>
-
                             <div class="action-card__description">{{ 'app.budget.action.print_message'|trans }}</div>
-
                         </div>
                     </div>
                 </a>
@@ -144,14 +140,11 @@
                     <a href="{{ path('app_middle_budget_description', {id: budget.id}) }}" class="action-card__content">
                         <div class="action-card__content">
                             <div class="action-card__title">{{ 'app.budget.action.detail'|trans }}</div>
-
                             <div class="action-card__description">{{ 'app.budget.action.detail_message'|trans }}</div>
-
                         </div>
                     </a>
                 </div>
                 {% if newBalance > 0 %}
-
                     <a href="{{ path('app_middle_budget_edit', {id: budget.id}) }}" class="action-card__content">
                         <div class="action-card">
                             <div class="action-card__icon action-card__icon--add">
@@ -163,7 +156,6 @@
                                 <div class="action-card__title">{{ 'app.budget.action.edit'|trans }}</div>
                                 <div class="action-card__description">{{ 'app.budget.action.edit_message'|trans }}</div>
                             </div>
-
                         </div>
                     </a>
                 {% endif %}
@@ -181,9 +173,7 @@
                         <span class="transactions__count">{{ budget.getTransactionCount }}</span>
                     </h2>
                 </div>
-
                 {% if budget.getTransactionCount > 0 %}
-
                     <div class="transaction-list">
                         {% for transaction in sortedPagination %}
                             <div class="transaction-item custom-tooltip">
@@ -194,7 +184,6 @@
                                         <span class="tooltip-text-empty">{{ 'app.budget.no_description'|trans }}</span>
                                     {% endif %}
                                 </div>
-
                                 <div class="transaction-item__icon">
                                     {% if transaction.document %}
                                         {% set fileExtension = transaction.document|split('.')|last|lower %}
@@ -217,7 +206,6 @@
                                                 <path fill="#ef4444" d="M11 8.414V18h2V8.414l4.293 4.293l1.414-1.414L12 4.586l-6.707 6.707l1.414 1.414z"/>
                                             </svg>
                                         </span>
-
                                     {% endif %}
                                 </div>
                                 <div class="transaction-item__content">
@@ -235,7 +223,6 @@
                         {# pagination #}
                         {{ knp_pagination_render(sortedPagination, 'pagination/custom_pagination.html.twig') }}
                     </div>
-
                 {% else %}
                     <div class="transaction-list">
                         <div class="transaction-item transaction-item--empty">
@@ -257,7 +244,6 @@
                         </div>
                     </div>
                 {% endif %}
-
             </div>
 
             <!-- Bouton de retour -->
@@ -272,4 +258,5 @@
                 <span class="back-button__text">{{ 'app.budget.back_button'|trans }}</span>
             </a>
         </div>
-    {% endblock %}
+    </div>
+{% endblock %}

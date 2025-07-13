@@ -164,13 +164,13 @@ final class BudgetController extends AbstractController
         }
 
         $pdf = $this->pdfGeneratorService->generatePdf(
-            strtoupper($budget->getName()),
             'middle/budget/pdf.html.twig',
             ['budget' => $budget]
         );
 
         return new Response($pdf, Response::HTTP_OK, [
             'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'inline; filename="'.$budget->getName().'.pdf"',
         ]);
     }
 

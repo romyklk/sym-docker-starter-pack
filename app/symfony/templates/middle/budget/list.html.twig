@@ -12,15 +12,12 @@
     <div class="container-fluid pt-1 pb-5 budget_cootainer--main" data-controller="budget-tab">
         {{ include('middle/budget/_budget_tab.html.twig') }}
 
-        <!-- Budget Management Tab -->
         <div id="budgets" class="tab-content" data-budget-tab-target="content">
             {{ include('middle/budget/_budget_management.html.twig') }}
         </div>
 
-        <!-- Transactions Tab -->
         <div id="transactions" class="tab-content" data-budget-tab-target="content">
            {# {{ include('middle/budget/_budget_transactions.html.twig') }} #}
         </div>
     </div>
-
 {% endblock %}

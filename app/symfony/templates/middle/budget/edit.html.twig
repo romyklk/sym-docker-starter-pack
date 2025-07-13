@@ -10,7 +10,6 @@
     </div>
 
     <div class="budget-edit">
-        <!-- Header avec effet visuel -->
         <div class="budget-edit-header fade-in">
             <div class="budget-edit-header__background">
                 <div class="budget-edit-header__graphic"></div>
@@ -30,10 +29,7 @@
             </div>
         </div>
 
-        <!-- Card de formulaire -->
-        <div
-            class="budget-form-card slide-up">
-            <!-- Affichage du montant actuel -->
+        <div class="budget-form-card slide-up">
             <div class="current-amount">
                 <div class="current-amount__label">{{ 'app.budget.action.edit_amount_title'|trans }}</div>
                 <div class="current-amount__value">{{ budget.amount|number_format(2, ',', ' ') }}
@@ -44,7 +40,6 @@
                 </div>
             </div>
 
-            <!-- Formulaire -->
             <div class="budget-form">
                 {{ form_start(form, {attr: {class: 'budget-edit-form'}}) }}
 
@@ -79,7 +74,6 @@
                         {{ 'app.budget.form.edit.update'|trans }}
                     </button>
                 </div>
-
                 {{ form_end(form) }}
             </div>
         </div>
