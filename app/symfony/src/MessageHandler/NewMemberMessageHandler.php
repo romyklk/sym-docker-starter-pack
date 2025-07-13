@@ -39,13 +39,13 @@ class NewMemberMessageHandler
                 'user' => $user,
                 'newPasswordNoHash' => $message->getNewPasswordNoHash(),
                 'organizationName' => $message->getOrganizationName(),
-                'church' => $user->getEntite(),
+                'church' => $user->getEntite()
             ]
         );
 
         // Envoi de l'e-mail à l'utilisateur
         $this->mailerService->send(
-            'Bienvenue sur Church Manager, votre compte a été créé !' ,
+            'Bienvenue sur Church Manager, votre compte a été créé !',
             $emailService,
             $user->getEmail(),
             $userTemplate,
@@ -53,7 +53,7 @@ class NewMemberMessageHandler
                 'user' => $user,
                 'newPasswordNoHash' => $message->getNewPasswordNoHash(),
                 'organizationName' => $message->getOrganizationName(),
-                'church' => $user->getEntite(),
+                'church' => $user->getEntite()
             ]
         );
     }
