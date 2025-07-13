@@ -22,6 +22,17 @@ use Vich\UploaderBundle\Form\Type\VichImageType;
 
 class AddMemberType extends AbstractType
 {
+    public function configureOptions(OptionsResolver $resolver): void
+    {
+        $resolver->setDefaults([
+            'data_class' => User::class,
+            'show_picture_field' => true,  // Par défaut, afficher le champ
+            'csrf_protection' => true,
+            'csrf_field_name' => '_token',
+            'csrf_token_id' => 'add_member_from_admin_form',
+        ]);
+    }
+
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
@@ -158,10 +169,11 @@ class AddMemberType extends AbstractType
                 'expanded' => false,
                 'multiple' => false,
             ])
-
             ->add('fonction', EntityType::class, [
                 'class' => Fonction::class,
-                'choice_label' => 'name',
+                'choice_label' => function (Fonction $fonction): string {
+                    return sprintf('%s - %s', $fonction->getCategory()?->getName(), $fonction->getName());
+                },
                 'label' => 'app.member.add.form.function',
                 'attr' => [
                     'class' => 'form-control',
@@ -183,16 +195,5 @@ class AddMemberType extends AbstractType
                 ],
             ])
         ;
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setDefaults([
-            'data_class' => User::class,
-            'show_picture_field' => true,  // Par défaut, afficher le champ
-            'csrf_protection' => true,
-            'csrf_field_name' => '_token',
-            'csrf_token_id' => 'add_member_from_admin_form',
-        ]);
     }
 }
