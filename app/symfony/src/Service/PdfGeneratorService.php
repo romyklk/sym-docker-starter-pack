@@ -19,8 +19,8 @@ class PdfGeneratorService
     /**
      * Generate a PDF file from a Twig template.
      *
-     * @param string               $template     The path to the Twig template
-     * @param array<string, mixed> $data         The data to pass to the template
+     * @param string               $template The path to the Twig template
+     * @param array<string, mixed> $data     The data to pass to the template
      *
      * @return string The PDF content or the path to the generated file
      */

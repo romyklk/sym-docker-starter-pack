@@ -170,7 +170,7 @@ final class BudgetController extends AbstractController
 
         return new Response($pdf, Response::HTTP_OK, [
             'Content-Type' => 'application/pdf',
-            'Content-Disposition' => 'inline; filename="' . $budget->getName() . '.pdf"',
+            'Content-Disposition' => 'inline; filename="'.$budget->getName().'.pdf"',
         ]);
     }
 
