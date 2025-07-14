@@ -39,7 +39,7 @@ class NewMemberMessageHandler
                 'user' => $user,
                 'newPasswordNoHash' => $message->getNewPasswordNoHash(),
                 'organizationName' => $message->getOrganizationName(),
-                'church' => $user->getEntite()
+                'church' => $user->getEntite(),
             ]
         );
 
@@ -53,7 +53,7 @@ class NewMemberMessageHandler
                 'user' => $user,
                 'newPasswordNoHash' => $message->getNewPasswordNoHash(),
                 'organizationName' => $message->getOrganizationName(),
-                'church' => $user->getEntite()
+                'church' => $user->getEntite(),
             ]
         );
     }
