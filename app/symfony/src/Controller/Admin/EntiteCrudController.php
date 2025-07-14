@@ -4,6 +4,7 @@ namespace App\Controller\Admin;
 
 use App\Entity\Entite;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
+use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\NumberField;
@@ -25,6 +26,8 @@ class EntiteCrudController extends AbstractCrudController
             IdField::new('id')->onlyOnIndex(),
             TextField::new('name'),
             NumberField::new('solde'),
+            AssociationField::new('organization'),
+            AssociationField::new('address'),
             DateTimeField::new('updatedAt')->onlyOnIndex(),
             DateTimeField::new('createdAt')->onlyOnIndex(),
         ];
