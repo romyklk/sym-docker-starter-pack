@@ -6,67 +6,209 @@
 
 {% block stylesheets %}
 {{ parent() }}
-<link rel="stylesheet" href="{{ asset('styles/contribution.css') }}">
+<link rel="stylesheet" href="{{ asset('styles/contribution-details.css') }}">
+{% endblock %}
+
+{% block javascripts %}
+{{ parent() }}
 {% endblock %}
 
 {% block content %}
-    <div class="container mt-4">
-        <h1>Détail de la contribution</h1>
+<div class="contribution-details">
+    {{ include('middle/contribution/_contribution_tab.html.twig') }}
 
-        <div class="mb-3">
-            <h2>
-                {{ contribution.name }}
-                <span class="badge bg-info text-dark">{{ contribution.balance|number_format(2, '.', ' ') }} €</span>
-            </h2>
-            {% if contribution.description %}
-                <p>{{ contribution.description }}</p>
-            {% endif %}
-        </div>
-
-        {{ form_start(form) }}
-        <div class="card mb-4">
-            <div class="card-header">Nouvelle transaction</div>
-            <div class="card-body">
-                {{ form_row(form.name) }}
-                {{ form_row(form.amount) }}
-                {{ form_row(form.note) }}
-            </div>
-            <div class="card-footer text-end">
-                <button class="btn btn-success">Ajouter</button>
+    <!-- Informations de la contribution -->
+    <section class="contribution-details__info">
+        <div class="contribution-details__info-header">
+            <h1 class="contribution-details__name">{{ contribution.name }}</h1>
+            <div class="contribution-details__balance">
+                {{ contribution.balance|number_format(2, '.', ' ') }} €
             </div>
         </div>
-        {{ form_end(form) }}
+        {% if contribution.description %}
+        <p class="contribution-details__description">{{ contribution.description }}</p>
+        {% endif %}
+    </section>
 
-        <h3 class="mt-5">Historique des transactions</h3>
+    {% if contribution.isClosed %}
+    <!-- Message pour contribution clôturée -->
+    <section class="contribution-details__closed-section">
+        <div class="contribution-details__closed-notice">
+            <i class="fas fa-lock contribution-details__closed-icon"></i>
+            <h3 class="contribution-details__closed-title">Contribution clôturée</h3>
+            <p class="contribution-details__closed-text">Cette contribution est clôturée. Aucune nouvelle transaction ne
+                peut être ajoutée.</p>
+        </div>
+    </section>
+    {% else %}
+    <!-- Section formulaire de transaction avec toggle CSS pur -->
+    <section class="contribution-details__transaction-section">
+        <input type="checkbox" id="transaction-toggle" class="contribution-details__toggle-checkbox">
+        <label for="transaction-toggle" class="contribution-details__transaction-toggle">
+            <div class="contribution-details__toggle-content">
+                <div class="contribution-details__toggle-icon"></div>
+                <span class="contribution-details__toggle-text">Nouvelle transaction</span>
+            </div>
+            <i class="fas fa-chevron-down contribution-details__chevron"></i>
+        </label>
+
+        <div class="contribution-details__transaction-form">
+            <div class="contribution-details__form-content">
+                {{ form_start(form, {attr: {class: 'contribution-details__form'}}) }}
+
+                <div class="contribution-details__form-row">
+                    <div class="contribution-details__form-group">
+                        {{ form_label(form.name, null, {label_attr: {class: 'contribution-details__form-label'}}) }}
+                        {{ form_widget(form.name, {attr: {class: 'contribution-details__form-control'}}) }}
+                        {{ form_errors(form.name) }}
+                    </div>
+
+                    <div class="contribution-details__form-group">
+                        {{ form_label(form.amount, null, {label_attr: {class: 'contribution-details__form-label'}}) }}
+                        {{ form_widget(form.amount, {attr: {class: 'contribution-details__form-control', placeholder:
+                        'Montant en euros'}}) }}
+                        {{ form_errors(form.amount) }}
+                    </div>
+                </div>
+
+                <div class="contribution-details__form-group">
+                    {{ form_label(form.note, null, {label_attr: {class: 'contribution-details__form-label'}}) }}
+                    {{ form_widget(form.note, {attr: {class: 'contribution-details__form-control
+                    contribution-details__form-textarea', placeholder: 'Note optionnelle sur cette transaction'}}) }}
+                    {{ form_errors(form.note) }}
+                </div>
+
+                <div class="contribution-details__form-actions">
+                    <button type="submit" class="contribution-details__btn contribution-details__btn--success">
+                        <i class="fas fa-plus contribution-details__btn-icon"></i>
+                        Ajouter la transaction
+                    </button>
+                </div>
+
+                {{ form_end(form) }}
+            </div>
+        </div>
+    </section>
+    {% endif %}
+    <!-- Section historique des transactions -->
+    <section class="contribution-details__history-section">
+        <div class="contribution-details__history-header">
+            <h3 class="contribution-details__history-title">Historique des transactions</h3>
+        </div>
+
         {% if transactions is empty %}
-            <p>Aucune transaction enregistrée.</p>
+        <div class="contribution-details__empty-state">
+            <i class="fas fa-receipt contribution-details__empty-icon"></i>
+            <h4 class="contribution-details__empty-title">Aucune transaction enregistrée</h4>
+            <p class="contribution-details__empty-text">Les transactions apparaîtront ici une fois ajoutées.</p>
+        </div>
         {% else %}
-            <table class="table table-striped">
-                <thead>
-                <tr>
-                    <th>Nom</th>
-                    <th>Montant</th>
-                    <th>Note</th>
-                    <th>Créé par</th>
-                    <th>Actions</th>
-                </tr>
-                </thead>
-                <tbody>
-                {% for transaction in transactions %}
+        <div class="contribution-details__table-container">
+            <table class="contribution-details__table">
+                <thead class="contribution-details__table-header">
                     <tr>
-                        <td>{{ transaction.name }}</td>
-                        <td>{{ transaction.amount|number_format(2, '.', ' ') }} €</td>
-                        <td>{{ transaction.note ?? '-' }}</td>
-                        <td>{{ transaction.createdBy.email ?? '-' }}</td>
-                        <td>
-                            <a href="{{ path('app_middle_contribution_delete_transaction', {id: transaction.id}) }}"
-                               class="btn btn-sm btn-outline-danger"
-                               onclick="return confirm('Supprimer cette transaction ?');">Supprimer</a>
+                        <th class="contribution-details__table-header-cell">Nom</th>
+                        <th class="contribution-details__table-header-cell">Montant</th>
+                        <th class="contribution-details__table-header-cell">Détails</th>
+                    </tr>
+                </thead>
+                <tbody class="contribution-details__table-body">
+                    {% for transaction in transactions %}
+                    <tr class="contribution-details__table-row">
+                        <td class="contribution-details__table-cell contribution-details__table-cell--name">
+                            {{ transaction.name }}
+                        </td>
+                        <td class="contribution-details__table-cell contribution-details__table-cell--amount">
+                            {{ transaction.amount|number_format(2, '.', ' ') }} €
+                        </td>
+                        <td class="contribution-details__table-cell contribution-details__table-cell--details">
+                            <button type="button"
+                                class="contribution-details__btn contribution-details__btn--info contribution-details__btn--small"
+                                popovertarget="transaction-details-{{ transaction.id }}">
+                                <i class="fas fa-info-circle contribution-details__btn-icon"></i>
+                                Voir détails
+                            </button>
+
+                            <!-- Popover natif HTML -->
+                            <div id="transaction-details-{{ transaction.id }}" popover="auto"
+                                class="contribution-details__popover">
+                                <div class="contribution-details__popover-header">
+                                    <h4 class="contribution-details__popover-title">
+                                        <i class="fas fa-receipt"></i>
+                                        Détails de la transaction
+                                    </h4>
+                                    <button type="button" class="contribution-details__popover-close"
+                                        popovertarget="transaction-details-{{ transaction.id }}"
+                                        popovertargetaction="hide">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+
+                                <div class="contribution-details__popover-content">
+                                    <div class="contribution-details__popover-field">
+                                        <label class="contribution-details__popover-label">Nom :</label>
+                                        <span class="contribution-details__popover-value">{{ transaction.name }}</span>
+                                    </div>
+
+                                    <div class="contribution-details__popover-field">
+                                        <label class="contribution-details__popover-label">Montant :</label>
+                                        <span
+                                            class="contribution-details__popover-value contribution-details__popover-amount">
+                                            {{ transaction.amount|number_format(2, '.', ' ') }} €
+                                        </span>
+                                    </div>
+
+                                    {% if transaction.note %}
+                                    <div class="contribution-details__popover-field">
+                                        <label class="contribution-details__popover-label">Note :</label>
+                                        <span class="contribution-details__popover-value">{{ transaction.note }}</span>
+                                    </div>
+                                    {% endif %}
+
+                                    <div class="contribution-details__popover-field">
+                                        <label class="contribution-details__popover-label">Créé par :</label>
+                                        <span class="contribution-details__popover-value">
+                                            {% if transaction.createdBy %}
+                                            {{ transaction.createdBy.firstName ?? '' }} {{
+                                            transaction.createdBy.lastName ?? '' }}
+                                            {% else %}
+                                            Utilisateur inconnu
+                                            {% endif %}
+                                        </span>
+                                    </div>
+
+                                    <div class="contribution-details__popover-field">
+                                        <label class="contribution-details__popover-label">Date :</label>
+                                        <span class="contribution-details__popover-value">{{
+                                            transaction.createdAt|date('d/m/Y à H:i') }}</span>
+                                    </div>
+                                </div>
+
+                                {% if is_granted('ROLE_ADMIN') and not contribution.isClosed %}
+                                <div class="contribution-details__popover-actions">
+                                    {{ component('WarningAlertModal', {
+                                    title: 'Supprimer la transaction',
+                                    message: 'Êtes-vous sûr de vouloir supprimer cette transaction ?',
+                                    detailMessage: 'Cette action est irréversible. La transaction sera définitivement
+                                    supprimée.',
+                                    confirmUrl: path('app_middle_contribution_delete_transaction', {id:
+                                    transaction.id}),
+                                    confirmButtonText: 'Oui, supprimer',
+                                    cancelButtonText: 'Annuler',
+                                    buttonText: '<i class="fas fa-trash"></i> Supprimer',
+                                    buttonClass: 'contribution-details__btn contribution-details__btn--danger
+                                    contribution-details__btn--small',
+                                    }) }}
+                                </div>
+                                {% endif %}
+                            </div>
                         </td>
                     </tr>
-                {% endfor %}
+                    {% endfor %}
                 </tbody>
             </table>
+        </div>
         {% endif %}
-    </div>
+    </section>
+</div>
 {% endblock %}

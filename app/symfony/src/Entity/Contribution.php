@@ -214,4 +214,20 @@ class Contribution
 
         return $this;
     }
+
+    /**
+     * Vérifie si on peut ajouter des transactions à cette contribution.
+     */
+    public function canAddTransactions(): bool
+    {
+        return $this->isActive();
+    }
+
+    /**
+     * Vérifie si on peut modifier des transactions de cette contribution.
+     */
+    public function canModifyTransactions(): bool
+    {
+        return $this->isActive();
+    }
 }

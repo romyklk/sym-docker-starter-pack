@@ -27,8 +27,7 @@ class ContributionController extends AbstractController
     public function __construct(
         private readonly ContributionManager $contributionManager,
         private readonly ContributionFilterService $filterService,
-    ) {
-    }
+    ) {}
 
     #[Route('/list', name: 'list')]
     public function list(
@@ -124,19 +123,29 @@ class ContributionController extends AbstractController
 
         $contribution = $this->contributionManager->findById($id);
         if (!$contribution) {
-            throw $this->createNotFoundException('Contribution non trouvée avec l\'ID: '.$id);
+            throw $this->createNotFoundException('Contribution non trouvée avec l\'ID: ' . $id);
         }
 
         $contributionTransaction = new ContributionTransaction();
         $contributionTransaction->setContribution($contribution);
         $contributionTransaction->setCreatedBy($userCurrent);
         $form = $this->createForm(ContributionTransactionType::class, $contributionTransaction);
-        $form->handleRequest($request);
 
-        if ($form->isSubmitted() && $form->isValid()) {
-            $this->contributionManager->addTransaction($contribution, $contributionTransaction);
+        // Vérifier si la contribution permet l'ajout de transactions
+        if ($contribution->canAddTransactions()) {
+            $form->handleRequest($request);
 
-            return $this->redirectToRoute('app_middle_contribution_show', ['id' => $contribution->getId()]);
+            if ($form->isSubmitted() && $form->isValid()) {
+                $this->contributionManager->addTransaction($contribution, $contributionTransaction);
+
+                return $this->redirectToRoute('app_middle_contribution_show', ['id' => $contribution->getId()]);
+            }
+        } else {
+            // Si la contribution est clôturée et qu'une tentative d'ajout est faite
+            if ($request->isMethod('POST')) {
+                $this->addFlash('error', 'Impossible d\'ajouter une transaction à une contribution clôturée.');
+                return $this->redirectToRoute('app_middle_contribution_show', ['id' => $contribution->getId()]);
+            }
         }
 
         return $this->render('middle/contribution/show.html.twig', [
@@ -149,8 +158,16 @@ class ContributionController extends AbstractController
     #[Route('/{id}/delete-transaction', name: 'delete_transaction')]
     public function deleteTransaction(ContributionTransaction $transaction): Response
     {
+        $contribution = $transaction->getContribution();
+
+        // Vérifier si la contribution permet la modification de transactions
+        if (!$contribution->canModifyTransactions()) {
+            $this->addFlash('error', 'Impossible de supprimer une transaction d\'une contribution clôturée.');
+            return $this->redirectToRoute('app_middle_contribution_show', ['id' => $contribution->getId()]);
+        }
+
         $this->contributionManager->deleteTransaction($transaction);
 
-        return $this->redirectToRoute('app_middle_contribution_show', ['id' => $transaction->getContribution()->getId()]);
+        return $this->redirectToRoute('app_middle_contribution_show', ['id' => $contribution->getId()]);
     }
 }

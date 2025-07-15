@@ -89,6 +89,11 @@ class ContributionManager extends BaseManager
 
     public function addTransaction(Contribution $contribution, ContributionTransaction $transaction): void
     {
+        // Vérifier que la contribution permet l'ajout de transactions
+        if (!$contribution->canAddTransactions()) {
+            throw new \InvalidArgumentException('Impossible d\'ajouter une transaction à une contribution clôturée.');
+        }
+
         $currentBalance = (float) $contribution->getBalance();
         $amount = (float) $transaction->getAmount();
         $newBalance = $currentBalance + $amount;
@@ -104,6 +109,13 @@ class ContributionManager extends BaseManager
 
     public function deleteTransaction(ContributionTransaction $transaction): void
     {
+        $contribution = $transaction->getContribution();
+
+        // Vérifier que la contribution permet la modification de transactions
+        if ($contribution && !$contribution->canModifyTransactions()) {
+            throw new \InvalidArgumentException('Impossible de supprimer une transaction d\'une contribution clôturée.');
+        }
+
         $this->entityManager->remove($transaction);
         $this->entityManager->flush();
 
