@@ -25,29 +25,35 @@ class NewMemberMessageHandler
         $emailAdmin = $this->parameterBag->get('app.email.admin');
         $user = $message->getUser();
 
-        // Envoi de l'email à l'administrateur
+        // Utilisation des constantes pour les templates Twig
+        $adminTemplate = NewMemberMessage::TEMPLATE_ADMIN_NOTIFICATION;
+        $userTemplate = NewMemberMessage::TEMPLATE_NEW_MEMBER;
+
+        // Envoi de l'e-mail à l'administrateur
         $this->mailerService->send(
-            'Admin - Nouvelle inscription de votre compte sur ChurchManager',
+            'Nouvelle inscription dans votre compte Church Manager',
             $emailService,
             $emailAdmin,
-            NewMemberMessage::TEMPLATE_NEW_MEMBER,
+            $adminTemplate,
             [
-                'user' => $message->getUser(),
+                'user' => $user,
                 'newPasswordNoHash' => $message->getNewPasswordNoHash(),
                 'organizationName' => $message->getOrganizationName(),
+                'church' => $user->getEntite(),
             ]
         );
 
-        // Envoi de l'email de confirmation à l'utilisateur
+        // Envoi de l'e-mail à l'utilisateur
         $this->mailerService->send(
-            'Nouvelle inscription de votre compte sur ChurchManager de votre organisation',
+            'Bienvenue sur Church Manager, votre compte a été créé !',
             $emailService,
             $user->getEmail(),
-            NewMemberMessage::TEMPLATE_NEW_MEMBER,
+            $userTemplate,
             [
-                'user' => $message->getUser(),
+                'user' => $user,
                 'newPasswordNoHash' => $message->getNewPasswordNoHash(),
                 'organizationName' => $message->getOrganizationName(),
+                'church' => $user->getEntite(),
             ]
         );
     }

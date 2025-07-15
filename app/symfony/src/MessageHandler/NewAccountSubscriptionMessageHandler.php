@@ -35,6 +35,7 @@ class NewAccountSubscriptionMessageHandler
                 'user' => $message->getUser(),
                 'newPasswordNoHash' => $message->getNewPasswordNoHash(),
                 'organizationName' => $message->getOrganizationName(),
+                'church' => $message->getUser()->getEntite(),
             ]
         );
 
@@ -48,6 +49,7 @@ class NewAccountSubscriptionMessageHandler
                 'user' => $message->getUser(),
                 'newPasswordNoHash' => $message->getNewPasswordNoHash(),
                 'organizationName' => $message->getOrganizationName(),
+                'church' => $message->getUser()->getEntite(),
             ]
         );
     }
