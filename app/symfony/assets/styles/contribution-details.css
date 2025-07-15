@@ -1,10 +1,3 @@
-/* ========================================
-   CONTRIBUTION DETAILS - DESIGN PROFESSIONNEL
-   Architecture BEM: contribution-details__element--modifier
-   Utilise les variables CSS existantes de style.css
-   Toggle CSS pur sans JavaScript
-   ======================================== */
-
 /* Container principal */
 .contribution-details {
     max-width: 1200px;
@@ -1004,7 +997,7 @@
 .contribution-details__inconsistency-title {
     font-size: 1.5rem;
     font-weight: 700;
-    color: var(--warning);
+    color: var(--orange);
     margin: 0 0 0.75rem 0;
     text-transform: uppercase;
     letter-spacing: 0.5px;
@@ -1015,6 +1008,11 @@
     color: var(--dark);
     line-height: 1.6;
     margin: 0 0 1rem 0;
+}
+
+.contribution-details__inconsistency-text--contact {
+    color: var(--dark);
+    font-weight: bold;
 }
 
 .contribution-details__inconsistency-actions {
@@ -1075,4 +1073,132 @@
 .contribution-details__popover-warning i {
     font-size: 1rem;
     flex-shrink: 0;
+}
+
+/* ========================================
+   SECTION ADMINISTRATEUR INCOHÉRENCE
+   ======================================== */
+
+.contribution-details__admin-actions {
+    margin-top: 1.5rem;
+    background: rgba(var(--primary-rgb), 0.05);
+    border: 1px solid rgba(var(--primary-rgb), 0.2);
+    border-radius: var(--card-radius);
+    position: relative;
+}
+
+.contribution-details__admin-explanation {
+    margin-bottom: 1rem;
+}
+
+.contribution-details__admin-explanation h4 {
+    color: var(--primary);
+    font-size: 1rem;
+    margin: 1rem 0 0.5rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+}
+
+.contribution-details__admin-explanation h4 i {
+    font-size: 1.1rem;
+}
+
+.contribution-details__admin-explanation p {
+    font-size: 0.9rem;
+    color: var(--gray);
+    margin-bottom: 1rem;
+    line-height: 1.5;
+}
+
+.contribution-details__admin-explanation strong {
+    color: var(--dark);
+    font-weight: 600;
+}
+
+/* Bouton de correction administrateur */
+.contribution-details__admin-fix-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: linear-gradient(135deg, var(--success) 0%, #28a745 100%);
+    color: var(--white);
+    border: none;
+    border-radius: var(--card-radius);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(40, 167, 69, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.contribution-details__admin-fix-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+.contribution-details__admin-fix-btn:hover::before {
+    left: 100%;
+}
+
+.contribution-details__admin-fix-btn:hover {
+    background: linear-gradient(135deg, #218838 0%, #1e7e34 100%);
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+    transform: translateY(-2px);
+}
+
+.contribution-details__admin-fix-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(40, 167, 69, 0.2);
+}
+
+.contribution-details__admin-fix-btn i {
+    font-size: 1.1rem;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+/* Responsive pour les actions admin */
+@media (max-width: 768px) {
+    .contribution-details__admin-actions {
+        padding: 1rem;
+        margin-top: 1rem;
+    }
+
+    .contribution-details__admin-explanation h4 {
+        font-size: 0.9rem;
+    }
+
+    .contribution-details__admin-explanation p {
+        font-size: 0.85rem;
+    }
+
+    /* Responsive pour le bouton admin */
+    .contribution-details__admin-fix-btn {
+        width: 100%;
+        justify-content: center;
+        padding: 1rem;
+        font-size: 0.95rem;
+    }
 }
