@@ -7,6 +7,8 @@ namespace App\Controller\Middle;
 use App\Entity\Contribution;
 use App\Entity\ContributionTransaction;
 use App\Entity\User;
+use App\Enum\ContributionStatusEnum;
+use App\Form\ContributionCreateType;
 use App\Form\ContributionTransactionType;
 use App\Form\ContributionType;
 use App\Manager\ContributionManager;
@@ -20,9 +22,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 #[IsGranted('VIEW_ENTITE')]
 class ContributionController extends AbstractController
 {
-    public function __construct(private readonly ContributionManager $contributionManager)
-    {
-    }
+    public function __construct(private readonly ContributionManager $contributionManager) {}
 
     #[Route('/list', name: 'list')]
     public function list(Request $request): Response
@@ -31,11 +31,25 @@ class ContributionController extends AbstractController
         if (!$userCurrent instanceof User) {
             throw new \LogicException('Utilisateur requis.');
         }
+
+        return $this->render('middle/contribution/list.html.twig', [
+            'contributions' => $this->contributionManager->listActiveByEntity($userCurrent->getEntite()),
+        ]);
+    }
+
+    #[Route('/create', name: 'create')]
+    public function create(Request $request): Response
+    {
+        $userCurrent = $this->getUser();
+        if (!$userCurrent instanceof User) {
+            throw new \LogicException('Utilisateur requis.');
+        }
+
         $contribution = new Contribution();
         $contribution->setChurch($userCurrent->getEntite());
         $contribution->setCreatedBy($userCurrent);
         $contribution->setBalance(0);
-        $form = $this->createForm(ContributionType::class, $contribution);
+        $form = $this->createForm(ContributionCreateType::class, $contribution);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
@@ -44,13 +58,13 @@ class ContributionController extends AbstractController
             return $this->redirectToRoute('app_middle_contribution_list');
         }
 
-        return $this->render('middle/contribution/list.html.twig', [
+        return $this->render('middle/contribution/create.html.twig', [
             'form' => $form,
-            'contributions' => $this->contributionManager->listByEntity($userCurrent->getEntite()),
         ]);
     }
 
     #[Route('/{id}/delete-contribution', name: 'detele_contribution')]
+    #[IsGranted('ROLE_ADMIN')]
     public function delete(Contribution $contribution): Response
     {
         $this->contributionManager->delete($contribution);
@@ -58,13 +72,41 @@ class ContributionController extends AbstractController
         return $this->redirectToRoute('app_middle_contribution_list');
     }
 
-    #[Route('/{id}', name: 'show')]
-    public function show(Contribution $contribution, Request $request): Response
+    #[Route('/{id}/close-contribution', name: 'close_contribution')]
+    public function close(Contribution $contribution): Response
+    {
+        $contribution->close();
+        $this->contributionManager->update($contribution);
+
+        $this->addFlash('success', 'La contribution a été clôturée avec succès.');
+
+        return $this->redirectToRoute('app_middle_contribution_list');
+    }
+
+    #[Route('/{id}/reopen-contribution', name: 'reopen_contribution')]
+    public function reopen(Contribution $contribution): Response
+    {
+        $contribution->setStatus(ContributionStatusEnum::ACTIVE);
+        $this->contributionManager->update($contribution);
+
+        $this->addFlash('success', 'La contribution a été réouverte avec succès.');
+
+        return $this->redirectToRoute('app_middle_contribution_list');
+    }
+
+    #[Route('/details/{id}', name: 'show')]
+    public function show(Request $request, int $id): Response
     {
         $userCurrent = $this->getUser();
         if (!$userCurrent instanceof User) {
             throw new \LogicException('Utilisateur requis.');
         }
+
+        $contribution = $this->contributionManager->findById($id);
+        if (!$contribution) {
+            throw $this->createNotFoundException('Contribution non trouvée avec l\'ID: ' . $id);
+        }
+
 
         $contributionTransaction = new ContributionTransaction();
         $contributionTransaction->setContribution($contribution);

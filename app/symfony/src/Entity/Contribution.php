@@ -3,6 +3,7 @@
 namespace App\Entity;
 
 use App\Entity\Traits\TimestampableTrait;
+use App\Enum\ContributionStatusEnum;
 use App\Repository\ContributionRepository;
 use DH\Auditor\Provider\Doctrine\Auditing\Annotation\Auditable;
 use Doctrine\Common\Collections\ArrayCollection;
@@ -25,13 +26,16 @@ class Contribution
     private ?string $name = null;
 
     #[ORM\Column(type: Types::DECIMAL, precision: 10, scale: 0, nullable: true)]
-    private ?float $balance = 0;
+    private ?string $balance = '0';
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $description = null;
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $color = null;
+
+    #[ORM\Column(type: Types::STRING, enumType: ContributionStatusEnum::class)]
+    private ContributionStatusEnum $status = ContributionStatusEnum::ACTIVE;
 
     #[ORM\ManyToOne(inversedBy: 'contributions')]
     private ?User $createdBy = null;
@@ -112,6 +116,35 @@ class Contribution
     public function setColor(?string $color): static
     {
         $this->color = $color;
+
+        return $this;
+    }
+
+    public function getStatus(): ContributionStatusEnum
+    {
+        return $this->status;
+    }
+
+    public function setStatus(ContributionStatusEnum $status): static
+    {
+        $this->status = $status;
+
+        return $this;
+    }
+
+    public function isActive(): bool
+    {
+        return $this->status === ContributionStatusEnum::ACTIVE;
+    }
+
+    public function isClosed(): bool
+    {
+        return $this->status === ContributionStatusEnum::CLOSED;
+    }
+
+    public function close(): static
+    {
+        $this->status = ContributionStatusEnum::CLOSED;
 
         return $this;
     }

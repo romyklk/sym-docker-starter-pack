@@ -34,6 +34,19 @@ class ContributionManager extends BaseManager
         return $this->contributionRepository->getByEntite($entite);
     }
 
+    /**
+     * @return Contribution[]
+     */
+    public function listActiveByEntity(Entite $entite): array
+    {
+        return $this->contributionRepository->getActiveByEntite($entite);
+    }
+
+    public function findById(int $id): ?Contribution
+    {
+        return $this->contributionRepository->find($id);
+    }
+
     public function create(Contribution $contribution): void
     {
         $this->entityManager->persist($contribution);
@@ -50,6 +63,12 @@ class ContributionManager extends BaseManager
         $this->entityManager->flush();
 
         $this->flashMessageService->addFlashMessage('success', 'app.contribution.flashMessage.edit');
+    }
+
+    public function update(Contribution $contribution): void
+    {
+        $this->entityManager->persist($contribution);
+        $this->entityManager->flush();
     }
 
     public function delete(Contribution $contribution): void
