@@ -6,14 +6,14 @@ namespace App\Form;
 
 use App\Entity\ContributionTransaction;
 use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\Validator\Constraints\Length;
-use Symfony\Component\Validator\Constraints\NotBlank;
-use Symfony\Component\OptionsResolver\OptionsResolver;
-use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\Extension\Core\Type\MoneyType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
+use Symfony\Component\Form\Extension\Core\Type\TextType;
+use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\GreaterThanOrEqual;
+use Symfony\Component\Validator\Constraints\Length;
+use Symfony\Component\Validator\Constraints\NotBlank;
 
 class ContributionTransactionType extends AbstractType
 {
@@ -34,17 +34,17 @@ class ContributionTransactionType extends AbstractType
                     'placeholder' => 'Ex : Cotisation mensuelle',
                     'autocomplete' => 'off',
                 ],
-            'constraints' => [
-                new NotBlank([
-                    'message' => 'Le nom du contributeur ne peut pas être vide.',
-                ]),
-                new Length([
-                    'min' => 2,
-                    'max' => 255,
-                    'minMessage' => 'Le nom du contributeur doit contenir au moins {{ limit }} caractères.',
-                    'maxMessage' => 'Le nom du contributeur ne peut pas dépasser {{ limit }} caractères.',
-                ]),
-            ],
+                'constraints' => [
+                    new NotBlank([
+                        'message' => 'Le nom du contributeur ne peut pas être vide.',
+                    ]),
+                    new Length([
+                        'min' => 2,
+                        'max' => 255,
+                        'minMessage' => 'Le nom du contributeur doit contenir au moins {{ limit }} caractères.',
+                        'maxMessage' => 'Le nom du contributeur ne peut pas dépasser {{ limit }} caractères.',
+                    ]),
+                ],
             ])
             ->add('amount', MoneyType::class, [
                 'label' => 'Montant',

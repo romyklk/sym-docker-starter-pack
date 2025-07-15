@@ -933,3 +933,146 @@
 .contribution-details__form-control:invalid:not(:placeholder-shown) {
     border-color: var(--danger);
 }
+
+/* ========================================
+   SECTION INCOHÉRENCE DE SOLDE
+   ======================================== */
+
+.contribution-details__inconsistency-section {
+    background: var(--white);
+    border-radius: var(--card-radius);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    border: 2px solid var(--warning);
+    position: relative;
+    overflow: hidden;
+}
+
+.contribution-details__inconsistency-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--warning), var(--danger));
+    animation: pulse-warning 2s infinite;
+}
+
+@keyframes pulse-warning {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.7;
+    }
+}
+
+.contribution-details__inconsistency-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.contribution-details__inconsistency-icon {
+    font-size: 2rem;
+    color: var(--red);
+    margin-top: 0.25rem;
+    flex-shrink: 0;
+    animation: pulse-icon 1.5s infinite;
+}
+
+@keyframes pulse-icon {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.contribution-details__inconsistency-content {
+    flex: 1;
+}
+
+.contribution-details__inconsistency-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--warning);
+    margin: 0 0 0.75rem 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.contribution-details__inconsistency-text {
+    font-size: 1.125rem;
+    color: var(--dark);
+    line-height: 1.6;
+    margin: 0 0 1rem 0;
+}
+
+.contribution-details__inconsistency-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+/* Responsive design pour la section d'incohérence */
+@media (max-width: 768px) {
+    .contribution-details__inconsistency-section {
+        padding: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .contribution-details__inconsistency-notice {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.75rem;
+    }
+
+    .contribution-details__inconsistency-icon {
+        font-size: 1.75rem;
+        align-self: center;
+    }
+
+    .contribution-details__inconsistency-title {
+        font-size: 1.25rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .contribution-details__inconsistency-text {
+        font-size: 1rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .contribution-details__inconsistency-actions {
+        justify-content: center;
+    }
+}
+
+/* ========================================
+   AVERTISSEMENT DANS POPOVER
+   ======================================== */
+
+.contribution-details__popover-warning {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    background: rgba(255, 193, 7, 0.1);
+    border: 1px solid var(--warning);
+    border-radius: var(--card-radius);
+    text-align: center;
+    font-size: 0.875rem;
+}
+
+.contribution-details__popover-warning i {
+    font-size: 1rem;
+    flex-shrink: 0;
+}

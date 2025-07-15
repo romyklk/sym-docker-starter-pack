@@ -30,7 +30,24 @@
         {% endif %}
     </section>
 
-    {% if contribution.isClosed %}
+    {% if hasBalanceInconsistency and is_granted('ROLE_ADMIN') %}
+    <section class="contribution-details__inconsistency-section">
+        <div class="contribution-details__inconsistency-notice">
+            <i class="fas fa-exclamation-triangle contribution-details__inconsistency-icon"></i>
+            <div class="contribution-details__inconsistency-content">
+                <h3 class="contribution-details__inconsistency-title">Incohérence détectée dans les données</h3>
+                <p class="contribution-details__inconsistency-text">
+                    Le solde affiché ({{ contribution.balance|number_format(2, '.', ' ') }} €) ne correspond pas à la
+                    somme des transactions.
+                    <br><strong style="color: var(--danger); font-weight: bold;">Écart détecté : {{ balanceDifference|number_format(2, '.', ' ') }} €</strong>
+                </p>
+                <p class="contribution-details__inconsistency-text" style="color: var(--indigo); font-weight: bold;">
+                    Merci de contacter l'administrateur votre équipe pour résoudre ce problème.
+                </p>
+            </div>
+        </div>
+    </section>
+    {% elseif contribution.isClosed %}
     <!-- Message pour contribution clôturée -->
     <section class="contribution-details__closed-section">
         <div class="contribution-details__closed-notice">
@@ -186,6 +203,16 @@
 
                                 {% if is_granted('ROLE_ADMIN') and not contribution.isClosed %}
                                 <div class="contribution-details__popover-actions">
+                                    {% if hasBalanceInconsistency %}
+                                    <!-- Affichage d'un message au lieu des boutons si incohérence -->
+                                    <div class="contribution-details__popover-warning">
+                                        <i class="fas fa-exclamation-triangle" style="color: var(--warning);"></i>
+                                        <span style="color: var(--warning); font-weight: bold;">
+                                            Suppression bloquée en raison d'une incohérence dans les données.
+                                        </span>
+                                    </div>
+                                    {% else %}
+                                    <!-- Boutons normaux si pas d'incohérence -->
                                     {{ component('WarningAlertModal', {
                                     title: 'Supprimer la transaction',
                                     message: 'Êtes-vous sûr de vouloir supprimer cette transaction ?',
@@ -199,6 +226,7 @@
                                     buttonClass: 'contribution-details__btn contribution-details__btn--danger
                                     contribution-details__btn--small',
                                     }) }}
+                                    {% endif %}
                                 </div>
                                 {% endif %}
                             </div>
