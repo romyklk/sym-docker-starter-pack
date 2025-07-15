@@ -3,6 +3,7 @@
 namespace App\Service\Contribution;
 
 use App\DTO\ContributionFilterDTO;
+use App\Entity\Contribution;
 use App\Entity\Entite;
 use App\Enum\ContributionStatusEnum;
 use App\Repository\ContributionRepository;
@@ -18,23 +19,26 @@ final readonly class ContributionFilterService
         private ContributionRepository $contributionRepository,
         private ContributionCacheService $cacheService,
         private PaginatorInterface $paginator,
-    ) {
-    }
+    ) {}
 
     /**
      * Récupère les contributions filtrées et paginées avec mise en cache automatique.
+     *
+     * @return PaginationInterface<int, Contribution>
      */
     public function getFilteredContributions(Entite $church, ContributionFilterDTO $filters): PaginationInterface
     {
         return $this->cacheService->getCachedContributions(
             $church->getId(),
             $filters,
-            fn () => $this->executeFilterQuery($church, $filters)
+            fn() => $this->executeFilterQuery($church, $filters)
         );
     }
 
     /**
      * Exécute la requête filtrée sans cache.
+     *
+     * @return PaginationInterface<int, Contribution>
      */
     public function executeFilterQuery(Entite $church, ContributionFilterDTO $filters): PaginationInterface
     {
@@ -57,17 +61,21 @@ final readonly class ContributionFilterService
 
     /**
      * Récupère les statistiques des contributions pour l'église.
+     *
+     * @return array<string, int|float>
      */
     public function getContributionStats(Entite $church): array
     {
         return $this->cacheService->getCachedStats(
             $church->getId(),
-            fn () => $this->calculateStats($church)
+            fn() => $this->calculateStats($church)
         );
     }
 
     /**
      * Calcule les statistiques en utilisant le repository.
+     *
+     * @return array<string, int|float>
      */
     private function calculateStats(Entite $church): array
     {

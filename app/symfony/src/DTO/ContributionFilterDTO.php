@@ -55,6 +55,8 @@ final readonly class ContributionFilterDTO
 
     /**
      * Retourne un tableau des filtres actifs pour le cache key.
+     *
+     * @return array<string, string>
      */
     public function getActiveFilters(): array
     {
@@ -91,6 +93,8 @@ final readonly class ContributionFilterDTO
 
     /**
      * Retourne les paramètres pour KnpPaginator.
+     *
+     * @return array<string, int>
      */
     public function getPaginationParams(): array
     {

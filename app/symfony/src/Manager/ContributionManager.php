@@ -94,7 +94,7 @@ class ContributionManager extends BaseManager
         $newBalance = $currentBalance + $amount;
 
         $transaction->setContribution($contribution);
-        $contribution->setBalance($newBalance);
+        $contribution->setBalance((string) $newBalance); // Cast en string
         $this->entityManager->persist($contribution);
         $this->entityManager->persist($transaction);
         $this->entityManager->flush();

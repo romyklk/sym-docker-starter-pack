@@ -84,12 +84,12 @@ class Contribution
         return $this;
     }
 
-    public function getBalance(): ?float
+    public function getBalance(): ?string
     {
         return $this->balance;
     }
 
-    public function setBalance(?float $balance): static
+    public function setBalance(?string $balance): static
     {
         $this->balance = $balance;
 

@@ -23,6 +23,8 @@ final readonly class ContributionCacheInvalidationListener
 
     /**
      * Invalidation automatique du cache lors de changements.
+     *
+     * @param LifecycleEventArgs<\Doctrine\ORM\EntityManagerInterface> $event
      */
     public function onContributionChanged(Contribution $contribution, LifecycleEventArgs $event): void
     {

@@ -23,6 +23,9 @@ enum ContributionStatusEnum: string
         };
     }
 
+    /**
+     * @return array<string, string>
+     */
     public static function getChoices(): array
     {
         return [

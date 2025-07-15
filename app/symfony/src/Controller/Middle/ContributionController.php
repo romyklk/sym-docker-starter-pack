@@ -68,7 +68,7 @@ class ContributionController extends AbstractController
         $contribution = new Contribution();
         $contribution->setChurch($userCurrent->getEntite());
         $contribution->setCreatedBy($userCurrent);
-        $contribution->setBalance(0);
+        $contribution->setBalance('0');
         $form = $this->createForm(ContributionCreateType::class, $contribution);
         $form->handleRequest($request);
 

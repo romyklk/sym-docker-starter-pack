@@ -50,7 +50,7 @@ final readonly class ContributionCacheService
      *
      * @param int $churchId ID
      *
-     * @return array Statistiques mises en cache
+     * @return array<string, mixed> Statistiques mises en cache
      */
     public function getCachedStats(int $churchId, callable $callback): array
     {
@@ -111,11 +111,13 @@ final readonly class ContributionCacheService
 
     /**
      * Obtient les statistiques du cache pour debug.
+     *
+     * @return array<string, mixed>
      */
     public function getCacheStats(int $churchId): array
     {
         return [
-            'cache_enabled' => $this->cache instanceof TagAwareCacheInterface,
+            'cache_enabled' => true, // TagAwareCacheInterface est injecté
             'church_cache_tag' => self::CACHE_TAG_PREFIX.$churchId,
             'ttl_seconds' => self::CACHE_TTL,
             'ttl_human' => gmdate('H:i:s', self::CACHE_TTL),
@@ -124,6 +126,8 @@ final readonly class ContributionCacheService
 
     /**
      * Génère les tags de cache pour une église.
+     *
+     * @return array<int, string>
      */
     private function getCacheTags(int $churchId): array
     {

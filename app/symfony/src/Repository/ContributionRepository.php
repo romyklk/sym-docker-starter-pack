@@ -79,6 +79,8 @@ class ContributionRepository extends ServiceEntityRepository
 
     /**
      * Construit une requête filtrée.
+     *
+     * @param array<string, string> $filters
      */
     public function createFilteredQuery(Entite $church, array $filters = []): QueryBuilder
     {
@@ -114,6 +116,8 @@ class ContributionRepository extends ServiceEntityRepository
 
     /**
      * Applique l'ordre de tri selon les filtres.
+     *
+     * @param array<string, string> $filters
      */
     private function applySorting(QueryBuilder $qb, array $filters): void
     {
@@ -141,6 +145,8 @@ class ContributionRepository extends ServiceEntityRepository
 
     /**
      * Calcule les statistiques de base pour une église.
+     *
+     * @return array<string, mixed>
      */
     public function getBasicStats(Entite $church): array
     {
@@ -157,6 +163,8 @@ class ContributionRepository extends ServiceEntityRepository
 
     /**
      * Calcule les statistiques par statut pour une église.
+     *
+     * @return array<string, mixed>
      */
     public function getStatsByStatus(Entite $church, ContributionStatusEnum $status): array
     {
