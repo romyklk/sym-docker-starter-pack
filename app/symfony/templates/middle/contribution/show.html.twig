@@ -2,6 +2,11 @@
 
 {% block title %}Détail de la contribution{% endblock %}
 
+{% block stylesheets %}
+{{ parent() }}
+<link rel="stylesheet" href="{{ asset('styles/contribution.css') }}">
+{% endblock %}
+
 {% block content %}
     <div class="container mt-4">
         <h1>Détail de la contribution</h1>

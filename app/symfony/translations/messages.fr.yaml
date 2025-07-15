@@ -85,6 +85,7 @@ app:
         invalid_user: "Utilisateur invalide."
         access_denied: "Vous n'avez pas accès à ce contenu."
     contribution:
+        title: "Gestion des contributions"
         add_contribution: "Ajouter une contribution"
         edit_contribution: "Modifier la contribution"
         delete_contribution: "Supprimer la contribution"
@@ -706,7 +707,7 @@ app:
                 create: "Une erreur s'est produite"
 
         tabs:
-            dashboard: "Tableau de bord"
+            dashboard: "Gestion du budget"
             transactions: "Contributions"
         management:
             favorite: "Budgets suivis"
