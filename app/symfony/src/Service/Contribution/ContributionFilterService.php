@@ -19,7 +19,8 @@ final readonly class ContributionFilterService
         private ContributionRepository $contributionRepository,
         private ContributionCacheService $cacheService,
         private PaginatorInterface $paginator,
-    ) {}
+    ) {
+    }
 
     /**
      * Récupère les contributions filtrées et paginées avec mise en cache automatique.
@@ -31,7 +32,7 @@ final readonly class ContributionFilterService
         return $this->cacheService->getCachedContributions(
             $church->getId(),
             $filters,
-            fn() => $this->executeFilterQuery($church, $filters)
+            fn () => $this->executeFilterQuery($church, $filters)
         );
     }
 
@@ -68,7 +69,7 @@ final readonly class ContributionFilterService
     {
         return $this->cacheService->getCachedStats(
             $church->getId(),
-            fn() => $this->calculateStats($church)
+            fn () => $this->calculateStats($church)
         );
     }
 

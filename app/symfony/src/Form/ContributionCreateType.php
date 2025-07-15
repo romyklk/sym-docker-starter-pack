@@ -12,6 +12,8 @@ use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Validator\Constraints\Length;
+use Symfony\Component\Validator\Constraints\NotBlank;
 
 class ContributionCreateType extends AbstractType
 {
@@ -31,6 +33,17 @@ class ContributionCreateType extends AbstractType
                     'class' => 'form-control',
                     'placeholder' => 'Entrez le nom de la contribution',
                     'autocomplete' => 'off',
+                ],
+                'constraints' => [
+                    new NotBlank([
+                        'message' => 'Le nom de la contribution ne peut pas être vide.',
+                    ]),
+                    new Length([
+                        'min' => 2,
+                        'max' => 255,
+                        'minMessage' => 'Le nom de la contribution doit contenir au moins {{ limit }} caractères.',
+                        'maxMessage' => 'Le nom de la contribution ne peut pas dépasser {{ limit }} caractères.',
+                    ]),
                 ],
             ])
             ->add('targetBalance', MoneyType::class, [

@@ -1,6 +1,8 @@
+{% trans_default_domain 'contribution' %}
+
 {% extends 'base_app.html.twig' %}
 
-{% block title %}Contributions existantes{% endblock %}
+{% block title %}{{ 'contribution.title'|trans }}{% endblock %}
 
 {% block stylesheets %}
 {{ parent() }}

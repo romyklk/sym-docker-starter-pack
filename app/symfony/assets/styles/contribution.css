@@ -525,7 +525,7 @@
 
 /* Carte de création moderne */
 .contribution-card {
-    background: #ffffff;
+    background: linear-gradient(135deg, #f8fafc, #ffffff);
     border: 1px solid #e2e8f0;
     border-radius: 12px;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
@@ -541,7 +541,7 @@
 .contribution-card-header h3 {
     font-size: 1.125rem;
     font-weight: 600;
-    color: #1a202c;
+    color: #fff;
     margin: 0;
     display: flex;
     align-items: center;
@@ -549,7 +549,7 @@
 }
 
 .contribution-card-header i {
-    color: var(--primary);
+    color: var(--white);
 }
 
 .contribution-card-body {
