@@ -112,6 +112,7 @@ final class MemberController extends AbstractController
 
         return $this->render('middle/member/list.html.twig', [
             'members' => $pagination,
+            'countMembers' => $this->memberManager->countMembersByEntite($user->getEntite()),
             'sortBy' => $sort_by,
             'direction' => $direction,
             'keyword' => $keyword,

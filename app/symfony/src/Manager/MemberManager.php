@@ -2,6 +2,7 @@
 
 namespace App\Manager;
 
+use App\Entity\Entite;
 use App\Entity\User;
 use App\Enum\RoleEnum;
 use App\Message\SendWelcomeEmailMessage;
@@ -158,6 +159,11 @@ class MemberManager extends BaseManager
     public function listByEntite(User $user): Query
     {
         return $this->userRepository->findByEntite($user->getEntite());
+    }
+
+    public function countMembersByEntite(Entite $entite): int
+    {
+        return $this->userRepository->countByEntite($entite);
     }
 
     public function listByEntiteSorted(User $user, string $sortBy = 'createdAt', string $direction = 'DESC'): Query

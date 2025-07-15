@@ -30,7 +30,7 @@
 <div class="member-list">
     <div class="member-list__container">
         <div class="member-list__header">
-            <h2 class="member-list__title">{{ 'app.member.list.title'|trans }}</h2>
+            <h2 class="member-list__title">{{ countMembers }} - {{ 'app.member.list.title'|trans }}</h2>
             <div class="member-list__search">
                 <form action="{{ path('app_middle_member_list') }}" method="GET" class="member-search-form">
                     <input type="text" name="search" class="member-list__search-input"

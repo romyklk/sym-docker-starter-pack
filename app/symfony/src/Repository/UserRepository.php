@@ -106,6 +106,16 @@ class UserRepository extends ServiceEntityRepository
             ->getQuery();
     }
 
+    public function countByEntite(Entite $entite): int
+    {
+        return $this->createQueryBuilder('u')
+            ->select('COUNT(u.id)')
+            ->where('u.entite = :entite')
+            ->setParameter('entite', $entite)
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
     /**
      * Recherche des membres par mot-clé.
      *
