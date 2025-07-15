@@ -134,12 +134,12 @@ class Contribution
 
     public function isActive(): bool
     {
-        return $this->status === ContributionStatusEnum::ACTIVE;
+        return ContributionStatusEnum::ACTIVE === $this->status;
     }
 
     public function isClosed(): bool
     {
-        return $this->status === ContributionStatusEnum::CLOSED;
+        return ContributionStatusEnum::CLOSED === $this->status;
     }
 
     public function close(): static

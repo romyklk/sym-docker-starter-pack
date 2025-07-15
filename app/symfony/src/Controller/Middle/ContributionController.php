@@ -4,17 +4,19 @@ declare(strict_types=1);
 
 namespace App\Controller\Middle;
 
+use App\DTO\ContributionFilterDTO;
 use App\Entity\Contribution;
 use App\Entity\ContributionTransaction;
 use App\Entity\User;
 use App\Enum\ContributionStatusEnum;
 use App\Form\ContributionCreateType;
 use App\Form\ContributionTransactionType;
-use App\Form\ContributionType;
 use App\Manager\ContributionManager;
+use App\Service\Contribution\ContributionFilterService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
@@ -22,18 +24,36 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 #[IsGranted('VIEW_ENTITE')]
 class ContributionController extends AbstractController
 {
-    public function __construct(private readonly ContributionManager $contributionManager) {}
+    public function __construct(
+        private readonly ContributionManager $contributionManager,
+        private readonly ContributionFilterService $filterService,
+    ) {
+    }
 
     #[Route('/list', name: 'list')]
-    public function list(Request $request): Response
-    {
+    public function list(
+        #[MapQueryString] ContributionFilterDTO $filters = new ContributionFilterDTO(),
+    ): Response {
         $userCurrent = $this->getUser();
         if (!$userCurrent instanceof User) {
             throw new \LogicException('Utilisateur requis.');
         }
 
+        $church = $userCurrent->getEntite();
+        if (null === $church) {
+            throw new \LogicException('Église requise.');
+        }
+
+        // Récupération des contributions filtrées avec cache automatique
+        $contributions = $this->filterService->getFilteredContributions($church, $filters);
+
+        // Statistiques optionnelles pour l'affichage
+        $stats = $this->filterService->getContributionStats($church);
+
         return $this->render('middle/contribution/list.html.twig', [
-            'contributions' => $this->contributionManager->listActiveByEntity($userCurrent->getEntite()),
+            'contributions' => $contributions,
+            'filters' => $filters,
+            'stats' => $stats,
         ]);
     }
 
@@ -104,9 +124,8 @@ class ContributionController extends AbstractController
 
         $contribution = $this->contributionManager->findById($id);
         if (!$contribution) {
-            throw $this->createNotFoundException('Contribution non trouvée avec l\'ID: ' . $id);
+            throw $this->createNotFoundException('Contribution non trouvée avec l\'ID: '.$id);
         }
-
 
         $contributionTransaction = new ContributionTransaction();
         $contributionTransaction->setContribution($contribution);

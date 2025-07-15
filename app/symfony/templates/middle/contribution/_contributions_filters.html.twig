@@ -10,7 +10,7 @@
         <div class="filters-status">
             {% set activeFilters = 0 %}
             {% for param in ['status', 'sort_name', 'sort_created', 'sort_balance', 'search'] %}
-            {% if app.request.get(param) %}
+            {% if filters[param] is defined and filters[param] %}
             {% set activeFilters = activeFilters + 1 %}
             {% endif %}
             {% endfor %}
@@ -26,18 +26,6 @@
 
     <!-- Section des filtres (visible par défaut pour debug) -->
     <div class="filters-content" data-contributions-filters-target="filtersSection" style="display: block;">
-        <div class="filters-header">
-            <h3 class="filters-title">
-                <i class="fas fa-sliders-h"></i>
-                Filtres et tri
-            </h3>
-            <button type="button" class="btn-reset-filters" data-contributions-filters-target="resetButton"
-                data-action="contributions-filters#reset">
-                <i class="fas fa-undo"></i>
-                Réinitialiser
-            </button>
-        </div>
-
         <form method="GET" action="{{ path('app_middle_contribution_list') }}" class="filters-form"
             data-contributions-filters-target="form">
             <div class="filters-grid">
@@ -48,12 +36,13 @@
                         Statut
                     </label>
                     <select name="status" id="status" class="filter-select"
-                        data-contributions-filters-target="filterElement">
+                        data-contributions-filters-target="filterElement"
+                        data-action="change->contributions-filters#handleFilterChange">
                         <option value="">Tous les statuts</option>
-                        <option value="active" {{ app.request.get('status')=='active' ? 'selected' : '' }}>
-                            Actives
+                        <option value="active" {{ filters.status == 'active' or filters.status == '' ? 'selected' : '' }}>
+                            Actives (par défaut)
                         </option>
-                        <option value="closed" {{ app.request.get('status')=='closed' ? 'selected' : '' }}>
+                        <option value="closed" {{ filters.status == 'closed' ? 'selected' : '' }}>
                             Clôturées
                         </option>
                     </select>
@@ -66,12 +55,13 @@
                         Nom
                     </label>
                     <select name="sort_name" id="sort_name" class="filter-select"
-                        data-contributions-filters-target="filterElement">
+                        data-contributions-filters-target="filterElement"
+                        data-action="change->contributions-filters#handleFilterChange">
                         <option value="">Pas de tri par nom</option>
-                        <option value="asc" {{ app.request.get('sort_name')=='asc' ? 'selected' : '' }}>
+                        <option value="asc" {{ filters.sort_name == 'asc' ? 'selected' : '' }}>
                             A → Z
                         </option>
-                        <option value="desc" {{ app.request.get('sort_name')=='desc' ? 'selected' : '' }}>
+                        <option value="desc" {{ filters.sort_name == 'desc' ? 'selected' : '' }}>
                             Z → A
                         </option>
                     </select>
@@ -84,12 +74,13 @@
                         Date de création
                     </label>
                     <select name="sort_created" id="sort_created" class="filter-select"
-                        data-contributions-filters-target="filterElement">
+                        data-contributions-filters-target="filterElement"
+                        data-action="change->contributions-filters#handleFilterChange">
                         <option value="">Pas de tri par création</option>
-                        <option value="desc" {{ app.request.get('sort_created')=='desc' ? 'selected' : '' }}>
+                        <option value="desc" {{ filters.sort_created == 'desc' ? 'selected' : '' }}>
                             Plus récentes d'abord
                         </option>
-                        <option value="asc" {{ app.request.get('sort_created')=='asc' ? 'selected' : '' }}>
+                        <option value="asc" {{ filters.sort_created == 'asc' ? 'selected' : '' }}>
                             Plus anciennes d'abord
                         </option>
                     </select>
@@ -102,12 +93,13 @@
                         Montant collecté
                     </label>
                     <select name="sort_balance" id="sort_balance" class="filter-select"
-                        data-contributions-filters-target="filterElement">
+                        data-contributions-filters-target="filterElement"
+                        data-action="change->contributions-filters#handleFilterChange">
                         <option value="">Pas de tri par montant</option>
-                        <option value="desc" {{ app.request.get('sort_balance')=='desc' ? 'selected' : '' }}>
+                        <option value="desc" {{ filters.sort_balance == 'desc' ? 'selected' : '' }}>
                             Plus élevé d'abord
                         </option>
-                        <option value="asc" {{ app.request.get('sort_balance')=='asc' ? 'selected' : '' }}>
+                        <option value="asc" {{ filters.sort_balance == 'asc' ? 'selected' : '' }}>
                             Plus faible d'abord
                         </option>
                     </select>
@@ -119,20 +111,12 @@
                     <i class="fas fa-check"></i>
                     Appliquer les filtres
                 </button>
-                <div class="filters-count" id="filtersCount">
-                    {% if activeFilters > 0 %}
-                    <span class="filters-active">
-                        <i class="fas fa-filter"></i>
-                        {{ activeFilters }} filtre{{ activeFilters > 1 ? 's' : '' }} actif{{ activeFilters > 1 ? 's' :
-                        '' }}
-                    </span>
-                    {% else %}
-                    <span class="filters-inactive">
-                        <i class="fas fa-filter"></i>
-                        Aucun filtre actif
-                    </span>
-                    {% endif %}
-                </div>
+
+                <button type="button" class="btn-reset-filters" data-contributions-filters-target="resetButton"
+                    data-action="contributions-filters#reset">
+                    <i class="fas fa-undo"></i>
+                    Réinitialiser
+                </button>
             </div>
         </form>
     </div>

@@ -1756,3 +1756,59 @@
         }
     }
 }
+
+/* États de chargement pour les filtres */
+.contributions-filters.loading {
+    position: relative;
+    pointer-events: none;
+}
+
+.contributions-filters.loading::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 1rem;
+    z-index: 10;
+}
+
+.contributions-filters.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 24px;
+    height: 24px;
+    margin: -12px 0 0 -12px;
+    border: 2px solid #e2e8f0;
+    border-top: 2px solid #6610f2;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    z-index: 11;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Amélioration des éléments de filtre avec état actif */
+.filter-select.has-value,
+.filter-input.has-value {
+    border-color: #6610f2;
+    background: linear-gradient(135deg, #f8faff, #ffffff);
+    box-shadow: 0 0 0 3px rgba(102, 16, 242, 0.1);
+}
+
+.filter-select.has-value:focus,
+.filter-input.has-value:focus {
+    box-shadow: 0 0 0 4px rgba(102, 16, 242, 0.15);
+}

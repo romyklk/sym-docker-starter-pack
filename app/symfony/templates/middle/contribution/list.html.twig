@@ -11,31 +11,30 @@
 <div class="contribution-container">
     {{ include('middle/contribution/_contribution_tab.html.twig') }}
 
-
     <section class="contributions-section">
         <div class="d-flex justify-content-between align-items-center mb-4">
             <div>
                 <h1 class="contribution-title mb-1">Contributions existantes</h1>
                 <p class="contribution-subtitle text-muted">Gérez vos contributions financières en cours</p>
             </div>
-            
+
             {{ component('add_button', {
-            url: path('app_middle_contribution_list'),
-            title: 'Nouvelle contribution'
+            url: path('app_middle_contribution_create'),
+            title: 'Nouvelle contribution',
             }) }}
         </div>
 
         <!-- Système de filtres -->
         {{ include('middle/contribution/_contributions_filters.html.twig') }}
 
-        {% if contributions is empty %}
+        {% if contributions.items|length == 0 %}
         <div class="empty-state">
             <div class="empty-state-icon">
                 <i class="fas fa-piggy-bank"></i>
             </div>
             <h3 class="empty-state-title">Aucune contribution trouvée</h3>
             <p class="empty-state-text">
-                {% if app.request.query.count > 0 %}
+                {% if filters.hasFilters %}
                 Aucune contribution ne correspond à vos critères de recherche.
                 {% else %}
                 Commencez par créer votre première contribution pour collecter des fonds.
@@ -44,6 +43,11 @@
         </div>
         {% else %}
         {{ include('middle/contribution/_contributions_grid.html.twig') }}
+
+        <!-- Pagination -->
+        <div class="mt-4">
+            {{ knp_pagination_render(contributions, 'pagination/custom_pagination.html.twig') }}
+        </div>
         {% endif %}
     </section>
 </div>

@@ -1,5 +1,5 @@
 <div class="contributions-grid">
-    {% for contribution in contributions %}
+    {% for contribution in contributions.items %}
     <article class="contribution-card {% if contribution.isClosed %}contribution-card-closed{% endif %}">
         <!-- Header avec statut -->
         <header class="contribution-card-header" {% if contribution.color
@@ -41,7 +41,7 @@
             confirmButtonText: 'Oui, clôturer',
             cancelButtonText: 'Annuler',
             buttonText: '<i class="fas fa-lock"></i> <span>Clôturer</span>',
-            buttonClass: 'btn-action btn-warning'
+            buttonClass: 'btn-action btn-warning',
             }) }}
             {% else %}
             {{ component('WarningAlertModal', {
@@ -52,7 +52,7 @@
             confirmButtonText: 'Oui, réouvrir',
             cancelButtonText: 'Annuler',
             buttonText: '<i class="fas fa-unlock"></i> <span>Réouvrir</span>',
-            buttonClass: 'btn-action btn-success'
+            buttonClass: 'btn-action btn-success',
             }) }}
             {% endif %}
 
@@ -65,7 +65,7 @@
             confirmButtonText: 'Oui, supprimer',
             cancelButtonText: 'Annuler',
             buttonText: '<i class="fas fa-trash"></i> <span>Supprimer</span>',
-            buttonClass: 'btn-action btn-danger'
+            buttonClass: 'btn-action btn-danger',
             }) }}
             {% endif %}
         </footer>
