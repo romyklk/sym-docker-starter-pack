@@ -20,21 +20,22 @@
             <h3 class="entity__dashboard-quick-actions-title">{{ 'app.menu.department.title'|trans }}</h3>
             <div class="department__grid">
                 {% for department in categoryFonctions %}
-                <a href="{{ path('app_middle_department_show', {id: department.id}) }}" class="department__grid-item">
-                    <div class="entity__dashboard-group">
-                        <div class="entity__dashboard-group-header">
-                            <div class="entity__dashboard-group-icon entity__dashboard-group-icon--purple">
-                                <i class="fas fa-users fa-lg"></i>
-                            </div>
-                            <div class="entity__dashboard-group-info">
-                                <h4 class="entity__dashboard-group-name">{{ department.name|capitalize }}</h4>
-                                <p class="entity__dashboard-group-count">{{
-                                    count_members_by_category_fonction(department) }} membres <i
-                                        class="fa-solid fa-users"></i></p>
+                    <a href="{{ path('app_middle_department_show', {id: department.id}) }}" class="department__grid-item">
+                        <div class="entity__dashboard-group">
+                            <div class="entity__dashboard-group-header">
+                                <div class="entity__dashboard-group-icon entity__dashboard-group-icon--purple">
+                                    <i class="fas fa-users fa-lg"></i>
+                                </div>
+                                <div class="entity__dashboard-group-info">
+                                    <h4 class="entity__dashboard-group-name">{{ department.name|capitalize }}</h4>
+                                    <p class="entity__dashboard-group-count">
+                                        {{ count_members_by_category_fonction(department, app.user.entite) }} membres
+                                        <i class="fa-solid fa-users"></i>
+                                    </p>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                </a>
+                    </a>
                 {% endfor %}
             </div>
         </section>

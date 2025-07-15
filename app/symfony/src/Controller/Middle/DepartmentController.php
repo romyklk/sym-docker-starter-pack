@@ -36,8 +36,13 @@ class DepartmentController extends AbstractController
     #[Route('/{id}', name: 'show')]
     public function show(CategoryFonction $categoryFonction): Response
     {
+        $user = $this->getUser();
+        if (!$user instanceof User) {
+            throw $this->createAccessDeniedException('app_middle_user_dashboard');
+        }
+
         return $this->render('middle/department/show.html.twig', [
-            'members' => $this->departmentmanager->getAllMemberByCategoryFonction($categoryFonction),
+            'members' => $this->departmentmanager->getAllMemberByCategoryFonction($categoryFonction, $user->getEntite()),
         ]);
     }
 }
