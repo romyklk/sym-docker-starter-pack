@@ -17,6 +17,12 @@
 
         <div class="department__card">
             <div class="member-list__body">
+                <div class="member-list__header">
+                    <a href="{{ path('app_middle_department_list') }}" class="member-list__add-member">
+                        <i class="fas fa-chevron-left"></i>
+                        {{ 'app.member.show.actions.back_to_list'|trans }}
+                    </a>
+                </div>
                 <table class="member-list__table">
                     <thead class="member-list__thead">
                         <tr>

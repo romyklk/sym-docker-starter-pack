@@ -46,14 +46,17 @@ class UserRepository extends ServiceEntityRepository
     /**
      * @return User[]
      */
-    public function getAllMemberByCategoryFonction(CategoryFonction $categoryFonction): array
+    public function getAllMemberByCategoryFonction(CategoryFonction $categoryFonction, Entite $entite): array
     {
         return $this->createQueryBuilder(self::ALIAS)
             ->select(self::ALIAS)
             ->leftJoin(self::ALIAS.'.fonction', 'fonction')
+            ->leftJoin(self::ALIAS.'.entite', 'entite')
             ->leftJoin('fonction.category', 'categoryFonction')
-            ->where('categoryFonction.id = :categoryFonction')
+            ->andWhere('categoryFonction.id = :categoryFonction')
+            ->andWhere('entite.id = :entite')
             ->setParameter('categoryFonction', $categoryFonction->getId())
+            ->setParameter('entite', $entite->getId())
             ->getQuery()
             ->getResult();
     }
@@ -101,6 +104,16 @@ class UserRepository extends ServiceEntityRepository
             ->setParameter('entite', $entite)
             ->orderBy('u.createdAt', 'DESC')
             ->getQuery();
+    }
+
+    public function countByEntite(Entite $entite): int
+    {
+        return $this->createQueryBuilder('u')
+            ->select('COUNT(u.id)')
+            ->where('u.entite = :entite')
+            ->setParameter('entite', $entite)
+            ->getQuery()
+            ->getSingleScalarResult();
     }
 
     /**

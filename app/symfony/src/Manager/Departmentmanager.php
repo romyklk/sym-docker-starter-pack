@@ -3,6 +3,7 @@
 namespace App\Manager;
 
 use App\Entity\CategoryFonction;
+use App\Entity\Entite;
 use App\Entity\User;
 use App\Repository\CategoryFonctionRepository;
 use App\Repository\UserRepository;
@@ -35,8 +36,8 @@ class Departmentmanager extends BaseManager
     /**
      * @return User[]
      */
-    public function getAllMemberByCategoryFonction(CategoryFonction $categoryFonction): array
+    public function getAllMemberByCategoryFonction(CategoryFonction $categoryFonction, Entite $entite): array
     {
-        return $this->userRepository->getAllMemberByCategoryFonction($categoryFonction);
+        return $this->userRepository->getAllMemberByCategoryFonction($categoryFonction, $entite);
     }
 }
