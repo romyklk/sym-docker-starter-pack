@@ -1,0 +1,28 @@
+{% trans_default_domain 'pricing' %}
+
+{% extends 'base.html.twig' %}
+
+{% block title %}ChurchManager - Abonnement Echoué{% endblock %}
+
+{% block body %}
+<div class="">
+    <!-- Hero Section Amélioré -->
+    {{ include('pricing/components/_pricing-hero.html.twig') }}
+
+    <div class="text-center rounded p-4">
+        <div class="d-flex align-items-center justify-content-between mb-4">
+            <h6 class="mb-0"></h6>
+            <a href=""></a>
+        </div>
+        <div class="table-responsive">
+            <h2>
+                <span class="text-danger">Echec de l'abonnement</span>
+            </h2>
+            <p>
+                Votre abonnement a échoué. Veuillez vérifier vos informations de paiement et réessayer.
+                Si le problème persiste, contactez notre support client pour obtenir de l'aide.
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

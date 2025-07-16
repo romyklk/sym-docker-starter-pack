@@ -1,0 +1,175 @@
+{% trans_default_domain 'pricing' %}
+
+{% extends 'base.html.twig' %}
+
+{% block title %}ChurchManager - Abonnement{% endblock %}
+
+{% block stylesheets %}
+{{ parent() }}
+<link rel="stylesheet" href="{{ asset('styles/pricing.css') }}">
+<link rel="stylesheet" href="{{ asset('styles/subscription.css') }}">
+<script src="https://js.stripe.com/v3/"></script>
+{% endblock %}
+
+{% block body %}
+<div class="subscription-created">
+    <!-- Hero Section -->
+    {{ include('pricing/components/_pricing-hero.html.twig') }}
+
+    <!-- Section Checkout-->
+    <section class="subscription__create-section" data-controller="subscription"
+        data-subscription-stripe-public-key-value="{{ stripePublicKey }}"
+        data-subscription-client-secret-value="{{ clientSecret }}"
+        data-subscription-packaging-id-value="{{ packaging.id }}"
+        data-subscription-validation-url-value="{{ path('app_process_subscription_valide') }}"
+        data-subscription-success-url-value="{{ path('app_process_subscription_success') }}">
+        <div class="subscription__create-container">
+            <!-- Header principal avec tarif -->
+            <div class="subscription__create-hero">
+                <div class="subscription__create-hero-badge">
+                    <i class="fas fa-crown"></i>
+                    <span>Abonnement Premium</span>
+                </div>
+
+                <div class="subscription__create-hero-content">
+                    <h1 class="subscription__create-hero-title">{{ packaging.name }}</h1>
+
+                    <div class="subscription__create-hero-pricing">
+                        <div class="subscription__create-hero-price">
+                            <span class="subscription__create-hero-amount">{{ packaging.price|format_currency('EUR')
+                                }}</span>
+                            <span class="subscription__create-hero-period">/mois</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formulaire moderne centré -->
+            <div class="subscription__create-form-container">
+                <div class="subscription__create-form-wrapper">
+                    <!-- Section informations de contact -->
+                    <div class="subscription__create-section-block">
+                        <div class="subscription__create-section-header">
+                            <div class="subscription__create-section-icon">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <h3 class="subscription__create-section-title">Informations de contact</h3>
+                        </div>
+
+                        <form id="subscription-form" class="subscription__create-form" data-subscription-target="form"
+                            data-action="submit->subscription#submit">
+                            <div class="subscription__create-form-grid">
+                                <div class="subscription__create-form-group subscription__create-form-group--full">
+                                    <div class="subscription__create-input-wrapper">
+                                        <input type="email" id="email" name="email"
+                                            class="subscription__create-form-input" placeholder=" " required>
+                                        <label for="email" class="subscription__create-form-label">Adresse email</label>
+                                        <div class="subscription__create-input-border"></div>
+                                    </div>
+                                </div>
+
+                                <div class="subscription__create-form-group">
+                                    <div class="subscription__create-input-wrapper">
+                                        <input type="text" id="firstname" name="firstname"
+                                            class="subscription__create-form-input" placeholder=" " required>
+                                        <label for="firstname" class="subscription__create-form-label">Prénom</label>
+                                        <div class="subscription__create-input-border"></div>
+                                    </div>
+                                </div>
+
+                                <div class="subscription__create-form-group">
+                                    <div class="subscription__create-input-wrapper">
+                                        <input type="text" id="lastname" name="lastname"
+                                            class="subscription__create-form-input" placeholder=" " required>
+                                        <label for="lastname" class="subscription__create-form-label">Nom</label>
+                                        <div class="subscription__create-input-border"></div>
+                                    </div>
+                                </div>
+
+                                <div class="subscription__create-form-group subscription__create-form-group--full">
+                                    <div class="subscription__create-input-wrapper">
+                                        <input type="text" id="organisation" name="organisation"
+                                            class="subscription__create-form-input" placeholder=" " required>
+                                        <label for="organisation" class="subscription__create-form-label">Nom de
+                                            l'organisation</label>
+                                        <div class="subscription__create-input-border"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Section paiement -->
+                    <div class="subscription__create-section-block">
+                        <div class="subscription__create-section-header">
+                            <div class="subscription__create-section-icon">
+                                <i class="fas fa-credit-card"></i>
+                            </div>
+                            <h3 class="subscription__create-section-title">Informations de paiement</h3>
+                            <div class="subscription__create-security-badges">
+                                <img src="{{ asset('uploads/pricing/visa.svg') }}" alt="Visa" title="Visa acceptée">
+                                <img src="{{ asset('uploads/pricing/mastercard.svg') }}" alt="Mastercard"
+                                    title="Mastercard acceptée">
+                                <img src="{{ asset('uploads/pricing/amex.svg') }}" alt="American Express"
+                                    title="American Express acceptée">
+                                <img src="{{ asset('uploads/pricing/jcb.svg') }}" alt="JCB" title="JCB acceptée">
+                            </div>
+                        </div>
+
+                        <div class="subscription__create-form-grid">
+                            <div class="subscription__create-form-group subscription__create-form-group--full">
+                                <div class="subscription__create-card-wrapper">
+                                    <div id="card-element" class="subscription__create-card-element"
+                                        data-subscription-target="cardElement">
+                                        <!-- Stripe injecte ici -->
+                                    </div>
+                                    <label class="subscription__create-card-label">Numéro de carte, MM/AA, CVC</label>
+                                </div>
+                                <div id="card-errors" class="subscription__create-card-errors"
+                                    data-subscription-target="cardErrors" role="alert"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bouton de validation -->
+                    <div class="subscription__create-submit-section">
+                        <button type="submit" form="subscription-form" class="subscription__create-submit-button"
+                            data-subscription-target="submitButton">
+                            <div class="subscription__create-submit-content">
+                                <i class="fas fa-lock"></i>
+                                <span class="subscription__create-submit-text"
+                                    data-subscription-target="submitText">Confirmer l'abonnement</span>
+                                <span class="subscription__create-submit-amount">{{
+                                    packaging.price|format_currency('EUR') }}/mois</span>
+                            </div>
+                            <div class="subscription__create-submit-shimmer"></div>
+                        </button>
+
+                        <div class="subscription__create-submit-info">
+                            <p>
+                                <i class="fas fa-info-circle"></i>
+                                Votre abonnement débutera immédiatement. Vous pouvez l'annuler à tout moment.
+                            </p>
+                        </div>
+
+                        <div id="loading-spinner" class="subscription__create-loading" style="display: none;"
+                            data-subscription-target="loadingSpinner">
+                            <div class="subscription__create-loading-content">
+                                <div class="subscription__create-loading-spinner"></div>
+                                <p class="subscription__create-loading-text">Traitement sécurisé en cours...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Message de chargement Stripe -->
+    <div id="stripe-loading" class="stripe-loading" data-subscription-target="stripeLoading">
+        <i class="fas fa-circle-notch fa-spin"></i>
+        <p>Chargement du module de paiement sécurisé<span class="loading-dots">•</span></p>
+        <small>Si le chargement prend trop de temps, vérifiez votre connexion internet</small>
+    </div>
+</div>
+{% endblock %}

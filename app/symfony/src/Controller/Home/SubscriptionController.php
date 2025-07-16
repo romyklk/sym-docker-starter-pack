@@ -24,7 +24,7 @@ final class SubscriptionController extends AbstractController
     #[Route('/process/subscription/{id}/create', name: 'app_process_subscription_create')]
     public function index(Packaging $packaging): Response
     {
-        return $this->render('home/subscription/create.html.twig', [
+        return $this->render('pricing/subscription/create.html.twig', [
             'user' => null,
             'stripePublicKey' => $this->subscriptionManager->getPublicKey(),
             'clientSecret' => $this->subscriptionManager->createSetupIntent(null),
@@ -67,12 +67,12 @@ final class SubscriptionController extends AbstractController
     #[Route('/process/subscription/cancel', name: 'app_process_subscription_cancel', methods: ['POST'])]
     public function cancel(): Response
     {
-        return $this->render('home/subscription/cancel.html.twig');
+        return $this->render('pricing/subscription/cancel.html.twig');
     }
 
     #[Route('/process/subscription/success', name: 'app_process_subscription_success', methods: ['GET'])]
     public function success(): Response
     {
-        return $this->render('home/subscription/success.html.twig');
+        return $this->render('pricing/subscription/success.html.twig');
     }
 }
