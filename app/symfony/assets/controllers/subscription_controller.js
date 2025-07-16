@@ -4,10 +4,8 @@ export default class extends Controller {
     static targets = ["form", "cardElement", "cardErrors", "loadingSpinner", "submitButton", "submitText", "stripeLoading"]
     static values = {
         stripePublicKey: String,
-        clientSecret: String,
         packagingId: String,
-        validationUrl: String,
-        successUrl: String
+        validationUrl: String
     }
 
     connect() {
@@ -142,7 +140,7 @@ export default class extends Controller {
         this.showLoading()
         this.disableSubmitButton()
 
-        // Récupérer les données du formulaire comme dans votre script qui fonctionne
+        // Récupérer les données du formulaire
         const formData = new FormData(this.formTarget)
         const firstname = formData.get('firstname')
         const lastname = formData.get('lastname')
@@ -150,29 +148,27 @@ export default class extends Controller {
         const organisation = formData.get('organisation')
 
         try {
-            // Utiliser exactement la même méthode que votre script qui fonctionne
-            const { setupIntent, error } = await this.stripe.confirmCardSetup(
-                this.clientSecretValue,
-                {
-                    payment_method: {
-                        card: this.cardElement,
-                        billing_details: {
-                            name: firstname + ' ' + lastname,
-                            email: email,
-                            address: {
-                                country: 'FR',
-                            },
-                        },
+            // Créer directement un Payment Method (plus simple et fiable)
+            const { paymentMethod, error } = await this.stripe.createPaymentMethod({
+                type: 'card',
+                card: this.cardElement,
+                billing_details: {
+                    name: `${firstname} ${lastname}`,
+                    email: email,
+                    address: {
+                        country: 'FR',
                     },
-                }
-            )
+                },
+            })
 
             if (error) {
                 throw new Error(error.message)
             }
 
-            // Envoyer exactement comme dans votre script qui fonctionne
-            await this.processSubscription(setupIntent, {
+            console.log('Payment Method créé:', paymentMethod.id)
+
+            // Envoyer directement au backend avec le Payment Method
+            await this.processSubscription(paymentMethod, {
                 firstname,
                 lastname,
                 email,
@@ -184,21 +180,26 @@ export default class extends Controller {
         }
     }
 
-    async processSubscription(setupIntent, userInfo) {
+    async processSubscription(paymentMethod, userInfo) {
         try {
             const response = await fetch(this.validationUrlValue, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
-                    setupIntentId: setupIntent.id,
-                    paymentMethodId: setupIntent.payment_method,
+                    paymentMethodId: paymentMethod.id,
                     packagingId: this.packagingIdValue,
                     ...userInfo
                 })
             })
 
-            // Redirection directe comme dans votre script qui fonctionne
-            window.location.href = this.successUrlValue
+            const result = await response.json()
+
+            if (result.success && result.redirectUrl) {
+                // Utiliser l'URL de redirection retournée par l'API
+                window.location.href = result.redirectUrl
+            } else {
+                throw new Error(result.error || 'Erreur lors de la validation du paiement')
+            }
 
         } catch (error) {
             console.error('Erreur processSubscription:', error)
@@ -254,6 +255,13 @@ export default class extends Controller {
     enableSubmitButton() {
         if (this.hasSubmitButtonTarget) {
             this.submitButtonTarget.disabled = false
+        }
+    }
+
+    clearErrors() {
+        if (this.hasCardErrorsTarget) {
+            this.cardErrorsTarget.textContent = ''
+            this.cardErrorsTarget.style.display = 'none'
         }
     }
 }

@@ -2,26 +2,37 @@
 
 {% extends 'base.html.twig' %}
 
-{% block title %}ChurchManager - Abonnement Echoué{% endblock %}
+{% block title %}ChurchManager - Abonnement annulé{% endblock %}
+
+{% block stylesheets %}
+{{ parent() }}
+<link rel="stylesheet" href="{{ asset('styles/pricing.css') }}">
+<link rel="stylesheet" href="{{ asset('styles/subscription-finalisation.css') }}">
+{% endblock %}
 
 {% block body %}
-<div class="">
-    <!-- Hero Section Amélioré -->
+<div class="subscription-cancel">
+    <!-- Hero Section -->
     {{ include('pricing/components/_pricing-hero.html.twig') }}
 
-    <div class="text-center rounded p-4">
-        <div class="d-flex align-items-center justify-content-between mb-4">
-            <h6 class="mb-0"></h6>
-            <a href=""></a>
-        </div>
-        <div class="table-responsive">
-            <h2>
-                <span class="text-danger">Echec de l'abonnement</span>
-            </h2>
-            <p>
-                Votre abonnement a échoué. Veuillez vérifier vos informations de paiement et réessayer.
-                Si le problème persiste, contactez notre support client pour obtenir de l'aide.
-            </p>
+    <div class="subscription-cancel__container">
+        <div class="subscription-cancel__card">
+            <div class="subscription-cancel__content">
+                <h1 class="subscription-cancel__title">Abonnement annulé</h1>
+                <p class="subscription-cancel__description">
+                    L'abonnement pour <strong>{{ userEmail }}</strong> a été annulé.
+                    Vous pouvez revenir à nos tarifs pour choisir un autre abonnement.
+                </p>
+            </div>
+
+            <div class="subscription-cancel__actions">
+                <a href="{{ path('app_pricing') }}" class="subscription-cancel__btn subscription-cancel__btn--primary">
+                    Voir nos tarifs
+                </a>
+                <a href="{{ path('app_home') }}" class="subscription-cancel__btn subscription-cancel__btn--secondary">
+                    Retour à l'accueil
+                </a>
+            </div>
         </div>
     </div>
 </div>

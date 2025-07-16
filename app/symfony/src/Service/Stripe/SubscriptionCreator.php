@@ -1,11 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Service\Stripe;
 
 use App\Entity\Packaging;
 use App\Entity\User;
 use App\Service\Stripe\Interface\SubscriptionCreatorInterface;
-use Stripe\Invoice;
 use Stripe\Subscription;
 
 class SubscriptionCreator implements SubscriptionCreatorInterface
@@ -22,9 +23,13 @@ class SubscriptionCreator implements SubscriptionCreatorInterface
     public function createSubscription(User $user, Packaging $packaging, ?string $paymentMethodId, ?string $paymentMethodManuel): array
     {
         $stripe = StripeClientSingleton::getInstance($this->secretKey);
-        $paymentMethodId = !is_null($paymentMethodId) ? $paymentMethodId : 'pm_1RbA58PCGGwqpXc3U5yEeUM6';
 
-        // Assure-toi que l’utilisateur a un customer Stripe ID
+        // Vérifier que nous avons bien un Payment Method ID
+        if (!$paymentMethodId) {
+            throw new \InvalidArgumentException('Payment Method ID is required to create a subscription.');
+        }
+
+        // Assure-toi que l'utilisateur a un customer Stripe ID
         $customer = $user->getStripeCustomer();
 
         // 1. Créer un customer Stripe si l'utilisateur n'en a pas
@@ -63,6 +68,29 @@ class SubscriptionCreator implements SubscriptionCreatorInterface
         $priceId = $packaging->getStripePrice();
         if (!$priceId) {
             throw new \InvalidArgumentException('Stripe price ID must not be null.');
+        }        // Vérifier si le prix existe, sinon le créer
+        try {
+            $stripe->prices->retrieve($priceId);
+        } catch (\Stripe\Exception\InvalidRequestException $e) {
+            // Le prix n'existe pas, créons-le
+            $isAnnual = false !== stripos($packaging->getName(), 'annuel');
+            $interval = $isAnnual ? 'year' : 'month';
+
+            $priceObj = $stripe->prices->create([
+                'currency' => 'eur',
+                'unit_amount' => (int) ($packaging->getPrice() * 100), // Convertir en centimes
+                'recurring' => [
+                    'interval' => $interval,
+                ],
+                'product_data' => [
+                    'name' => $packaging->getName(),
+                ],
+            ]);
+            $priceId = $priceObj->id;
+
+            if (!$priceId) {
+                throw new \InvalidArgumentException('Stripe price ID must not be null.');
+            }
         }
 
         // 4. Créer la subscription
@@ -72,9 +100,6 @@ class SubscriptionCreator implements SubscriptionCreatorInterface
                 'price' => $priceId,
             ]],
             'default_payment_method' => $paymentMethodId,
-            // 'payment_behavior' => 'default_incomplete',
-            // 'collection_method' => 'charge_automatically',
-            // 'expand' => ['latest_invoice.payment_intent'],
         ]);
 
         if (!$subscription->latest_invoice) {
@@ -102,6 +127,6 @@ class SubscriptionCreator implements SubscriptionCreatorInterface
 
         $invoice = $stripe->invoices->retrieve($invoiceId);
 
-        return $invoice->invoice_pdf ?? '';
+        return $invoice->hosted_invoice_url ?? '';
     }
 }

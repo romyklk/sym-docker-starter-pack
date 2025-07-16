@@ -147,7 +147,12 @@ class SubscriptionManager
         $subscription = new Subscription();
         $subscription->setStatus(StateSubscriptionEnum::ACTIVE);
         $subscription->setStartedAt(new \DateTimeImmutable());
-        $subscription->setEndedAt(new \DateTimeImmutable('+1 month'));
+
+        // Calculer la date de fin selon le type d'abonnement
+        $isAnnual = false !== stripos($packaging->getName(), 'annuel');
+        $interval = $isAnnual ? '+1 year' : '+1 month';
+        $subscription->setEndedAt(new \DateTimeImmutable($interval));
+
         $subscription->setPackaging($packaging);
         $subscription->setUser($user);
         $subscription->setOrganization($user->getOrganization());

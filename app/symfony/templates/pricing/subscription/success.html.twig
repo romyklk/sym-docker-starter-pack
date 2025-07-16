@@ -2,29 +2,153 @@
 
 {% extends 'base.html.twig' %}
 
-{% block title %}ChurchManager - Abonnement Valider{% endblock %}
+{% block title %}ChurchManager - Abonnement Confirmé{% endblock %}
+
+{% block stylesheets %}
+{{ parent() }}
+<link rel="stylesheet" href="{{ asset('styles/pricing.css') }}">
+<link rel="stylesheet" href="{{ asset('styles/subscription-finalisation.css') }}">
+{% endblock %}
 
 {% block body %}
-    <div class="">
+<div class="subscription-success">
     <!-- Hero Section -->
     {{ include('pricing/components/_pricing-hero.html.twig') }}
 
-        <div class="text-center rounded p-4">
-            <div class="d-flex align-items-center justify-content-between mb-4">
-                <h6 class="mb-0"></h6>
-                <a href=""></a>
+    <div class="subscription-success__container">
+        <!-- Header avec logo et check -->
+        <div class="subscription-success__header">
+            <div class="subscription-success__logo">
+                <i class="fas fa-crown"></i>
             </div>
-            <div class="table-responsive">
-                <h2>
-                    <span class="text-success">Abonnement Valider</span>
-                </h2>
-                <h4>
-                    <span class="text-success">Merci de votre confiance</span>
-                </h4>
-                <p>
-                    <span class="text-success">Votre abonnement a été validé avec succès</span>
+            <div class="subscription-success__status">
+                <h1 class="subscription-success__title">Abonnement confirmé !</h1>
+                <p class="subscription-success__subtitle">
+                    Merci de faire confiance à ChurchManager.
+                    Votre abonnement est maintenant actif.
                 </p>
             </div>
         </div>
+
+        <!-- Layout 2 colonnes -->
+        <div class="subscription-success__content">
+            <!-- Colonne gauche - Informations principales -->
+            <div class="subscription-success__main">
+                <div class="subscription-success__amount-section">
+                    {% set price = packaging.price %}
+                    {% set packagingName = packaging.name %}
+                    {% set packagingDescription = packaging.description %}
+                    {% set isAnnual = packaging.isAnnual %}
+
+                    <span class="subscription-success__price">{{ price|number_format(2, ',', ' ')|replace({',00': ''})
+                        }}€</span>
+                    <span class="subscription-success__period">/{{ isAnnual ? 'an' : 'mois' }}</span>
+                </div>
+
+                <div class="subscription-success__plan-info">
+                    <h2 class="subscription-success__plan-name">{{ packagingName }}</h2>
+                    <p class="subscription-success__plan-description">{{ packagingDescription }}</p>
+                </div>
+
+                <div class="subscription-success__features">
+                    {% set options = packaging.mainOptions %}
+                    {% for option in options %}
+                    <div class="subscription-success__feature">
+                        <i class="{{ option.icon }}"></i>
+                        <span>{{ option.text }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div class="subscription-success__actions">
+                    <a href="{{ path('app_login') }}"
+                        class="subscription-success__btn subscription-success__btn--primary">
+                        <i class="fas fa-rocket"></i>
+                        Commencer maintenant
+                    </a>
+                    <a href="{{ path('app_pricing') }}"
+                        class="subscription-success__btn subscription-success__btn--secondary">
+                        Retour aux tarifs
+                    </a>
+                </div>
+            </div>
+
+            <!-- Colonne droite - Reçu de paiement -->
+            <div class="subscription-success__receipt">
+                <div class="subscription-success__receipt-header">
+                    <h3 class="subscription-success__receipt-title">
+                        <i class="fas fa-receipt"></i>
+                        Détails du paiement
+                    </h3>
+                </div>
+
+                <div class="subscription-success__receipt-body">
+                    {% set reference = 'SUB-' ~ subscription.id ~ '-' ~ subscription.createdAt|date('Ymd') %}
+                    {% set currentDate = subscription.createdAt|date('d M Y H:i') %}
+                    {% set userName = user ? (user.firstName ~ ' ' ~ user.lastName) : 'Utilisateur' %}
+                    {% set userEmail = user ? user.email : 'Non défini' %}
+
+                    <div class="subscription-success__receipt-row">
+                        <span class="subscription-success__receipt-label">Client</span>
+                        <span class="subscription-success__receipt-value">{{ userName }}</span>
+                    </div>
+
+                    <div class="subscription-success__receipt-row">
+                        <span class="subscription-success__receipt-label">Email</span>
+                        <span class="subscription-success__receipt-value">{{ userEmail }}</span>
+                    </div>
+
+                    <div class="subscription-success__receipt-row">
+                        <span class="subscription-success__receipt-label">Date</span>
+                        <span class="subscription-success__receipt-value">{{ currentDate }}</span>
+                    </div>
+
+                    <div class="subscription-success__receipt-row">
+                        <span class="subscription-success__receipt-label">Référence</span>
+                        <span class="subscription-success__receipt-value">{{ reference }}</span>
+                    </div>
+
+                    <div class="subscription-success__receipt-row">
+                        <span class="subscription-success__receipt-label">Plan</span>
+                        <span class="subscription-success__receipt-value">{{ packagingName }}</span>
+                    </div>
+
+                    <div class="subscription-success__receipt-row">
+                        <span class="subscription-success__receipt-label">Période</span>
+                        <span class="subscription-success__receipt-value">{{ isAnnual ? 'Annuel' : 'Mensuel' }}</span>
+                    </div>
+
+                    <div class="subscription-success__receipt-row">
+                        <span class="subscription-success__receipt-label">Méthode</span>
+                        <span class="subscription-success__receipt-value">
+                            <i class="fas fa-credit-card"></i>
+                            Carte bancaire
+                        </span>
+                    </div>
+
+                    <div class="subscription-success__receipt-row subscription-success__receipt-row--total">
+                        <span class="subscription-success__receipt-label">Total</span>
+                        <span class="subscription-success__receipt-value">{{ price|number_format(2, ',', '
+                            ')|replace({',00': ''}) }}€</span>
+                    </div>
+
+                    <div class="subscription-success__receipt-row subscription-success__receipt-row--status">
+                        <span class="subscription-success__receipt-label">Statut</span>
+                        <span class="subscription-success__receipt-value subscription-success__receipt-value--success">
+                            <i class="fas fa-check-circle"></i>
+                            Confirmé
+                        </span>
+                    </div>
+                </div>
+
+                <div class="subscription-success__receipt-footer">
+                    <div class="subscription-success__next-billing">
+                        <i class="fas fa-info-circle"></i>
+                        <span>Prochain prélèvement : {{ subscription.endedAt|date('d M Y') }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
+</div>
 {% endblock %}

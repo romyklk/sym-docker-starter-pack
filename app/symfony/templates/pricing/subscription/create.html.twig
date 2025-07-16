@@ -19,10 +19,8 @@
     <!-- Section Checkout-->
     <section class="subscription__create-section" data-controller="subscription"
         data-subscription-stripe-public-key-value="{{ stripePublicKey }}"
-        data-subscription-client-secret-value="{{ clientSecret }}"
         data-subscription-packaging-id-value="{{ packaging.id }}"
-        data-subscription-validation-url-value="{{ path('app_process_subscription_valide') }}"
-        data-subscription-success-url-value="{{ path('app_process_subscription_success') }}">
+        data-subscription-validation-url-value="{{ path('app_process_subscription_valide') }}">
         <div class="subscription__create-container">
             <!-- Header principal avec tarif -->
             <div class="subscription__create-hero">
