@@ -365,4 +365,78 @@ class Packaging
 
         return $this;
     }
+
+    /**
+     * Récupère les 4 premières options non nulles avec leurs icônes.
+     *
+     * @return array<int, array{icon: string, text: string}>
+     */
+    public function getMainOptions(): array
+    {
+        $options = [];
+        $allOptions = [
+            $this->option1,
+            $this->option2,
+            $this->option3,
+            $this->option4,
+            $this->option5,
+            $this->option6,
+            $this->option7,
+            $this->option8,
+            $this->option9,
+            $this->option10,
+        ];
+
+        foreach ($allOptions as $option) {
+            if ($option && !empty(trim($option)) && count($options) < 6) {
+                $icon = $this->getIconForOption($option);
+                $options[] = [
+                    'icon' => $icon,
+                    'text' => $option,
+                ];
+            }
+        }
+
+        return $options;
+    }
+
+    /**
+     * Détermine l'icône appropriée selon le contenu de l'option.
+     */
+    private function getIconForOption(string $option): string
+    {
+        $optionLower = strtolower($option);
+
+        if (str_contains($optionLower, 'membre')) {
+            return 'fas fa-users';
+        }
+        if (str_contains($optionLower, 'budget')) {
+            return 'fas fa-chart-line';
+        }
+        if (str_contains($optionLower, 'culte')) {
+            return 'fas fa-church';
+        }
+        if (str_contains($optionLower, 'rendez-vous')) {
+            return 'fas fa-calendar-alt';
+        }
+        if (str_contains($optionLower, 'département')) {
+            return 'fas fa-users-cog';
+        }
+        if (str_contains($optionLower, 'stockage') || str_contains($optionLower, 'données') || str_contains($optionLower, 'go')) {
+            return 'fas fa-database';
+        }
+        if (str_contains($optionLower, 'multi') || str_contains($optionLower, 'église')) {
+            return 'fas fa-church';
+        }
+
+        return 'fas fa-check';
+    }
+
+    /**
+     * Détermine si c'est un abonnement annuel.
+     */
+    public function isAnnual(): bool
+    {
+        return str_contains(strtolower($this->name ?? ''), 'annuel');
+    }
 }

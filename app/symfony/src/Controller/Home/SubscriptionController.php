@@ -5,8 +5,11 @@ declare(strict_types=1);
 namespace App\Controller\Home;
 
 use App\Entity\Packaging;
+use App\Entity\Subscription;
 use App\Manager\PackagingManager;
 use App\Manager\SubscriptionManager;
+use App\Service\SubscriptionTokenService;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -18,61 +21,134 @@ final class SubscriptionController extends AbstractController
     public function __construct(
         private readonly SubscriptionManager $subscriptionManager,
         private readonly PackagingManager $packagingManager,
+        private readonly EntityManagerInterface $entityManager,
+        private readonly SubscriptionTokenService $tokenService,
     ) {
     }
 
     #[Route('/process/subscription/{id}/create', name: 'app_process_subscription_create')]
     public function index(Packaging $packaging): Response
     {
-        return $this->render('home/subscription/create.html.twig', [
+        return $this->render('pricing/subscription/create.html.twig', [
             'user' => null,
             'stripePublicKey' => $this->subscriptionManager->getPublicKey(),
-            'clientSecret' => $this->subscriptionManager->createSetupIntent(null),
             'packaging' => $packaging,
         ]);
     }
 
-    /**
-     * @throws \Stripe\Exception\ApiErrorException
-     */
     #[Route('/process/subscription/valide', name: 'app_process_subscription_valide', methods: ['POST', 'GET'])]
     public function create(Request $request): JsonResponse
     {
-        $data = json_decode($request->getContent(), true);
+        try {
+            $data = json_decode($request->getContent(), true);
 
-        $paymentMethodId = $data['paymentMethodId'] ?? null;
-        $packagingId = $data['packagingId'] ?? null;
-        if (!$paymentMethodId || !$packagingId) {
-            return new JsonResponse(['error' => 'Setup Intent ID and Packaging ID are required.'], Response::HTTP_BAD_REQUEST);
+            $paymentMethodId = $data['paymentMethodId'] ?? null;
+            $packagingId = $data['packagingId'] ?? null;
+            if (!$paymentMethodId || !$packagingId) {
+                return new JsonResponse(['error' => 'Payment Method ID and Packaging ID are required.'], Response::HTTP_BAD_REQUEST);
+            }
+
+            $packaging = $this->packagingManager->getPackagingById($packagingId);
+            if (!$packaging) {
+                return new JsonResponse(['error' => 'Package not found.'], Response::HTTP_NOT_FOUND);
+            }
+
+            $response = $this->subscriptionManager->createNewOrganizationByAccount($data);
+
+            if (!isset($response['user'])) {
+                return new JsonResponse(['error' => 'User creation failed.'], Response::HTTP_INTERNAL_SERVER_ERROR);
+            }
+
+            // Créer l'abonnement avec le Payment Method directement
+            $subscriptionResult = $this->subscriptionManager->createSubscription($response['user'], $packaging, $paymentMethodId, null);
+
+            // Récupérer la subscription créée depuis la BDD
+            $user = $response['user'];
+            $subscriptions = $this->subscriptionManager->getSubscriptionByUser($user);
+            $subscription = $subscriptions[0] ?? null; // La plus récente
+
+            if (!$subscription) {
+                return new JsonResponse(['error' => 'Subscription creation failed.'], Response::HTTP_INTERNAL_SERVER_ERROR);
+            }
+
+            // Générer un token unique pour la page de succès
+            $successToken = $this->tokenService->generateSuccessToken($subscription);
+
+            // Nettoyer la session et stocker uniquement le minimum nécessaire
+            $request->getSession()->set('subscription_data', [
+                'user' => [
+                    'firstname' => $data['firstname'],
+                    'lastname' => $data['lastname'],
+                    'email' => $data['email'],
+                ],
+                'created_at' => new \DateTime(),
+            ]);
+
+            return new JsonResponse([
+                'success' => true,
+                'redirectUrl' => $this->generateUrl('app_process_subscription_success', ['token' => $successToken]),
+            ]);
+        } catch (\Exception $e) {
+            // Log l'erreur pour le débogage
+            error_log('Subscription creation error: '.$e->getMessage());
+
+            return new JsonResponse([
+                'error' => 'Une erreur technique est survenue. Veuillez réessayer.',
+                'debug' => $e->getMessage(), // À supprimer en production
+            ], Response::HTTP_INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    #[Route('/process/subscription/cancel/{token}', name: 'app_process_subscription_cancel', methods: ['GET'])]
+    public function cancel(Request $request, string $token): Response
+    {
+        // Valider le token d'annulation
+        $tokenData = $this->tokenService->validateAndConsumeCancelToken($token);
+
+        if (!$tokenData) {
+            $this->addFlash('error', 'Lien d\'annulation invalide ou expiré.');
+
+            return $this->redirectToRoute('app_home');
         }
 
-        $packaging = $this->packagingManager->getPackagingById($packagingId);
-        if (!$packaging) {
-            throw new \InvalidArgumentException('Packaging not found.');
-        }
-
-        $response = $this->subscriptionManager->createNewOrganizationByAccount($data);
-
-        if (!isset($response['user'])) {
-            return new JsonResponse(['error' => 'User creation failed.'], Response::HTTP_INTERNAL_SERVER_ERROR);
-        }
-
-        $this->subscriptionManager->createSubscription($response['user'], $packaging, $paymentMethodId);
-
-        return new JsonResponse([
-            'success' => true,
+        return $this->render('pricing/subscription/cancel.html.twig', [
+            'userEmail' => $tokenData['user_email'],
         ]);
     }
 
-    #[Route('/process/subscription/cancel', name: 'app_process_subscription_cancel', methods: ['POST'])]
-    public function cancel(): Response
+    #[Route('/process/subscription/success/{token}', name: 'app_process_subscription_success', methods: ['GET'])]
+    public function success(Request $request, string $token): Response
     {
-        return $this->render('home/subscription/cancel.html.twig');
-    }
+        // Valider le token d'accès unique
+        $tokenData = $this->tokenService->validateAndConsumeSuccessToken($token);
 
-    #[Route('/process/subscription/success', name: 'app_process_subscription_success', methods: ['GET'])]
-    public function success(): Response
-    {
-        return $this->render('home/subscription/success.html.twig');
+        if (!$tokenData) {
+            $this->addFlash('error', 'Lien de confirmation invalide ou expiré.');
+
+            return $this->redirectToRoute('app_home');
+        }
+
+        // Récupérer la subscription depuis la BDD avec le token validé
+        $subscription = $this->entityManager->getRepository(Subscription::class)
+            ->find($tokenData['subscription_id']);
+
+        if (!$subscription) {
+            $this->addFlash('error', 'Abonnement introuvable.');
+
+            return $this->redirectToRoute('app_home');
+        }
+
+        $packaging = $subscription->getPackaging();
+        $user = $subscription->getUser();
+
+        // Données de session pour les informations utilisateur (fallback si nécessaire)
+        $sessionData = $request->getSession()->get('subscription_data', []);
+
+        return $this->render('pricing/subscription/success.html.twig', [
+            'subscription' => $subscription,
+            'packaging' => $packaging,
+            'user' => $user,
+            'sessionData' => $sessionData,
+        ]);
     }
 }
