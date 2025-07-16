@@ -60,6 +60,7 @@ app:
     of: "of"
 
     contribution:
+        title: "Contribution Management"
         add_contribution: "Add Contribution"
         edit_contribution: "Edit Contribution"
         delete_contribution: "Delete Contribution"
@@ -672,7 +673,7 @@ app:
                 create: "An error occurred"
 
         tabs:
-            dashboard: "Dashboard"
+            dashboard: "Budget management"
             transactions: "Contributions"
         management:
             favorite: "Tracked Budget"

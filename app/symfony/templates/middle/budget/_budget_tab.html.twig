@@ -1,16 +1,10 @@
 {{ component('tab_component', {
 tabs: [
-    {
-        id: 'budget-management',
-        title: 'app.budget.tabs.dashboard'|trans,
-        icon: 'fas fa-chart-line',
-    },
+{id: 'budget', title: 'app.budget.tabs.dashboard'|trans, icon: 'fas fa-chart-line', redirectUrl:
+path('app_middle_budget_list')},
+{id: 'contributions', title: 'app.contribution.title'|trans, icon: 'fas fa-piggy-bank', redirectUrl:
+path('app_middle_contribution_list')},
 ],
-    activeTab: 'budget-management',
-    storageKey: 'budgetTabsNavigation',
+activeTab: 'budget',
+storageKey: 'budgetTabsNavigation',
 }) }}
-
-<a href="{{ path('app_middle_contribution_list') }}" class="btn btn-primary">
-    <i class="fas fa-plus"></i>
-    {{ 'app.contribution.add_contribution'|trans }}
-</a>

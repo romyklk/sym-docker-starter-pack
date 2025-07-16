@@ -1,46 +1,56 @@
+{% trans_default_domain 'contribution' %}
+
 {% extends 'base_app.html.twig' %}
 
-{% block title %}Liste des contributions{% endblock %}
+{% block title %}{{ 'contribution.title'|trans }}{% endblock %}
+
+{% block stylesheets %}
+{{ parent() }}
+<link rel="stylesheet" href="{{ asset('styles/contribution.css') }}">
+{% endblock %}
 
 {% block content %}
-    <div class="container mt-4">
-        <h1 class="mb-4">Liste des contributions</h1>
+<div class="contribution-container">
+    {{ include('middle/contribution/_contribution_tab.html.twig') }}
 
-        {{ form_start(form) }}
-        <div class="card mb-4">
-            <div class="card-header">Nouvelle contribution</div>
-            <div class="card-body">
-                {{ form_row(form.name) }}
-                {{ form_row(form.targetBalance) }}
-                {{ form_row(form.description) }}
-                {{ form_row(form.color) }}
+    <section class="contributions-section">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h1 class="contribution-title mb-1">Contributions existantes</h1>
+                <p class="contribution-subtitle text-muted">Gérez vos contributions financières en cours</p>
             </div>
-            <div class="card-footer text-end">
-                <button class="btn btn-success">Créer</button>
-            </div>
+
+            {{ component('add_button', {
+            url: path('app_middle_contribution_create'),
+            title: 'Nouvelle contribution',
+            }) }}
         </div>
-        {{ form_end(form) }}
 
-        <h2 class="mt-5">Contributions existantes</h2>
-        {% if contributions is empty %}
-            <p>Aucune contribution enregistrée.</p>
+        <!-- Système de filtres -->
+        {{ include('middle/contribution/_contributions_filters.html.twig') }}
+
+        {% if contributions.items|length == 0 %}
+        <div class="empty-state">
+            <div class="empty-state-icon">
+                <i class="fas fa-piggy-bank"></i>
+            </div>
+            <h3 class="empty-state-title">Aucune contribution trouvée</h3>
+            <p class="empty-state-text">
+                {% if filters.hasFilters %}
+                Aucune contribution ne correspond à vos critères de recherche.
+                {% else %}
+                Commencez par créer votre première contribution pour collecter des fonds.
+                {% endif %}
+            </p>
+        </div>
         {% else %}
-            <ul class="list-group">
-                {% for contribution in contributions %}
-                    <li class="list-group-item d-flex justify-content-between align-items-center">
-                        <div>
-                            <strong>{{ contribution.name }}</strong>
-                            <span class="badge bg-secondary ms-2">{{ contribution.balance|number_format(2, '.', ' ') }} €</span>
-                        </div>
-                        <div>
-                            <a href="{{ path('app_middle_contribution_show', {id: contribution.id}) }}" class="btn btn-sm btn-primary">Voir</a>
-                            <a href="{{ path('app_middle_contribution_detele_contribution', {id: contribution.id}) }}"
-                               class="btn btn-sm btn-danger"
-                               onclick="return confirm('Supprimer cette contribution ?');">Supprimer</a>
-                        </div>
-                    </li>
-                {% endfor %}
-            </ul>
+        {{ include('middle/contribution/_contributions_grid.html.twig') }}
+
+        <!-- Pagination -->
+        <div class="mt-4">
+            {{ knp_pagination_render(contributions, 'pagination/custom_pagination.html.twig') }}
+        </div>
         {% endif %}
-    </div>
+    </section>
+</div>
 {% endblock %}

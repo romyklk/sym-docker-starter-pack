@@ -1,0 +1,74 @@
+<div class="contributions-grid">
+    {% for contribution in contributions.items %}
+    <article class="contribution-card {% if contribution.isClosed %}contribution-card-closed{% endif %}">
+        <!-- Header avec statut -->
+        <header class="contribution-card-header" {% if contribution.color
+            %}style="background: linear-gradient(135deg, {{ contribution.color }}, {{ contribution.color }}dd);" {%
+            endif %}>
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="{{ contribution.status.badgeClass }}">{{ contribution.status.label }}</span>
+                {% if contribution.color %}
+                <div class="contribution-color-indicator" style="background-color: rgba(255,255,255,0.3);"></div>
+                {% endif %}
+            </div>
+        </header>
+
+        <!-- Corps de la carte -->
+        <div class="contribution-card-body">
+            <h3 class="contribution-name">{{ contribution.name }}</h3>
+
+            <div class="contribution-financial-info">
+                <div class="contribution-balance">
+                    <span class="balance-label">Collecté</span>
+                    <span class="balance-amount">{{ contribution.balance|number_format(2, ',', ' ') }} €</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <footer class="contribution-card-actions">
+            <a href="{{ path('app_middle_contribution_show', {id: contribution.id}) }}" class="btn-action btn-primary">
+                <i class="fas fa-eye"></i>
+                <span>Voir</span>
+            </a>
+
+            {% if contribution.isActive %}
+            {{ component('WarningAlertModal', {
+            title: 'Clôturer la contribution',
+            message: 'Êtes-vous sûr de vouloir clôturer cette contribution ?',
+            detailMessage: 'Une fois clôturée, cette contribution ne pourra plus recevoir de nouvelles transactions.',
+            confirmUrl: path('app_middle_contribution_close_contribution', {id: contribution.id}),
+            confirmButtonText: 'Oui, clôturer',
+            cancelButtonText: 'Annuler',
+            buttonText: '<i class="fas fa-lock"></i> <span>Clôturer</span>',
+            buttonClass: 'btn-action btn-warning',
+            }) }}
+            {% else %}
+            {{ component('WarningAlertModal', {
+            title: 'Réouvrir la contribution',
+            message: 'Êtes-vous sûr de vouloir réouvrir cette contribution ?',
+            detailMessage: 'Cette contribution pourra à nouveau recevoir de nouvelles transactions.',
+            confirmUrl: path('app_middle_contribution_reopen_contribution', {id: contribution.id}),
+            confirmButtonText: 'Oui, réouvrir',
+            cancelButtonText: 'Annuler',
+            buttonText: '<i class="fas fa-unlock"></i> <span>Réouvrir</span>',
+            buttonClass: 'btn-action btn-success',
+            }) }}
+            {% endif %}
+
+            {% if is_granted('ROLE_ADMIN') %}
+            {{ component('WarningAlertModal', {
+            title: 'Supprimer la contribution',
+            message: 'Attention ! Cette action est irréversible.',
+            detailMessage: 'Toutes les transactions liées à cette contribution seront également supprimées.',
+            confirmUrl: path('app_middle_contribution_detele_contribution', {id: contribution.id}),
+            confirmButtonText: 'Oui, supprimer',
+            cancelButtonText: 'Annuler',
+            buttonText: '<i class="fas fa-trash"></i> <span>Supprimer</span>',
+            buttonClass: 'btn-action btn-danger',
+            }) }}
+            {% endif %}
+        </footer>
+    </article>
+    {% endfor %}
+</div>

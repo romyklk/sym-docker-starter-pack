@@ -1,0 +1,70 @@
+{% trans_default_domain 'contribution' %}
+
+{% extends 'base_app.html.twig' %}
+
+{% block title %}Créer une contribution{% endblock %}
+
+{% block stylesheets %}
+{{ parent() }}
+<link rel="stylesheet" href="{{ asset('styles/contribution.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="contribution-container">
+    {{ include('middle/contribution/_contribution_tab.html.twig') }}
+
+    <main class="contribution-create-section">
+        <header class="d-flex justify-content-between align-items-center mb-4">
+            <div class="contribution-create-header">
+                <h1 class="contribution-title">Créer une nouvelle contribution</h1>
+                <p class="contribution-subtitle">Définissez les paramètres de votre nouvelle contribution</p>
+            </div>
+            <nav>
+                <a href="{{ path('app_middle_contribution_list') }}" class="btn-back">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Retour à la liste</span>
+                </a>
+            </nav>
+        </header>
+
+        {{ form_start(form, {attr: {class: 'contribution-create-form'}}) }}
+        <section class="contribution-card">
+            <header class="contribution-card-header">
+                <h3>
+                    <i class="fas fa-plus"></i>
+                    Informations de la contribution
+                </h3>
+            </header>
+            <div class="contribution-card-body">
+                <div class="row">
+                    <div class="col-md-5">
+                        {{ form_row(form.name) }}
+                    </div>
+                    <div class="col-md-5">
+                        {{ form_row(form.targetBalance) }}
+                    </div>
+                    <div class="col-md-2">
+                        {{ form_row(form.color) }}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12">
+                        {{ form_row(form.description) }}
+                    </div>
+                </div>
+            </div>
+            <footer class="contribution-card-footer">
+                <a href="{{ path('app_middle_contribution_list') }}" class="btn-cancel">
+                    <i class="fas fa-times"></i>
+                    <span>Annuler</span>
+                </a>
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-check"></i>
+                    <span>Créer la contribution</span>
+                </button>
+            </footer>
+        </section>
+        {{ form_end(form) }}
+    </main>
+</div>
+{% endblock %}
