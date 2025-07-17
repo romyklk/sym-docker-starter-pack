@@ -26,7 +26,7 @@ final class SubscriptionController extends AbstractController
     ) {
     }
 
-    #[Route('/process/subscription/{id}/create', name: 'app_process_subscription_create')]
+    #[Route('/process/subscription/{id}/create/{_locale}', name: 'app_process_subscription_create')]
     public function index(Packaging $packaging): Response
     {
         return $this->render('pricing/subscription/create.html.twig', [
@@ -36,7 +36,7 @@ final class SubscriptionController extends AbstractController
         ]);
     }
 
-    #[Route('/process/subscription/valide', name: 'app_process_subscription_valide', methods: ['POST', 'GET'])]
+    #[Route('/process/subscription/valide/{_locale}', name: 'app_process_subscription_valide', methods: ['POST', 'GET'])]
     public function create(Request $request): JsonResponse
     {
         try {
@@ -99,7 +99,7 @@ final class SubscriptionController extends AbstractController
         }
     }
 
-    #[Route('/process/subscription/cancel/{token}', name: 'app_process_subscription_cancel', methods: ['GET'])]
+    #[Route('/process/subscription/cancel/{token}/{_locale}', name: 'app_process_subscription_cancel', methods: ['GET'])]
     public function cancel(Request $request, string $token): Response
     {
         // Valider le token d'annulation
@@ -116,7 +116,7 @@ final class SubscriptionController extends AbstractController
         ]);
     }
 
-    #[Route('/process/subscription/success/{token}', name: 'app_process_subscription_success', methods: ['GET'])]
+    #[Route('/process/subscription/success/{token}/{_locale}', name: 'app_process_subscription_success', methods: ['GET'])]
     public function success(Request $request, string $token): Response
     {
         // Valider le token d'accès unique

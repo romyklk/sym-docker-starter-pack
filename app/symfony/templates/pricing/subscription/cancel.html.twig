@@ -1,8 +1,8 @@
-{% trans_default_domain 'pricing' %}
+{% trans_default_domain 'subscription' %}
 
 {% extends 'base.html.twig' %}
 
-{% block title %}ChurchManager - Abonnement annulé{% endblock %}
+{% block title %}{{ 'subscription.cancel_page_title'|trans }}{% endblock %}
 
 {% block stylesheets %}
 {{ parent() }}
@@ -18,19 +18,18 @@
     <div class="subscription-cancel__container">
         <div class="subscription-cancel__card">
             <div class="subscription-cancel__content">
-                <h1 class="subscription-cancel__title">Abonnement annulé</h1>
+                <h1 class="subscription-cancel__title">{{ 'subscription.cancel_title'|trans }}</h1>
                 <p class="subscription-cancel__description">
-                    L'abonnement pour <strong>{{ userEmail }}</strong> a été annulé.
-                    Vous pouvez revenir à nos tarifs pour choisir un autre abonnement.
+                    {{ 'subscription.cancel_description'|trans({'%email%': userEmail})|raw }}
                 </p>
             </div>
 
             <div class="subscription-cancel__actions">
                 <a href="{{ path('app_pricing') }}" class="subscription-cancel__btn subscription-cancel__btn--primary">
-                    Voir nos tarifs
+                    {{ 'subscription.cancel_view_pricing'|trans }}
                 </a>
                 <a href="{{ path('app_home') }}" class="subscription-cancel__btn subscription-cancel__btn--secondary">
-                    Retour à l'accueil
+                    {{ 'subscription.cancel_back_home'|trans }}
                 </a>
             </div>
         </div>
