@@ -26,12 +26,10 @@
             <div class="subscription__create-hero">
                 <div class="subscription__create-hero-badge">
                     <i class="fas fa-crown"></i>
-                    <span>Abonnement Premium</span>
+                    <span>{{ packaging.name }}</span>
                 </div>
 
                 <div class="subscription__create-hero-content">
-                    <h1 class="subscription__create-hero-title">{{ packaging.name }}</h1>
-
                     <div class="subscription__create-hero-pricing">
                         <div class="subscription__create-hero-price">
                             <span class="subscription__create-hero-amount">{{ packaging.price|format_currency('EUR')
@@ -105,12 +103,12 @@
                             </div>
                             <h3 class="subscription__create-section-title">Informations de paiement</h3>
                             <div class="subscription__create-security-badges">
-                                <img src="{{ asset('uploads/pricing/visa.svg') }}" alt="Visa" title="Visa acceptée">
-                                <img src="{{ asset('uploads/pricing/mastercard.svg') }}" alt="Mastercard"
+                                <img src="{{ asset('img/pricing/visa.svg') }}" alt="Visa" title="Visa acceptée">
+                                <img src="{{ asset('img/pricing/mastercard.svg') }}" alt="Mastercard"
                                     title="Mastercard acceptée">
-                                <img src="{{ asset('uploads/pricing/amex.svg') }}" alt="American Express"
+                                <img src="{{ asset('img/pricing/amex.svg') }}" alt="American Express"
                                     title="American Express acceptée">
-                                <img src="{{ asset('uploads/pricing/jcb.svg') }}" alt="JCB" title="JCB acceptée">
+                                <img src="{{ asset('img/pricing/jcb.svg') }}" alt="JCB" title="JCB acceptée">
                             </div>
                         </div>
 
