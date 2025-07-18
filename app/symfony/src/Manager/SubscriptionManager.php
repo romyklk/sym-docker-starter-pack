@@ -13,9 +13,11 @@ use App\Entity\User;
 use App\Enum\GenderEnum;
 use App\Enum\RoleEnum;
 use App\Enum\StateSubscriptionEnum;
+use App\Exception\Subscription\EmailAlreadyExistsException;
 use App\Message\NewAccountSubscriptionMessage;
 use App\Repository\SubscriptionRepository;
 use App\Service\StripeService;
+use App\Service\Subscription\EmailValidationService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
@@ -28,6 +30,7 @@ class SubscriptionManager
         private readonly SubscriptionRepository $subscriptionRepository,
         private readonly MessageBusInterface $messageBus,
         private readonly UserPasswordHasherInterface $userPasswordHasher,
+        private readonly EmailValidationService $emailValidationService,
     ) {
     }
 
@@ -38,10 +41,20 @@ class SubscriptionManager
      *
      * @return array{user: User|null}
      *
+     * @throws EmailAlreadyExistsException
      * @throws \Symfony\Component\Messenger\Exception\ExceptionInterface
      */
     public function createNewOrganizationByAccount(array $data): array
     {
+        $email = (string) $data['email'];
+
+        // Valider que l'email n'existe pas déjà (principe KISS)
+        $validationResult = $this->emailValidationService->validateEmailForSubscription($email);
+
+        if (!$validationResult['valid']) {
+            throw new EmailAlreadyExistsException($validationResult['user'], 'Un compte existe déjà avec cet email. Veuillez vous connecter pour souscrire à un abonnement.');
+        }
+
         $organizationName = (string) $data['organisation'];
         $organization = new Organization();
         $organization->setName($organizationName);
@@ -60,8 +73,8 @@ class SubscriptionManager
         $user->setGender(GenderEnum::MAN);
         $user->setEntite($entite);
         $user->setOrganization($organization);
-        $user->setUsername((string) $data['email']);
-        $user->setEmail((string) $data['email']);
+        $user->setUsername($email);
+        $user->setEmail($email);
         $user->setFirstName((string) $data['firstname']);
         $user->setLastName((string) $data['lastname']);
         $plainPassword = $this->generatePassword();

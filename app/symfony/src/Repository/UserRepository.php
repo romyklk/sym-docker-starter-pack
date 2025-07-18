@@ -27,6 +27,22 @@ class UserRepository extends ServiceEntityRepository
     }
 
     /**
+     * Trouve un utilisateur par son email.
+     */
+    public function findOneByEmail(string $email): ?User
+    {
+        return $this->findOneBy(['email' => $email]);
+    }
+
+    /**
+     * Vérifie si un email existe déjà en base de données.
+     */
+    public function emailExists(string $email): bool
+    {
+        return null !== $this->findOneByEmail($email);
+    }
+
+    /**
      * @param mixed      $entiteId ID
      * @param int|string $groupId  Group ID
      *

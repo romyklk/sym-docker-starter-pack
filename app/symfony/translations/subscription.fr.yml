@@ -44,6 +44,15 @@ subscription:
   payment_error_incorrect_cvc: "Le code de sécurité de votre carte est incorrect."
   payment_error_processing: "Erreur lors de la validation du paiement"
   payment_error_connection: "Problème de connexion. Vérifiez votre connexion internet et réessayez."
+  
+  # Messages d'erreur de validation
+  email_already_exists: "Veuillez vous connecter à votre compte pour souscrire à un abonnement ou changer de plan."
+  technical_error: "Une erreur technique est survenue. Veuillez réessayer."
+  
+  # Messages d'erreur de token
+  invalid_cancel_link: "Lien d'annulation invalide ou expiré."
+  invalid_confirmation_link: "Lien de confirmation invalide ou expiré."
+  subscription_not_found: "Abonnement introuvable."
   stripe_load_error_title: "Impossible de charger le module de paiement sécurisé"
   stripe_load_error_instructions: "Veuillez :"
   stripe_load_error_adblocker: "• Désactiver votre bloqueur de publicités"

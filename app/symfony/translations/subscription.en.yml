@@ -44,6 +44,15 @@ subscription:
   payment_error_incorrect_cvc: "Your card's security code is incorrect."
   payment_error_processing: "Error during payment validation"
   payment_error_connection: "Connection problem. Check your internet connection and try again."
+  
+  # Validation error messages
+  email_already_exists: "An account already exists with email %email% (%firstname% %lastname%). Please log in to your account to subscribe or change your plan."
+  technical_error: "A technical error occurred. Please try again."
+  
+  # Token error messages
+  invalid_cancel_link: "Invalid or expired cancellation link."
+  invalid_confirmation_link: "Invalid or expired confirmation link."
+  subscription_not_found: "Subscription not found."
   stripe_load_error_title: "Unable to load secure payment module"
   stripe_load_error_instructions: "Please:"
   stripe_load_error_adblocker: "• Disable your ad blocker"
