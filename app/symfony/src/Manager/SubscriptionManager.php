@@ -87,9 +87,35 @@ class SubscriptionManager
         ];
     }
 
-    public function generatePassword(int $length = 6): string
+    /*     public function generatePassword(int $length = 6): string
     {
         return bin2hex(random_bytes($length / 2));
+    } */
+
+    public function generatePassword(int $length = 12): string
+    {
+        $lowercase = 'abcdefghijklmnopqrstuvwxyz';
+        $uppercase = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        $numbers = '0123456789';
+        $special = '!@#$%^&*';
+
+        // Garantir au moins un caractère de chaque type
+        $password = [
+            $lowercase[random_int(0, strlen($lowercase) - 1)],
+            $uppercase[random_int(0, strlen($uppercase) - 1)],
+            $numbers[random_int(0, strlen($numbers) - 1)],
+            $special[random_int(0, strlen($special) - 1)],
+        ];
+
+        $allCharacters = $lowercase.$uppercase.$numbers.$special;
+
+        while (count($password) < $length) {
+            $password[] = $allCharacters[random_int(0, strlen($allCharacters) - 1)];
+        }
+
+        shuffle($password);
+
+        return implode('', $password);
     }
 
     /**
