@@ -178,6 +178,18 @@ app:
         success_full: "has been successfully completed."
         acount_actif: "Your account is now active. You will find your login information attached, including a temporary password."
         security_advice: "For security reasons, we strongly recommend changing this temporary password upon your first login, by going to your account settings."
+
+    admin_alert:
+        congratulations: "Congratulations!"
+        new_subscription_message: "A new person"
+        subscription_success: "has just subscribed to a plan for the organization"
+        subscription_details: "Subscription Details"
+        organization_name: "Organization Name"
+        user_email: "User Email"
+        subscription_date: "Subscription Date"
+        view_dashboard: "View Dashboard"
+        notification_info: "Information Notification"
+        follow_up_message: "This person can now fully use Church Manager. Feel free to contact them if you'd like to help them get started."
    
     email_invitation_worship:
         subject: "Special invitation"

@@ -14,6 +14,7 @@ use App\Enum\GenderEnum;
 use App\Enum\RoleEnum;
 use App\Enum\StateSubscriptionEnum;
 use App\Message\NewAccountSubscriptionMessage;
+use App\Message\NewSubscriptionAlertAdminMessage;
 use App\Repository\SubscriptionRepository;
 use App\Service\StripeService;
 use Doctrine\ORM\EntityManagerInterface;
@@ -113,6 +114,13 @@ class SubscriptionManager
 
         // Update the user with the subscription
         $this->createSubscriptionEntity($user, $packaging, $response['subscriptionId'], $response['invoiceUrl']);
+
+        // Send admin alert email for new subscription
+        $this->messageBus->dispatch(new NewSubscriptionAlertAdminMessage(
+            $user,
+            $user->getOrganization()->getName(),
+            new \DateTime()
+        ));
 
         return [
             'subscriptionId' => $response['subscriptionId'],

@@ -1,0 +1,100 @@
+{% extends 'emails/base_email.html.twig' %}
+
+{% block content %}
+
+<table width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family: Arial, sans-serif;">
+    <tr>
+        <td style="padding-bottom: 30px;">
+            <h3 style="color: #2d1771; font-family: Arial, sans-serif; margin: 0; font-size: 18px;">
+                {{ ('app.email_greeting.' ~ greeting())|trans }} Admin
+            </h3>
+        </td>
+    </tr>
+
+    <tr>
+        <td>
+            <p style="color: #2d1771cf; font-family: Arial, sans-serif; font-size: 15px; margin: 0; line-height: 1.7;">
+                🎉 {{ 'app.admin_alert.congratulations'|trans }}
+            </p>
+        </td>
+    </tr>
+
+    <tr>
+        <td style="padding-top: 10px;">
+            <p style="color: #2d1771cf; font-family: Arial, sans-serif; font-size: 15px; margin: 0; line-height: 1.7;">
+                {{ 'app.admin_alert.new_subscription_message'|trans }}
+                <b style="color:black;">{{ user.firstName }} {{ user.lastName }}</b>
+                {{ 'app.admin_alert.subscription_success'|trans }}
+                <b style="color:black;">{{ organizationName }}</b>.
+            </p>
+        </td>
+    </tr>
+
+    <tr>
+        <td>
+            <h4
+                style="color: #2d1771; font-family: Arial, sans-serif; margin: 0; font-size: 16px; margin-top: 14px; margin-bottom: 8px;">
+                {{ 'app.admin_alert.subscription_details'|trans }}
+            </h4>
+        </td>
+    </tr>
+
+    <tr>
+        <td style="background-color: rgb(188 186 192 / 12%); padding: 20px 5px; border-radius: 7px;">
+            <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                    <td style="color: #2d1771cf; font-family: Arial, sans-serif; font-size: 15px; padding-bottom: 5px;">
+                        <strong class="label">- {{ 'app.admin_alert.organization_name'|trans }} : </strong>
+                        {{ organizationName }}
+                    </td>
+                </tr>
+                <tr>
+                    <td style="color:#2d1771cf; font-family: Arial, sans-serif; font-size: 15px; padding-bottom: 5px;">
+                        <strong class="label">- {{ 'app.admin_alert.user_email'|trans }} :</strong>
+                        {{ user.email }}
+                    </td>
+                </tr>
+                <tr>
+                    <td style="color:#2d1771cf; font-family: Arial, sans-serif; font-size: 15px; padding-bottom: 5px;">
+                        <strong class="label">- {{ 'app.admin_alert.subscription_date'|trans }} :</strong>
+                        {{ subscriptionDate|date('d/m/Y H:i') }}
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+
+    <tr>
+        <td align="center" style="padding: 20px 0;">
+            <a href="https://churchmanager.fr/admin/dashboard"
+                style="display: inline-block; background-color: #4527a0; color: white; padding: 14px 26px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 15px; text-align: center;"
+                target="_blank" rel="noopener noreferrer">
+                {{ 'app.admin_alert.view_dashboard'|trans }}
+            </a>
+        </td>
+    </tr>
+
+    <tr>
+        <td style="padding: 20px 0;">
+            <h4
+                style="color: #2d1771; font-family: Arial, sans-serif; margin: 0; font-size: 16px; height: 10px; display: block;">
+                ℹ️ {{ 'app.admin_alert.notification_info'|trans }}
+            </h4>
+        </td>
+    </tr>
+
+    <tr>
+        <td>
+            <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                    <td
+                        style="color: #2d1771cf; font-family: Arial, sans-serif; font-size: 15px; padding-bottom: 10px;">
+                        {{ 'app.admin_alert.follow_up_message'|trans }}
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+
+{% endblock %}
