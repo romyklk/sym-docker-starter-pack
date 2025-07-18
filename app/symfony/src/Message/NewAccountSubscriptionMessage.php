@@ -7,7 +7,7 @@ use App\Entity\User;
 final class NewAccountSubscriptionMessage
 {
     public const string TEMPLATE_NEW_ACCOUNT_SUBSCRIPTION = 'emails/new_account_subscription.html.twig';
-
+    // public const string TEMPLATE_NEW_SUBS_ALERT_ADMIN = 'emails/new_alert_subscription.html.twig';
     private string $newPasswordNoHash;
     private User $user;
     private string $organizationName;

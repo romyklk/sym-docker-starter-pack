@@ -211,6 +211,18 @@ app:
         acount_actif: "Votre compte est dès à présent actif. Vous trouverez ci-joint vos informations de connexion, incluant un mot de passe temporaire."
         security_advice: "Par mesure de sécurité, nous vous recommandons fortement de modifier ce mot de passe temporaire dès votre première connexion, en vous rendant dans les paramètres de votre compte."
 
+    admin_alert:
+        congratulations: "Félicitations !"
+        new_subscription_message: "Une nouvelle personne"
+        subscription_success: "vient de souscrire un abonnement pour l'organisation"
+        subscription_details: "Détails de la souscription"
+        organization_name: "Nom de l'organisation"
+        user_email: "Email de l'utilisateur"
+        subscription_date: "Date de souscription"
+        view_dashboard: "Voir le tableau de bord"
+        notification_info: "Notification d'information"
+        follow_up_message: "Cette personne peut maintenant utiliser pleinement Church Manager. N'hésitez pas à la contacter si vous souhaitez l'accompagner dans ses premiers pas."
+
     email_invitation_worship:
         subject: "Invitation spéciale"
         church: "L’église"
@@ -877,6 +889,7 @@ app:
         error: "Vous devez accepter les conditions d'utilisation pour continuer"
         
     register:
+        login_link: "Se connecter"
         flash:
             error:
                 link_expired: "Le lien a expiré"
@@ -886,7 +899,6 @@ app:
         subtitle: "pour rejoindre notre communauté"
         submit: "S'inscrire"
         have_account: "Déjà membre ?"
-        login_link: "Se connecter"
         required_field: " Champ obligatoire"
         optional_field: "(optionnel)"
         form:
