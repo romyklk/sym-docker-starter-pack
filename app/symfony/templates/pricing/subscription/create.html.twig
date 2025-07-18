@@ -12,6 +12,8 @@
 {% endblock %}
 
 {% block body %}
+    {{ include('layouts/_flash_messages.html.twig') }}
+
 <div class="subscription-created">
     <!-- Hero Section -->
     {{ include('pricing/components/_pricing-hero.html.twig') }}

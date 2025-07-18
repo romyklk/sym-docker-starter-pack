@@ -6,6 +6,7 @@ namespace App\Controller\Home;
 
 use App\Entity\Packaging;
 use App\Entity\Subscription;
+use App\Exception\Subscription\EmailAlreadyExistsException;
 use App\Manager\PackagingManager;
 use App\Manager\SubscriptionManager;
 use App\Service\SubscriptionTokenService;
@@ -15,6 +16,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 final class SubscriptionController extends AbstractController
 {
@@ -23,6 +25,7 @@ final class SubscriptionController extends AbstractController
         private readonly PackagingManager $packagingManager,
         private readonly EntityManagerInterface $entityManager,
         private readonly SubscriptionTokenService $tokenService,
+        private readonly TranslatorInterface $translator,
     ) {
     }
 
@@ -37,7 +40,7 @@ final class SubscriptionController extends AbstractController
     }
 
     #[Route('/process/subscription/valide/{_locale}', name: 'app_process_subscription_valide', methods: ['POST', 'GET'])]
-    public function create(Request $request): JsonResponse
+    public function create(Request $request): JsonResponse|Response
     {
         try {
             $data = json_decode($request->getContent(), true);
@@ -88,13 +91,22 @@ final class SubscriptionController extends AbstractController
                 'success' => true,
                 'redirectUrl' => $this->generateUrl('app_process_subscription_success', ['token' => $successToken]),
             ]);
-        } catch (\Exception $e) {
-            // Log l'erreur pour le débogage
-            error_log('Subscription creation error: '.$e->getMessage());
+        } catch (EmailAlreadyExistsException $e) {
+            // Ajouter le message flash pour affichage via le système existant
+            $existingUser = $e->getExistingUser();
+            $this->addFlash('danger', $this->translator->trans('subscription.email_already_exists', [
+                '%email%' => $existingUser->getEmail(),
+            ], 'subscription'));
 
+            // Retourner une instruction pour recharger la page et afficher le flash message
             return new JsonResponse([
-                'error' => 'Une erreur technique est survenue. Veuillez réessayer.',
-                'debug' => $e->getMessage(), // À supprimer en production
+                'error' => 'email_exists',
+                'action' => 'reload_page',
+                'loginUrl' => $this->generateUrl('app_login'),
+            ], Response::HTTP_CONFLICT);
+        } catch (\Exception $e) {
+            return new JsonResponse([
+                'error' => $this->translator->trans('subscription.technical_error', [], 'subscription'),
             ], Response::HTTP_INTERNAL_SERVER_ERROR);
         }
     }
@@ -106,7 +118,7 @@ final class SubscriptionController extends AbstractController
         $tokenData = $this->tokenService->validateAndConsumeCancelToken($token);
 
         if (!$tokenData) {
-            $this->addFlash('error', 'Lien d\'annulation invalide ou expiré.');
+            $this->addFlash('error', $this->translator->trans('subscription.invalid_cancel_link', [], 'subscription'));
 
             return $this->redirectToRoute('app_home');
         }
@@ -123,7 +135,7 @@ final class SubscriptionController extends AbstractController
         $tokenData = $this->tokenService->validateAndConsumeSuccessToken($token);
 
         if (!$tokenData) {
-            $this->addFlash('error', 'Lien de confirmation invalide ou expiré.');
+            $this->addFlash('error', $this->translator->trans('subscription.invalid_confirmation_link', [], 'subscription'));
 
             return $this->redirectToRoute('app_home');
         }
@@ -133,7 +145,7 @@ final class SubscriptionController extends AbstractController
             ->find($tokenData['subscription_id']);
 
         if (!$subscription) {
-            $this->addFlash('error', 'Abonnement introuvable.');
+            $this->addFlash('error', $this->translator->trans('subscription.subscription_not_found', [], 'subscription'));
 
             return $this->redirectToRoute('app_home');
         }

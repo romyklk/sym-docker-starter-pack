@@ -242,6 +242,9 @@ export default class extends Controller {
 
             if (result.success && result.redirectUrl) {
                 window.location.href = result.redirectUrl
+            } else if (result.error === 'email_exists' && result.action === 'reload_page') {
+                // Recharger la page pour afficher le message flash
+                window.location.reload()
             } else {
                 throw new Error(result.error || this.translations.payment_error_processing)
             }
