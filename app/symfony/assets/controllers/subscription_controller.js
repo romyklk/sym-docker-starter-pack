@@ -5,12 +5,40 @@ export default class extends Controller {
     static values = {
         stripePublicKey: String,
         packagingId: String,
-        validationUrl: String
+        validationUrl: String,
+        locale: String
     }
 
     connect() {
+        // Récupérer la locale depuis l'attribut HTML ou par défaut 'fr'
+        this.localeValue = this.localeValue || document.documentElement.lang || 'fr'
+
+        // Charger les traductions pour JavaScript
+        this.loadTranslations()
+
         // Utiliser la méthode qui fonctionne : chargement direct
         this.initializeStripeDirectly()
+    }
+
+    loadTranslations() {
+        // Récupérer les traductions depuis les attributs data du DOM
+        this.translations = {
+            payment_module_loading: this.element.dataset.paymentModuleLoading || "Le module de paiement n'est pas encore chargé. Veuillez patienter ou recharger la page.",
+            payment_module_unavailable: this.element.dataset.paymentModuleUnavailable || "Module de paiement indisponible",
+            payment_error_generic: this.element.dataset.paymentErrorGeneric || "Une erreur est survenue. Veuillez réessayer.",
+            payment_error_declined: this.element.dataset.paymentErrorDeclined || "Votre carte a été refusée. Vérifiez les informations ou utilisez une autre carte.",
+            payment_error_incorrect_number: this.element.dataset.paymentErrorIncorrectNumber || "Le numéro de carte est incorrect.",
+            payment_error_incorrect_expiry: this.element.dataset.paymentErrorIncorrectExpiry || "La date d'expiration de votre carte est incorrecte.",
+            payment_error_incorrect_cvc: this.element.dataset.paymentErrorIncorrectCvc || "Le code de sécurité de votre carte est incorrect.",
+            payment_error_processing: this.element.dataset.paymentErrorProcessing || "Erreur lors de la validation du paiement",
+            payment_error_connection: this.element.dataset.paymentErrorConnection || "Problème de connexion. Vérifiez votre connexion internet et réessayez.",
+            stripe_load_error_title: this.element.dataset.stripeLoadErrorTitle || "Impossible de charger le module de paiement sécurisé",
+            stripe_load_error_instructions: this.element.dataset.stripeLoadErrorInstructions || "Veuillez :",
+            stripe_load_error_adblocker: this.element.dataset.stripeLoadErrorAdblocker || "• Désactiver votre bloqueur de publicités",
+            stripe_load_error_scripts: this.element.dataset.stripeLoadErrorScripts || "• Autoriser les scripts Stripe",
+            stripe_load_error_internet: this.element.dataset.stripeLoadErrorInternet || "• Vérifier votre connexion internet",
+            stripe_load_error_reload: this.element.dataset.stripeLoadErrorReload || "Recharger la page"
+        }
     }
 
     initializeStripeDirectly() {
@@ -25,16 +53,14 @@ export default class extends Controller {
             const script = document.createElement('script')
             script.src = 'https://js.stripe.com/v3/'
             script.onload = () => {
-                console.log('Stripe.js chargé avec succès')
                 this.setupStripe()
             }
             script.onerror = () => {
-                console.error('Erreur de chargement de Stripe.js')
+                console.error('Erreur')
                 this.handleStripeLoadError()
             }
             document.head.appendChild(script)
         } else {
-            // Le script existe déjà, attendre qu'il soit prêt
             this.waitForStripe()
         }
     }
@@ -56,20 +82,42 @@ export default class extends Controller {
 
     setupStripe() {
         try {
-            this.stripe = window.Stripe(this.stripePublicKeyValue)
-            this.elements = this.stripe.elements()
+            this.stripe = window.Stripe(this.stripePublicKeyValue, {
+                locale: this.localeValue // Configurer la locale pour Stripe
+            })
+            this.elements = this.stripe.elements({
+                locale: this.localeValue // Aussi pour les éléments
+            })
             this.setupCardElement()
             this.hideStripeLoading()
-            console.log('Stripe initialisé avec succès')
         } catch (error) {
-            console.error('Erreur d\'initialisation Stripe:', error)
+            console.error('Erreur d\'initialisation Stripe')
             this.handleStripeLoadError()
         }
     }
 
     setupCardElement() {
-        // Style simple comme dans votre script qui fonctionne
-        this.cardElement = this.elements.create('card')
+        // Configuration avec styles et placeholder localisés
+        const cardStyle = {
+            base: {
+                fontSize: '16px',
+                fontFamily: 'system-ui, -apple-system, sans-serif',
+                color: '#1f2937',
+                '::placeholder': {
+                    color: '#9ca3af'
+                }
+            },
+            invalid: {
+                color: '#ef4444',
+                iconColor: '#ef4444'
+            }
+        }
+
+        this.cardElement = this.elements.create('card', {
+            style: cardStyle,
+            hidePostalCode: true // Masquer le code postal si pas nécessaire
+        })
+
         this.cardElement.mount('#card-element')
         this.cardElement.on('change', this.handleCardChange.bind(this))
     }
@@ -108,13 +156,13 @@ export default class extends Controller {
             this.cardElementTarget.innerHTML = `
                 <div style="padding: 20px; text-align: center; color: #ef4444; border: 2px dashed #ef4444; border-radius: 8px;">
                     <i class="fas fa-exclamation-triangle"></i><br><br>
-                    <strong>Impossible de charger le module de paiement sécurisé</strong><br><br>
-                    Veuillez :<br>
-                    • Désactiver votre bloqueur de publicités<br>
-                    • Autoriser les scripts Stripe<br>
-                    • Vérifier votre connexion internet<br><br>
+                    <strong>${this.translations.stripe_load_error_title}</strong><br><br>
+                    ${this.translations.stripe_load_error_instructions}<br>
+                    ${this.translations.stripe_load_error_adblocker}<br>
+                    ${this.translations.stripe_load_error_scripts}<br>
+                    ${this.translations.stripe_load_error_internet}<br><br>
                     <button onclick="location.reload()" style="margin-top: 10px; padding: 8px 16px; background: #6366f1; color: white; border: none; border-radius: 4px; cursor: pointer;">
-                        Recharger la page
+                        ${this.translations.stripe_load_error_reload}
                     </button>
                 </div>
             `
@@ -125,7 +173,7 @@ export default class extends Controller {
             this.submitButtonTarget.style.opacity = '0.5'
         }
         if (this.hasSubmitTextTarget) {
-            this.submitTextTarget.textContent = 'Module de paiement indisponible'
+            this.submitTextTarget.textContent = this.translations.payment_module_unavailable
         }
     }
 
@@ -133,7 +181,7 @@ export default class extends Controller {
         event.preventDefault()
 
         if (!this.stripe || !this.cardElement) {
-            this.showError('Le module de paiement n\'est pas encore chargé. Veuillez patienter ou recharger la page.')
+            this.showError(this.translations.payment_module_loading)
             return
         }
 
@@ -165,8 +213,6 @@ export default class extends Controller {
                 throw new Error(error.message)
             }
 
-            console.log('Payment Method créé:', paymentMethod.id)
-
             // Envoyer directement au backend avec le Payment Method
             await this.processSubscription(paymentMethod, {
                 firstname,
@@ -195,32 +241,31 @@ export default class extends Controller {
             const result = await response.json()
 
             if (result.success && result.redirectUrl) {
-                // Utiliser l'URL de redirection retournée par l'API
                 window.location.href = result.redirectUrl
             } else {
-                throw new Error(result.error || 'Erreur lors de la validation du paiement')
+                throw new Error(result.error || this.translations.payment_error_processing)
             }
 
         } catch (error) {
             console.error('Erreur processSubscription:', error)
-            throw new Error('Problème de connexion. Vérifiez votre connexion internet et réessayez.')
+            throw new Error(this.translations.payment_error_connection)
         }
     }
 
     handlePaymentError(error) {
         console.error('Erreur de paiement:', error)
 
-        let errorMessage = error.message || 'Une erreur est survenue. Veuillez réessayer.'
+        let errorMessage = error.message || this.translations.payment_error_generic
 
-        // Messages d'erreur spécifiques
+        // Messages d'erreur spécifiques traduits
         if (errorMessage.includes('Your card was declined')) {
-            errorMessage = 'Votre carte a été refusée. Vérifiez les informations ou utilisez une autre carte.'
+            errorMessage = this.translations.payment_error_declined
         } else if (errorMessage.includes('Your card number is incorrect')) {
-            errorMessage = 'Le numéro de carte est incorrect.'
+            errorMessage = this.translations.payment_error_incorrect_number
         } else if (errorMessage.includes('Your card\'s expiration date is incorrect')) {
-            errorMessage = 'La date d\'expiration de votre carte est incorrecte.'
+            errorMessage = this.translations.payment_error_incorrect_expiry
         } else if (errorMessage.includes('Your card\'s security code is incorrect')) {
-            errorMessage = 'Le code de sécurité de votre carte est incorrect.'
+            errorMessage = this.translations.payment_error_incorrect_cvc
         }
 
         this.showError(errorMessage)

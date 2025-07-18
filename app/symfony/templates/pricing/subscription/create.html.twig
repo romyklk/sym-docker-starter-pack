@@ -1,8 +1,8 @@
-{% trans_default_domain 'pricing' %}
+{% trans_default_domain 'subscription' %}
 
 {% extends 'base.html.twig' %}
 
-{% block title %}ChurchManager - Abonnement{% endblock %}
+{% block title %}{{ 'subscription.page_title'|trans }}{% endblock %}
 
 {% block stylesheets %}
 {{ parent() }}
@@ -20,23 +20,38 @@
     <section class="subscription__create-section" data-controller="subscription"
         data-subscription-stripe-public-key-value="{{ stripePublicKey }}"
         data-subscription-packaging-id-value="{{ packaging.id }}"
-        data-subscription-validation-url-value="{{ path('app_process_subscription_valide') }}">
+        data-subscription-validation-url-value="{{ path('app_process_subscription_valide') }}"
+        data-subscription-locale-value="{{ app.request.locale }}"
+        data-payment-module-loading="{{ 'subscription.payment_module_loading'|trans }}"
+        data-payment-module-unavailable="{{ 'subscription.payment_module_unavailable'|trans }}"
+        data-payment-error-generic="{{ 'subscription.payment_error_generic'|trans }}"
+        data-payment-error-declined="{{ 'subscription.payment_error_declined'|trans }}"
+        data-payment-error-incorrect-number="{{ 'subscription.payment_error_incorrect_number'|trans }}"
+        data-payment-error-incorrect-expiry="{{ 'subscription.payment_error_incorrect_expiry'|trans }}"
+        data-payment-error-incorrect-cvc="{{ 'subscription.payment_error_incorrect_cvc'|trans }}"
+        data-payment-error-processing="{{ 'subscription.payment_error_processing'|trans }}"
+        data-payment-error-connection="{{ 'subscription.payment_error_connection'|trans }}"
+        data-stripe-load-error-title="{{ 'subscription.stripe_load_error_title'|trans }}"
+        data-stripe-load-error-instructions="{{ 'subscription.stripe_load_error_instructions'|trans }}"
+        data-stripe-load-error-adblocker="{{ 'subscription.stripe_load_error_adblocker'|trans }}"
+        data-stripe-load-error-scripts="{{ 'subscription.stripe_load_error_scripts'|trans }}"
+        data-stripe-load-error-internet="{{ 'subscription.stripe_load_error_internet'|trans }}"
+        data-stripe-load-error-reload="{{ 'subscription.stripe_load_error_reload'|trans }}">
         <div class="subscription__create-container">
             <!-- Header principal avec tarif -->
             <div class="subscription__create-hero">
                 <div class="subscription__create-hero-badge">
                     <i class="fas fa-crown"></i>
-                    <span>Abonnement Premium</span>
+                    <span>{{ packaging.name }}</span>
                 </div>
 
                 <div class="subscription__create-hero-content">
-                    <h1 class="subscription__create-hero-title">{{ packaging.name }}</h1>
-
                     <div class="subscription__create-hero-pricing">
                         <div class="subscription__create-hero-price">
                             <span class="subscription__create-hero-amount">{{ packaging.price|format_currency('EUR')
                                 }}</span>
-                            <span class="subscription__create-hero-period">/mois</span>
+                            <span class="subscription__create-hero-period">{{ packaging.isAnnual ?
+                                'subscription.period_year'|trans : 'subscription.period_month'|trans }}</span>
                         </div>
                     </div>
                 </div>
@@ -51,7 +66,8 @@
                             <div class="subscription__create-section-icon">
                                 <i class="fas fa-user"></i>
                             </div>
-                            <h3 class="subscription__create-section-title">Informations de contact</h3>
+                            <h3 class="subscription__create-section-title">{{ 'subscription.contact_info_title'|trans }}
+                            </h3>
                         </div>
 
                         <form id="subscription-form" class="subscription__create-form" data-subscription-target="form"
@@ -61,7 +77,8 @@
                                     <div class="subscription__create-input-wrapper">
                                         <input type="email" id="email" name="email"
                                             class="subscription__create-form-input" placeholder=" " required>
-                                        <label for="email" class="subscription__create-form-label">Adresse email</label>
+                                        <label for="email" class="subscription__create-form-label">{{
+                                            'subscription.form_email_label'|trans }}</label>
                                         <div class="subscription__create-input-border"></div>
                                     </div>
                                 </div>
@@ -70,7 +87,8 @@
                                     <div class="subscription__create-input-wrapper">
                                         <input type="text" id="firstname" name="firstname"
                                             class="subscription__create-form-input" placeholder=" " required>
-                                        <label for="firstname" class="subscription__create-form-label">Prénom</label>
+                                        <label for="firstname" class="subscription__create-form-label">{{
+                                            'subscription.form_firstname_label'|trans }}</label>
                                         <div class="subscription__create-input-border"></div>
                                     </div>
                                 </div>
@@ -79,7 +97,8 @@
                                     <div class="subscription__create-input-wrapper">
                                         <input type="text" id="lastname" name="lastname"
                                             class="subscription__create-form-input" placeholder=" " required>
-                                        <label for="lastname" class="subscription__create-form-label">Nom</label>
+                                        <label for="lastname" class="subscription__create-form-label">{{
+                                            'subscription.form_lastname_label'|trans }}</label>
                                         <div class="subscription__create-input-border"></div>
                                     </div>
                                 </div>
@@ -88,8 +107,8 @@
                                     <div class="subscription__create-input-wrapper">
                                         <input type="text" id="organisation" name="organisation"
                                             class="subscription__create-form-input" placeholder=" " required>
-                                        <label for="organisation" class="subscription__create-form-label">Nom de
-                                            l'organisation</label>
+                                        <label for="organisation" class="subscription__create-form-label">{{
+                                            'subscription.form_organisation_label'|trans }}</label>
                                         <div class="subscription__create-input-border"></div>
                                     </div>
                                 </div>
@@ -103,14 +122,17 @@
                             <div class="subscription__create-section-icon">
                                 <i class="fas fa-credit-card"></i>
                             </div>
-                            <h3 class="subscription__create-section-title">Informations de paiement</h3>
+                            <h3 class="subscription__create-section-title">{{ 'subscription.payment_info_title'|trans }}
+                            </h3>
                             <div class="subscription__create-security-badges">
-                                <img src="{{ asset('uploads/pricing/visa.svg') }}" alt="Visa" title="Visa acceptée">
-                                <img src="{{ asset('uploads/pricing/mastercard.svg') }}" alt="Mastercard"
-                                    title="Mastercard acceptée">
-                                <img src="{{ asset('uploads/pricing/amex.svg') }}" alt="American Express"
-                                    title="American Express acceptée">
-                                <img src="{{ asset('uploads/pricing/jcb.svg') }}" alt="JCB" title="JCB acceptée">
+                                <img src="{{ asset('img/pricing/visa.svg') }}" alt="Visa"
+                                    title="{{ 'subscription.visa_accepted'|trans }}">
+                                <img src="{{ asset('img/pricing/mastercard.svg') }}" alt="Mastercard"
+                                    title="{{ 'subscription.mastercard_accepted'|trans }}">
+                                <img src="{{ asset('img/pricing/amex.svg') }}" alt="American Express"
+                                    title="{{ 'subscription.amex_accepted'|trans }}">
+                                <img src="{{ asset('img/pricing/jcb.svg') }}" alt="JCB"
+                                    title="{{ 'subscription.jcb_accepted'|trans }}">
                             </div>
                         </div>
 
@@ -121,7 +143,8 @@
                                         data-subscription-target="cardElement">
                                         <!-- Stripe injecte ici -->
                                     </div>
-                                    <label class="subscription__create-card-label">Numéro de carte, MM/AA, CVC</label>
+                                    <label class="subscription__create-card-label">{{ 'subscription.card_label'|trans
+                                        }}</label>
                                 </div>
                                 <div id="card-errors" class="subscription__create-card-errors"
                                     data-subscription-target="cardErrors" role="alert"></div>
@@ -135,10 +158,11 @@
                             data-subscription-target="submitButton">
                             <div class="subscription__create-submit-content">
                                 <i class="fas fa-lock"></i>
-                                <span class="subscription__create-submit-text"
-                                    data-subscription-target="submitText">Confirmer l'abonnement</span>
+                                <span class="subscription__create-submit-text" data-subscription-target="submitText">{{
+                                    'subscription.submit_button_text'|trans }}</span>
                                 <span class="subscription__create-submit-amount">{{
-                                    packaging.price|format_currency('EUR') }}/mois</span>
+                                    packaging.price|format_currency('EUR') }}{{ packaging.isAnnual ?
+                                    'subscription.period_year'|trans : 'subscription.period_month'|trans }}</span>
                             </div>
                             <div class="subscription__create-submit-shimmer"></div>
                         </button>
@@ -146,7 +170,7 @@
                         <div class="subscription__create-submit-info">
                             <p>
                                 <i class="fas fa-info-circle"></i>
-                                Votre abonnement débutera immédiatement. Vous pouvez l'annuler à tout moment.
+                                {{ 'subscription.submit_info_text'|trans }}
                             </p>
                         </div>
 
@@ -154,7 +178,7 @@
                             data-subscription-target="loadingSpinner">
                             <div class="subscription__create-loading-content">
                                 <div class="subscription__create-loading-spinner"></div>
-                                <p class="subscription__create-loading-text">Traitement sécurisé en cours...</p>
+                                <p class="subscription__create-loading-text">{{ 'subscription.loading_text'|trans }}</p>
                             </div>
                         </div>
                     </div>
@@ -166,8 +190,8 @@
     <!-- Message de chargement Stripe -->
     <div id="stripe-loading" class="stripe-loading" data-subscription-target="stripeLoading">
         <i class="fas fa-circle-notch fa-spin"></i>
-        <p>Chargement du module de paiement sécurisé<span class="loading-dots">•</span></p>
-        <small>Si le chargement prend trop de temps, vérifiez votre connexion internet</small>
+        <p>{{ 'subscription.stripe_loading_text'|trans }}<span class="loading-dots">•</span></p>
+        <small>{{ 'subscription.stripe_loading_slow_text'|trans }}</small>
     </div>
 </div>
 {% endblock %}

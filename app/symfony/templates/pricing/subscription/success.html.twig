@@ -1,8 +1,8 @@
-{% trans_default_domain 'pricing' %}
+{% trans_default_domain 'subscription' %}
 
 {% extends 'base.html.twig' %}
 
-{% block title %}ChurchManager - Abonnement Confirmé{% endblock %}
+{% block title %}{{ 'subscription.success_page_title'|trans }}{% endblock %}
 
 {% block stylesheets %}
 {{ parent() }}
@@ -22,10 +22,9 @@
                 <i class="fas fa-crown"></i>
             </div>
             <div class="subscription-success__status">
-                <h1 class="subscription-success__title">Abonnement confirmé !</h1>
+                <h1 class="subscription-success__title">{{ 'subscription.success_title'|trans }}</h1>
                 <p class="subscription-success__subtitle">
-                    Merci de faire confiance à ChurchManager.
-                    Votre abonnement est maintenant actif.
+                    {{ 'subscription.success_subtitle'|trans }}
                 </p>
             </div>
         </div>
@@ -42,7 +41,8 @@
 
                     <span class="subscription-success__price">{{ price|number_format(2, ',', ' ')|replace({',00': ''})
                         }}€</span>
-                    <span class="subscription-success__period">/{{ isAnnual ? 'an' : 'mois' }}</span>
+                    <span class="subscription-success__period">/{{ isAnnual ? 'subscription.success_period_year'|trans :
+                        'subscription.success_period_month'|trans }}</span>
                 </div>
 
                 <div class="subscription-success__plan-info">
@@ -64,11 +64,11 @@
                     <a href="{{ path('app_login') }}"
                         class="subscription-success__btn subscription-success__btn--primary">
                         <i class="fas fa-rocket"></i>
-                        Commencer maintenant
+                        {{ 'subscription.success_start_now'|trans }}
                     </a>
                     <a href="{{ path('app_pricing') }}"
                         class="subscription-success__btn subscription-success__btn--secondary">
-                        Retour aux tarifs
+                        {{ 'subscription.success_back_to_pricing'|trans }}
                     </a>
                 </div>
             </div>
@@ -78,65 +78,77 @@
                 <div class="subscription-success__receipt-header">
                     <h3 class="subscription-success__receipt-title">
                         <i class="fas fa-receipt"></i>
-                        Détails du paiement
+                        {{ 'subscription.success_payment_details'|trans }}
                     </h3>
                 </div>
 
                 <div class="subscription-success__receipt-body">
                     {% set reference = 'SUB-' ~ subscription.id ~ '-' ~ subscription.createdAt|date('Ymd') %}
                     {% set currentDate = subscription.createdAt|date('d M Y H:i') %}
-                    {% set userName = user ? (user.firstName ~ ' ' ~ user.lastName) : 'Utilisateur' %}
-                    {% set userEmail = user ? user.email : 'Non défini' %}
+                    {% set userName = user ? (user.firstName ~ ' ' ~ user.lastName) :
+                    'subscription.success_default_user'|trans %}
+                    {% set userEmail = user ? user.email : 'subscription.success_default_email'|trans %}
 
                     <div class="subscription-success__receipt-row">
-                        <span class="subscription-success__receipt-label">Client</span>
+                        <span class="subscription-success__receipt-label">{{ 'subscription.success_client_label'|trans
+                            }}</span>
                         <span class="subscription-success__receipt-value">{{ userName }}</span>
                     </div>
 
                     <div class="subscription-success__receipt-row">
-                        <span class="subscription-success__receipt-label">Email</span>
+                        <span class="subscription-success__receipt-label">{{ 'subscription.success_email_label'|trans
+                            }}</span>
                         <span class="subscription-success__receipt-value">{{ userEmail }}</span>
                     </div>
 
                     <div class="subscription-success__receipt-row">
-                        <span class="subscription-success__receipt-label">Date</span>
+                        <span class="subscription-success__receipt-label">{{ 'subscription.success_date_label'|trans
+                            }}</span>
                         <span class="subscription-success__receipt-value">{{ currentDate }}</span>
                     </div>
 
                     <div class="subscription-success__receipt-row">
-                        <span class="subscription-success__receipt-label">Référence</span>
+                        <span class="subscription-success__receipt-label">{{
+                            'subscription.success_reference_label'|trans }}</span>
                         <span class="subscription-success__receipt-value">{{ reference }}</span>
                     </div>
 
                     <div class="subscription-success__receipt-row">
-                        <span class="subscription-success__receipt-label">Plan</span>
+                        <span class="subscription-success__receipt-label">{{ 'subscription.success_plan_label'|trans
+                            }}</span>
                         <span class="subscription-success__receipt-value">{{ packagingName }}</span>
                     </div>
 
                     <div class="subscription-success__receipt-row">
-                        <span class="subscription-success__receipt-label">Période</span>
-                        <span class="subscription-success__receipt-value">{{ isAnnual ? 'Annuel' : 'Mensuel' }}</span>
+                        <span class="subscription-success__receipt-label">{{ 'subscription.success_period_label'|trans
+                            }}</span>
+                        <span class="subscription-success__receipt-value">{{ isAnnual ?
+                            'subscription.success_period_annual'|trans : 'subscription.success_period_monthly'|trans
+                            }}</span>
                     </div>
 
                     <div class="subscription-success__receipt-row">
-                        <span class="subscription-success__receipt-label">Méthode</span>
+                        <span class="subscription-success__receipt-label">{{ 'subscription.success_method_label'|trans
+                            }}</span>
                         <span class="subscription-success__receipt-value">
                             <i class="fas fa-credit-card"></i>
-                            Carte bancaire
+                            {{ 'subscription.success_payment_method'|trans }}
                         </span>
                     </div>
 
                     <div class="subscription-success__receipt-row subscription-success__receipt-row--total">
-                        <span class="subscription-success__receipt-label">Total</span>
+                        <span class="subscription-success__receipt-label">{{ 'subscription.success_total_label'|trans
+                            }}</span>
                         <span class="subscription-success__receipt-value">{{ price|number_format(2, ',', '
                             ')|replace({',00': ''}) }}€</span>
                     </div>
 
                     <div class="subscription-success__receipt-row subscription-success__receipt-row--status">
-                        <span class="subscription-success__receipt-label">Statut</span>
+                        <span class="subscription-success__receipt-label">{{ 'subscription.success_status_label'|trans
+                            }}</span>
                         <span class="subscription-success__receipt-value subscription-success__receipt-value--success">
                             <i class="fas fa-check-circle"></i>
-                            Confirmé
+                            {{ 'subscription.success_status_confirmed'|trans }}
                         </span>
                     </div>
                 </div>
@@ -144,7 +156,8 @@
                 <div class="subscription-success__receipt-footer">
                     <div class="subscription-success__next-billing">
                         <i class="fas fa-info-circle"></i>
-                        <span>Prochain prélèvement : {{ subscription.endedAt|date('d M Y') }}</span>
+                        <span>{{ 'subscription.success_next_billing'|trans }} {{ subscription.endedAt|date('d M Y')
+                            }}</span>
                     </div>
                 </div>
             </div>
