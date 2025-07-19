@@ -338,6 +338,13 @@
            }
        }
 
+       @media (max-width:450px){
+            .dashboard__welcome-entity-badge {
+                display: flex;
+                flex-direction: column;
+            }
+       }
+
        /* Styles pour le composant de suivi des réservations */
        .dashboard__meeting-list {
            list-style: none;
@@ -3124,4 +3131,183 @@
        .fc-popover-header {
            background-color: #6c5ce7 !important;
            color: white !important;
+       }
+
+       @media (max-width:530px){
+        .fc-scrollgrid-sync-table{
+            font-size: 12px !important;
+            font-weight: bold !important;
+            }
+        .fc-daygrid-event{
+                padding: 2px 1px !important;
+                border-radius: 2px !important;
+            }
+            .fc-col-header-cell-cushion{
+                color: rgb(102, 16, 242);
+            }
+            .fc-col-header {
+                font-size: 12px !important;
+            }
+            .separator{
+                display: none !important;
+            }
+            .fc-toolbar-chunk{
+                width: 100%;
+                display: flex;
+                justify-content: space-between;
+            }
+            .fc-today-button{
+                margin-left: 0 !important;
+            }
+            .fc .fc-day-today .fc-daygrid-day-number{
+                width: 10px;
+                height: 19px;
+                font-size: 11px;
+            }
+       }
+
+       @media only screen and (max-width: 568px){
+            .all-filter-computer{
+                display: none !important;
+            }
+
+            .icon-filter{
+                display: flex !important;
+                padding: 10px 2px;
+            }
+             .icon-filter i{
+               margin-right: 5px;
+               cursor: pointer;
+               color: var(--primary);
+            }
+             .icon-filter p{
+               cursor: pointer;
+            }
+            .all-filter-mobile{
+                border-radius: var(--dashboard-border-radius);
+            }
+            .dashboard__filter-pills__mobile{
+                display: flex !important;
+                flex-direction: column;
+
+            }
+            .dashboard__filter-pills__mobile button{
+                border-radius: 0 !important;
+                border: none;
+                border-bottom: 1px solid var(--gray-light);
+            }
+            .trigger-filter{
+                display: flex !important;
+                font-weight: 14px;
+                width: 47%;
+                justify-content: right;
+            }
+            #filter-toggle:checked ~ .all-filter-mobile {
+            display: flex !important;
+            border-radius: var(--dashboard-border-radius);
+            }
+            #filter-toggle:checked ~ .overlay-close {
+            display: block;
+            }
+            #filter-toggle:checked ~ .all-filter-mobile {
+            z-index: 100;
+            position: relative;
+            }
+             .title-text {
+                font-size: 16px !important;
+                width: 90%;
+            }
+            .title-content{
+                width: 100%;
+            }
+            /**CSS responsive _activities **/
+              .activities-header {
+                padding: 1rem !important;
+                margin-bottom: 0px !important;
+            }
+              .filter-group-computer{
+                display: none !important;
+              }
+            .activities-title {
+                gap: 0 !important;  
+                flex-direction: column !important;
+                width: 100%;
+            }
+
+             .activities-filters {
+                padding: 0 !important;
+                flex-direction: column;
+            }
+              .filter-icon-container .icon-filter p {
+                cursor: pointer;
+                margin-right: 5px;
+            }
+             .filter-icon-container .icon-filter i {
+                cursor: pointer;
+                margin-right: 0;
+            }
+
+            .sort-buttons {
+                display: flex;
+                gap: 0;
+                flex-wrap: nowrap;
+                flex-direction: column;
+                width: 100% !important;
+                margin-right: 10rem;
+            }
+            .sort-btn{
+                border: none;
+                border-radius: 0;
+            }
+            .dashboard__welcome-entity-badge{
+                display: flex !important;
+                flex-direction: column !important;
+            }
+            .availability-list-title{
+                font-size: 17px!important;
+            }
+            .availability-list-title .icon{
+                width: 40px !important;
+                height: 40px !important;
+                font-size: 17px !important;
+            }
+
+        #filter-toggle-activities:checked ~ .filter-group-mobile {
+        display: flex !important;
+        flex-direction: column;
+        border-radius: var(--dashboard-border-radius);
+        }
+
+        .overlay-close {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 99;
+        }
+
+        #filter-toggle-activities:checked ~ .overlay-close {
+        display: block;
+        }
+
+        #filter-toggle-activities:checked ~ .filter-group-mobile {
+        position: relative;
+        z-index: 100;
+        }
+
+        .filter-group-mobile{
+            margin-top: 20px;
+        }
+       }
+
+       @media only screen and (max-width:530px){
+        .dashboard__meeting-popover{
+            width: 95% !important;
+            min-width: 95%;
+            max-width: 0;
+        }
+        .dashboard__meeting-popover-info{
+            display: flex!important;
+            flex-direction: column;
+        }
+
        }

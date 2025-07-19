@@ -495,6 +495,13 @@
         display: none;
     }
 }
+@media (max-width: 568px){
+      .department__card {
+    padding: 3px;
+    border-radius: var(--radius);
+    margin: 0 (important);
+  }
+}
 
 /* Très petits écrans */
 @media (max-width: 400px) {

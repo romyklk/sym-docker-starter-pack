@@ -1,8 +1,33 @@
 {% trans_default_domain 'meeting' %}
-<div class="dashboard__meetings-container">
+<div class="dashboard__meetings-container ">
     <div class="dashboard__meetings-header">
-        <div class="d-flex justify-content-between align-items-center flex-wrap mb-3">
+            <!--Filter for computer -->
+        <div class="d-flex justify-content-between align-items-center flex-wrap mb-3 all-filter-computer">
             <div class="dashboard__filter-pills" data-controller="filter-tabs">
+                <button class="dashboard__filter-pill active" data-filter="all" data-action="filter-tabs#filter">
+                    {{ 'app.availability.meeting_content.button.all'|trans }}</button>
+                <button class="dashboard__filter-pill" data-filter="pending" data-action="filter-tabs#filter">
+                    {{ 'app.availability.meeting_content.button.pending'|trans }}</button>
+                <button class="dashboard__filter-pill" data-filter="confirmed" data-action="filter-tabs#filter">
+                    {{ 'app.availability.meeting_content.button.confirmed'|trans }}</button>
+                <button class="dashboard__filter-pill" data-filter="archived" data-action="filter-tabs#filter">
+                    {{ 'app.availability.meeting_content.button.archived'|trans }}</button>
+                <button class="dashboard__filter-pill" data-filter="canceled" data-action="filter-tabs#filter">
+                    {{ 'app.availability.meeting_content.button.canceled'|trans }}</button>
+            </div>
+        </div>
+             <!--Filter for mobile -->
+             <input type="checkbox" id="filter-toggle" hidden>
+              <div class="justify-content-left align-items-center icon-filter">
+                <label for="filter-toggle" class="trigger-filter d-none">
+                    <i class="fa-solid fa-filter"></i>
+                    <p>{{ 'app.availability.filter.sort_by'|trans }}</p>
+                </label>
+            </div>
+            <label for="filter-toggle" class="overlay-close"></label>
+              <!--Filter button for mobile -->
+        <div class="d-none justify-content-between align-items-center flex-wrap mb-3 all-filter-mobile">
+            <div class="dashboard__filter-pills dashboard__filter-pills__mobile" data-controller="filter-tabs">
                 <button class="dashboard__filter-pill active" data-filter="all" data-action="filter-tabs#filter">
                     {{ 'app.availability.meeting_content.button.all'|trans }}</button>
                 <button class="dashboard__filter-pill" data-filter="pending" data-action="filter-tabs#filter">

@@ -97,6 +97,7 @@ app:
       most_recent: "Most recent"
       croissant: "Capacity | Ascending order"
       decreasing: "Capacity | Descending order"
+      sort_by: "Filter"
 
     form_add: 
       label: 
