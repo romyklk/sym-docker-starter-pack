@@ -655,6 +655,19 @@ pre code {
   .container {
     max-width: 540px;
   }
+
+}
+
+@media (max-width: 568px){
+  .container,
+  .container-fluid,
+  .container-xl,
+  .container-lg,
+  .container-md,
+  .container-sm {
+  padding-right: 5px !important;
+  padding-left: 5px  !important;
+}
 }
 
 @media (min-width: 768px) {
@@ -9400,6 +9413,12 @@ button.bg-smoke:focus {
 .mx-2 {
   margin-right: 0.625rem !important;
 }
+@media (max-width: 568px){
+  .mr-2,
+  .mx-2 {
+  display: flex!important;
+  }
+}
 
 .mb-2,
 .my-2 {
@@ -13845,7 +13864,6 @@ button {
   padding-right: 1rem;
   width: 100%;
 }
-
 @media (min-width: 992px) {
   .content {
     margin-right: auto;
@@ -13861,6 +13879,12 @@ button {
     padding-top: 2.5rem;
     padding-bottom: 0.625rem;
   }
+}
+@media (max-width:568px){
+  .content {
+  padding-left: 0;
+  padding-right: 0;
+}
 }
 
 /* ===== BUTTONS ===== */
@@ -15028,8 +15052,10 @@ code {
 }
 
 .navbar .navbar-right .navbar-nav .user-menu .user-image {
-  width: 40px;
+  width: 35px;
+  height: 35px;
   border-radius: 0.25rem;
+  object-fit: cover;
 }
 
 .navbar .navbar-right .navbar-nav .user-menu .dropdown-link-item {
@@ -15110,6 +15136,7 @@ code {
   font-size: 1.25rem;
   transform: rotate(0);
   transition: transform 0.3s ease-in-out;
+  display: none;
 }
 
 @media (min-width: 768px) {

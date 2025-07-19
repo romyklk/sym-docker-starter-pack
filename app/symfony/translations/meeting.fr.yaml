@@ -98,6 +98,7 @@ app:
       most_recent: "Les plus récentes"
       croissant: "Capacité | Ordre croissant"
       decreasing: "Capacité | Ordre décroissant"
+      sort_by: "Trier par"
     
     form_add: 
       label: 

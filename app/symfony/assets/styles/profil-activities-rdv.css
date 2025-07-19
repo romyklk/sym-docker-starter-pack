@@ -506,11 +506,8 @@
         .activities-header {
             padding: 1.5rem 1rem 1rem;
         }
-
-
-
         .activities-title {
-            flex-direction: column;
+            flex-direction: row;
             gap: 1rem;
             align-items: flex-start;
         }
