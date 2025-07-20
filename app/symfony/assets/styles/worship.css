@@ -2706,3 +2706,15 @@ textarea.form-control {
 .worship-popover__details-toggle i {
     transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1);
 }
+@media(max-width:1030px){
+    .new-worship-header{
+        display: flex;
+        flex-direction: row !important;
+    }
+    .header-content-right{
+        text-align: right;
+    }
+    .btn-worship-secondary{
+        text-align: right !important;
+    }
+}

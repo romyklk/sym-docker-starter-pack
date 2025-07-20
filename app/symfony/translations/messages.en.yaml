@@ -338,11 +338,12 @@ app:
         new:
             title: "Invite"
             header: "Invitation"
-            subtitle: "Share this spiritual moment with your loved ones"
+            subtitle: "Share this unique moment with your loved ones"
             worship_default: "Worship"
             guest_info_title: "Guest Information"
             guest_info_subtitle: "All fields marked with * are required"
             send_button: "Send Invitation"
+            auto_invitation_email: "An invitation will be sent to them automatically by email"
       
         worship:
             start_date: "Date and Time"
