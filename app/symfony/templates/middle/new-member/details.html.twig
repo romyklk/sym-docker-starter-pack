@@ -121,17 +121,17 @@
 
         <div class="newMember__details-actions">
             <a href="{{ path('app_middle_new-member_list', {id: newMember.worship.id}) }}"
-                class="newMember__details-btn newMember__details-btn--secondary">
+                class="newMember__details-btn newMember__details-btn--secondary newMember-actions-btn">
                 <i class="fa fa-arrow-left"></i>
                 {{ 'app.new_members.details.back_to_list'|trans }}
             </a>
             <a href="{{ path('app_middle_new-member_edit', {id: newMember.id}) }}"
-                class="newMember__details-btn newMember__details-btn--primary">
+                class="newMember__details-btn newMember__details-btn--primary newMember-actions-btn">
                 <i class="fa fa-edit"></i>
                 {{ 'app.new_members.details.edit'|trans }}
             </a>
             <button popovertarget="delete-confirm-{{ newMember.id }}" popovertargetaction="show"
-                class="newMember__details-btn newMember__details-btn--danger">
+                class="newMember__details-btn newMember__details-btn--danger newMember-actions-btn">
                 <i class="fa fa-trash"></i>
                 {{ 'app.new_members.details.delete'|trans }}
             </button>
