@@ -1,13 +1,16 @@
 worship:
   # General actions
   duplicate:
-    title: "Duplicate Worship"
-    subtitle: "Create new worship services based on this worship"
-    button: "Duplicate"
+    title: "Duplicate a service"
+    subtitle: "Create new services based on this one"
+    button: "Duplicate this service"
+    my_worship: "All my services"
+    add_worship: "Add a service"
     cancel: "Cancel"
-    submit: "Duplicate Worship Services"
+    submit: "Duplicate services"
     back_to_list: "Back to list"
-    reference_model: "Reference Model"
+    reference_model: "Reference template"
+
     
   # Original information
   original:

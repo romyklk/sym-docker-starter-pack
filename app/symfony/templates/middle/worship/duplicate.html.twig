@@ -14,10 +14,10 @@
 <!-- Tab Navigation -->
 {{ component('tab_component', {
 tabs: [
-{id: 'list', title: 'app.worship.tab_component.title'|trans({}, 'meeting'), icon: 'fa-solid fa-list-ol',
+{id: 'list', title: 'worship.duplicate.my_worship'|trans, icon: 'fa-solid fa-list-ol',
 redirectUrl:
 path('app_middle_worship_index')},
-{id: 'add', title: 'app.worship.tab_component.title_add'|trans({}, 'meeting'), icon: 'fa-solid fa-plus',
+{id: 'add', title: 'worship.duplicate.add_worship'|trans, icon: 'fa-solid fa-plus',
 redirectUrl:
 path('app_middle_worship_new')},
 {id: 'duplicate', title: 'worship.duplicate.button'|trans, icon: 'fa-solid fa-copy', redirectUrl:
@@ -203,13 +203,13 @@ storageKey: 'worshipTabsNavigation',
                             <button type="button" class="worship__duplicate-nav-btn"
                                 data-action="click->worship-duplicate#prevMonth">
                                 <i class="fas fa-chevron-left"></i>
-                                {{ 'worship.calendar.previous'|trans }}
+                                <p>{{ 'worship.calendar.previous'|trans }}</p>
                             </button>
                             <span class="worship__duplicate-current-month"
                                 data-worship-duplicate-target="currentMonth"></span>
                             <button type="button" class="worship__duplicate-nav-btn"
                                 data-action="click->worship-duplicate#nextMonth">
-                                {{ 'worship.calendar.next'|trans }}
+                                <p>{{ 'worship.calendar.next'|trans }}</p>
                                 <i class="fas fa-chevron-right"></i>
                             </button>
                         </div>
