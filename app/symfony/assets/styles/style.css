@@ -13856,7 +13856,11 @@ button {
   flex-direction: column;
   width: 100%;
 }
-
+@media (max-width:568px){
+    .content-wrapper {
+      padding: 0 10px;
+  }
+}
 /* Content */
 .content {
   padding-top: 1rem;
