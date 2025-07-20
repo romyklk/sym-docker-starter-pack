@@ -2665,9 +2665,9 @@ textarea.form-control {
 
 .form-check-input {
   position: absolute;
-  margin-top: 0.3rem;
   margin-left: -1.25rem;
 }
+
 
 .form-check-input[disabled]~.form-check-label,
 .form-check-input:disabled~.form-check-label {
@@ -13871,7 +13871,11 @@ button {
   flex-direction: column;
   width: 100%;
 }
-
+@media (max-width:568px){
+    .content-wrapper {
+      padding: 0 10px;
+  }
+}
 /* Content */
 .content {
   padding-top: 1rem;

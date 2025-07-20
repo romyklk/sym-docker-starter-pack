@@ -62,7 +62,7 @@
                 <i class="fa fa-user-check"></i>
                 {{ 'app.worship.index.my_worships'|trans }}
             </a>
-            <div class="worship__search ml-auto">
+            <div class="worship__search ml-auto ">
                 <form method="get" action="{{ path('app_middle_worship_index') }}" class="worship__search-form">
                     <div class="input-group">
                         <input type="text" name="search" class="form-control form-control-sm" placeholder="{{ 'app.worship.index.search'|trans }}" value="{{ app.request.query.get('search') }}">
@@ -74,6 +74,75 @@
                     </div>
                 </form>
             </div>
+
+        </div>
+
+             <!-- Container All filter Mobile -->
+        <div class="worship-filter-container-wrapper-">
+
+            <input type="checkbox" id="worship-btn-sort-mobile" hidden>
+            <div class="worship-sort-container-mobile">
+                <label class="worship-btn-filter" for="worship-btn-sort-mobile">
+                    <i class="fa-solid fa-filter "></i>
+                    {{ 'app.worship.index.filter-title'|trans }}
+                </label>
+            </div>
+
+            <div class="all-filter-mobile-container d-none">
+                <div class="all-filter-header">
+                    <span> {{ 'app.worship.index.sort-by-date'|trans }}</span>
+                    <span> {{ 'app.worship.index.sort-by-status'|trans }}</span>
+
+                </div>
+
+                    <!-- Filter Left -->
+                <div class="filter-option-container d-flex w-100 h-auto">
+                    <div class="d-flex h-100 w-50 flex-column justify-content-start align-items-start group-left group-left">
+                        <a href="{{ path('app_middle_worship_index', app.request.query.all|merge({sort: 'w.startDate', direction: 'asc'})) }}" class="worship__filter-mobile {{ app.request.query.get('sort') == 'w.startDate' and app.request.query.get('direction') == 'asc' ? 'active' : '' }}">
+                            <i class="fa fa-calendar"></i>
+                            {{ 'app.worship.index.date_asc'|trans }}
+                        </a>
+                        <a href="{{ path('app_middle_worship_index', app.request.query.all|merge({sort: 'w.startDate', direction: 'desc'})) }}" class="worship__filter-mobile {{ app.request.query.get('sort') == 'w.startDate' and app.request.query.get('direction') == 'desc' ? 'active' : '' }}">
+                            <i class="fa fa-calendar"></i>
+                            {{ 'app.worship.index.date_desc'|trans }}
+                        </a>
+                        <a href="{{ path('app_middle_worship_index', app.request.query.all|merge({sort: 'w.createdAt', direction: 'desc'})) }}" class="worship__filter-mobile {{ (app.request.query.get('sort') == 'w.createdAt' or app.request.query.get('sort') == null) and app.request.query.get('direction') == 'desc' ? 'active' : '' }}">
+                            <i class="fa fa-clock"></i>
+                            {{ 'app.worship.index.recent'|trans }}
+                        </a>
+                        <a href="{{ path('app_middle_worship_index', {myWorships: '1'}) }}" class="worship__filter-mobile {{ app.request.query.has('myWorships') ? 'worship__filter--active' : '' }}">
+                            <i class="fa fa-user-check"></i>
+                            {{ 'app.worship.index.my_worships'|trans }}
+                        </a>
+                    </div>
+
+                    <!-- Filter option Right-->
+                    <div class="d-flex h-100 w-50 flex-column justify-content-start align-items-end group-right">
+
+                        <a href="{{ path('app_middle_worship_index') }}" class="worship__filter {{ not (app.request.query.has('upcoming') or app.request.query.has('ongoing') or app.request.query.has('past') or app.request.query.has('thisMonth') or app.request.query.has('myWorships')) ? 'worship__filter--active' : '' }}">
+                            {{ 'app.worship.index.all'|trans }}
+                            <i class="fa fa-list"></i>
+                        </a>
+                        <a href="{{ path('app_middle_worship_index', {ongoing: '1'}) }}" class="worship__filter-mobile {{ app.request.query.has('ongoing') ? 'worship__filter--active' : '' }}">
+                            {{ 'app.worship.index.ongoing'|trans }}
+                            <i class="fa fa-play-circle"></i>
+                        </a>
+                        <a href="{{ path('app_middle_worship_index', {upcoming: '1'}) }}" class="worship__filter-mobile {{ app.request.query.has('upcoming') ? 'worship__filter--active' : '' }}">
+                            {{ 'app.worship.index.upcoming'|trans }}
+                            <i class="fa fa-calendar-alt"></i>
+                        </a>
+                        <a href="{{ path('app_middle_worship_index', {past: '1'}) }}" class="worship__filter-mobile {{ app.request.query.has('past') ? 'worship__filter--active' : '' }}">
+                            {{ 'app.worship.index.past'|trans }}
+                            <i class="fa fa-history"></i>
+                        </a>
+                        <a href="{{ path('app_middle_worship_index', {thisMonth: '1'}) }}" class="worship__filter-mobile {{ app.request.query.has('thisMonth') ? 'worship__filter--active' : '' }}">
+                            {{ 'app.worship.index.this_month'|trans }}
+                            <i class="fa fa-calendar-check"></i>
+                        </a>
+                    </div>
+
+                </div>
+
         </div>
 
         <div class="worship__grid">

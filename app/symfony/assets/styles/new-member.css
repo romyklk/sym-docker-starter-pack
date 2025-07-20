@@ -222,10 +222,9 @@
 
 .newMember-table__content {
     width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
     margin: 0;
-    table-layout: fixed;
+    padding: 0 10px;
+    display: block;
 }
 
 /* En-tête du tableau */
@@ -537,9 +536,43 @@
     }
 
     /* On cache toutes les colonnes par défaut */
-    .newMember-table__content th,
-    .newMember-table__content td {
+    .newMember-table__content thead tr th:nth-child(1),
+    .newMember-table__content thead tr th:nth-child(4),
+    .newMember-table__content tbody tr td:nth-child(1),
+    .newMember-table__content tbody tr td:nth-child(4) {
         display: none;
+    }
+    .newMember-table__content thead{
+        display: block;
+    }
+    .newMember-table__content thead tr{ 
+        display: flex;
+        width: 100%;
+    }
+    .newMember-table__content thead tr th:nth-child(2){ 
+        width: 70%;
+    }
+    .newMember-table__content thead tr th:nth-child(3){ 
+        width: 30%;
+        text-align: right;
+    }
+    .newMember-table__content tbody{ 
+        width: 100%;
+        display: block;
+    }
+    .newMember-table__content tbody tr{ 
+        width: 100%;
+        display: flex;
+    }
+    .newMember-table__content tbody tr td:nth-child(2){ 
+        width: 70%;
+    }
+    .newMember-table__content tbody tr td:nth-child(3){ 
+        width: 30%;
+        text-align: right;
+    }
+    .newMember__initial{
+        border-radius: 4px;
     }
 
     /* On affiche seulement les colonnes nom et actions */
@@ -1409,5 +1442,64 @@
     .newMember__form-textarea {
         font-size: 0.9rem;
         padding: 0.6rem 0.75rem;
+    }
+    .newMember__empty p:last-child {
+        display: none;
+}
+    .newMember-table__title {
+        display: flex;
+        width: 100% !important;
+        font-size: 15px;
+    }
+    .newMember__count {
+        margin-left: auto;
+    }
+
+    .content{
+        padding: 0 10px;
+    
+    }
+    .newMember__details-initial{
+        font-weight: bold;
+        color: white;
+    }
+    .newMember-actions-btn{
+        height: 46px;
+        width: 119px;
+        font-size: 16px;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+    }
+    .newMember__details-actions {
+        display: flex !important;
+        justify-content: center !important;
+    }
+
+}
+
+
+
+@media (max-width:410px){
+      .newMember-actions-btn {
+            height: 40px;
+            width: 99px;
+            font-size: 11px;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            font-weight: bold;
+  }
+}
+
+@media (max-width:348px){
+    .newMember-table__title i {
+    width: 25px;
+    height: 25px;
+    border-radius: 4px;
+    font-size: 11px;
+    }
+    .newMember-table__title {
+    font-size: 11px;
     }
 }
