@@ -1162,6 +1162,10 @@
         transform: translateY(30px);
         border: 1px solid rgba(255, 255, 255, 0.2);
     }
+    .invite__visual-worship i, 
+    .invite__visual-worship-item i{
+        margin-right: 5px;
+    }
 
     .invite__visual-worship-title {
         font-size: 1.25rem;
@@ -1181,9 +1185,8 @@
     }
 
     .invite__visual-worship-info {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 1rem;
+        display: flex;
+        flex-direction: column;
     }
 
     .invite__visual-worship-item {
@@ -1303,7 +1306,7 @@
         align-items: center;
         justify-content: center;
         padding: 2rem 1rem;
-        margin: -1.5rem;
+        margin-left: 0.1rem;
         overflow-x: hidden;
     }
 

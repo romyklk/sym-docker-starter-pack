@@ -374,11 +374,13 @@ app:
         new:
             title: "Inviter"
             header: "Invitation"
-            subtitle: "Partagez ce moment spirituel avec vos proches"
+            subtitle: "Partagez ce moment unique avec vos proches"
             worship_default: "Culte"
             guest_info_title: "Informations sur l'invité"
             guest_info_subtitle: "Tous les champs marqués d'un * sont obligatoires"
             send_button: "Envoyer l'invitation"
+            auto_invitation_email: "Une invitation leur sera envoyée automatiquement par e-mail"
+
       
         worship:
             start_date: "Date et heure"

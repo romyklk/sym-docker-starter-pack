@@ -2729,6 +2729,19 @@ textarea.form-control {
     transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1);
 }
 
+@media(max-width:1030px){
+    .new-worship-header{
+        display: flex;
+        flex-direction: row !important;
+    }
+    .header-content-right{
+        text-align: right;
+    }
+    .btn-worship-secondary{
+        text-align: right !important;
+    }
+}
+
 /** CSS Mobile */
 
     .worship-sort-container-mobile, 
@@ -2893,7 +2906,4 @@ margin-right: 5px;
   }
 
 }
-
-
-
 
