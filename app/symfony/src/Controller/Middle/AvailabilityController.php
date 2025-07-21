@@ -55,6 +55,7 @@ final class AvailabilityController extends AbstractController
     }
 
     #[Route('/', name: 'index', methods: ['GET'])]
+    #[IsGranted('AVAILABILITY_ADMIN_VIEW')]
     public function index(
         Request $request,
         AccessVoter $accessVoter,
@@ -112,6 +113,7 @@ final class AvailabilityController extends AbstractController
     }
 
     #[Route('/new', name: 'new', methods: ['GET', 'POST'])]
+    #[IsGranted('AVAILABILITY_ADMIN_VIEW')]
     public function new(Request $request, AccessVoter $accessVoter): Response
     {
         $currentUser = $this->getUser();
@@ -149,6 +151,7 @@ final class AvailabilityController extends AbstractController
     }
 
     #[Route('/{id}', name: 'show', methods: ['GET'])]
+    #[IsGranted('AVAILABILITY_ADMIN_VIEW')]
     public function show(Request $request, Availability $availability, AccessVoter $accessVoter): Response
     {
         $currentUser = $this->getUser();
@@ -167,6 +170,7 @@ final class AvailabilityController extends AbstractController
     }
 
     #[Route('/{id}/edit', name: 'edit', methods: ['GET', 'POST'])]
+    #[IsGranted('AVAILABILITY_ADMIN_VIEW')]
     public function edit(Request $request, Availability $availability, AccessVoter $accessVoter): Response
     {
         $currentUser = $this->getUser();
@@ -200,6 +204,7 @@ final class AvailabilityController extends AbstractController
     }
 
     #[Route('/{id}/delete', name: 'delete', methods: ['POST'])]
+    #[IsGranted('AVAILABILITY_ADMIN_VIEW')]
     public function delete(Request $request, Availability $availability, AccessVoter $accessVoter): Response
     {
         $currentUser = $this->getUser();
@@ -219,6 +224,7 @@ final class AvailabilityController extends AbstractController
     }
 
     #[Route('/meeting/{id}/availabilities', name: 'by_meeting', methods: ['GET'])]
+    #[IsGranted('AVAILABILITY_ADMIN_VIEW')]
     public function getByMeeting(Request $request, Meeting $meeting, AccessVoter $accessVoter): Response
     {
         $currentUser = $this->getUser();
@@ -240,6 +246,7 @@ final class AvailabilityController extends AbstractController
     }
 
     #[Route('/user/{id}/availabilities', name: 'user_availabilities', methods: ['GET'])]
+    #[IsGranted('AVAILABILITY_ADMIN_VIEW')]
     public function getUserAvailabilities(
         Request $request,
         #[MapEntity] User $user,
@@ -269,6 +276,7 @@ final class AvailabilityController extends AbstractController
     }
 
     #[Route('/{id}/duplicate', name: 'duplicate', methods: ['GET', 'POST'])]
+    #[IsGranted('AVAILABILITY_ADMIN_VIEW')]
     public function duplicate(Request $request, Availability $availability, AccessVoter $accessVoter): Response
     {
         $currentUser = $this->getUser();
