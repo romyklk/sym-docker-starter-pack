@@ -120,8 +120,7 @@
                     </li>
                 {% endif %}
 
-                {% if is_granted(constant('App\\Security\\Voter\\AccessVoter::ACCESS_ROLE_MEMBER'), app.user)
-                    or is_granted(constant('App\\Security\\Voter\\AccessVoter::ACCESS_ROLE_MIDDLE'), app.user)
+                {% if is_granted(constant('App\\Security\\Voter\\AccessVoter::ACCESS_ROLE_MIDDLE'), app.user)
                     or is_granted(constant('App\\Security\\Voter\\AccessVoter::ACCESS_ROLE_LEADERSHIP'), app.user)
                 %}
                     <li id="menu-meeting" class="{{ app.request.get('_route') starts with 'app_middle_meeting_list' ? 'active' : '' }}">

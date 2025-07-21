@@ -33,7 +33,7 @@ final readonly class BudgetMessageHandler
             $emailService,
             BudgetMessage::TEMPLATE_BUDGET_ADD,
             [
-                'amount' => $budget->getAmount(),
+                'budget' => $budget,
             ]
         );
     }
