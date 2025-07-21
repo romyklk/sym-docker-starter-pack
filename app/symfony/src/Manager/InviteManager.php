@@ -4,6 +4,7 @@ namespace App\Manager;
 
 use App\Entity\Invite;
 use App\Entity\User;
+use App\Message\WorshipInviteMessage;
 use App\Repository\InviteRepository;
 use App\Service\FlashMessageService;
 use Doctrine\ORM\EntityManagerInterface;
@@ -37,12 +38,14 @@ class InviteManager extends BaseManager
 
         $this->entityManager->persist($invite);
         $this->entityManager->flush();
+        $this->messageBus->dispatch(new WorshipInviteMessage($invite));
         $this->flashMessageService->addFlashMessage(FlashMessageService::TYPE_SUCCESS, 'invite.create.success');
     }
 
     public function update(Invite $invite): void
     {
         $this->entityManager->flush();
+        $this->messageBus->dispatch(new WorshipInviteMessage($invite));
 
         $this->flashMessageService->addFlashMessage(FlashMessageService::TYPE_SUCCESS, 'invite.update.success');
     }

@@ -5,6 +5,7 @@ namespace App\Manager;
 use App\Entity\Invite;
 use App\Entity\User;
 use App\Entity\Worship;
+use App\Message\WorshipMessage;
 use App\Repository\WorshipRepository;
 use App\Service\FlashMessageService;
 use App\Service\Worship\DuplicationResult;
@@ -20,26 +21,17 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 class WorshipManager extends BaseManager
 {
-    private WorshipRepository $worshipRepository;
-    private PaginatorInterface $paginator;
-    private Security $security;
-    private FileDuplicationService $fileDuplicationService;
-
     public function __construct(
         EntityManagerInterface $entityManager,
         TranslatorInterface $translator,
         FlashMessageService $flashMessageService,
         MessageBusInterface $messageBus,
-        WorshipRepository $worshipRepository,
-        PaginatorInterface $paginator,
-        Security $security,
-        FileDuplicationService $fileDuplicationService,
+        private readonly WorshipRepository $worshipRepository,
+        private readonly PaginatorInterface $paginator,
+        private readonly Security $security,
+        private readonly FileDuplicationService $fileDuplicationService,
     ) {
         parent::__construct($entityManager, $flashMessageService, $messageBus, $translator);
-        $this->worshipRepository = $worshipRepository;
-        $this->paginator = $paginator;
-        $this->security = $security;
-        $this->fileDuplicationService = $fileDuplicationService;
     }
 
     public function create(Worship $worship): void
@@ -52,6 +44,9 @@ class WorshipManager extends BaseManager
 
         $this->entityManager->persist($worship);
         $this->entityManager->flush();
+
+        $this->messageBus->dispatch(new WorshipMessage($worship));
+
         $this->flashMessageService->addFlashMessage(FlashMessageService::TYPE_SUCCESS, 'worship.create.success');
     }
 
@@ -93,7 +88,6 @@ class WorshipManager extends BaseManager
         try {
             $worship->setEstimatedMembers($participants);
             $this->entityManager->flush();
-
             $this->flashMessageService->addFlashMessage(
                 FlashMessageService::TYPE_SUCCESS,
                 'worship.update.success'
