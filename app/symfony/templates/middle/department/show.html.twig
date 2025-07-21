@@ -39,7 +39,7 @@
                             {% for member in members %}
                                 <tr class="member-list__row"
                                     onclick="window.location.href='{{ path('app_middle_member_show', {id: member.id}) }}'">
-                                    <td class="member-list__cell member-list__cell--photo">
+                                    <td class="member-list__cell member-list__cell--photo member-list_photo-departement">
                                         {% if member.picture %}
                                             <img src="{{ vich_uploader_asset(member, 'pictureFile') }}"
                                                  class="member-list__avatar" alt="{{ member.firstName }} {{ member.lastName }}">
@@ -52,7 +52,7 @@
                                     <td class="member-list__cell">{{ member.firstName|capitalize }}</td>
                                     <td class="member-list__cell member-list__cell--fonction">
                                         {% if member.fonction %}
-                                            <span class="member-list__tag">{{ member.fonction }}</span>
+                                            <span class="member-list__tag truncate-tex">{{ member.fonction }}</span>
                                         {% else %}
                                             <span class="member-list__empty">{{ 'app.member.list.not_defined'|trans }}</span>
                                         {% endif %}
