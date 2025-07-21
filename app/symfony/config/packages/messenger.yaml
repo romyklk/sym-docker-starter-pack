@@ -29,3 +29,6 @@ framework:
             App\Message\NewMemberMessage: sync
             App\Message\SendWelcomeEmailMessage: sync
             App\Message\ToggleUserStatusMessage: sync
+            App\Message\ResetPasswordMessage: sync
+            App\Message\WorshipInviteMessage: sync
+            App\Message\WorshipMessage: sync

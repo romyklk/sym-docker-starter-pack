@@ -28,7 +28,7 @@ class UserVoter extends Voter
     protected function supports(string $attribute, mixed $subject): bool
     {
         return in_array($attribute, $this->attributes, true)
-            && $subject instanceof User;
+            && ($subject instanceof User || null === $subject);
     }
 
     protected function voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token): bool
@@ -53,6 +53,6 @@ class UserVoter extends Voter
 
     public function showMember(): bool
     {
-        return $this->authChecker->isGranted('ROLE_ADMIN');
+        return $this->authChecker->isGranted('ROLE_ADMIN') or $this->authChecker->isGranted('ROLE_LEADERSHIP');
     }
 }

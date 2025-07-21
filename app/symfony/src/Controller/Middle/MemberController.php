@@ -30,7 +30,7 @@ final class MemberController extends AbstractController
     }
 
     #[Route('/add', name: 'add')]
-    #[IsGranted('USER_MEMBER', subject: 'member')]
+    #[IsGranted('USER_MEMBER')]
     public function index(Request $request): Response
     {
         $user = $this->getUser();
@@ -87,6 +87,7 @@ final class MemberController extends AbstractController
     }
 
     #[Route('/list', name: 'list')]
+    #[IsGranted('USER_MEMBER')]
     public function list(
         Request $request,
         #[MapQueryParameter] string $sort_by = 'createdAt',
