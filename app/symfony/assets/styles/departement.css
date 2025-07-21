@@ -492,7 +492,7 @@
     /* Masquer colonnes moins importantes sur très petits écrans */
     .member-list__th--fonction,
     .member-list__cell--fonction {
-        display: none;
+       display: block;
     }
 }
 @media (max-width: 568px){
@@ -505,10 +505,6 @@
 
 /* Très petits écrans */
 @media (max-width: 400px) {
-    .department__card {
-        padding: 0.75rem;
-        margin: 0.25rem 0;
-    }
 
     .department__grid {
         gap: 0.75rem;
@@ -640,5 +636,54 @@
 
     .entity__dashboard-group:nth-child(6) {
         animation-delay: 0.6s;
+    }
+}
+@media only screen and (max-width: 508px){
+    .member-list_photo-departement{
+        display: block !important;
+    }
+    .member-list__cell--fonction span {
+        display: inline-block;
+        max-width: 22ch;      
+        white-space: nowrap; 
+        overflow: hidden; 
+        text-overflow: ellipsis;
+        border: none;
+        background: inherit;
+    }
+    .member-list__th, .member-list__cell {
+        text-align: center;
+    }
+}
+
+@media only screen and (max-width:430px){
+      .member-list__cell--fonction span {
+        max-width: 18ch;      
+    }
+      .member-list__th, .member-list__cell {
+        font-size: 11px;
+    }
+    .member-list__th--photo, .member-list__cell--photo {
+    display: block;
+  }
+
+}
+
+@media only screen and (max-width:390px){
+      .member-list__cell--fonction span {
+        max-width: 12ch;      
+    }
+}
+
+@media only screen and (max-width:370px){
+   .member-list_photo-departement{
+        display: none !important;
+    }
+
+      .member-list__cell--fonction span {
+        max-width: 25ch;      
+    }
+    .member-list__th--photo, .member-list__cell--photo {
+        display: none;
     }
 }
