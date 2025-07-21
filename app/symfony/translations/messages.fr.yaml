@@ -842,6 +842,10 @@ app:
             waitlist: "Liste d'attente"
             email_operator: "Opérateur de messagerie"
             department: "Departement"
+            contribution: "Contribution"
+            contribution_transaction: "Transaction de contribution"
+            expense: "Depense"
+            type_donation: "Type de don"
     link-register:
         title: "Gestion des liens d'inscription"
         flash:
