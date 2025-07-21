@@ -3,7 +3,9 @@ worship:
   duplicate:
     title: "Dupliquer un culte"
     subtitle: "Créer de nouveaux cultes basés sur ce culte"
-    button: "Dupliquer"
+    button: "Dupliquer ce culte"
+    my_worship: "Tous mes cultes"
+    add_worship: "Ajouter un culte"
     cancel: "Annuler"
     submit: "Dupliquer les cultes"
     back_to_list: "Retour à la liste"

@@ -3189,7 +3189,8 @@
             .dashboard__filter-pills__mobile{
                 display: flex !important;
                 flex-direction: column;
-
+                width: 100%;
+                border: 1px solid var(--gray-light);
             }
             .dashboard__filter-pills__mobile button{
                 border-radius: 0 !important;
@@ -3202,6 +3203,13 @@
                 width: 47%;
                 justify-content: right;
             }
+            .filter-meeting_content-icon{
+                justify-content: left;
+            }
+
+
+
+
             .trigger{
                 display: flex !important;
                 font-weight: 14px;
@@ -3260,7 +3268,6 @@
                 flex-wrap: nowrap;
                 flex-direction: column;
                 width: 100% !important;
-                margin-right: 10rem;
             }
             .sort-btn{
                 border: none;

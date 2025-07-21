@@ -48,8 +48,8 @@
                 <thead>
                     <tr>
                         <th width="10%">#</th>
-                        <th width="10%">{{ 'app.new_members.gender'|trans }}</th>
                         <th width="50%">{{ 'app.new_members.list.name'|trans }}</th>
+                        <th width="10%">{{ 'app.new_members.gender'|trans }}</th>
                         <th width="10%">{{ 'app.new_members.details.created_at'|trans }}</th>
                     </tr>
                 </thead>
@@ -59,24 +59,27 @@
                         data-href="{{ path('app_middle_new-member_details', {id: newMember.id}) }}"
                         style="cursor: pointer;">
                         <td class="newMember-table__cell">{{ newMember.id }}</td>
-                        <td class="newMember-table__cell">
-                            {% set genderClass = newMember.gender == 'male' ? 'newMember__gender--male' :
-                            'newMember__gender--female' %}
-                            {% set genderIcon = newMember.gender == 'male' ? 'fa-mars' : 'fa-venus' %}
+                            <td class="newMember-table__cell">
+                                <div class="newMember__name">
+                                    <span class="newMember__initial">{{ newMember.firstname|first }}</span>
+                                    <span class="newMember__fullname">{{ newMember }}</span>
+                                </div>
+                            </td>
+                            <td class="newMember-table__cell">
+                                {% set genderClass = newMember.gender == 'male' ? 'newMember__gender--male' :
+                                'newMember__gender--female' %}
+                                {% set genderIcon = newMember.gender == 'male' ? 'fa-mars' : 'fa-venus' %}
 
-                            <span class="newMember__gender {{ genderClass }}">
-                                <i class="fa {{ genderIcon }}"></i>
-                                <span class="d-none d-sm-inline">{{ newMember.gender|trans }}</span>
-                            </span>
-                        </td>
-                        <td class="newMember-table__cell">
-                            <div class="newMember__name">
-                                <span class="newMember__initial">{{ newMember.firstname|first }}</span>
-                                <span class="newMember__fullname">{{ newMember }}</span>
-                            </div>
-                        </td>
-                        <td class="newMember-table__cell">{{ newMember.createdAt ? newMember.createdAt|date('d/m/Y') :
-                            '' }}</td>
+                                <span class="newMember__gender {{ genderClass }}">
+                                    <i class="fa {{ genderIcon }}"></i>
+                                    <span class="d-none d-sm-inline">{{ newMember.gender|trans }}</span>
+                                </span>
+                            </td>
+
+                            <td class="newMember-table__cell">{{ newMember.createdAt ? newMember.createdAt|date('d/m/Y') :
+                            '' }}
+                            </td>
+                        <td/>
                     </tr>
                     {% else %}
                     <tr>

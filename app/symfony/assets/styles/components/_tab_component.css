@@ -135,6 +135,16 @@
     }
 }
 
+@media (max-width: 842px) {
+    .component__tab-list {
+        width: 100%;
+    }
+    .component__tab-link {
+    text-align: left;
+    height: 50px;
+}
+}
+
 @media (max-width: 768px) {
     :root {
         --tab-padding: 0.8rem 1rem;
@@ -157,6 +167,19 @@
     .component__tab-link {
         margin: 0.2rem;
     }
+}
+@media (max-width: 635px){
+     .component__tab-list {
+        flex-direction: column;
+        align-content: center;
+         text-align: left;
+  }
+  .component__tab-link {
+        margin: 0.2rem;
+        height: 50px;
+        width: 97%;
+  }
+
 }
 
 @media (max-width: 425px) {
@@ -181,6 +204,11 @@
         text-align: left;
         display: flex;
         align-items: center;
+    }
+    @media (max-width:568px){
+          .component__tab-link {
+            height: 50px;
+        }
     }
 
     .component__tab-link.active {

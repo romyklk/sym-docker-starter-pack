@@ -481,6 +481,21 @@ h6,
   font-size: 1.003125rem;
 }
 
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+input[type="number"] {
+  appearance: textfield;
+}
+
+
 .lead {
   font-size: 1.171875rem;
   font-weight: 300;
@@ -2650,9 +2665,9 @@ textarea.form-control {
 
 .form-check-input {
   position: absolute;
-  margin-top: 0.3rem;
   margin-left: -1.25rem;
 }
+
 
 .form-check-input[disabled]~.form-check-label,
 .form-check-input:disabled~.form-check-label {
@@ -13856,12 +13871,15 @@ button {
   flex-direction: column;
   width: 100%;
 }
-
+@media (max-width:568px){
+    .content-wrapper {
+      padding: 0 10px;
+  }
+}
 /* Content */
 .content {
   padding-top: 1rem;
-  padding-left: 1rem;
-  padding-right: 1rem;
+  padding-right: 0.2rem;
   width: 100%;
 }
 @media (min-width: 992px) {
@@ -13880,13 +13898,6 @@ button {
     padding-bottom: 0.625rem;
   }
 }
-@media (max-width:568px){
-  .content {
-  padding-left: 0;
-  padding-right: 0;
-}
-}
-
 /* ===== BUTTONS ===== */
 .btn {
   text-transform: uppercase;
