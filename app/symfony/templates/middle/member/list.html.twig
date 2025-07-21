@@ -50,7 +50,7 @@
         </div>
 
         <!-- Sorting Options -->
-        <div class="member-list__sorting">
+        <div class="member-list__sorting d-none">
             <div class="member-list__sorting-title">{{ 'app.member.list.sort_by'|trans }}</div>
 
             <div class="member-list__sorting-buttons">
@@ -116,6 +116,89 @@
             </div>
 
         </div>
+
+        <!-- Sorting mobile Responsive -->
+        <div class="sorting-wrapper-members-list">
+
+            <div class="header-sorting-icon" >
+                <input type="checkbox" id="sorting-icon-member-list" hidden>
+                <label for="sorting-icon-member-list">
+                    <i class="fa-solid fa-filter"></i>
+                </label>
+
+                 <div class="sorting-member-list-option "> 
+
+                <a href="{{ path('app_middle_member_list', {sort_by: 'lastName', direction: sortBy == 'lastName' and direction == 'ASC' ? 'DESC' : 'ASC'}) }}"
+                    class="member-list__sort-btn {{ sortBy == 'lastName' ? 'active' : '' }}">
+                        <span>{{ 'app.member.list.columns.lastname'|trans }}</span>
+                    {% if sortBy == 'lastName' %}
+                        <i class="fa-solid fa-sort-{{ direction == 'ASC' ? 'up' : 'down' }}"></i>
+                    {% else %}
+                        <i class="fa-solid fa-sort"></i>
+                    {% endif %}
+                </a>
+
+                <a href="{{ path('app_middle_member_list', {sort_by: 'firstName', direction: sortBy == 'firstName' and direction == 'ASC' ? 'DESC' : 'ASC'}) }}"
+                    class="member-list__sort-btn {{ sortBy == 'firstName' ? 'active' : '' }}">
+                        <span>{{ 'app.member.list.columns.firstname'|trans }}</span>
+                    {% if sortBy == 'firstName' %}
+                        <i class="fa-solid fa-sort-{{ direction == 'ASC' ? 'up' : 'down' }}"></i>
+                    {% else %}
+                        <i class="fa-solid fa-sort"></i>
+                    {% endif %}
+                </a>
+
+                <a href="{{ path('app_middle_member_list', {sort_by: 'fonction', direction: sortBy == 'fonction' and direction == 'ASC' ? 'DESC' : 'ASC'}) }}"
+                    class="member-list__sort-btn {{ sortBy == 'fonction' ? 'active' : '' }}">
+                    <span>{{ 'app.member.list.columns.fonction'|trans }}</span>
+                    {% if sortBy == 'fonction' %}
+                    <i class="fa-solid fa-sort-{{ direction == 'ASC' ? 'up' : 'down' }}"></i>
+                    {% else %}
+                    <i class="fa-solid fa-sort"></i>
+                    {% endif %}
+                </a>
+
+                <a href="{{ path('app_middle_member_list', {sort_by: 'city', direction: sortBy == 'city' and direction == 'ASC' ? 'DESC' : 'ASC'}) }}"
+                    class="member-list__sort-btn {{ sortBy == 'city' ? 'active' : '' }}">
+                    <span>{{ 'app.member.list.columns.city'|trans }}</span>
+                    {% if sortBy == 'city' %}
+                    <i class="fa-solid fa-sort-{{ direction == 'ASC' ? 'up' : 'down' }}"></i>
+                    {% else %}
+                    <i class="fa-solid fa-sort"></i>
+                    {% endif %}
+                </a>
+
+                <a href="{{ path('app_middle_member_list', {sort_by: 'createdAt', direction: sortBy == 'createdAt' and direction == 'ASC' ? 'DESC' : 'ASC'}) }}"
+                    class="member-list__sort-btn {{ sortBy == 'createdAt' ? 'active' : '' }}">
+                    <span>{{ 'app.member.list.columns.member_since'|trans }}</span>
+                    {% if sortBy == 'createdAt' %}
+                    <i class="fa-solid fa-sort-{{ direction == 'ASC' ? 'up' : 'down' }}"></i>
+                    {% else %}
+                    <i class="fa-solid fa-sort"></i>
+                    {% endif %}
+                </a>
+
+                <a href="{{ path('app_middle_member_list', {sort_by: 'enabled', direction: sortBy == 'enabled' and direction == 'ASC' ? 'DESC' : 'ASC'}) }}"
+                    class="member-list__sort-btn {{ sortBy == 'enabled' ? 'active' : '' }}">
+                    <span>{{ 'app.member.list.columns.status'|trans }}</span>
+                    {% if sortBy == 'enabled' %}
+                    <i class="fa-solid fa-sort-{{ direction == 'ASC' ? 'up' : 'down' }}"></i>
+                    {% else %}
+                    <i class="fa-solid fa-sort"></i>
+                    {% endif %}
+                </a>
+
+            </div>
+                
+            </div>
+
+           
+
+
+        </div>
+
+
+
 
         <div class="member-list__body">
             <table class="member-list__table">

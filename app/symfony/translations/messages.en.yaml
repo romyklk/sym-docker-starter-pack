@@ -834,7 +834,7 @@ app:
             expire_date:
                 label: "Expiration Date"
             category_fonction:
-                label: "Category"
+                label: "Departement"
         filter: 
             status_label: "Status"
             all: "All"
@@ -843,7 +843,7 @@ app:
             sort_by: "Sort by"
             date: "Date"
             users: "Users"
-            category: "Category"
+            category: "Departement"
             loading: "Loading..."
 
     terms:

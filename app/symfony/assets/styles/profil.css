@@ -3202,6 +3202,13 @@
                 width: 47%;
                 justify-content: right;
             }
+            .trigger{
+                display: flex !important;
+                font-weight: 14px;
+                width: 100%;
+                justify-content: right;
+            }
+
             #filter-toggle:checked ~ .all-filter-mobile {
             display: flex !important;
             border-radius: var(--dashboard-border-radius);

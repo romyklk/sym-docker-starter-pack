@@ -42,7 +42,7 @@ storageKey: 'memberTabsNavigation',
                     'data-turbo': 'false',
                     },
                     }) }}
-                    <div class="row align-items-end g-3">
+                    <div class="row align-items-end g-3 header-register_link">
                         <div class="col-md-4">
                             <div class="form-group mb-0">
                                 {{ form_row(form.expireDate, {
@@ -51,7 +51,7 @@ storageKey: 'memberTabsNavigation',
                                 }) }}
                             </div>
                         </div>
-                        <div class="col-md-4">
+                        <div class="col-md-4 item-category__link-register">
                             <div class="form-group mb-0">
                                 {{ form_row(form.categoryFonction, {
                                 row_attr: {class: 'mb-0'},
@@ -73,8 +73,10 @@ storageKey: 'memberTabsNavigation',
             </div>
         </div>
         <div class="col-12 mt-5 ">
+
             <div class="card shadow-sm">
-                <div class="card-header py-4">
+
+                <div class="card-header py-4 link-register-sorting-computer">
                     <h5 class="card-title mb-3 fw-semibold h3">{{ 'app.link-register.list'|trans }}</h5>
                     <div class="link__register-filter-wrapper">
                         <div class="link__register-filter-group">
@@ -146,6 +148,83 @@ storageKey: 'memberTabsNavigation',
                         </div>
                     </div>
                 </div>
+
+                <!-- Link-register-sort-by -->
+
+                <div class="link-register-sorting-mobile"> 
+                    <input type="checkbox" id="sorting-icon-link__register" hidden>
+                    <label for="sorting-icon-link__register">
+                        <i class="fa-solid fa-filter"></i>
+                    </label>
+                    <div class="link-register-sorting__mobile-options d-none">
+                        <div class="link-register-sorting__mobile-header">
+                            <p>{{'app.link-register.filter.sort_by'|trans }}</p> 
+                            <p>{{ 'app.link-register.filter.status_label'|trans}}</p>
+                        </div>
+                        <div class="link-register-sorting__mobile-header-wrapper h-100 w-100">
+                            <div class="sort-by-status w-50 h-100  link-sorting-content">
+                                <a href="{{ path('app_middle_link-register_list', {status: currentStatus, sort: 'users_desc'}) }}"
+                                    class="link__register-filter-option {% if currentSort == 'users_desc' %}link__register-filter-option--active{% endif %}">
+                                    <i class="fas fa-users link__register-filter-icon"></i>
+                                    <span>{{ 'app.link-register.filter.users'|trans }}</span>
+                                    <i class="fas fa-arrow-down ml-1"></i>
+                                </a>
+                                <a href="{{ path('app_middle_link-register_list', {status: currentStatus, sort: 'users_asc'}) }}"
+                                    class="link__register-filter-option {% if currentSort == 'users_asc' %}link__register-filter-option--active{% endif %}">
+                                    <i class="fas fa-users link__register-filter-icon"></i>
+                                    <span>{{ 'app.link-register.filter.users'|trans }}</span>
+                                    <i class="fas fa-arrow-up ml-1"></i>
+                                </a>
+
+                                <div class="link__register-filter-separator d-none d-md-block"></div>
+
+                                <a href="{{ path('app_middle_link-register_list', {status: currentStatus, sort: 'category_desc'}) }}"
+                                    class="link__register-filter-option {% if currentSort == 'category_desc' %}link__register-filter-option--active{% endif %}">
+                                    <i class="fas fa-tag link__register-filter-icon"></i>
+                                    <span>{{ 'app.link-register.filter.category'|trans }}</span>
+                                    <i class="fas fa-arrow-down ml-1"></i>
+                                </a>
+                                <a href="{{ path('app_middle_link-register_list', {status: currentStatus, sort: 'category_asc'}) }}"
+                                    class="link__register-filter-option {% if currentSort == 'category_asc' %}link__register-filter-option--active{% endif %}">
+                                    <i class="fas fa-tag link__register-filter-icon"></i>
+                                    <span>{{ 'app.link-register.filter.category'|trans }}</span>
+                                    <i class="fas fa-arrow-up ml-1"></i>
+                                </a>
+                            </div>
+                            <div class="sort-by-another w-50 h-100 link-sorting-content">
+                                <div class="link__register-filter-separator d-none d-md-block"></div>
+                                    <a href="{{ path('app_middle_link-register_list', {status: 'all', sort: currentSort}) }}"
+                                        class="link__register-filter-option {% if currentStatus == 'all' %}link__register-filter-option--active{% endif %}">
+                                        <i class="fas fa-layer-group link__register-filter-icon"></i>
+                                        <span>{{ 'app.link-register.filter.all'|trans }}</span>
+                                    </a>
+                                    <a href="{{ path('app_middle_link-register_list', {status: 'active', sort: currentSort}) }}"
+                                        class="link__register-filter-option {% if currentStatus == 'active' %}link__register-filter-option--active{% endif %}">
+                                        <i class="fas fa-check-circle link__register-filter-icon"></i>
+                                        <span>{{ 'app.link-register.filter.active'|trans }}</span>
+                                    </a>
+                                    <a href="{{ path('app_middle_link-register_list', {status: 'expired', sort: currentSort}) }}"
+                                        class="link__register-filter-option {% if currentStatus == 'expired' %}link__register-filter-option--active{% endif %}">
+                                        <i class="fas fa-times-circle link__register-filter-icon"></i>
+                                        <span>{{ 'app.link-register.filter.expired'|trans }}</span>
+                                    </a>
+                                    <a href="{{ path('app_middle_link-register_list', {status: currentStatus, sort: 'date_desc'}) }}"
+                                        class="link__register-filter-option {% if currentSort == 'date_desc' %}link__register-filter-option--active{% endif %}">
+                                        <i class="fas fa-calendar-alt link__register-filter-icon"></i>
+                                        <span>{{ 'app.link-register.filter.date'|trans }}</span>
+                                        <i class="fas fa-arrow-down ml-1"></i>
+                                    </a>
+                                    <a href="{{ path('app_middle_link-register_list', {status: currentStatus, sort: 'date_asc'}) }}"
+                                        class="link__register-filter-option {% if currentSort == 'date_asc' %}link__register-filter-option--active{% endif %}">
+                                        <i class="fas fa-calendar-alt link__register-filter-icon"></i>
+                                        <span>{{ 'app.link-register.filter.date'|trans }}</span>
+                                        <i class="fas fa-arrow-up ml-1"></i>
+                                    </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="card-body p-0">
                     <div class="table-container" data-link-register-target="tableContainer" tabindex="0">
                         <table class="table mb-0">

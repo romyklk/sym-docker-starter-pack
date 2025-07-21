@@ -869,7 +869,7 @@ app:
             expire_date:
                 label: "Date d'expiration"
             category_fonction:
-                label: "Catégorie"
+                label: "Département"
         filter: 
             status_label: "Statut"
             all: "Tous"
@@ -878,7 +878,7 @@ app:
             sort_by: "Trier par"
             date: "Date"
             users: "Utilisateurs"
-            category: "Catégorie"
+            category: "Département"
             loading: "Chargement..."
 
             

@@ -414,7 +414,9 @@
 .member-list__sort-btn.active i {
     color: var(--primary);
 }
-
+.header-sorting-icon label{
+    display: none;
+}
 /* Desktop (min-width: 1440px) */
 @media (min-width: 1440px) {
     .member-list {
@@ -479,7 +481,7 @@
 
     /* Masquer la section de tri sur tablette */
     .member-list__sorting {
-        display: none;
+      
     }
 
     /* Masquer les colonnes fonction, ville et membre depuis */
@@ -519,7 +521,7 @@
     /* Masquer la colonne photo sur mobile */
     .member-list__th--photo,
     .member-list__cell--photo {
-        display: none;
+        display: block;
     }
 
     .member-list__th,
@@ -569,4 +571,72 @@
     .member-list__status-slider.checked:before {
         transform: translateX(20px) translateY(-50%);
     }
+}
+/** Responsive Mobile */
+@media only screen and (max-width:991px){
+    .member-list{
+        padding: 0 20px;
+    }
+}
+
+@media only screen and (max-width:685px){
+    .header-sorting-icon{
+        padding: 5px 15px;
+        text-align: right;
+        width: 100%;
+        display: flex;
+        color: var(--primary);
+        display: flex;
+        flex-direction: column;
+    }
+      .header-sorting-icon label{
+        padding: 7px 10px;
+        width: 38px;
+        display: flex;
+        background: var(--primary);
+        border-radius: 5px;
+        cursor: pointer;
+        color: var(--gray-bg);
+        align-items: center;
+    }
+
+    .header-sorting-icon label i{
+        margin-right: 5px;
+    }
+
+    .sorting-member-list-option{
+        width: 96%;
+        border-radius: 5px;
+        margin-bottom: 10px;
+        border: solid 1px var(--gray-light);
+        display: flex;
+        flex-direction: row;
+        padding: 5px 10px;
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+
+    .sorting-member-list-option a{
+       width: 132px;
+       margin: 5px;
+    }
+
+    /* Masquer le menu par défaut */
+    .sorting-member-list-option {
+    display: none;
+    }
+      .member-list {
+        padding: 0 5px;
+    }
+
+/* Quand le checkbox est coché → on affiche */
+#sorting-icon-member-list:checked ~ .sorting-member-list-option {
+  display: flex !important;
+  flex-direction: row; /* ou row selon besoin */
+  border-radius: 7px;
+  justify-content: space-between;
+}
+
+
+
 }
