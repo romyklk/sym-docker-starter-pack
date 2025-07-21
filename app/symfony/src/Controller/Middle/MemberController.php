@@ -30,6 +30,7 @@ final class MemberController extends AbstractController
     }
 
     #[Route('/add', name: 'add')]
+    #[IsGranted('USER_MEMBER', subject: 'member')]
     public function index(Request $request): Response
     {
         $user = $this->getUser();
@@ -120,6 +121,7 @@ final class MemberController extends AbstractController
     }
 
     #[Route('/show/{id}', name: 'show', methods: ['GET'])]
+    #[IsGranted('USER_MEMBER', subject: 'member')]
     public function show(#[MapEntity] User $member): Response
     {
         $currentUser = $this->getUser();
@@ -140,6 +142,7 @@ final class MemberController extends AbstractController
     }
 
     #[Route('/edit/{id}', name: 'edit', methods: ['GET', 'POST'])]
+    #[IsGranted('USER_MEMBER', subject: 'member')]
     public function edit(#[MapEntity] User $member, Request $request): Response
     {
         $currentUser = $this->getUser();
@@ -201,6 +204,7 @@ final class MemberController extends AbstractController
     }
 
     #[Route('/delete/{id}', name: 'delete', methods: ['POST'])]
+    #[IsGranted('USER_MEMBER', subject: 'member')]
     public function delete(#[MapEntity] User $member): Response
     {
         $currentUser = $this->getUser();
@@ -223,6 +227,7 @@ final class MemberController extends AbstractController
     }
 
     #[Route('/toggle-status/{id}', name: 'toggle_status', methods: ['GET', 'POST'])]
+    #[IsGranted('USER_MEMBER', subject: 'member')]
     public function toggleStatus(#[MapEntity] User $member, Request $request): Response
     {
         $currentUser = $this->getUser();
@@ -255,6 +260,7 @@ final class MemberController extends AbstractController
     }
 
     #[Route('/upload-profile-picture/{id}', name: 'upload_profile_picture', methods: ['POST'])]
+    #[IsGranted('USER_MEMBER', subject: 'member')]
     public function uploadProfilePicture(#[MapEntity] User $member, Request $request): JsonResponse
     {
         $currentUser = $this->getUser();

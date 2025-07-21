@@ -38,7 +38,11 @@
                         {% if members|length > 0 %}
                             {% for member in members %}
                                 <tr class="member-list__row"
-                                    onclick="window.location.href='{{ path('app_middle_member_show', {id: member.id}) }}'">
+                                        {% if is_granted(constant('App\\Security\\Voter\\AccessVoter::ACCESS_ROLE_LEADERSHIP'), app.user)
+                                            or is_granted(constant('App\\Security\\Voter\\AccessVoter::ACCESS_ROLE_MIDDLE'), app.user) %}
+                                    onclick="window.location.href='{{ path('app_middle_member_show', {id: member.id}) }}'"
+                                    {% endif %}
+                                >
                                     <td class="member-list__cell member-list__cell--photo member-list_photo-departement">
                                         {% if member.picture %}
                                             <img src="{{ vich_uploader_asset(member, 'pictureFile') }}"

@@ -13,10 +13,12 @@ use Symfony\Component\Security\Core\Authorization\Voter\Voter;
 class UserVoter extends Voter
 {
     public const USER_VIEW = 'USER_VIEW';
+    public const USER_MEMBER = 'USER_MEMBER';
 
     /** @var array<string> */
     protected array $attributes = [
         self::USER_VIEW,
+        self::USER_MEMBER,
     ];
 
     public function __construct(private readonly AuthorizationCheckerInterface $authChecker)
@@ -39,6 +41,7 @@ class UserVoter extends Voter
 
         return match ($attribute) {
             self::USER_VIEW => $this->canView(),
+            self::USER_MEMBER => $this->showMember(),
             default => false,
         };
     }
@@ -46,5 +49,10 @@ class UserVoter extends Voter
     public function canView(): bool
     {
         return $this->authChecker->isGranted('ROLE_USER');
+    }
+
+    public function showMember(): bool
+    {
+        return $this->authChecker->isGranted('ROLE_ADMIN');
     }
 }
