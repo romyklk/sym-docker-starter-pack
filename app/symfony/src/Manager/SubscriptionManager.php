@@ -101,11 +101,6 @@ class SubscriptionManager
         ];
     }
 
-    /*     public function generatePassword(int $length = 6): string
-    {
-        return bin2hex(random_bytes($length / 2));
-    } */
-
     public function generatePassword(int $length = 12): string
     {
         $lowercase = 'abcdefghijklmnopqrstuvwxyz';

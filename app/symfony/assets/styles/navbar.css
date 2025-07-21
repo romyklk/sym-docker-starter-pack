@@ -126,7 +126,6 @@
     text-decoration: none;
     transition: var(--navbar-transition);
     box-shadow: 0 4px 12px rgba(10, 17, 85, 0.2);
-    display: none;
 }
 
 .navbar-float__cta:hover {

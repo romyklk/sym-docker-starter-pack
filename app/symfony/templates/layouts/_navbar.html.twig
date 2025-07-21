@@ -3,8 +3,7 @@ rel="stylesheet" href="{{ asset('styles/navbar.css') }}">
 
 <!-- Navbar flottante style avec contrôleur Stimulus -->
 <div {{ stimulus_controller('navbar') }} data-navbar-target="navbarContainer" class="navbar-container">
-    <nav
-        class="navbar-float">
+    <nav class="navbar-float">
         <!-- Logo à gauche -->
         <a href="{{ path('app_home') }}" class="navbar-float__logo">
             <img src="{{ asset('img/logo/logo256X256.png') }}" alt="Church Manager" class="navbar-float__logo-img">
@@ -60,8 +59,9 @@ rel="stylesheet" href="{{ asset('styles/navbar.css') }}">
                     </div>
                 </div>
             {% else %}
-                    <a href="{{ path('app_login') }}" class="navbar-float__cta d-none"> <i class="fas fa-sign-in-alt"></i>
-                    {{ 'app.navbar.login'|trans }}</a>
+                <a href="{{ path('app_login') }}" class="navbar-float__cta">
+                    <i class="fas fa-sign-in-alt"></i> {{ 'app.navbar.login'|trans }}
+                </a>
             {% endif %}
         </div>
 
@@ -86,11 +86,9 @@ rel="stylesheet" href="{{ asset('styles/navbar.css') }}">
                 {{ 'app.navbar.contact'|trans }}
             </a>
 
-            <div class="navbar-float__mobile-actions d-none">
+            <div class="navbar-float__mobile-actions">
                 {% if not app.user %}
-
                     <a href="{{ path('app_login') }}" class="navbar-float__mobile-cta"><i class="fas fa-sign-in-alt"></i> {{ 'app.navbar.login'|trans }}</a>
-
                 {% else %}
                     <a href="{{ path('app_middle_user_profil_account') }}" class="navbar-float__mobile-login"><i class="fas fa-tachometer-alt"></i> {{ 'app.navbar.dashboard'|trans }}</a>
                     <a href="{{ path('app_logout') }}" class="navbar-float__mobile-logout"><i class="fas fa-sign-out-alt"></i> {{ 'app.navbar.logout'|trans }}</a>
