@@ -3074,6 +3074,17 @@
                margin: 2px 4px 3px !important;
                font-size: 0.8em !important;
            }
+           .fc-toolbar-chunk{
+                width: 100%;
+                display: flex;
+                justify-content: space-between;
+            }
+            .fc-toolbar-chunk h2{
+                height: 100% !important;
+                width: 100% !important;
+                display: flex!important;
+                justify-content: center !important;
+            }
        }
 
        .fc-event-time {
@@ -3150,11 +3161,6 @@
             }
             .separator{
                 display: none !important;
-            }
-            .fc-toolbar-chunk{
-                width: 100%;
-                display: flex;
-                justify-content: space-between;
             }
             .fc-today-button{
                 margin-left: 0 !important;
