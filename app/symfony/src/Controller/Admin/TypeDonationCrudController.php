@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Controller\Admin;
+
+use App\Entity\TypeDonation;
+use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
+use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
+
+/**
+ * @extends AbstractCrudController<TypeDonation>
+ */
+class TypeDonationCrudController extends AbstractCrudController
+{
+    public static function getEntityFqcn(): string
+    {
+        return TypeDonation::class;
+    }
+
+    public function configureFields(string $pageName): iterable
+    {
+        return [
+            IdField::new('id')->onlyOnIndex(),
+            TextField::new('name'),
+        ];
+    }
+}

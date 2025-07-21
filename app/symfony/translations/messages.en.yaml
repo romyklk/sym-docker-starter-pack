@@ -806,6 +806,10 @@ app:
             waitlist: "Waitlist"
             email_operator: "Email operator"
             department: "Department"
+            contribution: "Contribution"
+            contribution_transaction: "Contribution transaction"
+            expense: "Expense"
+            type_donation: "Type of donation"
     link-register:
         title: "Registration Link Management"
         flash:

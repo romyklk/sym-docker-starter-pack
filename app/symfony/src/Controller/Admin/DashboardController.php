@@ -6,14 +6,18 @@ use App\Entity\Admin;
 use App\Entity\Availability;
 use App\Entity\CategoryFonction;
 use App\Entity\Contact;
+use App\Entity\Contribution;
+use App\Entity\ContributionTransaction;
 use App\Entity\EmailOperator;
 use App\Entity\Entite;
+use App\Entity\Expense;
 use App\Entity\Fonction;
 use App\Entity\Meeting;
 use App\Entity\Organization;
 use App\Entity\Packaging;
 use App\Entity\Payment;
 use App\Entity\Subscription;
+use App\Entity\TypeDonation;
 use App\Entity\User;
 use App\Entity\Waitlist;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
@@ -58,5 +62,9 @@ class DashboardController extends AbstractDashboardController
         yield MenuItem::linkToCrud('app.admin.menu.fonction', 'fas fa-heart', Fonction::class);
         yield MenuItem::linkToCrud('app.admin.menu.entite', 'fas fa-paperclip', Entite::class);
         yield MenuItem::linkToCrud('app.admin.menu.organization', 'fas fa-landmark', Organization::class);
+        yield MenuItem::linkToCrud('app.admin.menu.contribution', 'fas fa-cogs', Contribution::class);
+        yield MenuItem::linkToCrud('app.admin.menu.contribution_transaction', 'fas fa-cogs', ContributionTransaction::class);
+        yield MenuItem::linkToCrud('app.admin.menu.expense', 'fas fa-cogs', Expense::class);
+        yield MenuItem::linkToCrud('app.admin.menu.type_donation', 'fas fa-cogs', TypeDonation::class);
     }
 }
