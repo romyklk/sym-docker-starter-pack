@@ -9,9 +9,9 @@ use App\Entity\LinkRegisterGroup;
 use App\Entity\User;
 use App\Enum\RoleEnum;
 use App\Message\NewMemberMessage;
+use App\Message\ResetPasswordMessage;
 use App\Repository\FonctionRepository;
 use App\Service\FlashMessageService;
-use App\Service\MailerService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
@@ -27,7 +27,6 @@ class UserRegisterManager extends BaseManager
         MessageBusInterface $messageBus,
         private readonly UserPasswordHasherInterface $userPasswordHasher,
         private readonly FonctionRepository $fonctionRepository,
-        private readonly MailerService $mailerService,
     ) {
         parent::__construct($entityManager, $flashMessageService, $messageBus, $translator);
     }
@@ -90,15 +89,6 @@ class UserRegisterManager extends BaseManager
 
     public function sendResetPasswordEmail(User $user, ResetPasswordToken $resetToken): void
     {
-        $this->mailerService->send(
-            $this->translator->trans('app.reset_password.email_subject'),
-            (string) $_ENV['APP_EMAIL_SERVICE'],
-            (string) $user->getEmail(),
-            'emails/email_mdp_reset.html.twig',
-            [
-                'resetToken' => $resetToken,
-                'user' => $user->getUserIdentifier(),
-            ]
-        );
+        $this->messageBus->dispatch(new ResetPasswordMessage($user, $resetToken));
     }
 }

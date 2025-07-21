@@ -26,7 +26,7 @@ class AvailabilityVoter extends Voter
     protected function supports(string $attribute, mixed $subject): bool
     {
         return in_array($attribute, $this->attributes, true)
-            && $subject instanceof User;
+            && ($subject instanceof User || null === $subject);
     }
 
     protected function voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token): bool
