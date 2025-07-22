@@ -43,7 +43,7 @@ class DonationManager extends BaseManager
             return [];
         }
 
-        return $this->donationRepository->getByEntite($entite);
+        return $this->donationRepository->getALLByEntite($entite);
     }
 
     /**

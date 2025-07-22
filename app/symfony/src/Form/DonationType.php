@@ -138,7 +138,10 @@ class DonationType extends AbstractType
             $builder
                 ->add('worship', EntityType::class, [
                     'class' => Worship::class,
+                    'required' => false,
                     'choice_label' => 'name',
+                    'placeholder' => 'Choisir un culte',
+                    'data' => null,
                     'attr' => [
                         'class' => 'form-control',
                     ],

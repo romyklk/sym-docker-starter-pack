@@ -51,6 +51,21 @@ class DonationRepository extends ServiceEntityRepository
     /**
      * @return Donation[]
      */
+    public function getALLByEntite(Entite $entite): array
+    {
+        return $this->createQueryBuilder(self::ALIAS)
+            ->leftJoin(self::ALIAS.'.worship', 'worship')
+            ->leftJoin(self::ALIAS.'.entite', 'entite')
+            ->andWhere('entite = :entite')
+            ->setParameter('entite', $entite)
+            ->orderBy(self::ALIAS.'.createdAt', 'DESC')
+            ->getQuery()
+            ->getResult();
+    }
+
+    /**
+     * @return Donation[]
+     */
     public function getByTypeDonation(TypeDonation $typeDonation): array
     {
         return $this->createQueryBuilder(self::ALIAS)
