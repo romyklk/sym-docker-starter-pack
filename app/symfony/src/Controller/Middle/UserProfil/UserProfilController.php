@@ -300,7 +300,7 @@ final class UserProfilController extends AbstractController
 
                     $this->entityManager->persist($user);
                     $this->entityManager->flush();
-                    $this->addFlash('success', $this->translator->trans('profil.success.profile_updated'));
+                    $this->addFlash('success', $this->translator->trans('app.profil.success.profile_updated'));
                 } catch (\Exception $e) {
                     $this->handleError($e, 'profil.error.profile_update_error');
                 }

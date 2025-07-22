@@ -14,6 +14,7 @@ use Symfony\Component\Form\Extension\Core\Type\TelType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 use Symfony\Component\Validator\Constraints\Email;
 use Symfony\Component\Validator\Constraints\Length;
 use Symfony\Component\Validator\Constraints\NotBlank;
@@ -22,6 +23,11 @@ use Vich\UploaderBundle\Form\Type\VichImageType;
 
 class AddMemberType extends AbstractType
 {
+    public function __construct(
+        private readonly AuthorizationCheckerInterface $authChecker,
+    ) {
+    }
+
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
@@ -155,7 +161,6 @@ class AddMemberType extends AbstractType
                     'autocomplete' => 'address-level2',
                 ],
             ])
-
             ->add('gender', ChoiceType::class, [
                 'label' => 'app.member.add.form.gender',
                 'attr' => [
@@ -168,19 +173,6 @@ class AddMemberType extends AbstractType
                 'choice_value' => fn (?GenderEnum $gender) => $gender?->value,
                 'expanded' => false,
                 'multiple' => false,
-            ])
-            ->add('fonction', EntityType::class, [
-                'class' => Fonction::class,
-                'choice_label' => function (Fonction $fonction): string {
-                    return sprintf('%s - %s', $fonction->getCategory()?->getName(), $fonction->getName());
-                },
-                'label' => 'app.member.add.form.function',
-                'attr' => [
-                    'class' => 'form-control',
-                ],
-                'constraints' => [
-                    new NotBlank(['message' => 'app.member.add.form.validation.function.required']),
-                ],
             ])
             ->add('birthdate', DateType::class, [
                 'label' => 'app.member.add.form.birthdate',
@@ -195,5 +187,23 @@ class AddMemberType extends AbstractType
                 ],
             ])
         ;
+
+        if ($this->authChecker->isGranted('ROLE_ADMIN')) {
+            $builder
+                ->add('fonction', EntityType::class, [
+                    'class' => Fonction::class,
+                    'choice_label' => function (Fonction $fonction): string {
+                        return sprintf('%s - %s', $fonction->getCategory()?->getName(), $fonction->getName());
+                    },
+                    'label' => 'app.member.add.form.function',
+                    'attr' => [
+                        'class' => 'form-control',
+                    ],
+                    'constraints' => [
+                        new NotBlank(['message' => 'app.member.add.form.validation.function.required']),
+                    ],
+                ])
+            ;
+        }
     }
 }

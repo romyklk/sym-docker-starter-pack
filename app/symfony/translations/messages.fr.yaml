@@ -80,6 +80,9 @@ app:
     on: "de"
     to: "à"
     of: "sur"
+    profil:
+        success:
+            profile_updated: "Profil mis à jour."
 
     error:
         invalid_user: "Utilisateur invalide."
