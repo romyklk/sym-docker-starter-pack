@@ -593,7 +593,7 @@
         padding: 7px 10px;
         width: 38px;
         display: flex;
-        background: var(--primary);
+        background: var(--primary-gradient);
         border-radius: 5px;
         cursor: pointer;
         color: var(--gray-bg);
@@ -632,11 +632,22 @@
 /* Quand le checkbox est coché → on affiche */
 #sorting-icon-member-list:checked ~ .sorting-member-list-option {
   display: flex !important;
-  flex-direction: row; /* ou row selon besoin */
+  flex-direction: row;
   border-radius: 7px;
   justify-content: space-between;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
 }
-
+.member-list__sort-btn.active {
+    background:var(--primary-gradient);
+    color: var(--gray-light);
+}
+    .header-sorting-icon i{
+        color: var(--gray-light);
+    }
 
 
 }

@@ -424,7 +424,7 @@
 /* Mobiles - 1 colonne */
 @media (max-width: 767px) {
     .department__card {
-        padding: 1rem;
+        padding: 5px !important;
         border-radius: var(--radius);
         margin: 0.5rem 0;
     }
