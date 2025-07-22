@@ -12,7 +12,7 @@ use Symfony\Component\Security\Core\Authorization\Voter\Voter;
  */
 class AvailabilityVoter extends Voter
 {
-    public const AVAILABILITY_ADMIN_VIEW = 'USER_VIEW';
+    public const AVAILABILITY_ADMIN_VIEW = 'AVAILABILITY_ADMIN_VIEW';
 
     /** @var array<string> */
     protected array $attributes = [
