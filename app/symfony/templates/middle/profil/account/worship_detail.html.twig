@@ -390,56 +390,60 @@
                 {% endif %}
 
                 <!-- Bloc dons -->
-                {% if worship.donations and worship.donations|length > 0 %}
-                <div class="col-md-12">
-                    <div class="worship-detail-profil__card">
-                        <div class="worship-detail-profil__card-header">
-                            <h3>
-                                <i class="fas fa-hand-holding-heart"></i>
-                                {{ 'app.donation_block.title'|trans }}<span class="worship-detail-profil__counter">{{ worship.donations|length }}</span>
-                            </h3>
-                        </div>
-                        <div class="worship-detail-profil__card-body">
-                            <div class="table-responsive">
-                                <table class="worship-detail-profil__table">
-                                    <thead>
-                                        <tr>
-                                            <th>{{ 'app.donation_block.rising'|trans }}</th>
-                                            <th>{{ 'app.donation_block.donor'|trans }}</th>
-                                            <th>{{ 'app.donation_block.method'|trans }}</th>
-                                            <th>{{ 'app.worship.common.date'|trans }}</th>
-                                            <th>{{ 'app.worship.common.status'|trans }}</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        {% for donation in worship.donations %}
-                                        <tr>
-                                            <td><strong>{{ donation.amount }} €</strong></td>
-                                            <td>
-                                                {% if donation.name %}
-                                                {{ donation.name }}
-                                                {% else %}
-                                                {{ 'app.worship.common.anonymous'|trans }}
-                                                {% endif %}
-                                            </td>
-                                            <td>{{ donation.typeOperation ? donation.typeOperation.value : 'app.worship.common.undefined'|trans
-                                                }}</td>
-                                            <td>{{ donation.createdAt ? donation.createdAt|date('d/m/Y') : '' }}</td>
-                                            <td>
-                                                <span
-                                                    class="worship-detail-profil__status-pill worship-detail-profil__status-pill--{{ donation.typeDonation ? donation.typeDonation.name|lower : 'app.status.pending'|trans }}">
-                                                    {{ donation.typeDonation ? donation.typeDonation.name : 'app.status.pending'|trans
-                                                    }}
-                                                </span>
-                                            </td>
-                                        </tr>
-                                        {% endfor %}
-                                    </tbody>
-                                </table>
+                {% if is_granted(constant('App\\Security\\Voter\\AccessVoter::ACCESS_ROLE_MIDDLE'), app.user)
+                    or is_granted(constant('App\\Security\\Voter\\AccessVoter::ACCESS_ROLE_LEADERSHIP'), app.user)
+                %}
+                    {% if worship.donations and worship.donations|length > 0 %}
+                    <div class="col-md-12">
+                        <div class="worship-detail-profil__card">
+                            <div class="worship-detail-profil__card-header">
+                                <h3>
+                                    <i class="fas fa-hand-holding-heart"></i>
+                                    {{ 'app.donation_block.title'|trans }}<span class="worship-detail-profil__counter">{{ worship.donations|length }}</span>
+                                </h3>
+                            </div>
+                            <div class="worship-detail-profil__card-body">
+                                <div class="table-responsive">
+                                    <table class="worship-detail-profil__table">
+                                        <thead>
+                                            <tr>
+                                                <th>{{ 'app.donation_block.rising'|trans }}</th>
+                                                <th>{{ 'app.donation_block.donor'|trans }}</th>
+                                                <th>{{ 'app.donation_block.method'|trans }}</th>
+                                                <th>{{ 'app.worship.common.date'|trans }}</th>
+                                                <th>{{ 'app.worship.common.status'|trans }}</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for donation in worship.donations %}
+                                            <tr>
+                                                <td><strong>{{ donation.amount }} €</strong></td>
+                                                <td>
+                                                    {% if donation.name %}
+                                                    {{ donation.name }}
+                                                    {% else %}
+                                                    {{ 'app.worship.common.anonymous'|trans }}
+                                                    {% endif %}
+                                                </td>
+                                                <td>{{ donation.typeOperation ? donation.typeOperation.value : 'app.worship.common.undefined'|trans
+                                                    }}</td>
+                                                <td>{{ donation.createdAt ? donation.createdAt|date('d/m/Y') : '' }}</td>
+                                                <td>
+                                                    <span
+                                                        class="worship-detail-profil__status-pill worship-detail-profil__status-pill--{{ donation.typeDonation ? donation.typeDonation.name|lower : 'app.status.pending'|trans }}">
+                                                        {{ donation.typeDonation ? donation.typeDonation.name : 'app.status.pending'|trans
+                                                        }}
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
+                    {% endif %}
                 {% endif %}
             </div>
         </div>
@@ -512,22 +516,26 @@
                         </div>
                         {% endif %}
 
-                        {% if worship.donations %}
-                        <div class="worship-detail-profil__summary-item">
-                            <div class="worship-detail-profil__summary-icon worship-detail-profil__summary-icon--red">
-                                <i class="fas fa-hand-holding-heart"></i>
+                        {% if is_granted(constant('App\\Security\\Voter\\AccessVoter::ACCESS_ROLE_MIDDLE'), app.user)
+                            or is_granted(constant('App\\Security\\Voter\\AccessVoter::ACCESS_ROLE_LEADERSHIP'), app.user)
+                        %}
+                            {% if worship.donations %}
+                            <div class="worship-detail-profil__summary-item">
+                                <div class="worship-detail-profil__summary-icon worship-detail-profil__summary-icon--red">
+                                    <i class="fas fa-hand-holding-heart"></i>
+                                </div>
+                                <div class="worship-detail-profil__summary-info">
+                                    <h4> {{ 'app.donation_block.title'|trans }} </h4>
+                                    <p>
+                                        {% set totalDonations = 0 %}
+                                        {% for donation in worship.donations %}
+                                        {% set totalDonations = totalDonations + donation.amount %}
+                                        {% endfor %}
+                                        {{ totalDonations }} €
+                                    </p>
+                                </div>
                             </div>
-                            <div class="worship-detail-profil__summary-info">
-                                <h4> {{ 'app.donation_block.title'|trans }} </h4>
-                                <p>
-                                    {% set totalDonations = 0 %}
-                                    {% for donation in worship.donations %}
-                                    {% set totalDonations = totalDonations + donation.amount %}
-                                    {% endfor %}
-                                    {{ totalDonations }} €
-                                </p>
-                            </div>
-                        </div>
+                            {% endif %}
                         {% endif %}
                     </div>
                 </div>

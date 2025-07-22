@@ -54,10 +54,13 @@ app:
         email: "Email :"
         password: "Password :"
 
-    
     on: "on"
     to: "to"
     of: "of"
+
+    profil:
+        success:
+            profile_updated: "Profile updated successfully."
 
     contribution:
         title: "Contribution Management"

@@ -15,21 +15,24 @@
             }) }}
             {{ form_widget(editForm._token) }}
             <div class="row mb-3">
-                <div class="col-md-4 mb-3">
+                <div class="{% if editForm.fonction is defined %}col-md-4{% else %}col-md-6{% endif %} mb-3">
                     {{ form_label(editForm.gender, null, {label_attr: {class: 'form-label'}}) }}
                     {{ form_widget(editForm.gender, {attr: {class: 'form-control'}}) }}
                     {{ form_errors(editForm.gender) }}
                 </div>
-                <div class="col-md-4 mb-3">
+                <div class="{% if editForm.fonction is defined %}col-md-4{% else %}col-md-6{% endif %} mb-3">
                     {{ form_label(editForm.birthdate, null, {label_attr: {class: 'form-label'}}) }}
                     {{ form_widget(editForm.birthdate, {attr: {class: 'form-control'}}) }}
                     {{ form_errors(editForm.birthdate) }}
                 </div>
-                <div class="col-md-4 mb-3">
-                    {{ form_label(editForm.fonction, null, {label_attr: {class: 'form-label'}}) }}
-                    {{ form_widget(editForm.fonction, {attr: {class: 'form-control'}}) }}
-                    {{ form_errors(editForm.fonction) }}
-                </div>
+
+                {% if editForm.fonction is defined %}
+                    <div class="col-md-4 mb-3">
+                        {{ form_label(editForm.fonction, null, {label_attr: {class: 'form-label'}}) }}
+                        {{ form_widget(editForm.fonction, {attr: {class: 'form-control'}}) }}
+                        {{ form_errors(editForm.fonction) }}
+                    </div>
+                {% endif %}
             </div>
 
             <div class="row mb-3">
