@@ -63,7 +63,7 @@
 
     /* Container principal */
     .invites-container {
-        padding: 1.5rem;
+        padding: 10px;
         animation: fadeIn 0.4s ease-out forwards;
     }
 
@@ -101,6 +101,16 @@
     .invites-actions {
         display: flex;
         gap: 0.75rem;
+    }
+    @media only screen and (max-width:768px){
+        .invites-actions{
+            align-self:end ;
+        }
+    }
+     @media only screen and (max-width:568px){
+       .invite-btn {
+            padding: 0.45rem 1rem;
+        }
     }
 
     .invite-btn {
@@ -860,6 +870,7 @@
         background: var(--primary, #9e6de0);
         color: white;
         border: none;
+        display: none;
     }
 
     .invite-btn-primary:hover {
@@ -1546,4 +1557,20 @@
         .invite__form-row-3 {
             grid-template-columns: 1fr;
         }
+        .invite-btn-secondary{
+            width: 100%;
+        }
     }
+@media only screen and (max-width:460px){
+    .invite-btn-secondary {
+        background: initial;
+        font-size: 12px;
+    }
+    .invites-title {
+        font-size: 18px;
+
+    }
+    .invite-btn {
+    padding: 0.75rem 5px;
+}
+}

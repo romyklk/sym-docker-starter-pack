@@ -9,12 +9,12 @@
 {% endblock %}
 
 {% block content %}
-<div class="meetings-dashboard">
+<div class="meetings-dashboard meeting-dashboard-admin">
     <div class="meetings-dashboard__header">
         <h1 class="meetings-dashboard__title">
             {{ 'app.availability.tab_component.meeting_manage'|trans }}
         </h1>
-        <div>
+        <div class="meeting-dashboard-filter-master__container">
             <div class="meetings-dashboard__filter">
                 <div class="meetings-dashboard__filter-pills">
                     <a href="{{ path('app_middle_meeting_list', {status: 'all'}) }}"
@@ -38,6 +38,35 @@
                         {{ 'app.availability.meeting_content.button.meeting_canceled'|trans }}
                     </a>
                 </div>
+            </div>
+        </div>
+        <!-- Soting mobile -->
+        <div class="sorting-meetin-list-wrapper__master"> 
+            <input type="checkbox" id="btn-active-sorting__meeting-list" hidden>
+            <label class="sorting-icon-meeting-list" for="btn-active-sorting__meeting-list">
+                <i class="fa-solid fa-filter"></i>
+            </label>
+            <div class="content-sorting__list-meeting">
+                <a href="{{ path('app_middle_meeting_list', {status: 'all'}) }}"
+                    class="meetings-dashboard__filter-pill {{ currentFilter == 'all' ? 'active' : '' }}">
+                    {{ 'app.availability.filter.all'|trans }}
+                </a>
+                <a href="{{ path('app_middle_meeting_list', {status: 'confirmed'}) }}"
+                    class="meetings-dashboard__filter-pill {{ currentFilter == 'confirmed' ? 'active' : '' }}">
+                    {{ 'app.availability.meeting_content.button.meeting_confirmed'|trans }}
+                </a>
+                <a href="{{ path('app_middle_meeting_list', {status: 'pending'}) }}"
+                    class="meetings-dashboard__filter-pill {{ currentFilter == 'pending' ? 'active' : '' }}">
+                    {{ 'app.availability.meeting_content.button.pending'|trans }}
+                </a>
+                <a href="{{ path('app_middle_meeting_list', {status: 'archived'}) }}"
+                    class="meetings-dashboard__filter-pill {{ currentFilter == 'archived' ? 'active' : '' }}">
+                    {{ 'app.availability.meeting_content.button.meeting_archived'|trans }}
+                </a>
+                <a href="{{ path('app_middle_meeting_list', {status: 'canceled'}) }}"
+                    class="meetings-dashboard__filter-pill {{ currentFilter == 'canceled' ? 'active' : '' }}">
+                    {{ 'app.availability.meeting_content.button.meeting_canceled'|trans }}
+                </a>
             </div>
         </div>
     </div>

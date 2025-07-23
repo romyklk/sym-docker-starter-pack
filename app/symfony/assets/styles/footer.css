@@ -128,6 +128,9 @@
     transform: translateY(-3px);
     box-shadow: 0 5px 15px rgba(100, 18, 243, 0.2);
 }
+.fa-map-marker-alt{
+    color: var(--primary);
+}
 
 .footer .container {
     width: 100%;

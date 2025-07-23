@@ -2796,16 +2796,17 @@ textarea.form-control {
     margin-bottom: 11px;
     color: var(--primary);
     font-size: 25px;
+    margin-bottom: 30px;
     align-items: center;
 }
 .worship-btn-filter{
     padding: 5px 10px;
-    background-color: var(--gray-light);
+    background: var(--primary-gradient);
     cursor: pointer;
     border-radius: 5px;
-    color: var(--primary);
+    color: var(--gray-bg);
     margin: 10px;
-    font-size: 14px;
+    font-size: 20px;
   }
 
   .worship-sort-container-mobile i{

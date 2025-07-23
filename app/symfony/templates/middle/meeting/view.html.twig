@@ -9,15 +9,16 @@
     <div class="row">
         {{ include('layouts/_flash_messages.html.twig') }}
     </div>
-    <div class="meeting-view">
-        <!-- En-tête avec statut et actions -->
-        <div class="meeting-view__header">
-            <div class="meeting-view__back">
+        <div class="meeting-view__back">
                 <a href="{{ path('app_middle_meeting_list') }}" class="meeting-view__back-btn">
                     <i class="fas fa-arrow-left"></i>
                     {{ 'app.availability.common.back'|trans }}
                 </a>
             </div>
+    <div class="meeting-view meeting-view__admin-wrapper">
+        <!-- En-tête avec statut et actions -->
+        <div class="meeting-view__header">
+         
 
             <div class="meeting-view__actions">
                 {% set canUpdate = meeting.availabilities.first and meeting.availabilities.first.dateEnd > 'now'|date('Y-m-d H:i:s') %}

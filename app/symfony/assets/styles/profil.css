@@ -485,17 +485,13 @@
            color: #666;
            margin-bottom: 15px;
        }
-
-
-
        /*Onglet activites*/
-
        .activities-container {
            padding: 20px;
        }
 
        .activities-header {
-           margin-bottom: 25px;
+           margin-bottom: -25px;
            display: flex;
            justify-content: space-between;
            align-items: center;
@@ -1889,7 +1885,6 @@
            transition: all 0.2s ease;
            color: var(--gray-dark);
            font-weight: 500;
-           box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
        }
 
        .dashboard__filter-pill:hover {
@@ -1899,8 +1894,9 @@
        }
 
        .dashboard__filter-pill.active {
-           background-color: var(--primary);
+           background: var(--primary-gradient);
            color: white;
+           border-radius: 30px;
            border-color: var(--primary);
            box-shadow: 0 3px 8px rgba(158, 109, 224, 0.3);
        }
@@ -2685,10 +2681,6 @@
            .dashboard__settings-content-wrapper {
                padding: 15px;
            }
-
-           .dashboard__settings-pane {
-               padding: 20px 15px;
-           }
        }
 
        /* Meeting Card Styles */
@@ -3047,7 +3039,7 @@
            }
 
            .dashboard__event-calendar-body {
-               padding: 1rem;
+               padding: 1rem 6px;
            }
 
            .dashboard__calendar {
@@ -3182,9 +3174,14 @@
                 padding: 10px 2px;
             }
              .icon-filter i{
-               margin-right: 5px;
-               cursor: pointer;
-               color: var(--primary);
+                padding: 7px 10px;
+                width: 38px;
+                display: flex;
+                background: var(--primary-gradient);
+                border-radius: 5px;
+                cursor: pointer;
+                color: var(--gray-bg);
+                align-items: center;
             }
              .icon-filter p{
                cursor: pointer;
@@ -3196,12 +3193,10 @@
                 display: flex !important;
                 flex-direction: column;
                 width: 100%;
-                border: 1px solid var(--gray-light);
+                height: 100%;
+                justify-content: space-between;
             }
-            .dashboard__filter-pills__mobile button{
-                border-radius: 0 !important;
-                border: none;
-                border-bottom: 1px solid var(--gray-light);
+               
             }
             .trigger-filter{
                 display: flex !important;
@@ -3211,6 +3206,16 @@
             }
             .filter-meeting_content-icon{
                 justify-content: left;
+            }
+             .filter-meeting_content-icon i{
+                padding: 7px 10px;
+                width: 38px;
+                display: flex;
+                background: var(--primary-gradient);
+                border-radius: 5px;
+                cursor: pointer;
+                color: var(--gray-bg);
+                align-items: center;
             }
 
 
@@ -3226,7 +3231,29 @@
             #filter-toggle:checked ~ .all-filter-mobile {
             display: flex !important;
             border-radius: var(--dashboard-border-radius);
+            min-height: 300px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            border: solid 1px var(--gray-light);
+            display: none;
+            flex-direction: column;
+            padding: 5px 10px;
+
+            /* Effet glace */
+            background: rgba(255, 255, 255, 0.1); /* léger blanc transparent */
+            backdrop-filter: blur(10px); /* effet flou */
+            -webkit-backdrop-filter: blur(10px); /* support Safari */
+
+            /* Optionnel pour accentuer */
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+
+
+
+
             }
+
+            
             #filter-toggle:checked ~ .overlay-close {
             display: block;
             }
@@ -3317,7 +3344,7 @@
         .filter-group-mobile{
             margin-top: 20px;
         }
-       }
+       
 
        @media only screen and (max-width:530px){
         .dashboard__meeting-popover{

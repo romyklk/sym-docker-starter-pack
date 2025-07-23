@@ -4,6 +4,13 @@
     {{ 'worship.index.title'|trans }}
 {% endblock %}
 
+{% block stylesheets %}
+{{ parent() }}
+<link rel="stylesheet" href="{{ asset('styles/worship.css') }}">
+<style>
+</style>
+{% endblock %}
+
 {% block content %}
     <div class="worship">
 
@@ -84,7 +91,6 @@
             <div class="worship-sort-container-mobile">
                 <label class="worship-btn-filter" for="worship-btn-sort-mobile">
                     <i class="fa-solid fa-filter "></i>
-                    {{ 'app.worship.index.filter-title'|trans }}
                 </label>
             </div>
 
