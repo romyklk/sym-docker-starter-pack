@@ -4,6 +4,13 @@
     {{ 'worship.add.title'|trans }}
 {% endblock %}
 
+{% block stylesheets %}
+{{ parent() }}
+<link rel="stylesheet" href="{{ asset('styles/worship.css') }}">
+<style>
+</style>
+{% endblock %}
+
 {% block content %}
 
     <div class="container-fluid">
