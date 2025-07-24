@@ -8,14 +8,9 @@ use App\Entity\Post;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Contracts\Translation\TranslatorInterface;
 
 final class BlogController extends AbstractController
 {
-    public function __construct(private TranslatorInterface $translator)
-    {
-    }
-
     #[Route('/posts/{_locale}', name: 'app_posts')]
     public function articles(): Response
     {
