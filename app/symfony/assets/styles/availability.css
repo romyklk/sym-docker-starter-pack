@@ -871,8 +871,6 @@
     .availability__filter-form  .card-sorting-mobile{
         display: none;
     }
-
-
 @media(max-width: 935px){
         .shadow-sm-availability-card{
             box-shadow: none;
@@ -949,10 +947,6 @@
         #filter-toggle-availability:checked ~ .card-sorting-mobile {
             display: flex;
             padding: 0 10px;
-        }
-
-        #filter-toggle-availability:checked ~ .shadow-sm-availability-card {
-            background-color: white !important;
         }
     }
 @media (max-width:568px){
