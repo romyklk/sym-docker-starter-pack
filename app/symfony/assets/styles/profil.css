@@ -3306,10 +3306,7 @@
                 border: none;
                 border-radius: 0;
             }
-            .dashboard__welcome-entity-badge{
-                display: flex !important;
-                flex-direction: column !important;
-            }
+            
             .availability-list-title{
                 font-size: 17px!important;
             }
