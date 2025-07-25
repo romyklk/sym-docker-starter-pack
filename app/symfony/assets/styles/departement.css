@@ -436,7 +436,7 @@
 
     .entity__dashboard-quick-actions-title {
         font-size: 1.25rem;
-        margin-bottom: 1rem;
+        margin: 20px;
     }
 
     .entity__dashboard-group {

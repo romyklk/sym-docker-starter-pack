@@ -10,54 +10,55 @@
                     <div class="title-icon">
                         <i class="fas fa-calendar-check"></i>
                     </div>
-                    <div class="title-text">{{ 'rdv.activities.title'|trans }}</div>
-                      <label for="filter-toggle-activities" class="trigger-filter d-none">
-    <div class="justify-content-left align-items-center icon-filter">
-      <i class="fa-solid fa-filter"></i>
-    </div>
-  </label>
+                    <div class="title-text">
+                        {{ 'rdv.activities.title'|trans }}
+                    </div>
+                    <label for="filter-toggle-activities" class="trigger-filter d-none">
+                        <div class="justify-content-left align-items-center icon-filter">
+                            <i class="fa-solid fa-filter"></i>
+                        </div>
+                    </label>
                 </div>
 
 <div class="filter-wrapper w-100">
   <input type="checkbox" id="filter-toggle-activities" hidden>
   <label for="filter-toggle-activities" class="overlay-close"></label>
     <div class="filter-group-mobile d-none">
-                <label class="filter-label"></label>
-                <div class="sort-buttons">
-                    <button class="sort-btn active" data-sort="name" data-direction="asc"
-                        data-activities-sort-target="sortButton" data-action="click->activities-sort#sort">
-                        <i class="fas fa-sort-alpha-down"></i>
-                        <span>{{ 'rdv.activities.filter.name_asc'|trans }}</span>
-                    </button>
-                    <button class="sort-btn" data-sort="name" data-direction="desc"
-                        data-activities-sort-target="sortButton" data-action="click->activities-sort#sort">
-                        <i class="fas fa-sort-alpha-up"></i>
-                        <span>{{ 'rdv.activities.filter.name_desc'|trans }}</span>
-                    </button>
-                    <button class="sort-btn" data-sort="slots" data-direction="desc"
-                        data-activities-sort-target="sortButton" data-action="click->activities-sort#sort">
-                        <i class="fas fa-sort-numeric-down"></i>
-                        <span>{{ 'rdv.activities.filter.more_slots'|trans }}</span>
-                    </button>
-                    <button class="sort-btn" data-sort="slots" data-direction="asc"
-                        data-activities-sort-target="sortButton" data-action="click->activities-sort#sort">
-                        <i class="fas fa-sort-numeric-up"></i>
-                        <span>{{ 'rdv.activities.filter.less_slots'|trans }}</span>
-                    </button>
-                    <button class="sort-btn" data-sort="date" data-direction="asc"
-                        data-activities-sort-target="sortButton" data-action="click->activities-sort#sort">
-                        <i class="fas fa-calendar-alt"></i>
-                        <span>{{ 'rdv.activities.filter.closest'|trans }}</span>
-                    </button>
-                    <button class="sort-btn" data-sort="date" data-direction="desc"
-                        data-activities-sort-target="sortButton" data-action="click->activities-sort#sort">
-                        <i class="fas fa-calendar-times"></i>
-                        <span>{{ 'rdv.activities.filter.furthest'|trans }}</span>
-                    </button>
-                </div>
+        <label class="filter-label"></label>
+        <div class="sort-buttons">
+            <button class="sort-btn active" data-sort="name" data-direction="asc"
+                data-activities-sort-target="sortButton" data-action="click->activities-sort#sort">
+                <i class="fas fa-sort-alpha-down"></i>
+                <span>{{ 'rdv.activities.filter.name_asc'|trans }}</span>
+            </button>
+            <button class="sort-btn" data-sort="name" data-direction="desc"
+                data-activities-sort-target="sortButton" data-action="click->activities-sort#sort">
+                <i class="fas fa-sort-alpha-up"></i>
+                <span>{{ 'rdv.activities.filter.name_desc'|trans }}</span>
+            </button>
+            <button class="sort-btn" data-sort="slots" data-direction="desc"
+                data-activities-sort-target="sortButton" data-action="click->activities-sort#sort">
+                <i class="fas fa-sort-numeric-down"></i>
+                <span>{{ 'rdv.activities.filter.more_slots'|trans }}</span>
+            </button>
+            <button class="sort-btn" data-sort="slots" data-direction="asc"
+                data-activities-sort-target="sortButton" data-action="click->activities-sort#sort">
+                <i class="fas fa-sort-numeric-up"></i>
+                <span>{{ 'rdv.activities.filter.less_slots'|trans }}</span>
+            </button>
+            <button class="sort-btn" data-sort="date" data-direction="asc"
+                data-activities-sort-target="sortButton" data-action="click->activities-sort#sort">
+                <i class="fas fa-calendar-alt"></i>
+                <span>{{ 'rdv.activities.filter.closest'|trans }}</span>
+            </button>
+            <button class="sort-btn" data-sort="date" data-direction="desc"
+                data-activities-sort-target="sortButton" data-action="click->activities-sort#sort">
+                <i class="fas fa-calendar-times"></i>
+                <span>{{ 'rdv.activities.filter.furthest'|trans }}</span>
+            </button>
+        </div>
     </div>
 </div>
-
             </div>
         </div>
 
@@ -67,7 +68,7 @@
             <!-- Filter for computer -->
             <div class="filter-group filter-group-computer">
                 <label class="filter-label">{{ 'rdv.activities.filter.sort_by'|trans }}</label>
-                <div class="sort-buttons">
+                <div class="sort-buttons sort-btn-computer">
                     <button class="sort-btn active" data-sort="name" data-direction="asc"
                         data-activities-sort-target="sortButton" data-action="click->activities-sort#sort">
                         <i class="fas fa-sort-alpha-down"></i>

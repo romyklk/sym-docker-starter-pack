@@ -254,7 +254,7 @@ app:
         list:
             title: "New members"
             add_button: "New"
-            form_title: "Add a new member"
+            form_title: "Add a newcomer"
             form_subtitle: "Fill out the form to add a new member"
             table_title: "List of new members"
             name: "Name"
