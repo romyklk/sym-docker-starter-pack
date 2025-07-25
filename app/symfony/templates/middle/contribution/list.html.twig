@@ -16,8 +16,8 @@
     <section class="contributions-section">
         <div class="d-flex justify-content-between align-items-center mb-4 header-title">
             <div>
-                <h1 class="contribution-title mb-1"> {{'contribution.list.exist'|trans}} </h1>
-                <p class="contribution-subtitle text-muted">{{'contribution.list.manage'|trans}} </p>
+                <h1 class="contribution-title mb-1"> {{ 'contribution.list.exist'|trans }} </h1>
+                <p class="contribution-subtitle text-muted">{{ 'contribution.list.manage'|trans }} </p>
             </div>
 
             {{ component('add_button', {
@@ -34,12 +34,12 @@
             <div class="empty-state-icon">
                 <i class="fas fa-piggy-bank"></i>
             </div>
-            <h3 class="empty-state-title">{{'contribution.list.no-exist'|trans}}</h3>
+            <h3 class="empty-state-title">{{ 'contribution.list.no-exist'|trans }}</h3>
             <p class="empty-state-text">
                 {% if filters.hasFilters %}
-                {{'contribution.list.no_results'|trans}}
+                {{ 'contribution.list.no_results'|trans }}
                 {% else %}
-                {{'contribution.list.start_contribution'|trans}}
+                {{ 'contribution.list.start_contribution'|trans }}
                 {% endif %}
             </p>
         </div>

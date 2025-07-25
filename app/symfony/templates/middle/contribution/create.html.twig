@@ -2,7 +2,7 @@
 
 {% extends 'base_app.html.twig' %}
 
-{% block title %}{{'contribution.creat.create_contribution'|trans}}{% endblock %}
+{% block title %}{{ 'contribution.creat.create_contribution'|trans }}{% endblock %}
 
 {% block stylesheets %}
 {{ parent() }}
@@ -16,13 +16,13 @@
     <main class="contribution-create-section">
         <header class="d-flex justify-content-between align-items-center mb-4">
             <div class="contribution-create-header">
-                <h1 class="contribution-title">{{'contribution.creat.create_new_contribution'|trans}}</h1>
-                <p class="contribution-subtitle">{{'contribution.creat.set_new_contribution_settings'|trans}}</p>
+                <h1 class="contribution-title">{{ 'contribution.creat.create_new_contribution'|trans }}</h1>
+                <p class="contribution-subtitle">{{ 'contribution.creat.set_new_contribution_settings'|trans }}</p>
             </div>
             <nav>
                 <a href="{{ path('app_middle_contribution_list') }}" class="btn-back">
                     <i class="fas fa-arrow-left"></i>
-                    <span>{{'contribution.common.back_to_list'|trans}}</span>
+                    <span>{{ 'contribution.common.back_to_list'|trans }}</span>
                 </a>
             </nav>
         </header>
@@ -32,7 +32,7 @@
             <header class="contribution-card-header">
                 <h3>
                     <i class="fas fa-plus"></i>
-                    {{'contribution.show.contribution_info'|trans}}
+                    {{ 'contribution.show.contribution_info'|trans }}
                 </h3>
             </header>
             <div class="contribution-card-body">
@@ -56,11 +56,11 @@
             <footer class="contribution-card-footer">
                 <a href="{{ path('app_middle_contribution_list') }}" class="btn-cancel">
                     <i class="fas fa-times"></i>
-                    <span>{{'contribution.common.cancel'|trans}}</span>
+                    <span>{{ 'contribution.common.cancel'|trans }}</span>
                 </a>
                 <button type="submit" class="btn-submit">
                     <i class="fas fa-check"></i>
-                    <span>{{'contribution.creat.create_this_contribution'|trans}}</span>
+                    <span>{{ 'contribution.creat.create_this_contribution'|trans }}</span>
                 </button>
             </footer>
         </section>

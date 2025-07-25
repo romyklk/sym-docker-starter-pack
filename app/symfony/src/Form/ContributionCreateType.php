@@ -21,7 +21,7 @@ class ContributionCreateType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => Contribution::class,
-              'translation_domain' => 'contribution',
+            'translation_domain' => 'contribution',
         ]);
     }
 
@@ -32,7 +32,7 @@ class ContributionCreateType extends AbstractType
                 'label' => 'contribution.creat.form.contribution_name',
                 'attr' => [
                     'class' => 'form-control',
-                    'placeholder' =>  'contribution.creat.form.contribution_name_placeholder',
+                    'placeholder' => 'contribution.creat.form.contribution_name_placeholder',
                     'autocomplete' => 'off',
                 ],
                 'constraints' => [

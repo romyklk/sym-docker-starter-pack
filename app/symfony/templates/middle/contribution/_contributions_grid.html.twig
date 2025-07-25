@@ -20,7 +20,7 @@
 
             <div class="contribution-financial-info">
                 <div class="contribution-balance">
-                    <span class="balance-label">{{'contribution.grid.collected'|trans}} </span>
+                    <span class="balance-label">{{ 'contribution.grid.collected'|trans }} </span>
                     <span class="balance-amount">{{ contribution.balance|number_format(2, ',', ' ') }} €</span>
                 </div>
             </div>
@@ -30,27 +30,27 @@
         <footer class="contribution-card-actions">
             <a href="{{ path('app_middle_contribution_show', {id: contribution.id}) }}" class="btn-action btn-primary">
                 <i class="fas fa-eye"></i>
-                <span> {{'contribution.common.see'|trans}}  </span>
+                <span> {{ 'contribution.common.see'|trans }}  </span>
             </a>
 
             {% if contribution.isActive %}
             {{ component('WarningAlertModal', {
             title: 'contribution.grid.close_contribution'|trans,
             message: 'contribution.grid.confirm_close_contribution'|trans,
-            detailMessage:'contribution.grid.closed_contribution_notice'|trans,
+            detailMessage: 'contribution.grid.closed_contribution_notice'|trans,
             confirmUrl: path('app_middle_contribution_close_contribution', {id: contribution.id}),
-            confirmButtonText:'contribution.grid.confirm_close'|trans,
-            cancelButtonText:'contribution.common.cancel'|trans,
+            confirmButtonText: 'contribution.grid.confirm_close'|trans,
+            cancelButtonText: 'contribution.common.cancel'|trans,
             buttonText: '<i class="fas fa-lock"></i> <span>Clôturer</span>',
             buttonClass: 'btn-action btn-warning',
             }) }}
             {% else %}
             {{ component('WarningAlertModal', {
-            title:'contribution.grid.reopen_contribution'|trans,
-            message:'contribution.grid.confirm_reopen_contribution'|trans,
+            title: 'contribution.grid.reopen_contribution'|trans,
+            message: 'contribution.grid.confirm_reopen_contribution'|trans,
             detailMessage: 'contribution.grid.reopened_contribution_notice'|trans,
             confirmUrl: path('app_middle_contribution_reopen_contribution', {id: contribution.id}),
-            confirmButtonText:'contribution.grid.confirm_reopen'|trans,
+            confirmButtonText: 'contribution.grid.confirm_reopen'|trans,
             cancelButtonText: 'contribution.common.cancel'|trans,
             buttonText: '<i class="fas fa-unlock"></i> <span>Réouvrir</span>',
             buttonClass: 'btn-action btn-success',
@@ -60,11 +60,11 @@
             {% if is_granted('ROLE_ADMIN') %}
             {{ component('WarningAlertModal', {
             title: 'contribution.grid.delete_contribution'|trans,
-            message:'contribution.grid.irreversible_action_warning'|trans,
+            message: 'contribution.grid.irreversible_action_warning'|trans,
             detailMessage: 'contribution.grid.delete_contribution_warning'|trans,
             confirmUrl: path('app_middle_contribution_detele_contribution', {id: contribution.id}),
-            confirmButtonText:'contribution.grid.confirm_delete'|trans,
-            cancelButtonText:'contribution.common.cancel'|trans,
+            confirmButtonText: 'contribution.grid.confirm_delete'|trans,
+            cancelButtonText: 'contribution.common.cancel'|trans,
             buttonText: '<i class="fas fa-trash"></i> <span>Supprimer</span>',
             buttonClass: 'btn-action btn-danger',
             }) }}
