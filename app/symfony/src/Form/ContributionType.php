@@ -19,6 +19,7 @@ class ContributionType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => Contribution::class,
+            'translation_domain' => 'contribution',
         ]);
     }
 
@@ -26,15 +27,15 @@ class ContributionType extends AbstractType
     {
         $builder
             ->add('name', TextType::class, [
-                'label' => 'Nom',
+                'label' => 'contribution.show.name',
                 'attr' => [
                     'class' => 'form-control',
-                    'placeholder' => 'Nom de la contribution',
+                    'placeholder' => 'contribution.form.contribution_name',
                     'autocomplete' => 'off',
                 ],
             ])
             ->add('targetBalance', MoneyType::class, [
-                'label' => 'Solde souhaité',
+                'label' => 'contribution.form.financial_goal',
                 'currency' => 'EUR',
                 'attr' => [
                     'class' => 'form-control',
@@ -44,17 +45,17 @@ class ContributionType extends AbstractType
                 'required' => false,
             ])
             ->add('description', TextareaType::class, [
-                'label' => 'Description',
+                'label' => 'contribution.form.description_label',
                 'required' => false,
                 'attr' => [
                     'class' => 'form-control',
-                    'placeholder' => 'Description de la contribution',
+                    'placeholder' => 'contribution.form.description_placeholder',
                     'rows' => 3,
                     'autocomplete' => 'off',
                 ],
             ])
             ->add('color', ColorType::class, [
-                'label' => 'Couleur',
+                'label' => 'contribution.form.color',
                 'required' => false,
                 'attr' => [
                     'class' => 'form-control form-control-color',

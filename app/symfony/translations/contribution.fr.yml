@@ -1,2 +1,167 @@
 contribution:
-  title: "Gestion des côtisations"
+  common: 
+    title: "Gestion des côtisations"
+    details: "Détails"
+    view_details: "Voir détails"
+    date: "Date"
+    back_to_list: "Retour à la liste"
+    cancel: "Annuler"
+    budget: "Gestion des budgets"
+    see: "Voir"
+
+
+  list: 
+    exist: "Contributions existantes"
+    manage: "Gérez vos contributions financières en cours"
+    no-exist: "Aucune contribution trouvée"
+    no_results: "Aucune contribution ne correspond à vos critères de recherche."
+    start_contribution: "Commencez par créer votre première contribution pour collecter des fonds."
+  
+  show:
+    contribution-detail: "Détail de la contribution"
+    contribution_warning: "Incohérence détectée dans votre cotisation"
+    displayed_balance: "Le solde affiché"
+    balance_mismatch: "ne correspond pas à la  somme des transactions."
+    contact_admin: "Merci de contacter l'administrateur de votre équipe pour résoudre ce problème."
+    admin_action: "Action administrateur"
+    admin_recalculate_balance: "En tant qu'administrateur, vous pouvez recalculer automatiquement le solde correct en additionnant tous les montants des transactions existantes."
+    replace_balance_warning: "Cette action remplacera le solde affiché par le solde réel calculé."
+    contribution_closed: "Contribution clôturée"
+    contribution_closed_message: "Cette contribution est clôturée. Aucune nouvelle transaction ne peut être ajoutée."
+    new_transaction: "Nouvelle transaction"
+    add_transaction: "Ajouter la transaction"
+    transaction_history: "Historique des transactions"
+    no_transaction: "Aucune transaction enregistrée"
+    transactions_will_appear: "Les transactions apparaîtront ici une fois ajoutées."
+    name: "Nom"
+    amount: "Montant"
+    transaction_details: "Détails de la transaction"
+    note: "Note"
+    creat_by: "Créé"
+    unknown_user: "Utilisateur inconnu"
+    deletion_blocked_amount_mismatch: "Suppression bloquée en raison d'une incohérence entre les montants."
+    discrepancy_detected: "Écart détecté"
+    contribution_info: "Informations de la contribution"
+
+
+  creat: 
+    create_contribution: "Créer une contribution"
+    create_new_contribution: "Créer une nouvelle contribution"
+    set_new_contribution_settings: "Définissez les paramètres de votre nouvelle contribution"
+    contribution_info: "Informations de la contribution"
+    create_this_contribution: "Créer la contribution"
+
+    form:
+      contribution_name: "Nom de la contribution"
+      contribution_name_placeholder: "Entrez le nom de la contribution"
+      contribution_name_not_blank: "Le nom de la contribution ne peut pas être vide."
+      contribution_name_min_length: "Le nom de la contribution doit contenir au moins {{ limit }} caractères."
+      contribution_name_max_length: "Le nom de la contribution ne peut pas dépasser {{ limit }} caractères."
+      financial_goal: "Objectif financier"
+      financial_goal_help: "Montant que vous souhaitez atteindre (optionnel)"
+      description_label: "Description"
+      description_placeholder: "Décrivez l'objectif de cette contribution..."
+      description_help: "Une description pour expliquer l'usage de cette contribution"
+      color: "Couleur"
+      optional_color: "optionnel"
+    
+    form_transaction:
+      transaction_name: "Nom de la transaction"
+      name_placeholder: "Ex : Cotisation mensuelle"
+      contributor_name_not_blank: "Le nom du contributeur ne peut pas être vide."
+      contributor_name_min_length: "Le nom du contributeur doit contenir au moins {{ limit }} caractères."
+      contributor_name_max_length: "Le nom du contributeur ne peut pas dépasser {{ limit }} caractères."
+      amount: "Montant"
+      amount_not_blank: "Le montant ne peut pas être vide."
+      amount_min_value: "Le montant doit être supérieur ou égal à 0."
+      note: "Note"
+      note_placeholder: "Note ou observation..."
+
+  filter: 
+    hide_filters: "Masquer les filtres"
+    status: "Statut"
+    active: "Actives (par défaut)"
+    finish: "Clôturées"
+    no_sort_by_name: "Pas de tri par nom"
+    all_statuses: "Tous les statuts"
+    sort_az: "A → Z"
+    sort_za: "Z → A"
+    created_at: " Date de création"
+    no_sort_by_creation: "Pas de tri par création"
+    newest_first: "Plus récentes d'abord"
+    oldest_first: "Plus anciennes d'abord"
+    amount_collected: "Montant collecté"
+    no_sort_by_amount: "Pas de tri par montant"
+    highest_first: "Plus élevé d'abord"
+    lowest_first: "Plus faible d'abord"
+    apply_filters: "Appliquer les filtres"
+    reset: "Réinitialiser"
+
+  grid: 
+    collected: "Collecté"
+    close_contribution: "Clôturer la contribution"
+    confirm_close_contribution: "Êtes-vous sûr de vouloir clôturer cette contribution ?"
+    closed_contribution_notice: "Une fois clôturée, cette contribution ne pourra plus recevoir de nouvelles transactions."
+    confirm_close: "Oui, clôturer"
+    reopen_contribution: "Réouvrir la contribution"
+    confirm_reopen_contribution: "Êtes-vous sûr de vouloir réouvrir cette contribution ?"
+    reopened_contribution_notice: "Cette contribution pourra à nouveau recevoir de nouvelles transactions."
+    confirm_reopen: "Oui, réouvrir"
+    delete_contribution: "Supprimer la contribution"
+    irreversible_action_warning: "Attention ! Cette action est irréversible."
+    delete_contribution_warning: "Toutes les transactions liées à cette contribution seront également supprimées."
+    confirm_delete: "Oui, supprimer"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
