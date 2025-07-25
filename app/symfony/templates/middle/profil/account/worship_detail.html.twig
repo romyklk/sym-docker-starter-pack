@@ -60,7 +60,7 @@
                     {% elseif worship.endDate and worship.endDate < date() %} <div
                         class="worship-detail-profil__status-badge worship-detail-profil__status-badge--past">
                         <i class="fas fa-check-circle"></i>
-                        <span>{{ 'app.worship.status.finished'|trans }}</span>
+                        <span>{{ 'app.status.finished'|trans }}</span>
                 </div>
                 {% elseif worship.startDate and worship.startDate <= date() and worship.endDate and worship.endDate >=
                     date() %}
