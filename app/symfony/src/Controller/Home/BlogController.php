@@ -5,16 +5,23 @@ declare(strict_types=1);
 namespace App\Controller\Home;
 
 use App\Entity\Post;
+use App\Manager\BlogManager;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
 final class BlogController extends AbstractController
 {
-    #[Route('/posts/{_locale}', name: 'app_posts')]
-    public function articles(): Response
+    public function __construct(private readonly BlogManager $blogManager)
     {
-        return $this->render('home/blog/posts.html.twig', []);
+    }
+
+    #[Route('/posts/{_locale}', name: 'app_posts')]
+    public function posts(): Response
+    {
+        return $this->render('home/blog/posts.html.twig', [
+            'posts' => $this->blogManager->getPosts(),
+        ]);
     }
 
     #[Route('/post/{id}/{_locale}', name: 'app_post')]

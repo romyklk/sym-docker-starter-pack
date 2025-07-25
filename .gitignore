@@ -89,3 +89,4 @@ app/symfony/assets/styles/documentation.css
 
 # Ignorer le contrôleur de test
 app/symfony/src/Controller/TestComponentController.php
+/app/symfony/public/var/

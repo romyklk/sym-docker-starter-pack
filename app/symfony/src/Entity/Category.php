@@ -2,12 +2,14 @@
 
 namespace App\Entity;
 
+use App\Attribute\SlugSource;
 use App\Entity\Traits\TimestampableTrait;
 use App\Repository\CategoryRepository;
 use DH\Auditor\Provider\Doctrine\Auditing\Annotation\Auditable;
 use Doctrine\ORM\Mapping as ORM;
 
 #[Auditable]
+#[SlugSource('name')]
 #[ORM\Entity(repositoryClass: CategoryRepository::class)]
 class Category
 {
@@ -23,6 +25,11 @@ class Category
 
     #[ORM\Column(length: 255, unique: true)]
     private ?string $slug = null;
+
+    public function __toString(): string
+    {
+        return $this->name;
+    }
 
     public function getId(): ?int
     {

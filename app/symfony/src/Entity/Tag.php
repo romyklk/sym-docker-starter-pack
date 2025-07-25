@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use App\Attribute\SlugSource;
 use App\Entity\Traits\TimestampableTrait;
 use App\Repository\TagRepository;
 use DH\Auditor\Provider\Doctrine\Auditing\Annotation\Auditable;
@@ -10,6 +11,7 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 #[Auditable]
+#[SlugSource('name')]
 #[ORM\Entity(repositoryClass: TagRepository::class)]
 class Tag
 {
@@ -35,6 +37,11 @@ class Tag
     public function __construct()
     {
         $this->posts = new ArrayCollection();
+    }
+
+    public function __toString(): string
+    {
+        return $this->name;
     }
 
     public function getId(): ?int

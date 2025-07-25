@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use App\Attribute\SlugSource;
 use App\Entity\Traits\TimestampableTrait;
 use App\Repository\PostRepository;
 use DH\Auditor\Provider\Doctrine\Auditing\Annotation\Auditable;
@@ -13,6 +14,8 @@ use Symfony\Component\HttpFoundation\File\File;
 use Vich\UploaderBundle\Mapping\Annotation as Vich;
 
 #[Auditable]
+#[Vich\Uploadable]
+#[SlugSource('title')]
 #[ORM\Entity(repositoryClass: PostRepository::class)]
 class Post
 {
