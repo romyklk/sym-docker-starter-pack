@@ -813,6 +813,8 @@ app:
             contribution_transaction: "Contribution transaction"
             expense: "Expense"
             type_donation: "Type of donation"
+            worship: "Worship"
+            invite: "Invite"
     link-register:
         title: "Registration Link Management"
         flash:
@@ -1229,6 +1231,7 @@ app:
         dashboard: "Dashboard"
         account: "Profile"
         pricing: "Pricing"
+        blog: "Blog"
     group_member:
         title: "Group Management"
         title_edit: "Edit Group Member"

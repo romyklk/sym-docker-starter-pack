@@ -1,0 +1,40 @@
+{% trans_default_domain 'blog' %}
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    {{ post.title }}
+{% endblock %}
+
+{% block body %}
+    <header class="page__header">
+        <div class="page__header-background">
+            <div class="container">
+                <span class="page__header-background-text">{{ post.title }}</span>
+            </div>
+        </div>
+        <div class="container text-center">
+            <h1 class="page__header-title">{{ post.title }}</h1>
+            {% if post.createdAt %}
+                <p class="text-muted small">
+                    {{ post.createdAt|date('d/m/Y') }}
+                </p>
+            {% endif %}
+        </div>
+    </header>
+
+    <div class="page__content bg-white">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-10 m-auto">
+                    {% if post.thumbnail %}
+                        <img src="{{ asset('uploads/blog/' ~ post.thumbnail) }}" class="img-fluid mb-4" alt="{{ post.title }}">
+                    {% endif %}
+
+                    <div class="page__main">
+                        {{ post.content|raw }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% trans_default_domain 'blog' %}
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    {{ 'app.blog.posts.title'|trans }}
+{% endblock %}
+
+{% block body %}
+    <header class="page__header">
+        <div class="page__header-background">
+            <div class="container">
+                <span class="page__header-background-text">{{ 'app.blog.posts.title'|trans }}</span>
+            </div>
+        </div>
+        <div class="container text-center">
+            <h1 class="page__header-title">
+                {{ 'app.blog.posts.title'|trans }}
+            </h1>
+        </div>
+    </header>
+
+    <div class="page__content bg-white">
+        <div class="container">
+            <div class="row">
+                {% for post in posts %}
+                    <div class="col-md-6 mb-4">
+                        <div class="card h-100">
+                            {% if post.thumbnail %}
+                                <img src="{{ asset('uploads/blog/' ~ post.thumbnail) }}" class="card-img-top" alt="{{ post.title }}">
+                            {% endif %}
+                            <div class="card-body">
+                                <h5 class="card-title">{{ post.title }}</h5>
+                                <p class="card-text">{{ post.shortDescription|u.truncate(150, '...') }}</p>
+                                <a href="{{ path('app_post', {id: post.id, _locale: app.request.locale}) }}" class="btn btn-primary">
+                                    {{ 'app.blog.posts.read_more'|trans }}
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="col-12 text-center">
+                        <p>{{ 'app.blog.posts.no_articles'|trans }}</p>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -64,3 +64,4 @@ public/uploads/
 
 # Ignorer le fichier CSS de la documentation
 /assets/styles/documentation.css
+!/public/var/

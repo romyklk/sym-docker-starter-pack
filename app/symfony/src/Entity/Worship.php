@@ -97,7 +97,7 @@ class Worship
         $this->donations = new ArrayCollection();
     }
 
-    public function _toString(): string
+    public function __toString(): string
     {
         return "{$this->entity->getName()} - {$this->name}";
     }
