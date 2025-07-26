@@ -810,6 +810,8 @@ app:
             contribution_transaction: "Contribution transaction"
             expense: "Expense"
             type_donation: "Type of donation"
+            worship: "Worship"
+            invite: "Invite"
     link-register:
         title: "Registration Link Management"
         flash:

@@ -846,6 +846,8 @@ app:
             contribution_transaction: "Transaction de contribution"
             expense: "Depense"
             type_donation: "Type de don"
+            worship: "Eglise"
+            invite: "Inviter"
     link-register:
         title: "Gestion des liens d'inscription"
         flash:

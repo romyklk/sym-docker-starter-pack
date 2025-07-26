@@ -35,16 +35,22 @@ class PostCrudController extends AbstractCrudController
 
     public function configureFields(string $pageName): iterable
     {
-        yield FormField::addPanel('Contenu');
+        // === CONTENU PRINCIPAL ===
+        yield FormField::addPanel('Contenu')->setIcon('fa fa-align-left');
 
         yield IdField::new('id')->onlyOnIndex();
+
         yield TextField::new('title', 'Titre');
-        yield TextField::new('slug')->onlyOnForms()->setDisabled();
+
+        yield TextField::new('slug')
+            ->onlyOnForms()
+            ->setDisabled();
+
         yield TextareaField::new('shortDescription', 'Résumé')
             ->hideOnIndex()
             ->setFormTypeOptions(['attr' => ['rows' => 2]])
-            ->setFormType(CKEditorType::class)
-        ;
+            ->setFormType(CKEditorType::class);
+
         yield TextareaField::new('content', 'Contenu')
             ->hideOnIndex()
             ->setFormTypeOptions(['attr' => ['rows' => 10]])
@@ -52,23 +58,25 @@ class PostCrudController extends AbstractCrudController
 
         yield BooleanField::new('published', 'Publié');
 
-        yield FormField::addPanel('Images');
+        // === IMAGES ===
+        yield FormField::addPanel('Images')->setIcon('fa fa-image');
 
-        yield ImageField::new('thumbnailFile')
+        yield ImageField::new('thumbnail')
             ->setLabel('Miniature')
             ->setUploadDir('public/uploads/blog/thumbnails')
             ->setBasePath('/uploads/blog/thumbnails')
             ->setUploadedFileNamePattern('[slug]-[timestamp].[extension]')
             ->setRequired(false);
 
-        yield ImageField::new('mainImageFile')
+        yield ImageField::new('mainImage')
             ->setLabel('Image principale')
             ->setUploadDir('public/uploads/blog/main')
             ->setBasePath('/uploads/blog/main')
             ->setUploadedFileNamePattern('[slug]-[timestamp].[extension]')
             ->setRequired(false);
 
-        yield FormField::addPanel('Relations');
+        // === RELATIONS ===
+        yield FormField::addPanel('Relations')->setIcon('fa fa-link');
 
         yield AssociationField::new('category', 'Catégorie')
             ->setCrudController(CategoryCrudController::class);
@@ -78,8 +86,10 @@ class PostCrudController extends AbstractCrudController
             ->setFormTypeOptions(['by_reference' => false])
             ->onlyOnForms();
 
-        yield FormField::addPanel('Métadonnées');
-        yield DateTimeField::new('createdAt')->hideOnForm();
-        yield DateTimeField::new('updatedAt')->hideOnForm();
+        // === MÉTADONNÉES ===
+        yield FormField::addPanel('Métadonnées')->setIcon('fa fa-clock');
+
+        yield DateTimeField::new('createdAt', 'Créé le')->hideOnForm();
+        yield DateTimeField::new('updatedAt', 'Mis à jour le')->hideOnForm();
     }
 }

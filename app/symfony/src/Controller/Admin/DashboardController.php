@@ -13,6 +13,7 @@ use App\Entity\EmailOperator;
 use App\Entity\Entite;
 use App\Entity\Expense;
 use App\Entity\Fonction;
+use App\Entity\Invite;
 use App\Entity\Like;
 use App\Entity\Meeting;
 use App\Entity\Organization;
@@ -25,6 +26,7 @@ use App\Entity\TypeDonation;
 use App\Entity\User;
 use App\Entity\Viewer;
 use App\Entity\Waitlist;
+use App\Entity\Worship;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\MenuItem;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractDashboardController;
@@ -78,6 +80,8 @@ class DashboardController extends AbstractDashboardController
         yield MenuItem::linkToCrud('app.admin.menu.entite', 'fas fa-paperclip', Entite::class);
         yield MenuItem::linkToCrud('app.admin.menu.category_fonction', 'fas fa-folder-tree', CategoryFonction::class);
         yield MenuItem::linkToCrud('app.admin.menu.fonction', 'fas fa-heart', Fonction::class);
+        yield MenuItem::linkToCrud('app.admin.menu.worship', 'fas fa-church', Worship::class);
+        yield MenuItem::linkToCrud('app.admin.menu.invite', 'fas fa-user-friends', Invite::class);
 
         // --- Section CONTRIBUTIONS / DONS / DÉPENSES ---
         yield MenuItem::section('Finances internes');
