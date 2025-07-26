@@ -1228,6 +1228,7 @@ app:
         dashboard: "Dashboard"
         account: "Profile"
         pricing: "Pricing"
+        blog: "Blog"
     group_member:
         title: "Group Management"
         title_edit: "Edit Group Member"

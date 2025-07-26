@@ -16,7 +16,7 @@ final class BlogController extends AbstractController
     {
     }
 
-    #[Route('/posts/{_locale}', name: 'app_posts')]
+    #[Route('/blog/posts/{_locale}', name: 'app_posts')]
     public function posts(): Response
     {
         return $this->render('home/blog/posts.html.twig', [
@@ -24,9 +24,11 @@ final class BlogController extends AbstractController
         ]);
     }
 
-    #[Route('/post/{id}/{_locale}', name: 'app_post')]
+    #[Route('/blog/post/{id}/{_locale}', name: 'app_post')]
     public function post(Post $post): Response
     {
-        return $this->render('home/blog/post.html.twig', []);
+        return $this->render('home/blog/post.html.twig', [
+            'post' => $post,
+        ]);
     }
 }

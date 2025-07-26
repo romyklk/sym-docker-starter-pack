@@ -17,6 +17,6 @@ class BlogManager
      */
     public function getPosts(): array
     {
-        return $this->postRepository->findBy([], ['date' => 'DESC']);
+        return $this->postRepository->getAllPostsPublished();
     }
 }

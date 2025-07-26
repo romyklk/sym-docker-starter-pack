@@ -1267,6 +1267,7 @@ app:
         dashboard: "Tableau de bord"
         account: "Profil"
         pricing: "Forfaits"
+        blog: "Blog"
     group_member:
         title: "Gestion des groupes"
         title_edit: "Modifier le membre du groupe"

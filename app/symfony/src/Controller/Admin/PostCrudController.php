@@ -11,9 +11,8 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\FormField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\ImageField;
-use EasyCorp\Bundle\EasyAdminBundle\Field\TextareaField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
-use FOS\CKEditorBundle\Form\Type\CKEditorType;
 
 /**
  * @extends AbstractCrudController<Post>
@@ -46,15 +45,13 @@ class PostCrudController extends AbstractCrudController
             ->onlyOnForms()
             ->setDisabled();
 
-        yield TextareaField::new('shortDescription', 'Résumé')
+        yield TextEditorField::new('shortDescription', 'Résumé')
             ->hideOnIndex()
-            ->setFormTypeOptions(['attr' => ['rows' => 2]])
-            ->setFormType(CKEditorType::class);
+            ->setFormTypeOptions(['attr' => ['rows' => 2]]);
 
-        yield TextareaField::new('content', 'Contenu')
+        yield TextEditorField::new('content', 'Contenu')
             ->hideOnIndex()
-            ->setFormTypeOptions(['attr' => ['rows' => 10]])
-            ->setFormType(CKEditorType::class);
+            ->setFormTypeOptions(['attr' => ['rows' => 10]]);
 
         yield BooleanField::new('published', 'Publié');
 

@@ -20,6 +20,9 @@ rel="stylesheet" href="{{ asset('styles/navbar.css') }}">
             <a href="{{ path('app_contact') }}" class="navbar-float__link {% if app.request.get('_route') == 'app_contact' %}navbar-float__link--active{% endif %}">
                 {{ 'app.navbar.contact'|trans }}
             </a>
+            <a href="{{ path('app_posts') }}" class="navbar-float__link {% if app.request.get('_route') == 'app_contact' %}navbar-float__link--active{% endif %}">
+                {{ 'app.navbar.blog'|trans }}
+            </a>
         </div>
 
         <!-- Actions à droite -->
