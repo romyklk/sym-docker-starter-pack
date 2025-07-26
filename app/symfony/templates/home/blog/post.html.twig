@@ -6,32 +6,36 @@
 {% endblock %}
 
 {% block body %}
-    <header class="page__header">
-        <div class="page__header-background">
-            <div class="container">
-                <span class="page__header-background-text">{{ post.title }}</span>
+    <div class="page__content bg-white mt-5">
+        <div class="container mt-5">
+            <div class="page__header-background">
+                <div class="container">
+                    <span class="page__header-background-text">{{ post.title }}</span>
+                </div>
+            </div>
+            <div class="container text-center">
+                <h1 class="page__header-title">{{ post.title }}</h1>
+                {% if post.createdAt %}
+                    <p class="text-muted small">
+                        {{ post.createdAt|date('d/m/Y') }}
+                    </p>
+                {% endif %}
             </div>
         </div>
-        <div class="container text-center">
-            <h1 class="page__header-title">{{ post.title }}</h1>
-            {% if post.createdAt %}
-                <p class="text-muted small">
-                    {{ post.createdAt|date('d/m/Y') }}
-                </p>
-            {% endif %}
-        </div>
-    </header>
 
-    <div class="page__content bg-white">
         <div class="container">
             <div class="row">
                 <div class="col-md-10 m-auto">
                     {% if post.thumbnail %}
-                        <img src="{{ asset('uploads/blog/' ~ post.thumbnail) }}" class="img-fluid mb-4" alt="{{ post.title }}">
+                        <img src="{{ vich_uploader_asset(post, 'thumbnailFile') }}" width="100" class="img-fluid mb-4" alt="{{ post.title }}">
+                    {% endif %}
+
+                    {% if post.mainImage %}
+                        <img src="{{ vich_uploader_asset(post, 'mainImageFile') }}" class="img-fluid mb-4" alt="{{ post.title }}">
                     {% endif %}
 
                     <div class="page__main">
-                        {{ post.content|raw }}
+                        {{ post.content|raw|nl2br }}
                     </div>
                 </div>
             </div>

@@ -42,7 +42,7 @@ class PostCrudController extends AbstractCrudController
         yield TextField::new('title', 'Titre');
 
         yield TextField::new('slug')
-            ->onlyOnForms()
+            ->onlyOnIndex()
             ->setDisabled();
 
         yield TextEditorField::new('shortDescription', 'Résumé')

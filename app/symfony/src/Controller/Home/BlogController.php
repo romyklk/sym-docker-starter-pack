@@ -6,6 +6,7 @@ namespace App\Controller\Home;
 
 use App\Entity\Post;
 use App\Manager\BlogManager;
+use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -24,8 +25,8 @@ final class BlogController extends AbstractController
         ]);
     }
 
-    #[Route('/blog/post/{id}/{_locale}', name: 'app_post')]
-    public function post(Post $post): Response
+    #[Route('/blog/post/{slug}/{_locale}', name: 'app_post')]
+    public function post(#[MapEntity(mapping: ['slug' => 'slug'])] Post $post): Response
     {
         return $this->render('home/blog/post.html.twig', [
             'post' => $post,

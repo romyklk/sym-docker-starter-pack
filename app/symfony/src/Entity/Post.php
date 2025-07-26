@@ -71,21 +71,14 @@ class Post
     #[ORM\ManyToMany(targetEntity: Tag::class, mappedBy: 'posts')]
     private Collection $tags;
 
-    #[ORM\ManyToOne(targetEntity: self::class, inversedBy: 'posts')]
-    private ?self $category = null;
-
-    /**
-     * @var Collection<int, self>
-     */
-    #[ORM\OneToMany(targetEntity: self::class, mappedBy: 'category')]
-    private Collection $posts;
+    #[ORM\ManyToOne(targetEntity: Category::class, inversedBy: 'posts')]
+    private ?Category $category = null;
 
     public function __construct()
     {
         $this->viewers = new ArrayCollection();
         $this->likes = new ArrayCollection();
         $this->tags = new ArrayCollection();
-        $this->posts = new ArrayCollection();
     }
 
     public function __toString(): string
@@ -297,44 +290,14 @@ class Post
         return $this;
     }
 
-    public function getCategory(): ?self
+    public function getCategory(): ?Category
     {
         return $this->category;
     }
 
-    public function setCategory(?self $category): static
+    public function setCategory(?Category $category): static
     {
         $this->category = $category;
-
-        return $this;
-    }
-
-    /**
-     * @return Collection<int, self>
-     */
-    public function getPosts(): Collection
-    {
-        return $this->posts;
-    }
-
-    public function addPost(self $post): static
-    {
-        if (!$this->posts->contains($post)) {
-            $this->posts->add($post);
-            $post->setCategory($this);
-        }
-
-        return $this;
-    }
-
-    public function removePost(self $post): static
-    {
-        if ($this->posts->removeElement($post)) {
-            // set the owning side to null (unless already changed)
-            if ($post->getCategory() === $this) {
-                $post->setCategory(null);
-            }
-        }
 
         return $this;
     }
