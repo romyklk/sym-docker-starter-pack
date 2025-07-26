@@ -30,8 +30,8 @@
                             {% endif %}
                             <div class="card-body">
                                 <h5 class="card-title">{{ post.title }}</h5>
-                                <p class="card-text">{{ post.shortDescription|u.truncate(150, '...') }}</p>
-                                <a href="{{ path('app_post', {id: post.id, _locale: app.request.locale}) }}" class="btn btn-primary">
+                                <p class="card-text">{{ post.shortDescription|u.truncate(150, '...')|raw|nl2br }}</p>
+                                <a href="{{ path('app_post', {slug: post.slug}) }}" class="btn btn-primary">
                                     {{ 'app.blog.posts.read_more'|trans }}
                                 </a>
                             </div>

@@ -1,0 +1,31 @@
+app:
+  blog:
+    posts:
+      title: "Blog"
+      tags: "Tags"
+      read_more: "Read more"
+      no_articles: "No articles available at the moment."
+    post:
+      back_to_blog: "Back to blog"
+      published_on: "Published on"
+      by_author: "by"
+      tags: "Tags"
+      share: "Share"
+      related_posts: "Related posts"
+      comments: "Comments"
+      add_comment: "Add comment"
+    categories:
+      title: "Categories"
+      all: "All categories"
+    search:
+      placeholder: "Search for an article..."
+      button: "Search"
+      results: "Search results"
+      no_results: "No results found."
+    archive:
+      title: "Archives"
+      monthly: "Monthly archives"
+    navigation:
+      previous: "Previous article"
+      next: "Next article"
+      home: "Home"
