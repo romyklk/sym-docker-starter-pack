@@ -2,6 +2,7 @@ app:
   blog:
     posts:
       title: "Blog"
+      tags: "Tags"
       read_more: "Lire la suite"
       no_articles: "Aucun article disponible pour le moment."
     post:
