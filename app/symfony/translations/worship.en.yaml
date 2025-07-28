@@ -221,6 +221,11 @@ worship:
     limited: "Insufficient quota! You requested %requested% duplications but only have %allowed% remaining."
     warning: "Warning: you only have %remaining% duplications left this month"
 
+  flashMessage:
+    create: "New worship service successfully created"
+    update: "The worship service was successfully updated"
+    delete: "The worship service was successfully deleted"
+
 recurrence_type: 
   weekly: 
     label: "Every week"

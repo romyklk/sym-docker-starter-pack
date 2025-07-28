@@ -130,6 +130,14 @@ app:
                 reservation_exists: "Vous avez déjà une réservation pour cet événement."
                 event_full: "Cet événement est complet. Aucune place n'est disponible."
                 slot_taken: "Ce créneau est déjà réservé."
+        flashMessage: 
+            create: "Demande de réservation envoyée avec succès"
+            edit: "Mise à jour du rendez-vous réussie"
+            delete: "Suppression réussie du rendez-vous"
+            confirmed: "Le rendez-vous a été confirmé avec succès"
+            canceled: "Le rendez-vous a été annulé avec succès"
+            pending: "Le rendez-vous a été mise en attente."
+            archived: "Le rendez-vous a été archivé avec succès"
 
     email_greeting:
         morning: "Bonjour"
@@ -1445,6 +1453,11 @@ app:
         availability_new:
             title_add: "Ajouter disponibilités"
             button_label: "Créer"
+        
+        flashMessage:
+            create: "Disponibilité ajoutée avec succès"
+            edit: "Mise à jour de la disponibilité réussie"
+            delete: "Disponibilité supprimée avec succès"
        
 
 form:

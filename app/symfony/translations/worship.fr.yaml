@@ -220,6 +220,10 @@ worship:
     limited: "Quota insuffisant ! Vous avez demandé %requested% duplications mais il ne vous reste que %allowed%."
     warning: "Attention : il ne vous reste que %remaining% duplications ce mois-ci"
 
+  flashMessage:
+    create: "Nouveau culte créé avec succès"
+    update: "Le culte a été mise à jour avec succès"
+    delete: "Le culte a été supprimé avec succès"
 
 recurrence_type:
   weekly:

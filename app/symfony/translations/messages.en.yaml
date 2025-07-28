@@ -98,6 +98,17 @@ app:
                 reservation_exists: "You already have a reservation for this event."
                 event_full: "This event is full. No places are available."
                 slot_taken: "This slot is already booked."
+            
+        flashMessage: 
+            create: "Reservation request successfully sent"
+            edit: "Appointment successfully updated"
+            delete: "Appointment successfully deleted"
+            confirmed: "The appointment was successfully confirmed"
+            canceled: "The appointment was successfully canceled"
+            pending: "The appointment has been set to pending"
+            archived: "The appointment was successfully archived"
+
+
     email_greeting:
         morning: "Good morning"
         evening: "Good evening"
@@ -1406,6 +1417,11 @@ availability:
     availability_new:
         title_add: "Add Availability"
         button_label: "Create"
+
+    flashMessage:
+        create: "Availability successfully added"
+        edit: "Availability successfully updated"
+        delete: "Availability successfully deleted"
 
 
 form:

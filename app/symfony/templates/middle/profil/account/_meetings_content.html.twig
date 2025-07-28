@@ -221,7 +221,7 @@
 
                         <div class="dashboard__meeting-popover-row">
                             <i class="fas fa-calendar"></i>
-                            1 créneau réservé
+                            {{ 'app.availability.meeting_content.label.slot-reserved'|trans }}
                         </div>
 
                         {% if meeting.availabilities|length > 0 %}
@@ -243,13 +243,13 @@
                     </div>
 
                     <div class="dashboard__meeting-popover-section">
-                        <h6>{{ 'meeting.subject'|trans }}</h6>
+                        <h6>{{ 'app.availability.meeting_content.label.subject'|trans }}</h6>
                         <p>{{ meeting.subject|default('N/A') }}</p>
                     </div>
 
                     {% if meeting.description %}
                     <div class="dashboard__meeting-popover-section">
-                        <h6>{{ 'meeting.description'|trans }}</h6>
+                        <h6>{{ 'app.availability.meeting_content.label.description'|trans }}</h6>
                         <p>{{ meeting.description|nl2br }}</p>
                     </div>
                     {% endif %}
