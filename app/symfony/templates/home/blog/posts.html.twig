@@ -2,47 +2,46 @@
 {% extends 'base.html.twig' %}
 
 {% block title %}
-    {{ 'app.blog.posts.title'|trans }}
+{{ 'app.blog.posts.title'|trans }}
+{% endblock %}
+
+{% block stylesheets %}
+{{ parent() }}
+<link rel="stylesheet" href="{{ asset('styles/blog.css') }}">
 {% endblock %}
 
 {% block body %}
-    <header class="page__header">
-        <div class="page__header-background">
-            <div class="container">
-                <span class="page__header-background-text">{{ 'app.blog.posts.title'|trans }}</span>
-            </div>
-        </div>
-        <div class="container text-center">
-            <h1 class="page__header-title">
+<!-- En-tête Blog Impactant -->
+<section class="blog-hero">
+    <div class="blog-hero__background">
+        <div class="blog-hero__overlay"></div>
+    </div>
+    <div class="blog-hero__content">
+        <div class="container">
+            <h1 class="blog-hero__title">
                 {{ 'app.blog.posts.title'|trans }}
             </h1>
-        </div>
-    </header>
-
-    <div class="page__content bg-white">
-        <div class="container">
-            <div class="row">
-                {% for post in posts %}
-                    <div class="col-md-6 mb-4">
-                        <div class="card h-100">
-                            {% if post.thumbnail %}
-                                <img src="{{ asset('uploads/blog/' ~ post.thumbnail) }}" class="card-img-top" alt="{{ post.title }}">
-                            {% endif %}
-                            <div class="card-body">
-                                <h5 class="card-title">{{ post.title }}</h5>
-                                <p class="card-text">{{ post.shortDescription|u.truncate(150, '...')|raw|nl2br }}</p>
-                                <a href="{{ path('app_post', {slug: post.slug}) }}" class="btn btn-primary">
-                                    {{ 'app.blog.posts.read_more'|trans }}
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                {% else %}
-                    <div class="col-12 text-center">
-                        <p>{{ 'app.blog.posts.no_articles'|trans }}</p>
-                    </div>
-                {% endfor %}
-            </div>
+            <p class="blog-hero__subtitle">
+                Découvrez nos derniers articles et actualités de notre communauté
+            </p>
         </div>
     </div>
+</section>
+
+<!-- Section TravelCorp Blog Grid -->
+<main class="site-content">
+    {% if posts|length > 0 %}
+    {{ include('home/blog/_blog_card.html.twig', {posts: posts}) }}
+    {% else %}
+    <div class="blog__empty-state">
+        <div class="blog__empty-state-icon">
+            <i class="fas fa-file-alt"></i>
+        </div>
+        <h3 class="blog__empty-state-title">{{ 'app.blog.posts.no_articles'|trans }}</h3>
+        <p class="blog__empty-state-text">
+            Aucun article n'est disponible pour le moment. Revenez bientôt pour découvrir nos nouveaux contenus.
+        </p>
+    </div>
+    {% endif %}
+</main>
 {% endblock %}
