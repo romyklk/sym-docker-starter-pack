@@ -5,90 +5,43 @@
 {{ 'app.blog.posts.title'|trans }}
 {% endblock %}
 
+{% block stylesheets %}
+{{ parent() }}
+<link rel="stylesheet" href="{{ asset('styles/blog.css') }}">
+{% endblock %}
+
 {% block body %}
-<header class="blog__header">
-    <div class="blog__header-content">
+<!-- En-tête Blog Impactant -->
+<section class="blog-hero">
+    <div class="blog-hero__background">
+        <div class="blog-hero__overlay"></div>
+    </div>
+    <div class="blog-hero__content">
         <div class="container">
-            <h1 class="blog__header-title">
+            <h1 class="blog-hero__title">
                 {{ 'app.blog.posts.title'|trans }}
             </h1>
-            <p class="blog__header-subtitle">
+            <p class="blog-hero__subtitle">
                 Découvrez nos derniers articles et actualités de notre communauté
             </p>
         </div>
     </div>
-</header>
+</section>
 
-<div class="blog__posts">
-    <div class="container">
-        {% if posts|length > 0 %}
-        <div class="blog__posts-grid">
-            {% for post in posts %}
-            <article class="blog__post-card">
-                {% if post.thumbnail %}
-                <div class="blog__post-image">
-                    <img src="{{ vich_uploader_asset(post, 'thumbnailFile') }}" alt="{{ post.title }}">
-                </div>
-                {% else %}
-                <div class="blog__post-image">
-                    <div class="blog__post-image-placeholder">
-                        <i class="fas fa-image"></i>
-                    </div>
-                </div>
-                {% endif %}
-
-                <div class="blog__post-content">
-                    <div class="blog__post-meta">
-                        {% if post.createdAt %}
-                        <span class="blog__post-date">
-                            <i class="fas fa-calendar-alt"></i>
-                            {{ post.createdAt|date('d/m/Y') }}
-                        </span>
-                        {% endif %}
-                        {% if post.category %}
-                        <span class="blog__post-category">
-                            {{ post.category.name }}
-                        </span>
-                        {% endif %}
-                    </div>
-
-                    <h3 class="blog__post-title">{{ post.title }}</h3>
-
-                    {% if post.shortDescription %}
-                    <p class="blog__post-excerpt">
-                        {{ post.shortDescription|u.truncate(150, '...')|raw|nl2br }}
-                    </p>
-                    {% endif %}
-
-                    <div class="blog__post-footer">
-                        {% if post.tags|length > 0 %}
-                        <div class="blog__post-tags">
-                            {% for tag in post.tags|slice(0, 3) %}
-                            <a href="#" class="blog__post-tag">{{ tag.name }}</a>
-                            {% endfor %}
-                        </div>
-                        {% endif %}
-
-                        <a href="{{ path('app_post', {slug: post.slug}) }}" class="blog__read-more">
-                            {{ 'app.blog.posts.read_more'|trans }}
-                            <i class="fas fa-arrow-right"></i>
-                        </a>
-                    </div>
-                </div>
-            </article>
-            {% endfor %}
+<!-- Section TravelCorp Blog Grid -->
+<main class="site-content">
+    {% if posts|length > 0 %}
+    {{ include('home/blog/_blog_card.html.twig', { posts: posts }) }}
+    {% else %}
+    <div class="blog__empty-state">
+        <div class="blog__empty-state-icon">
+            <i class="fas fa-file-alt"></i>
         </div>
-        {% else %}
-        <div class="blog__empty-state">
-            <div class="blog__empty-state-icon">
-                <i class="fas fa-file-alt"></i>
-            </div>
-            <h3 class="blog__empty-state-title">{{ 'app.blog.posts.no_articles'|trans }}</h3>
-            <p class="blog__empty-state-text">
-                Aucun article n'est disponible pour le moment. Revenez bientôt pour découvrir nos nouveaux contenus.
-            </p>
-        </div>
-        {% endif %}
+        <h3 class="blog__empty-state-title">{{ 'app.blog.posts.no_articles'|trans }}</h3>
+        <p class="blog__empty-state-text">
+            Aucun article n'est disponible pour le moment. Revenez bientôt pour découvrir nos nouveaux contenus.
+        </p>
     </div>
-</div>
+    {% endif %}
+</main>
 {% endblock %}

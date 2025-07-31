@@ -1,3 +1,155 @@
+/* ===== BLOG HERO SECTION (INDEPENDENT) ===== */
+.blog-hero {
+    position: relative;
+    min-height: 50vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-bottom: 0;
+}
+
+.blog-hero__background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, var(--indigo) 0%, var(--purple) 100%);
+    z-index: 1;
+}
+
+.blog-hero__background::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="blogPattern" patternUnits="userSpaceOnUse" width="40" height="40"><circle cx="20" cy="20" r="2" fill="white" opacity="0.1"/><circle cx="0" cy="0" r="1" fill="white" opacity="0.05"/><circle cx="40" cy="40" r="1" fill="white" opacity="0.05"/></pattern></defs><rect width="100%" height="100%" fill="url(%23blogPattern)"/></svg>');
+    z-index: 2;
+}
+
+.blog-hero__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 3;
+}
+
+.blog-hero__content {
+    position: relative;
+    z-index: 4;
+    text-align: center;
+    color: white;
+    padding: 2rem 0;
+}
+
+.blog-hero__title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    animation: blogHeroFadeInUp 1s ease-out;
+    color: var(--white);
+}
+
+.blog-hero__subtitle {
+    font-size: 1.25rem;
+    opacity: 0.95;
+    font-weight: 300;
+    max-width: 600px;
+    margin: 0 auto 2rem auto;
+    line-height: 1.6;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    animation: blogHeroFadeInUp 1s 0.2s ease-out both;
+}
+
+.blog-hero__stats {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-top: 2rem;
+    animation: blogHeroFadeInUp 1s 0.4s ease-out both;
+}
+
+.blog-hero__stat {
+    text-align: center;
+}
+
+.blog-hero__stat-number {
+    display: block;
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.blog-hero__stat-label {
+    display: block;
+    font-size: 0.875rem;
+    opacity: 0.9;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 0.5rem;
+}
+
+@keyframes blogHeroFadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .blog-hero {
+        min-height: 35vh;
+        /* Réduit la hauteur sur tablette */
+    }
+
+    .blog-hero__title {
+        font-size: 2.5rem;
+    }
+
+    .blog-hero__subtitle {
+        font-size: 1.1rem;
+    }
+
+    .blog-hero__stats {
+        gap: 2rem;
+    }
+
+    .blog-hero__stat-number {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .blog-hero {
+        min-height: 30vh;
+        /* Encore plus réduit sur mobile */
+    }
+
+    .blog-hero__title {
+        font-size: 2rem;
+    }
+
+    .blog-hero__subtitle {
+        font-size: 1rem;
+        margin-bottom: 1rem;
+    }
+}
+
 /* ===== BLOG STYLES ===== */
 /* Nomenclature BEM : blog__ */
 /* Utilise les variables CSS définies dans style.css */
@@ -54,66 +206,106 @@
     animation: blogFadeInUp 0.8s 0.2s ease-out forwards;
 }
 
-/* ===== POSTS GRID ===== */
-.blog__posts {
-    padding: 2rem 0;
+/* ===== SECTION TRAVELCORP (INDEPENDENT) ===== */
+.site-content {
+    background-color: #f0f0f0;
+    padding: 50px 0 70px;
+    margin: 0;
+    position: relative;
+    z-index: 1;
 }
 
 .blog__posts-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 2rem;
-    margin-bottom: 3rem;
+    width: 1194px;
+    max-width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0;
 }
 
-/* ===== POST CARD ===== */
+/* ===== POST CARD TRAVELCORP STYLE ===== */
 .blog__post-card {
-    background: var(--white);
-    border-radius: var(--card-radius);
-    overflow: hidden;
-    box-shadow: var(--shadow);
-    transition: var(--transition);
-    border: 1px solid var(--border-light);
-    height: 100%;
+    width: 276px;
+    height: 420px;
+    background: #ffffff;
     display: flex;
     flex-direction: column;
+    margin-bottom: 30px;
+    border-radius: 0;
+    box-shadow: none;
+    border: none;
+    overflow: hidden;
     position: relative;
+}
+
+.blog__post-card a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.blog__post-card a:hover {
+    color: inherit;
+    text-decoration: none;
 }
 
 .blog__post-card:hover {
-    box-shadow: var(--shadow-lg);
-    transform: translateY(-4px);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
 }
 
-.blog__post-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 4px;
-    background: var(--primary-gradient);
-    opacity: 0;
-    transition: var(--transition);
+/* ===== ARTICLE FEATURED (Premier article) ===== */
+.blog__post-card--featured {
+    width: 582px;
+    height: 420px;
 }
 
-.blog__post-card:hover::before {
-    opacity: 1;
+.blog__post-card--featured:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
 }
 
-/* ===== POST IMAGE ===== */
+.blog__post-card--featured .blog__post-image {
+    height: 300px;
+    /* Article featured garde sa hauteur originale */
+}
+
+.blog__post-card--featured .blog__post-title {
+    font-size: 30px;
+    line-height: 1em;
+    padding: 20px 20px 0 20px;
+    margin: 0;
+    font-weight: bold;
+    color: #333;
+}
+
+.blog__post-card--featured .blog__post-meta {
+    padding: 10px 20px 20px 20px;
+    margin: 0;
+    margin-top: auto;
+}
+
+/* ===== IMAGES DES ARTICLES ===== */
 .blog__post-image {
-    position: relative;
+    height: 155px;
     overflow: hidden;
-    aspect-ratio: 16/9;
-    background: var(--gray-bg);
+    position: relative;
+    display: block;
 }
 
 .blog__post-image img {
-    width: 100%;
     height: 100%;
+    width: 100%;
     object-fit: cover;
-    transition: var(--transition);
+    display: block;
+    transition: transform 0.3s ease;
 }
 
 .blog__post-card:hover .blog__post-image img {
@@ -121,76 +313,134 @@
 }
 
 .blog__post-image-placeholder {
+    height: 100%;
+    background: #f5f5f5;
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 100%;
-    background: linear-gradient(135deg, var(--gray-bg) 0%, var(--border-light) 100%);
-    color: var(--text-muted);
-    font-size: 3rem;
+    color: #ccc;
+    font-size: 2rem;
 }
 
-/* ===== POST CONTENT ===== */
+/* ===== CONTENU DES ARTICLES ===== */
 .blog__post-content {
-    padding: 1.5rem;
-    flex: 1;
     display: flex;
     flex-direction: column;
-}
-
-.blog__post-meta {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 1rem;
-    font-size: 0.875rem;
-    color: var(--text-muted);
-}
-
-.blog__post-date {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
-
-.blog__post-date i {
-    color: var(--primary);
-}
-
-.blog__post-category {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
-    background: var(--primary);
-    color: white;
-    padding: 0.25rem 0.75rem;
-    border-radius: 9999px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    flex-grow: 1;
 }
 
 .blog__post-title {
-    font-size: 1.5rem;
-    font-weight: 700;
-    line-height: 1.3;
-    margin-bottom: 1rem;
-    color: var(--text-dark);
-    transition: var(--transition);
-}
-
-.blog__post-card:hover .blog__post-title {
-    color: var(--primary);
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 22px;
+    padding: 20px 20px 0 20px;
+    margin: 0;
+    color: #333;
+    flex-shrink: 0;
 }
 
 .blog__post-excerpt {
-    color: var(--text-muted);
-    line-height: 1.6;
-    flex: 1;
-    margin-bottom: 1.5rem;
-    font-size: 0.95rem;
+    font-size: 14px;
+    line-height: 18px;
+    padding: 10px 20px 0 20px;
+    margin: 0;
+    color: #666;
+    flex-grow: 1;
 }
+
+.blog__post-meta {
+    margin-top: auto;
+    padding: 10px 20px 20px 20px;
+}
+
+.blog__post-category {
+    display: inline-block;
+    background-color: var(--indigo);
+    color: var(--white);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.8px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    margin: 0;
+    border: 1px solid #d1e7ed;
+}
+
+/* ===== RESPONSIVE TRAVELCORP ===== */
+@media (max-width: 1200px) {
+    .blog__posts-grid {
+        width: 100%;
+        max-width: 1194px;
+        padding: 0 20px;
+    }
+}
+
+/* Tablette */
+@media (max-width: 768px) {
+    .blog__posts-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        justify-content: center;
+        width: 100%;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .blog__post-card--featured {
+        grid-column: 1 / -1;
+        /* Article principal prend toute la largeur */
+        width: 100%;
+        max-width: none;
+    }
+
+    .blog__post-card {
+        width: 100%;
+        max-width: none;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .site-content {
+        padding: 30px 0 50px;
+    }
+
+    .blog__posts-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 0 15px;
+        width: 100%;
+        max-width: none;
+    }
+
+    .blog__post-card,
+    .blog__post-card--featured {
+        width: 100%;
+        margin-bottom: 0;
+    }
+
+    .blog__post-card--featured .blog__post-title {
+        font-size: 24px;
+    }
+
+    .blog__post-title {
+        font-size: 16px;
+        padding: 15px 15px 0 15px;
+    }
+
+    .blog__post-excerpt {
+        padding: 10px 15px 0 15px;
+    }
+
+    .blog__post-meta {
+        padding: 10px 15px 15px 15px;
+    }
+}
+
+/* Anciens styles supprimés pour éviter les conflits avec TravelCorp - NETTOYAGE COMPLET */
 
 /* ===== POST FOOTER ===== */
 .blog__post-footer {

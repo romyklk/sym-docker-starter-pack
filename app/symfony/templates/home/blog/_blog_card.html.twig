@@ -1,0 +1,70 @@
+<div class="blog__posts-grid">
+    {% for post in posts %}
+    {% if loop.index == 1 %}
+    <!-- Article Featured (Premier article) -->
+    <article class="blog__post-card blog__post-card--featured">
+        <a href="{{ path('app_post', {slug: post.slug, _locale: app.request.locale}) }}">
+            {% if post.thumbnail %}
+            <div class="blog__post-image">
+                <img src="{{ vich_uploader_asset(post, 'thumbnailFile') }}" alt="{{ post.title }}">
+            </div>
+            {% else %}
+            <div class="blog__post-image">
+                <div class="blog__post-image-placeholder">
+                    <i class="fas fa-image"></i>
+                </div>
+            </div>
+            {% endif %}
+
+            <div class="blog__post-content">
+                <h3 class="blog__post-title">{{ post.title }}</h3>
+
+                <div class="blog__post-meta">
+                    {% if post.category %}
+                    <span class="blog__post-category">
+                        {{ post.category.name|upper }}
+                    </span>
+                    {% endif %}
+                </div>
+            </div>
+        </a>
+    </article>
+    {% else %}
+    <!-- Articles normaux -->
+    <article class="blog__post-card">
+        <a href="{{ path('app_post', {slug: post.slug, _locale: app.request.locale}) }}">
+            {% if post.thumbnail %}
+            <div class="blog__post-image">
+                <img src="{{ vich_uploader_asset(post, 'thumbnailFile') }}" alt="{{ post.title }}">
+            </div>
+            {% else %}
+            <div class="blog__post-image">
+                <div class="blog__post-image-placeholder">
+                    <i class="fas fa-image"></i>
+                </div>
+            </div>
+            {% endif %}
+
+            <div class="blog__post-content">
+                <h3 class="blog__post-title">{{ post.title }}</h3>
+
+                {% if post.shortDescription %}
+                <p class="blog__post-excerpt">
+                    {% set rawDescription = post.shortDescription|raw %}
+                    {{ rawDescription|striptags|word_limit(15) }}
+                </p>
+                {% endif %}
+
+                <div class="blog__post-meta">
+                    {% if post.category %}
+                    <span class="blog__post-category">
+                        {{ post.category.name|upper }}
+                    </span>
+                    {% endif %}
+                </div>
+            </div>
+        </a>
+    </article>
+    {% endif %}
+    {% endfor %}
+</div>
