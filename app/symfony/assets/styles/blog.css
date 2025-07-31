@@ -1,12 +1,13 @@
-/* ===== BLOG HERO SECTION (INDEPENDENT) ===== */
+/* ===== BLOG HERO SECTION ===== */
 .blog-hero {
     position: relative;
-    min-height: 50vh;
+    min-height: 40vh;
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
     margin-bottom: 0;
+    overflow-x: hidden;
 }
 
 .blog-hero__background {
@@ -206,23 +207,32 @@
     animation: blogFadeInUp 0.8s 0.2s ease-out forwards;
 }
 
-/* ===== SECTION TRAVELCORP (INDEPENDENT) ===== */
+/* ===== SECTION card===== */
 .site-content {
     background-color: #f0f0f0;
     padding: 50px 0 70px;
     margin: 0;
     position: relative;
     z-index: 1;
+    overflow-x: hidden;
 }
 
 .blog__posts-grid {
-    width: 1194px;
-    max-width: 100%;
+    width: 100%;
+    max-width: 1194px;
     margin: 0 auto;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: minmax(300px, 582px) repeat(2, minmax(200px, 276px));
+    gap: 30px;
+    justify-content: center;
+    align-items: start;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+.blog__post-card--featured {
+    grid-column: 1;
 }
 
 /* ===== POST CARD TRAVELCORP STYLE ===== */
@@ -232,7 +242,6 @@
     background: #ffffff;
     display: flex;
     flex-direction: column;
-    margin-bottom: 30px;
     border-radius: 0;
     box-shadow: none;
     border: none;
@@ -368,6 +377,24 @@
 }
 
 /* ===== RESPONSIVE TRAVELCORP ===== */
+/* Écrans qui ne peuvent pas contenir la grille complète */
+@media (max-width: 1240px) {
+    .blog__posts-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+        max-width: 100%;
+        padding: 0 20px;
+        gap: 20px;
+    }
+
+    .blog__post-card--featured {
+        width: 100%;
+    }
+
+    .blog__post-card {
+        width: 100%;
+    }
+}
+
 @media (max-width: 1200px) {
     .blog__posts-grid {
         width: 100%;

@@ -51,7 +51,7 @@
                 {% if post.shortDescription %}
                 <p class="blog__post-excerpt">
                     {% set rawDescription = post.shortDescription|raw %}
-                    {{ rawDescription|striptags|word_limit(15) }}
+                    {{ rawDescription|striptags|word_limit(30) }}
                 </p>
                 {% endif %}
 
