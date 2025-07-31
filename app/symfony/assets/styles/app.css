@@ -20,6 +20,7 @@
 @import url('./meeting.css');
 @import url('./profil-worship-detail.css');
 @import url('./about.css');
+@import url('./blog.css');
 
 .social-icon {
     width: 30px;
@@ -29,4 +30,3 @@
     text-align: center;
     border-radius: 5px;
 }
-
