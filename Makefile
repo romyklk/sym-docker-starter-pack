@@ -60,7 +60,8 @@ quality: ## Exécute php-cs-fixer, twig-cs-fixer, phpstan, et les linters Symfon
 	$(DOCKER_DEV) exec apache php bin/console lint:twig templates && \
 	$(DOCKER_DEV) exec apache php bin/console lint:yaml config && \
 	$(DOCKER_DEV) exec apache php bin/console lint:yaml translations && \
-	$(DOCKER_DEV) exec apache php bin/console lint:container
+	$(DOCKER_DEV) exec apache php bin/console lint:container && \
+	$(DOCKER_DEV) exec apache php bin/console app:migrate-all-translations
 
 translations-lint: ## Vérifie les traductions manquantes
 	$(DOCKER_DEV) exec apache bash -c '\
@@ -79,6 +80,7 @@ translations-lint: ## Vérifie les traductions manquantes
 translations: ## Affiche les traductions manquantes sans échouer
 	-$(DOCKER_DEV) exec apache php bin/console debug:translation en --only-missing || true
 	-$(DOCKER_DEV) exec apache php bin/console debug:translation fr --only-missing || true
+	-$(DOCKER_DEV) exec apache php bin/console app:migrate-all-translations
 
 phpunit: ## phpunit
 	$(DOCKER_DEV) exec apache vendor/bin/phpunit --colors=always --coverage-html reports/

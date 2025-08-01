@@ -319,4 +319,11 @@ class Post implements Translatable
     {
         return $this->locale;
     }
+
+    public function setLocale(?string $locale): self
+    {
+        $this->locale = $locale;
+
+        return $this;
+    }
 }

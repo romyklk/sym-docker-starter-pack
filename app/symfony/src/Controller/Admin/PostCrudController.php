@@ -3,7 +3,7 @@
 namespace App\Controller\Admin;
 
 use App\Entity\Post;
-use App\Service\EntityTranslationService;
+use App\Service\Translation\PostTranslatableService;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
@@ -29,7 +29,7 @@ use Symfony\Component\HttpFoundation\Response;
 class PostCrudController extends AbstractCrudController
 {
     public function __construct(
-        private EntityTranslationService $translationService,
+        private PostTranslatableService $postTranslatableService,
     ) {
     }
 
@@ -155,7 +155,7 @@ class PostCrudController extends AbstractCrudController
                 'shortDescription' => $request->request->get('shortDescription'),
             ];
 
-            $this->translationService->translatePost($post, $locale, $translations);
+            $this->postTranslatableService->translatePost($post, $locale, $translations);
             $this->addFlash('success', sprintf('Article traduit en %s avec succès !', $locale));
 
             $adminUrlGenerator = $this->container->get(AdminUrlGenerator::class);
@@ -163,8 +163,8 @@ class PostCrudController extends AbstractCrudController
             return $this->redirect($adminUrlGenerator->setController(self::class)->setAction('index')->generateUrl());
         }
 
-        $availableLocales = $this->translationService->getAvailableLocales($post);
-        $allTranslations = $this->translationService->getPostTranslations($post);
+        $availableLocales = $this->postTranslatableService->getAvailableLocales($post);
+        $allTranslations = $this->postTranslatableService->getPostTranslations($post);
 
         return $this->render('admin/post/translate.html.twig', [
             'post' => $post,

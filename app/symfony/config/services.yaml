@@ -76,7 +76,7 @@ services:
         tags:
             - { name: kernel.event_subscriber }
 
-    # Configuration pour EntityTranslationService
-    App\Service\EntityTranslationService:
+    # Configuration pour EntityTranslatableService (nouveau nom)
+    App\Service\EntityTranslatableService:
         arguments:
             $translatableListener: '@stof_doctrine_extensions.listener.translatable'
