@@ -249,7 +249,9 @@ app:
         not_event_month: "No events scheduled this month"
       calendar: 
         event_title: "Events"
-
+    button:
+      confirm: "Confirm"
+      cancel: "Cancel"
 rdv:
   activities:
     title: "Available appointments"

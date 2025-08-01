@@ -15,7 +15,7 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-#[Route('middle/meeting', name: 'app_middle_meeting_')]
+#[Route('middle/meeting/{_locale}', name: 'app_middle_meeting_')]
 #[IsGranted('VIEW_ENTITE')]
 final class MeetingController extends AbstractController
 {

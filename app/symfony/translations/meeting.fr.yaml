@@ -71,7 +71,7 @@ app:
       duplicate: "Dupliquer"
       duplicate_title: "Dupliquer cette disponibilité"
       search_help: "Essayez d'ajuster votre recherche ou filtre pour trouver ce que vous cherchez."
-
+      unavailable: "La date de cette réunion est dépassée. Elle ne peut plus être confirmée ou annulée."
 
     tab_component:
       title: "Disponibilités"
@@ -249,7 +249,9 @@ app:
         not_event_month: "Aucun événement prévu ce mois-ci"
       calendar: 
         event_title: "Événements"
-
+    button:
+      confirm: "Confirmer"
+      cancel: "Annuler"
 
 rdv:
   activities:
