@@ -16742,7 +16742,11 @@ label {
     height: auto !important;
   }
 }
-
+@media (max-width:1024px){
+    .row-card-availability {
+        flex-direction: row;
+    }
+}
 @media (min-width: 768px) {
 
   .sidebar-static.navbar-fixed .main-header,

@@ -254,7 +254,7 @@ app:
         list:
             title: "New members"
             add_button: "New"
-            form_title: "Add a new member"
+            form_title: "Add a newcomer"
             form_subtitle: "Fill out the form to add a new member"
             table_title: "List of new members"
             name: "Name"
@@ -813,6 +813,8 @@ app:
             contribution_transaction: "Contribution transaction"
             expense: "Expense"
             type_donation: "Type of donation"
+            worship: "Worship"
+            invite: "Invite"
     link-register:
         title: "Registration Link Management"
         flash:
@@ -1229,6 +1231,7 @@ app:
         dashboard: "Dashboard"
         account: "Profile"
         pricing: "Pricing"
+        blog: "Blog"
     group_member:
         title: "Group Management"
         title_edit: "Edit Group Member"

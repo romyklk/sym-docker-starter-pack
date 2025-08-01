@@ -3163,7 +3163,12 @@
                 font-size: 11px;
             }
        }
-
+        .filter-meeting_content-icon{
+            display: none;
+        }
+        .icon-filter{
+            display: none !important;
+        }
        @media only screen and (max-width: 568px){
             .all-filter-computer{
                 display: none !important;
@@ -3183,6 +3188,9 @@
                 color: var(--gray-bg);
                 align-items: center;
             }
+             .filter-group-computer{
+                display: none !important;
+              }
              .icon-filter p{
                cursor: pointer;
             }
@@ -3273,9 +3281,11 @@
                 padding: 1rem !important;
                 margin-bottom: 0px !important;
             }
-              .filter-group-computer{
-                display: none !important;
+              .filter-group-computer {
+                width: 100%;
+                padding: 20px;
               }
+              
             .activities-title {
                 gap: 0 !important;  
                 flex-direction: column !important;
@@ -3306,10 +3316,7 @@
                 border: none;
                 border-radius: 0;
             }
-            .dashboard__welcome-entity-badge{
-                display: flex !important;
-                flex-direction: column !important;
-            }
+            
             .availability-list-title{
                 font-size: 17px!important;
             }

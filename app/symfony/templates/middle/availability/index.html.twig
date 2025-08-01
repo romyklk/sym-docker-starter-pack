@@ -61,7 +61,7 @@ storageKey: 'availabilityTabsNavigation',
         <!-- filter  -->
         <div class="availability__list-filter">
             <form method="GET" action="{{ path('app_middle_availability_index') }}" class="availability__filter-form">
-                <div class="card card-body border-0 shadow-sm mb-3">
+                <div class="card card-body border-0 shadow-sm-availability-card mb-3">
                     <h5 class="card-title mb-3">
                         <div class="d-flex align-items-center">
                             <i class="fas fa-filter me-2 text-primary me-2"></i>
@@ -77,7 +77,7 @@ storageKey: 'availabilityTabsNavigation',
                         {% endif %}
                     </h5>
 
-                    <div class="filter-row">
+                    <div class="filter-row card-sorting-computer">
                         <div class="filter-item">
                             <div class="form-group">
                                 <label for="status" class="form-label">{{ 'app.availability.filter.status'|trans
@@ -164,6 +164,115 @@ storageKey: 'availabilityTabsNavigation',
                             </div>
                         </div>
 
+                        <div class="filter-btn">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-filter"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Sorting availability mobile-->
+                    <input type="checkbox" id="filter-toggle-availability" hidden>
+                    <label for="filter-toggle-availability" class="overlay-availability">
+                        <i class="fa-solid fa-filter"></i>
+                    </label>
+
+                    <div class="filter-row card-sorting-mobile">
+                        <div class="filter-item">
+                            <div class="form-group">
+                                <label for="status" class="form-label">{{ 'app.availability.filter.status'|trans
+                                    }}</label>
+                                <select name="status" id="status" class="form-select" onchange="this.form.submit()">
+                                    <option value="all" {{ queryParams.status is not defined or
+                                        queryParams.status == 'all' ? 'selected' : '' }}>
+                                        {{ 'app.availability.filter.all'|trans }}
+                                    </option>
+                                    <option value="active" {{ queryParams.status is defined and
+                                        queryParams.status == 'active' ? 'selected' : '' }}>
+                                        {{ 'app.availability.filter.active'|trans }}
+                                    </option>
+                                    <option value="upcoming" {{ queryParams.status is defined and
+                                        queryParams.status == 'upcoming' ? 'selected' : '' }}>
+                                        {{ 'app.availability.filter.futur'|trans }}
+                                    </option>
+                                    <option value="past" {{ queryParams.status is defined and queryParams.status == 'past'
+                                        ? 'selected' : '' }}>
+                                        {{ 'app.availability.filter.past'|trans }}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="filter-item">
+                            <div class="form-group">
+                                <label for="filterBy" class="form-label">{{ 'app.availability.filter.filter_by'|trans
+                                    }}</label>
+                                <select name="filterBy" id="filterBy" class="form-select" onchange="this.form.submit()">
+                                    <option value="" {{ queryParams.filterBy is not defined or queryParams.filterBy == ''
+                                        ? 'selected' : '' }}>
+                                        {{ 'app.availability.filter.all'|trans }}
+                                    </option>
+                                    <option value="name_asc" {{ queryParams.filterBy is defined and
+                                        queryParams.filterBy == 'name_asc' ? 'selected' : '' }}>
+                                        {{ 'app.availability.filter.name_asc'|trans }}
+                                    </option>
+                                    <option value="name_desc" {{ queryParams.filterBy is defined and
+                                        queryParams.filterBy == 'name_desc' ? 'selected' : '' }}>
+                                        {{ 'app.availability.filter.name_desc'|trans }}
+                                    </option>
+                                    <option value="dateStart_asc" {{ queryParams.filterBy is defined and
+                                        queryParams.filterBy == 'dateStart_asc' ? 'selected' : '' }}>
+                                        {{ 'app.availability.filter.older'|trans }}
+                                    </option>
+                                    <option value="dateStart_desc" {{ queryParams.filterBy is defined and
+                                        queryParams.filterBy == 'dateStart_desc' ? 'selected' : '' }}>
+                                        {{ 'app.availability.filter.most_recent'|trans }}
+                                    </option>
+                                    <option value="maxMeeting_asc" {{ queryParams.filterBy is defined and
+                                        queryParams.filterBy == 'maxMeeting_asc' ? 'selected' : '' }}>
+                                        {{ 'app.availability.filter.croissant'|trans }}
+                                    </option>
+                                    <option value="maxMeeting_desc" {{ queryParams.filterBy is defined and
+                                        queryParams.filterBy == 'maxMeeting_desc' ? 'selected' : '' }}>
+                                        {{ 'app.availability.filter.decreasing'|trans }}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="filter-item filter-item--date">
+                            <div class="form-group sorting-date">
+                                <label class="form-label">{{ 'app.availability.common.period'|trans }}</label>
+                                <div class="d-flex gap-2">
+                                    <div class="input-group date-mobile-left">
+                                        <span class="input-group-text">
+                                            <i class="fas fa-calendar-alt"></i>
+                                        </span>
+                                        <input type="date" name="dateFrom" class="form-control "
+                                            placeholder="{{ 'app.availability.common.of'|trans }}"
+                                            value="{{ queryParams.dateFrom is defined ? queryParams.dateFrom : '' }}">
+                                    </div>
+                                    <div class="input-group date-mobile-right">
+                                        <span class="input-group-text">
+                                            <i class="fas fa-calendar-alt"></i>
+                                        </span>
+                                        <input type="date" name="dateTo" class="form-control "
+                                            placeholder="{{ 'app.availability.common.at'|trans }}"
+                                            value="{{ queryParams.dateTo is defined ? queryParams.dateTo : '' }}">
+                                    </div>
+                                      <div class="input-group date-mobile-right">
+
+                                                {% if queryParams|length > 1 %}
+                        <a href="{{ path('app_middle_availability_index') }}"
+                            class="btn btn-sm btn-outline-secondary border-primary">
+                            <i class="fas fa-times me-1"></i>
+                            {{ 'app.availability.filter.reset'|trans }}
+                        </a>
+                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                         <div class="filter-btn">
                             <button type="submit" class="btn btn-primary">
                                 <i class="fas fa-filter"></i>
@@ -326,7 +435,6 @@ storageKey: 'availabilityTabsNavigation',
             </div>
             {% endif %}
         </div>
-
         {% if availabilities is not empty %}
         <div class="availability__list-footer">
             <!-- Pagination -->

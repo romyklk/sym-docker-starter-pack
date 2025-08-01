@@ -54,7 +54,7 @@
         border-radius: 0 8px 8px 0;
         background: var(--primary);
         border: none;
-        padding: 0.75rem 1.25rem;
+        padding: 0 1.25rem;
         transition: all 0.2s ease;
     }
 
@@ -118,6 +118,21 @@
         margin-bottom: 0.4rem;
         white-space: nowrap;
     }
+    .form-select{
+        display: block;
+        width: 100%;
+        height: calc(1.5em + 1.12rem + 2px);
+        padding: 0 1rem;
+        font-size: var(--input-font-size);
+        line-height: 1.5;
+        color: var(--dark);
+        background-color: #fff;
+        background-clip: padding-box;
+        border: 1px solid var(--border-light);
+        border-radius: 0.375rem;
+        transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+        min-height: 30px;
+    }
 
     .availability__filter-form .form-select,
     .availability__filter-form .form-select::picker(select) {
@@ -134,6 +149,8 @@
         min-width: 140px;
         max-width: 180px;
     }
+
+
 
     .availability__filter-form #filterBy,
     .availability__filter-form #filterBy::picker(select) {
@@ -706,8 +723,34 @@
         justify-content: space-between;
         align-items: center;
     }
+     .card-body  .overlay-availability{
+           display: none;
+       }
+       .availability__actions{
+        display: flex;
+       }
+        .availability__actions a{
+        display: flex;
+        margin: 0 5px;
+       }
+        .availability__actions i{
+            padding: 9px;
+            color: white;
+            width: 34px;
+            border-radius: 5px;
+       }
 
-    @media(max-width: 768px) {
+       .availability__actions .fa-copy{
+            background-color: #17a2b8;
+       }
+        .availability__actions .fa-eye{
+            background-color: #6f42c1;
+       }
+       .availability__actions .fa-edit{
+        background-color: #800084;
+       }
+
+@media(max-width: 768px) {
         .availability__list-filter-wrapper {
             flex-direction: column;
         }
@@ -787,8 +830,7 @@
             gap: 0.75rem;
         }
     }
-
-    @media(max-width: 480px) {
+ @media(max-width: 480px) {
         .availability__table-header {
             padding: 0.875rem 1rem;
             font-size: 0.65rem;
@@ -825,3 +867,94 @@
             padding: 0.375rem 0.5rem;
         }
     }
+    /* respensive sorting availability  */
+    .availability__filter-form  .card-sorting-mobile{
+        display: none;
+    }
+@media(max-width: 935px){
+        .shadow-sm-availability-card{
+            box-shadow: none;
+            padding: 5px;
+            background-color: initial !important;
+        }
+        .availability__filter-form .card-sorting-computer{
+            display: none;
+        }
+        .input-group{
+            justify-content: center;
+        }
+        .input-group .btn-outline-secondary{
+            display: flex;
+            padding: 7px 10px;
+            background: var(--primary-gradient);
+            color: var(--gray-light);
+        }
+        .availability__list-filter {
+        padding: 0 5px;
+        background-color: initial;
+        border-bottom: 0;
+        }
+        .availability__filter-form  .card-sorting-mobile{
+            display: none;
+            flex-direction: column;
+            align-items: start;
+            gap: initial;
+        }
+        .card-sorting-mobile .btn-primary{
+            display: none;
+        }
+        .btn-outline-secondary{
+            display: none;
+        }
+         .availability__filter-form   .card-title{
+            display: none;
+         }
+         .availability__filter-form .filter-item{
+            width: 100%;
+         }
+         .d-flex.gap-2 .date-mobile-left input[type="date"]{
+            border-top-left-radius: 6px;
+            border-bottom-left-radius:6px ;
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+         }
+        .availability__filter-form .sorting-date{
+            width: 100%;
+        }
+          .d-flex.gap-2 .date-mobile-right input[type="date"]{
+            border-top-left-radius: 0px;
+            border-bottom-left-radius:0px ;
+            border-top-right-radius: 6;
+            border-bottom-right-radius: 6;
+         }
+        .card-body  .overlay-availability{
+            padding: 7px 10px;
+            width: 38px;
+            display: flex;
+            background: var(--primary-gradient);
+            border-radius: 5px;
+            cursor: pointer;
+            color: var(--gray-bg);
+            align-items: center;
+            margin-left: 10px;
+        }
+        .availability__list-card {
+            border-radius: 12px;
+            border: none;
+            background-color: inherit;
+            margin-bottom: 1.5rem;
+        }
+        #filter-toggle-availability:checked ~ .card-sorting-mobile {
+            display: flex;
+            padding: 0 10px;
+        }
+    }
+@media (max-width:568px){
+    .availability__actions {
+        flex-direction: column;
+    }
+    .availability__actions a {
+        display: flex;
+        margin: 3px 0;
+    }
+}

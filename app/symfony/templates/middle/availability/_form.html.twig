@@ -4,7 +4,7 @@
 
 <div class="availability__form-row">
     <!-- Première ligne: Dates de début et fin -->
-    <div class="row mb-4">
+    <div class="row mb-4 row-card-availability">
         <div class="col-md-6">
             <div class="availability__form-group">
                 {{ form_label(form.dateStart, 'app.availability.form.label.date_start'|trans, {label_attr: {class:
@@ -24,7 +24,7 @@
     </div>
 
     <!-- Deuxième ligne: Max meeting et Couleur -->
-    <div class="row mb-4">
+    <div class="row mb-4 row-card-availability">
         <div class="col-md-6">
             <div class="availability__form-group">
                 {{ form_label(form.name, 'app.availability.form.label.full_name'|trans, {label_attr: {class:
@@ -33,7 +33,7 @@
                 {{ form_errors(form.name) }}
             </div>
         </div>
-        <div class="col-md-6">
+        <div class="col-md-6 ">
             <div class="availability__form-group">
                 {{ form_label(form.color, 'app.availability.form.label.color'|trans, {label_attr: {class:
                 'availability__form-label'}}) }}
@@ -54,7 +54,7 @@
 
     <!-- Cinquième ligne: Description -->
     <div class="row mb-4">
-        <div class="col-md-12">
+        <div class="col-m row-card-availabilityd-12">
             <div class="availability__form-group">
                 {{ form_label(form.description, 'app.availability.form.label.description'|trans, {label_attr: {class:
                 'availability__form-label'}}) }}

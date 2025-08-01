@@ -60,9 +60,9 @@
                 {% if app.user.entite %}
                     <div class="dashboard__welcome-entity-badge">
                         <span>{{ app.user.entite.name }}</span>
-                        {% if app.user.entite.organization %}
+                        {% if app.user.fonction %}
                             <span class="separator"></span>
-                            <span>{{ app.user.entite.organization.name }}</span>
+                            <span>{{ app.user.fonction.name }}</span>
                         {% endif %}
                     </div>
                 {% endif %}

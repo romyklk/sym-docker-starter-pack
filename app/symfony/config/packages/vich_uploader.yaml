@@ -5,7 +5,7 @@ vich_uploader:
         member_pictures:
             uri_prefix: '/uploads/members'
             upload_destination: '%kernel.project_dir%/public/uploads/members'
-            namer: Vich\UploaderBundle\Naming\SmartUniqueNamer
+            namer: Vich\UploaderBundle\Naming\UniqidNamer
             inject_on_load: false
             delete_on_update: true
             delete_on_remove: true
@@ -21,8 +21,23 @@ vich_uploader:
         worship_images:
             uri_prefix: /uploads/worship
             upload_destination: '%kernel.project_dir%/public/uploads/worship'
-            namer: Vich\UploaderBundle\Naming\SmartUniqueNamer
+            namer: Vich\UploaderBundle\Naming\UniqidNamer
             inject_on_load: false
             delete_on_update: true
             delete_on_remove: true
 
+        blog_thumbnail:
+            uri_prefix: /uploads/blog/thumbnails
+            upload_destination: '%kernel.project_dir%/public/uploads/blog/thumbnails'
+            namer: Vich\UploaderBundle\Naming\UniqidNamer
+            inject_on_load: false
+            delete_on_update: true
+            delete_on_remove: true
+
+        blog_main_image:
+            uri_prefix: /uploads/blog/main
+            upload_destination: '%kernel.project_dir%/public/uploads/blog/main'
+            namer: Vich\UploaderBundle\Naming\UniqidNamer
+            inject_on_load: false
+            delete_on_update: true
+            delete_on_remove: true

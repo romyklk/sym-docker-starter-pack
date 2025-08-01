@@ -7,6 +7,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 # Install system + GD prerequisites
 RUN apt-get update && apt-get install -y \
     unzip \
+    libzip-dev \
     curl \
     zip \
     wget \
@@ -27,8 +28,9 @@ RUN apt-get update && apt-get install -y \
 # Configure and install PHP extensions
 RUN docker-php-ext-configure gd --with-freetype --with-jpeg \
     && docker-php-ext-install -j$(nproc) \
+        zip \
         gd intl pdo pdo_mysql \
-    && docker-php-ext-enable gd intl
+    && docker-php-ext-enable zip gd intl
 
 # Apache modules
 RUN a2enmod ssl rewrite headers \

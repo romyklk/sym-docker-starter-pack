@@ -1,0 +1,47 @@
+{% trans_default_domain 'blog' %}
+{% extends 'base.html.twig' %}
+
+{% block title %}
+{{ 'app.blog.posts.title'|trans }}
+{% endblock %}
+
+{% block stylesheets %}
+{{ parent() }}
+<link rel="stylesheet" href="{{ asset('styles/blog.css') }}">
+{% endblock %}
+
+{% block body %}
+<!-- En-tête Blog Impactant -->
+<section class="blog-hero">
+    <div class="blog-hero__background">
+        <div class="blog-hero__overlay"></div>
+    </div>
+    <div class="blog-hero__content">
+        <div class="container">
+            <h1 class="blog-hero__title">
+                {{ 'app.blog.posts.title'|trans }}
+            </h1>
+            <p class="blog-hero__subtitle">
+                Découvrez nos derniers articles et actualités de notre communauté
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Section TravelCorp Blog Grid -->
+<main class="site-content">
+    {% if posts|length > 0 %}
+    {{ include('home/blog/_blog_card.html.twig', {posts: posts}) }}
+    {% else %}
+    <div class="blog__empty-state">
+        <div class="blog__empty-state-icon">
+            <i class="fas fa-file-alt"></i>
+        </div>
+        <h3 class="blog__empty-state-title">{{ 'app.blog.posts.no_articles'|trans }}</h3>
+        <p class="blog__empty-state-text">
+            Aucun article n'est disponible pour le moment. Revenez bientôt pour découvrir nos nouveaux contenus.
+        </p>
+    </div>
+    {% endif %}
+</main>
+{% endblock %}
