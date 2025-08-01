@@ -1,0 +1,125 @@
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% block page_title %}Traduire l'article : {{ post.title }}{% endblock %}
+
+{% block page_content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title">
+                    <i class="fa fa-language"></i>
+                    Ajouter une nouvelle traduction
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    <div class="mb-3">
+                        <label for="locale" class="form-label">Langue</label>
+                        <select name="locale" id="locale" class="form-select" required>
+                            <option value="">Sélectionner une langue</option>
+                            {% for code, name in locales %}
+                            {% if code not in availableLocales %}
+                            <option value="{{ code }}">{{ name }}</option>
+                            {% endif %}
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Titre</label>
+                        <input type="text" name="title" id="title" class="form-control" value="{{ post.title }}"
+                            required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="shortDescription" class="form-label">Résumé</label>
+                        <textarea name="shortDescription" id="shortDescription" class="form-control"
+                            rows="3">{{ post.shortDescription }}</textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="content" class="form-label">Contenu</label>
+                        <textarea name="content" id="content" class="form-control"
+                            rows="10">{{ post.content }}</textarea>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fa fa-save"></i>
+                            Sauvegarder la traduction
+                        </button>
+                        <a href="{{ ea_url().setController('App\\Controller\\Admin\\PostCrudController').setAction('index') }}"
+                            class="btn btn-secondary">
+                            <i class="fa fa-arrow-left"></i>
+                            Retour
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h6 class="card-title">
+                    <i class="fa fa-info-circle"></i>
+                    Article original
+                </h6>
+            </div>
+            <div class="card-body">
+                <p><strong>Titre :</strong> {{ post.title }}</p>
+                <p><strong>Publié :</strong> {{ post.published ? 'Oui' : 'Non' }}</p>
+                <p><strong>Créé le :</strong> {{ post.createdAt|date('d/m/Y H:i') }}</p>
+            </div>
+        </div>
+
+        {% if availableLocales|length > 0 %}
+        <div class="card mt-3">
+            <div class="card-header">
+                <h6 class="card-title">
+                    <i class="fa fa-flag"></i>
+                    Traductions existantes
+                </h6>
+            </div>
+            <div class="card-body">
+                {% for locale in availableLocales %}
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="badge bg-primary">{{ locales[locale] ?? locale }}</span>
+                    <div>
+                        <a href="{{ path('admin_post_translations_get_translated', {id: post.id, locale: locale}) }}"
+                            class="btn btn-sm btn-outline-primary" target="_blank">
+                            <i class="fa fa-eye"></i>
+                        </a>
+                        <a href="{{ path('admin_post_translations_delete_translation', {id: post.id, locale: locale}) }}"
+                            class="btn btn-sm btn-outline-danger"
+                            onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette traduction ?')">
+                            <i class="fa fa-trash"></i>
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Initialiser un éditeur WYSIWYG pour le contenu si CKEditor est disponible
+        if (typeof CKEDITOR !== 'undefined') {
+            CKEDITOR.replace('content', {
+                height: 300,
+                toolbar: [
+                    { name: 'basicstyles', items: ['Bold', 'Italic', 'Underline'] },
+                    { name: 'paragraph', items: ['NumberedList', 'BulletedList', '-', 'Blockquote'] },
+                    { name: 'links', items: ['Link', 'Unlink'] },
+                    { name: 'insert', items: ['Image', 'Table'] }
+                ]
+            });
+        }
+    });
+</script>
+{% endblock %}

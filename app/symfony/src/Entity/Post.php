@@ -10,6 +10,8 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Gedmo\Mapping\Annotation as Gedmo;
+use Gedmo\Translatable\Translatable;
 use Symfony\Component\HttpFoundation\File\File;
 use Vich\UploaderBundle\Mapping\Annotation as Vich;
 
@@ -17,7 +19,7 @@ use Vich\UploaderBundle\Mapping\Annotation as Vich;
 #[Vich\Uploadable]
 #[SlugSource('title')]
 #[ORM\Entity(repositoryClass: PostRepository::class)]
-class Post
+class Post implements Translatable
 {
     use TimestampableTrait;
 
@@ -27,15 +29,18 @@ class Post
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
+    #[Gedmo\Translatable]
     private ?string $title = null;
 
     #[ORM\Column(length: 255, unique: true)]
     private ?string $slug = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
+    #[Gedmo\Translatable]
     private ?string $content = null;
 
     #[ORM\Column(length: 255, nullable: true)]
+    #[Gedmo\Translatable]
     private ?string $shortDescription = null;
 
     #[ORM\Column(length: 255, nullable: true)]
@@ -73,6 +78,9 @@ class Post
 
     #[ORM\ManyToOne(targetEntity: Category::class, inversedBy: 'posts')]
     private ?Category $category = null;
+
+    #[Gedmo\Locale]
+    private ?string $locale = null;
 
     public function __construct()
     {
@@ -300,5 +308,15 @@ class Post
         $this->category = $category;
 
         return $this;
+    }
+
+    public function setTranslatableLocale(string $locale): void
+    {
+        $this->locale = $locale;
+    }
+
+    public function getLocale(): ?string
+    {
+        return $this->locale;
     }
 }
