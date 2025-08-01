@@ -11,10 +11,15 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
 use Gedmo\Translatable\Translatable;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 
 #[Auditable]
 #[SlugSource('name')]
 #[ORM\Entity(repositoryClass: TagRepository::class)]
+#[UniqueEntity(
+    fields: ['name'],
+    message: 'Ce nom de tag existe déjà.',
+)]
 class Tag implements Translatable
 {
     use TimestampableTrait;
@@ -24,7 +29,7 @@ class Tag implements Translatable
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(length: 255, unique: true)]
     #[Gedmo\Translatable]
     private ?string $name = null;
 
