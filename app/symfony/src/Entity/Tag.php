@@ -9,11 +9,18 @@ use DH\Auditor\Provider\Doctrine\Auditing\Annotation\Auditable;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Gedmo\Mapping\Annotation as Gedmo;
+use Gedmo\Translatable\Translatable;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 
 #[Auditable]
 #[SlugSource('name')]
 #[ORM\Entity(repositoryClass: TagRepository::class)]
-class Tag
+#[UniqueEntity(
+    fields: ['name'],
+    message: 'Ce nom de tag existe déjà.',
+)]
+class Tag implements Translatable
 {
     use TimestampableTrait;
 
@@ -22,7 +29,8 @@ class Tag
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(length: 255, unique: true)]
+    #[Gedmo\Translatable]
     private ?string $name = null;
 
     #[ORM\Column(length: 255, unique: true)]
@@ -33,6 +41,9 @@ class Tag
      */
     #[ORM\ManyToMany(targetEntity: Post::class, inversedBy: 'tags')]
     private Collection $posts;
+
+    #[Gedmo\Locale]
+    private ?string $locale = null;
 
     public function __construct()
     {
@@ -93,6 +104,23 @@ class Tag
     public function removePost(Post $post): static
     {
         $this->posts->removeElement($post);
+
+        return $this;
+    }
+
+    public function setTranslatableLocale(string $locale): void
+    {
+        $this->locale = $locale;
+    }
+
+    public function getLocale(): ?string
+    {
+        return $this->locale;
+    }
+
+    public function setLocale(?string $locale): self
+    {
+        $this->locale = $locale;
 
         return $this;
     }

@@ -64,3 +64,19 @@ services:
     App\Service\Stripe\CustomerCreator:
         arguments:
             $secretKey: '%app.stripe.apiKey.secret%'
+
+    # Alias pour le service Gedmo TranslatableListener
+    Gedmo\Translatable\TranslatableListener: '@stof_doctrine_extensions.listener.translatable'
+
+    # Configuration pour LocaleListener
+    App\EventListener\LocaleListener:
+        arguments:
+            $translatableListener: '@stof_doctrine_extensions.listener.translatable'
+            $defaultLocale: 'fr'
+        tags:
+            - { name: kernel.event_subscriber }
+
+    # Configuration pour EntityTranslatableService (nouveau nom)
+    App\Service\EntityTranslatableService:
+        arguments:
+            $translatableListener: '@stof_doctrine_extensions.listener.translatable'
