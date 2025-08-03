@@ -21,6 +21,7 @@ class ContributionTransactionType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => ContributionTransaction::class,
+            'translation_domain' => 'contribution',
         ]);
     }
 
@@ -28,26 +29,26 @@ class ContributionTransactionType extends AbstractType
     {
         $builder
             ->add('name', TextType::class, [
-                'label' => 'Nom de la transaction',
+                'label' => 'contribution.creat.form_transaction.transaction_name',
                 'attr' => [
                     'class' => 'form-control',
-                    'placeholder' => 'Ex : Cotisation mensuelle',
+                    'placeholder' => 'contribution.creat.form_transaction.name_placeholder',
                     'autocomplete' => 'off',
                 ],
                 'constraints' => [
                     new NotBlank([
-                        'message' => 'Le nom du contributeur ne peut pas être vide.',
+                        'message' => 'contribution.creat.form_transaction.contributor_name_not_blank',
                     ]),
                     new Length([
                         'min' => 2,
                         'max' => 255,
-                        'minMessage' => 'Le nom du contributeur doit contenir au moins {{ limit }} caractères.',
-                        'maxMessage' => 'Le nom du contributeur ne peut pas dépasser {{ limit }} caractères.',
+                        'minMessage' => 'contribution.creat.form_transaction.contributor_name_min_length',
+                        'maxMessage' => 'contribution.creat.form_transaction.contributor_name_max_length',
                     ]),
                 ],
             ])
             ->add('amount', MoneyType::class, [
-                'label' => 'Montant',
+                'label' => 'contribution.creat.form_transaction.amount',
                 'currency' => 'EUR',
                 'attr' => [
                     'class' => 'form-control',
@@ -56,20 +57,20 @@ class ContributionTransactionType extends AbstractType
                 ],
                 'constraints' => [
                     new NotBlank([
-                        'message' => 'Le montant ne peut pas être vide.',
+                        'message' => 'contribution.creat.form_transaction.amount_not_blank',
                     ]),
                     new GreaterThanOrEqual([
                         'value' => 0,
-                        'message' => 'Le montant doit être supérieur ou égal à 0.',
+                        'message' => 'contribution.creat.form_transaction.amount_min_value',
                     ]),
                 ],
             ])
             ->add('note', TextareaType::class, [
-                'label' => 'Note',
+                'label' => 'contribution.creat.form_transaction.note',
                 'required' => false,
                 'attr' => [
                     'class' => 'form-control',
-                    'placeholder' => 'Note ou observation...',
+                    'placeholder' => 'contribution.creat.form_transaction.note_placeholder',
                     'rows' => 3,
                     'autocomplete' => 'off',
                 ],

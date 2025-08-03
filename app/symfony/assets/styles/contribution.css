@@ -24,7 +24,9 @@
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
-
+.header-title{
+    padding: 1rem;
+}
 .contribution-subtitle {
     color: var(--text-muted);
     font-size: 1.1rem;
@@ -59,7 +61,6 @@
     background: linear-gradient(135deg, #f8fafb, #ffffff);
     color: #fff;
 }
-
 .contribution-color-indicator {
     width: 4px;
     height: 40px;
@@ -541,7 +542,7 @@
 .contribution-card-header h3 {
     font-size: 1.125rem;
     font-weight: 600;
-    color: #1a202c;
+    color: white;
     margin: 0;
     display: flex;
     align-items: center;
@@ -1812,3 +1813,5 @@
 .filter-input.has-value:focus {
     box-shadow: 0 0 0 4px rgba(102, 16, 242, 0.15);
 }
+/* Responsive filtre pour mobile*/
+

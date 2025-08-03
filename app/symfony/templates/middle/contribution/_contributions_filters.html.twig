@@ -1,10 +1,11 @@
+{% trans_default_domain 'contribution' %}
 <div class="contributions-filters" data-controller="contributions-filters">
     <!-- Bouton toggle pour afficher/masquer les filtres -->
     <div class="filters-toggle-header">
         <button type="button" class="btn-toggle-filters" data-contributions-filters-target="toggleButton"
             data-action="contributions-filters#toggle">
             <i class="fas fa-filter"></i>
-            <span class="toggle-text" data-contributions-filters-target="toggleText">Masquer les filtres</span>
+            <span class="toggle-text" data-contributions-filters-target="toggleText"> {{ 'contribution.filter.hide_filters'|trans }} </span>
             <i class="fas fa-chevron-up toggle-icon" data-contributions-filters-target="toggleIcon"></i>
         </button>
         <div class="filters-status">
@@ -33,17 +34,17 @@
                 <div class="filter-group">
                     <label for="status" class="filter-label">
                         <i class="fas fa-toggle-on"></i>
-                        Statut
+                        {{ 'contribution.filter.status'|trans }}
                     </label>
                     <select name="status" id="status" class="filter-select"
                         data-contributions-filters-target="filterElement"
                         data-action="change->contributions-filters#handleFilterChange">
-                        <option value="">Tous les statuts</option>
+                        <option value="">{{ 'contribution.filter.all_statuses'|trans }}</option>
                         <option value="active" {{ filters.status == 'active' or filters.status == '' ? 'selected' : '' }}>
-                            Actives (par défaut)
+                             {{ 'contribution.filter.active'|trans }}
                         </option>
                         <option value="closed" {{ filters.status == 'closed' ? 'selected' : '' }}>
-                            Clôturées
+                            {{ 'contribution.filter.finish'|trans }}
                         </option>
                     </select>
                 </div>
@@ -52,17 +53,17 @@
                 <div class="filter-group">
                     <label for="sort_name" class="filter-label">
                         <i class="fas fa-sort-alpha-down"></i>
-                        Nom
+                        {{ 'contribution.show.name'|trans }}
                     </label>
                     <select name="sort_name" id="sort_name" class="filter-select"
                         data-contributions-filters-target="filterElement"
                         data-action="change->contributions-filters#handleFilterChange">
-                        <option value="">Pas de tri par nom</option>
+                        <option value="">{{ 'contribution.filter.no_sort_by_name'|trans }}</option>
                         <option value="asc" {{ filters.sort_name == 'asc' ? 'selected' : '' }}>
-                            A → Z
+                           {{ 'contribution.filter.sort_az'|trans }}
                         </option>
                         <option value="desc" {{ filters.sort_name == 'desc' ? 'selected' : '' }}>
-                            Z → A
+                           {{ 'contribution.filter.sort_za'|trans }}
                         </option>
                     </select>
                 </div>
@@ -71,17 +72,17 @@
                 <div class="filter-group">
                     <label for="sort_created" class="filter-label">
                         <i class="fas fa-calendar-plus"></i>
-                        Date de création
+                       {{ 'contribution.filter.created_at'|trans }}
                     </label>
                     <select name="sort_created" id="sort_created" class="filter-select"
                         data-contributions-filters-target="filterElement"
                         data-action="change->contributions-filters#handleFilterChange">
-                        <option value="">Pas de tri par création</option>
+                        <option value="">{{ 'contribution.filter.no_sort_by_creation'|trans }}</option>
                         <option value="desc" {{ filters.sort_created == 'desc' ? 'selected' : '' }}>
-                            Plus récentes d'abord
+                            {{ 'contribution.filter.newest_first'|trans }}
                         </option>
                         <option value="asc" {{ filters.sort_created == 'asc' ? 'selected' : '' }}>
-                            Plus anciennes d'abord
+                            {{ 'contribution.filter.oldest_first'|trans }}
                         </option>
                     </select>
                 </div>
@@ -90,17 +91,17 @@
                 <div class="filter-group">
                     <label for="sort_balance" class="filter-label">
                         <i class="fas fa-euro-sign"></i>
-                        Montant collecté
+                            {{ 'contribution.filter.amount_collected'|trans }}
                     </label>
                     <select name="sort_balance" id="sort_balance" class="filter-select"
                         data-contributions-filters-target="filterElement"
                         data-action="change->contributions-filters#handleFilterChange">
-                        <option value="">Pas de tri par montant</option>
+                        <option value="">{{ 'contribution.filter.no_sort_by_amount'|trans }}</option>
                         <option value="desc" {{ filters.sort_balance == 'desc' ? 'selected' : '' }}>
-                            Plus élevé d'abord
+                           {{ 'contribution.filter.highest_first'|trans }}
                         </option>
                         <option value="asc" {{ filters.sort_balance == 'asc' ? 'selected' : '' }}>
-                            Plus faible d'abord
+                            {{ 'contribution.filter.lowest_first'|trans }}
                         </option>
                     </select>
                 </div>
@@ -109,13 +110,13 @@
             <div class="filters-actions">
                 <button type="submit" class="btn-apply-filters">
                     <i class="fas fa-check"></i>
-                    Appliquer les filtres
+                        {{ 'contribution.filter.apply_filters'|trans }}
                 </button>
 
                 <button type="button" class="btn-reset-filters" data-contributions-filters-target="resetButton"
                     data-action="contributions-filters#reset">
                     <i class="fas fa-undo"></i>
-                    Réinitialiser
+                     {{ 'contribution.filter.reset'|trans }}
                 </button>
             </div>
         </form>

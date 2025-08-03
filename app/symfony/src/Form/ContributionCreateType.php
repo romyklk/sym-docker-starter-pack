@@ -21,6 +21,7 @@ class ContributionCreateType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => Contribution::class,
+            'translation_domain' => 'contribution',
         ]);
     }
 
@@ -28,26 +29,26 @@ class ContributionCreateType extends AbstractType
     {
         $builder
             ->add('name', TextType::class, [
-                'label' => 'Nom de la contribution',
+                'label' => 'contribution.creat.form.contribution_name',
                 'attr' => [
                     'class' => 'form-control',
-                    'placeholder' => 'Entrez le nom de la contribution',
+                    'placeholder' => 'contribution.creat.form.contribution_name_placeholder',
                     'autocomplete' => 'off',
                 ],
                 'constraints' => [
                     new NotBlank([
-                        'message' => 'Le nom de la contribution ne peut pas être vide.',
+                        'message' => 'contribution.creat.form.contribution_name_not_blank',
                     ]),
                     new Length([
                         'min' => 2,
                         'max' => 255,
-                        'minMessage' => 'Le nom de la contribution doit contenir au moins {{ limit }} caractères.',
-                        'maxMessage' => 'Le nom de la contribution ne peut pas dépasser {{ limit }} caractères.',
+                        'minMessage' => 'contribution.creat.form.contribution_name_min_length',
+                        'maxMessage' => 'contribution.creat.form.contribution_name_max_length',
                     ]),
                 ],
             ])
             ->add('targetBalance', MoneyType::class, [
-                'label' => 'Objectif financier',
+                'label' => 'contribution.creat.form.financial_goal',
                 'currency' => 'EUR',
                 'attr' => [
                     'class' => 'form-control',
@@ -55,27 +56,27 @@ class ContributionCreateType extends AbstractType
                     'autocomplete' => 'off',
                 ],
                 'required' => false,
-                'help' => 'Montant que vous souhaitez atteindre (optionnel)',
+                'help' => 'contribution.creat.form.financial_goal_help',
             ])
             ->add('description', TextareaType::class, [
-                'label' => 'Description',
+                'label' => 'contribution.creat.form.description_label',
                 'required' => false,
                 'attr' => [
                     'class' => 'form-control',
-                    'placeholder' => 'Décrivez l\'objectif de cette contribution...',
+                    'placeholder' => 'contribution.creat.form.description_placeholder',
                     'rows' => 4,
                     'autocomplete' => 'off',
                 ],
-                'help' => 'Une description pour expliquer l\'usage de cette contribution',
+                'help' => 'contribution.creat.form.description_help',
             ])
             ->add('color', ColorType::class, [
-                'label' => 'Couleur',
+                'label' => 'contribution.creat.form.color',
                 'required' => false,
                 'attr' => [
                     'class' => 'form-control form-control-color',
                     'autocomplete' => 'off',
                 ],
-                'help' => 'optionnel',
+                'help' => 'contribution.creat.form.optional_color',
             ]);
     }
 }

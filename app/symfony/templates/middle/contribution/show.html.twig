@@ -2,7 +2,7 @@
 
 {% extends 'base_app.html.twig' %}
 
-{% block title %}Détail de la contribution{% endblock %}
+{% block title %} {{ 'contribution.show.contribution-detail'|trans }}  {% endblock %}
 
 {% block stylesheets %}
 {{ parent() }}
@@ -35,15 +35,14 @@
         <div class="contribution-details__inconsistency-notice">
             <i class="fas fa-exclamation-triangle contribution-details__inconsistency-icon"></i>
             <div class="contribution-details__inconsistency-content">
-                <h3 class="contribution-details__inconsistency-title">Incohérence détectée dans votre cotisation</h3>
+                <h3 class="contribution-details__inconsistency-title"> {{ 'contribution.show.contribution_warning'|trans }} </h3>
                 <p class="contribution-details__inconsistency-text">
-                    Le solde affiché ({{ contribution.balance|number_format(2, '.', ' ') }} €) ne correspond pas à la
-                    somme des transactions.
-                    <br><strong style="color: var(--danger); font-weight: bold;">Écart détecté : {{
+                    {{ 'contribution.show.displayed_balance'|trans }}  ({{ contribution.balance|number_format(2, '.', ' ') }} €) {{ 'contribution.show.balance_mismatch'|trans }}
+                    <br><strong style="color: var(--danger); font-weight: bold;">{{ 'contribution.show.discrepancy_detected'|trans }}  : {{
                         balanceDifference|number_format(2, '.', ' ') }} €</strong>
                 </p>
                 <p class="contribution-details__inconsistency-text contribution-details__inconsistency-text--contact">
-                    Merci de contacter l'administrateur votre équipe pour résoudre ce problème.
+                   {{ 'contribution.show.contact_admin'|trans }}
                 </p>
 
                 <!-- Bouton administrateur pour corriger l'incohérence - visible seulement pour les admins -->
@@ -52,12 +51,11 @@
                     <div class="contribution-details__admin-explanation">
                         <h4>
                             <i class="fas fa-user-shield"></i>
-                            Action administrateur
+                            {{ 'contribution.show.admin_action'|trans }}
                         </h4>
                         <p>
-                            En tant qu'administrateur, vous pouvez recalculer automatiquement le solde correct en
-                            additionnant tous les montants des transactions existantes.
-                            <strong>Cette action remplacera le solde affiché par le solde réel calculé.</strong>
+                         {{ 'contribution.show.admin_recalculate_balance'|trans }}
+                            <strong>{{ 'contribution.show.replace_balance_warning'|trans }} </strong>
                         </p>
                     </div>
                     {{ component('WarningAlertModal', {
@@ -84,9 +82,8 @@
     <section class="contribution-details__closed-section">
         <div class="contribution-details__closed-notice">
             <i class="fas fa-lock contribution-details__closed-icon"></i>
-            <h3 class="contribution-details__closed-title">Contribution clôturée</h3>
-            <p class="contribution-details__closed-text">Cette contribution est clôturée. Aucune nouvelle transaction ne
-                peut être ajoutée.</p>
+            <h3 class="contribution-details__closed-title">{{ 'contribution.show.contribution_closed'|trans }} </h3>
+            <p class="contribution-details__closed-text">{{ 'contribution.show.contribution_closed_message'|trans }} </p>
         </div>
     </section>
     {% else %}
@@ -95,7 +92,7 @@
         <label for="transaction-toggle" class="contribution-details__transaction-toggle">
             <div class="contribution-details__toggle-content">
                 <div class="contribution-details__toggle-icon"></div>
-                <span class="contribution-details__toggle-text">Nouvelle transaction</span>
+                <span class="contribution-details__toggle-text">{{ 'contribution.show.new_transaction'|trans }} </span>
             </div>
             <i class="fas fa-chevron-down contribution-details__chevron"></i>
         </label>
@@ -129,7 +126,7 @@
                 <div class="contribution-details__form-actions">
                     <button type="submit" class="contribution-details__btn contribution-details__btn--success">
                         <i class="fas fa-plus contribution-details__btn-icon"></i>
-                        Ajouter la transaction
+                        {{ 'contribution.show.add_transaction'|trans }}
                     </button>
                 </div>
 
@@ -141,23 +138,23 @@
     <!-- Section historique des transactions -->
     <section class="contribution-details__history-section">
         <div class="contribution-details__history-header">
-            <h3 class="contribution-details__history-title">Historique des transactions</h3>
+            <h3 class="contribution-details__history-title"> {{ 'contribution.show.transaction_history'|trans }}</h3>
         </div>
 
         {% if transactions is empty %}
         <div class="contribution-details__empty-state">
             <i class="fas fa-receipt contribution-details__empty-icon"></i>
-            <h4 class="contribution-details__empty-title">Aucune transaction enregistrée</h4>
-            <p class="contribution-details__empty-text">Les transactions apparaîtront ici une fois ajoutées.</p>
+            <h4 class="contribution-details__empty-title">{{ 'contribution.show.no_transaction'|trans }}</h4>
+            <p class="contribution-details__empty-text">{{ 'contribution.show.transactions_will_appear'|trans }}</p>
         </div>
         {% else %}
         <div class="contribution-details__table-container">
             <table class="contribution-details__table">
                 <thead class="contribution-details__table-header">
                     <tr>
-                        <th class="contribution-details__table-header-cell">Nom</th>
-                        <th class="contribution-details__table-header-cell">Montant</th>
-                        <th class="contribution-details__table-header-cell">Détails</th>
+                        <th class="contribution-details__table-header-cell">{{ 'contribution.show.name'|trans }}</th>
+                        <th class="contribution-details__table-header-cell">{{ 'contribution.show.amount'|trans }}</th>
+                        <th class="contribution-details__table-header-cell">{{ 'contribution.common.details'|trans }}</th>
                     </tr>
                 </thead>
                 <tbody class="contribution-details__table-body">
@@ -174,7 +171,7 @@
                                 class="contribution-details__btn contribution-details__btn--info contribution-details__btn--small"
                                 popovertarget="transaction-details-{{ transaction.id }}">
                                 <i class="fas fa-info-circle contribution-details__btn-icon"></i>
-                                Voir détails
+                                {{ 'contribution.common.view_details'|trans }}
                             </button>
 
                             <!-- Popover natif HTML -->
@@ -183,7 +180,7 @@
                                 <div class="contribution-details__popover-header">
                                     <h4 class="contribution-details__popover-title">
                                         <i class="fas fa-receipt"></i>
-                                        Détails de la transaction
+                                        {{ 'contribution.show.transaction_details'|trans }}
                                     </h4>
                                     <button type="button" class="contribution-details__popover-close"
                                         popovertarget="transaction-details-{{ transaction.id }}"
@@ -194,12 +191,12 @@
 
                                 <div class="contribution-details__popover-content">
                                     <div class="contribution-details__popover-field">
-                                        <label class="contribution-details__popover-label">Nom :</label>
+                                        <label class="contribution-details__popover-label">{{ 'contribution.show.name'|trans }}:</label>
                                         <span class="contribution-details__popover-value">{{ transaction.name }}</span>
                                     </div>
 
                                     <div class="contribution-details__popover-field">
-                                        <label class="contribution-details__popover-label">Montant :</label>
+                                        <label class="contribution-details__popover-label">{{ 'contribution.show.amount'|trans }} :</label>
                                         <span
                                             class="contribution-details__popover-value contribution-details__popover-amount">
                                             {{ transaction.amount|number_format(2, '.', ' ') }} €
@@ -208,25 +205,25 @@
 
                                     {% if transaction.note %}
                                     <div class="contribution-details__popover-field">
-                                        <label class="contribution-details__popover-label">Note :</label>
+                                        <label class="contribution-details__popover-label">{{ 'contribution.show.note'|trans }} :</label>
                                         <span class="contribution-details__popover-value">{{ transaction.note }}</span>
                                     </div>
                                     {% endif %}
 
                                     <div class="contribution-details__popover-field">
-                                        <label class="contribution-details__popover-label">Créé par :</label>
+                                        <label class="contribution-details__popover-label">{{ 'contribution.show.creat_by'|trans }}:</label>
                                         <span class="contribution-details__popover-value">
                                             {% if transaction.createdBy %}
                                             {{ transaction.createdBy.firstName ?? '' }} {{
                                             transaction.createdBy.lastName ?? '' }}
                                             {% else %}
-                                            Utilisateur inconnu
+                                                {{ 'contribution.show.unknown_user'|trans }}
                                             {% endif %}
                                         </span>
                                     </div>
 
                                     <div class="contribution-details__popover-field">
-                                        <label class="contribution-details__popover-label">Date :</label>
+                                        <label class="contribution-details__popover-label">{{ 'contribution.common.date'|trans }} :</label>
                                         <span class="contribution-details__popover-value">{{
                                             transaction.createdAt|date('d/m/Y à H:i') }}</span>
                                     </div>
@@ -238,7 +235,7 @@
                                     <div class="contribution-details__popover-warning">
                                         <i class="fas fa-exclamation-triangle" style="color: var(--warning);"></i>
                                         <span style="color: var(--warning); font-weight: bold;">
-                                            Suppression bloquée en raison d'une incohérence entre les montants.
+                                            {{ 'contribution.show.deletion_blocked_amount_mismatch'|trans }}
                                         </span>
                                     </div>
                                     {% else %}
