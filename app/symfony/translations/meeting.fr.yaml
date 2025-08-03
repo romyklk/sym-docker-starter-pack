@@ -182,6 +182,7 @@ app:
       back_event: "Retour aux événements"
       message: 
         event_book: "Vous avez déjà une réservation pour cet événement."
+   
     meeting_content:
       button: 
         all: "Tous"
@@ -208,6 +209,11 @@ app:
         canceled_title: "Annulation de réservation"
         canceled_message: "Êtes-vous sûr de vouloir annuler cette réservation ?"
         canceled_confirm: "Confirmer l'annulation."
+      label: 
+        description: " Description"
+        subject: "Sujet"
+        slot-reserved: "1 Créneau réservé"
+
 
     user_meeting: 
       booking_title: "Mes réservations"
@@ -292,3 +298,4 @@ rdv:
       twitter_title: "Partager sur Twitter"  
       email_title: "Partager par email"
       copy_link_title: "Copier le lien"
+  

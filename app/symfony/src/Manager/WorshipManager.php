@@ -47,14 +47,14 @@ class WorshipManager extends BaseManager
 
         $this->messageBus->dispatch(new WorshipMessage($worship));
 
-        $this->flashMessageService->addFlashMessage(FlashMessageService::TYPE_SUCCESS, 'worship.create.success');
+        $this->flashMessageService->addFlashMessage(FlashMessageService::TYPE_SUCCESS, 'worship.flashMessage.create', [], 'worship');
     }
 
     public function update(Worship $worship): void
     {
         $this->entityManager->flush();
 
-        $this->flashMessageService->addFlashMessage(FlashMessageService::TYPE_SUCCESS, 'worship.update.success');
+        $this->flashMessageService->addFlashMessage(FlashMessageService::TYPE_SUCCESS, 'worship.flashMessage.update', [], 'worship');
     }
 
     public function delete(Worship $worship): void
@@ -62,7 +62,7 @@ class WorshipManager extends BaseManager
         $this->entityManager->remove($worship);
         $this->entityManager->flush();
 
-        $this->flashMessageService->addFlashMessage(FlashMessageService::TYPE_SUCCESS, 'worship.delete.success');
+        $this->flashMessageService->addFlashMessage(FlashMessageService::TYPE_SUCCESS, 'worship.flashMessage.delete', [], 'worship');
     }
 
     public function updateParticipants(Worship $worship, ?int $participants, User $user): bool

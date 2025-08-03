@@ -208,6 +208,11 @@ app:
         canceled_title: "Booking cancellation"
         canceled_message: "Are you sure you want to cancel this booking?"
         canceled_confirm: "Confirm cancellation."
+      label: 
+        description: "Description"
+        subject: "Subject"
+        slot-reserved: "1 Slot reserved"
+
 
     user_meeting: 
       booking_title: "My bookings"
@@ -283,3 +288,8 @@ rdv:
     pending: "Pending"
     cancelled: "Cancelled"
     archived: "Archived"
+
+  flashMessage: 
+    create: "Reservation request successfully sent"
+    edit: "Appointment successfully updated"
+    delete: "Appointment successfully deleted"
