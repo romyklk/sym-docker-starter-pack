@@ -1,4 +1,0 @@
-dh_auditor:
-    resource: "@DHAuditorBundle/Controller/"
-    type: auditor
-    prefix: /admin_ze34xev

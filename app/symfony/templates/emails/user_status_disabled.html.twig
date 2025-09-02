@@ -1,8 +1,0 @@
-{% extends 'emails/base_email.html.twig' %}
-
-{% block content %}
-    <h2>Votre compte a été désactivé</h2>
-
-    <p>{{ ('app.email_greeting.' ~ greeting())|trans }} {{ user }},</p>
-    <p>Votre compte a été désactivé. Pour toute question, contactez l'administration de votre église.</p>
-{% endblock %}

@@ -1,82 +1,20 @@
+# This file is the entry point to configure your own services.
+# Files in the packages/ subdirectory configure your dependencies.
+
+# Put parameters here that don't need to change on each machine where the app is deployed
+# https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
 parameters:
-    app.email.admin: '%env(APP_EMAIL_ADMIN)%'
-    app.email.service: '%env(APP_EMAIL_SERVICE)%'
-    google_maps_api_key: '%env(GOOGLE_MAPS_API_KEY)%'
-    locale: 'fr'
-    app_locales: 'fr|en'
-    # Paramètres pour les API Stripe
-    app.stripe.apiKey.public: '%env(STRIPE_API_KEY_PUBLIC)%'
-    app.stripe.apiKey.secret: '%env(STRIPE_API_KEY_SECRET)%'
-    # Paramètres pour les documents
-    app.uploads_directory: '%kernel.project_dir%/public/uploads'
-    app.expense_documents_directory: '%app.uploads_directory%/expense_documents'
-    app.worship_uploads_directory: '%app.uploads_directory%/worship'
-    app.default_mime_types:
-        - pdf
-        - jpg
-        - jpeg
-        - png
-        - webp
-        - avif
 
 services:
+    # default configuration for services in *this* file
     _defaults:
         autowire: true      # Automatically injects dependencies in your services.
         autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
-        bind:
-            $worshipUploadsDirectory: '%app.worship_uploads_directory%'
 
+    # makes classes in src/ available to be used as services
+    # this creates a service per class whose id is the fully-qualified class name
     App\:
         resource: '../src/'
-        exclude:
-            - '../src/DependencyInjection/'
-            - '../src/Entity/'
-            - '../src/Kernel.php'
 
-    # Axeptio Twig extension
-    App\Twig\AxeptioExtension:
-        arguments:
-            $axeptioClientId: '683e09c78baa2f06266a4ab6'
-            $axeptioCookiesVersion: 'church manager-fr-EU'
-        tags: ['twig.extension']
-
-    # Service
-    App\Service\Stripe\ProductCreator:
-        arguments:
-            $secretKey: '%app.stripe.apiKey.secret%'
-
-    App\Service\Stripe\PaymentMethod:
-        arguments:
-            $secretKey: '%app.stripe.apiKey.secret%'
-
-    App\Service\Stripe\PriceCreator:
-        arguments:
-            $secretKey: '%app.stripe.apiKey.secret%'
-
-    App\Service\Stripe\SubscriptionCreator:
-        arguments:
-            $secretKey: '%app.stripe.apiKey.secret%'
-
-    App\Service\Stripe\PaymentSetupService:
-        arguments:
-            $secretKey: '%app.stripe.apiKey.secret%'
-
-    App\Service\Stripe\CustomerCreator:
-        arguments:
-            $secretKey: '%app.stripe.apiKey.secret%'
-
-    # Alias pour le service Gedmo TranslatableListener
-    Gedmo\Translatable\TranslatableListener: '@stof_doctrine_extensions.listener.translatable'
-
-    # Configuration pour LocaleListener
-    App\EventListener\LocaleListener:
-        arguments:
-            $translatableListener: '@stof_doctrine_extensions.listener.translatable'
-            $defaultLocale: 'fr'
-        tags:
-            - { name: kernel.event_subscriber }
-
-    # Configuration pour EntityTranslatableService (nouveau nom)
-    App\Service\EntityTranslatableService:
-        arguments:
-            $translatableListener: '@stof_doctrine_extensions.listener.translatable'
+    # add more service definitions when explicit configuration is needed
+    # please note that last definitions always *replace* previous ones

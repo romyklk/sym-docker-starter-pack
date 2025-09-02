@@ -3,6 +3,13 @@
 /app/logs/*
 !app/cache/.gitkeep
 !app/logs/.gitkeep
+
+# Environment files - NEVER commit .env files!
+.env
+.env.local
+.env.local.php
+.env.*.local
+
 todo.md
 public/uploads/
 .idea

@@ -1,32 +1,3 @@
-@import url('./footer.css');
-@import url('./navbar.css');
-@import url('./language-selector.css');
-@import url('./link-register.css');
-@import url('./member-list.css');
-@import url('./groups.css');
-@import url('./budget.css');
-@import url('./dashboard.css');
-@import url('./worship.css');
-@import url('./invite.css');
-@import url('./donation.css');
-@import url('./components/alert-modal.css');
-@import url('./new-member.css');
-@import url('./group-member-form.css');
-@import url('./components/_add_button.css');
-@import url('./admin-form.css');
-@import url('./admin-member-list.css');
-@import url('./components/_tab_component.css');
-@import url('./components/_anchors_tab_component.css');
-@import url('./meeting.css');
-@import url('./profil-worship-detail.css');
-@import url('./about.css');
-@import url('./blog.css');
-
-.social-icon {
-    width: 30px;
-    height: 30px;
-    margin: 10px;
-    padding-top: 6px;
-    text-align: center;
-    border-radius: 5px;
+body {
+    background-color: skyblue;
 }

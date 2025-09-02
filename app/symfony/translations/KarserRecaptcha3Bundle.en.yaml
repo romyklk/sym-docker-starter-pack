@@ -1,3 +1,0 @@
-KarserRecaptcha3Bundle:
-    message: "reCAPTCHA verification failed. Please try again."
-    message_missing_value: "Please complete the reCAPTCHA verification."

@@ -1,103 +1,37 @@
 security:
+    # https://symfony.com/doc/current/security.html#registering-the-user-hashing-passwords
     password_hashers:
         Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
+    # https://symfony.com/doc/current/security.html#loading-the-user-the-user-provider
     providers:
-        app_user_provider:
-            entity:
-                class: App\Entity\User
-                property: email
-        app_admin_provider:
-            entity:
-                class: App\Entity\Admin
-                property: email
-    role-hierarchy:
-        ROLE_SUPER_ADMIN: ROLE_ALLOWED_TO_SWITCH
-
-        ROLE_ADMIN:
-            - ROLE_LEADERSHIP
-            - ROLE_MANAGER
-            - ROLE_COLLABORATEUR
-            - ROLE_USER
-            - ROLE_MEMBER
-            - ROLE_DEPARTEMENT
-
-        ROLE_USER:
-            - ROLE_MEMBER
-
-        ROLE_DEPARTEMENT:
-            - ROLE_MEMBER
-            - ROLE_PASTORAL
-            - ROLE_ADMIN_FINANCE
-            - ROLE_LOUANGE_ADORATION
-            - ROLE_PROTOCOLE
-            - ROLE_INTEGRATION
-            - ROLE_MULTIMEDIA
-            - ROLE_ENTRETIEN
-            - ROLE_SANTE
-            - ROLE_AIDE_SOCIALE
-            - ROLE_FEMMES
-            - ROLE_HOMMES
-            - ROLE_EVANGELISATION
-            - ROLE_JEUNESSE
-            - ROLE_EDUCATION_CHRETIENNE
-            - ROLE_INTERCESSION
-            - ROLE_ARTS_CULTURE
-            - ROLE_SECURITE
-            - ROLE_COMMUNICATION
-            - ROLE_JURIDIQUE
-            - ROLE_RESPONSABLE
-            - ROLE_TRADUCTION
-            - ROLE_ENFANTS
-            - ROLE_INFORMATIQUE
-            - ROLE_SENIORS
-
+        users_in_memory: { memory: null }
     firewalls:
         dev:
             pattern: ^/(_(profiler|wdt)|css|images|js)/
             security: false
-        admin:
-            lazy: true
-            provider: app_admin_provider
-            pattern: ^/admin_ze34xev
-            logout:
-                path: admin_logout
-            remember_me:
-                secret: '%kernel.secret%'
-                lifetime: 604800
-                path: /admin_ze34xev
-                always_remember_me: true
-            switch_user: true
-            custom_authenticator: App\Security\AppAdminAuthenticator
-            context: admin_context
-
         main:
             lazy: true
-            pattern: ^/
-            provider: app_user_provider
-            logout:
-                path: app_logout
-            remember_me:
-                secret: '%kernel.secret%'
-                lifetime: 604800
-                path: /
-                always_remember_me: true
-            switch_user: true
-            custom_authenticator: App\Security\AppAuthenticator
-            context: user_context
+            provider: users_in_memory
 
+            # activate different ways to authenticate
+            # https://symfony.com/doc/current/security.html#the-firewall
+
+            # https://symfony.com/doc/current/security/impersonating_user.html
+            # switch_user: true
+
+    # Easy way to control access for large sections of your site
+    # Note: Only the *first* access control that matches will be used
     access_control:
-        - { path: ^/admin_ze34xev/login$, roles: PUBLIC_ACCESS }
-        - { path: ^/admin_ze34xev/logout$, roles: PUBLIC_ACCESS }
-        - { path: ^/admin_ze34xev, roles: ROLE_SUPER_ADMIN }
-        - { path: ^/audit/, roles: [ROLE_USER, ROLE_MEMBER, ROLE_MANAGER] }
-        - { path: ^/middle/, roles: ROLE_USER }
-        - { path: ^/api/, roles: ROLE_USER }
-        - { path: ^/login$, roles: PUBLIC_ACCESS }
-        - { path: ^/logout$, roles: PUBLIC_ACCESS }
+        # - { path: ^/admin, roles: ROLE_ADMIN }
+        # - { path: ^/profile, roles: ROLE_USER }
 
 when@test:
     security:
         password_hashers:
+            # By default, password hashers are resource intensive and take time. This is
+            # important to generate secure password hashes. In tests however, secure hashes
+            # are not important, waste resources and increase test times. The following
+            # reduces the work factor to the lowest possible values.
             Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface:
                 algorithm: auto
                 cost: 4 # Lowest possible value for bcrypt

@@ -1,8 +1,5 @@
 doctrine:
     dbal:
-        types:
-            date: Doctrine\DBAL\Types\DateImmutableType
-
         url: '%env(resolve:DATABASE_URL)%'
 
         # IMPORTANT: You MUST configure your server version,
@@ -27,27 +24,8 @@ doctrine:
                 dir: '%kernel.project_dir%/src/Entity'
                 prefix: 'App\Entity'
                 alias: App
-            gedmo_translatable:
-                type: attribute
-                prefix: Gedmo\Translatable\Entity
-                dir: "%kernel.project_dir%/vendor/gedmo/doctrine-extensions/src/Translatable/Entity"
-                alias: GedmoTranslatable
-                is_bundle: false
-        filters:
-            soft_deleteable:
-                class: Gedmo\SoftDeleteable\Filter\SoftDeleteableFilter
-                enabled: true
         controller_resolver:
             auto_mapping: false
-        metadata_cache_driver:
-            type: pool
-            pool: doctrine.system_cache_pool
-        query_cache_driver:
-            type: pool
-            pool: doctrine.result_cache_pool
-        result_cache_driver:
-            type: pool
-            pool: doctrine.result_cache_pool
 
 when@test:
     doctrine:
